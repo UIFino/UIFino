@@ -28,7 +28,7 @@ export const perplexityScrapedData: CatalogScrapedData = {
             },
             mobile: {
               topPct: 0,
-              heightPct: 7.58
+              heightPct: 7.61
             }
           }
         },
@@ -43,11 +43,11 @@ export const perplexityScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 7.11,
-              heightPct: 22.29
+              heightPct: 23.02
             },
             mobile: {
-              topPct: 7.58,
-              heightPct: 22.18
+              topPct: 7.61,
+              heightPct: 22.86
             }
           }
         },
@@ -61,12 +61,12 @@ export const perplexityScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 29.4,
-              heightPct: 26.01
+              topPct: 30.13,
+              heightPct: 26.86
             },
             mobile: {
-              topPct: 29.76,
-              heightPct: 25.88
+              topPct: 30.47,
+              heightPct: 26.67
             }
           }
         },
@@ -80,12 +80,12 @@ export const perplexityScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 55.41,
-              heightPct: 22.29
+              topPct: 56.99,
+              heightPct: 23.02
             },
             mobile: {
-              topPct: 55.64,
-              heightPct: 22.18
+              topPct: 57.14,
+              heightPct: 22.86
             }
           }
         },
@@ -99,12 +99,12 @@ export const perplexityScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 77.7,
-              heightPct: 22.3
+              topPct: 80.01,
+              heightPct: 19.99
             },
             mobile: {
-              topPct: 77.82,
-              heightPct: 22.18
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -130,11 +130,11 @@ export const perplexityScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 7.11
+              heightPct: 8.53
             },
             mobile: {
               topPct: 0,
-              heightPct: 7.58
+              heightPct: 25.15
             }
           }
         },
@@ -148,12 +148,12 @@ export const perplexityScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /automations.",
           bounds: {
             desktop: {
-              topPct: 7.11,
-              heightPct: 79.89
+              topPct: 8.53,
+              heightPct: 71.47
             },
             mobile: {
-              topPct: 7.58,
-              heightPct: 79.48
+              topPct: 25.15,
+              heightPct: 54.85
             }
           }
         },
@@ -167,12 +167,12 @@ export const perplexityScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 87,
-              heightPct: 13
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 87.06,
-              heightPct: 12.94
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -198,11 +198,11 @@ export const perplexityScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 7.11
+              heightPct: 8.53
             },
             mobile: {
               topPct: 0,
-              heightPct: 7.58
+              heightPct: 7.61
             }
           }
         },
@@ -216,12 +216,12 @@ export const perplexityScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /artifacts.",
           bounds: {
             desktop: {
-              topPct: 7.11,
-              heightPct: 79.89
+              topPct: 8.53,
+              heightPct: 71.47
             },
             mobile: {
-              topPct: 7.58,
-              heightPct: 79.48
+              topPct: 7.61,
+              heightPct: 72.39
             }
           }
         },
@@ -235,12 +235,12 @@ export const perplexityScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 87,
-              heightPct: 13
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 87.06,
-              heightPct: 12.94
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -266,11 +266,11 @@ export const perplexityScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 7.11
+              heightPct: 8.53
             },
             mobile: {
               topPct: 0,
-              heightPct: 7.58
+              heightPct: 7.61
             }
           }
         },
@@ -284,12 +284,12 @@ export const perplexityScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /computer/plugins.",
           bounds: {
             desktop: {
-              topPct: 7.11,
-              heightPct: 79.89
+              topPct: 8.53,
+              heightPct: 71.47
             },
             mobile: {
-              topPct: 7.58,
-              heightPct: 79.48
+              topPct: 7.61,
+              heightPct: 72.39
             }
           }
         },
@@ -303,12 +303,12 @@ export const perplexityScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 87,
-              heightPct: 13
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 87.06,
-              heightPct: 12.94
+              topPct: 80,
+              heightPct: 20
             }
           }
         }

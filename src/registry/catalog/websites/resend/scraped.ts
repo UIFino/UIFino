@@ -19,11 +19,17 @@ export const resendScrapedData: CatalogScrapedData = {
           nameEn: "Obsidian Translucent Navbar",
           layoutZh: "左字标中导航右胶囊",
           layoutEn: "3-Zone Dark Header",
-          noteZh: "高度 58px，左侧 Resend 极简字标，中间 7 项 #A1A4A5 银灰导航，右侧为文字 Log in 与 16px 圆角暗玻璃 Get started 主钮。",
-          noteEn: "58px height featuring the Resend wordmark left, 7 muted #A1A4A5 links center, and Log in + 16px-radius dark-glass Get started right.",
+          noteZh: "高度 58px，左侧 Resend 极简字标，中间 7 项 #A1A4A5 银灰导航，右侧为文字 Log in 与 58px 圆角暗玻璃 Get started 主钮。",
+          noteEn: "58px height featuring the Resend wordmark left, 7 muted #A1A4A5 links center, and Log in + 58px-radius dark-glass Get started right.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 0.47 },
-            mobile: { topPct: 0, heightPct: 0.34 }
+            desktop: {
+              topPct: 0,
+              heightPct: 1.71
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 2.89
+            }
           }
         },
         {
@@ -35,8 +41,14 @@ export const resendScrapedData: CatalogScrapedData = {
           noteZh: "左侧 96px domaine 衬线大标题配 18px 灰字导语及双操作入口，右侧斜置低反光纯黑魔方雕塑强化暗黑质感。",
           noteEn: "Left 96px domaine serif headline over 18px muted copy and dual actions; right matte-black sculpted cube on pitch #000000.",
           bounds: {
-            desktop: { topPct: 0.47, heightPct: 7.93 },
-            mobile: { topPct: 0.34, heightPct: 5.57 }
+            desktop: {
+              topPct: 1.71,
+              heightPct: 6.92
+            },
+            mobile: {
+              topPct: 2.89,
+              heightPct: 4.99
+            }
           }
         },
         {
@@ -48,8 +60,14 @@ export const resendScrapedData: CatalogScrapedData = {
           noteZh: "单色客户徽标带下方紧接 Integrate this weekend，以 56px 标题引领多语言 SDK 切换标签与 Commit Mono 14px 代码块。",
           noteEn: "Monochrome customer grid leading into Integrate this weekend with a multi-language SDK switcher and 14px Commit Mono code block.",
           bounds: {
-            desktop: { topPct: 8.4, heightPct: 15.07 },
-            mobile: { topPct: 5.91, heightPct: 13.18 }
+            desktop: {
+              topPct: 8.63,
+              heightPct: 13.16
+            },
+            mobile: {
+              topPct: 7.88,
+              heightPct: 11.37
+            }
           }
         },
         {
@@ -61,8 +79,14 @@ export const resendScrapedData: CatalogScrapedData = {
           noteZh: "围绕 First-class developer experience 与可视化邮件编辑器展开，采用 rgba(214,235,253,0.12) 极细冰蓝微光描边界定卡片。",
           noteEn: "Showcases test mode, webhooks, and the visual email editor framed by ultra-subtle rgba(214,235,253,0.12) hairline glass borders.",
           bounds: {
-            desktop: { topPct: 23.47, heightPct: 26.09 },
-            mobile: { topPct: 19.09, heightPct: 30.38 }
+            desktop: {
+              topPct: 21.79,
+              heightPct: 22.78
+            },
+            mobile: {
+              topPct: 19.25,
+              heightPct: 26.22
+            }
           }
         },
         {
@@ -74,8 +98,14 @@ export const resendScrapedData: CatalogScrapedData = {
           noteZh: "以 React 组件实时渲染邮件预览，随后用高对比图标网格阐述 SPF/DKIM、专属 IP 与防进垃圾箱能力。",
           noteEn: "Side-by-side React Email source and live render followed by deliverability telemetry covering DKIM, dedicated IPs, and suppression.",
           bounds: {
-            desktop: { topPct: 49.56, heightPct: 23.77 },
-            mobile: { topPct: 49.47, heightPct: 25.6 }
+            desktop: {
+              topPct: 44.57,
+              heightPct: 20.76
+            },
+            mobile: {
+              topPct: 45.47,
+              heightPct: 22.09
+            }
           }
         },
         {
@@ -87,8 +117,14 @@ export const resendScrapedData: CatalogScrapedData = {
           noteZh: "展示事件日志与实时分析面板，穿插开发者证言卡片，底部以大衬线标题 Email reimagined 收束转化。",
           noteEn: "Event logs and analytics preview leading through developer quotes into a centered editorial closing CTA.",
           bounds: {
-            desktop: { topPct: 73.33, heightPct: 21.52 },
-            mobile: { topPct: 75.07, heightPct: 14.99 }
+            desktop: {
+              topPct: 65.33,
+              heightPct: 18.79
+            },
+            mobile: {
+              topPct: 67.56,
+              heightPct: 12.94
+            }
           }
         },
         {
@@ -100,8 +136,14 @@ export const resendScrapedData: CatalogScrapedData = {
           noteZh: "左侧陈列旧金山地址、圆框社媒图标与 #43FEA4 绿点 All systems operational 状态胶囊，右侧五列清晰分域。",
           noteEn: "Left office address, circular social icons, and #43FEA4 operational status pill paired with 5 clean navigation columns.",
           bounds: {
-            desktop: { topPct: 94.85, heightPct: 5.15 },
-            mobile: { topPct: 90.06, heightPct: 9.94 }
+            desktop: {
+              topPct: 84.12,
+              heightPct: 15.88
+            },
+            mobile: {
+              topPct: 80.5,
+              heightPct: 19.5
+            }
           }
         }
       ]
@@ -124,8 +166,14 @@ export const resendScrapedData: CatalogScrapedData = {
           noteZh: "高度 58px，与首页共用统一纯黑顶栏与暗玻璃主按钮。",
           noteEn: "Consistent 58px obsidian navigation bar shared across all marketing routes.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 0.61 },
-            mobile: { topPct: 0, heightPct: 0.36 }
+            desktop: {
+              topPct: 0,
+              heightPct: 2.32
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 2.89
+            }
           }
         },
         {
@@ -137,8 +185,14 @@ export const resendScrapedData: CatalogScrapedData = {
           noteZh: "支持 Transactional 与 Marketing 切换，四档卡片以冰蓝微光细框分割，清晰标注每日/每月发送额度。",
           noteEn: "Transactional/Marketing toggle over 4 hairline dark cards detailing monthly email quotas and recommended tiers.",
           bounds: {
-            desktop: { topPct: 0.61, heightPct: 11.16 },
-            mobile: { topPct: 0.36, heightPct: 21.88 }
+            desktop: {
+              topPct: 2.32,
+              heightPct: 10.45
+            },
+            mobile: {
+              topPct: 2.89,
+              heightPct: 20.91
+            }
           }
         },
         {
@@ -150,8 +204,14 @@ export const resendScrapedData: CatalogScrapedData = {
           noteZh: "纵向细表按发送配额、域名、Webhook、安全合规与 SLA 逐行对照，以极淡横线保持高密度可读性。",
           noteEn: "Exhaustive dark-surface comparison matrix covering quotas, domains, webhooks, security, and enterprise SLAs.",
           bounds: {
-            desktop: { topPct: 11.77, heightPct: 71.78 },
-            mobile: { topPct: 22.24, heightPct: 59.34 }
+            desktop: {
+              topPct: 12.77,
+              heightPct: 67.23
+            },
+            mobile: {
+              topPct: 23.8,
+              heightPct: 56.7
+            }
           }
         },
         {
@@ -163,8 +223,14 @@ export const resendScrapedData: CatalogScrapedData = {
           noteZh: "以 Start sending this weekend 收口转化，底部无缝衔接 5 列目录与系统状态胶囊。",
           noteEn: "Start sending this weekend closing banner transitioning directly into the 5-column directory footer.",
           bounds: {
-            desktop: { topPct: 83.55, heightPct: 16.45 },
-            mobile: { topPct: 81.58, heightPct: 18.42 }
+            desktop: {
+              topPct: 80,
+              heightPct: 20
+            },
+            mobile: {
+              topPct: 80.5,
+              heightPct: 19.5
+            }
           }
         }
       ]
@@ -187,8 +253,14 @@ export const resendScrapedData: CatalogScrapedData = {
           noteZh: "高度 58px，保持与官网一致的纯黑无边界顶栏。",
           noteEn: "Consistent 58px borderless dark header across editorial changelog routes.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 1.69 },
-            mobile: { topPct: 0, heightPct: 1.24 }
+            desktop: {
+              topPct: 0,
+              heightPct: 2.03
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 3.33
+            }
           }
         },
         {
@@ -200,8 +272,14 @@ export const resendScrapedData: CatalogScrapedData = {
           noteZh: "极简居中时间线配高对比深色产品截图与精炼说明，记录 SDK、API 与控制台核心更新。",
           noteEn: "Minimalist chronological timeline pairing sharp dark UI captures with concise release notes.",
           bounds: {
-            desktop: { topPct: 1.69, heightPct: 79.81 },
-            mobile: { topPct: 1.24, heightPct: 62.3 }
+            desktop: {
+              topPct: 2.03,
+              heightPct: 79.12
+            },
+            mobile: {
+              topPct: 3.33,
+              heightPct: 76.67
+            }
           }
         },
         {
@@ -213,8 +291,14 @@ export const resendScrapedData: CatalogScrapedData = {
           noteZh: "标准五列暗黑站点地图配左下角系统状态绿点指示器。",
           noteEn: "Standard 5-column dark directory footer with green operational status indicator.",
           bounds: {
-            desktop: { topPct: 81.5, heightPct: 18.5 },
-            mobile: { topPct: 63.54, heightPct: 36.46 }
+            desktop: {
+              topPct: 81.15,
+              heightPct: 18.85
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -234,11 +318,17 @@ export const resendScrapedData: CatalogScrapedData = {
           nameEn: "Light Docs Topbar & Channel Tabs",
           layoutZh: "字标 + 3 频道 + 行动钮",
           layoutEn: "Docs Top Chrome",
-          noteZh: "高度 56px，文档区主动切换为高亮读白底，顶栏提供 Documentation、Guides、API Reference 切换与纯黑 Get Started 按钮。",
-          noteEn: "56px light-surface docs header featuring Documentation, Guides, and API Reference tabs with a solid black Get Started button.",
+          noteZh: "高度 58px，文档区主动切换为高亮读白底，顶栏提供 Documentation、Guides、API Reference 切换与纯黑 Get Started 按钮。",
+          noteEn: "58px light-surface docs header featuring Documentation, Guides, and API Reference tabs with a solid black Get Started button.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 6.22 },
-            mobile: { topPct: 0, heightPct: 6.64 }
+            desktop: {
+              topPct: 0,
+              heightPct: 7.73
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 6.84
+            }
           }
         },
         {
@@ -250,8 +340,14 @@ export const resendScrapedData: CatalogScrapedData = {
           noteZh: "左侧集成 Ctrl K 搜索与分组目录树，中央呈现 Quickstart 运行时卡片（Node.js / Next.js / Express），右侧固定页内锚点。",
           noteEn: "Left Ctrl-K search and tree menu, center prose with runtime quickstart cards, and right sticky On This Page outline.",
           bounds: {
-            desktop: { topPct: 6.22, heightPct: 93.78 },
-            mobile: { topPct: 6.64, heightPct: 93.36 }
+            desktop: {
+              topPct: 7.73,
+              heightPct: 92.27
+            },
+            mobile: {
+              topPct: 6.84,
+              heightPct: 93.16
+            }
           }
         }
       ]
@@ -326,14 +422,62 @@ export const resendScrapedData: CatalogScrapedData = {
     }
   ],
   measuredColors: [
-    { roleZh: "纯黑舞台画布底", roleEn: "Pitch Obsidian Canvas", cssVar: "--brand-canvas", hex: "#000000", share: "92.6%" },
-    { roleZh: "文档纯白对比底", roleEn: "Light Contrast Surface", cssVar: "--brand-light", hex: "#FFFFFF", share: "5.7%" },
-    { roleZh: "冰蓝玻璃微光描边基色", roleEn: "Ice-Blue Glass Tint", cssVar: "--brand-glass", hex: "#D6EBFD", share: "1.5%" },
-    { roleZh: "主标题柔白墨色", roleEn: "Primary Display Ink", cssVar: "--brand-ink", hex: "#F0F0F0", share: "0.08%" },
-    { roleZh: "正文银灰说明字", roleEn: "Muted Silver Copy", cssVar: "--brand-muted", hex: "#A1A4A5", share: "0.06%" },
-    { roleZh: "卡片深炭分割线", roleEn: "Carbon Hairline Border", cssVar: "--brand-border", hex: "#212629", share: "0.03%" },
-    { roleZh: "交互高亮电光蓝", roleEn: "Interactive Signal Blue", cssVar: "--brand-accent", hex: "#00A3FF", share: "0.02%" },
-    { roleZh: "系统正常翡翠绿点", roleEn: "Operational Status Green", cssVar: "--brand-ok", hex: "#43FEA4", share: "0.01%" }
+    {
+      roleZh: "纯黑舞台画布底",
+      roleEn: "Pitch Obsidian Canvas",
+      cssVar: "--brand-canvas",
+      hex: "#000000",
+      share: "92.6%"
+    },
+    {
+      roleZh: "文档纯白对比底",
+      roleEn: "Light Contrast Surface",
+      cssVar: "--brand-light",
+      hex: "#FFFFFF",
+      share: "5.7%"
+    },
+    {
+      roleZh: "冰蓝玻璃微光描边基色",
+      roleEn: "Ice-Blue Glass Tint",
+      cssVar: "--brand-glass",
+      hex: "#D6EBFD",
+      share: "1.5%"
+    },
+    {
+      roleZh: "主标题柔白墨色",
+      roleEn: "Primary Display Ink",
+      cssVar: "--brand-ink",
+      hex: "#F0F0F0",
+      share: "0.08%"
+    },
+    {
+      roleZh: "正文银灰说明字",
+      roleEn: "Muted Silver Copy",
+      cssVar: "--brand-muted",
+      hex: "#A1A4A5",
+      share: "0.06%"
+    },
+    {
+      roleZh: "卡片深炭分割线",
+      roleEn: "Carbon Hairline Border",
+      cssVar: "--brand-border",
+      hex: "#212629",
+      share: "0.03%"
+    },
+    {
+      roleZh: "交互高亮电光蓝",
+      roleEn: "Interactive Signal Blue",
+      cssVar: "--brand-accent",
+      hex: "#00A3FF",
+      share: "0.02%"
+    },
+    {
+      roleZh: "系统正常翡翠绿点",
+      roleEn: "Operational Status Green",
+      cssVar: "--brand-ok",
+      hex: "#43FEA4",
+      share: "0.01%"
+    }
   ],
   measuredTypography: [
     {
@@ -344,8 +488,7 @@ export const resendScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "96px (1.00)",
       tracking: "-0.96px (-0.01em)",
-      cssSnippet:
-        'font-family: "Newsreader", Georgia, serif; font-size: 96px; font-weight: 400; line-height: 1; letter-spacing: -0.01em; color: #F0F0F0;'
+      cssSnippet: "font-family: \"Newsreader\", Georgia, serif; font-size: 96px; font-weight: 400; line-height: 1; letter-spacing: -0.01em; color: #F0F0F0;"
     },
     {
       level: "H2 Section",
@@ -355,8 +498,7 @@ export const resendScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "67.2px (1.20)",
       tracking: "-2.8px (-0.05em)",
-      cssSnippet:
-        'font-family: "Inter", system-ui, sans-serif; font-size: 56px; font-weight: 400; line-height: 1.2; letter-spacing: -0.05em; color: #F0F0F0;'
+      cssSnippet: "font-family: \"Inter\", system-ui, sans-serif; font-size: 56px; font-weight: 400; line-height: 1.2; letter-spacing: -0.05em; color: #F0F0F0;"
     },
     {
       level: "Body Copy",
@@ -366,8 +508,7 @@ export const resendScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "27px (1.50)",
       tracking: "normal",
-      cssSnippet:
-        'font-family: "Inter", system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1.5; color: #A1A4A5;'
+      cssSnippet: "font-family: \"Inter\", system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1.5; color: #A1A4A5;"
     },
     {
       level: "Code & Meta",
@@ -377,8 +518,7 @@ export const resendScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "20px (1.43)",
       tracking: "normal",
-      cssSnippet:
-        'font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; font-weight: 400; line-height: 1.43; color: #EBECED;'
+      cssSnippet: "font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 14px; font-weight: 400; line-height: 1.43; color: #EBECED;"
     }
   ],
   measuredGeometry: [
@@ -389,8 +529,7 @@ export const resendScrapedData: CatalogScrapedData = {
       border: "1px solid rgba(214,235,253,0.16)",
       shadow: "0 1px 3px rgba(0,0,0,0.1)",
       extra: "height: 40px · padding: 0 16px · bg: rgba(255,255,255,0.08)",
-      cssSnippet:
-        "height: 40px; padding: 0 16px; border-radius: 16px; background: rgba(255,255,255,0.08); color: #FFFFFF; border: 1px solid rgba(214,235,253,0.16);"
+      cssSnippet: "height: 40px; padding: 0 16px; border-radius: 16px; background: rgba(255,255,255,0.08); color: #FFFFFF; border: 1px solid rgba(214,235,253,0.16);"
     },
     {
       targetZh: "透明文字次按钮（Documentation / Log in）",
@@ -399,8 +538,7 @@ export const resendScrapedData: CatalogScrapedData = {
       border: "1px solid transparent",
       shadow: "none",
       extra: "height: 40px · padding: 0 16px · color: #A1A4A5",
-      cssSnippet:
-        "height: 40px; padding: 0 16px; border-radius: 16px; background: transparent; color: #A1A4A5; border: 1px solid transparent;"
+      cssSnippet: "height: 40px; padding: 0 16px; border-radius: 16px; background: transparent; color: #A1A4A5; border: 1px solid transparent;"
     },
     {
       targetZh: "纯黑无边界吸顶顶栏",
@@ -409,8 +547,7 @@ export const resendScrapedData: CatalogScrapedData = {
       border: "none",
       shadow: "none",
       extra: "height: 58px · container: 1200px",
-      cssSnippet:
-        "height: 58px; background: rgba(0,0,0,0.72); backdrop-filter: blur(12px);"
+      cssSnippet: "height: 58px; background: rgba(0,0,0,0.72); backdrop-filter: blur(12px);"
     }
   ],
   hoverDiffs: [
@@ -424,8 +561,7 @@ export const resendScrapedData: CatalogScrapedData = {
       hoverBorder: "#3A434D",
       hoverColor: "#FFFFFF",
       transition: "200ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".resend-btn-primary { background: rgba(255,255,255,0.08); border: 1px solid rgba(214,235,253,0.16); color: #FFFFFF; transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1); }\n.resend-btn-primary:hover { background: rgba(255,255,255,0.14); border-color: rgba(214,235,253,0.28); }"
+      cssSnippet: ".resend-btn-primary { background: rgba(255,255,255,0.08); border: 1px solid rgba(214,235,253,0.16); color: #FFFFFF; transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1); }\n.resend-btn-primary:hover { background: rgba(255,255,255,0.14); border-color: rgba(214,235,253,0.28); }"
     },
     {
       targetZh: "顶栏与正文次级链接（Log in / Documentation）",
@@ -437,8 +573,7 @@ export const resendScrapedData: CatalogScrapedData = {
       hoverBorder: "#212629",
       hoverColor: "#FFFFFF",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".resend-link { color: #A1A4A5; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.resend-link:hover { color: #FFFFFF; }"
+      cssSnippet: ".resend-link { color: #A1A4A5; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.resend-link:hover { color: #FFFFFF; }"
     },
     {
       targetZh: "冰蓝微光描边暗黑卡片",
@@ -450,8 +585,7 @@ export const resendScrapedData: CatalogScrapedData = {
       hoverBorder: "#33414E",
       hoverColor: "#FFFFFF",
       transition: "200ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".resend-card { background: #080A0C; border: 1px solid rgba(214,235,253,0.12); transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1); }\n.resend-card:hover { border-color: rgba(214,235,253,0.24); }"
+      cssSnippet: ".resend-card { background: #080A0C; border: 1px solid rgba(214,235,253,0.12); transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1); }\n.resend-card:hover { border-color: rgba(214,235,253,0.24); }"
     }
   ]
 };

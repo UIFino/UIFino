@@ -22,8 +22,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "高度 84px，深墨青画布（#0D1318）内嵌通栏左右竖轨，左侧青绿 TURSO 标，右侧 Login 与 #4FF8D2 荧光青绿主胶囊。",
           noteEn: "84px header framed by vertical rail rules on #0D1318, pairing the #4FF8D2 TURSO mark, 7 nav items, Login, and mint pill CTA.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 1.02 },
-            mobile: { topPct: 0, heightPct: 0.66 }
+            desktop: {
+              topPct: 0,
+              heightPct: 2
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 4
+            }
           }
         },
         {
@@ -35,8 +41,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "左侧 60px Inter 800 极粗标题并用 #4FF8D2 高亮第二行，右侧直接展示 14 行 setup.ts 创建每用户数据库代码，下方紧接 8 家技术团队徽标。",
           noteEn: "60px 800-weight Inter headline with #4FF8D2 accent line opposite a live setup.ts snippet, grounded by an 8-logo trust strip.",
           bounds: {
-            desktop: { topPct: 1.02, heightPct: 11.86 },
-            mobile: { topPct: 0.66, heightPct: 13.34 }
+            desktop: {
+              topPct: 2,
+              heightPct: 10.98
+            },
+            mobile: {
+              topPct: 4,
+              heightPct: 10.91
+            }
           }
         },
         {
@@ -48,8 +60,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "以暗底细框（#283944）左右对照传统共享单库 T1–T9 与 Turso 每租户独立数据库集群架构，信息密度直观清晰。",
           noteEn: "Hairline-bordered dark schematic contrasting a single shared database (T1–T9) against Turso's isolated per-tenant fleet plane.",
           bounds: {
-            desktop: { topPct: 12.88, heightPct: 26 },
-            mobile: { topPct: 14, heightPct: 25 }
+            desktop: {
+              topPct: 12.98,
+              heightPct: 24.06
+            },
+            mobile: {
+              topPct: 14.91,
+              heightPct: 20.45
+            }
           }
         },
         {
@@ -61,8 +79,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "左侧阐述零延迟本地读写与端云同步，右侧放 CTO 证言卡片，下方三列展示 Engine Labs、Adaptive 与 Poke.com 真实百万库规模。",
           noteEn: "Explains local-first embedded replication beside a CTO testimonial card, followed by a 3-column production showcase.",
           bounds: {
-            desktop: { topPct: 38.88, heightPct: 32.12 },
-            mobile: { topPct: 39, heightPct: 31 }
+            desktop: {
+              topPct: 37.04,
+              heightPct: 29.73
+            },
+            mobile: {
+              topPct: 35.36,
+              heightPct: 25.36
+            }
           }
         },
         {
@@ -74,8 +98,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "在贯穿全页的左右细线轨道内收敛 SQLite 架构优势并引导免费启动云端实例。",
           noteEn: "Summarizes core SQLite edge properties inside the vertical rail frame before a centered #4FF8D2 launch CTA.",
           bounds: {
-            desktop: { topPct: 71, heightPct: 22.01 },
-            mobile: { topPct: 70, heightPct: 23.58 }
+            desktop: {
+              topPct: 66.77,
+              heightPct: 20.37
+            },
+            mobile: {
+              topPct: 60.72,
+              heightPct: 19.29
+            }
           }
         },
         {
@@ -87,8 +117,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "分组标题以 #4FF8D2 荧光青绿点亮（Turso Cloud / Turso Database / Company），底栏左侧品牌徽标与右侧 6 枚社区图标平衡收尾。",
           noteEn: "#4FF8D2 section headers organize Turso Cloud, Database, and Company links above a clean copyright and social icon bar.",
           bounds: {
-            desktop: { topPct: 93.01, heightPct: 6.99 },
-            mobile: { topPct: 93.58, heightPct: 6.42 }
+            desktop: {
+              topPct: 87.14,
+              heightPct: 12.86
+            },
+            mobile: {
+              topPct: 80.01,
+              heightPct: 19.99
+            }
           }
         }
       ]
@@ -111,8 +147,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "高度 84px，延续首页通栏竖轨与荧光青绿行动胶囊。",
           noteEn: "84px header keeping the vertical rail lines and #4FF8D2 primary pill.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 1.77 },
-            mobile: { topPct: 0, heightPct: 0.87 }
+            desktop: {
+              topPct: 0,
+              heightPct: 2.63
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 4
+            }
           }
         },
         {
@@ -124,8 +166,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "顶部大标题突出 every stage，下方月/年切换胶囊引导 Free、Developer、Scaler、Pro 与 Enterprise 五档青绿微描边套餐卡。",
           noteEn: "Bold centered hero with Monthly/Yearly toggle leading into 5 teal-hairline plan cards from Free ($0) to Enterprise.",
           bounds: {
-            desktop: { topPct: 1.77, heightPct: 44.23 },
-            mobile: { topPct: 0.87, heightPct: 48.13 }
+            desktop: {
+              topPct: 2.63,
+              heightPct: 41.34
+            },
+            mobile: {
+              topPct: 4,
+              heightPct: 40.34
+            }
           }
         },
         {
@@ -137,8 +185,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "透明拆分行读取、行写入、存储容量与数据库数量上限，底部附常见计费问答。",
           noteEn: "Transparently itemizes row reads, row writes, storage, and database limits alongside a concise billing FAQ.",
           bounds: {
-            desktop: { topPct: 46, heightPct: 41.88 },
-            mobile: { topPct: 49, heightPct: 42.54 }
+            desktop: {
+              topPct: 43.97,
+              heightPct: 39.15
+            },
+            mobile: {
+              topPct: 44.34,
+              heightPct: 35.66
+            }
           }
         },
         {
@@ -150,8 +204,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "保持全站一致的四列站点地图与版权栏。",
           noteEn: "Consistent 4-column Turso sitemap footer.",
           bounds: {
-            desktop: { topPct: 87.88, heightPct: 12.12 },
-            mobile: { topPct: 91.54, heightPct: 8.46 }
+            desktop: {
+              topPct: 83.12,
+              heightPct: 16.88
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -174,8 +234,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "高度 84px，深墨青顶栏统一承载工程博客入口。",
           noteEn: "84px slate-teal header anchoring engineering blog and release routes.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 1.72 },
-            mobile: { topPct: 0, heightPct: 0.78 }
+            desktop: {
+              topPct: 0,
+              heightPct: 2.63
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 4
+            }
           }
         },
         {
@@ -187,8 +253,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "聚合架构公告、边缘数据库基准评测与版本发布日志，采用统一深墨青细线卡片容器。",
           noteEn: "Engineering announcements, benchmarks, and release dispatches organized in dark slate hairline cards.",
           bounds: {
-            desktop: { topPct: 1.72, heightPct: 86.53 },
-            mobile: { topPct: 0.78, heightPct: 91.64 }
+            desktop: {
+              topPct: 2.63,
+              heightPct: 80.49
+            },
+            mobile: {
+              topPct: 4,
+              heightPct: 76
+            }
           }
         },
         {
@@ -200,8 +272,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "统一四列青绿分组页脚。",
           noteEn: "Standard 4-column directory footer.",
           bounds: {
-            desktop: { topPct: 88.25, heightPct: 11.75 },
-            mobile: { topPct: 92.42, heightPct: 7.58 }
+            desktop: {
+              topPct: 83.12,
+              heightPct: 16.88
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -224,8 +302,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "高度 84px，与主站保持完全一致的顶部轨道结构。",
           noteEn: "84px global navigation bar matching the main rail layout.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 2.17 },
-            mobile: { topPct: 0, heightPct: 1.05 }
+            desktop: {
+              topPct: 0,
+              heightPct: 2.63
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 4
+            }
           }
         },
         {
@@ -237,8 +321,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "呈现开源数据库团队背景、工程价值观与机构投资方墙，延续深墨青网格语言。",
           noteEn: "Presents the open-source database mission, core engineers, and investors inside the slate hairline grid.",
           bounds: {
-            desktop: { topPct: 2.17, heightPct: 82.99 },
-            mobile: { topPct: 1.05, heightPct: 88.75 }
+            desktop: {
+              topPct: 2.63,
+              heightPct: 80.49
+            },
+            mobile: {
+              topPct: 4,
+              heightPct: 76
+            }
           }
         },
         {
@@ -250,8 +340,14 @@ export const tursoScrapedData: CatalogScrapedData = {
           noteZh: "收口至标准四列目录页脚。",
           noteEn: "Closes with the standard 4-column footer.",
           bounds: {
-            desktop: { topPct: 85.16, heightPct: 14.84 },
-            mobile: { topPct: 89.8, heightPct: 10.2 }
+            desktop: {
+              topPct: 83.12,
+              heightPct: 16.88
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -326,14 +422,62 @@ export const tursoScrapedData: CatalogScrapedData = {
     }
   ],
   measuredColors: [
-    { roleZh: "深海墨青主画布", roleEn: "Deep Slate-Teal Canvas", cssVar: "--brand-canvas", hex: "#0D1318", share: "32.9%" },
-    { roleZh: "深炭区块底板", roleEn: "Dark Charcoal Band", cssVar: "--brand-surface", hex: "#0F1317", share: "27.2%" },
-    { roleZh: "卡片内层暗面", roleEn: "Inner Card Surface", cssVar: "--brand-elevated", hex: "#101317", share: "27.1%" },
-    { roleZh: "次级导航暗底", roleEn: "Secondary Slate Surface", cssVar: "--brand-slate", hex: "#152029", share: "11.0%" },
-    { roleZh: "标志性荧光青绿焦点色", roleEn: "Turso Electric Mint", cssVar: "--brand-accent", hex: "#4FF8D2", share: "0.8%" },
-    { roleZh: "高亮浅青交互色", roleEn: "Hover Light Mint", cssVar: "--brand-accent-hover", hex: "#7FFADE", share: "0.5%" },
-    { roleZh: "主标题纯白墨色", roleEn: "Primary White Ink", cssVar: "--brand-ink", hex: "#FFFFFF", share: "0.3%" },
-    { roleZh: "正文冷灰蓝墨色", roleEn: "Muted Cool Gray Ink", cssVar: "--brand-muted", hex: "#C5CACE", share: "0.2%" }
+    {
+      roleZh: "深海墨青主画布",
+      roleEn: "Deep Slate-Teal Canvas",
+      cssVar: "--brand-canvas",
+      hex: "#0D1318",
+      share: "32.9%"
+    },
+    {
+      roleZh: "深炭区块底板",
+      roleEn: "Dark Charcoal Band",
+      cssVar: "--brand-surface",
+      hex: "#0F1317",
+      share: "27.2%"
+    },
+    {
+      roleZh: "卡片内层暗面",
+      roleEn: "Inner Card Surface",
+      cssVar: "--brand-elevated",
+      hex: "#101317",
+      share: "27.1%"
+    },
+    {
+      roleZh: "次级导航暗底",
+      roleEn: "Secondary Slate Surface",
+      cssVar: "--brand-slate",
+      hex: "#152029",
+      share: "11.0%"
+    },
+    {
+      roleZh: "标志性荧光青绿焦点色",
+      roleEn: "Turso Electric Mint",
+      cssVar: "--brand-accent",
+      hex: "#4FF8D2",
+      share: "0.8%"
+    },
+    {
+      roleZh: "高亮浅青交互色",
+      roleEn: "Hover Light Mint",
+      cssVar: "--brand-accent-hover",
+      hex: "#7FFADE",
+      share: "0.5%"
+    },
+    {
+      roleZh: "主标题纯白墨色",
+      roleEn: "Primary White Ink",
+      cssVar: "--brand-ink",
+      hex: "#FFFFFF",
+      share: "0.3%"
+    },
+    {
+      roleZh: "正文冷灰蓝墨色",
+      roleEn: "Muted Cool Gray Ink",
+      cssVar: "--brand-muted",
+      hex: "#C5CACE",
+      share: "0.2%"
+    }
   ],
   measuredTypography: [
     {
@@ -344,8 +488,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       weight: "800",
       lineHeight: "60px (1.00)",
       tracking: "-1.5px (-0.025em)",
-      cssSnippet:
-        'font-family: "Inter", system-ui, sans-serif; font-size: 60px; font-weight: 800; line-height: 1.0; letter-spacing: -0.025em; color: #FFFFFF;'
+      cssSnippet: "font-family: \"Inter\", system-ui, sans-serif; font-size: 60px; font-weight: 800; line-height: 1.0; letter-spacing: -0.025em; color: #FFFFFF;"
     },
     {
       level: "H2 Section",
@@ -355,8 +498,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       weight: "700",
       lineHeight: "40px (1.11)",
       tracking: "-0.9px (-0.025em)",
-      cssSnippet:
-        'font-family: "Inter", system-ui, sans-serif; font-size: 36px; font-weight: 700; line-height: 1.11; letter-spacing: -0.025em; color: #FFFFFF;'
+      cssSnippet: "font-family: \"Inter\", system-ui, sans-serif; font-size: 36px; font-weight: 700; line-height: 1.11; letter-spacing: -0.025em; color: #FFFFFF;"
     },
     {
       level: "Body Copy",
@@ -366,8 +508,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "32px (1.78)",
       tracking: "normal",
-      cssSnippet:
-        'font-family: "Inter", system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1.78; color: #C5CACE;'
+      cssSnippet: "font-family: \"Inter\", system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1.78; color: #C5CACE;"
     },
     {
       level: "Code & Meta",
@@ -377,8 +518,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "24px (1.85)",
       tracking: "normal",
-      cssSnippet:
-        'font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; font-weight: 400; line-height: 1.85; color: #FFFFFF;'
+      cssSnippet: "font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 13px; font-weight: 400; line-height: 1.85; color: #FFFFFF;"
     }
   ],
   measuredGeometry: [
@@ -389,8 +529,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       border: "none",
       shadow: "none",
       extra: "height: 44px · padding: 0 24px · bg: #4FF8D2",
-      cssSnippet:
-        "height: 44px; padding: 0 24px; border-radius: 9999px; background: #4FF8D2; color: #0D1318; font-weight: 600;"
+      cssSnippet: "height: 44px; padding: 0 24px; border-radius: 9999px; background: #4FF8D2; color: #0D1318; font-weight: 600;"
     },
     {
       targetZh: "架构拓扑与代码框细线暗卡",
@@ -399,8 +538,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       border: "1px solid #283945",
       shadow: "none",
       extra: "bg: #101317 · rail: 1px solid rgba(40,57,68,0.6)",
-      cssSnippet:
-        "border-radius: 12px; background: #101317; border: 1px solid #283945;"
+      cssSnippet: "border-radius: 12px; background: #101317; border: 1px solid #283945;"
     },
     {
       targetZh: "深墨青通栏顶栏",
@@ -409,8 +547,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       border: "1px solid rgba(40,57,68,0.6)",
       shadow: "none",
       extra: "height: 84px · container: 1280px",
-      cssSnippet:
-        "height: 84px; background: #0D1318; border-bottom: 1px solid rgba(40,57,68,0.6);"
+      cssSnippet: "height: 84px; background: #0D1318; border-bottom: 1px solid rgba(40,57,68,0.6);"
     }
   ],
   hoverDiffs: [
@@ -424,8 +561,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       hoverBorder: "#7FFADE",
       hoverColor: "#0D1318",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".turso-btn-primary { background: #4FF8D2; color: #0D1318; border-radius: 9999px; transition: background-color 150ms ease; }\n.turso-btn-primary:hover { background: #7FFADE; }"
+      cssSnippet: ".turso-btn-primary { background: #4FF8D2; color: #0D1318; border-radius: 9999px; transition: background-color 150ms ease; }\n.turso-btn-primary:hover { background: #7FFADE; }"
     },
     {
       targetZh: "顶栏与导航文字入口（Login / Product）",
@@ -437,8 +573,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       hoverBorder: "#3A4E5C",
       hoverColor: "#4FF8D2",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".turso-nav-link { color: #C5CACE; transition: color 150ms ease; }\n.turso-nav-link:hover { color: #4FF8D2; }"
+      cssSnippet: ".turso-nav-link { color: #C5CACE; transition: color 150ms ease; }\n.turso-nav-link:hover { color: #4FF8D2; }"
     },
     {
       targetZh: "案例与套餐细框卡片",
@@ -450,8 +585,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       hoverBorder: "#4FF8D2",
       hoverColor: "#FFFFFF",
       transition: "200ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".turso-card { background: #101317; border: 1px solid #283945; border-radius: 12px; transition: border-color 200ms ease, background-color 200ms ease; }\n.turso-card:hover { background: #152029; border-color: rgba(79,248,210,0.7); }"
+      cssSnippet: ".turso-card { background: #101317; border: 1px solid #283945; border-radius: 12px; transition: border-color 200ms ease, background-color 200ms ease; }\n.turso-card:hover { background: #152029; border-color: rgba(79,248,210,0.7); }"
     }
   ]
 };

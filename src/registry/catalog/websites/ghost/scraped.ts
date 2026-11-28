@@ -24,11 +24,11 @@ export const ghostScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 10.44
+              heightPct: 2.76
             },
             mobile: {
               topPct: 0,
-              heightPct: 8.53
+              heightPct: 13.33
             }
           }
         },
@@ -42,12 +42,12 @@ export const ghostScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 10.44,
-              heightPct: 21.49
+              topPct: 2.76,
+              heightPct: 25.69
             },
             mobile: {
-              topPct: 8.53,
-              heightPct: 21.95
+              topPct: 13.33,
+              heightPct: 21.05
             }
           }
         },
@@ -61,12 +61,12 @@ export const ghostScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 31.93,
-              heightPct: 25.08
+              topPct: 28.45,
+              heightPct: 29.98
             },
             mobile: {
-              topPct: 30.48,
-              heightPct: 25.61
+              topPct: 34.38,
+              heightPct: 24.56
             }
           }
         },
@@ -80,12 +80,12 @@ export const ghostScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 57.01,
-              heightPct: 21.49
+              topPct: 58.43,
+              heightPct: 25.69
             },
             mobile: {
-              topPct: 56.09,
-              heightPct: 21.95
+              topPct: 58.94,
+              heightPct: 21.05
             }
           }
         },
@@ -99,12 +99,12 @@ export const ghostScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 78.5,
-              heightPct: 21.5
+              topPct: 84.12,
+              heightPct: 15.88
             },
             mobile: {
-              topPct: 78.04,
-              heightPct: 21.96
+              topPct: 79.99,
+              heightPct: 20.01
             }
           }
         }
@@ -130,11 +130,11 @@ export const ghostScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.56
+              heightPct: 3.76
             },
             mobile: {
               topPct: 0,
-              heightPct: 8.53
+              heightPct: 13.33
             }
           }
         },
@@ -148,12 +148,12 @@ export const ghostScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
           bounds: {
             desktop: {
-              topPct: 1.56,
-              heightPct: 84.66
+              topPct: 3.76,
+              heightPct: 76.24
             },
             mobile: {
-              topPct: 8.53,
-              heightPct: 78.66
+              topPct: 13.33,
+              heightPct: 66.67
             }
           }
         },
@@ -167,12 +167,12 @@ export const ghostScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.22,
-              heightPct: 13.78
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 87.19,
-              heightPct: 12.81
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -198,11 +198,11 @@ export const ghostScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 4.35
+              heightPct: 3.32
             },
             mobile: {
               topPct: 0,
-              heightPct: 1.49
+              heightPct: 13.33
             }
           }
         },
@@ -216,12 +216,12 @@ export const ghostScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /changelog.",
           bounds: {
             desktop: {
-              topPct: 4.35,
-              heightPct: 82.26
+              topPct: 3.32,
+              heightPct: 77.62
             },
             mobile: {
-              topPct: 1.49,
-              heightPct: 84.72
+              topPct: 13.33,
+              heightPct: 66.67
             }
           }
         },
@@ -235,12 +235,12 @@ export const ghostScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.61,
-              heightPct: 13.39
+              topPct: 80.94,
+              heightPct: 19.06
             },
             mobile: {
-              topPct: 86.21,
-              heightPct: 13.79
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -266,11 +266,11 @@ export const ghostScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.05
+              heightPct: 3.76
             },
             mobile: {
               topPct: 0,
-              heightPct: 8.53
+              heightPct: 3.47
             }
           }
         },
@@ -284,12 +284,12 @@ export const ghostScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /creators.",
           bounds: {
             desktop: {
-              topPct: 1.05,
-              heightPct: 85.1
+              topPct: 3.76,
+              heightPct: 76.24
             },
             mobile: {
-              topPct: 8.53,
-              heightPct: 78.66
+              topPct: 3.47,
+              heightPct: 77.03
             }
           }
         },
@@ -303,12 +303,12 @@ export const ghostScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.15,
-              heightPct: 13.85
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 87.19,
-              heightPct: 12.81
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }

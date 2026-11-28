@@ -24,11 +24,11 @@ export const mercuryScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 8
+              heightPct: 2.12
             },
             mobile: {
               topPct: 0,
-              heightPct: 8.53
+              heightPct: 3.47
             }
           }
         },
@@ -42,12 +42,12 @@ export const mercuryScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 8,
-              heightPct: 22.08
+              topPct: 2.12,
+              heightPct: 25.89
             },
             mobile: {
-              topPct: 8.53,
-              heightPct: 21.95
+              topPct: 3.47,
+              heightPct: 24.32
             }
           }
         },
@@ -61,12 +61,12 @@ export const mercuryScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 30.08,
-              heightPct: 25.76
+              topPct: 28.01,
+              heightPct: 30.21
             },
             mobile: {
-              topPct: 30.48,
-              heightPct: 25.61
+              topPct: 27.79,
+              heightPct: 28.38
             }
           }
         },
@@ -80,12 +80,12 @@ export const mercuryScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 55.84,
-              heightPct: 22.08
+              topPct: 58.22,
+              heightPct: 25.89
             },
             mobile: {
-              topPct: 56.09,
-              heightPct: 21.95
+              topPct: 56.17,
+              heightPct: 24.32
             }
           }
         },
@@ -99,12 +99,12 @@ export const mercuryScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 77.92,
-              heightPct: 22.08
+              topPct: 84.11,
+              heightPct: 15.89
             },
             mobile: {
-              topPct: 78.04,
-              heightPct: 21.96
+              topPct: 80.49,
+              heightPct: 19.51
             }
           }
         }
@@ -130,11 +130,11 @@ export const mercuryScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.01
+              heightPct: 2.88
             },
             mobile: {
               topPct: 0,
-              heightPct: 8.53
+              heightPct: 3.47
             }
           }
         },
@@ -148,12 +148,12 @@ export const mercuryScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
           bounds: {
             desktop: {
-              topPct: 1.01,
-              heightPct: 85.13
+              topPct: 2.88,
+              heightPct: 77.12
             },
             mobile: {
-              topPct: 8.53,
-              heightPct: 78.66
+              topPct: 3.47,
+              heightPct: 77.03
             }
           }
         },
@@ -167,12 +167,12 @@ export const mercuryScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.14,
-              heightPct: 13.86
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 87.19,
-              heightPct: 12.81
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -198,11 +198,11 @@ export const mercuryScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.79
+              heightPct: 2.88
             },
             mobile: {
               topPct: 0,
-              heightPct: 8.53
+              heightPct: 3.47
             }
           }
         },
@@ -216,12 +216,12 @@ export const mercuryScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /releases.",
           bounds: {
             desktop: {
-              topPct: 0.79,
-              heightPct: 85.32
+              topPct: 2.88,
+              heightPct: 77.12
             },
             mobile: {
-              topPct: 8.53,
-              heightPct: 78.66
+              topPct: 3.47,
+              heightPct: 77.03
             }
           }
         },
@@ -235,12 +235,12 @@ export const mercuryScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.11,
-              heightPct: 13.89
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 87.19,
-              heightPct: 12.81
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -266,11 +266,11 @@ export const mercuryScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 8
+              heightPct: 2.88
             },
             mobile: {
               topPct: 0,
-              heightPct: 8.53
+              heightPct: 3.47
             }
           }
         },
@@ -284,12 +284,12 @@ export const mercuryScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /personal-banking.",
           bounds: {
             desktop: {
-              topPct: 8,
-              heightPct: 79.12
+              topPct: 2.88,
+              heightPct: 77.12
             },
             mobile: {
-              topPct: 8.53,
-              heightPct: 78.66
+              topPct: 3.47,
+              heightPct: 77.03
             }
           }
         },
@@ -303,12 +303,12 @@ export const mercuryScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 87.12,
-              heightPct: 12.88
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 87.19,
-              heightPct: 12.81
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }

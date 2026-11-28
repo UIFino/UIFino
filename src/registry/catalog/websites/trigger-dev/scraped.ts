@@ -22,8 +22,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "高度 60px，深炭灰底板（#121317）配 1px #1C1E21 底边、GitHub 16.8k 星标计数与 4px 锐角 #A8FF53 柠檬绿主按钮。",
           noteEn: "60px #121317 header with 1px #1C1E21 divider, 16.8k GitHub star badge, and crisp 4px #A8FF53 Get started button.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 0.48 },
-            mobile: { topPct: 0, heightPct: 0.36 }
+            desktop: {
+              topPct: 0,
+              heightPct: 1.43
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 3.46
+            }
           }
         },
         {
@@ -35,8 +41,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "顶部斜视角任务耗时瀑布流衬托 60px Satoshi-Variable 居中大标题与亮绿/描边双钮，下方 8 组场景标签实时切换 TypeScript 代理代码。",
           noteEn: "Tilted execution waterfall backdrop behind a 60px Satoshi headline and lime CTA, leading into an 8-tab interactive TypeScript workflow panel.",
           bounds: {
-            desktop: { topPct: 0.48, heightPct: 16.95 },
-            mobile: { topPct: 0.36, heightPct: 14.78 }
+            desktop: {
+              topPct: 1.43,
+              heightPct: 15.22
+            },
+            mobile: {
+              topPct: 3.46,
+              heightPct: 12.09
+            }
           }
         },
         {
@@ -48,8 +60,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "通过绿/紫/品红三色语义节点卡片清晰图解 Autonomous Agent、Prompt Chaining 与 Routing 编排范式，衔接弹性扩容说明。",
           noteEn: "Color-coded node diagrams (lime, indigo, magenta) break down autonomous agent loops, chaining, and routing alongside elastic scaling.",
           bounds: {
-            desktop: { topPct: 17.43, heightPct: 20.5 },
-            mobile: { topPct: 15.14, heightPct: 13.07 }
+            desktop: {
+              topPct: 16.65,
+              heightPct: 18.41
+            },
+            mobile: {
+              topPct: 15.55,
+              heightPct: 10.69
+            }
           }
         },
         {
@@ -61,8 +79,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "覆盖日志排障、前端状态订阅、LLM 流式推送与 Python/Prisma/FFmpeg/Puppeteer 3×3 细线扩展矩阵。",
           noteEn: "Covers rapid trace debugging, frontend realtime hooks, LLM streaming, and a crisp 3x3 grid of Python, Prisma, FFmpeg, and Puppeteer extensions.",
           bounds: {
-            desktop: { topPct: 37.93, heightPct: 27.63 },
-            mobile: { topPct: 28.21, heightPct: 38.14 }
+            desktop: {
+              topPct: 35.06,
+              heightPct: 24.81
+            },
+            mobile: {
+              topPct: 26.24,
+              heightPct: 31.21
+            }
           }
         },
         {
@@ -74,8 +98,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "强调默认重试可靠性、技术栈兼容性、Apache 2.0 开源社区数据、更新摘要与即刻部署收尾横幅。",
           noteEn: "Highlights built-in reliability, stack integrations, Apache 2.0 open-source community proof, changelog digest, and final deploy CTA.",
           bounds: {
-            desktop: { topPct: 65.56, heightPct: 30.36 },
-            mobile: { topPct: 66.35, heightPct: 27.55 }
+            desktop: {
+              topPct: 59.87,
+              heightPct: 27.26
+            },
+            mobile: {
+              topPct: 57.45,
+              heightPct: 22.54
+            }
           }
         },
         {
@@ -87,8 +117,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "以 1px #1C1E21 细线划分品牌区与 Docs / Developers / Product / Company 四列，每条链接前均配 14px 线性微图标。",
           noteEn: "Hairline-framed footer pairing brand mark & social buttons left with 4 icon-prefixed directory columns right.",
           bounds: {
-            desktop: { topPct: 95.92, heightPct: 4.08 },
-            mobile: { topPct: 93.9, heightPct: 6.1 }
+            desktop: {
+              topPct: 87.13,
+              heightPct: 12.87
+            },
+            mobile: {
+              topPct: 79.99,
+              heightPct: 20.01
+            }
           }
         }
       ]
@@ -111,8 +147,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "高度 60px，与首页保持完全一致的炭黑导航栏。",
           noteEn: "60px charcoal navigation bar shared with the homepage.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 1.28 },
-            mobile: { topPct: 0, heightPct: 0.66 }
+            desktop: {
+              topPct: 0,
+              heightPct: 1.88
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 3.46
+            }
           }
         },
         {
@@ -124,8 +166,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "Free / Hobby ($10) / Pro ($50) / Enterprise 四列无多余圆角，Hobby 列独享 1px #A8FF53 全框高亮与亮绿按钮。",
           noteEn: "4 sharp dark columns highlighting Hobby ($10/mo) with a full 1px #A8FF53 frame and matching lime CTA button.",
           bounds: {
-            desktop: { topPct: 1.28, heightPct: 22.78 },
-            mobile: { topPct: 0.66, heightPct: 31.32 }
+            desktop: {
+              topPct: 1.88,
+              heightPct: 21.06
+            },
+            mobile: {
+              topPct: 3.46,
+              heightPct: 27.17
+            }
           }
         },
         {
@@ -137,8 +185,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "按 vCPU/内存规格透明拆解秒级算力费率与任务运行单价，衔接完整折叠 FAQ 与企业转化横幅。",
           noteEn: "Breaks down per-second compute machine tiers and run pricing before a thorough FAQ and scale CTA.",
           bounds: {
-            desktop: { topPct: 24.06, heightPct: 65.08 },
-            mobile: { topPct: 31.98, heightPct: 56.9 }
+            desktop: {
+              topPct: 22.94,
+              heightPct: 60.18
+            },
+            mobile: {
+              topPct: 30.63,
+              heightPct: 49.37
+            }
           }
         },
         {
@@ -150,8 +204,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "统一炭黑细线页脚与版权底栏。",
           noteEn: "Standard hairline-bordered Trigger.dev footer.",
           bounds: {
-            desktop: { topPct: 89.14, heightPct: 10.86 },
-            mobile: { topPct: 88.88, heightPct: 11.12 }
+            desktop: {
+              topPct: 83.12,
+              heightPct: 16.88
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -174,8 +234,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "高度 60px，保持全站统一炭黑顶栏。",
           noteEn: "60px charcoal header shared across all product pages.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 0.87 },
-            mobile: { topPct: 0, heightPct: 0.77 }
+            desktop: {
+              topPct: 0,
+              heightPct: 1.88
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 3.46
+            }
           }
         },
         {
@@ -187,8 +253,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "按版本与日期沉淀任务引擎、AI 监控与运行时能力升级，保持高可读等宽标签与截图展示。",
           noteEn: "Chronological product changelog detailing task engine, AI observability, and runtime releases.",
           bounds: {
-            desktop: { topPct: 0.87, heightPct: 91.79 },
-            mobile: { topPct: 0.77, heightPct: 86.13 }
+            desktop: {
+              topPct: 1.88,
+              heightPct: 81.24
+            },
+            mobile: {
+              topPct: 3.46,
+              heightPct: 76.54
+            }
           }
         },
         {
@@ -200,8 +272,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "收口至标准五列炭黑页脚。",
           noteEn: "Standard 5-column hairline footer.",
           bounds: {
-            desktop: { topPct: 92.66, heightPct: 7.34 },
-            mobile: { topPct: 86.9, heightPct: 13.1 }
+            desktop: {
+              topPct: 83.12,
+              heightPct: 16.88
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -224,8 +302,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "高度 60px，清晰连接产品、日志、博客、文档与定价。",
           noteEn: "60px top bar linking Product, Changelog, Blog, Docs, and Pricing.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 0.93 },
-            mobile: { topPct: 0, heightPct: 0.5 }
+            desktop: {
+              topPct: 0,
+              heightPct: 1.88
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 3.46
+            }
           }
         },
         {
@@ -237,8 +321,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "深入拆解任务队列、自动重试、检查点恢复与可观测面板，延续全站高对比炭黑与柠檬绿体系。",
           noteEn: "Deep dive into durable queues, retries, checkpointing, and observability panels in the charcoal-and-lime grid.",
           bounds: {
-            desktop: { topPct: 0.93, heightPct: 91.19 },
-            mobile: { topPct: 0.5, heightPct: 91.09 }
+            desktop: {
+              topPct: 1.88,
+              heightPct: 81.24
+            },
+            mobile: {
+              topPct: 3.46,
+              heightPct: 76.54
+            }
           }
         },
         {
@@ -250,8 +340,14 @@ export const triggerDevScrapedData: CatalogScrapedData = {
           noteZh: "统一五列微图标页脚。",
           noteEn: "Consistent 5-column directory footer.",
           bounds: {
-            desktop: { topPct: 92.12, heightPct: 7.88 },
-            mobile: { topPct: 91.59, heightPct: 8.41 }
+            desktop: {
+              topPct: 83.12,
+              heightPct: 16.88
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -326,14 +422,62 @@ export const triggerDevScrapedData: CatalogScrapedData = {
     }
   ],
   measuredColors: [
-    { roleZh: "深炭黑主画布", roleEn: "Deep Charcoal Canvas", cssVar: "--brand-canvas", hex: "#121317", share: "70.4%" },
-    { roleZh: "面板表层暗灰", roleEn: "Panel Dark Surface", cssVar: "--brand-surface", hex: "#15171A", share: "11.1%" },
-    { roleZh: "卡片抬升暗面", roleEn: "Elevated Card Surface", cssVar: "--brand-elevated", hex: "#1A1C20", share: "9.3%" },
-    { roleZh: "交互标签底色", roleEn: "Interactive Tab Surface", cssVar: "--brand-tab", hex: "#212327", share: "6.4%" },
-    { roleZh: "标志性柠檬绿主焦点", roleEn: "Acid Lime Primary Accent", cssVar: "--brand-accent", hex: "#A8FF53", share: "0.8%" },
-    { roleZh: "代码高亮靛紫色", roleEn: "Code Syntax Indigo", cssVar: "--brand-indigo", hex: "#9C9AF2", share: "0.8%" },
-    { roleZh: "主标题亮灰白墨色", roleEn: "Primary Crisp White Ink", cssVar: "--brand-ink", hex: "#E8E9EC", share: "0.7%" },
-    { roleZh: "次级正文与细边框", roleEn: "Muted Copy & Hairline", cssVar: "--brand-muted", hex: "#878C99", share: "0.5%" }
+    {
+      roleZh: "深炭黑主画布",
+      roleEn: "Deep Charcoal Canvas",
+      cssVar: "--brand-canvas",
+      hex: "#121317",
+      share: "70.4%"
+    },
+    {
+      roleZh: "面板表层暗灰",
+      roleEn: "Panel Dark Surface",
+      cssVar: "--brand-surface",
+      hex: "#15171A",
+      share: "11.1%"
+    },
+    {
+      roleZh: "卡片抬升暗面",
+      roleEn: "Elevated Card Surface",
+      cssVar: "--brand-elevated",
+      hex: "#1A1C20",
+      share: "9.3%"
+    },
+    {
+      roleZh: "交互标签底色",
+      roleEn: "Interactive Tab Surface",
+      cssVar: "--brand-tab",
+      hex: "#212327",
+      share: "6.4%"
+    },
+    {
+      roleZh: "标志性柠檬绿主焦点",
+      roleEn: "Acid Lime Primary Accent",
+      cssVar: "--brand-accent",
+      hex: "#A8FF53",
+      share: "0.8%"
+    },
+    {
+      roleZh: "代码高亮靛紫色",
+      roleEn: "Code Syntax Indigo",
+      cssVar: "--brand-indigo",
+      hex: "#9C9AF2",
+      share: "0.8%"
+    },
+    {
+      roleZh: "主标题亮灰白墨色",
+      roleEn: "Primary Crisp White Ink",
+      cssVar: "--brand-ink",
+      hex: "#E8E9EC",
+      share: "0.7%"
+    },
+    {
+      roleZh: "次级正文与细边框",
+      roleEn: "Muted Copy & Hairline",
+      cssVar: "--brand-muted",
+      hex: "#878C99",
+      share: "0.5%"
+    }
   ],
   measuredTypography: [
     {
@@ -344,8 +488,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       weight: "600",
       lineHeight: "60px (1.00)",
       tracking: "-0.02em",
-      cssSnippet:
-        'font-family: "Satoshi-Variable", "Plus Jakarta Sans", sans-serif; font-size: 60px; font-weight: 600; line-height: 1.0; letter-spacing: -0.02em; color: #E8E9EC;'
+      cssSnippet: "font-family: \"Satoshi-Variable\", \"Plus Jakarta Sans\", sans-serif; font-size: 60px; font-weight: 600; line-height: 1.0; letter-spacing: -0.02em; color: #E8E9EC;"
     },
     {
       level: "H2 Section",
@@ -355,8 +498,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       weight: "600",
       lineHeight: "36px (1.20)",
       tracking: "-0.015em",
-      cssSnippet:
-        'font-family: "Satoshi-Variable", "Plus Jakarta Sans", sans-serif; font-size: 30px; font-weight: 600; line-height: 1.2; color: #D7D9DD;'
+      cssSnippet: "font-family: \"Satoshi-Variable\", \"Plus Jakarta Sans\", sans-serif; font-size: 30px; font-weight: 600; line-height: 1.2; color: #D7D9DD;"
     },
     {
       level: "Body Copy",
@@ -366,8 +508,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "28px (1.56)",
       tracking: "normal",
-      cssSnippet:
-        'font-family: "Geist", system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1.56; color: #B5B8C0;'
+      cssSnippet: "font-family: \"Geist\", system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1.56; color: #B5B8C0;"
     },
     {
       level: "Code & Meta",
@@ -377,8 +518,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "20px (1.43)",
       tracking: "normal",
-      cssSnippet:
-        'font-family: "Geist Mono", ui-monospace, monospace; font-size: 14px; font-weight: 400; line-height: 1.43; color: #9C9AF2;'
+      cssSnippet: "font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 14px; font-weight: 400; line-height: 1.43; color: #9C9AF2;"
     }
   ],
   measuredGeometry: [
@@ -389,8 +529,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       border: "1px solid #A8FF53",
       shadow: "none",
       extra: "height: 40px · padding: 0 16px · bg: #A8FF53 · ink: #121317",
-      cssSnippet:
-        "height: 40px; padding: 0 16px; border-radius: 4px; background: #A8FF53; color: #121317; font-weight: 600;"
+      cssSnippet: "height: 40px; padding: 0 16px; border-radius: 4px; background: #A8FF53; color: #121317; font-weight: 600;"
     },
     {
       targetZh: "场景切换微图标标签按钮（AI agents）",
@@ -399,8 +538,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       border: "1px solid #1C1E21",
       shadow: "0 1px 2px rgba(0,0,0,0.05)",
       extra: "height: 40px · padding: 0 12px · bg: #212327",
-      cssSnippet:
-        "height: 40px; padding: 0 12px; border-radius: 4px; background: #212327; color: #D7D9DD; border: 1px solid #1C1E21;"
+      cssSnippet: "height: 40px; padding: 0 12px; border-radius: 4px; background: #212327; color: #D7D9DD; border: 1px solid #1C1E21;"
     },
     {
       targetZh: "炭黑通栏顶栏与零间隙细线格",
@@ -409,8 +547,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       border: "1px solid #1C1E21",
       shadow: "none",
       extra: "header: 60px · container: 1224px",
-      cssSnippet:
-        "height: 60px; background: #121317; border-bottom: 1px solid #1C1E21;"
+      cssSnippet: "height: 60px; background: #121317; border-bottom: 1px solid #1C1E21;"
     }
   ],
   hoverDiffs: [
@@ -424,8 +561,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       hoverBorder: "#1C1E21",
       hoverColor: "#A8FF53",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".trigger-nav-link { color: #D7D9DD; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.trigger-nav-link:hover { color: #A8FF53; }"
+      cssSnippet: ".trigger-nav-link { color: #D7D9DD; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.trigger-nav-link:hover { color: #A8FF53; }"
     },
     {
       targetZh: "品牌徽标悬停靛紫变色",
@@ -437,8 +573,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       hoverBorder: "#1C1E21",
       hoverColor: "#826DFF",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".trigger-logo { color: #D7D9DD; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.trigger-logo:hover { color: #826DFF; }"
+      cssSnippet: ".trigger-logo { color: #D7D9DD; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.trigger-logo:hover { color: #826DFF; }"
     },
     {
       targetZh: "锐角次级暗按钮（Copy setup prompt / Tabs）",
@@ -450,8 +585,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       hoverBorder: "#3B3E45",
       hoverColor: "#E8E9EC",
       transition: "200ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".trigger-btn-secondary { background: #1A1C20; border: 1px solid #1C1E21; color: #D7D9DD; border-radius: 4px; transition: all 200ms ease; }\n.trigger-btn-secondary:hover { background: #212327; border-color: #3B3E45; color: #E8E9EC; }"
+      cssSnippet: ".trigger-btn-secondary { background: #1A1C20; border: 1px solid #1C1E21; color: #D7D9DD; border-radius: 4px; transition: all 200ms ease; }\n.trigger-btn-secondary:hover { background: #212327; border-color: #3B3E45; color: #E8E9EC; }"
     }
   ]
 };

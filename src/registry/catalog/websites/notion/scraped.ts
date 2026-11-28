@@ -24,11 +24,11 @@ export const notionScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.34
+              heightPct: 1.88
             },
             mobile: {
               topPct: 0,
-              heightPct: 1.41
+              heightPct: 12.36
             }
           }
         },
@@ -42,12 +42,12 @@ export const notionScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 1.34,
-              heightPct: 23.68
+              topPct: 1.88,
+              heightPct: 25.97
             },
             mobile: {
-              topPct: 1.41,
-              heightPct: 23.66
+              topPct: 12.36,
+              heightPct: 21.36
             }
           }
         },
@@ -61,12 +61,12 @@ export const notionScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 25.02,
-              heightPct: 27.62
+              topPct: 27.85,
+              heightPct: 30.29
             },
             mobile: {
-              topPct: 25.07,
-              heightPct: 27.61
+              topPct: 33.72,
+              heightPct: 24.92
             }
           }
         },
@@ -80,12 +80,12 @@ export const notionScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 52.64,
-              heightPct: 23.68
+              topPct: 58.14,
+              heightPct: 25.97
             },
             mobile: {
-              topPct: 52.68,
-              heightPct: 23.66
+              topPct: 58.64,
+              heightPct: 21.36
             }
           }
         },
@@ -99,12 +99,12 @@ export const notionScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 76.32,
-              heightPct: 23.68
+              topPct: 84.11,
+              heightPct: 15.89
             },
             mobile: {
-              topPct: 76.34,
-              heightPct: 23.66
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -130,11 +130,11 @@ export const notionScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.85
+              heightPct: 2.56
             },
             mobile: {
               topPct: 0,
-              heightPct: 1.06
+              heightPct: 12.36
             }
           }
         },
@@ -148,12 +148,12 @@ export const notionScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
           bounds: {
             desktop: {
-              topPct: 0.85,
-              heightPct: 85.27
+              topPct: 2.56,
+              heightPct: 77.44
             },
             mobile: {
-              topPct: 1.06,
-              heightPct: 85.09
+              topPct: 12.36,
+              heightPct: 67.64
             }
           }
         },
@@ -167,12 +167,12 @@ export const notionScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.12,
-              heightPct: 13.88
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.15,
-              heightPct: 13.85
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -198,11 +198,11 @@ export const notionScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 7.11
+              heightPct: 2.56
             },
             mobile: {
               topPct: 0,
-              heightPct: 7.58
+              heightPct: 3.21
             }
           }
         },
@@ -216,12 +216,12 @@ export const notionScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /releases.",
           bounds: {
             desktop: {
-              topPct: 7.11,
-              heightPct: 79.89
+              topPct: 2.56,
+              heightPct: 77.44
             },
             mobile: {
-              topPct: 7.58,
-              heightPct: 79.48
+              topPct: 3.21,
+              heightPct: 77.29
             }
           }
         },
@@ -235,12 +235,12 @@ export const notionScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 87,
-              heightPct: 13
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 87.06,
-              heightPct: 12.94
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -266,11 +266,11 @@ export const notionScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.65
+              heightPct: 2.56
             },
             mobile: {
               topPct: 0,
-              heightPct: 0.95
+              heightPct: 3.21
             }
           }
         },
@@ -284,12 +284,12 @@ export const notionScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /customers.",
           bounds: {
             desktop: {
-              topPct: 1.65,
-              heightPct: 84.58
+              topPct: 2.56,
+              heightPct: 77.44
             },
             mobile: {
-              topPct: 0.95,
-              heightPct: 85.18
+              topPct: 3.21,
+              heightPct: 77.29
             }
           }
         },
@@ -303,12 +303,12 @@ export const notionScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.23,
-              heightPct: 13.77
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.13,
-              heightPct: 13.87
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }

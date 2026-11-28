@@ -19,16 +19,16 @@ export const dubScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "左品牌标中导航右行动钮",
           layoutEn: "3-Zone Header",
-          noteZh: "实测高度 64px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 64px top navigation bar with brand mark, primary links, and CTA.",
+          noteZh: "实测高度 68px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
+          noteEn: "Measured 68px top navigation bar with brand mark, primary links, and CTA.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 7.11
+              heightPct: 2
             },
             mobile: {
               topPct: 0,
-              heightPct: 7.58
+              heightPct: 3.39
             }
           }
         },
@@ -42,12 +42,12 @@ export const dubScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 7.11,
-              heightPct: 22.29
+              topPct: 2,
+              heightPct: 25.93
             },
             mobile: {
-              topPct: 7.58,
-              heightPct: 22.18
+              topPct: 3.39,
+              heightPct: 24.35
             }
           }
         },
@@ -61,12 +61,12 @@ export const dubScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 29.4,
-              heightPct: 26.01
+              topPct: 27.93,
+              heightPct: 30.26
             },
             mobile: {
-              topPct: 29.76,
-              heightPct: 25.88
+              topPct: 27.74,
+              heightPct: 28.41
             }
           }
         },
@@ -80,12 +80,12 @@ export const dubScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 55.41,
-              heightPct: 22.29
+              topPct: 58.19,
+              heightPct: 25.93
             },
             mobile: {
-              topPct: 55.64,
-              heightPct: 22.18
+              topPct: 56.15,
+              heightPct: 24.35
             }
           }
         },
@@ -99,12 +99,12 @@ export const dubScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 77.7,
-              heightPct: 22.3
+              topPct: 84.12,
+              heightPct: 15.88
             },
             mobile: {
-              topPct: 77.82,
-              heightPct: 22.18
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -125,16 +125,16 @@ export const dubScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 64px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 64px global header consistent across subpages.",
+          noteZh: "实测高度 68px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 68px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.04
+              heightPct: 2.72
             },
             mobile: {
               topPct: 0,
-              heightPct: 0.94
+              heightPct: 3.39
             }
           }
         },
@@ -148,12 +148,12 @@ export const dubScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
           bounds: {
             desktop: {
-              topPct: 1.04,
-              heightPct: 85.11
+              topPct: 2.72,
+              heightPct: 77.28
             },
             mobile: {
-              topPct: 0.94,
-              heightPct: 85.19
+              topPct: 3.39,
+              heightPct: 77.11
             }
           }
         },
@@ -167,12 +167,12 @@ export const dubScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.15,
-              heightPct: 13.85
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.13,
-              heightPct: 13.87
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -193,16 +193,16 @@ export const dubScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 64px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 64px global header consistent across subpages.",
+          noteZh: "实测高度 68px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 68px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.64
+              heightPct: 2.72
             },
             mobile: {
               topPct: 0,
-              heightPct: 7.58
+              heightPct: 5.69
             }
           }
         },
@@ -216,12 +216,12 @@ export const dubScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /changelog.",
           bounds: {
             desktop: {
-              topPct: 0.64,
-              heightPct: 85.45
+              topPct: 2.72,
+              heightPct: 77.28
             },
             mobile: {
-              topPct: 7.58,
-              heightPct: 79.48
+              topPct: 5.69,
+              heightPct: 74.31
             }
           }
         },
@@ -235,12 +235,12 @@ export const dubScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.09,
-              heightPct: 13.91
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 87.06,
-              heightPct: 12.94
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -261,16 +261,16 @@ export const dubScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 64px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 64px global header consistent across subpages.",
+          noteZh: "实测高度 68px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 68px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.97
+              heightPct: 2.72
             },
             mobile: {
               topPct: 0,
-              heightPct: 1.3
+              heightPct: 3.39
             }
           }
         },
@@ -284,12 +284,12 @@ export const dubScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /docs.",
           bounds: {
             desktop: {
-              topPct: 1.97,
-              heightPct: 84.31
+              topPct: 2.72,
+              heightPct: 77.28
             },
             mobile: {
-              topPct: 1.3,
-              heightPct: 84.88
+              topPct: 3.39,
+              heightPct: 77.11
             }
           }
         },
@@ -303,12 +303,12 @@ export const dubScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.28,
-              heightPct: 13.72
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.18,
-              heightPct: 13.82
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -320,7 +320,7 @@ export const dubScrapedData: CatalogScrapedData = {
       id: "dub-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 64px (y: 0px)",
+      bbox: "1440 × 68px (y: 0px)",
       img: "/catalog/dub/sections/01-header.jpg",
       nameZh: "通栏顶栏导航",
       nameEn: "Top Navigation Header",

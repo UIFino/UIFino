@@ -19,11 +19,17 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           nameEn: "Yellow Announcement Strip & Sharp Navbar",
           layoutZh: "双层通栏锐角顶栏",
           layoutEn: "2-Tier Sharp Header",
-          noteZh: "组合高度 104px，顶部 #FBCA00 亮黄条配纯黑 Learn more，下方纯等宽字体导航以竖线分隔，右侧并列 0px 直角橙框 View sandbox 与 #F35815 橙底主钮。",
-          noteEn: "104px combined chrome: #FBCA00 announcement banner over a monospace pipe-divided nav bar anchored by 0px-radius orange-outlined and #F35815 solid CTAs.",
+          noteZh: "组合高度 96px，顶部 #FBCA00 亮黄条配纯黑 Learn more，下方纯等宽字体导航以竖线分隔，右侧并列 0px 直角橙框 View sandbox 与 #F35815 橙底主钮。",
+          noteEn: "96px combined chrome: #FBCA00 announcement banner over a monospace pipe-divided nav bar anchored by 0px-radius orange-outlined and #F35815 solid CTAs.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 1.28 },
-            mobile: { topPct: 0, heightPct: 0.63 }
+            desktop: {
+              topPct: 0,
+              heightPct: 2.29
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 4
+            }
           }
         },
         {
@@ -35,8 +41,14 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           noteZh: "全站摒弃巨型营销字号，以左侧橙色竖标领衔 16px 等宽宣言与 #0B6EC5 经典蓝超链，紧接 1px #414141 严格对齐的 5 列企业徽标方格。",
           noteEn: "Rejects giant marketing headlines in favor of an orange-ticked 16px monospace manifesto, #0B6EC5 hyperlinks, and a 5-column 1px-bordered customer logo table.",
           bounds: {
-            desktop: { topPct: 1.28, heightPct: 23.72 },
-            mobile: { topPct: 0.63, heightPct: 27.37 }
+            desktop: {
+              topPct: 2.29,
+              heightPct: 21.55
+            },
+            mobile: {
+              topPct: 4,
+              heightPct: 22.89
+            }
           }
         },
         {
@@ -48,8 +60,14 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           noteZh: "Vitess、Neki 与 Postgres 三等分 0px 直角标签栏（激活态纯黑 #111111 反白），内置真实等宽字符绘制的 VTGate 分片架构图。",
           noteEn: "Sharp 3-way engine switcher (solid #111111 active tab) framing technical prose and a genuine ASCII box-drawing architecture schematic.",
           bounds: {
-            desktop: { topPct: 25.0, heightPct: 30.0 },
-            mobile: { topPct: 28.0, heightPct: 28.0 }
+            desktop: {
+              topPct: 23.84,
+              heightPct: 27.26
+            },
+            mobile: {
+              topPct: 26.89,
+              heightPct: 23.42
+            }
           }
         },
         {
@@ -61,8 +79,14 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           noteZh: "以星号列表、左竖线客户引文与点阵水平分割线铺陈在线 Schema 变更与 PlanetScale Metal 成本对比，纯正工程师文档风格。",
           noteEn: "Markdown-inspired asterisk bullets, left-bordered founder quotes, and dotted dividers detailing zero-downtime schema changes and Metal cost wins.",
           bounds: {
-            desktop: { topPct: 55.0, heightPct: 39.67 },
-            mobile: { topPct: 56.0, heightPct: 35.49 }
+            desktop: {
+              topPct: 51.1,
+              heightPct: 36.04
+            },
+            mobile: {
+              topPct: 50.31,
+              heightPct: 29.69
+            }
           }
         },
         {
@@ -74,8 +98,14 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           noteZh: "极具辨识度的 1px 虚线字符框划出 Company、Product、Resources、Courses 与 Open source 五列，底部直排版权与纯文本社媒链接。",
           noteEn: "Signature dashed ASCII-grid box framing 5 underlined directory columns above pipe-delimited legal and social links.",
           bounds: {
-            desktop: { topPct: 94.67, heightPct: 5.33 },
-            mobile: { topPct: 91.49, heightPct: 8.51 }
+            desktop: {
+              topPct: 87.14,
+              heightPct: 12.86
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -95,11 +125,17 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           nameEn: "Announcement Strip & Sharp Navbar",
           layoutZh: "双层通栏锐角顶栏",
           layoutEn: "2-Tier Sharp Header",
-          noteZh: "高度 104px，沿用首页零圆角工业顶栏与国际橙主行动钮。",
-          noteEn: "Consistent 104px 0px-radius header with bright yellow ribbon and #F35815 primary CTA.",
+          noteZh: "高度 96px，沿用首页零圆角工业顶栏与国际橙主行动钮。",
+          noteEn: "Consistent 96px 0px-radius header with bright yellow ribbon and #F35815 primary CTA.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 1.81 },
-            mobile: { topPct: 0, heightPct: 0.84 }
+            desktop: {
+              topPct: 0,
+              heightPct: 3
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 4
+            }
           }
         },
         {
@@ -111,8 +147,14 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           noteZh: "顶部蓝线细框直接提供 pricing.md 与 SQL 查价连接，下方左侧选择云区与 Vitess/Neki/Postgres 引擎，右侧同步展示架构说明。",
           noteEn: "Hairline blue callout exposing pricing.md and direct SQL querying above a sharp 2-column region and database engine selector.",
           bounds: {
-            desktop: { topPct: 1.81, heightPct: 39.94 },
-            mobile: { topPct: 0.84, heightPct: 40.33 }
+            desktop: {
+              topPct: 3,
+              heightPct: 35.3
+            },
+            mobile: {
+              topPct: 4,
+              heightPct: 34.91
+            }
           }
         },
         {
@@ -124,8 +166,14 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           noteZh: "以无圆角 1px 细线表格明确列示集群规格、存储 IOPS、备份保留期与企业托管选项。",
           noteEn: "Sharp 1px-ruled specification tables laying out cluster sizing, NVMe IOPS, backups, and managed enterprise tiers.",
           bounds: {
-            desktop: { topPct: 41.75, heightPct: 50.72 },
-            mobile: { topPct: 41.17, heightPct: 47.46 }
+            desktop: {
+              topPct: 38.3,
+              heightPct: 44.82
+            },
+            mobile: {
+              topPct: 38.91,
+              heightPct: 41.09
+            }
           }
         },
         {
@@ -137,8 +185,14 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           noteZh: "统一回归标志性 ASCII 虚线框五列全站目录。",
           noteEn: "Standard 5-column dashed ASCII directory footer.",
           bounds: {
-            desktop: { topPct: 92.47, heightPct: 7.53 },
-            mobile: { topPct: 88.63, heightPct: 11.37 }
+            desktop: {
+              topPct: 83.12,
+              heightPct: 16.88
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -158,11 +212,17 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           nameEn: "Announcement Strip & Sharp Navbar",
           layoutZh: "双层通栏锐角顶栏",
           layoutEn: "2-Tier Sharp Header",
-          noteZh: "高度 104px，与主站保持完全一致的粗犷主义等宽导航 chrome。",
-          noteEn: "104px 2-tier sharp monospace header matching the core marketing shell.",
+          noteZh: "高度 96px，与主站保持完全一致的粗犷主义等宽导航 chrome。",
+          noteEn: "96px 2-tier sharp monospace header matching the core marketing shell.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 6.5 },
-            mobile: { topPct: 0, heightPct: 3.26 }
+            desktop: {
+              topPct: 0,
+              heightPct: 7.2
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 4
+            }
           }
         },
         {
@@ -174,8 +234,14 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           noteZh: "零多余装饰卡片，以日期前缀与等宽技术摘要直出数据库内核与平台变更记录。",
           noteEn: "Zero-fluff chronological release stream rendered in crisp monospace prose with blue inline links.",
           bounds: {
-            desktop: { topPct: 6.5, heightPct: 66.5 },
-            mobile: { topPct: 3.26, heightPct: 52.72 }
+            desktop: {
+              topPct: 7.2,
+              heightPct: 72.8
+            },
+            mobile: {
+              topPct: 4,
+              heightPct: 76
+            }
           }
         },
         {
@@ -187,8 +253,14 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           noteZh: "以标志性字符虚线表收束整页。",
           noteEn: "Closes with the signature dashed ASCII directory table.",
           bounds: {
-            desktop: { topPct: 73.0, heightPct: 27.0 },
-            mobile: { topPct: 55.98, heightPct: 44.02 }
+            desktop: {
+              topPct: 80,
+              heightPct: 20
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -211,8 +283,14 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           noteZh: "高度 96px，整合文档全局搜索框、产品引擎切换签与控制台跳转入口。",
           noteEn: "96px documentation header combining global search, engine navigation tabs, and dashboard actions.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 4.34 },
-            mobile: { topPct: 0, heightPct: 3.16 }
+            desktop: {
+              topPct: 0,
+              heightPct: 5.21
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 4
+            }
           }
         },
         {
@@ -224,8 +302,14 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           noteZh: "左侧常驻分组目录树，中央呈现 Vitess、Neki 与 Postgres 入门卡片，右侧固定 On this page 锚点导航。",
           noteEn: "Persistent left directory tree, central engine quickstart cards, and sticky right On This Page outline.",
           bounds: {
-            desktop: { topPct: 4.34, heightPct: 87.84 },
-            mobile: { topPct: 3.16, heightPct: 91.15 }
+            desktop: {
+              topPct: 5.21,
+              heightPct: 74.79
+            },
+            mobile: {
+              topPct: 4,
+              heightPct: 76
+            }
           }
         },
         {
@@ -237,8 +321,14 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           noteZh: "保持极低视觉干扰的紧凑版权与社区链接条。",
           noteEn: "Compact utility footer keeping focus on technical reference content.",
           bounds: {
-            desktop: { topPct: 92.18, heightPct: 7.82 },
-            mobile: { topPct: 94.31, heightPct: 5.69 }
+            desktop: {
+              topPct: 80,
+              heightPct: 20
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -313,14 +403,62 @@ export const planetscaleScrapedData: CatalogScrapedData = {
     }
   ],
   measuredColors: [
-    { roleZh: "纸白等宽主画布", roleEn: "Paper-White Canvas", cssVar: "--brand-canvas", hex: "#FAFAFA", share: "99.3%" },
-    { roleZh: "顶部发布亮黄条", roleEn: "Signal Yellow Ribbon", cssVar: "--brand-ribbon", hex: "#FBCA00", share: "0.5%" },
-    { roleZh: "激活标签纯黑底", roleEn: "Solid Black Active Fill", cssVar: "--brand-black", hex: "#111111", share: "0.1%" },
-    { roleZh: "主行动国际橙色", roleEn: "International Orange CTA", cssVar: "--brand-accent", hex: "#F35815", share: "0.03%" },
-    { roleZh: "正文炭灰等宽墨色", roleEn: "Charcoal Monospace Ink", cssVar: "--brand-ink", hex: "#414141", share: "0.03%" },
-    { roleZh: "经典技术蓝超链", roleEn: "Technical Hyperlink Blue", cssVar: "--brand-link", hex: "#0B6EC5", share: "0.02%" },
-    { roleZh: "次级元信息中性灰", roleEn: "Secondary Muted Gray", cssVar: "--brand-muted", hex: "#737373", share: "0.01%" },
-    { roleZh: "标题纯黑强调字", roleEn: "Pure Black Heading Ink", cssVar: "--brand-heading", hex: "#000000", share: "0.01%" }
+    {
+      roleZh: "纸白等宽主画布",
+      roleEn: "Paper-White Canvas",
+      cssVar: "--brand-canvas",
+      hex: "#FAFAFA",
+      share: "99.3%"
+    },
+    {
+      roleZh: "顶部发布亮黄条",
+      roleEn: "Signal Yellow Ribbon",
+      cssVar: "--brand-ribbon",
+      hex: "#FBCA00",
+      share: "0.5%"
+    },
+    {
+      roleZh: "激活标签纯黑底",
+      roleEn: "Solid Black Active Fill",
+      cssVar: "--brand-black",
+      hex: "#111111",
+      share: "0.1%"
+    },
+    {
+      roleZh: "主行动国际橙色",
+      roleEn: "International Orange CTA",
+      cssVar: "--brand-accent",
+      hex: "#F35815",
+      share: "0.03%"
+    },
+    {
+      roleZh: "正文炭灰等宽墨色",
+      roleEn: "Charcoal Monospace Ink",
+      cssVar: "--brand-ink",
+      hex: "#414141",
+      share: "0.03%"
+    },
+    {
+      roleZh: "经典技术蓝超链",
+      roleEn: "Technical Hyperlink Blue",
+      cssVar: "--brand-link",
+      hex: "#0B6EC5",
+      share: "0.02%"
+    },
+    {
+      roleZh: "次级元信息中性灰",
+      roleEn: "Secondary Muted Gray",
+      cssVar: "--brand-muted",
+      hex: "#737373",
+      share: "0.01%"
+    },
+    {
+      roleZh: "标题纯黑强调字",
+      roleEn: "Pure Black Heading Ink",
+      cssVar: "--brand-heading",
+      hex: "#000000",
+      share: "0.01%"
+    }
   ],
   measuredTypography: [
     {
@@ -331,8 +469,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       weight: "700",
       lineHeight: "24px (1.50)",
       tracking: "normal",
-      cssSnippet:
-        'font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 700; line-height: 1.5; color: #000000;'
+      cssSnippet: "font-family: \"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 700; line-height: 1.5; color: #000000;"
     },
     {
       level: "H2 Section",
@@ -342,8 +479,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       weight: "700",
       lineHeight: "24px (1.50)",
       tracking: "normal",
-      cssSnippet:
-        'font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 700; line-height: 1.5; text-decoration: underline; color: #414141;'
+      cssSnippet: "font-family: \"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 700; line-height: 1.5; text-decoration: underline; color: #414141;"
     },
     {
       level: "Body Copy",
@@ -353,8 +489,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "24px (1.50)",
       tracking: "normal",
-      cssSnippet:
-        'font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 400; line-height: 1.5; color: #414141;'
+      cssSnippet: "font-family: \"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 400; line-height: 1.5; color: #414141;"
     },
     {
       level: "ASCII & Code",
@@ -364,8 +499,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       weight: "500",
       lineHeight: "20px (1.25)",
       tracking: "normal",
-      cssSnippet:
-        'font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 500; line-height: 1.25; color: #000000;'
+      cssSnippet: "font-family: \"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 500; line-height: 1.25; color: #000000;"
     }
   ],
   measuredGeometry: [
@@ -376,8 +510,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       border: "none",
       shadow: "none",
       extra: "height: 32px · padding: 0 8px · bg: #F35815",
-      cssSnippet:
-        "height: 32px; padding: 0 8px; border-radius: 0px; background: #F35815; color: #FFFFFF; font-family: ui-monospace, monospace;"
+      cssSnippet: "height: 32px; padding: 0 8px; border-radius: 0px; background: #F35815; color: #FFFFFF; font-family: ui-monospace, monospace;"
     },
     {
       targetZh: "零圆角 2px 橙框次按钮（View sandbox）",
@@ -386,8 +519,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       border: "2px solid #F35815",
       shadow: "none",
       extra: "height: 32px · padding: 0 8px · color: #414141",
-      cssSnippet:
-        "height: 32px; padding: 0 8px; border-radius: 0px; background: transparent; color: #414141; border: 2px solid #F35815;"
+      cssSnippet: "height: 32px; padding: 0 8px; border-radius: 0px; background: transparent; color: #414141; border: 2px solid #F35815;"
     },
     {
       targetZh: "双层亮黄公告 + 等宽锐角顶栏",
@@ -396,8 +528,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       border: "none",
       shadow: "none",
       extra: "height: 104px · container: 1080px",
-      cssSnippet:
-        "background: #FAFAFA; border-radius: 0px; font-family: ui-monospace, monospace;"
+      cssSnippet: "background: #FAFAFA; border-radius: 0px; font-family: ui-monospace, monospace;"
     }
   ],
   hoverDiffs: [
@@ -411,8 +542,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       hoverBorder: "#F35815",
       hoverColor: "#F35815",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".ps-nav-link { color: #414141; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.ps-nav-link:hover { color: #F35815; }"
+      cssSnippet: ".ps-nav-link { color: #414141; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.ps-nav-link:hover { color: #F35815; }"
     },
     {
       targetZh: "零圆角国际橙主按钮（Get in touch）",
@@ -424,8 +554,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       hoverBorder: "#D9490C",
       hoverColor: "#FFFFFF",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".ps-btn-primary { background: #F35815; color: #FFFFFF; border-radius: 0; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.ps-btn-primary:hover { background: #D9490C; }"
+      cssSnippet: ".ps-btn-primary { background: #F35815; color: #FFFFFF; border-radius: 0; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.ps-btn-primary:hover { background: #D9490C; }"
     },
     {
       targetZh: "2px 橙框次按钮（View sandbox）",
@@ -437,8 +566,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       hoverBorder: "#F35815",
       hoverColor: "#000000",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".ps-btn-outline { background: transparent; color: #414141; border: 2px solid #F35815; border-radius: 0; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.ps-btn-outline:hover { background: #FFF3ED; color: #000000; }"
+      cssSnippet: ".ps-btn-outline { background: transparent; color: #414141; border: 2px solid #F35815; border-radius: 0; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.ps-btn-outline:hover { background: #FFF3ED; color: #000000; }"
     }
   ]
 };

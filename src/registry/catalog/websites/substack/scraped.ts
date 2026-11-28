@@ -24,11 +24,11 @@ export const substackScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.82
+              heightPct: 1.88
             },
             mobile: {
               topPct: 0,
-              heightPct: 7.58
+              heightPct: 12.36
             }
           }
         },
@@ -42,12 +42,12 @@ export const substackScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 0.82,
-              heightPct: 23.8
+              topPct: 1.88,
+              heightPct: 25.97
             },
             mobile: {
-              topPct: 7.58,
-              heightPct: 22.18
+              topPct: 12.36,
+              heightPct: 21.36
             }
           }
         },
@@ -61,12 +61,12 @@ export const substackScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 24.62,
-              heightPct: 27.77
+              topPct: 27.85,
+              heightPct: 30.3
             },
             mobile: {
-              topPct: 29.76,
-              heightPct: 25.88
+              topPct: 33.72,
+              heightPct: 24.92
             }
           }
         },
@@ -80,12 +80,12 @@ export const substackScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 52.39,
-              heightPct: 23.8
+              topPct: 58.15,
+              heightPct: 25.97
             },
             mobile: {
-              topPct: 55.64,
-              heightPct: 22.18
+              topPct: 58.64,
+              heightPct: 21.36
             }
           }
         },
@@ -99,12 +99,12 @@ export const substackScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 76.19,
-              heightPct: 23.81
+              topPct: 84.12,
+              heightPct: 15.88
             },
             mobile: {
-              topPct: 77.82,
-              heightPct: 22.18
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -130,11 +130,11 @@ export const substackScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 7.11
+              heightPct: 8.53
             },
             mobile: {
               topPct: 0,
-              heightPct: 7.58
+              heightPct: 25.15
             }
           }
         },
@@ -148,12 +148,12 @@ export const substackScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /onboarding.",
           bounds: {
             desktop: {
-              topPct: 7.11,
-              heightPct: 79.89
+              topPct: 8.53,
+              heightPct: 71.47
             },
             mobile: {
-              topPct: 7.58,
-              heightPct: 79.48
+              topPct: 25.15,
+              heightPct: 54.85
             }
           }
         },
@@ -167,12 +167,12 @@ export const substackScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 87,
-              heightPct: 13
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 87.06,
-              heightPct: 12.94
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -198,11 +198,11 @@ export const substackScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.66
+              heightPct: 2.56
             },
             mobile: {
               topPct: 0,
-              heightPct: 1.49
+              heightPct: 12.36
             }
           }
         },
@@ -216,12 +216,12 @@ export const substackScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /note/c-397386986.",
           bounds: {
             desktop: {
-              topPct: 0.66,
-              heightPct: 85.43
+              topPct: 2.56,
+              heightPct: 77.44
             },
             mobile: {
-              topPct: 1.49,
-              heightPct: 84.72
+              topPct: 12.36,
+              heightPct: 67.64
             }
           }
         },
@@ -235,12 +235,12 @@ export const substackScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.09,
-              heightPct: 13.91
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.21,
-              heightPct: 13.79
+              topPct: 80,
+              heightPct: 20
             }
           }
         }

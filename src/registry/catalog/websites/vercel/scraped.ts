@@ -22,8 +22,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "高度 64px，左侧三角标与 4 项精简导航，右侧以 1px #EBEBEB 细环白底按钮配纯黑 Sign Up 锚点。",
           noteEn: "64px height; triangle mark and 4 links left, #FFFFFF 1px-ring secondary actions paired with #171717 Sign Up right.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 1.07 },
-            mobile: { topPct: 0, heightPct: 0.92 }
+            desktop: {
+              topPct: 0,
+              heightPct: 1.52
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 3.71
+            }
           }
         },
         {
@@ -35,8 +41,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "左侧 64px GeistSans 紧字距大标题与黑白双胶囊，居中黑三角视觉锚点，右侧 Geist Mono 三行宣言，底部 6 枚单色标杆客户标。",
           noteEn: "Left 64px tight-tracked GeistSans title with black/white pills, central triangle mark, right Geist Mono manifesto, anchored by 6 monochrome logos.",
           bounds: {
-            desktop: { topPct: 1.07, heightPct: 13.97 },
-            mobile: { topPct: 0.92, heightPct: 12.18 }
+            desktop: {
+              topPct: 1.52,
+              heightPct: 14.11
+            },
+            mobile: {
+              topPct: 3.71,
+              heightPct: 13.11
+            }
           }
         },
         {
@@ -48,8 +60,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "依次以 Notion AI 对话、Zapier 百万级流量与 Mintlify 文档平台为实景，56px 标题配右侧 24px 导语与精简能力清单。",
           noteEn: "Three alternating real-product case studies (Notion, Zapier, Mintlify) pairing 56px headings with 24px lead copy and feature lists.",
           bounds: {
-            desktop: { topPct: 15.04, heightPct: 43.86 },
-            mobile: { topPct: 13.1, heightPct: 37.9 }
+            desktop: {
+              topPct: 15.63,
+              heightPct: 44.28
+            },
+            mobile: {
+              topPct: 16.82,
+              heightPct: 40.8
+            }
           }
         },
         {
@@ -61,8 +79,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "纯白 1px 细框卡片组成 1+2 网格，左侧高卡展示 Backends 折角视觉，右侧上下叠放 Agents 对话卡与 Sandbox 阵列卡。",
           noteEn: "Crisp 1px-bordered white cards in a 1+2 asymmetric bento highlighting Backends, Agents chat stream, and Sandbox matrix.",
           bounds: {
-            desktop: { topPct: 58.9, heightPct: 15.47 },
-            mobile: { topPct: 51.0, heightPct: 14.2 }
+            desktop: {
+              topPct: 59.91,
+              heightPct: 15.62
+            },
+            mobile: {
+              topPct: 57.62,
+              heightPct: 15.28
+            }
           }
         },
         {
@@ -74,8 +98,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "大留白衬托居中 56px 收尾标题，下方并列纯黑 Deploy now 主胶囊与带生态图标的一键复制命令胶囊。",
           noteEn: "Generous #FAFAFA whitespace framing a centered headline over black Deploy now pill and agent onboarding copy pill.",
           bounds: {
-            desktop: { topPct: 74.37, heightPct: 11.5 },
-            mobile: { topPct: 65.2, heightPct: 6.6 }
+            desktop: {
+              topPct: 75.53,
+              heightPct: 11.61
+            },
+            mobile: {
+              topPct: 72.9,
+              heightPct: 7.1
+            }
           }
         },
         {
@@ -87,8 +117,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "两排 6 列高密度目录覆盖产品、框架、SDK 与合规，左下角以 #0072F5 蓝点配等宽体展示系统状态，右下角提供主题切换器。",
           noteEn: "Two 6-column directory tiers anchored by a #0072F5 monospace status indicator on the left and theme switcher on the right.",
           bounds: {
-            desktop: { topPct: 85.87, heightPct: 14.13 },
-            mobile: { topPct: 71.8, heightPct: 28.2 }
+            desktop: {
+              topPct: 87.14,
+              heightPct: 12.86
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -109,10 +145,16 @@ export const vercelScrapedData: CatalogScrapedData = {
           layoutZh: "左导航右操作",
           layoutEn: "Split Header",
           noteZh: "高度 64px，与首页保持完全一致的极简顶栏与按钮尺寸。",
-          noteEn: "64px height matching the homepage navigation chrome and 32px action buttons.",
+          noteEn: "64px height matching the homepage navigation chrome and 64px action buttons.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 0.41 },
-            mobile: { topPct: 0, heightPct: 0.38 }
+            desktop: {
+              topPct: 0,
+              heightPct: 2
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 3.71
+            }
           }
         },
         {
@@ -124,8 +166,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "Hobby（$0）、Pro（$20，附 Popular 灰标）与 Enterprise（Custom）三列共框竖线分割，仅 Pro 主行动钮使用实心纯黑胶囊。",
           noteEn: "Shared-border 3-column grid for Hobby ($0), Pro ($20 with subtle Popular tag), and Enterprise (Custom); only Pro uses solid #171717 CTA.",
           bounds: {
-            desktop: { topPct: 0.41, heightPct: 6.52 },
-            mobile: { topPct: 0.38, heightPct: 10.62 }
+            desktop: {
+              topPct: 2,
+              heightPct: 6.06
+            },
+            mobile: {
+              topPct: 3.71,
+              heightPct: 8.8
+            }
           }
         },
         {
@@ -137,8 +185,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "按 CDN 流量、Fluid Compute、AI Gateway、安全防护与可观测性逐项列明配额与超额单价，全部数字严格等宽对齐。",
           noteEn: "Comprehensive hairline comparison tables covering Delivery Network, Fluid Compute, AI Gateway, and Security with tabular pricing figures.",
           bounds: {
-            desktop: { topPct: 6.93, heightPct: 80.81 },
-            mobile: { topPct: 11.0, heightPct: 81.41 }
+            desktop: {
+              topPct: 8.06,
+              heightPct: 75.06
+            },
+            mobile: {
+              topPct: 12.51,
+              heightPct: 67.49
+            }
           }
         },
         {
@@ -150,8 +204,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "页尾衔接团队迁移与企业顾问入口，底部收口至统一的双排六栏页脚。",
           noteEn: "Closing enterprise consultation banner flowing directly into the standard 2×6 sitemap footer.",
           bounds: {
-            desktop: { topPct: 87.74, heightPct: 12.26 },
-            mobile: { topPct: 92.41, heightPct: 7.59 }
+            desktop: {
+              topPct: 83.12,
+              heightPct: 16.88
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -174,8 +234,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "高度 64px，保持全站统一的顶栏高度与纯黑注册主钮。",
           noteEn: "Consistent 64px global navigation bar across marketing and editorial routes.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 2.59 },
-            mobile: { topPct: 0, heightPct: 2.31 }
+            desktop: {
+              topPct: 0,
+              heightPct: 3.1
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 3.71
+            }
           }
         },
         {
@@ -187,8 +253,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "大号左对齐 Changelog 标题下方平铺 9 枚频道切换标签，右侧对齐圆角搜索框与 RSS 订阅图标。",
           noteEn: "Left-aligned heading above 9 category tabs paired with a pill search input and RSS icon on the right.",
           bounds: {
-            desktop: { topPct: 2.59, heightPct: 8.4 },
-            mobile: { topPct: 2.31, heightPct: 9.69 }
+            desktop: {
+              topPct: 3.1,
+              heightPct: 10.22
+            },
+            mobile: {
+              topPct: 3.71,
+              heightPct: 9.77
+            }
           }
         },
         {
@@ -200,8 +272,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "左侧以 1px 浅灰细竖线串联发布日期，右侧纵向排列无外框更新标题、一句话摘要与作者小头像组。",
           noteEn: "1px vertical hairline date rail on the left paired with frameless release titles, crisp summaries, and author avatar stacks.",
           bounds: {
-            desktop: { topPct: 10.99, heightPct: 54.81 },
-            mobile: { topPct: 12.0, heightPct: 66.01 }
+            desktop: {
+              topPct: 13.32,
+              heightPct: 66.68
+            },
+            mobile: {
+              topPct: 13.48,
+              heightPct: 66.52
+            }
           }
         },
         {
@@ -213,8 +291,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "底部保留完整的 12 组全站目录与系统状态遥测条。",
           noteEn: "Full 12-group architectural directory footer with live system status telemetry.",
           bounds: {
-            desktop: { topPct: 65.8, heightPct: 34.2 },
-            mobile: { topPct: 78.01, heightPct: 21.99 }
+            desktop: {
+              topPct: 80,
+              heightPct: 20
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -237,8 +321,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "高度 64px，左侧接入 Docs 子目录切换，右侧提供 Ask AI、Log In 与纯黑 Sign Up 按钮。",
           noteEn: "64px docs navigation bar featuring section menus on the left and Ask AI / Log In / Sign Up actions on the right.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 1.17 },
-            mobile: { topPct: 0, heightPct: 0.64 }
+            desktop: {
+              topPct: 0,
+              heightPct: 2
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 3.71
+            }
           }
         },
         {
@@ -250,8 +340,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "左侧固定 ⌘K 搜索框与折叠树目录，主区左右分排大标题三按钮组与可切换终端命令卡片。",
           noteEn: "Fixed left ⌘K search and tree menu beside a split hero combining quickstart actions and a tabbed CLI terminal card.",
           bounds: {
-            desktop: { topPct: 1.17, heightPct: 7.48 },
-            mobile: { topPct: 0.64, heightPct: 8.36 }
+            desktop: {
+              topPct: 2,
+              heightPct: 7.28
+            },
+            mobile: {
+              topPct: 3.71,
+              heightPct: 6.84
+            }
           }
         },
         {
@@ -263,8 +359,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "上方内置一键复制 Agent Prompt 折叠框与 6 枚 3 列白底细框插件卡，下方衔接带日期前缀的最近更新流。",
           noteEn: "Copyable Agent Prompt box and 6 hairline white integration cards above a dated What's New feed.",
           bounds: {
-            desktop: { topPct: 8.65, heightPct: 25.66 },
-            mobile: { topPct: 9.0, heightPct: 23.0 }
+            desktop: {
+              topPct: 9.28,
+              heightPct: 24.98
+            },
+            mobile: {
+              topPct: 10.55,
+              heightPct: 18.82
+            }
           }
         },
         {
@@ -276,8 +378,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "按 Build with AI、Build your app、Secure、Deploy 与 Guides 分组，统一使用单色线框图标 + 1px 浅灰描边白卡。",
           noteEn: "Five thematic sections (AI, App, Security, Deploy, Guides) rendered as uniform 3-column 1px-bordered white cards with monochrome icons.",
           bounds: {
-            desktop: { topPct: 34.31, heightPct: 50.19 },
-            mobile: { topPct: 32.0, heightPct: 61.86 }
+            desktop: {
+              topPct: 34.26,
+              heightPct: 48.86
+            },
+            mobile: {
+              topPct: 29.37,
+              heightPct: 50.63
+            }
           }
         },
         {
@@ -289,8 +397,14 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "正文底部提供轻量表情反馈胶囊与下一页引导，底端回归全站标准页脚。",
           noteEn: "Compact emoji helpfulness pill and next-page link transitioning cleanly into the standard footer.",
           bounds: {
-            desktop: { topPct: 84.5, heightPct: 15.5 },
-            mobile: { topPct: 93.86, heightPct: 6.14 }
+            desktop: {
+              topPct: 83.12,
+              heightPct: 16.88
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -365,14 +479,62 @@ export const vercelScrapedData: CatalogScrapedData = {
     }
   ],
   measuredColors: [
-    { roleZh: "全局浅灰画布底", roleEn: "Page Canvas", cssVar: "--brand-canvas", hex: "#FAFAFA", share: "74%" },
-    { roleZh: "卡片与演示框纯白", roleEn: "Card Surface", cssVar: "--brand-surface", hex: "#FFFFFF", share: "18%" },
-    { roleZh: "主标题与纯黑实心钮", roleEn: "Primary Ink & Solid CTA", cssVar: "--brand-ink", hex: "#171717", share: "4%" },
-    { roleZh: "正文说明中性深灰", roleEn: "Secondary Copy", cssVar: "--brand-muted", hex: "#4D4D4D", share: "2%" },
-    { roleZh: "1px 细环分割线", roleEn: "1px Structural Ring", cssVar: "--brand-border", hex: "#EBEBEB", share: "1%" },
-    { roleZh: "悬停浅灰填充底", roleEn: "Subtle Hover Fill", cssVar: "--brand-hover", hex: "#F2F2F2", share: "0.4%" },
-    { roleZh: "辅助元信息灰字", roleEn: "Meta Caption Gray", cssVar: "--brand-subtle", hex: "#666666", share: "0.4%" },
-    { roleZh: "系统状态遥测蓝", roleEn: "Telemetry Status Blue", cssVar: "--brand-accent", hex: "#0072F5", share: "0.2%" }
+    {
+      roleZh: "全局浅灰画布底",
+      roleEn: "Page Canvas",
+      cssVar: "--brand-canvas",
+      hex: "#FAFAFA",
+      share: "74%"
+    },
+    {
+      roleZh: "卡片与演示框纯白",
+      roleEn: "Card Surface",
+      cssVar: "--brand-surface",
+      hex: "#FFFFFF",
+      share: "18%"
+    },
+    {
+      roleZh: "主标题与纯黑实心钮",
+      roleEn: "Primary Ink & Solid CTA",
+      cssVar: "--brand-ink",
+      hex: "#171717",
+      share: "4%"
+    },
+    {
+      roleZh: "正文说明中性深灰",
+      roleEn: "Secondary Copy",
+      cssVar: "--brand-muted",
+      hex: "#4D4D4D",
+      share: "2%"
+    },
+    {
+      roleZh: "1px 细环分割线",
+      roleEn: "1px Structural Ring",
+      cssVar: "--brand-border",
+      hex: "#EBEBEB",
+      share: "1%"
+    },
+    {
+      roleZh: "悬停浅灰填充底",
+      roleEn: "Subtle Hover Fill",
+      cssVar: "--brand-hover",
+      hex: "#F2F2F2",
+      share: "0.4%"
+    },
+    {
+      roleZh: "辅助元信息灰字",
+      roleEn: "Meta Caption Gray",
+      cssVar: "--brand-subtle",
+      hex: "#666666",
+      share: "0.4%"
+    },
+    {
+      roleZh: "系统状态遥测蓝",
+      roleEn: "Telemetry Status Blue",
+      cssVar: "--brand-accent",
+      hex: "#0072F5",
+      share: "0.2%"
+    }
   ],
   measuredTypography: [
     {
@@ -383,8 +545,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "64px (1.00)",
       tracking: "-3.84px (-0.06em)",
-      cssSnippet:
-        'font-family: "Geist", system-ui, sans-serif; font-size: 64px; font-weight: 400; line-height: 1; letter-spacing: -0.06em; color: #171717;'
+      cssSnippet: "font-family: \"Geist\", system-ui, sans-serif; font-size: 64px; font-weight: 400; line-height: 1; letter-spacing: -0.06em; color: #171717;"
     },
     {
       level: "H2 Section",
@@ -394,8 +555,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       weight: "450",
       lineHeight: "56px (1.00)",
       tracking: "-3.36px (-0.06em)",
-      cssSnippet:
-        'font-family: "Geist", system-ui, sans-serif; font-size: 56px; font-weight: 450; line-height: 1; letter-spacing: -0.06em; color: #171717;'
+      cssSnippet: "font-family: \"Geist\", system-ui, sans-serif; font-size: 56px; font-weight: 450; line-height: 1; letter-spacing: -0.06em; color: #171717;"
     },
     {
       level: "Body Copy",
@@ -405,8 +565,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       weight: "450",
       lineHeight: "32px (1.33)",
       tracking: "-0.96px (-0.04em)",
-      cssSnippet:
-        'font-family: "Geist", system-ui, sans-serif; font-size: 24px; font-weight: 450; line-height: 1.33; letter-spacing: -0.04em; color: #4D4D4D;'
+      cssSnippet: "font-family: \"Geist\", system-ui, sans-serif; font-size: 24px; font-weight: 450; line-height: 1.33; letter-spacing: -0.04em; color: #4D4D4D;"
     },
     {
       level: "Code & Meta",
@@ -416,8 +575,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "24px (1.50)",
       tracking: "normal (0em)",
-      cssSnippet:
-        'font-family: "Geist Mono", ui-monospace, monospace; font-size: 16px; font-weight: 400; line-height: 1.5; font-variant-numeric: tabular-nums; color: #4D4D4D;'
+      cssSnippet: "font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 16px; font-weight: 400; line-height: 1.5; font-variant-numeric: tabular-nums; color: #4D4D4D;"
     }
   ],
   measuredGeometry: [
@@ -428,8 +586,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       border: "none",
       shadow: "none",
       extra: "height: 40px · padding: 0 12px · bg: #171717",
-      cssSnippet:
-        "height: 40px; padding: 0 12px; border-radius: 9999px; background: #171717; color: #FFFFFF; font-size: 14px; font-weight: 500;"
+      cssSnippet: "height: 40px; padding: 0 12px; border-radius: 9999px; background: #171717; color: #FFFFFF; font-size: 14px; font-weight: 500;"
     },
     {
       targetZh: "顶栏次级 1px 细环按钮（Get a Demo / Log In）",
@@ -438,8 +595,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       border: "0px (1px ring via box-shadow)",
       shadow: "0 0 0 1px #EBEBEB",
       extra: "height: 32px · padding: 0 6px · bg: #FFFFFF",
-      cssSnippet:
-        "height: 32px; padding: 0 10px; border-radius: 6px; background: #FFFFFF; color: #171717; box-shadow: 0 0 0 1px #EBEBEB;"
+      cssSnippet: "height: 32px; padding: 0 10px; border-radius: 6px; background: #FFFFFF; color: #171717; box-shadow: 0 0 0 1px #EBEBEB;"
     },
     {
       targetZh: "极简通栏吸顶导航栏",
@@ -448,8 +604,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       border: "none",
       shadow: "none",
       extra: "height: 64px · container: 1200px",
-      cssSnippet:
-        "height: 64px; background: rgba(250, 250, 250, 0.88); backdrop-filter: blur(12px);"
+      cssSnippet: "height: 64px; background: rgba(250, 250, 250, 0.88); backdrop-filter: blur(12px);"
     }
   ],
   hoverDiffs: [
@@ -463,8 +618,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       hoverBorder: "#383838",
       hoverColor: "#FFFFFF",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".vercel-btn-primary { background: #171717; color: #FFFFFF; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.vercel-btn-primary:hover { background: #383838; }"
+      cssSnippet: ".vercel-btn-primary { background: #171717; color: #FFFFFF; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.vercel-btn-primary:hover { background: #383838; }"
     },
     {
       targetZh: "白底 1px 细环次按钮（Get a Demo / Talk to sales）",
@@ -476,8 +630,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       hoverBorder: "#EBEBEB",
       hoverColor: "#171717",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".vercel-btn-secondary { background: #FFFFFF; color: #171717; box-shadow: 0 0 0 1px #EBEBEB; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.vercel-btn-secondary:hover { background: #F2F2F2; }"
+      cssSnippet: ".vercel-btn-secondary { background: #FFFFFF; color: #171717; box-shadow: 0 0 0 1px #EBEBEB; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.vercel-btn-secondary:hover { background: #F2F2F2; }"
     },
     {
       targetZh: "顶栏与页脚中性灰文字链接",
@@ -489,8 +642,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       hoverBorder: "#DCDCDC",
       hoverColor: "#171717",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".vercel-nav-link { color: #4D4D4D; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.vercel-nav-link:hover { color: #171717; }"
+      cssSnippet: ".vercel-nav-link { color: #4D4D4D; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.vercel-nav-link:hover { color: #171717; }"
     }
   ]
 };

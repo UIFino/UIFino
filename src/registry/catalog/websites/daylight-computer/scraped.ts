@@ -43,11 +43,11 @@ export const daylightComputerScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 2,
-              heightPct: 23.52
+              heightPct: 25.62
             },
             mobile: {
               topPct: 7.58,
-              heightPct: 22.18
+              heightPct: 22.87
             }
           }
         },
@@ -61,12 +61,12 @@ export const daylightComputerScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 25.52,
-              heightPct: 27.44
+              topPct: 27.62,
+              heightPct: 29.89
             },
             mobile: {
-              topPct: 29.76,
-              heightPct: 25.88
+              topPct: 30.45,
+              heightPct: 26.68
             }
           }
         },
@@ -80,12 +80,12 @@ export const daylightComputerScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 52.96,
-              heightPct: 23.52
+              topPct: 57.51,
+              heightPct: 25.62
             },
             mobile: {
-              topPct: 55.64,
-              heightPct: 22.18
+              topPct: 57.13,
+              heightPct: 22.87
             }
           }
         },
@@ -99,12 +99,12 @@ export const daylightComputerScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 76.48,
-              heightPct: 23.52
+              topPct: 83.13,
+              heightPct: 16.87
             },
             mobile: {
-              topPct: 77.82,
-              heightPct: 22.18
+              topPct: 80,
+              heightPct: 20
             }
           }
         }

@@ -19,16 +19,16 @@ export const raycastScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "左品牌标中导航右行动钮",
           layoutEn: "3-Zone Header",
-          noteZh: "实测高度 64px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 64px top navigation bar with brand mark, primary links, and CTA.",
+          noteZh: "实测高度 68px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
+          noteEn: "Measured 68px top navigation bar with brand mark, primary links, and CTA.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 7.11
+              heightPct: 2
             },
             mobile: {
               topPct: 0,
-              heightPct: 7.58
+              heightPct: 13.06
             }
           }
         },
@@ -42,12 +42,12 @@ export const raycastScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 7.11,
-              heightPct: 22.29
+              topPct: 2,
+              heightPct: 25.93
             },
             mobile: {
-              topPct: 7.58,
-              heightPct: 22.18
+              topPct: 13.06,
+              heightPct: 21.14
             }
           }
         },
@@ -61,12 +61,12 @@ export const raycastScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 29.4,
-              heightPct: 26.01
+              topPct: 27.93,
+              heightPct: 30.26
             },
             mobile: {
-              topPct: 29.76,
-              heightPct: 25.88
+              topPct: 34.2,
+              heightPct: 24.66
             }
           }
         },
@@ -80,12 +80,12 @@ export const raycastScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 55.41,
-              heightPct: 22.29
+              topPct: 58.19,
+              heightPct: 25.93
             },
             mobile: {
-              topPct: 55.64,
-              heightPct: 22.18
+              topPct: 58.86,
+              heightPct: 21.14
             }
           }
         },
@@ -99,12 +99,12 @@ export const raycastScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 77.7,
-              heightPct: 22.3
+              topPct: 84.12,
+              heightPct: 15.88
             },
             mobile: {
-              topPct: 77.82,
-              heightPct: 22.18
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -116,7 +116,7 @@ export const raycastScrapedData: CatalogScrapedData = {
       id: "raycast-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 64px (y: 0px)",
+      bbox: "1440 × 68px (y: 0px)",
       img: "/catalog/raycast/sections/01-header.jpg",
       nameZh: "通栏顶栏导航",
       nameEn: "Top Navigation Header",

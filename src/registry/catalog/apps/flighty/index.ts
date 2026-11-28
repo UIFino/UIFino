@@ -1,7 +1,7 @@
 import type { CatalogBrandSpec } from "@/core/design-md";
 
-export const flightySpec: CatalogBrandSpec = {
-  id: "flighty",
+export const flightyAppSpec: CatalogBrandSpec = {
+  id: "flighty-app",
   slug: "flighty.ios",
   name: "Flighty",
   kind: "app",

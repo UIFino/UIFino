@@ -19,16 +19,16 @@ export const midjourneyScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "左品牌标中导航右行动钮",
           layoutEn: "3-Zone Header",
-          noteZh: "实测高度 64px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 64px top navigation bar with brand mark, primary links, and CTA.",
+          noteZh: "实测高度 96px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
+          noteEn: "Measured 96px top navigation bar with brand mark, primary links, and CTA.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.71
+              heightPct: 10.67
             },
             mobile: {
               topPct: 0,
-              heightPct: 1.96
+              heightPct: 3.47
             }
           }
         },
@@ -42,12 +42,12 @@ export const midjourneyScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 2.71,
-              heightPct: 23.35
+              topPct: 10.67,
+              heightPct: 21.89
             },
             mobile: {
-              topPct: 1.96,
-              heightPct: 23.53
+              topPct: 3.47,
+              heightPct: 24.32
             }
           }
         },
@@ -61,12 +61,12 @@ export const midjourneyScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 26.06,
-              heightPct: 27.24
+              topPct: 32.56,
+              heightPct: 25.54
             },
             mobile: {
-              topPct: 25.49,
-              heightPct: 27.45
+              topPct: 27.79,
+              heightPct: 28.38
             }
           }
         },
@@ -80,12 +80,12 @@ export const midjourneyScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 53.3,
-              heightPct: 23.35
+              topPct: 58.1,
+              heightPct: 21.89
             },
             mobile: {
-              topPct: 52.94,
-              heightPct: 23.53
+              topPct: 56.17,
+              heightPct: 24.32
             }
           }
         },
@@ -99,12 +99,12 @@ export const midjourneyScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 76.65,
-              heightPct: 23.35
+              topPct: 79.99,
+              heightPct: 20.01
             },
             mobile: {
-              topPct: 76.47,
-              heightPct: 23.53
+              topPct: 80.49,
+              heightPct: 19.51
             }
           }
         }
@@ -125,16 +125,16 @@ export const midjourneyScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 64px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 64px global header consistent across subpages.",
+          noteZh: "实测高度 96px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 96px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.55
+              heightPct: 3.84
             },
             mobile: {
               topPct: 0,
-              heightPct: 1.05
+              heightPct: 3.47
             }
           }
         },
@@ -148,12 +148,12 @@ export const midjourneyScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /careers.",
           bounds: {
             desktop: {
-              topPct: 1.55,
-              heightPct: 84.67
+              topPct: 3.84,
+              heightPct: 76.16
             },
             mobile: {
-              topPct: 1.05,
-              heightPct: 85.1
+              topPct: 3.47,
+              heightPct: 77.03
             }
           }
         },
@@ -167,12 +167,12 @@ export const midjourneyScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.22,
-              heightPct: 13.78
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.15,
-              heightPct: 13.85
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -184,7 +184,7 @@ export const midjourneyScrapedData: CatalogScrapedData = {
       id: "midjourney-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 64px (y: 0px)",
+      bbox: "1440 × 96px (y: 0px)",
       img: "/catalog/midjourney/sections/01-header.jpg",
       nameZh: "通栏顶栏导航",
       nameEn: "Top Navigation Header",

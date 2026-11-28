@@ -28,7 +28,7 @@ export const nothingScrapedData: CatalogScrapedData = {
             },
             mobile: {
               topPct: 0,
-              heightPct: 8.53
+              heightPct: 11.26
             }
           }
         },
@@ -43,11 +43,11 @@ export const nothingScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 2.97,
-              heightPct: 23.29
+              heightPct: 25.31
             },
             mobile: {
-              topPct: 8.53,
-              heightPct: 21.95
+              topPct: 11.26,
+              heightPct: 21.71
             }
           }
         },
@@ -61,12 +61,12 @@ export const nothingScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 26.26,
-              heightPct: 27.17
+              topPct: 28.28,
+              heightPct: 29.53
             },
             mobile: {
-              topPct: 30.48,
-              heightPct: 25.61
+              topPct: 32.97,
+              heightPct: 25.33
             }
           }
         },
@@ -80,12 +80,12 @@ export const nothingScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 53.43,
-              heightPct: 23.29
+              topPct: 57.81,
+              heightPct: 25.31
             },
             mobile: {
-              topPct: 56.09,
-              heightPct: 21.95
+              topPct: 58.3,
+              heightPct: 21.71
             }
           }
         },
@@ -99,12 +99,12 @@ export const nothingScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 76.72,
-              heightPct: 23.28
+              topPct: 83.12,
+              heightPct: 16.88
             },
             mobile: {
-              topPct: 78.04,
-              heightPct: 21.96
+              topPct: 80.01,
+              heightPct: 19.99
             }
           }
         }

@@ -19,16 +19,16 @@ export const superhumanScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "左品牌标中导航右行动钮",
           layoutEn: "3-Zone Header",
-          noteZh: "实测高度 67px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 67px top navigation bar with brand mark, primary links, and CTA.",
+          noteZh: "实测高度 68px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
+          noteEn: "Measured 68px top navigation bar with brand mark, primary links, and CTA.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.85
+              heightPct: 7.56
             },
             mobile: {
               topPct: 0,
-              heightPct: 7.94
+              heightPct: 23.21
             }
           }
         },
@@ -42,12 +42,12 @@ export const superhumanScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 0.85,
-              heightPct: 23.8
+              topPct: 7.56,
+              heightPct: 22.88
             },
             mobile: {
-              topPct: 7.94,
-              heightPct: 22.09
+              topPct: 23.21,
+              heightPct: 17.93
             }
           }
         },
@@ -61,12 +61,12 @@ export const superhumanScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 24.65,
-              heightPct: 27.76
+              topPct: 30.44,
+              heightPct: 26.68
             },
             mobile: {
-              topPct: 30.03,
-              heightPct: 25.78
+              topPct: 41.14,
+              heightPct: 20.93
             }
           }
         },
@@ -80,12 +80,12 @@ export const superhumanScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 52.41,
-              heightPct: 23.8
+              topPct: 57.12,
+              heightPct: 22.88
             },
             mobile: {
-              topPct: 55.81,
-              heightPct: 22.09
+              topPct: 62.07,
+              heightPct: 17.93
             }
           }
         },
@@ -99,12 +99,12 @@ export const superhumanScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 76.21,
-              heightPct: 23.79
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 77.9,
-              heightPct: 22.1
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -125,16 +125,16 @@ export const superhumanScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 67px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 67px global header consistent across subpages.",
+          noteZh: "实测高度 68px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 68px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.95
+              heightPct: 2.72
             },
             mobile: {
               topPct: 0,
-              heightPct: 7.94
+              heightPct: 3.39
             }
           }
         },
@@ -148,12 +148,12 @@ export const superhumanScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /plans/go.",
           bounds: {
             desktop: {
-              topPct: 0.95,
-              heightPct: 85.18
+              topPct: 2.72,
+              heightPct: 77.28
             },
             mobile: {
-              topPct: 7.94,
-              heightPct: 79.17
+              topPct: 3.39,
+              heightPct: 77.11
             }
           }
         },
@@ -167,12 +167,12 @@ export const superhumanScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.13,
-              heightPct: 13.87
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 87.11,
-              heightPct: 12.89
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -193,16 +193,16 @@ export const superhumanScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 67px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 67px global header consistent across subpages.",
+          noteZh: "实测高度 68px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 68px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.42
+              heightPct: 2.13
             },
             mobile: {
               topPct: 0,
-              heightPct: 7.94
+              heightPct: 3.39
             }
           }
         },
@@ -216,12 +216,12 @@ export const superhumanScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /products/testimonials.",
           bounds: {
             desktop: {
-              topPct: 1.42,
-              heightPct: 84.78
+              topPct: 2.13,
+              heightPct: 80.99
             },
             mobile: {
-              topPct: 7.94,
-              heightPct: 79.17
+              topPct: 3.39,
+              heightPct: 77.11
             }
           }
         },
@@ -235,12 +235,12 @@ export const superhumanScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.2,
-              heightPct: 13.8
+              topPct: 83.12,
+              heightPct: 16.88
             },
             mobile: {
-              topPct: 87.11,
-              heightPct: 12.89
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -261,16 +261,16 @@ export const superhumanScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 67px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 67px global header consistent across subpages.",
+          noteZh: "实测高度 68px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 68px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.68
+              heightPct: 2.72
             },
             mobile: {
               topPct: 0,
-              heightPct: 7.94
+              heightPct: 3.39
             }
           }
         },
@@ -284,12 +284,12 @@ export const superhumanScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /docs.",
           bounds: {
             desktop: {
-              topPct: 0.68,
-              heightPct: 85.42
+              topPct: 2.72,
+              heightPct: 77.28
             },
             mobile: {
-              topPct: 7.94,
-              heightPct: 79.17
+              topPct: 3.39,
+              heightPct: 77.11
             }
           }
         },
@@ -303,12 +303,12 @@ export const superhumanScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.1,
-              heightPct: 13.9
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 87.11,
-              heightPct: 12.89
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -320,7 +320,7 @@ export const superhumanScrapedData: CatalogScrapedData = {
       id: "superhuman-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 67px (y: 0px)",
+      bbox: "1440 × 68px (y: 0px)",
       img: "/catalog/superhuman/sections/01-header.jpg",
       nameZh: "通栏顶栏导航",
       nameEn: "Top Navigation Header",

@@ -43,11 +43,11 @@ export const hashnodeScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 4.44,
-              heightPct: 22.93
+              heightPct: 23.86
             },
             mobile: {
               topPct: 7.58,
-              heightPct: 22.18
+              heightPct: 22.87
             }
           }
         },
@@ -61,12 +61,12 @@ export const hashnodeScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 27.37,
-              heightPct: 26.76
+              topPct: 28.3,
+              heightPct: 27.84
             },
             mobile: {
-              topPct: 29.76,
-              heightPct: 25.88
+              topPct: 30.45,
+              heightPct: 26.68
             }
           }
         },
@@ -80,12 +80,12 @@ export const hashnodeScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 54.13,
-              heightPct: 22.93
+              topPct: 56.14,
+              heightPct: 23.86
             },
             mobile: {
-              topPct: 55.64,
-              heightPct: 22.18
+              topPct: 57.13,
+              heightPct: 22.87
             }
           }
         },
@@ -99,12 +99,12 @@ export const hashnodeScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 77.06,
-              heightPct: 22.94
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 77.82,
-              heightPct: 22.18
+              topPct: 80,
+              heightPct: 20
             }
           }
         }

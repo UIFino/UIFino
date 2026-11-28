@@ -19,11 +19,17 @@ export const railwayScrapedData: CatalogScrapedData = {
           nameEn: "Twilight Obsidian Top Navbar",
           layoutZh: "左圆标中下拉右操作",
           layoutEn: "3-Zone Cloud Header",
-          noteZh: "高度 88px，左侧 Railway 圆形列车标，中部 5 项精简下拉菜单，右侧提供纯文字 Sign in 与 Book a demo 入口。",
-          noteEn: "88px height pairing the Railway roundel left, 5 dropdown links center, and clean Sign in / Book a demo controls right.",
+          noteZh: "高度 68px，左侧 Railway 圆形列车标，中部 5 项精简下拉菜单，右侧提供纯文字 Sign in 与 Book a demo 入口。",
+          noteEn: "68px height pairing the Railway roundel left, 5 dropdown links center, and clean Sign in / Book a demo controls right.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 0.69 },
-            mobile: { topPct: 0, heightPct: 0.61 }
+            desktop: {
+              topPct: 0,
+              heightPct: 4.12
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 13.06
+            }
           }
         },
         {
@@ -35,8 +41,14 @@ export const railwayScrapedData: CatalogScrapedData = {
           noteZh: "手绘星空云海插画衬托居中 54px IBM Plex Serif 标题与 #553F83 暮紫 Deploy 按钮，下方嵌入深黑 New Project 控制台。",
           noteEn: "Hand-illustrated starry night backdrop framing a 54px IBM Plex Serif headline, #553F83 Deploy button, and embedded dark dashboard.",
           bounds: {
-            desktop: { topPct: 0.69, heightPct: 12.22 },
-            mobile: { topPct: 0.61, heightPct: 4.64 }
+            desktop: {
+              topPct: 4.12,
+              heightPct: 9.84
+            },
+            mobile: {
+              topPct: 13.06,
+              heightPct: 4.91
+            }
           }
         },
         {
@@ -48,8 +60,14 @@ export const railwayScrapedData: CatalogScrapedData = {
           noteZh: "以贯穿左侧的铁轨细线与列车图标串联 Build and deploy、Instant networking 与 Grow big 三段深蓝/墨绿氛围卡片。",
           noteEn: "Signature vertical rail spine with an illustrated train connecting Build, Networking, and Auto-Scaling sections across moody tinted dark cards.",
           bounds: {
-            desktop: { topPct: 12.91, heightPct: 28.05 },
-            mobile: { topPct: 5.25, heightPct: 30.14 }
+            desktop: {
+              topPct: 13.96,
+              heightPct: 22.59
+            },
+            mobile: {
+              topPct: 17.97,
+              heightPct: 21.99
+            }
           }
         },
         {
@@ -61,8 +79,14 @@ export const railwayScrapedData: CatalogScrapedData = {
           noteZh: "墨青暗底（#1F2B2E）内嵌 CPU / Memory / Hit-Error 实时监控面板，随后切入从创意到生产的完整部署闭环。",
           noteEn: "Deep slate-teal (#1F2B2E) panel showcasing live CPU/Memory/Error telemetry charts and continuous deploy-verify loops.",
           bounds: {
-            desktop: { topPct: 40.96, heightPct: 25.57 },
-            mobile: { topPct: 35.39, heightPct: 21.08 }
+            desktop: {
+              topPct: 36.55,
+              heightPct: 20.59
+            },
+            mobile: {
+              topPct: 39.96,
+              heightPct: 15.39
+            }
           }
         },
         {
@@ -74,8 +98,14 @@ export const railwayScrapedData: CatalogScrapedData = {
           noteZh: "集中呈现头部工程团队案例与全球 250.8M+ 月度部署遥测数字，强化高可用云基础设施背书。",
           noteEn: "Customer testimonials and live global scale telemetry highlighting 250.8M+ monthly deployments.",
           bounds: {
-            desktop: { topPct: 66.53, heightPct: 28.37 },
-            mobile: { topPct: 56.47, heightPct: 33.8 }
+            desktop: {
+              topPct: 57.14,
+              heightPct: 22.85
+            },
+            mobile: {
+              topPct: 55.35,
+              heightPct: 24.66
+            }
           }
         },
         {
@@ -87,8 +117,14 @@ export const railwayScrapedData: CatalogScrapedData = {
           noteZh: "顶部并列品牌短片与移动客户端两枚细框横卡，下方六列目录配 HIPAA/SOC2 徽章与居中系统状态胶囊。",
           noteEn: "Two hairline promo cards (Film & Mobile App) above 6 sitemap columns, compliance badges, and a centered operational status pill.",
           bounds: {
-            desktop: { topPct: 94.9, heightPct: 5.1 },
-            mobile: { topPct: 90.27, heightPct: 9.73 }
+            desktop: {
+              topPct: 79.99,
+              heightPct: 20.01
+            },
+            mobile: {
+              topPct: 80.01,
+              heightPct: 19.99
+            }
           }
         }
       ]
@@ -108,11 +144,17 @@ export const railwayScrapedData: CatalogScrapedData = {
           nameEn: "Top Navbar",
           layoutZh: "左圆标中下拉右操作",
           layoutEn: "3-Zone Header",
-          noteZh: "高度 88px，延续首页暮夜紫黑导航栏与清晰下拉结构。",
-          noteEn: "Consistent 88px twilight obsidian header shared with the main landing route.",
+          noteZh: "高度 68px，延续首页暮夜紫黑导航栏与清晰下拉结构。",
+          noteEn: "Consistent 68px twilight obsidian header shared with the main landing route.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 0.65 },
-            mobile: { topPct: 0, heightPct: 0.47 }
+            desktop: {
+              topPct: 0,
+              heightPct: 2.72
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 13.06
+            }
           }
         },
         {
@@ -124,8 +166,14 @@ export const railwayScrapedData: CatalogScrapedData = {
           noteZh: "左侧 IBM Plex Serif 大标题阐释按秒计费，右侧紫线阶梯图直观展示活跃 CPU/内存计费，下方衔接 Free/Hobby/Pro 卡片。",
           noteEn: "IBM Plex Serif billing manifesto beside a violet step-line usage graph, leading into Free, Hobby, and Pro plan cards.",
           bounds: {
-            desktop: { topPct: 0.65, heightPct: 18.43 },
-            mobile: { topPct: 0.47, heightPct: 25.6 }
+            desktop: {
+              topPct: 2.72,
+              heightPct: 21.05
+            },
+            mobile: {
+              topPct: 13.06,
+              heightPct: 23.35
+            }
           }
         },
         {
@@ -137,8 +185,14 @@ export const railwayScrapedData: CatalogScrapedData = {
           noteZh: "按计算资源、构建并发、网络带宽、团队协作与安全合规逐项列出四档限额。",
           noteEn: "Detailed comparison table spanning compute limits, build concurrency, networking, team seats, and security compliance.",
           bounds: {
-            desktop: { topPct: 19.08, heightPct: 49.23 },
-            mobile: { topPct: 26.07, heightPct: 47.78 }
+            desktop: {
+              topPct: 23.77,
+              heightPct: 56.23
+            },
+            mobile: {
+              topPct: 36.41,
+              heightPct: 43.59
+            }
           }
         },
         {
@@ -150,8 +204,14 @@ export const railwayScrapedData: CatalogScrapedData = {
           noteZh: "汇总企业级扩展选项与折叠计费问答，收口至全站统一六列目录页脚。",
           noteEn: "Enterprise scaling options and billing FAQ flowing cleanly into the standard 6-column directory footer.",
           bounds: {
-            desktop: { topPct: 68.31, heightPct: 31.69 },
-            mobile: { topPct: 73.85, heightPct: 26.15 }
+            desktop: {
+              topPct: 80,
+              heightPct: 20
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -171,11 +231,17 @@ export const railwayScrapedData: CatalogScrapedData = {
           nameEn: "Top Navbar",
           layoutZh: "左圆标中下拉右操作",
           layoutEn: "3-Zone Header",
-          noteZh: "高度 76px，保持与主站一致的暮夜紫黑导航视觉。",
-          noteEn: "76px twilight obsidian header keeping consistent global navigation across editorial routes.",
+          noteZh: "高度 68px，保持与主站一致的暮夜紫黑导航视觉。",
+          noteEn: "68px twilight obsidian header keeping consistent global navigation across editorial routes.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 1.1 },
-            mobile: { topPct: 0, heightPct: 0.76 }
+            desktop: {
+              topPct: 0,
+              heightPct: 2.72
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 13.06
+            }
           }
         },
         {
@@ -187,8 +253,14 @@ export const railwayScrapedData: CatalogScrapedData = {
           noteZh: "每周一期产品演进按双列细框卡片规整排布，集中呈现 Cloud Agents、Postgres 高可用与 CLI 升级。",
           noteEn: "Two-column bordered card grid chronicling weekly product launches across Cloud Agents, HA databases, and CLI.",
           bounds: {
-            desktop: { topPct: 1.1, heightPct: 89.47 },
-            mobile: { topPct: 0.76, heightPct: 85.08 }
+            desktop: {
+              topPct: 2.72,
+              heightPct: 77.28
+            },
+            mobile: {
+              topPct: 13.06,
+              heightPct: 66.94
+            }
           }
         },
         {
@@ -200,8 +272,14 @@ export const railwayScrapedData: CatalogScrapedData = {
           noteZh: "延续官网标准双推广条、六列站点地图与合规徽章。",
           noteEn: "Standard Railway footer with promo strip, 6 columns, and compliance seals.",
           bounds: {
-            desktop: { topPct: 90.57, heightPct: 9.43 },
-            mobile: { topPct: 85.84, heightPct: 14.16 }
+            desktop: {
+              topPct: 80,
+              heightPct: 20
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -221,11 +299,17 @@ export const railwayScrapedData: CatalogScrapedData = {
           nameEn: "Top Navbar",
           layoutZh: "左圆标中下拉右操作",
           layoutEn: "3-Zone Header",
-          noteZh: "高度 88px，深邃暮夜顶栏提供直达各产品线的导航入口。",
-          noteEn: "88px global navigation bar anchoring the platform capabilities directory.",
+          noteZh: "高度 68px，深邃暮夜顶栏提供直达各产品线的导航入口。",
+          noteEn: "68px global navigation bar anchoring the platform capabilities directory.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 0.76 },
-            mobile: { topPct: 0, heightPct: 0.45 }
+            desktop: {
+              topPct: 0,
+              heightPct: 2.72
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 3.39
+            }
           }
         },
         {
@@ -237,8 +321,14 @@ export const railwayScrapedData: CatalogScrapedData = {
           noteZh: "按 Build、Deploy、Network、Scale、Monitor 与 Evolve 分域拆解平台全栈能力，统一细线暗卡结构。",
           noteEn: "Structured dark hairline grids indexing Railway capabilities across Build, Deploy, Network, Scale, Monitor, and Evolve.",
           bounds: {
-            desktop: { topPct: 0.76, heightPct: 71.18 },
-            mobile: { topPct: 0.45, heightPct: 78.07 }
+            desktop: {
+              topPct: 2.72,
+              heightPct: 77.28
+            },
+            mobile: {
+              topPct: 3.39,
+              heightPct: 77.11
+            }
           }
         },
         {
@@ -250,8 +340,14 @@ export const railwayScrapedData: CatalogScrapedData = {
           noteZh: "汇聚企业客户徽标与部署转化横幅，最终落于六列站点地图页脚。",
           noteEn: "Enterprise social proof and deployment CTA transitioning into the standard 6-column footer.",
           bounds: {
-            desktop: { topPct: 71.94, heightPct: 28.06 },
-            mobile: { topPct: 78.52, heightPct: 21.48 }
+            desktop: {
+              topPct: 80,
+              heightPct: 20
+            },
+            mobile: {
+              topPct: 80.5,
+              heightPct: 19.5
+            }
           }
         }
       ]
@@ -264,7 +360,7 @@ export const railwayScrapedData: CatalogScrapedData = {
       nameZh: "暮夜紫黑通栏顶栏",
       nameEn: "Twilight Obsidian Top Header",
       selector: "<header>",
-      bbox: "1440 × 88px (y: 0px)",
+      bbox: "1440 × 68px (y: 0px)",
       img: "/catalog/railway/sections/01-header.jpg",
       noteZh: "实测高度 88px，深紫黑 #13111C 底板无杂乱边框，白色 Railway 圆标配极简下拉导航与双文字入口。",
       noteEn: "Measured 88px #13111C header featuring the white Railway roundel, 5 clean nav triggers, and minimal text actions."
@@ -326,14 +422,62 @@ export const railwayScrapedData: CatalogScrapedData = {
     }
   ],
   measuredColors: [
-    { roleZh: "暮夜紫黑主画布", roleEn: "Twilight Obsidian Canvas", cssVar: "--brand-canvas", hex: "#13111C", share: "55.4%" },
-    { roleZh: "构建区深靛暗面", roleEn: "Build Indigo Surface", cssVar: "--brand-indigo", hex: "#1B2132", share: "8.4%" },
-    { roleZh: "监控区深墨青暗面", roleEn: "Monitor Teal Surface", cssVar: "--brand-teal", hex: "#1F2B2E", share: "8.4%" },
-    { roleZh: "扩缩区深梅紫暗面", roleEn: "Scale Plum Surface", cssVar: "--brand-plum", hex: "#251823", share: "8.1%" },
-    { roleZh: "内嵌控制台深黑底", roleEn: "Console Deep Black", cssVar: "--brand-deep", hex: "#0D0C14", share: "5.7%" },
-    { roleZh: "主行动钮暮光紫", roleEn: "Primary Dusk Violet", cssVar: "--brand-accent", hex: "#553F83", share: "2.4%" },
-    { roleZh: "主标题纯白墨色", roleEn: "Primary White Ink", cssVar: "--brand-ink", hex: "#FFFFFF", share: "6.8%" },
-    { roleZh: "说明文字灰紫中性色", roleEn: "Muted Slate-Violet Ink", cssVar: "--brand-muted", hex: "#878593", share: "4.8%" }
+    {
+      roleZh: "暮夜紫黑主画布",
+      roleEn: "Twilight Obsidian Canvas",
+      cssVar: "--brand-canvas",
+      hex: "#13111C",
+      share: "55.4%"
+    },
+    {
+      roleZh: "构建区深靛暗面",
+      roleEn: "Build Indigo Surface",
+      cssVar: "--brand-indigo",
+      hex: "#1B2132",
+      share: "8.4%"
+    },
+    {
+      roleZh: "监控区深墨青暗面",
+      roleEn: "Monitor Teal Surface",
+      cssVar: "--brand-teal",
+      hex: "#1F2B2E",
+      share: "8.4%"
+    },
+    {
+      roleZh: "扩缩区深梅紫暗面",
+      roleEn: "Scale Plum Surface",
+      cssVar: "--brand-plum",
+      hex: "#251823",
+      share: "8.1%"
+    },
+    {
+      roleZh: "内嵌控制台深黑底",
+      roleEn: "Console Deep Black",
+      cssVar: "--brand-deep",
+      hex: "#0D0C14",
+      share: "5.7%"
+    },
+    {
+      roleZh: "主行动钮暮光紫",
+      roleEn: "Primary Dusk Violet",
+      cssVar: "--brand-accent",
+      hex: "#553F83",
+      share: "2.4%"
+    },
+    {
+      roleZh: "主标题纯白墨色",
+      roleEn: "Primary White Ink",
+      cssVar: "--brand-ink",
+      hex: "#FFFFFF",
+      share: "6.8%"
+    },
+    {
+      roleZh: "说明文字灰紫中性色",
+      roleEn: "Muted Slate-Violet Ink",
+      cssVar: "--brand-muted",
+      hex: "#878593",
+      share: "4.8%"
+    }
   ],
   measuredTypography: [
     {
@@ -344,8 +488,7 @@ export const railwayScrapedData: CatalogScrapedData = {
       weight: "500",
       lineHeight: "60.48px (1.12)",
       tracking: "-1.96px (-0.036em)",
-      cssSnippet:
-        'font-family: "IBM Plex Serif", "Newsreader", Georgia, serif; font-size: 54px; font-weight: 500; line-height: 1.12; letter-spacing: -0.036em; color: #FFFFFF;'
+      cssSnippet: "font-family: \"IBM Plex Serif\", \"Newsreader\", Georgia, serif; font-size: 54px; font-weight: 500; line-height: 1.12; letter-spacing: -0.036em; color: #FFFFFF;"
     },
     {
       level: "H2 Section",
@@ -355,8 +498,7 @@ export const railwayScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "48px (1.33)",
       tracking: "-0.72px (-0.02em)",
-      cssSnippet:
-        'font-family: "IBM Plex Serif", "Newsreader", Georgia, serif; font-size: 36px; font-weight: 400; line-height: 1.33; letter-spacing: -0.02em; color: #FFFFFF;'
+      cssSnippet: "font-family: \"IBM Plex Serif\", \"Newsreader\", Georgia, serif; font-size: 36px; font-weight: 400; line-height: 1.33; letter-spacing: -0.02em; color: #FFFFFF;"
     },
     {
       level: "Body Copy",
@@ -366,8 +508,7 @@ export const railwayScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "28px (1.40)",
       tracking: "normal",
-      cssSnippet:
-        'font-family: "Inter", system-ui, sans-serif; font-size: 20px; font-weight: 400; line-height: 1.4; color: #DCDCE0;'
+      cssSnippet: "font-family: \"Inter\", system-ui, sans-serif; font-size: 20px; font-weight: 400; line-height: 1.4; color: #DCDCE0;"
     },
     {
       level: "Code & Meta",
@@ -377,8 +518,7 @@ export const railwayScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "20px (1.54)",
       tracking: "normal",
-      cssSnippet:
-        'font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; font-weight: 400; line-height: 1.54; color: #BF93EC;'
+      cssSnippet: "font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 13px; font-weight: 400; line-height: 1.54; color: #BF93EC;"
     }
   ],
   measuredGeometry: [
@@ -389,8 +529,7 @@ export const railwayScrapedData: CatalogScrapedData = {
       border: "1px solid rgba(255,255,255,0.15)",
       shadow: "none",
       extra: "height: 58px · padding: 12px 24px · bg: #553F83",
-      cssSnippet:
-        "height: 58px; padding: 12px 24px; border-radius: 8px; background: #553F83; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.15);"
+      cssSnippet: "height: 58px; padding: 12px 24px; border-radius: 8px; background: #553F83; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.15);"
     },
     {
       targetZh: "首屏暗透描边次按钮（Agents）",
@@ -399,8 +538,7 @@ export const railwayScrapedData: CatalogScrapedData = {
       border: "1px solid rgba(255,255,255,0.25)",
       shadow: "none",
       extra: "height: 58px · padding: 12px 24px · bg: rgba(0,0,0,0.35)",
-      cssSnippet:
-        "height: 58px; padding: 12px 24px; border-radius: 8px; background: rgba(0,0,0,0.35); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.25);"
+      cssSnippet: "height: 58px; padding: 12px 24px; border-radius: 8px; background: rgba(0,0,0,0.35); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.25);"
     },
     {
       targetZh: "暮夜紫黑通栏顶栏",
@@ -409,8 +547,7 @@ export const railwayScrapedData: CatalogScrapedData = {
       border: "none",
       shadow: "none",
       extra: "height: 88px · container: 1280px",
-      cssSnippet:
-        "height: 88px; background: rgba(19,17,28,0.86); backdrop-filter: blur(12px);"
+      cssSnippet: "height: 88px; background: rgba(19,17,28,0.86); backdrop-filter: blur(12px);"
     }
   ],
   hoverDiffs: [
@@ -424,8 +561,7 @@ export const railwayScrapedData: CatalogScrapedData = {
       hoverBorder: "#836BB6",
       hoverColor: "#FFFFFF",
       transition: "filter 150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".railway-btn-primary { background: #553F83; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.15); transition: filter 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.railway-btn-primary:hover { filter: brightness(1.1); }"
+      cssSnippet: ".railway-btn-primary { background: #553F83; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.15); transition: filter 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.railway-btn-primary:hover { filter: brightness(1.1); }"
     },
     {
       targetZh: "顶栏透明文字入口（Sign in / Book a demo）",
@@ -437,8 +573,7 @@ export const railwayScrapedData: CatalogScrapedData = {
       hoverBorder: "#454354",
       hoverColor: "#FFFFFF",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".railway-nav-btn { background: transparent; color: #F7F7F8; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.railway-nav-btn:hover { background: rgba(255,255,255,0.05); }"
+      cssSnippet: ".railway-nav-btn { background: transparent; color: #F7F7F8; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.railway-nav-btn:hover { background: rgba(255,255,255,0.05); }"
     },
     {
       targetZh: "导航与次级链接文字（Agents / Product）",
@@ -450,8 +585,7 @@ export const railwayScrapedData: CatalogScrapedData = {
       hoverBorder: "#454354",
       hoverColor: "#FFFFFF",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".railway-link { color: rgba(255,255,255,0.8); transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.railway-link:hover { color: #FFFFFF; }"
+      cssSnippet: ".railway-link { color: rgba(255,255,255,0.8); transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.railway-link:hover { color: #FFFFFF; }"
     }
   ]
 };

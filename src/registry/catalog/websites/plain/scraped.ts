@@ -24,11 +24,11 @@ export const plainScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.81
+              heightPct: 2.12
             },
             mobile: {
               topPct: 0,
-              heightPct: 8.53
+              heightPct: 13.33
             }
           }
         },
@@ -42,12 +42,12 @@ export const plainScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 0.81,
-              heightPct: 23.81
+              topPct: 2.12,
+              heightPct: 25.9
             },
             mobile: {
-              topPct: 8.53,
-              heightPct: 21.95
+              topPct: 13.33,
+              heightPct: 21.05
             }
           }
         },
@@ -61,12 +61,12 @@ export const plainScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 24.62,
-              heightPct: 27.77
+              topPct: 28.02,
+              heightPct: 30.2
             },
             mobile: {
-              topPct: 30.48,
-              heightPct: 25.61
+              topPct: 34.38,
+              heightPct: 24.56
             }
           }
         },
@@ -80,12 +80,12 @@ export const plainScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 52.39,
-              heightPct: 23.81
+              topPct: 58.22,
+              heightPct: 25.9
             },
             mobile: {
-              topPct: 56.09,
-              heightPct: 21.95
+              topPct: 58.94,
+              heightPct: 21.05
             }
           }
         },
@@ -99,12 +99,12 @@ export const plainScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 76.2,
-              heightPct: 23.8
+              topPct: 84.12,
+              heightPct: 15.88
             },
             mobile: {
-              topPct: 78.04,
-              heightPct: 21.96
+              topPct: 79.99,
+              heightPct: 20.01
             }
           }
         }

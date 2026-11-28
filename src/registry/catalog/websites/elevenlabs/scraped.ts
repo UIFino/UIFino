@@ -19,16 +19,16 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "左品牌标中导航右行动钮",
           layoutEn: "3-Zone Header",
-          noteZh: "实测高度 46px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 46px top navigation bar with brand mark, primary links, and CTA.",
+          noteZh: "实测高度 68px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
+          noteEn: "Measured 68px top navigation bar with brand mark, primary links, and CTA.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.42
+              heightPct: 2
             },
             mobile: {
               topPct: 0,
-              heightPct: 5.69
+              heightPct: 3.39
             }
           }
         },
@@ -42,12 +42,12 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 0.42,
-              heightPct: 23.9
+              topPct: 2,
+              heightPct: 25.93
             },
             mobile: {
-              topPct: 5.69,
-              heightPct: 22.63
+              topPct: 3.39,
+              heightPct: 24.35
             }
           }
         },
@@ -61,12 +61,12 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 24.32,
-              heightPct: 27.88
+              topPct: 27.93,
+              heightPct: 30.25
             },
             mobile: {
-              topPct: 28.32,
-              heightPct: 26.41
+              topPct: 27.74,
+              heightPct: 28.41
             }
           }
         },
@@ -80,12 +80,12 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 52.2,
-              heightPct: 23.9
+              topPct: 58.18,
+              heightPct: 25.93
             },
             mobile: {
-              topPct: 54.73,
-              heightPct: 22.63
+              topPct: 56.15,
+              heightPct: 24.35
             }
           }
         },
@@ -99,12 +99,12 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 76.1,
-              heightPct: 23.9
+              topPct: 84.11,
+              heightPct: 15.89
             },
             mobile: {
-              topPct: 77.36,
-              heightPct: 22.64
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -125,16 +125,16 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 46px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 46px global header consistent across subpages.",
+          noteZh: "实测高度 68px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 68px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.67
+              heightPct: 2.72
             },
             mobile: {
               topPct: 0,
-              heightPct: 5.69
+              heightPct: 3.39
             }
           }
         },
@@ -148,12 +148,12 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
           bounds: {
             desktop: {
-              topPct: 0.67,
-              heightPct: 85.42
+              topPct: 2.72,
+              heightPct: 77.28
             },
             mobile: {
-              topPct: 5.69,
-              heightPct: 81.11
+              topPct: 3.39,
+              heightPct: 77.11
             }
           }
         },
@@ -167,12 +167,12 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.09,
-              heightPct: 13.91
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.8,
-              heightPct: 13.2
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -193,16 +193,16 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 46px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 46px global header consistent across subpages.",
+          noteZh: "实测高度 68px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 68px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.46
+              heightPct: 2.72
             },
             mobile: {
               topPct: 0,
-              heightPct: 5.69
+              heightPct: 3.39
             }
           }
         },
@@ -216,12 +216,12 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /blog.",
           bounds: {
             desktop: {
-              topPct: 0.46,
-              heightPct: 85.6
+              topPct: 2.72,
+              heightPct: 77.28
             },
             mobile: {
-              topPct: 5.69,
-              heightPct: 81.11
+              topPct: 3.39,
+              heightPct: 77.11
             }
           }
         },
@@ -235,12 +235,12 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.06,
-              heightPct: 13.94
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.8,
-              heightPct: 13.2
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -261,16 +261,16 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 46px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 46px global header consistent across subpages.",
+          noteZh: "实测高度 68px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 68px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.58
+              heightPct: 2.72
             },
             mobile: {
               topPct: 0,
-              heightPct: 5.69
+              heightPct: 3.39
             }
           }
         },
@@ -284,12 +284,12 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /careers.",
           bounds: {
             desktop: {
-              topPct: 0.58,
-              heightPct: 85.5
+              topPct: 2.72,
+              heightPct: 77.28
             },
             mobile: {
-              topPct: 5.69,
-              heightPct: 81.11
+              topPct: 3.39,
+              heightPct: 77.11
             }
           }
         },
@@ -303,12 +303,12 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.08,
-              heightPct: 13.92
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.8,
-              heightPct: 13.2
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -320,7 +320,7 @@ export const elevenlabsScrapedData: CatalogScrapedData = {
       id: "elevenlabs-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 46px (y: 62px)",
+      bbox: "1440 × 68px (y: 62px)",
       img: "/catalog/elevenlabs/sections/01-header.jpg",
       nameZh: "通栏顶栏导航",
       nameEn: "Top Navigation Header",

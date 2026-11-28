@@ -19,16 +19,16 @@ export const mistralScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "左品牌标中导航右行动钮",
           layoutEn: "3-Zone Header",
-          noteZh: "实测高度 49px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 49px top navigation bar with brand mark, primary links, and CTA.",
+          noteZh: "实测高度 52px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
+          noteEn: "Measured 52px top navigation bar with brand mark, primary links, and CTA.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.78
+              heightPct: 1.53
             },
             mobile: {
               topPct: 0,
-              heightPct: 0.69
+              heightPct: 2.6
             }
           }
         },
@@ -42,12 +42,12 @@ export const mistralScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 0.78,
-              heightPct: 23.81
+              topPct: 1.53,
+              heightPct: 26.08
             },
             mobile: {
-              topPct: 0.69,
-              heightPct: 23.83
+              topPct: 2.6,
+              heightPct: 24.6
             }
           }
         },
@@ -61,12 +61,12 @@ export const mistralScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 24.59,
-              heightPct: 27.78
+              topPct: 27.61,
+              heightPct: 30.43
             },
             mobile: {
-              topPct: 24.52,
-              heightPct: 27.81
+              topPct: 27.2,
+              heightPct: 28.71
             }
           }
         },
@@ -80,12 +80,12 @@ export const mistralScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 52.37,
-              heightPct: 23.81
+              topPct: 58.04,
+              heightPct: 26.08
             },
             mobile: {
-              topPct: 52.33,
-              heightPct: 23.83
+              topPct: 55.91,
+              heightPct: 24.6
             }
           }
         },
@@ -99,12 +99,12 @@ export const mistralScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 76.18,
-              heightPct: 23.82
+              topPct: 84.12,
+              heightPct: 15.88
             },
             mobile: {
-              topPct: 76.16,
-              heightPct: 23.84
+              topPct: 80.51,
+              heightPct: 19.49
             }
           }
         }
@@ -125,16 +125,16 @@ export const mistralScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 49px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 49px global header consistent across subpages.",
+          noteZh: "实测高度 52px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 52px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 0.82
+              heightPct: 2.08
             },
             mobile: {
               topPct: 0,
-              heightPct: 5.81
+              heightPct: 2.6
             }
           }
         },
@@ -148,12 +148,12 @@ export const mistralScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
           bounds: {
             desktop: {
-              topPct: 0.82,
-              heightPct: 85.29
+              topPct: 2.08,
+              heightPct: 77.92
             },
             mobile: {
-              topPct: 5.81,
-              heightPct: 81
+              topPct: 2.6,
+              heightPct: 77.9
             }
           }
         },
@@ -167,12 +167,12 @@ export const mistralScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.11,
-              heightPct: 13.89
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.81,
-              heightPct: 13.19
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -193,16 +193,16 @@ export const mistralScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 49px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 49px global header consistent across subpages.",
+          noteZh: "实测高度 52px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 52px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.48
+              heightPct: 2.08
             },
             mobile: {
               topPct: 0,
-              heightPct: 0.76
+              heightPct: 2.6
             }
           }
         },
@@ -216,12 +216,12 @@ export const mistralScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /news.",
           bounds: {
             desktop: {
-              topPct: 1.48,
-              heightPct: 84.73
+              topPct: 2.08,
+              heightPct: 77.92
             },
             mobile: {
-              topPct: 0.76,
-              heightPct: 85.35
+              topPct: 2.6,
+              heightPct: 77.9
             }
           }
         },
@@ -235,12 +235,12 @@ export const mistralScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.21,
-              heightPct: 13.79
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.11,
-              heightPct: 13.89
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -261,16 +261,16 @@ export const mistralScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 49px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 49px global header consistent across subpages.",
+          noteZh: "实测高度 52px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 52px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 5.44
+              heightPct: 2.08
             },
             mobile: {
               topPct: 0,
-              heightPct: 5.81
+              heightPct: 2.6
             }
           }
         },
@@ -284,12 +284,12 @@ export const mistralScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /customers.",
           bounds: {
             desktop: {
-              topPct: 5.44,
-              heightPct: 81.32
+              topPct: 2.08,
+              heightPct: 77.92
             },
             mobile: {
-              topPct: 5.81,
-              heightPct: 81
+              topPct: 2.6,
+              heightPct: 77.9
             }
           }
         },
@@ -303,12 +303,12 @@ export const mistralScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.76,
-              heightPct: 13.24
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.81,
-              heightPct: 13.19
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -320,7 +320,7 @@ export const mistralScrapedData: CatalogScrapedData = {
       id: "mistral-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 49px (y: 0px)",
+      bbox: "1440 × 52px (y: 0px)",
       img: "/catalog/mistral/sections/01-header.jpg",
       nameZh: "通栏顶栏导航",
       nameEn: "Top Navigation Header",

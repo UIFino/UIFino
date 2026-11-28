@@ -19,11 +19,17 @@ export const linearScrapedData: CatalogScrapedData = {
           nameEn: "Sticky Blur Navbar",
           layoutZh: "单行三段式",
           layoutEn: "3-Zone Bar",
-          noteZh: "高度 73px，20px 背景模糊配 8% 透明度细底边，右侧放置实心银白胶囊注册按钮。",
-          noteEn: "73px height, blur(20px) backdrop, 1px rgba(255,255,255,0.08) bottom rule, silver-white pill CTA.",
+          noteZh: "高度 73px，73px 背景模糊配 8% 透明度细底边，右侧放置实心银白胶囊注册按钮。",
+          noteEn: "73px height, blur(73px) backdrop, 1px rgba(255,255,255,0.08) bottom rule, silver-white pill CTA.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 0.73 },
-            mobile: { topPct: 0, heightPct: 1.08 }
+            desktop: {
+              topPct: 0,
+              heightPct: 1.74
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 4
+            }
           }
         },
         {
@@ -35,8 +41,14 @@ export const linearScrapedData: CatalogScrapedData = {
           noteZh: "64px Inter Variable 紧凑主标题（字重 510），下方紧接带侧边栏与 Agent 浮窗的真实软件界面框。",
           noteEn: "64px Inter Variable headline (510 weight, -1.4px tracking) above a framed dark workspace + Agent PR drawer.",
           bounds: {
-            desktop: { topPct: 0.73, heightPct: 12.37 },
-            mobile: { topPct: 1.08, heightPct: 14.32 }
+            desktop: {
+              topPct: 1.74,
+              heightPct: 11.8
+            },
+            mobile: {
+              topPct: 4,
+              heightPct: 13.83
+            }
           }
         },
         {
@@ -48,8 +60,14 @@ export const linearScrapedData: CatalogScrapedData = {
           noteZh: "纯白单色客户标志居中横排，下方以细线线框插画呈现三列产品哲学。",
           noteEn: "Monochrome white customer logos followed by a 3-column architectural wireframe illustration grid.",
           bounds: {
-            desktop: { topPct: 13.1, heightPct: 12.39 },
-            mobile: { topPct: 15.4, heightPct: 16.59 }
+            desktop: {
+              topPct: 13.54,
+              heightPct: 11.82
+            },
+            mobile: {
+              topPct: 17.83,
+              heightPct: 16.02
+            }
           }
         },
         {
@@ -61,8 +79,14 @@ export const linearScrapedData: CatalogScrapedData = {
           noteZh: "上左 48px 章节标题、上右正文导语，下方并排叠放 Slack 对话流与看板视图卡片。",
           noteEn: "2-column header (48px title left, copy right) above layered Slack thread and issue board surfaces.",
           bounds: {
-            desktop: { topPct: 25.49, heightPct: 24.77 },
-            mobile: { topPct: 31.99, heightPct: 19.83 }
+            desktop: {
+              topPct: 25.36,
+              heightPct: 23.64
+            },
+            mobile: {
+              topPct: 33.85,
+              heightPct: 19.15
+            }
           }
         },
         {
@@ -74,8 +98,14 @@ export const linearScrapedData: CatalogScrapedData = {
           noteZh: "采用 Berkeley Mono 等宽字体渲染红绿行级代码差异与 PR 状态。",
           noteEn: "Renders syntax-highlighted code review diffs and agent task timelines in Berkeley Mono.",
           bounds: {
-            desktop: { topPct: 50.26, heightPct: 39.97 },
-            mobile: { topPct: 51.82, heightPct: 27.95 }
+            desktop: {
+              topPct: 49,
+              heightPct: 38.14
+            },
+            mobile: {
+              topPct: 53,
+              heightPct: 26.99
+            }
           }
         },
         {
@@ -87,8 +117,14 @@ export const linearScrapedData: CatalogScrapedData = {
           noteZh: "收尾仅保留一句主标题与双胶囊按钮，页脚按品牌标 + 5 组纯文字链接网格对齐。",
           noteEn: "Minimal closing headline with dual pill buttons, anchored by a 6-column muted sitemap footer.",
           bounds: {
-            desktop: { topPct: 90.23, heightPct: 9.77 },
-            mobile: { topPct: 79.77, heightPct: 20.23 }
+            desktop: {
+              topPct: 87.14,
+              heightPct: 12.86
+            },
+            mobile: {
+              topPct: 79.99,
+              heightPct: 20.01
+            }
           }
         }
       ]
@@ -111,8 +147,14 @@ export const linearScrapedData: CatalogScrapedData = {
           noteZh: "Free / Basic / Business / Enterprise 四列仅靠 1px 竖向细线分隔，主推档采用实心浅白按钮与靛紫开关。",
           noteEn: "4 equal columns separated by 1px vertical hairlines; Business tier highlighted strictly via inverse white CTA.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 17.49 },
-            mobile: { topPct: 0, heightPct: 33.13 }
+            desktop: {
+              topPct: 0,
+              heightPct: 2.28
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 4
+            }
           }
         },
         {
@@ -124,8 +166,14 @@ export const linearScrapedData: CatalogScrapedData = {
           noteZh: "左侧功能分组名，右侧四列勾选圆点对齐，无花哨背景底色干扰。",
           noteEn: "Clean 5-column check/cross feature table grouped by Core, AI Agents, Integrations, and Security.",
           bounds: {
-            desktop: { topPct: 17.49, heightPct: 66.93 },
-            mobile: { topPct: 33.13, heightPct: 51.3 }
+            desktop: {
+              topPct: 2.28,
+              heightPct: 80.84
+            },
+            mobile: {
+              topPct: 4,
+              heightPct: 76
+            }
           }
         },
         {
@@ -137,8 +185,14 @@ export const linearScrapedData: CatalogScrapedData = {
           noteZh: "与首页保持完全一致的底部转化区与六栏站点地图。",
           noteEn: "Consistent closing conversion band and 6-column architectural footer.",
           bounds: {
-            desktop: { topPct: 84.42, heightPct: 15.58 },
-            mobile: { topPct: 84.43, heightPct: 15.57 }
+            desktop: {
+              topPct: 83.12,
+              heightPct: 16.88
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -161,8 +215,14 @@ export const linearScrapedData: CatalogScrapedData = {
           noteZh: "简洁大号标题配极淡分割线，直入最近版本动态。",
           noteEn: "Clean editorial header leading directly into chronological product releases.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 1.5 },
-            mobile: { topPct: 0, heightPct: 1.5 }
+            desktop: {
+              topPct: 0,
+              heightPct: 2.28
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 4
+            }
           }
         },
         {
@@ -174,8 +234,14 @@ export const linearScrapedData: CatalogScrapedData = {
           noteZh: "左侧固定等宽发布日期，右侧展示 16:10 功能配图与精炼更新正文。",
           noteEn: "Left monospace release date rail paired with wide dark product screenshots and release notes.",
           bounds: {
-            desktop: { topPct: 1.5, heightPct: 98.5 },
-            mobile: { topPct: 1.5, heightPct: 98.5 }
+            desktop: {
+              topPct: 2.28,
+              heightPct: 97.72
+            },
+            mobile: {
+              topPct: 4,
+              heightPct: 96
+            }
           }
         }
       ]
@@ -198,8 +264,14 @@ export const linearScrapedData: CatalogScrapedData = {
           noteZh: "零外框卡片，纯 #08090A 背景正中纵向排列品牌图标、标题与 4 枚全圆角登录胶囊按钮（主项采用 #5E6AD2 靛紫）。",
           noteEn: "Zero outer card box; centered logo + 4 stacked full-pill buttons (#5E6AD2 Google primary + 3 #1A1C20 secondary options).",
           bounds: {
-            desktop: { topPct: 24, heightPct: 52 },
-            mobile: { topPct: 22, heightPct: 56 }
+            desktop: {
+              topPct: 0,
+              heightPct: 100
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 100
+            }
           }
         }
       ]
@@ -274,14 +346,62 @@ export const linearScrapedData: CatalogScrapedData = {
     }
   ],
   measuredColors: [
-    { roleZh: "全局画布底色", roleEn: "Body Canvas", cssVar: "--brand-canvas", hex: "#08090A", share: "68%" },
-    { roleZh: "应用卡片底色", roleEn: "Panel Surface", cssVar: "--brand-surface", hex: "#0F1011", share: "16%" },
-    { roleZh: "浮窗与次按钮底", roleEn: "Elevated Control", cssVar: "--brand-elevated", hex: "#1A1C20", share: "6%" },
-    { roleZh: "1px 半透细边框", roleEn: "Hairline Border (8% White)", cssVar: "--brand-border", hex: "#23252A", share: "4%" },
-    { roleZh: "主标题亮白字", roleEn: "Primary Ink", cssVar: "--brand-ink", hex: "#F7F8F8", share: "3%" },
-    { roleZh: "正文说明冷灰", roleEn: "Secondary Copy", cssVar: "--brand-muted", hex: "#8A8F98", share: "2%" },
-    { roleZh: "高反差胶囊主按钮", roleEn: "Inverse Pill CTA", cssVar: "--brand-cta-light", hex: "#E5E5E6", share: "0.5%" },
-    { roleZh: "品牌靛紫焦点色", roleEn: "Brand Indigo Accent", cssVar: "--brand-accent", hex: "#5E6AD2", share: "0.5%" }
+    {
+      roleZh: "全局画布底色",
+      roleEn: "Body Canvas",
+      cssVar: "--brand-canvas",
+      hex: "#08090A",
+      share: "68%"
+    },
+    {
+      roleZh: "应用卡片底色",
+      roleEn: "Panel Surface",
+      cssVar: "--brand-surface",
+      hex: "#0F1011",
+      share: "16%"
+    },
+    {
+      roleZh: "浮窗与次按钮底",
+      roleEn: "Elevated Control",
+      cssVar: "--brand-elevated",
+      hex: "#1A1C20",
+      share: "6%"
+    },
+    {
+      roleZh: "1px 半透细边框",
+      roleEn: "Hairline Border (8% White)",
+      cssVar: "--brand-border",
+      hex: "#23252A",
+      share: "4%"
+    },
+    {
+      roleZh: "主标题亮白字",
+      roleEn: "Primary Ink",
+      cssVar: "--brand-ink",
+      hex: "#F7F8F8",
+      share: "3%"
+    },
+    {
+      roleZh: "正文说明冷灰",
+      roleEn: "Secondary Copy",
+      cssVar: "--brand-muted",
+      hex: "#8A8F98",
+      share: "2%"
+    },
+    {
+      roleZh: "高反差胶囊主按钮",
+      roleEn: "Inverse Pill CTA",
+      cssVar: "--brand-cta-light",
+      hex: "#E5E5E6",
+      share: "0.5%"
+    },
+    {
+      roleZh: "品牌靛紫焦点色",
+      roleEn: "Brand Indigo Accent",
+      cssVar: "--brand-accent",
+      hex: "#5E6AD2",
+      share: "0.5%"
+    }
   ],
   measuredTypography: [
     {
@@ -292,8 +412,7 @@ export const linearScrapedData: CatalogScrapedData = {
       weight: "510",
       lineHeight: "64px (1.00)",
       tracking: "-1.408px (-0.022em)",
-      cssSnippet:
-        'font-family: "Inter", system-ui, sans-serif; font-size: 64px; font-weight: 510; line-height: 1; letter-spacing: -0.022em; color: #F7F8F8;'
+      cssSnippet: "font-family: \"Inter\", system-ui, sans-serif; font-size: 64px; font-weight: 510; line-height: 1; letter-spacing: -0.022em; color: #F7F8F8;"
     },
     {
       level: "H2 Section",
@@ -303,8 +422,7 @@ export const linearScrapedData: CatalogScrapedData = {
       weight: "510",
       lineHeight: "48px (1.00)",
       tracking: "-1.056px (-0.022em)",
-      cssSnippet:
-        'font-family: "Inter", system-ui, sans-serif; font-size: 48px; font-weight: 510; line-height: 1; letter-spacing: -0.022em;'
+      cssSnippet: "font-family: \"Inter\", system-ui, sans-serif; font-size: 48px; font-weight: 510; line-height: 1; letter-spacing: -0.022em;"
     },
     {
       level: "Body Copy",
@@ -314,8 +432,7 @@ export const linearScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "24px (1.60)",
       tracking: "-0.165px (-0.011em)",
-      cssSnippet:
-        'font-family: "Inter", system-ui, sans-serif; font-size: 15px; font-weight: 400; line-height: 1.6; letter-spacing: -0.011em; color: #8A8F98;'
+      cssSnippet: "font-family: \"Inter\", system-ui, sans-serif; font-size: 15px; font-weight: 400; line-height: 1.6; letter-spacing: -0.011em; color: #8A8F98;"
     },
     {
       level: "Code & Meta",
@@ -325,8 +442,7 @@ export const linearScrapedData: CatalogScrapedData = {
       weight: "400",
       lineHeight: "20px (1.66)",
       tracking: "-0.182px",
-      cssSnippet:
-        'font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; color: #D0D6E0;'
+      cssSnippet: "font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; color: #D0D6E0;"
     }
   ],
   measuredGeometry: [
@@ -337,8 +453,7 @@ export const linearScrapedData: CatalogScrapedData = {
       border: "1px solid #E5E5E6",
       shadow: "none",
       extra: "height: 32px · padding: 0 14px",
-      cssSnippet:
-        "height: 32px; padding: 0 14px; border-radius: 9999px; background: #E5E5E6; color: #08090A; font-size: 13px; font-weight: 500;"
+      cssSnippet: "height: 32px; padding: 0 14px; border-radius: 9999px; background: #E5E5E6; color: #08090A; font-size: 13px; font-weight: 500;"
     },
     {
       targetZh: "工作台演示窗与业务卡片",
@@ -347,8 +462,7 @@ export const linearScrapedData: CatalogScrapedData = {
       border: "1px solid rgba(255, 255, 255, 0.08)",
       shadow: "0 24px 60px rgba(0, 0, 0, 0.65)",
       extra: "background: #0F1011",
-      cssSnippet:
-        "background: #0F1011; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);"
+      cssSnippet: "background: #0F1011; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);"
     },
     {
       targetZh: "吸顶导航栏毛玻璃层",
@@ -357,8 +471,7 @@ export const linearScrapedData: CatalogScrapedData = {
       border: "1px solid rgba(255, 255, 255, 0.08)",
       shadow: "none",
       extra: "backdrop-filter: blur(20px) · height: 73px",
-      cssSnippet:
-        "height: 73px; background: rgba(8, 9, 10, 0.72); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.08);"
+      cssSnippet: "height: 73px; background: rgba(8, 9, 10, 0.72); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.08);"
     }
   ],
   hoverDiffs: [
@@ -372,8 +485,7 @@ export const linearScrapedData: CatalogScrapedData = {
       hoverBorder: "#FFFFFF",
       hoverColor: "#08090A",
       transition: "160ms cubic-bezier(0.25, 1, 0.5, 1)",
-      cssSnippet:
-        ".linear-pill-cta { background: #E5E5E6; color: #08090A; border-radius: 9999px; transition: background-color 160ms cubic-bezier(0.25, 1, 0.5, 1); }\n.linear-pill-cta:hover { background: #FFFFFF; }"
+      cssSnippet: ".linear-pill-cta { background: #E5E5E6; color: #08090A; border-radius: 9999px; transition: background-color 160ms cubic-bezier(0.25, 1, 0.5, 1); }\n.linear-pill-cta:hover { background: #FFFFFF; }"
     },
     {
       targetZh: "靛紫品牌操作按钮（Google SSO / Switch）",
@@ -385,8 +497,7 @@ export const linearScrapedData: CatalogScrapedData = {
       hoverBorder: "#6E79DF",
       hoverColor: "#FFFFFF",
       transition: "160ms ease-out",
-      cssSnippet:
-        ".linear-indigo-btn { background: #5E6AD2; color: #FFFFFF; border-radius: 9999px; transition: background-color 160ms ease-out; }\n.linear-indigo-btn:hover { background: #6E79DF; }"
+      cssSnippet: ".linear-indigo-btn { background: #5E6AD2; color: #FFFFFF; border-radius: 9999px; transition: background-color 160ms ease-out; }\n.linear-indigo-btn:hover { background: #6E79DF; }"
     },
     {
       targetZh: "顶栏与页脚次级文字链接",
@@ -398,8 +509,7 @@ export const linearScrapedData: CatalogScrapedData = {
       hoverBorder: "#2E2E32",
       hoverColor: "#F7F8F8",
       transition: "140ms ease",
-      cssSnippet:
-        ".linear-nav-link { color: #8A8F98; transition: color 140ms ease; }\n.linear-nav-link:hover { color: #F7F8F8; }"
+      cssSnippet: ".linear-nav-link { color: #8A8F98; transition: color 140ms ease; }\n.linear-nav-link:hover { color: #F7F8F8; }"
     }
   ]
 };

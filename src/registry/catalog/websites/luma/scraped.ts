@@ -19,16 +19,16 @@ export const lumaScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "左品牌标中导航右行动钮",
           layoutEn: "3-Zone Header",
-          noteZh: "实测高度 58px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 58px top navigation bar with brand mark, primary links, and CTA.",
+          noteZh: "实测高度 96px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
+          noteEn: "Measured 96px top navigation bar with brand mark, primary links, and CTA.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.99
+              heightPct: 6.14
             },
             mobile: {
               topPct: 0,
-              heightPct: 1.93
+              heightPct: 5.16
             }
           }
         },
@@ -42,12 +42,12 @@ export const lumaScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 1.99,
-              heightPct: 23.52
+              topPct: 6.14,
+              heightPct: 23.32
             },
             mobile: {
-              topPct: 1.93,
-              heightPct: 23.54
+              topPct: 5.16,
+              heightPct: 23.64
             }
           }
         },
@@ -61,12 +61,12 @@ export const lumaScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 25.51,
-              heightPct: 27.44
+              topPct: 29.46,
+              heightPct: 27.21
             },
             mobile: {
-              topPct: 25.47,
-              heightPct: 27.46
+              topPct: 28.8,
+              heightPct: 27.57
             }
           }
         },
@@ -80,12 +80,12 @@ export const lumaScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 52.95,
-              heightPct: 23.52
+              topPct: 56.67,
+              heightPct: 23.32
             },
             mobile: {
-              topPct: 52.93,
-              heightPct: 23.54
+              topPct: 56.37,
+              heightPct: 23.64
             }
           }
         },
@@ -99,12 +99,12 @@ export const lumaScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 76.47,
-              heightPct: 23.53
+              topPct: 79.99,
+              heightPct: 20.01
             },
             mobile: {
-              topPct: 76.47,
-              heightPct: 23.53
+              topPct: 80.01,
+              heightPct: 19.99
             }
           }
         }
@@ -125,16 +125,16 @@ export const lumaScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 58px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 58px global header consistent across subpages.",
+          noteZh: "实测高度 96px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 96px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.64
+              heightPct: 5.24
             },
             mobile: {
               topPct: 0,
-              heightPct: 1.76
+              heightPct: 3.47
             }
           }
         },
@@ -148,12 +148,12 @@ export const lumaScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
           bounds: {
             desktop: {
-              topPct: 2.64,
-              heightPct: 83.73
+              topPct: 5.24,
+              heightPct: 74.76
             },
             mobile: {
-              topPct: 1.76,
-              heightPct: 84.49
+              topPct: 3.47,
+              heightPct: 77.03
             }
           }
         },
@@ -167,12 +167,12 @@ export const lumaScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.37,
-              heightPct: 13.63
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.25,
-              heightPct: 13.75
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -193,16 +193,16 @@ export const lumaScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 58px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 58px global header consistent across subpages.",
+          noteZh: "实测高度 96px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 96px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 6.44
+              heightPct: 12.8
             },
             mobile: {
               topPct: 0,
-              heightPct: 6.87
+              heightPct: 8.21
             }
           }
         },
@@ -216,12 +216,12 @@ export const lumaScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /signin.",
           bounds: {
             desktop: {
-              topPct: 6.44,
-              heightPct: 80.46
+              topPct: 12.8,
+              heightPct: 67.2
             },
             mobile: {
-              topPct: 6.87,
-              heightPct: 80.09
+              topPct: 8.21,
+              heightPct: 71.79
             }
           }
         },
@@ -235,12 +235,12 @@ export const lumaScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.9,
-              heightPct: 13.1
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.96,
-              heightPct: 13.04
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -261,16 +261,16 @@ export const lumaScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 58px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 58px global header consistent across subpages.",
+          noteZh: "实测高度 96px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 96px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.89
+              heightPct: 5.75
             },
             mobile: {
               topPct: 0,
-              heightPct: 1.85
+              heightPct: 3.47
             }
           }
         },
@@ -284,12 +284,12 @@ export const lumaScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /jlnifjub.",
           bounds: {
             desktop: {
-              topPct: 2.89,
-              heightPct: 83.51
+              topPct: 5.75,
+              heightPct: 74.25
             },
             mobile: {
-              topPct: 1.85,
-              heightPct: 84.41
+              topPct: 3.47,
+              heightPct: 77.03
             }
           }
         },
@@ -303,12 +303,12 @@ export const lumaScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.4,
-              heightPct: 13.6
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.26,
-              heightPct: 13.74
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -320,7 +320,7 @@ export const lumaScrapedData: CatalogScrapedData = {
       id: "luma-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 58px (y: 0px)",
+      bbox: "1440 × 96px (y: 0px)",
       img: "/catalog/luma/sections/01-header.jpg",
       nameZh: "通栏顶栏导航",
       nameEn: "Top Navigation Header",

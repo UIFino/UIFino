@@ -19,16 +19,16 @@ export const lemonSqueezyScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "左品牌标中导航右行动钮",
           layoutEn: "3-Zone Header",
-          noteZh: "实测高度 64px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 64px top navigation bar with brand mark, primary links, and CTA.",
+          noteZh: "实测高度 68px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
+          noteEn: "Measured 68px top navigation bar with brand mark, primary links, and CTA.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.31
+              heightPct: 2.46
             },
             mobile: {
               topPct: 0,
-              heightPct: 2.62
+              heightPct: 3.39
             }
           }
         },
@@ -42,12 +42,12 @@ export const lemonSqueezyScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 2.31,
-              heightPct: 23.45
+              topPct: 2.46,
+              heightPct: 24.64
             },
             mobile: {
-              topPct: 2.62,
-              heightPct: 23.37
+              topPct: 3.39,
+              heightPct: 24.35
             }
           }
         },
@@ -61,12 +61,12 @@ export const lemonSqueezyScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 25.76,
-              heightPct: 27.35
+              topPct: 27.1,
+              heightPct: 28.74
             },
             mobile: {
-              topPct: 25.99,
-              heightPct: 27.27
+              topPct: 27.74,
+              heightPct: 28.41
             }
           }
         },
@@ -80,12 +80,12 @@ export const lemonSqueezyScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 53.11,
-              heightPct: 23.45
+              topPct: 55.84,
+              heightPct: 24.64
             },
             mobile: {
-              topPct: 53.26,
-              heightPct: 23.37
+              topPct: 56.15,
+              heightPct: 24.35
             }
           }
         },
@@ -99,12 +99,12 @@ export const lemonSqueezyScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 76.56,
-              heightPct: 23.44
+              topPct: 80.48,
+              heightPct: 19.52
             },
             mobile: {
-              topPct: 76.63,
-              heightPct: 23.37
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -125,16 +125,16 @@ export const lemonSqueezyScrapedData: CatalogScrapedData = {
           nameEn: "Top Navigation Bar",
           layoutZh: "复用全站统一顶栏",
           layoutEn: "Shared Global Header",
-          noteZh: "实测高度 64px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 64px global header consistent across subpages.",
+          noteZh: "实测高度 68px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 68px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.41
+              heightPct: 2.72
             },
             mobile: {
               topPct: 0,
-              heightPct: 1.74
+              heightPct: 3.39
             }
           }
         },
@@ -148,12 +148,12 @@ export const lemonSqueezyScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /help.",
           bounds: {
             desktop: {
-              topPct: 1.41,
-              heightPct: 84.79
+              topPct: 2.72,
+              heightPct: 77.28
             },
             mobile: {
-              topPct: 1.74,
-              heightPct: 84.5
+              topPct: 3.39,
+              heightPct: 77.11
             }
           }
         },
@@ -167,12 +167,12 @@ export const lemonSqueezyScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.2,
-              heightPct: 13.8
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.24,
-              heightPct: 13.76
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -184,7 +184,7 @@ export const lemonSqueezyScrapedData: CatalogScrapedData = {
       id: "lemon-squeezy-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 64px (y: 0px)",
+      bbox: "1440 × 68px (y: 0px)",
       img: "/catalog/lemon-squeezy/sections/01-header.jpg",
       nameZh: "通栏顶栏导航",
       nameEn: "Top Navigation Header",

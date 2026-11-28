@@ -24,11 +24,11 @@ export const airbnbScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 4.2
+              heightPct: 3.36
             },
             mobile: {
               topPct: 0,
-              heightPct: 1.71
+              heightPct: 3.47
             }
           }
         },
@@ -42,12 +42,12 @@ export const airbnbScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 4.2,
-              heightPct: 22.99
+              topPct: 3.36,
+              heightPct: 24.54
             },
             mobile: {
-              topPct: 1.71,
-              heightPct: 23.59
+              topPct: 3.47,
+              heightPct: 24.33
             }
           }
         },
@@ -61,12 +61,12 @@ export const airbnbScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 27.19,
-              heightPct: 26.82
+              topPct: 27.9,
+              heightPct: 28.63
             },
             mobile: {
-              topPct: 25.3,
-              heightPct: 27.52
+              topPct: 27.8,
+              heightPct: 28.38
             }
           }
         },
@@ -80,12 +80,12 @@ export const airbnbScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 54.01,
-              heightPct: 22.99
+              topPct: 56.53,
+              heightPct: 24.54
             },
             mobile: {
-              topPct: 52.82,
-              heightPct: 23.59
+              topPct: 56.18,
+              heightPct: 24.33
             }
           }
         },
@@ -99,12 +99,12 @@ export const airbnbScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 77,
-              heightPct: 23
+              topPct: 81.07,
+              heightPct: 18.93
             },
             mobile: {
-              topPct: 76.41,
-              heightPct: 23.59
+              topPct: 80.51,
+              heightPct: 19.49
             }
           }
         }
@@ -130,11 +130,11 @@ export const airbnbScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.97
+              heightPct: 4.28
             },
             mobile: {
               topPct: 0,
-              heightPct: 1.78
+              heightPct: 3.47
             }
           }
         },
@@ -148,12 +148,12 @@ export const airbnbScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /homes.",
           bounds: {
             desktop: {
-              topPct: 2.97,
-              heightPct: 83.45
+              topPct: 4.28,
+              heightPct: 75.72
             },
             mobile: {
-              topPct: 1.78,
-              heightPct: 84.47
+              topPct: 3.47,
+              heightPct: 77.03
             }
           }
         },
@@ -167,12 +167,12 @@ export const airbnbScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.42,
-              heightPct: 13.58
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.25,
-              heightPct: 13.75
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -198,11 +198,11 @@ export const airbnbScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 3.02
+              heightPct: 4.02
             },
             mobile: {
               topPct: 0,
-              heightPct: 2.07
+              heightPct: 3.47
             }
           }
         },
@@ -216,12 +216,12 @@ export const airbnbScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /hotels.",
           bounds: {
             desktop: {
-              topPct: 3.02,
-              heightPct: 83.4
+              topPct: 4.02,
+              heightPct: 75.98
             },
             mobile: {
-              topPct: 2.07,
-              heightPct: 84.22
+              topPct: 3.47,
+              heightPct: 77.03
             }
           }
         },
@@ -235,12 +235,12 @@ export const airbnbScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.42,
-              heightPct: 13.58
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.29,
-              heightPct: 13.71
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }
@@ -266,11 +266,11 @@ export const airbnbScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.96
+              heightPct: 3.84
             },
             mobile: {
               topPct: 0,
-              heightPct: 8.53
+              heightPct: 3.47
             }
           }
         },
@@ -284,12 +284,12 @@ export const airbnbScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /careers.",
           bounds: {
             desktop: {
-              topPct: 1.96,
-              heightPct: 84.31
+              topPct: 3.84,
+              heightPct: 76.16
             },
             mobile: {
-              topPct: 8.53,
-              heightPct: 78.66
+              topPct: 3.47,
+              heightPct: 77.03
             }
           }
         },
@@ -303,12 +303,12 @@ export const airbnbScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.27,
-              heightPct: 13.73
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 87.19,
-              heightPct: 12.81
+              topPct: 80.5,
+              heightPct: 19.5
             }
           }
         }

@@ -24,11 +24,11 @@ export const cosmosScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.5
+              heightPct: 2.71
             },
             mobile: {
               topPct: 0,
-              heightPct: 2.16
+              heightPct: 13.33
             }
           }
         },
@@ -42,12 +42,12 @@ export const cosmosScrapedData: CatalogScrapedData = {
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 2.5,
-              heightPct: 23.4
+              topPct: 2.71,
+              heightPct: 25.71
             },
             mobile: {
-              topPct: 2.16,
-              heightPct: 23.48
+              topPct: 13.33,
+              heightPct: 21.05
             }
           }
         },
@@ -61,12 +61,12 @@ export const cosmosScrapedData: CatalogScrapedData = {
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
             desktop: {
-              topPct: 25.9,
-              heightPct: 27.3
+              topPct: 28.42,
+              heightPct: 29.99
             },
             mobile: {
-              topPct: 25.64,
-              heightPct: 27.4
+              topPct: 34.38,
+              heightPct: 24.57
             }
           }
         },
@@ -80,12 +80,12 @@ export const cosmosScrapedData: CatalogScrapedData = {
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
             desktop: {
-              topPct: 53.2,
-              heightPct: 23.4
+              topPct: 58.41,
+              heightPct: 25.71
             },
             mobile: {
-              topPct: 53.04,
-              heightPct: 23.48
+              topPct: 58.95,
+              heightPct: 21.05
             }
           }
         },
@@ -99,12 +99,12 @@ export const cosmosScrapedData: CatalogScrapedData = {
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 76.6,
-              heightPct: 23.4
+              topPct: 84.12,
+              heightPct: 15.88
             },
             mobile: {
-              topPct: 76.52,
-              heightPct: 23.48
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -130,11 +130,11 @@ export const cosmosScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.29
+              heightPct: 3.68
             },
             mobile: {
               topPct: 0,
-              heightPct: 1.53
+              heightPct: 13.33
             }
           }
         },
@@ -148,12 +148,12 @@ export const cosmosScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /explore.",
           bounds: {
             desktop: {
-              topPct: 2.29,
-              heightPct: 84.03
+              topPct: 3.68,
+              heightPct: 76.32
             },
             mobile: {
-              topPct: 1.53,
-              heightPct: 84.68
+              topPct: 13.33,
+              heightPct: 66.67
             }
           }
         },
@@ -167,12 +167,12 @@ export const cosmosScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.32,
-              heightPct: 13.68
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.21,
-              heightPct: 13.79
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -198,11 +198,11 @@ export const cosmosScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.21
+              heightPct: 3.68
             },
             mobile: {
               topPct: 0,
-              heightPct: 2.08
+              heightPct: 13.33
             }
           }
         },
@@ -216,12 +216,12 @@ export const cosmosScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /sequence.",
           bounds: {
             desktop: {
-              topPct: 2.21,
-              heightPct: 84.1
+              topPct: 3.68,
+              heightPct: 76.32
             },
             mobile: {
-              topPct: 2.08,
-              heightPct: 84.21
+              topPct: 13.33,
+              heightPct: 66.67
             }
           }
         },
@@ -235,12 +235,12 @@ export const cosmosScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.31,
-              heightPct: 13.69
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.29,
-              heightPct: 13.71
+              topPct: 80,
+              heightPct: 20
             }
           }
         }
@@ -266,11 +266,11 @@ export const cosmosScrapedData: CatalogScrapedData = {
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 4.95
+              heightPct: 5.94
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.93
+              heightPct: 13.77
             }
           }
         },
@@ -284,12 +284,12 @@ export const cosmosScrapedData: CatalogScrapedData = {
           noteEn: "Delivers the core structured layout and interactive modules of /careers.",
           bounds: {
             desktop: {
-              topPct: 4.95,
-              heightPct: 81.74
+              topPct: 5.94,
+              heightPct: 74.06
             },
             mobile: {
-              topPct: 3.93,
-              heightPct: 82.62
+              topPct: 13.77,
+              heightPct: 66.23
             }
           }
         },
@@ -303,12 +303,12 @@ export const cosmosScrapedData: CatalogScrapedData = {
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 86.69,
-              heightPct: 13.31
+              topPct: 80,
+              heightPct: 20
             },
             mobile: {
-              topPct: 86.55,
-              heightPct: 13.45
+              topPct: 80,
+              heightPct: 20
             }
           }
         }

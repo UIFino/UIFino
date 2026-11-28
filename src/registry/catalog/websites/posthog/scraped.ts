@@ -22,8 +22,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "高度 56px，悬浮在青草虚化壁纸与圆角窗口之上，暖灰绿玻璃底配 6 项紧凑菜单与高饱和琥珀金 Get started – free 实体边按钮。",
           noteEn: "56px floating sage-tinted OS menu bar over blurred meadow wallpaper with 6 compact menu links, amber 3D-bordered CTA, and utility icons.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 0.84 },
-            mobile: { topPct: 0, heightPct: 0.56 }
+            desktop: {
+              topPct: 0,
+              heightPct: 1.33
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 3.25
+            }
           }
         },
         {
@@ -35,8 +41,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "左右两侧分布 Home/MCP/Docs/Changelog 等桌面图标；主窗内以 36px/800 RoundHog 标题配浅蓝荧光块、右置免费安装白卡（#CD8407 实体钮），下接亮品红（#B62AD9）标签交互窗与 Colorful / Sleek 趣味双栏客户墙。",
           noteEn: "Flanked by retro desktop shortcut icons, pairing a 36px/800 RoundHog headline and sky-blue highlight with a floating setup card, a vivid #B62AD9 tabbed Q&A window, and humorous Colorful vs. Sleek logo cards.",
           bounds: {
-            desktop: { topPct: 0.84, heightPct: 23.16 },
-            mobile: { topPct: 0.56, heightPct: 22.44 }
+            desktop: {
+              topPct: 1.33,
+              heightPct: 22.29
+            },
+            mobile: {
+              topPct: 3.25,
+              heightPct: 19.26
+            }
           }
         },
         {
@@ -48,8 +60,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "通过深黑 Fetch 示例界面与白底 Live events 实时表同屏联动，下方叠放带四色分布须线的 AI analytics 延迟/Token 成本箱线图，直观证明数据采集与分析密度。",
           noteEn: "Combines a dark interactive Fetch demo app with a live event ingestion table and a crisp multi-metric AI latency/token/cost box-plot card.",
           bounds: {
-            desktop: { topPct: 24, heightPct: 24 },
-            mobile: { topPct: 23, heightPct: 25 }
+            desktop: {
+              topPct: 23.62,
+              heightPct: 23.1
+            },
+            mobile: {
+              topPct: 22.51,
+              heightPct: 21.45
+            }
           }
         },
         {
@@ -61,8 +79,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "展示按受影响用户数排序的自动问题诊断卡片（P3/fix/feat 标签），并顺承至 PostHog 自动提交代码修复的 Pull Request 审阅面板（+4 -1 绿红差异块）。",
           noteEn: "Shows prioritized automated issue diagnostics followed by an authentic GitHub-style automated PR review card (+4/-1 diff indicator) for self-driving bug fixes.",
           bounds: {
-            desktop: { topPct: 48, heightPct: 25 },
-            mobile: { topPct: 48, heightPct: 25 }
+            desktop: {
+              topPct: 46.72,
+              heightPct: 24.06
+            },
+            mobile: {
+              topPct: 43.96,
+              heightPct: 21.45
+            }
           }
         },
         {
@@ -74,8 +98,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "串联分析、回放、特性开关、A/B 实验、问卷与数仓全系产品卡片，保持一贯的直白口语化工程文案与高信息密度。",
           noteEn: "Walks through the unified analytics, replay, flags, experiments, surveys, and warehouse suite with PostHog's signature candid developer copy.",
           bounds: {
-            desktop: { topPct: 73, heightPct: 17 },
-            mobile: { topPct: 73, heightPct: 17 }
+            desktop: {
+              topPct: 70.78,
+              heightPct: 16.36
+            },
+            mobile: {
+              topPct: 65.41,
+              heightPct: 14.59
+            }
           }
         },
         {
@@ -87,8 +117,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "以 90 年代 PostHog 3000 光盘盒视觉配合 US/EU 区域切换、$0 FREE 划价行动按钮、经典机械数字访问计数器与幽默 Cookie 提示弹窗收口。",
           noteEn: "Closes with the nostalgic PostHog 3000 CD-ROM software box, US/EU region toggle, $0 FREE amber CTA, retro odometer hit counter, and self-aware cookie banner.",
           bounds: {
-            desktop: { topPct: 90, heightPct: 10 },
-            mobile: { topPct: 90, heightPct: 10 }
+            desktop: {
+              topPct: 87.14,
+              heightPct: 12.86
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -111,8 +147,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "高度 56px，保持全站统一的桌面系统菜单条。",
           noteEn: "56px floating desktop menu bar shared across routes.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 0.92 },
-            mobile: { topPct: 0, heightPct: 0.54 }
+            desktop: {
+              topPct: 0,
+              heightPct: 1.75
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 3.25
+            }
           }
         },
         {
@@ -124,8 +166,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "点阵米白主卡展示 97% of companies use PostHog for free.（绿色荧光高亮）与 PostHog 3000 实体盒图，下方横排 1M Flags / 100K Errors / 1500 Surveys 等每月永久免费额度。",
           noteEn: "Dot-grid warm-ivory card pairing the '97% free' headline and PostHog 3000 box art above a horizontal monthly free-allowance breakdown.",
           bounds: {
-            desktop: { topPct: 0.92, heightPct: 22.08 },
-            mobile: { topPct: 0.54, heightPct: 22.46 }
+            desktop: {
+              topPct: 1.75,
+              heightPct: 20.87
+            },
+            mobile: {
+              topPct: 3.25,
+              heightPct: 19.71
+            }
           }
         },
         {
@@ -137,8 +185,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "透明列出各产品超出免费额度的阶梯单价、用量估算滑块以及企业合规/大客户折扣说明。",
           noteEn: "Transparently details per-product usage tiers, interactive calculators, platform add-ons, and volume discounts.",
           bounds: {
-            desktop: { topPct: 23, heightPct: 64 },
-            mobile: { topPct: 23, heightPct: 65 }
+            desktop: {
+              topPct: 22.62,
+              heightPct: 60.5
+            },
+            mobile: {
+              topPct: 22.96,
+              heightPct: 57.04
+            }
           }
         },
         {
@@ -150,8 +204,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "解答预算上限（Billing limits）与按量计费常见疑问并收束桌面窗口。",
           noteEn: "Answers billing-limit and usage questions at the bottom of the OS window.",
           bounds: {
-            desktop: { topPct: 87, heightPct: 13 },
-            mobile: { topPct: 88, heightPct: 12 }
+            desktop: {
+              topPct: 83.12,
+              heightPct: 16.88
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -174,8 +234,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "高度 56px，复用全局悬浮 OS 菜单条。",
           noteEn: "56px global OS menu bar.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 2.55 },
-            mobile: { topPct: 0, heightPct: 1.04 }
+            desktop: {
+              topPct: 0,
+              heightPct: 3.06
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 3.25
+            }
           }
         },
         {
@@ -187,8 +253,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "在复古 OS 窗口内以月份标题与高密度产品卡片展示 C/C++ SDK、移动端大版本与离线评估等高频更新。",
           noteEn: "Displays high-velocity releases (C/C++ SDK, Mobile SDKs, offline evals) grouped by month inside the warm-paper OS window.",
           bounds: {
-            desktop: { topPct: 2.55, heightPct: 85.45 },
-            mobile: { topPct: 1.04, heightPct: 87.96 }
+            desktop: {
+              topPct: 3.06,
+              heightPct: 76.94
+            },
+            mobile: {
+              topPct: 3.25,
+              heightPct: 76.75
+            }
           }
         },
         {
@@ -200,8 +272,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "简洁收口桌面窗口并提供周边文档与社区跳转。",
           noteEn: "Clean OS window footer with quick navigation.",
           bounds: {
-            desktop: { topPct: 88, heightPct: 12 },
-            mobile: { topPct: 89, heightPct: 11 }
+            desktop: {
+              topPct: 80,
+              heightPct: 20
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -224,8 +302,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "高度 56px，保持全站桌面系统框架一致。",
           noteEn: "56px consistent desktop menu bar.",
           bounds: {
-            desktop: { topPct: 0, heightPct: 4.67 },
-            mobile: { topPct: 0, heightPct: 2.54 }
+            desktop: {
+              topPct: 0,
+              heightPct: 5.6
+            },
+            mobile: {
+              topPct: 0,
+              heightPct: 3.25
+            }
           }
         },
         {
@@ -237,8 +321,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "在浅米纸窗口内以紧凑条目组织 Self-driving、AI Observability、Data Stack、Session Replay、Feature Flags 与 Error Tracking 全部文档入口。",
           noteEn: "Organizes Self-driving, AI Observability, Data Stack, Session Replay, Product Analytics, Feature Flags, and Error Tracking docs inside the paper-toned window.",
           bounds: {
-            desktop: { topPct: 4.67, heightPct: 83.33 },
-            mobile: { topPct: 2.54, heightPct: 85.46 }
+            desktop: {
+              topPct: 5.6,
+              heightPct: 74.4
+            },
+            mobile: {
+              topPct: 3.25,
+              heightPct: 76.75
+            }
           }
         },
         {
@@ -250,8 +340,14 @@ export const posthogScrapedData: CatalogScrapedData = {
           noteZh: "衔接社区问答与 GitHub 开源贡献入口。",
           noteEn: "Connects to community Q&A and open-source GitHub links.",
           bounds: {
-            desktop: { topPct: 88, heightPct: 12 },
-            mobile: { topPct: 88, heightPct: 12 }
+            desktop: {
+              topPct: 80,
+              heightPct: 20
+            },
+            mobile: {
+              topPct: 80,
+              heightPct: 20
+            }
           }
         }
       ]
@@ -326,15 +422,69 @@ export const posthogScrapedData: CatalogScrapedData = {
     }
   ],
   measuredColors: [
-    { roleZh: "暖羊皮纸内容卡底", roleEn: "Warm Parchment Card Surface", cssVar: "--brand-surface", hex: "#FDFDF8", share: "22.3%" },
-    { roleZh: "灰绿次级结构底板", roleEn: "Muted Sage Panel Surface", cssVar: "--brand-elevated", hex: "#E5E7E0", share: "19.8%" },
-    { roleZh: "复古米白画布底色", roleEn: "Warm Off-White Canvas", cssVar: "--brand-canvas", hex: "#EEEFE9", share: "17.9%" },
-    { roleZh: "鼠尾草桌面主窗底", roleEn: "Sage OS Window Frame", cssVar: "--brand-window", hex: "#D3DAC6", share: "12.6%" },
-    { roleZh: "纯白交互演示内底", roleEn: "Pure White Interactive Panel", cssVar: "--brand-panel", hex: "#FFFFFF", share: "7.5%" },
-    { roleZh: "亮品红交互标签强调", roleEn: "Vivid Magenta Tab Accent", cssVar: "--brand-magenta", hex: "#B62AD9", share: "6.5%" },
-    { roleZh: "琥珀金核心行动按钮", roleEn: "Tactile Amber Primary CTA", cssVar: "--brand-accent", hex: "#CD8407", share: "3.5%" },
-    { roleZh: "深石墨墨色与暗窗底", roleEn: "Deep Charcoal Ink & Mockup", cssVar: "--brand-ink", hex: "#111827", share: "5.2%" },
-    { roleZh: "橄榄灰结构细线边框", roleEn: "Olive-Gray Structural Border", cssVar: "--brand-border", hex: "#BFC1B7", share: "4.7%" }
+    {
+      roleZh: "暖羊皮纸内容卡底",
+      roleEn: "Warm Parchment Card Surface",
+      cssVar: "--brand-surface",
+      hex: "#FDFDF8",
+      share: "22.3%"
+    },
+    {
+      roleZh: "灰绿次级结构底板",
+      roleEn: "Muted Sage Panel Surface",
+      cssVar: "--brand-elevated",
+      hex: "#E5E7E0",
+      share: "19.8%"
+    },
+    {
+      roleZh: "复古米白画布底色",
+      roleEn: "Warm Off-White Canvas",
+      cssVar: "--brand-canvas",
+      hex: "#EEEFE9",
+      share: "17.9%"
+    },
+    {
+      roleZh: "鼠尾草桌面主窗底",
+      roleEn: "Sage OS Window Frame",
+      cssVar: "--brand-window",
+      hex: "#D3DAC6",
+      share: "12.6%"
+    },
+    {
+      roleZh: "纯白交互演示内底",
+      roleEn: "Pure White Interactive Panel",
+      cssVar: "--brand-panel",
+      hex: "#FFFFFF",
+      share: "7.5%"
+    },
+    {
+      roleZh: "亮品红交互标签强调",
+      roleEn: "Vivid Magenta Tab Accent",
+      cssVar: "--brand-magenta",
+      hex: "#B62AD9",
+      share: "6.5%"
+    },
+    {
+      roleZh: "琥珀金核心行动按钮",
+      roleEn: "Tactile Amber Primary CTA",
+      cssVar: "--brand-accent",
+      hex: "#CD8407",
+      share: "3.5%"
+    },
+    {
+      roleZh: "深石墨墨色与暗窗底",
+      roleEn: "Deep Charcoal Ink & Mockup",
+      cssVar: "--brand-ink",
+      hex: "#111827",
+      share: "5.2%"
+    },
+    {
+      roleZh: "橄榄灰结构细线边框",
+      roleEn: "Olive-Gray Structural Border",
+      cssVar: "--brand-border",
+      hex: "#BFC1B7",
+      share: "4.7%"
+    }
   ],
   measuredTypography: [
     {
@@ -345,8 +495,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       weight: "800",
       lineHeight: "40px (1.11)",
       tracking: "-0.9px (-0.025em)",
-      cssSnippet:
-        'font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 36px; font-weight: 800; line-height: 1.11; letter-spacing: -0.025em; color: #111827;'
+      cssSnippet: "font-family: \"Plus Jakarta Sans\", system-ui, sans-serif; font-size: 36px; font-weight: 800; line-height: 1.11; letter-spacing: -0.025em; color: #111827;"
     },
     {
       level: "H2 Section",
@@ -356,8 +505,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       weight: "700",
       lineHeight: "40px (1.33)",
       tracking: "-0.75px (-0.025em)",
-      cssSnippet:
-        'font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 30px; font-weight: 700; line-height: 1.33; letter-spacing: -0.025em; color: #111827;'
+      cssSnippet: "font-family: \"Plus Jakarta Sans\", system-ui, sans-serif; font-size: 30px; font-weight: 700; line-height: 1.33; letter-spacing: -0.025em; color: #111827;"
     },
     {
       level: "Body Copy",
@@ -367,8 +515,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       weight: "500",
       lineHeight: "22.5px (1.50)",
       tracking: "normal",
-      cssSnippet:
-        'font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.5; color: #374151;'
+      cssSnippet: "font-family: \"Plus Jakarta Sans\", system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.5; color: #374151;"
     },
     {
       level: "Code & Meta",
@@ -378,8 +525,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       weight: "500",
       lineHeight: "18.85px (1.45)",
       tracking: "normal",
-      cssSnippet:
-        'font-family: "Source Code Pro", Menlo, Consolas, monospace; font-size: 13px; font-weight: 500; line-height: 1.45; color: #111111;'
+      cssSnippet: "font-family: \"Source Code Pro\", Menlo, Consolas, monospace; font-size: 13px; font-weight: 500; line-height: 1.45; color: #111111;"
     }
   ],
   measuredGeometry: [
@@ -390,8 +536,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       border: "1px solid #B17816",
       shadow: "0 3px 0 #B17816 (tactile bottom lip)",
       extra: "height: 47px (hero) / 32px (nav) · bg: #CD8407 · ink: #111111",
-      cssSnippet:
-        "height: 47px; padding: 0 20px; border-radius: 8px; background: #CD8407; color: #111111; border: 1px solid #B17816; border-bottom-width: 3px; font-weight: 700;"
+      cssSnippet: "height: 47px; padding: 0 20px; border-radius: 8px; background: #CD8407; color: #111111; border: 1px solid #B17816; border-bottom-width: 3px; font-weight: 700;"
     },
     {
       targetZh: "鼠尾草 OS 主窗口与纸质内卡",
@@ -400,8 +545,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       border: "1px solid #BFC1B7",
       shadow: "0 12px 32px rgba(17, 24, 39, 0.12)",
       extra: "window: #D3DAC6 · card: #FDFDF8 · content max-width: 979px",
-      cssSnippet:
-        "border-radius: 12px; background: #FDFDF8; border: 1px solid #BFC1B7; box-shadow: 0 12px 32px rgba(17, 24, 39, 0.12);"
+      cssSnippet: "border-radius: 12px; background: #FDFDF8; border: 1px solid #BFC1B7; box-shadow: 0 12px 32px rgba(17, 24, 39, 0.12);"
     },
     {
       targetZh: "复古桌面悬浮顶部菜单栏",
@@ -410,8 +554,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       border: "1px solid rgba(191, 193, 183, 0.85)",
       shadow: "0 2px 8px rgba(0, 0, 0, 0.06)",
       extra: "height: 56px · bg: rgba(211, 218, 198, 0.92)",
-      cssSnippet:
-        "height: 56px; border-radius: 8px; background: rgba(211, 218, 198, 0.92); border: 1px solid #BFC1B7;"
+      cssSnippet: "height: 56px; border-radius: 8px; background: rgba(211, 218, 198, 0.92); border: 1px solid #BFC1B7;"
     }
   ],
   hoverDiffs: [
@@ -425,8 +568,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       hoverBorder: "#9A650F",
       hoverColor: "#111111",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".posthog-btn-primary { background: #CD8407; color: #111111; border: 1px solid #B17816; border-bottom-width: 3px; border-radius: 8px; transition: background-color 150ms ease, transform 150ms ease; }\n.posthog-btn-primary:hover { background: #EB9D2A; transform: translateY(-1px); }"
+      cssSnippet: ".posthog-btn-primary { background: #CD8407; color: #111111; border: 1px solid #B17816; border-bottom-width: 3px; border-radius: 8px; transition: background-color 150ms ease, transform 150ms ease; }\n.posthog-btn-primary:hover { background: #EB9D2A; transform: translateY(-1px); }"
     },
     {
       targetZh: "白底双轨辅助按钮（Install with AI）",
@@ -438,8 +580,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       hoverBorder: "#CD8407",
       hoverColor: "#111111",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".posthog-btn-secondary { background: #FFFFFF; color: #111111; border: 1px solid #B17816; border-bottom-width: 3px; border-radius: 8px; transition: background-color 150ms ease, border-color 150ms ease; }\n.posthog-btn-secondary:hover { background: #FDFDF8; border-color: #CD8407; }"
+      cssSnippet: ".posthog-btn-secondary { background: #FFFFFF; color: #111111; border: 1px solid #B17816; border-bottom-width: 3px; border-radius: 8px; transition: background-color 150ms ease, border-color 150ms ease; }\n.posthog-btn-secondary:hover { background: #FDFDF8; border-color: #CD8407; }"
     },
     {
       targetZh: "交互演示品红标签页（Ask PostHog anything）",
@@ -451,8 +592,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       hoverBorder: "#B62AD9",
       hoverColor: "#FFFFFF",
       transition: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-      cssSnippet:
-        ".posthog-tab { background: #E5E7E0; color: #374151; border-radius: 8px 8px 0 0; transition: background-color 150ms ease, color 150ms ease; }\n.posthog-tab[data-active='true'], .posthog-tab:hover { background: #B62AD9; color: #FFFFFF; }"
+      cssSnippet: ".posthog-tab { background: #E5E7E0; color: #374151; border-radius: 8px 8px 0 0; transition: background-color 150ms ease, color 150ms ease; }\n.posthog-tab[data-active='true'], .posthog-tab:hover { background: #B62AD9; color: #FFFFFF; }"
     }
   ]
 };

@@ -21,6 +21,7 @@ const showcaseFile = path.join(styleDir, "showcase.tsx");
 const thumbnailFile = path.join(styleDir, "thumbnail.tsx");
 
 const errors = [];
+const warnings = [];
 
 function relLum(hex) {
   const r = parseInt(hex.slice(1, 3), 16) / 255;
@@ -58,19 +59,43 @@ if (fs.existsSync(showcaseFile)) {
   const scSrc = fs.readFileSync(showcaseFile, "utf8");
   const lineCount = scSrc.split("\n").length;
   if (lineCount < 120) {
-    errors.push(`showcase.tsx is too thin (${lineCount} lines < 120); craft a rich, complete bespoke stage`);
+    errors.push(`showcase.tsx is too thin (${lineCount} lines < 120); craft a complete signature page`);
   }
   if (!scSrc.includes("physics")) {
     errors.push(`showcase.tsx must bind to the passed "physics" prop so Dark/Light & Radius switches work live`);
   }
-  if (/lorem ipsum/i.test(scSrc) || /DESIGN\.MD VERIFIED/i.test(scSrc)) {
-    errors.push(`showcase.tsx contains forbidden placeholder/self-praise text`);
+  if (!/(actionBg|signalBg)/.test(scSrc)) {
+    warnings.push(
+      `showcase.tsx does not reference physics.actionBg / physics.signalBg; ensure primary CTA and small signal accents are decoupled cleanly`
+    );
+  }
+  if (!/@(sm|md|lg|xl|2xl|3xl|4xl):/.test(scSrc)) {
+    errors.push(
+      `showcase.tsx must use Tailwind container queries (@2xl:, @3xl:, etc.) instead of window breakpoints so 3-column and full-width views never squish`
+    );
+  }
+  if (/<polyline\b/i.test(scSrc)) {
+    warnings.push(
+      `showcase.tsx contains a raw <polyline> chart; prefer crisp typographic anchors, latency rulers, or geometric schematics unless meticulously crafted`
+    );
+  }
+  const forbiddenPatterns = [
+    /lorem ipsum/i,
+    /DESIGN\.MD VERIFIED/i,
+    /替代模板味/,
+    /设计规范\s*·\s*即拷即用/,
+    /结构化字阶/
+  ];
+  for (const pat of forbiddenPatterns) {
+    if (pat.test(scSrc)) {
+      errors.push(`showcase.tsx contains forbidden placeholder or self-preaching copy matching ${pat}`);
+    }
   }
 }
 
 if (fs.existsSync(indexFile)) {
   const idxSrc = fs.readFileSync(indexFile, "utf8");
-  for (const req of ["Showcase:", "Thumbnail:", "goodForZh:", "notForZh:", "dosZh:", "dontsZh:"]) {
+  for (const req of ["Showcase:", "Thumbnail:", "goodForZh:", "notForZh:", "dosZh:", "dontsZh:", "references:"]) {
     if (!idxSrc.includes(req)) {
       errors.push(`index.ts missing required crafted field "${req.replace(":", "")}"`);
     }
@@ -84,18 +109,24 @@ if (fs.existsSync(indexFile)) {
     }
     const inkRatio = contrast(pal.ink, pal.canvas);
     const mutedRatio = contrast(pal.muted, pal.surface);
+    const accentRatio = contrast(pal.accentFg, pal.accent);
     if (inkRatio < 4.5) {
       errors.push(`${mode} palette fails WCAG AA body contrast: ink (${pal.ink}) vs canvas (${pal.canvas}) = ${inkRatio.toFixed(2)}:1 (< 4.5)`);
     }
     if (mutedRatio < 3.0) {
       errors.push(`${mode} palette muted contrast too low: muted (${pal.muted}) vs surface (${pal.surface}) = ${mutedRatio.toFixed(2)}:1 (< 3.0)`);
     }
+    if (accentRatio < 4.5) {
+      errors.push(`${mode} palette accent foreground contrast too low: accentFg (${pal.accentFg}) vs accent (${pal.accent}) = ${accentRatio.toFixed(2)}:1 (< 4.5)`);
+    }
   }
 }
+
+for (const w of warnings) console.warn(`[WARN] style/${slug}: ${w}`);
 
 if (errors.length > 0) {
   for (const e of errors) console.error(`[FAIL] style/${slug}: ${e}`);
   process.exit(1);
 }
 
-console.log(`[PASS] style/${slug} passed bespoke cartridge & WCAG contrast gates!`);
+console.log(`[PASS] style/${slug} passed bespoke cartridge, container-query, anti-slop & WCAG gates!`);

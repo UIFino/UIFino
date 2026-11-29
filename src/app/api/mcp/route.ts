@@ -61,7 +61,7 @@ const MCP_TOOLS = [
   {
     name: "match_ui_style",
     description:
-      "Match one of 10 UI style genres by tone, scenario, or slug and compile its DESIGN.md protocol and CSS variables.",
+      "Match UI style genres across 8 style families by group, tone, scenario, or slug and compile its DESIGN.md protocol and CSS variables.",
     inputSchema: {
       type: "object",
       properties: {
@@ -69,10 +69,25 @@ const MCP_TOOLS = [
           type: "string",
           description: "Optional exact style slug (e.g. hairline-grid, neo-brutalism)"
         },
+        group: {
+          type: "string",
+          enum: [
+            "all",
+            "minimal",
+            "expressive",
+            "editorial",
+            "cyber",
+            "organic",
+            "playful",
+            "luxury",
+            "system"
+          ],
+          default: "all"
+        },
         tone: { type: "string", enum: ["all", "dark", "light"], default: "all" },
         scenario: {
           type: "string",
-          enum: ["all", "landing", "dashboard", "ai-workspace", "docs"],
+          enum: ["all", "landing", "dashboard", "ai-workspace", "docs", "commerce", "community"],
           default: "all"
         },
         radius: { type: "number", enum: [0, 4, 8, 12, 16] }
@@ -238,13 +253,15 @@ function executeTool(name: string, args: ToolArgs): unknown {
         };
       }
 
+      const group = asString(args.group, "all");
       const tone = asString(args.tone, "all");
       const scenario = asString(args.scenario, "all");
       const matched = STYLE_ITEMS.filter((s) => {
+        const groupOk = group === "all" || s.group === group;
         const toneOk = tone === "all" || s.primaryTone === tone;
         const scenOk =
           scenario === "all" || s.scenarios.includes(scenario as (typeof s.scenarios)[number]);
-        return toneOk && scenOk;
+        return groupOk && toneOk && scenOk;
       });
 
       const primary = matched[0] ?? STYLE_ITEMS[0]!;

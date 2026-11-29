@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { compileStyleDesignMd, resolveStylePlaygroundPhysics, type UiStyleSpec } from "../index";
+import {
+  compileStyleDesignMd,
+  filterActiveStyleGroups,
+  filterActiveStyleScenarios,
+  resolveStylePlaygroundPhysics,
+  STYLE_GROUPS,
+  STYLE_SCENARIOS,
+  type UiStyleSpec
+} from "../index";
 
 const MOCK_BRUTAL_STYLE: UiStyleSpec = {
   id: "neo-brutalism",
@@ -80,5 +88,19 @@ describe("core/styles engine", () => {
     expect(slottedStyle.references).toEqual(["gumroad.com", "figma.com/brutal"]);
     expect(slottedStyle.Showcase).toBeDefined();
     expect(slottedStyle.Thumbnail).toBeDefined();
+  });
+
+  it("maintains 8 canonical style families and 6 scenarios with active-only filtering", () => {
+    expect(STYLE_GROUPS).toHaveLength(8);
+    expect(STYLE_SCENARIOS).toHaveLength(6);
+    expect(
+      filterActiveStyleGroups([{ group: "luxury" }, { group: "minimal" }, { group: "luxury" }])
+    ).toEqual(["minimal", "luxury"]);
+    expect(
+      filterActiveStyleScenarios([
+        { scenarios: ["commerce", "landing"] },
+        { scenarios: ["landing"] }
+      ])
+    ).toEqual(["landing", "commerce"]);
   });
 });

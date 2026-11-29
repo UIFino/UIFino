@@ -2,7 +2,7 @@
 /**
  * UIFino Zero-Conflict Styles Barrel Generator
  *
- * Scans src/registry/styles/* and regenerates src/registry/styles/index.ts.
+ * Scans src/registry/styles/* across all 8 style families and regenerates src/registry/styles/index.ts.
  */
 
 import fs from "node:fs";
@@ -10,6 +10,17 @@ import path from "node:path";
 
 const dryRun = process.argv.includes("--dry-run");
 const stylesRoot = path.resolve("src", "registry", "styles");
+
+const GROUP_ORDER = [
+  "minimal",
+  "expressive",
+  "editorial",
+  "cyber",
+  "organic",
+  "playful",
+  "luxury",
+  "system"
+];
 
 const PINNED_ORDER = [
   "hairline-grid",
@@ -37,8 +48,7 @@ const dirs = fs
     return a.localeCompare(b);
   });
 
-const minimal = [];
-const expressive = [];
+const byGroup = Object.fromEntries(GROUP_ORDER.map((g) => [g, []]));
 const imports = [];
 
 for (const slug of dirs) {
@@ -48,12 +58,13 @@ for (const slug of dirs) {
   const expMatch = src.match(/export\s+const\s+([A-Za-z0-9_]+)\s*:\s*UiStyleSpec\b/);
   if (!expMatch) continue;
   const exportName = expMatch[1];
-  const groupMatch = src.match(/group\s*:\s*["'](minimal|expressive)["']/);
+  const groupMatch = src.match(
+    /group\s*:\s*["'](minimal|expressive|editorial|cyber|organic|playful|luxury|system)["']/
+  );
   const group = groupMatch ? groupMatch[1] : "minimal";
 
   imports.push({ slug, exportName });
-  if (group === "expressive") expressive.push(exportName);
-  else minimal.push(exportName);
+  byGroup[group].push(exportName);
 }
 
 const importBlock = imports
@@ -62,6 +73,16 @@ const importBlock = imports
   .map((it) => `import { ${it.exportName} } from "./${it.slug}";`)
   .join("\n");
 
+const orderedOthers = GROUP_ORDER.filter((g) => g !== "minimal" && g !== "expressive").flatMap(
+  (g) => byGroup[g]
+);
+
+const styleItemsBody = [
+  "  ...MINIMAL_STYLE_ITEMS",
+  "  ...EXPRESSIVE_STYLE_ITEMS",
+  ...orderedOthers.map((n) => `  ${n}`)
+].join(",\n");
+
 const out = `import type { UiStyleSpec } from "@/core/styles";
 ${importBlock}
 
@@ -69,16 +90,15 @@ export * from "./_taxonomy";
 export * from "./_fit";
 
 export const MINIMAL_STYLE_ITEMS: readonly UiStyleSpec[] = [
-${minimal.map((n) => `  ${n}`).join(",\n")}
+${byGroup.minimal.map((n) => `  ${n}`).join(",\n")}
 ];
 
 export const EXPRESSIVE_STYLE_ITEMS: readonly UiStyleSpec[] = [
-${expressive.map((n) => `  ${n}`).join(",\n")}
+${byGroup.expressive.map((n) => `  ${n}`).join(",\n")}
 ];
 
 export const STYLE_ITEMS: readonly UiStyleSpec[] = [
-  ...MINIMAL_STYLE_ITEMS,
-  ...EXPRESSIVE_STYLE_ITEMS
+${styleItemsBody}
 ];
 
 export function findUiStyleBySlug(slug: string): UiStyleSpec | undefined {
@@ -88,8 +108,8 @@ export function findUiStyleBySlug(slug: string): UiStyleSpec | undefined {
 
 const target = path.join(stylesRoot, "index.ts");
 if (dryRun) {
-  console.log(`[dry-run] Discovered ${minimal.length} minimal + ${expressive.length} expressive styles.`);
+  console.log(`[dry-run] Discovered ${imports.length} styles across 8 families.`);
 } else {
   fs.writeFileSync(target, out, "utf8");
-  console.log(`[sync] Updated ${target} (${minimal.length + expressive.length} styles).`);
+  console.log(`[sync] Updated ${target} (${imports.length} styles).`);
 }

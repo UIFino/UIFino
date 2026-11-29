@@ -11,12 +11,15 @@ import { SegmentedControl } from "@/components/primitives/segmented";
 import type { ThemeMode } from "@/core/tokens";
 import { Link } from "@/i18n/navigation";
 import {
+  getActiveStyleGroupFilters,
+  getActiveStyleScenarioFilters,
+  STYLE_GROUP_FILTER_LABELS,
   STYLE_GROUP_LABELS,
   STYLE_ITEMS,
-  STYLE_SCENARIO_FILTERS,
   STYLE_SCENARIO_LABELS,
   STYLE_TONE_FILTERS,
   STYLE_TONE_LABELS,
+  type StyleGroupFilter,
   type StyleScenarioFilter,
   type StyleToneFilter
 } from "@/registry/styles";
@@ -30,15 +33,22 @@ export function StylesListView() {
   const locale = useLocale();
   const isZh = locale === "zh";
 
+  const activeGroupFilters = getActiveStyleGroupFilters(STYLE_ITEMS);
+  const activeScenarioFilters = getActiveStyleScenarioFilters(STYLE_ITEMS);
+
+  const [groupRaw, setGroup] = useQueryState("group", parseAsString.withDefault("all"));
   const [toneRaw, setTone] = useQueryState("tone", parseAsString.withDefault("all"));
   const [scenarioRaw, setScenario] = useQueryState("scenario", parseAsString.withDefault("all"));
   const [search, setSearch] = useQueryState("q", parseAsString.withDefault(""));
   const [modeRaw, setMode] = useQueryState("mode", parseAsString.withDefault("auto"));
 
+  const group: StyleGroupFilter = activeGroupFilters.includes(groupRaw as StyleGroupFilter)
+    ? (groupRaw as StyleGroupFilter)
+    : "all";
   const tone: StyleToneFilter = STYLE_TONE_FILTERS.includes(toneRaw as StyleToneFilter)
     ? (toneRaw as StyleToneFilter)
     : "all";
-  const scenario: StyleScenarioFilter = STYLE_SCENARIO_FILTERS.includes(
+  const scenario: StyleScenarioFilter = activeScenarioFilters.includes(
     scenarioRaw as StyleScenarioFilter
   )
     ? (scenarioRaw as StyleScenarioFilter)
@@ -48,6 +58,7 @@ export function StylesListView() {
 
   const q = search.trim().toLowerCase();
   const filtered = STYLE_ITEMS.filter((item) => {
+    const groupOk = group === "all" || item.group === group;
     const toneOk = tone === "all" || item.primaryTone === tone;
     const scenarioOk = scenario === "all" || item.scenarios.includes(scenario);
     const qOk =
@@ -56,6 +67,8 @@ export function StylesListView() {
         item.name,
         item.nameZh,
         item.slug,
+        STYLE_GROUP_LABELS[item.group].zh,
+        STYLE_GROUP_LABELS[item.group].en,
         `${item.defaultRadius}px`,
         item.summaryEn,
         item.summaryZh,
@@ -64,10 +77,11 @@ export function StylesListView() {
         .join(" ")
         .toLowerCase()
         .includes(q);
-    return toneOk && scenarioOk && qOk;
+    return groupOk && toneOk && scenarioOk && qOk;
   });
 
   const handleReset = () => {
+    void setGroup("all");
     void setTone("all");
     void setScenario("all");
     void setSearch("");
@@ -80,6 +94,17 @@ export function StylesListView() {
           left={
             <>
               <SegmentedControl
+                options={activeGroupFilters.map((gf) => ({
+                  value: gf,
+                  label: isZh
+                    ? STYLE_GROUP_FILTER_LABELS[gf].zh
+                    : STYLE_GROUP_FILTER_LABELS[gf].en
+                }))}
+                value={group}
+                onChange={(v) => void setGroup(v)}
+              />
+
+              <SegmentedControl
                 options={STYLE_TONE_FILTERS.map((tf) => ({
                   value: tf,
                   label: isZh ? STYLE_TONE_LABELS[tf].zh : STYLE_TONE_LABELS[tf].en
@@ -89,7 +114,7 @@ export function StylesListView() {
               />
 
               <SegmentedControl
-                options={STYLE_SCENARIO_FILTERS.map((sf) => ({
+                options={activeScenarioFilters.map((sf) => ({
                   value: sf,
                   label: isZh ? STYLE_SCENARIO_LABELS[sf].zh : STYLE_SCENARIO_LABELS[sf].en
                 }))}

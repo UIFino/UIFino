@@ -1,4 +1,5 @@
 import type { CatalogDomainCategory } from "@/core/design-md";
+import { filterActiveStyleGroups, filterActiveStyleScenarios } from "@/core/styles";
 import type { AppLocale } from "@/i18n/routing";
 import {
   CATALOG_CATEGORY_LABELS,
@@ -8,7 +9,11 @@ import {
 import { BLOCK_CATEGORIES } from "@/registry/components/blocks";
 import { MOTION_CATEGORIES } from "@/registry/components/motion";
 import { SECTION_CATEGORIES } from "@/registry/components/sections";
-import { EXPRESSIVE_STYLE_ITEMS, MINIMAL_STYLE_ITEMS } from "@/registry/styles";
+import {
+  STYLE_GROUP_LABELS,
+  STYLE_ITEMS,
+  STYLE_SCENARIO_LABELS
+} from "@/registry/styles";
 
 export type NavChannelKey =
   | "catalog"
@@ -98,16 +103,15 @@ export function getGlobalNavFlyouts(
       },
       columns: [
         {
-          heading: isZh ? "现代克制" : "Minimal",
-          links: MINIMAL_STYLE_ITEMS.map((item) => ({
-            label: isZh ? item.nameZh : item.name,
-            href: `/styles/${item.slug}`,
-            swatch: item.swatch
+          heading: isZh ? "流派族系" : "Families",
+          links: filterActiveStyleGroups(STYLE_ITEMS).map((group) => ({
+            label: isZh ? STYLE_GROUP_LABELS[group].zh : STYLE_GROUP_LABELS[group].en,
+            href: `/styles?group=${encodeURIComponent(group)}`
           }))
         },
         {
-          heading: isZh ? "质感先锋" : "Expressive",
-          links: EXPRESSIVE_STYLE_ITEMS.map((item) => ({
+          heading: isZh ? "代表流派" : "Featured",
+          links: STYLE_ITEMS.slice(0, 8).map((item) => ({
             label: isZh ? item.nameZh : item.name,
             href: `/styles/${item.slug}`,
             swatch: item.swatch
@@ -115,12 +119,10 @@ export function getGlobalNavFlyouts(
         },
         {
           heading: isZh ? "适用场景" : "Scenes",
-          links: [
-            { label: isZh ? "宣传官网" : "Landing", href: "/styles?scenario=landing" },
-            { label: isZh ? "数据后台" : "Dashboard", href: "/styles?scenario=dashboard" },
-            { label: isZh ? "智能工作台" : "AI Studio", href: "/styles?scenario=ai-workspace" },
-            { label: isZh ? "文档阅读" : "Docs", href: "/styles?scenario=docs" }
-          ]
+          links: filterActiveStyleScenarios(STYLE_ITEMS).map((sc) => ({
+            label: isZh ? STYLE_SCENARIO_LABELS[sc].zh : STYLE_SCENARIO_LABELS[sc].en,
+            href: `/styles?scenario=${encodeURIComponent(sc)}`
+          }))
         }
       ]
     },

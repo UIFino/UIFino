@@ -1,4 +1,6 @@
 import type { UiStyleSpec } from "@/core/styles";
+import { HairlineGridShowcase } from "./showcase";
+import { HairlineGridThumbnail } from "./thumbnail";
 
 export const hairlineGridStyle: UiStyleSpec = {
   id: "hairline-grid",
@@ -8,61 +10,68 @@ export const hairlineGridStyle: UiStyleSpec = {
   group: "minimal",
   primaryTone: "dark",
   scenarios: ["landing", "dashboard", "docs"],
-  swatch: ["#0A0B0E", "#D4FF33"],
+  swatch: ["#09090B", "#D4FF33"],
   summaryEn:
-    "Architectural 1px structural dividers, 0px sharp corners, zero drop shadows, and high-visibility signal lime telemetry accents.",
+    "Architectural 1px collapsed structural dividers, 0px sharp corners, crosshair registration marks, monochrome actions, and micro-area acid lime signals.",
   summaryZh:
-    "以 1px 建筑感贯穿细线划分版面，配合 0px 利落直角、零投影平面与荧光绿高亮信号色，适合精密工程与开发者平台。",
+    "以共享 1px 贯穿细线与十字准星搭建建筑网格，配合 0px 利落直角、黑白高反差主按钮与极小面积荧光信号色，适合精密工程与开发者平台。",
   defaultRadius: 0,
   radiusLabelEn: "0px Architectural Sharp",
   radiusLabelZh: "0px 建筑直角",
-  borderSpec: "1px solid #1E222A",
-  shadowSpec: "none (1px structural grid only)",
+  borderSpec: "1px solid #23252C (collapsed structural seams)",
+  shadowSpec: "none (pure 1px planar grid hierarchy)",
   surfaceEffect: "hairline",
   fonts: {
-    display: "Inter",
-    body: "Inter",
-    mono: "JetBrains Mono",
-    tracking: "-0.025em",
+    display: "Geist",
+    body: "Geist",
+    mono: "Geist Mono",
+    tracking: "-0.03em",
     serif: false
   },
   dark: {
-    canvas: "#0A0B0E",
-    surface: "#101217",
-    elevated: "#161920",
-    border: "#1F242D",
-    ink: "#F3F5F8",
-    muted: "#8B93A1",
+    canvas: "#09090B",
+    surface: "#0F1013",
+    elevated: "#16171C",
+    border: "#23252C",
+    ink: "#F4F4F6",
+    muted: "#8A8F9E",
     accent: "#D4FF33",
-    accentFg: "#0A0B0E"
+    accentFg: "#09090B"
   },
   light: {
-    canvas: "#F7F8FA",
+    canvas: "#FAFAFA",
     surface: "#FFFFFF",
-    elevated: "#F0F2F5",
-    border: "#DCE0E8",
-    ink: "#0D0F14",
-    muted: "#5A6270",
-    accent: "#3F6212",
-    accentFg: "#FFFFFF"
+    elevated: "#F4F4F5",
+    border: "#E4E4E7",
+    ink: "#09090B",
+    muted: "#52525B",
+    accent: "#C9F81E",
+    accentFg: "#09090B"
   },
-  dosEn: [
-    "Collapse adjacent card borders into shared 1px structural grid lines.",
-    "Reserve the signal accent strictly for active indicators and primary CTAs.",
-    "Enable tabular-nums on every metric, badge, and timestamp."
-  ],
+  goodForZh: ["开发者基础设施官网", "边缘计算与 API 文档", "工程基准展示页", "精密技术更新日志"],
+  goodForEn: ["Developer Infra Landing", "Edge & API Docs", "Engineering Benchmarks", "Technical Changelogs"],
+  notForZh: ["情绪化艺术海报", "促销秒杀电商", "亲子娱乐消费应用"],
+  notForEn: ["Festive Promo Banners", "Flash-Sale E-commerce", "Playful Consumer Apps"],
   dosZh: [
-    "相邻模块共用 1px 贯穿分割线，保持网格对齐。",
-    "高饱和信号色只用于主按钮与当前激活态。",
-    "所有统计数字与时间戳开启等宽数字对齐（tabular-nums）。"
+    "相邻模块采用共享 1px 贯穿分割线无缝拼接，并在关键交点放置 9px 十字准星。",
+    "主按钮保持纯粹黑白高反差，将荧光信号色严格控制在 2%～5% 的微徽章与状态点。",
+    "所有延迟、版本号与指标数字强制开启等宽数字对齐（tabular-nums）。"
   ],
-  dontsEn: [
-    "Avoid rounded pill cards or blurred ambient drop shadows.",
-    "Avoid stacking multiple decorative gradients behind data tables."
+  dosEn: [
+    "Collapse adjacent cells into shared 1px structural seams anchored by subtle 9px corner crosshairs.",
+    "Keep primary CTAs strictly monochrome and confine signal lime to 2%–5% micro badges and status dots.",
+    "Enable tabular-nums on every latency metric, release hash, and SLA figure."
   ],
   dontsZh: [
-    "禁止混用大圆角胶囊卡片或大范围模糊投影。",
-    "禁止在数据密集区叠加多层彩色背景渐变。"
+    "禁止在亮色模式下把荧光绿压暗成浑浊军绿色并大面积涂满按钮或图表。",
+    "禁止将卡片拆散成带阴影的圆角孤岛，或叠加多层彩色背景渐变。"
   ],
-  tags: ["hairline", "grid", "architectural", "0px", "devtools"]
+  dontsEn: [
+    "Never darken signal lime into muddy olive green to fill large buttons or charts in Light mode.",
+    "Avoid floating rounded shadow cards or stacking decorative gradients behind structural grids."
+  ],
+  tags: ["hairline", "grid", "architectural", "0px", "devtools"],
+  references: ["vercel.com", "getdesign.md", "linear.app"],
+  Showcase: HairlineGridShowcase,
+  Thumbnail: HairlineGridThumbnail
 };

@@ -21,7 +21,7 @@ export default async function StyleDetailPage({
 
   return (
     <Suspense fallback={<LoadingGridSkeleton count={4} />}>
-      <StyleDetailView item={item} />
+      <StyleDetailView slug={item.slug} />
     </Suspense>
   );
 }

@@ -1,7 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ArrowLeft,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Minimize2
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { parseAsString, useQueryState } from "nuqs";
 import { DualSwatch } from "@/components/primitives/dual-swatch";
@@ -20,6 +27,7 @@ import { useDownload } from "@/hooks/use-download";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import {
+  findUiStyleBySlug,
   getActiveStyleScenarioFilters,
   STYLE_GROUP_LABELS,
   STYLE_ITEMS,
@@ -27,7 +35,7 @@ import {
   type StyleScenarioFilter
 } from "@/registry/styles";
 import { useWorkbenchPresetStore } from "@/stores/workbench-preset.store";
-import { LiveStyleCanonicalStage, type StyleStageTemplate } from "../specimens/canonical-stage";
+import { LiveStyleCanonicalStage, type StyleStageView } from "../specimens/canonical-stage";
 import { StylePalettePanel } from "./palette-panel";
 import { StyleRightInspector } from "./right-inspector";
 import { StyleGuardrailsTab } from "./tab-guardrails";
@@ -35,14 +43,9 @@ import { StyleGuardrailsTab } from "./tab-guardrails";
 type StyleDetailTab = "live" | "palette" | "guardrails";
 
 const RADIUS_STOPS: readonly RadiusStop[] = [0, 4, 8, 16];
-const VALID_TEMPLATES: readonly StyleStageTemplate[] = [
-  "dashboard",
-  "landing",
-  "cards",
-  "typography"
-];
 
-export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
+export function StyleDetailView({ slug }: { readonly slug: string }) {
+  const item = findUiStyleBySlug(slug) ?? STYLE_ITEMS[0]!;
   const t = useTranslations("styles");
   const locale = useLocale();
   const isZh = locale === "zh";
@@ -54,9 +57,10 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
   const setStageMode = useWorkbenchPresetStore((s) => s.setStageMode);
 
   const [tabParam, setTabParam] = useQueryState("tab", parseAsString);
-  const [tplParam, setTplParam] = useQueryState("tpl", parseAsString);
+  const [viewParam, setViewParam] = useQueryState("view", parseAsString);
   const [modeParam, setModeParam] = useQueryState("mode", parseAsString);
   const [radiusParam, setRadiusParam] = useQueryState("r", parseAsString);
+  const [focusParam, setFocusParam] = useQueryState("focus", parseAsString);
 
   // Left style rail search, scenario filter & collapsible directory state
   const [railSearch, setRailSearch] = useState("");
@@ -66,17 +70,10 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
   const hasCustomShowcase = Boolean(item.Showcase);
   const tab: StyleDetailTab =
     tabParam === "palette" || tabParam === "guardrails" ? tabParam : "live";
-  const hasValidGenericTpl = VALID_TEMPLATES.includes(tplParam as StyleStageTemplate);
-  const activeStageChoice: "showcase" | StyleStageTemplate =
-    hasCustomShowcase && !hasValidGenericTpl
-      ? "showcase"
-      : hasValidGenericTpl
-        ? (tplParam as StyleStageTemplate)
-        : "dashboard";
-  const template: StyleStageTemplate = hasValidGenericTpl
-    ? (tplParam as StyleStageTemplate)
-    : "dashboard";
-  const preferGeneric = hasCustomShowcase && activeStageChoice !== "showcase";
+  const stageView: StyleStageView =
+    hasCustomShowcase && viewParam !== "specimen" ? "showcase" : "specimen";
+  const isFocusStage = focusParam === "1" && tab === "live";
+
   const mode: ThemeMode =
     modeParam === "dark" || modeParam === "light" ? modeParam : item.primaryTone;
   const parsedR = radiusParam !== null ? Number(radiusParam) : NaN;
@@ -85,12 +82,13 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
     : item.defaultRadius;
 
   const preservedQuery = new URLSearchParams();
-  if (hasValidGenericTpl && tplParam) preservedQuery.set("tpl", tplParam);
+  if (viewParam === "specimen") preservedQuery.set("view", "specimen");
   if (modeParam === "dark" || modeParam === "light") preservedQuery.set("mode", modeParam);
   if (radiusParam !== null && RADIUS_STOPS.includes(parsedR as RadiusStop)) {
     preservedQuery.set("r", radiusParam);
   }
   if (tab !== "live") preservedQuery.set("tab", tab);
+  if (focusParam === "1") preservedQuery.set("focus", "1");
   const preservedQs = preservedQuery.toString();
   const buildStyleHref = (slug: string) =>
     preservedQs ? `/styles/${slug}?${preservedQs}` : `/styles/${slug}`;
@@ -136,131 +134,147 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
 
   return (
     <div className="band-full">
-      <div className="shell-wrap grid grid-cols-1 lg:grid-cols-[208px_minmax(0,1fr)]">
-        {/* Left Sticky Styles Tree Rail (208px aligned 1:1 with Catalog) */}
-        <aside className="border-hairline bg-canvas order-2 border-t pb-3 lg:sticky lg:top-[var(--header-h)] lg:order-1 lg:h-[calc(100dvh-var(--header-h))] lg:overflow-y-auto lg:border-t-0 lg:border-r">
-          <div className="border-hairline flex min-h-[44px] items-center border-b px-3">
-            <Link
-              href="/styles"
-              className="group border-hairline bg-surface text-ink hover:border-strong flex h-7 w-full items-center justify-between border px-2.5 text-xs font-medium transition-colors hover:bg-gray-100"
-            >
-              <span className="flex items-center gap-1.5">
-                <ArrowLeft className="text-muted group-hover:text-ink h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
-                <span>{t("allStyles")}</span>
-              </span>
-              <span className="text-subtle group-hover:text-muted font-mono text-[10.5px]">
-                {STYLE_ITEMS.length}
-              </span>
-            </Link>
-          </div>
-
-          <div className="my-3 grid gap-1.5 px-3">
-            <SearchInput
-              value={railSearch}
-              onChange={(e) => setRailSearch(e.target.value)}
-              placeholder={isZh ? "搜流派 / 标签…" : "Filter styles…"}
-              wrapperClassName="h-7 px-2"
-              className="text-[11.5px]"
-            />
-
-            <select
-              aria-label={isZh ? "按适用场景筛选" : "Filter by scenario"}
-              value={railScenario}
-              onChange={(e) => setRailScenario(e.target.value as StyleScenarioFilter)}
-              className="border-hairline bg-surface text-ink h-7 w-full cursor-pointer border px-2 text-[11px]"
-            >
-              {activeScenarioFilters.map((sc) => (
-                <option key={sc} value={sc}>
-                  {isZh ? STYLE_SCENARIO_LABELS[sc].zh : STYLE_SCENARIO_LABELS[sc].en}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {groupedRail.length === 0 ? (
-            <div className="text-muted px-3 py-4 text-center text-[11.5px]">
-              <div>{isZh ? "没有匹配流派" : "No matches"}</div>
-              <button
-                type="button"
-                onClick={() => {
-                  setRailSearch("");
-                  setRailScenario("all");
-                }}
-                className="text-accent-text mt-1.5 cursor-pointer font-mono text-[11px] hover:underline"
+      <div
+        className={cn(
+          "shell-wrap grid grid-cols-1",
+          isFocusStage ? "lg:grid-cols-1" : "lg:grid-cols-[208px_minmax(0,1fr)]"
+        )}
+      >
+        {/* Left Sticky Styles Tree Rail (hidden when Full-Width Focus Stage is active) */}
+        {!isFocusStage ? (
+          <aside className="border-hairline bg-canvas order-2 border-t pb-3 lg:sticky lg:top-[var(--header-h)] lg:order-1 lg:h-[calc(100dvh-var(--header-h))] lg:overflow-y-auto lg:border-t-0 lg:border-r">
+            <div className="border-hairline flex min-h-[44px] items-center border-b px-3">
+              <Link
+                href="/styles"
+                className="group border-hairline bg-surface text-ink hover:border-strong flex h-7 w-full items-center justify-between border px-2.5 text-xs font-medium transition-colors hover:bg-gray-100"
               >
-                {isZh ? "重置筛选" : "Reset"}
-              </button>
+                <span className="flex items-center gap-1.5">
+                  <ArrowLeft className="text-muted group-hover:text-ink h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+                  <span>{t("allStyles")}</span>
+                </span>
+                <span className="text-subtle group-hover:text-muted font-mono text-[10.5px]">
+                  {STYLE_ITEMS.length}
+                </span>
+              </Link>
             </div>
-          ) : null}
 
-          {groupedRail.map((group) => {
-            const isGroupOpen = openGroups[group.id] ?? true;
-            const expanded = Boolean(q || railScenario !== "all" || isGroupOpen);
-            const groupLabel = isZh
-              ? STYLE_GROUP_LABELS[group.id].zh
-              : STYLE_GROUP_LABELS[group.id].en;
+            <div className="my-3 grid gap-1.5 px-3">
+              <SearchInput
+                value={railSearch}
+                onChange={(e) => setRailSearch(e.target.value)}
+                placeholder={isZh ? "搜流派 / 标签…" : "Filter styles…"}
+                wrapperClassName="h-7 px-2"
+                className="text-[11.5px]"
+              />
 
-            return (
-              <div key={group.id} className="mb-1.5">
+              <select
+                aria-label={isZh ? "按适用场景筛选" : "Filter by scenario"}
+                value={railScenario}
+                onChange={(e) => setRailScenario(e.target.value as StyleScenarioFilter)}
+                className="border-hairline bg-surface text-ink h-7 w-full cursor-pointer border px-2 text-[11px]"
+              >
+                {activeScenarioFilters.map((sc) => (
+                  <option key={sc} value={sc}>
+                    {isZh ? STYLE_SCENARIO_LABELS[sc].zh : STYLE_SCENARIO_LABELS[sc].en}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {groupedRail.length === 0 ? (
+              <div className="text-muted px-3 py-4 text-center text-[11.5px]">
+                <div>{isZh ? "没有匹配流派" : "No matches"}</div>
                 <button
                   type="button"
-                  onClick={() =>
-                    setOpenGroups((prev) => ({
-                      ...prev,
-                      [group.id]: !(prev[group.id] ?? true)
-                    }))
-                  }
-                  aria-expanded={expanded}
-                  className="hover:bg-surface-hover flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-left text-[12.5px] transition-colors"
+                  onClick={() => {
+                    setRailSearch("");
+                    setRailScenario("all");
+                  }}
+                  className="text-accent-text mt-1.5 cursor-pointer font-mono text-[11px] hover:underline"
                 >
-                  <span
-                    className={cn(
-                      "flex items-center gap-1.5",
-                      expanded ? "text-ink font-semibold" : "text-muted font-medium"
-                    )}
-                  >
-                    {expanded ? (
-                      <ChevronDown className="text-muted h-3.5 w-3.5 shrink-0" />
-                    ) : (
-                      <ChevronRight className="text-subtle h-3.5 w-3.5 shrink-0" />
-                    )}
-                    <span>{groupLabel}</span>
-                  </span>
-                  <span className="text-subtle font-mono text-[11px]">{group.items.length}</span>
+                  {isZh ? "重置筛选" : "Reset"}
                 </button>
-
-                {expanded ? (
-                  <div className="border-hairline ml-[19px] border-l py-0.5">
-                    {group.items.map((s) => {
-                      const active = s.slug === item.slug;
-                      return (
-                        <Link
-                          key={s.slug}
-                          href={buildStyleHref(s.slug)}
-                          className={cn(
-                            "flex items-center gap-2 border-r-2 py-1.5 pr-3 pl-3.5 text-[12.5px] transition-colors",
-                            active
-                              ? "border-r-accent-text bg-elevated text-ink font-semibold"
-                              : "text-muted hover:bg-surface-hover hover:text-ink border-r-transparent"
-                          )}
-                        >
-                          <DualSwatch swatch={s.swatch} />
-                          <span className="truncate">{isZh ? s.nameZh : s.name}</span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                ) : null}
               </div>
-            );
-          })}
-        </aside>
+            ) : null}
+
+            {groupedRail.map((group) => {
+              const isGroupOpen = openGroups[group.id] ?? true;
+              const expanded = Boolean(q || railScenario !== "all" || isGroupOpen);
+              const groupLabel = isZh
+                ? STYLE_GROUP_LABELS[group.id].zh
+                : STYLE_GROUP_LABELS[group.id].en;
+
+              return (
+                <div key={group.id} className="mb-1.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenGroups((prev) => ({
+                        ...prev,
+                        [group.id]: !(prev[group.id] ?? true)
+                      }))
+                    }
+                    aria-expanded={expanded}
+                    className="hover:bg-surface-hover flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-left text-[12.5px] transition-colors"
+                  >
+                    <span
+                      className={cn(
+                        "flex items-center gap-1.5",
+                        expanded ? "text-ink font-semibold" : "text-muted font-medium"
+                      )}
+                    >
+                      {expanded ? (
+                        <ChevronDown className="text-muted h-3.5 w-3.5 shrink-0" />
+                      ) : (
+                        <ChevronRight className="text-subtle h-3.5 w-3.5 shrink-0" />
+                      )}
+                      <span>{groupLabel}</span>
+                    </span>
+                    <span className="text-subtle font-mono text-[11px]">{group.items.length}</span>
+                  </button>
+
+                  {expanded ? (
+                    <div className="border-hairline ml-[19px] border-l py-0.5">
+                      {group.items.map((s) => {
+                        const active = s.slug === item.slug;
+                        return (
+                          <Link
+                            key={s.slug}
+                            href={buildStyleHref(s.slug)}
+                            className={cn(
+                              "flex items-center gap-2 border-r-2 py-1.5 pr-3 pl-3.5 text-[12.5px] transition-colors",
+                              active
+                                ? "border-r-accent-text bg-elevated text-ink font-semibold"
+                                : "text-muted hover:bg-surface-hover hover:text-ink border-r-transparent"
+                            )}
+                          >
+                            <DualSwatch swatch={s.swatch} />
+                            <span className="truncate">{isZh ? s.nameZh : s.name}</span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+          </aside>
+        ) : null}
 
         {/* Center + Right Golden Workbench */}
         <div className="order-1 min-w-0 lg:order-2">
           {/* Top 44px Sticky Control Strip */}
           <div className="border-hairline bg-canvas sticky top-[var(--header-h)] z-20 flex min-h-[44px] flex-wrap items-center justify-between gap-2 border-b px-4">
             <div className="flex flex-wrap items-center gap-1">
+              {isFocusStage ? (
+                <div className="border-hairline mr-2 flex items-center gap-2 border-r pr-3">
+                  <DualSwatch swatch={item.swatch} />
+                  <span className="text-ink text-xs font-semibold">
+                    {isZh ? item.nameZh : item.name}
+                  </span>
+                </div>
+              ) : null}
+
               {viewTabs.map((vt) => {
                 const active = tab === vt.id;
                 return (
@@ -280,34 +294,18 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
                 );
               })}
 
-              {tab === "live" ? (
+              {tab === "live" && hasCustomShowcase ? (
                 <div className="border-hairline ml-2 border-l pl-3">
                   <SegmentedControl
                     options={[
-                      ...(hasCustomShowcase
-                        ? [
-                            {
-                              value: "showcase" as const,
-                              label: isZh ? "专属样板" : "Signature"
-                            }
-                          ]
-                        : []),
-                      { value: "dashboard" as const, label: t("tplDashboard") },
-                      { value: "landing" as const, label: t("tplLanding") },
-                      { value: "cards" as const, label: t("tplCards") },
-                      { value: "typography" as const, label: t("tplType") }
+                      { value: "showcase" as const, label: t("viewShowcase") },
+                      { value: "specimen" as const, label: t("viewSpecimen") }
                     ]}
-                    value={activeStageChoice}
-                    onChange={(nextChoice) =>
-                      void setTplParam(
-                        nextChoice === "showcase"
-                          ? null
-                          : !hasCustomShowcase && nextChoice === "dashboard"
-                            ? null
-                            : nextChoice
-                      )
+                    value={stageView}
+                    onChange={(nextView) =>
+                      void setViewParam(nextView === "showcase" ? null : "specimen")
                     }
-                    itemClassName="h-[28px] px-2 text-[11.5px]"
+                    itemClassName="h-[28px] px-2.5 text-[11.5px]"
                   />
                 </div>
               ) : null}
@@ -337,6 +335,27 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
                     onChange={(nextMode) => void setModeParam(nextMode)}
                     itemClassName="h-[28px] px-2 text-[11.5px]"
                   />
+
+                  <button
+                    type="button"
+                    onClick={() => void setFocusParam(isFocusStage ? null : "1")}
+                    title={isFocusStage ? t("exitExpand") : t("expandStage")}
+                    className={cn(
+                      "border-hairline inline-flex h-[30px] cursor-pointer items-center gap-1.5 border px-2.5 text-[11.5px] font-medium transition-colors",
+                      isFocusStage
+                        ? "border-accent-border bg-elevated text-ink"
+                        : "bg-code text-muted hover:bg-surface-hover hover:text-ink"
+                    )}
+                  >
+                    {isFocusStage ? (
+                      <Minimize2 className="h-3.5 w-3.5" />
+                    ) : (
+                      <Maximize2 className="h-3.5 w-3.5" />
+                    )}
+                    <span className="hidden sm:inline">
+                      {isFocusStage ? t("exitExpand") : t("expandStage")}
+                    </span>
+                  </button>
                 </>
               ) : null}
 
@@ -362,13 +381,20 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
             </div>
           </div>
 
-          {/* Main 100% Full-Bleed Center Stage + 340px Sticky Inspector */}
-          <div className="grid grid-cols-1 items-start xl:grid-cols-[minmax(0,1fr)_340px]">
+          {/* Main Full-Height Center Stage + Optional 340px Sticky Inspector */}
+          <div
+            className={cn(
+              "grid grid-cols-1 items-stretch",
+              isFocusStage ? "xl:grid-cols-1" : "xl:grid-cols-[minmax(0,1fr)_340px]"
+            )}
+          >
             <div
               className={cn(
-                "min-w-0",
+                "flex min-w-0 flex-col",
                 tab === "live"
-                  ? "xl:max-h-[calc(100dvh-var(--header-h)-44px)] xl:overflow-y-auto"
+                  ? isFocusStage
+                    ? "min-h-[calc(100dvh-var(--header-h)-44px)]"
+                    : "min-h-[calc(100dvh-var(--header-h)-44px)] xl:h-[calc(100dvh-var(--header-h)-44px)] xl:overflow-y-auto"
                   : "p-5"
               )}
             >
@@ -377,10 +403,9 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
                   style={item}
                   mode={mode}
                   isZh={isZh}
-                  template={template}
+                  view={stageView}
                   radiusOverride={liveRadius}
                   fullBleed
-                  preferGeneric={preferGeneric}
                 />
               ) : tab === "palette" ? (
                 <div className="grid gap-4">
@@ -392,16 +417,18 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
               )}
             </div>
 
-            <StyleRightInspector
-              item={item}
-              isZh={isZh}
-              stageMode={mode}
-              liveRadius={liveRadius}
-              onCopyMd={() => void copy(rawMd, `Copied ${item.name} DESIGN.md`)}
-              onCopyCss={() => void copy(rawCss, `Copied ${item.name} CSS tokens`)}
-              onDownloadMd={() => downloadText(`${item.slug}-DESIGN.md`, rawMd)}
-              onApplySkin={handleApplyToWorkbench}
-            />
+            {!isFocusStage ? (
+              <StyleRightInspector
+                item={item}
+                isZh={isZh}
+                stageMode={mode}
+                liveRadius={liveRadius}
+                onCopyMd={() => void copy(rawMd, `Copied ${item.name} DESIGN.md`)}
+                onCopyCss={() => void copy(rawCss, `Copied ${item.name} CSS tokens`)}
+                onDownloadMd={() => downloadText(`${item.slug}-DESIGN.md`, rawMd)}
+                onApplySkin={handleApplyToWorkbench}
+              />
+            ) : null}
           </div>
         </div>
       </div>

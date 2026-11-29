@@ -121,6 +121,22 @@ export interface UiStyleSpec extends BrandSkinContract {
 export interface ResolvedStylePlaygroundPhysics {
   readonly mode: ThemeMode;
   readonly palette: ThemePalette;
+  /** Primary action button fill & foreground (decouples restrained monochrome CTAs from luminous signal accents) */
+  readonly actionBg: string;
+  readonly actionFg: string;
+  /** Small-area signature signal accent fill & foreground (pills, ribbons, active markers) */
+  readonly signalBg: string;
+  readonly signalFg: string;
+  /** Guaranteed readable inline accent text against card/canvas surfaces (falls back to ink when < 4.5:1) */
+  readonly accentText: string;
+  /** Soft translucent wash for subtle highlight badges and active tints */
+  readonly accentSoft: string;
+  /** Refined accent border tone */
+  readonly accentBorder: string;
+  /** Low-opacity secondary divider color */
+  readonly subtleBorder: string;
+  /** Whether this style uses collapsed shared 1px architectural seams */
+  readonly isHairlineGrid: boolean;
   readonly cardRadiusPx: number;
   readonly ctrlRadiusPx: number;
   readonly badgeRadiusPx: number;

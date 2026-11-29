@@ -267,18 +267,30 @@ export function StyleRightInspector({
                   <Link
                     key={brand.id}
                     href={`/catalog/${brand.id}`}
-                    className="group border-hairline bg-canvas hover:border-accent-border flex items-center justify-between gap-2.5 border px-2.5 py-2 transition-colors"
+                    className="group border-hairline bg-canvas hover:border-accent-border flex items-center justify-between gap-2.5 border p-2 transition-colors"
                   >
-                    <div className="flex min-w-0 items-center gap-2">
-                      <BrandLogoMark item={brand} className="h-4 w-4 shrink-0" />
-                      <span className="text-ink group-hover:text-accent-text truncate text-xs font-semibold">
-                        {brand.name}
-                      </span>
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      {brand.coverImg ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src={brand.coverImg}
+                          alt={brand.name}
+                          loading="lazy"
+                          className="border-hairline h-7 w-11 shrink-0 border object-cover object-top"
+                        />
+                      ) : (
+                        <BrandLogoMark item={brand} className="h-4 w-4 shrink-0" />
+                      )}
+                      <div className="min-w-0">
+                        <div className="text-ink group-hover:text-accent-text truncate text-xs font-semibold">
+                          {brand.name}
+                        </div>
+                        <div className="text-subtle truncate font-mono text-[9.5px]">
+                          {brand.defaultRadius} · {brand.category}
+                        </div>
+                      </div>
                     </div>
-                    <div className="text-muted flex shrink-0 items-center gap-1.5 font-mono text-[10px]">
-                      <span>{brand.defaultRadius}</span>
-                      <ArrowUpRight className="text-subtle group-hover:text-accent-text h-3 w-3" />
-                    </div>
+                    <ArrowUpRight className="text-subtle group-hover:text-accent-text h-3.5 w-3.5 shrink-0" />
                   </Link>
                 ))}
               </div>

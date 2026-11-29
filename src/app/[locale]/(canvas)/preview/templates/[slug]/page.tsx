@@ -20,7 +20,7 @@ export default async function IsolatedTemplatePreviewPage({
   const mode: ThemeMode = sp.mode === "light" ? "light" : "dark";
   return (
     <IsolatedTemplateCanvas
-      template={template}
+      templateId={template.id}
       initialRoute={sp.route}
       initialMode={mode}
       isZh={locale === "zh"}

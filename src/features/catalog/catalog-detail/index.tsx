@@ -17,10 +17,10 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import {
   APP_CATALOG_ITEMS,
-  CATALOG_CATEGORIES,
   CATALOG_CATEGORY_LABELS,
   CATALOG_ITEMS,
   type CatalogCategoryFilter,
+  getActiveCatalogCategories,
   WEBSITE_CATALOG_ITEMS
 } from "@/registry/catalog";
 import { useWorkbenchPresetStore } from "@/stores/workbench-preset.store";
@@ -112,6 +112,7 @@ export function CatalogDetailView({ item }: { readonly item: CatalogBrandSpec })
     return catOk && qOk;
   };
 
+  const activeCategories = getActiveCatalogCategories(CATALOG_ITEMS);
   const filteredWeb = WEBSITE_CATALOG_ITEMS.filter(matchesRail);
   const filteredApps = APP_CATALOG_ITEMS.filter(matchesRail);
 
@@ -157,7 +158,7 @@ export function CatalogDetailView({ item }: { readonly item: CatalogBrandSpec })
               onChange={(e) => setRailCategory(e.target.value as CatalogCategoryFilter)}
               className="h-7 w-full cursor-pointer border border-hairline bg-surface px-2 text-[11px] text-ink"
             >
-              {CATALOG_CATEGORIES.map((c) => (
+              {activeCategories.map((c) => (
                 <option key={c} value={c}>
                   {isZh ? CATALOG_CATEGORY_LABELS[c].zh : CATALOG_CATEGORY_LABELS[c].en}
                 </option>

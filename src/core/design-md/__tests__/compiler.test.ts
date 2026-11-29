@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  CATALOG_DOMAIN_CATEGORIES,
   type CatalogBrandSpec,
   compileBrandDesignMd,
-  compileBrandTokensCss
+  compileBrandTokensCss,
+  filterActiveCatalogDomains
 } from "@/core/design-md";
 
 const MOCK_BRAND: CatalogBrandSpec = {
@@ -156,5 +158,15 @@ describe("core/design-md", () => {
     expect(css).toContain("--brand-canvas: #FFFFFF;");
     expect(css).toContain("--brand-canvas: #08090A;");
     expect(css).toContain("@theme inline");
+  });
+
+  it("maintains 16 canonical domain categories and filters out unpopulated domains in canonical order", () => {
+    expect(CATALOG_DOMAIN_CATEGORIES).toHaveLength(16);
+    const active = filterActiveCatalogDomains([
+      { category: "Commerce" },
+      { category: "AI & LLM" },
+      { category: "Commerce" }
+    ]);
+    expect(active).toEqual(["AI & LLM", "Commerce"]);
   });
 });

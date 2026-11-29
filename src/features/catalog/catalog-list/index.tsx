@@ -11,10 +11,10 @@ import { Link } from "@/i18n/navigation";
 import {
   BrandLogoMark,
   BrandPortrait,
-  CATALOG_CATEGORIES,
   CATALOG_CATEGORY_LABELS,
   CATALOG_ITEMS,
-  type CatalogCategoryFilter
+  type CatalogCategoryFilter,
+  getActiveCatalogCategories
 } from "@/registry/catalog";
 
 type KindFilter = "all" | "website" | "app";
@@ -25,6 +25,8 @@ export function CatalogListView() {
   const locale = useLocale();
   const isZh = locale === "zh";
 
+  const activeCategories = getActiveCatalogCategories(CATALOG_ITEMS);
+
   const [kindRaw, setKind] = useQueryState("kind", parseAsString.withDefault("all"));
   const [catRaw, setCategory] = useQueryState("category", parseAsString.withDefault("All"));
   const [search, setSearch] = useQueryState("q", parseAsString.withDefault(""));
@@ -32,7 +34,7 @@ export function CatalogListView() {
 
   const kind: KindFilter =
     kindRaw === "website" || kindRaw === "app" ? kindRaw : "all";
-  const category: CatalogCategoryFilter = CATALOG_CATEGORIES.includes(
+  const category: CatalogCategoryFilter = activeCategories.includes(
     catRaw as CatalogCategoryFilter
   )
     ? (catRaw as CatalogCategoryFilter)
@@ -84,7 +86,7 @@ export function CatalogListView() {
               />
 
               <SegmentedControl
-                options={CATALOG_CATEGORIES.map((c) => ({
+                options={activeCategories.map((c) => ({
                   value: c,
                   label: isZh ? CATALOG_CATEGORY_LABELS[c].zh : CATALOG_CATEGORY_LABELS[c].en
                 }))}

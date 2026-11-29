@@ -13,7 +13,13 @@ import path from "node:path";
 const VALID_STATUSES = new Set(["已完成", "进行中", "初稿待精修", "待生产"]);
 const FILES = [
   { file: "现代克制.md", title: "**现代克制**（`minimal`）" },
-  { file: "质感先锋.md", title: "**质感先锋**（`expressive`）" }
+  { file: "质感先锋.md", title: "**质感先锋**（`expressive`）" },
+  { file: "纸媒出版.md", title: "**纸媒出版**（`editorial`）" },
+  { file: "暗黑科技.md", title: "**暗黑科技**（`cyber`）" },
+  { file: "自然人文.md", title: "**自然人文**（`organic`）" },
+  { file: "波普潮流.md", title: "**波普潮流**（`playful`）" },
+  { file: "高奢商业.md", title: "**高奢商业**（`luxury`）" },
+  { file: "企业工程.md", title: "**企业工程**（`system`）" }
 ];
 
 function parseArgs(argv) {
@@ -51,7 +57,7 @@ const rollups = [];
 
 for (const cat of FILES) {
   const fp = path.join(trackDir, cat.file);
-  const lines = fs.readFileSync(fp, "utf8").split("\n");
+  const lines = fs.readFileSync(fp, "utf8").split(/\r?\n/);
   let touched = false;
 
   const updated = lines.map((line) => {

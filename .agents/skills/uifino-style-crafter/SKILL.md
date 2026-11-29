@@ -21,7 +21,7 @@ description: >-
 ## 标准 5 步作业流
 
 ### 第 0 步：读进度表领任务
-读取 `docs/资产扩充/02-设计风格/现代克制.md` 或 `质感先锋.md`，挑状态为 `初稿待精修` 或 `待生产` 的目标 `<slug>`，标记为 `进行中`：
+读取 `docs/资产扩充/02-设计风格/` 下属 8 份族系账本之一（`现代克制.md` · `质感先锋.md` · `纸媒出版.md` · `暗黑科技.md` · `自然人文.md` · `波普潮流.md` · `高奢商业.md` · `企业工程.md`，未指定时先看 `_总览.md`），挑状态为 `初稿待精修` 或 `待生产` 的目标 `<slug>`，标记为 `进行中`：
 ```bash
 node .agents/skills/uifino-style-crafter/scripts/update-progress.mjs --id <slug> --status 进行中
 ```

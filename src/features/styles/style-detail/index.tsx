@@ -7,18 +7,22 @@ import { parseAsString, useQueryState } from "nuqs";
 import { DualSwatch } from "@/components/primitives/dual-swatch";
 import { SearchInput } from "@/components/primitives/input";
 import { SegmentedControl } from "@/components/primitives/segmented";
-import { compileStyleCssVariables, compileStyleDesignMd, type UiStyleSpec } from "@/core/styles";
+import {
+  compileStyleCssVariables,
+  compileStyleDesignMd,
+  STYLE_GROUPS,
+  type StyleGroup,
+  type UiStyleSpec
+} from "@/core/styles";
 import type { RadiusStop, ThemeMode } from "@/core/tokens";
 import { useClipboard } from "@/hooks/use-clipboard";
 import { useDownload } from "@/hooks/use-download";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import {
-  EXPRESSIVE_STYLE_ITEMS,
-  MINIMAL_STYLE_ITEMS,
+  getActiveStyleScenarioFilters,
   STYLE_GROUP_LABELS,
   STYLE_ITEMS,
-  STYLE_SCENARIO_FILTERS,
   STYLE_SCENARIO_LABELS,
   type StyleScenarioFilter
 } from "@/registry/styles";
@@ -57,10 +61,7 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
   // Left style rail search, scenario filter & collapsible directory state
   const [railSearch, setRailSearch] = useState("");
   const [railScenario, setRailScenario] = useState<StyleScenarioFilter>("all");
-  const [openGroups, setOpenGroups] = useState<{ minimal: boolean; expressive: boolean }>({
-    minimal: true,
-    expressive: true
-  });
+  const [openGroups, setOpenGroups] = useState<Partial<Record<StyleGroup, boolean>>>({});
 
   const hasCustomShowcase = Boolean(item.Showcase);
   const tab: StyleDetailTab =
@@ -105,8 +106,11 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
     return scenOk && qOk;
   };
 
-  const filteredMinimal = MINIMAL_STYLE_ITEMS.filter(matchesRail);
-  const filteredExpressive = EXPRESSIVE_STYLE_ITEMS.filter(matchesRail);
+  const activeScenarioFilters = getActiveStyleScenarioFilters(STYLE_ITEMS);
+  const groupedRail = STYLE_GROUPS.map((groupId) => ({
+    id: groupId,
+    items: STYLE_ITEMS.filter((s) => s.group === groupId && matchesRail(s))
+  })).filter((g) => g.items.length > 0);
 
   const currentIdx = Math.max(
     0,
@@ -165,7 +169,7 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
               onChange={(e) => setRailScenario(e.target.value as StyleScenarioFilter)}
               className="border-hairline bg-surface text-ink h-7 w-full cursor-pointer border px-2 text-[11px]"
             >
-              {STYLE_SCENARIO_FILTERS.map((sc) => (
+              {activeScenarioFilters.map((sc) => (
                 <option key={sc} value={sc}>
                   {isZh ? STYLE_SCENARIO_LABELS[sc].zh : STYLE_SCENARIO_LABELS[sc].en}
                 </option>
@@ -173,7 +177,7 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
             </select>
           </div>
 
-          {filteredMinimal.length === 0 && filteredExpressive.length === 0 ? (
+          {groupedRail.length === 0 ? (
             <div className="text-muted px-3 py-4 text-center text-[11.5px]">
               <div>{isZh ? "没有匹配流派" : "No matches"}</div>
               <button
@@ -189,12 +193,9 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
             </div>
           ) : null}
 
-          {[
-            { id: "minimal" as const, items: filteredMinimal },
-            { id: "expressive" as const, items: filteredExpressive }
-          ].map((group) => {
-            if (group.items.length === 0) return null;
-            const expanded = Boolean(q || railScenario !== "all" || openGroups[group.id]);
+          {groupedRail.map((group) => {
+            const isGroupOpen = openGroups[group.id] ?? true;
+            const expanded = Boolean(q || railScenario !== "all" || isGroupOpen);
             const groupLabel = isZh
               ? STYLE_GROUP_LABELS[group.id].zh
               : STYLE_GROUP_LABELS[group.id].en;
@@ -204,7 +205,10 @@ export function StyleDetailView({ item }: { readonly item: UiStyleSpec }) {
                 <button
                   type="button"
                   onClick={() =>
-                    setOpenGroups((prev) => ({ ...prev, [group.id]: !prev[group.id] }))
+                    setOpenGroups((prev) => ({
+                      ...prev,
+                      [group.id]: !(prev[group.id] ?? true)
+                    }))
                   }
                   aria-expanded={expanded}
                   className="hover:bg-surface-hover flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-left text-[12.5px] transition-colors"

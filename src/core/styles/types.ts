@@ -7,11 +7,64 @@ import type {
   ThemePalette
 } from "@/core/tokens";
 
-export type StyleGroup = "minimal" | "expressive";
+export type StyleGroup =
+  | "minimal"
+  | "expressive"
+  | "editorial"
+  | "cyber"
+  | "organic"
+  | "playful"
+  | "luxury"
+  | "system";
+
+export const STYLE_GROUPS: readonly StyleGroup[] = [
+  "minimal",
+  "expressive",
+  "editorial",
+  "cyber",
+  "organic",
+  "playful",
+  "luxury",
+  "system"
+];
 
 export type StyleTone = "dark" | "light";
 
-export type StyleScenario = "landing" | "dashboard" | "ai-workspace" | "docs";
+export type StyleScenario =
+  | "landing"
+  | "dashboard"
+  | "ai-workspace"
+  | "docs"
+  | "commerce"
+  | "community";
+
+export const STYLE_SCENARIOS: readonly StyleScenario[] = [
+  "landing",
+  "dashboard",
+  "ai-workspace",
+  "docs",
+  "commerce",
+  "community"
+];
+
+export function filterActiveStyleGroups(
+  items: readonly { readonly group: StyleGroup }[],
+  orderedGroups: readonly StyleGroup[] = STYLE_GROUPS
+): readonly StyleGroup[] {
+  const present = new Set<StyleGroup>(items.map((item) => item.group));
+  return orderedGroups.filter((group) => present.has(group));
+}
+
+export function filterActiveStyleScenarios(
+  items: readonly { readonly scenarios: readonly StyleScenario[] }[],
+  orderedScenarios: readonly StyleScenario[] = STYLE_SCENARIOS
+): readonly StyleScenario[] {
+  const present = new Set<StyleScenario>();
+  for (const item of items) {
+    for (const sc of item.scenarios) present.add(sc);
+  }
+  return orderedScenarios.filter((sc) => present.has(sc));
+}
 
 export type StyleSurfaceEffect =
   | "hairline"

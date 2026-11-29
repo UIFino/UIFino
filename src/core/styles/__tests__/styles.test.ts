@@ -75,6 +75,52 @@ describe("core/styles engine", () => {
     expect(lightPhysics.borderWidthPx).toBe(2);
     expect(lightPhysics.cardShadow).toBe("4px 4px 0px #111111");
     expect(lightPhysics.palette.canvas).toBe("#FFFDF5");
+    expect(lightPhysics.actionBg).toBe("#FF5C00");
+    expect(lightPhysics.signalBg).toBe("#FF5C00");
+  });
+
+  it("decouples monochrome primary actions from luminous signal accents on light hairline palettes", () => {
+    const luminousHairline: UiStyleSpec = {
+      ...MOCK_BRUTAL_STYLE,
+      id: "hairline-grid",
+      slug: "hairline-grid",
+      surfaceEffect: "hairline",
+      defaultRadius: 0,
+      light: {
+        canvas: "#FAFAFA",
+        surface: "#FFFFFF",
+        elevated: "#F3F4F6",
+        border: "#E4E4E7",
+        ink: "#09090B",
+        muted: "#52525B",
+        accent: "#C9F81E",
+        accentFg: "#09090B"
+      },
+      dark: {
+        canvas: "#09090B",
+        surface: "#0F1013",
+        elevated: "#16171C",
+        border: "#23252C",
+        ink: "#F4F4F6",
+        muted: "#8A8F9E",
+        accent: "#D4FF33",
+        accentFg: "#09090B"
+      }
+    };
+
+    const light = resolveStylePlaygroundPhysics(luminousHairline, "light");
+    expect(light.isHairlineGrid).toBe(true);
+    expect(light.actionBg).toBe("#09090B");
+    expect(light.actionFg).toBe("#FFFFFF");
+    expect(light.signalBg).toBe("#C9F81E");
+    expect(light.signalFg).toBe("#09090B");
+    expect(light.accentText).toBe("#09090B");
+
+    const dark = resolveStylePlaygroundPhysics(luminousHairline, "dark");
+    expect(dark.actionBg).toBe("#F4F4F6");
+    expect(dark.actionFg).toBe("#09090B");
+    expect(dark.signalBg).toBe("#D4FF33");
+    expect(dark.accentText).toBe("#D4FF33");
   });
 
   it("supports self-contained Showcase, Thumbnail, and references slot fields cleanly", () => {

@@ -1,5 +1,23 @@
 import type { RadiusStop, ThemeMode } from "@/core/tokens";
+import { computeContrastRatio, hexToRelativeLuminance } from "./contrast";
 import type { ResolvedStylePlaygroundPhysics, UiStyleSpec } from "./types";
+
+function hexWithAlpha(hex: string, alpha: number): string {
+  const clean = hex.trim().replace(/^#/, "");
+  const full =
+    clean.length === 3
+      ? clean
+          .split("")
+          .map((ch) => ch + ch)
+          .join("")
+      : clean;
+  if (full.length !== 6) return hex;
+  const r = Number.parseInt(full.slice(0, 2), 16);
+  const g = Number.parseInt(full.slice(2, 4), 16);
+  const b = Number.parseInt(full.slice(4, 6), 16);
+  if (Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b)) return hex;
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
 
 export function resolveStylePlaygroundPhysics(
   style: UiStyleSpec,
@@ -16,6 +34,8 @@ export function resolveStylePlaygroundPhysics(
         ? 0
         : Math.max(2, Math.round(baseRadius * 0.5));
 
+  const isHairlineGrid = style.surfaceEffect === "hairline";
+  const isFlatMono = style.surfaceEffect === "flat-mono";
   const isNeoBrutal = style.surfaceEffect === "brutalist-offset";
   const isSwiss = style.surfaceEffect === "swiss-rule";
   const isFrosted = style.surfaceEffect === "frosted-glass";
@@ -25,6 +45,37 @@ export function resolveStylePlaygroundPhysics(
   const isBento = style.surfaceEffect === "bento-ring";
 
   const borderWidthPx = isNeoBrutal ? 2 : 1;
+
+  // Separate primary action button colors from high-visibility signal colors
+  // so luminous accents (like acid lime on white) stay crisp without muddy darkening.
+  const accentLuminance = hexToRelativeLuminance(palette.accent);
+  const accentSurfaceContrast = computeContrastRatio(palette.accent, palette.surface).ratio;
+  const accentIsLuminousOnLight = mode === "light" && accentLuminance > 0.45;
+  const useMonochromeAction = isHairlineGrid || isFlatMono || accentIsLuminousOnLight;
+
+  const actionBg = useMonochromeAction ? palette.ink : palette.accent;
+  const actionFg = useMonochromeAction
+    ? mode === "light"
+      ? palette.surface
+      : palette.canvas
+    : palette.accentFg;
+  const signalBg = palette.accent;
+  const signalFg = palette.accentFg;
+  const accentText = accentSurfaceContrast >= 4.5 ? palette.accent : palette.ink;
+  const accentSoft =
+    mode === "dark"
+      ? hexWithAlpha(palette.accent, 0.12)
+      : accentIsLuminousOnLight
+        ? hexWithAlpha(palette.accent, 0.34)
+        : hexWithAlpha(palette.accent, 0.09);
+  const accentBorder =
+    mode === "dark"
+      ? hexWithAlpha(palette.accent, 0.36)
+      : accentIsLuminousOnLight
+        ? hexWithAlpha(palette.ink, 0.22)
+        : hexWithAlpha(palette.accent, 0.32);
+  const subtleBorder =
+    mode === "dark" ? "rgba(255, 255, 255, 0.06)" : "rgba(9, 9, 11, 0.06)";
 
   let cardShadow = "none";
   let buttonShadow = "none";
@@ -88,6 +139,15 @@ export function resolveStylePlaygroundPhysics(
   return {
     mode,
     palette,
+    actionBg,
+    actionFg,
+    signalBg,
+    signalFg,
+    accentText,
+    accentSoft,
+    accentBorder,
+    subtleBorder,
+    isHairlineGrid,
     cardRadiusPx: baseRadius,
     ctrlRadiusPx,
     badgeRadiusPx,

@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Download,
   ExternalLink,
   Sparkles,
   Terminal
@@ -15,12 +16,14 @@ import type { ViewportSize } from "@/components/patterns/viewport-frame";
 import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
 import { SearchInput } from "@/components/primitives/input";
+import { getTemplateFiles } from "@/core/template-delivery";
 import type { ThemeMode } from "@/core/tokens";
 import { useClipboard } from "@/hooks/use-clipboard";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { findCatalogBrandById } from "@/registry/catalog";
 import {
+  findTemplateById,
   getTemplateDetailBundle,
   PAGE_SCENES,
   STARTER_SCENES,
@@ -31,13 +34,14 @@ import {
 } from "@/registry/templates";
 import { useWorkbenchPresetStore } from "@/stores/workbench-preset.store";
 import { TemplateBreakdownSections } from "./breakdown-sections";
-import { TemplateSandboxCard } from "./sandbox-card";
+import { TemplateSandboxCard, type TemplateStageView } from "./sandbox-card";
 
 const STARTER_ITEMS = TEMPLATE_ITEMS.filter((t) => t.kind === "starter");
 const PAGE_ITEMS = TEMPLATE_ITEMS.filter((t) => t.kind === "page");
 const SCENE_OPTIONS: readonly TemplateSceneFilter[] = ["all", ...STARTER_SCENES, ...PAGE_SCENES];
 
-export function TemplateDetailView({ template }: { readonly template: StarterTemplateSpec }) {
+export function TemplateDetailView({ templateId }: { readonly templateId: string }) {
+  const template = findTemplateById(templateId) ?? TEMPLATE_ITEMS[0]!;
   const t = useTranslations("templates");
   const tCommon = useTranslations("common");
   const locale = useLocale();
@@ -47,7 +51,9 @@ export function TemplateDetailView({ template }: { readonly template: StarterTem
   const applyBrandSkin = useWorkbenchPresetStore((s) => s.applyBrandSkin);
 
   const bundle = getTemplateDetailBundle(template);
+  const files = getTemplateFiles(template);
   const [activePath, setActivePath] = useState<string>(bundle.routePages[0]?.path ?? "/");
+  const [stageView, setStageView] = useState<TemplateStageView>("preview");
   const [viewport, setViewport] = useState<ViewportSize>("desktop");
   const [mode, setMode] = useState<ThemeMode>("dark");
 
@@ -85,6 +91,7 @@ export function TemplateDetailView({ template }: { readonly template: StarterTem
   const isolatedHref = `/preview/templates/${template.id}?route=${encodeURIComponent(activePath)}&mode=${mode}`;
 
   const handlePickRouteCard = (path: string) => {
+    setStageView("preview");
     setActivePath(path);
     const el = document.getElementById("tpl-sandbox");
     el?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -298,14 +305,39 @@ export function TemplateDetailView({ template }: { readonly template: StarterTem
 
                 {/* 4 Action Buttons */}
                 <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  <Link href={isolatedHref} target="_blank" rel="noreferrer">
+                  <Link
+                    href={isolatedHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setStageView("preview")}
+                  >
                     <Button variant="lime" size="md" className="gap-1.5">
                       <span>{t("openLiveSandbox")}</span>
                       <ExternalLink className="h-3.5 w-3.5" />
                     </Button>
                   </Link>
+                  <a href={`/api/templates/${template.id}/download`} download>
+                    <Button variant="contrast" size="md" className="gap-1.5">
+                      <Download className="h-3.5 w-3.5" />
+                      <span>{t("downloadProjectZip")}</span>
+                    </Button>
+                  </a>
                   <Button
-                    variant="contrast"
+                    variant="hairline"
+                    size="md"
+                    onClick={() =>
+                      void copy(
+                        cliSnippet,
+                        isZh ? `已复制脚手架命令：${cliSnippet}` : `Copied CLI command: ${cliSnippet}`
+                      )
+                    }
+                    className="gap-1.5"
+                  >
+                    <Terminal className="h-3.5 w-3.5" />
+                    <span>{t("copyCli")}</span>
+                  </Button>
+                  <Button
+                    variant="hairline"
                     size="md"
                     onClick={() =>
                       void copy(
@@ -317,22 +349,6 @@ export function TemplateDetailView({ template }: { readonly template: StarterTem
                   >
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>{t("copyAiPrompt")}</span>
-                  </Button>
-                  <Button
-                    variant="hairline"
-                    size="md"
-                    onClick={() => void copy(bundle.cssVariables, "Copied template CSS variables")}
-                  >
-                    {t("copyCss")}
-                  </Button>
-                  <Button
-                    variant="hairline"
-                    size="md"
-                    onClick={() => void copy(cliSnippet, "Copied CLI command")}
-                    className="gap-1.5"
-                  >
-                    <Terminal className="h-3.5 w-3.5" />
-                    <span>{t("copyCli")}</span>
                   </Button>
                 </div>
               </div>
@@ -354,15 +370,19 @@ export function TemplateDetailView({ template }: { readonly template: StarterTem
               </div>
             </div>
 
-            {/* Sandbox + 3 Breakdown Modules */}
+            {/* Sandbox + Source Viewer + 3 Breakdown Modules */}
             <div className="grid gap-6 px-7 py-6">
               <TemplateSandboxCard
                 template={template}
                 routes={bundle.routePages}
+                files={files}
                 activePath={activePath}
+                isolatedHref={isolatedHref}
+                stageView={stageView}
                 viewport={viewport}
                 mode={mode}
                 isZh={isZh}
+                onStageViewChange={setStageView}
                 onSelectRoute={setActivePath}
                 onViewportChange={setViewport}
                 onModeChange={setMode}

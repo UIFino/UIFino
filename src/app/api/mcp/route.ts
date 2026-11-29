@@ -22,6 +22,7 @@ import {
   serializeTypographyCode
 } from "@/core/studios/typography";
 import { compileStyleCssVariables, compileStyleDesignMd } from "@/core/styles";
+import { getTemplateFiles } from "@/core/template-delivery";
 import { type RadiusStop, resolveWorkbenchTokens } from "@/core/tokens";
 import { CATALOG_ITEMS, findCatalogBrandById } from "@/registry/catalog";
 import {
@@ -371,13 +372,20 @@ function executeTool(name: string, args: ToolArgs): unknown {
           };
         }
         const detail = getTemplateDetailBundle(tpl);
+        const files = getTemplateFiles(tpl);
+        const { filesSource: _fs, SandboxComponent: _sb, ThumbnailComponent: _th, ...templateMeta } = tpl;
+        void _fs;
+        void _sb;
+        void _th;
         return {
-          template: tpl,
+          template: templateMeta,
           routePages: detail.routePages,
           includedBlocks: detail.includedBlocks,
           directoryTree: detail.directoryTree,
           cssVariables: detail.cssVariables,
-          aiPrompt: detail.aiPrompt
+          aiPrompt: detail.aiPrompt,
+          files,
+          downloadZipPath: `/api/templates/${tpl.id}/download`
         };
       }
 

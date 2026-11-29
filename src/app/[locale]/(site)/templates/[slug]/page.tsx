@@ -17,5 +17,5 @@ export default async function TemplateDetailPage({
     notFound();
   }
 
-  return <TemplateDetailView template={template} />;
+  return <TemplateDetailView templateId={template.id} />;
 }

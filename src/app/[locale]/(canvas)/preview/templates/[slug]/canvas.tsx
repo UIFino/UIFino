@@ -3,22 +3,24 @@
 import { useState } from "react";
 import type { ThemeMode } from "@/core/tokens";
 import {
+  findTemplateById,
   getTemplateDetailBundle,
-  type StarterTemplateSpec,
+  TEMPLATE_ITEMS,
   TemplateLiveSandbox
 } from "@/registry/templates";
 
 export function IsolatedTemplateCanvas({
-  template,
+  templateId,
   initialRoute,
   initialMode,
   isZh
 }: {
-  readonly template: StarterTemplateSpec;
+  readonly templateId: string;
   readonly initialRoute?: string;
   readonly initialMode?: ThemeMode;
   readonly isZh: boolean;
 }) {
+  const template = findTemplateById(templateId) ?? TEMPLATE_ITEMS[0]!;
   const bundle = getTemplateDetailBundle(template);
   const validInitial =
     bundle.routePages.find((rp) => rp.path === initialRoute)?.path ??

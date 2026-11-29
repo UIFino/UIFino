@@ -5,11 +5,12 @@ import {
 } from "@/core/codegen";
 import { compileBrandDesignMd, compileBrandTokensCss } from "@/core/design-md";
 import { compileStyleCssVariables, compileStyleDesignMd } from "@/core/styles";
+import { getTemplateDependencies, getTemplateFiles } from "@/core/template-delivery";
 import { resolveWorkbenchTokens } from "@/core/tokens";
 import { CATALOG_ITEMS, findCatalogBrandById } from "@/registry/catalog";
 import { COMPONENT_CATEGORIES, getAllComponentsFlat } from "@/registry/components";
 import { findUiStyleBySlug, STYLE_ITEMS } from "@/registry/styles";
-import { findTemplateById, getTemplateDetailBundle, TEMPLATE_ITEMS } from "@/registry/templates";
+import { findTemplateById, TEMPLATE_ITEMS } from "@/registry/templates";
 
 export type AiRuleFormatId = "claude-skill" | "cursor-mdc" | "agents-md" | "design-md";
 
@@ -147,16 +148,24 @@ export function buildShadcnRegistryIndex() {
       }))
   }));
 
-  const templates: ShadcnRegistryIndexItem[] = TEMPLATE_ITEMS.map((t) => ({
-    name: `tpl-${t.id}`,
-    type: "registry:block",
-    title: t.name,
-    description: t.descEn,
-    files: [
-      { path: `styles/${t.id}-tokens.css`, type: "registry:file" },
-      { path: `DESIGN.md`, type: "registry:file" }
-    ]
-  }));
+  const templates: ShadcnRegistryIndexItem[] = TEMPLATE_ITEMS.map((t) => {
+    const tplFiles = getTemplateFiles(t);
+    return {
+      name: `tpl-${t.id}`,
+      type: "registry:block",
+      title: t.name,
+      description: t.descEn,
+      files: Object.keys(tplFiles)
+        .sort((a, b) => a.localeCompare(b))
+        .map((filePath) => ({
+          path: filePath,
+          type:
+            filePath.endsWith(".tsx") && !filePath.startsWith("src/app/")
+              ? ("registry:component" as const)
+              : ("registry:file" as const)
+        }))
+    };
+  });
 
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
@@ -280,27 +289,26 @@ export function buildShadcnRegistryItem(name: string) {
   const tplId = clean.startsWith("tpl-") ? clean.slice(4) : clean;
   const matchedTpl = findTemplateById(tplId);
   if (matchedTpl) {
-    const bundle = getTemplateDetailBundle(matchedTpl);
+    const tplFiles = getTemplateFiles(matchedTpl);
+    const tplDeps = getTemplateDependencies(matchedTpl);
+    const sortedPaths = Object.keys(tplFiles).sort((a, b) => a.localeCompare(b));
+
     return {
       $schema: "https://ui.shadcn.com/schema/registry-item.json",
       name: `tpl-${matchedTpl.id}`,
       type: "registry:block",
       title: matchedTpl.name,
       description: matchedTpl.descEn,
-      files: [
-        {
-          path: `styles/${matchedTpl.id}-tokens.css`,
-          type: "registry:file",
-          target: `src/styles/${matchedTpl.id}-tokens.css`,
-          content: bundle.cssVariables
-        },
-        {
-          path: "DESIGN.md",
-          type: "registry:file",
-          target: "DESIGN.md",
-          content: bundle.aiPrompt
-        }
-      ]
+      dependencies: [...tplDeps],
+      files: sortedPaths.map((filePath) => ({
+        path: filePath,
+        type:
+          filePath.endsWith(".tsx") && !filePath.startsWith("src/app/")
+            ? ("registry:component" as const)
+            : ("registry:file" as const),
+        target: filePath,
+        content: tplFiles[filePath] ?? ""
+      }))
     };
   }
 

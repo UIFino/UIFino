@@ -1,4 +1,10 @@
+import type { CatalogDomainCategory } from "@/core/design-md";
 import type { AppLocale } from "@/i18n/routing";
+import {
+  CATALOG_CATEGORY_LABELS,
+  CATALOG_ITEMS,
+  getActiveCatalogCategories
+} from "@/registry/catalog";
 import { BLOCK_CATEGORIES } from "@/registry/components/blocks";
 import { MOTION_CATEGORIES } from "@/registry/components/motion";
 import { SECTION_CATEGORIES } from "@/registry/components/sections";
@@ -52,20 +58,12 @@ export function getGlobalNavFlyouts(
       columns: [
         {
           heading: isZh ? "领域" : "Domains",
-          links: [
-            { label: isZh ? "人工智能" : "AI", href: "/catalog?category=AI+%26+LLM" },
-            { label: isZh ? "开发工具" : "DevTools", href: "/catalog?category=DevTools" },
-            { label: isZh ? "效率办公" : "Productivity", href: "/catalog?category=Productivity" },
-            { label: isZh ? "金融支付" : "Fintech", href: "/catalog?category=Fintech" },
-            {
-              label: isZh ? "内容社区" : "Community",
-              href: "/catalog?category=Content+%26+Community"
-            },
-            {
-              label: isZh ? "生活出行" : "Travel",
-              href: "/catalog?category=Consumer+%26+Travel"
-            }
-          ]
+          links: getActiveCatalogCategories(CATALOG_ITEMS)
+            .filter((c): c is CatalogDomainCategory => c !== "All")
+            .map((c) => ({
+              label: isZh ? CATALOG_CATEGORY_LABELS[c].zh : CATALOG_CATEGORY_LABELS[c].en,
+              href: `/catalog?category=${encodeURIComponent(c)}`
+            }))
         },
         {
           heading: isZh ? "网站精选" : "Websites",

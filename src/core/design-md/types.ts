@@ -4,10 +4,51 @@ export type CatalogPlatformKind = "website" | "app";
 export type CatalogDomainCategory =
   | "AI & LLM"
   | "DevTools"
+  | "Infra"
   | "Productivity"
+  | "Enterprise"
+  | "Security"
   | "Fintech"
+  | "Crypto"
+  | "Design"
   | "Content & Community"
-  | "Consumer & Travel";
+  | "Media"
+  | "Commerce"
+  | "Hardware"
+  | "Consumer & Travel"
+  | "Health"
+  | "Education";
+
+export const CATALOG_DOMAIN_CATEGORIES: readonly CatalogDomainCategory[] = [
+  "AI & LLM",
+  "DevTools",
+  "Infra",
+  "Productivity",
+  "Enterprise",
+  "Security",
+  "Fintech",
+  "Crypto",
+  "Design",
+  "Content & Community",
+  "Media",
+  "Commerce",
+  "Hardware",
+  "Consumer & Travel",
+  "Health",
+  "Education"
+];
+
+/**
+ * Preserves canonical domain ordering while keeping only domains that currently
+ * contain at least one registered catalog item.
+ */
+export function filterActiveCatalogDomains(
+  items: readonly { readonly category: CatalogDomainCategory }[],
+  orderedDomains: readonly CatalogDomainCategory[] = CATALOG_DOMAIN_CATEGORIES
+): readonly CatalogDomainCategory[] {
+  const present = new Set<CatalogDomainCategory>(items.map((item) => item.category));
+  return orderedDomains.filter((domain) => present.has(domain));
+}
 
 export interface CatalogPercentBounds {
   readonly topPct: number;

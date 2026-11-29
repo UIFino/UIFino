@@ -43,7 +43,7 @@ const MCP_TOOLS = [
   {
     name: "search_catalog",
     description:
-      "Search Website & Mobile App DESIGN.md specs across 6 industry domains, or fetch a specific brand DESIGN.md and CSS variables.",
+      "Search Website & Mobile App DESIGN.md specs across 16 industry domains, or fetch a specific brand DESIGN.md and CSS variables.",
     inputSchema: {
       type: "object",
       properties: {

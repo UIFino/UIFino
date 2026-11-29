@@ -22,10 +22,20 @@ const VALID_STATUSES = new Set(["已完成", "进行中", "待采集", "受阻�
 const CATEGORY_FILES = [
   { file: "人工智能.md", title: "**人工智能**（`AI & LLM`）" },
   { file: "开发工具.md", title: "**开发工具**（`DevTools`）" },
+  { file: "数据基建.md", title: "**数据基建**（`Infra`）" },
   { file: "效率办公.md", title: "**效率办公**（`Productivity`）" },
+  { file: "企业服务.md", title: "**企业服务**（`Enterprise`）" },
+  { file: "安全合规.md", title: "**安全合规**（`Security`）" },
   { file: "金融支付.md", title: "**金融支付**（`Fintech`）" },
+  { file: "加密前沿.md", title: "**加密前沿**（`Crypto`）" },
+  { file: "设计创意.md", title: "**设计创意**（`Design`）" },
   { file: "内容社区.md", title: "**内容社区**（`Content & Community`）" },
-  { file: "生活出行.md", title: "**生活出行**（`Consumer & Travel`）" }
+  { file: "媒体出版.md", title: "**媒体出版**（`Media`）" },
+  { file: "电商零售.md", title: "**电商零售**（`Commerce`）" },
+  { file: "智能硬件.md", title: "**智能硬件**（`Hardware`）" },
+  { file: "生活出行.md", title: "**生活出行**（`Consumer & Travel`）" },
+  { file: "医疗健康.md", title: "**医疗健康**（`Health`）" },
+  { file: "教育科研.md", title: "**教育科研**（`Education`）" }
 ];
 
 function parseArgs(argv) {
@@ -76,7 +86,7 @@ for (const cat of CATEGORY_FILES) {
     process.exit(1);
   }
 
-  const lines = fs.readFileSync(filePath, "utf8").split("\n");
+  const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/);
   let fileTouched = false;
 
   const updatedLines = lines.map((line) => {
@@ -209,15 +219,20 @@ fs.writeFileSync(path.join(catalogTrackDir, "_总览.md"), overviewContent, "utf
 const rootReadmePath = path.join(rootExpansionDir, "README.md");
 if (fs.existsSync(rootReadmePath)) {
   const readmeSrc = fs.readFileSync(rootReadmePath, "utf8");
+  const detailParts = [];
+  if (grand.inProgress > 0) detailParts.push(`进行中 \`${grand.inProgress}\``);
+  detailParts.push(`待采集 \`${grand.pending}\``);
+  if (grand.blocked > 0) detailParts.push(`受阻跳过 \`${grand.blocked}\``);
+  const summaryCell = `已完成 \`${grand.done}\` / \`${grand.total}\`（${detailParts.join(" · ")}）`;
   const updatedReadme = readmeSrc
     .replace(
       /^(\|\s*\*\*01 设计图鉴\*\*\s*\|[^|]+\|[^|]+\|\s*)([^|]+?)(\s*\|[^|]+\|)$/m,
-      `$1已完成 \`${grand.done}\` / \`${grand.total}\`（待采集 \`${grand.pending}\`）$3`
+      `$1${summaryCell}$3`
     )
     .replace(/^- \*\*最近更新\*\*：.*$/m, `- **最近更新**：${today}`);
   fs.writeFileSync(rootReadmePath, updatedReadme, "utf8");
 }
 
 console.log(
-  `[progress] Rolled up 01-设计图鉴 (6 category docs -> _总览.md -> README.md): 已完成 ${grand.done}/${grand.total} | 进行中 ${grand.inProgress} | 待采集 ${grand.pending} | 受阻跳过 ${grand.blocked}`
+  `[progress] Rolled up 01-设计图鉴 (${CATEGORY_FILES.length} category docs -> _总览.md -> README.md): 已完成 ${grand.done}/${grand.total} | 进行中 ${grand.inProgress} | 待采集 ${grand.pending} | 受阻跳过 ${grand.blocked}`
 );

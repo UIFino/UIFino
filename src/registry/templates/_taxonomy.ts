@@ -126,10 +126,13 @@ export interface StarterTemplateSpec {
   readonly routes: readonly string[];
   readonly descEn: string;
   readonly descZh: string;
+  readonly filesSource?: Readonly<Record<string, string>>;
+  readonly dependencies?: readonly string[];
   readonly SandboxComponent?: ComponentType<{
     readonly activePath: string;
     readonly mode: ThemeMode;
     readonly isZh: boolean;
+    readonly onSelectRoute?: (path: string) => void;
   }>;
   readonly ThumbnailComponent?: ComponentType<{
     readonly mode: ThemeMode;

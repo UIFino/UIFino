@@ -1,3 +1,4 @@
+import { formatTemplateDirectoryTree, getTemplateFiles } from "@/core/template-delivery";
 import { findCatalogBrandById } from "@/registry/catalog";
 import { findUiStyleBySlug } from "@/registry/styles";
 import type {
@@ -306,38 +307,10 @@ export function getTemplateDetailBundle(template: StarterTemplateSpec): Template
   const licenseNoteZh = ov?.licenseNoteZh ?? "开源可商用字体配对（Google Fonts OFL 协议）";
   const licenseNoteEn = ov?.licenseNoteEn ?? "Commercial-ready open-source font pairing (OFL)";
 
-  const directoryTree =
-    ov?.directoryTree ??
-    (isStarter
-      ? `${template.id}/
-├── DESIGN.md                     # 配套设计协议（AI 施工护栏）
-├── package.json                  # Next.js 15 + React 19 + Tailwind v4
-└── src/
-    ├── styles/
-    │   └── tokens.css            # ${template.skinLabel} 双主题 CSS 变量
-    ├── components/
-    │   ├── shell/                # 顶栏与页脚公共壳层
-    │   └── sections/             # 可独立拆走复用的界面积木
-    └── app/
-${routePages
-  .map((rp) => {
-    const seg = rp.path === "/" ? "page.tsx" : `${rp.path.replace(/^\//, "")}/page.tsx`;
-    return `        ├── ${seg.padEnd(22, " ")} # ${rp.labelEn}`;
-  })
-  .join("\n")}`
-      : `${template.id}/
-├── DESIGN.md                     # 页面约束与色阶契约
-└── src/
-    ├── styles/
-    │   └── tokens.css            # ${template.skinLabel} 变量
-    ├── components/
-${includedBlocks
-  .slice(0, 4)
-  .map((b) => `    │   └── ${b.id}.tsx`)
-  .join("\n")}
-    └── app/${template.scene}/page.tsx`);
+  const files = getTemplateFiles(template);
+  const directoryTree = ov?.directoryTree ?? formatTemplateDirectoryTree(template.id, files);
 
-  const cssVariables = `/* Template Tokens: ${template.name} (${template.skinLabel}) */
+  const fallbackCssVariables = `/* Template Tokens: ${template.name} (${template.skinLabel}) */
 :root {
   --tpl-canvas: ${template.canvas};
   --tpl-surface: ${template.surface};
@@ -347,30 +320,51 @@ ${includedBlocks
   --tpl-font-body: "${fontBody}", system-ui, sans-serif;
   --tpl-font-mono: "${fontMono}", ui-monospace, monospace;
 }`;
+  const cssVariables = files["src/styles/tokens.css"]?.trim() || fallbackCssVariables;
+  const designGuardrails = files["DESIGN.md"]?.trim() ?? "";
 
-  const aiPrompt = `# 全站模板 AI 复刻指令 — ${template.nameZh} (${template.id})
+  const routeResponsibilities = routePages
+    .map((p) => `- \`${p.path}\` — **${p.labelZh}** (${p.labelEn})：${p.summaryZh}`)
+    .join("\n");
 
-请直接按以下工程规格生成或重构目标项目，不要反问：
+  const fileListSummary = Object.keys(files)
+    .sort((a, b) => a.localeCompare(b))
+    .map((f) => `- \`${f}\``)
+    .join("\n");
 
-## 1. 模板与皮肤契约
-- 模板类型：${isStarter ? "多路由整站工程 (Next.js App Router)" : "单页高复用组合模板"}
-- 视觉基准：${template.skinLabel}
-- 页面结构：${routePages.map((p) => `${p.labelZh} (${p.path})`).join(" · ")}
+  const aiPrompt = `# UIFino Full-Project Specification — ${template.nameZh} (${template.id})
 
-## 2. 强制色彩与字体令牌
+Please generate or refactor the target workspace strictly following this multi-file architecture. Do not improvise unrelated colors, rounded blob shells, or single-file monoliths.
+
+## 1. Template & Visual Baseline
+- Type: ${isStarter ? "Multi-Route Starter Kit (Next.js App Router)" : "Modular Single-Page Template (TSX)"}
+- Visual Baseline: ${template.skinLabel}
+- Fonts: Display \`${fontDisplay}\` / Body \`${fontBody}\` / Mono \`${fontMono}\`
+
+## 2. Route & Section Responsibilities
+${routeResponsibilities}
+
+## 3. Architectural DO & DON'T Guardrails
+${designGuardrails || `- Keep 1px hairline borders (\`--tpl-border\`) and tabular numerals across KPI/pricing values.\n- Bind every color and surface to \`--tpl-*\` tokens for seamless Light/Dark switching.`}
+
+## 4. Mandatory CSS Token Contract (\`src/styles/tokens.css\`)
 \`\`\`css
 ${cssVariables}
 \`\`\`
 
-## 3. 核心组成积木与工程目录树
+## 5. Multi-File Tree & Deliverables (${Object.keys(files).length} files)
 \`\`\`
 ${directoryTree}
 \`\`\`
 
-## 4. 落地要求
-- 所有界面色值绑定 \`--tpl-*\` 变量，禁止硬编码孤岛颜色。
-- 严格遵循桌面端响应式栅格与数字 \`tabular-nums\` 对齐。
-- 优先使用命令行快速生成骨架：\`npx uifino@latest create ${template.id}\``;
+### Included Files
+${fileListSummary}
+
+## 6. Instant Pull & Scaffold Commands
+- Scaffold full runnable repository locally:
+  \`npx uifino@latest create ${template.id}\`
+- Or pull files via shadcn registry protocol:
+  \`npx shadcn@latest add https://uifino.dev/r/tpl-${template.id}.json\``;
 
   return {
     goodForZh,

@@ -1,0 +1,44 @@
+/* Tiered Pricing Page — Stripe Fintech Design Tokens */
+:root,
+[data-theme="dark"],
+[data-stripe-mode="dark"] {
+  --stp-canvas: #0a2540;
+  --stp-surface: #112f4e;
+  --stp-elevated: #163a5f;
+  --stp-border: #1e3f63;
+  --stp-ink: #f6f9fc;
+  --stp-muted: #9eb3c8;
+  --stp-accent: #635bff;
+  --stp-accent-fg: #ffffff;
+  --stp-accent-soft: rgba(99, 91, 255, 0.16);
+  --stp-mint: #00d4b6;
+
+  /* Shared UIFino aliases */
+  --tpl-canvas: var(--stp-canvas);
+  --tpl-surface: var(--stp-surface);
+  --tpl-border: var(--stp-border);
+  --tpl-accent: var(--stp-accent);
+  --tpl-ink: var(--stp-ink);
+  --tpl-muted: var(--stp-muted);
+}
+
+[data-theme="light"],
+[data-stripe-mode="light"] {
+  --stp-canvas: #f6f9fc;
+  --stp-surface: #ffffff;
+  --stp-elevated: #eef3f8;
+  --stp-border: #dce4ee;
+  --stp-ink: #0a2540;
+  --stp-muted: #425466;
+  --stp-accent: #635bff;
+  --stp-accent-fg: #ffffff;
+  --stp-accent-soft: rgba(99, 91, 255, 0.1);
+  --stp-mint: #0b875b;
+
+  --tpl-canvas: var(--stp-canvas);
+  --tpl-surface: var(--stp-surface);
+  --tpl-border: var(--stp-border);
+  --tpl-accent: var(--stp-accent);
+  --tpl-ink: var(--stp-ink);
+  --tpl-muted: var(--stp-muted);
+}

@@ -412,7 +412,12 @@ export function TemplateLiveSandbox({
         className="min-h-[380px] transition-colors duration-200"
         style={{ backgroundColor: c.canvas, color: c.ink }}
       >
-        <CustomSandbox activePath={currentRoute.path} mode={mode} isZh={isZh} />
+        <CustomSandbox
+          activePath={currentRoute.path}
+          mode={mode}
+          isZh={isZh}
+          onSelectRoute={onSelectRoute}
+        />
       </div>
     );
   }

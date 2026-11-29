@@ -1,0 +1,44 @@
+/* Obsidian SaaS Multi-Theme Design Tokens */
+:root,
+[data-theme="dark"],
+[data-obsidian-mode="dark"] {
+  --obs-canvas: #08090a;
+  --obs-surface: #121316;
+  --obs-elevated: #1a1b20;
+  --obs-border: #23252a;
+  --obs-ink: #f4f5f8;
+  --obs-muted: #8a8f98;
+  --obs-accent: #5e6ad2;
+  --obs-accent-fg: #ffffff;
+  --obs-accent-soft: rgba(94, 106, 210, 0.14);
+  --obs-ok: #30a46c;
+
+  /* Cross-template contract aliases */
+  --tpl-canvas: var(--obs-canvas);
+  --tpl-surface: var(--obs-surface);
+  --tpl-border: var(--obs-border);
+  --tpl-accent: var(--obs-accent);
+  --tpl-ink: var(--obs-ink);
+  --tpl-muted: var(--obs-muted);
+}
+
+[data-theme="light"],
+[data-obsidian-mode="light"] {
+  --obs-canvas: #faf9f6;
+  --obs-surface: #ffffff;
+  --obs-elevated: #f2efe9;
+  --obs-border: #e2dfd7;
+  --obs-ink: #141413;
+  --obs-muted: #5c5b55;
+  --obs-accent: #4c58c4;
+  --obs-accent-fg: #ffffff;
+  --obs-accent-soft: rgba(76, 88, 196, 0.1);
+  --obs-ok: #18794e;
+
+  --tpl-canvas: var(--obs-canvas);
+  --tpl-surface: var(--obs-surface);
+  --tpl-border: var(--obs-border);
+  --tpl-accent: var(--obs-accent);
+  --tpl-ink: var(--obs-ink);
+  --tpl-muted: var(--obs-muted);
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Check, Plus, ShoppingBag, Sparkles, Volume2 } from "lucide-react";
 import type { ResolvedStylePlaygroundPhysics } from "@/core/styles";
 import { KLAXON_PRODUCTS, SWITCH_FEELS } from "./data";
@@ -26,7 +26,9 @@ export function NeoBrutalismShowcase({
 
   const [switchFeel, setSwitchFeel] = useState<"tactile" | "clicky" | "silent">("tactile");
   const [bagIds, setBagIds] = useState<readonly string[]>(["hero-deck"]);
+  const [bagOpen, setBagOpen] = useState<boolean>(false);
   const [pressedPadKey, setPressedPadKey] = useState<string>("cut");
+  const bundleSectionRef = useRef<HTMLElement | null>(null);
   const [bundleSet, setBundleSet] = useState<Record<string, boolean>>({
     "hero-deck": true,
     "dial-dock": true,
@@ -98,7 +100,7 @@ export function NeoBrutalismShowcase({
 
   return (
     <div
-      className="flex min-h-full w-full flex-1 flex-col"
+      className="flex min-h-full w-full shrink-0 flex-1 flex-col"
       style={{ backgroundColor: palette.canvas, color: palette.ink }}
     >
       {/* Subtle Halftone Dot Texture Layer */}
@@ -136,9 +138,7 @@ export function NeoBrutalismShowcase({
           {/* Live Shopping Bag Pill */}
           <button
             type="button"
-            onClick={() => {
-              if (bagIds.length === 0) setBagIds(["hero-deck"]);
-            }}
+            onClick={() => setBagOpen((v) => !v)}
             className="inline-flex h-9 cursor-pointer items-center gap-2 px-3.5 text-[12.5px] font-extrabold transition-transform hover:translate-x-[1.5px] hover:translate-y-[1.5px]"
             style={{
               backgroundColor: "#FFD600",
@@ -156,6 +156,56 @@ export function NeoBrutalismShowcase({
             </span>
           </button>
         </header>
+
+        {bagOpen ? (
+          <div
+            className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-[12.5px] font-bold"
+            style={{
+              backgroundColor: palette.elevated,
+              border: `${borderW}px solid ${palette.border}`,
+              borderRadius: `${p.cardRadiusPx}px`,
+              boxShadow: p.cardShadow
+            }}
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-extrabold">
+                {isZh ? "当前袋内清单：" : "Items in Bag:"}
+              </span>
+              {bagIds.length === 0 ? (
+                <span style={{ color: palette.muted }}>
+                  {isZh ? "暂未选购单品" : "Your bag is empty"}
+                </span>
+              ) : (
+                bagIds.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => toggleBagItem(id)}
+                    className="cursor-pointer px-2 py-0.5 font-mono text-[11px] font-black text-[#111111]"
+                    style={{
+                      backgroundColor: "#FFFFFF",
+                      border: "1.5px solid #111111",
+                      borderRadius: `${p.badgeRadiusPx}px`
+                    }}
+                  >
+                    {id.toUpperCase()} ×
+                  </button>
+                ))
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setBagOpen(false);
+                bundleSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className="cursor-pointer underline font-extrabold"
+            >
+              {isZh ? "前往桌搭拼单区凑满减 ↓" : "Jump to Bundle Builder ↓"}
+            </button>
+          </div>
+        ) : null}
 
         {/* Poster-Collision Asymmetric Hero */}
         <section className="grid grid-cols-1 items-stretch gap-6 @3xl:grid-cols-[1.04fr_0.96fr] @3xl:gap-7">
@@ -199,7 +249,7 @@ export function NeoBrutalismShowcase({
                   </>
                 ) : (
                   <>
-                    <span className="block">Turn everyday desk work</span>
+                    <span className="block">Turn daily desk work</span>
                     <span className="block">into pure tactile play.</span>
                   </>
                 )}
@@ -295,7 +345,7 @@ export function NeoBrutalismShowcase({
           <div
             className="relative flex min-h-[300px] flex-col justify-between overflow-hidden"
             style={{
-              backgroundColor: "#FFD600",
+              backgroundColor: "#FDD50A",
               border: `${borderW}px solid ${palette.border}`,
               borderRadius: `${p.cardRadiusPx}px`,
               boxShadow: `6px 6px 0px ${hardColor}`
@@ -327,13 +377,19 @@ export function NeoBrutalismShowcase({
               </span>
             </div>
 
-            {/* Full-Bleed Studio Photograph on #FFD600 Backdrop */}
+            {/* Full-Bleed Studio Photograph on #FDD50A Backdrop */}
             <div className="relative my-auto flex flex-1 items-center justify-center px-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/styles/neo-brutalism/hero-synth-deck.png"
                 alt={isZh ? "DECK-01 模块化机械合成键盘" : "DECK-01 Modular Mechanical Synth Keypad"}
                 className="max-h-[290px] w-full object-contain select-none @4xl:max-h-[330px]"
+                style={{
+                  maskImage:
+                    "radial-gradient(ellipse 92% 90% at 50% 50%, black 72%, transparent 100%)",
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 92% 90% at 50% 50%, black 72%, transparent 100%)"
+                }}
               />
             </div>
 
@@ -431,7 +487,13 @@ export function NeoBrutalismShowcase({
                           <img
                             src={item.imageSrc}
                             alt={isZh ? item.nameZh : item.nameEn}
-                            className="h-full w-full object-contain select-none"
+                            className="h-full w-auto object-contain select-none"
+                            style={{
+                              maskImage:
+                                "radial-gradient(ellipse 76% 86% at 50% 50%, black 56%, transparent 94%)",
+                              WebkitMaskImage:
+                                "radial-gradient(ellipse 76% 86% at 50% 50%, black 56%, transparent 94%)"
+                            }}
                           />
                         </div>
                       ) : (
@@ -527,7 +589,10 @@ export function NeoBrutalismShowcase({
         </section>
 
         {/* Bottom Split: Interactive Desk Bundle Builder + Creator Reviews */}
-        <section className="grid grid-cols-1 gap-6 @3xl:grid-cols-[1.12fr_0.88fr]">
+        <section
+          ref={bundleSectionRef}
+          className="grid grid-cols-1 gap-6 @3xl:grid-cols-[1.12fr_0.88fr]"
+        >
           {/* Left: Bundle Builder */}
           <div className="flex flex-col justify-between gap-5 p-6 @3xl:p-7" style={cardFrameStyle}>
             <div className="grid gap-4">

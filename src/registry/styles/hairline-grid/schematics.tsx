@@ -240,13 +240,13 @@ export function InterferogramViewportSvg({
       />
 
       {/* Y-Axis Precision Scale Labels */}
-      <text x="41" y="59" textAnchor="end" fill={mutedColor} fontSize="8.5" fontFamily="monospace">
+      <text x="41" y="59" textAnchor="end" fill={mutedColor} fontSize="8.5" fontFamily="var(--font-mono)">
         +2.0μm
       </text>
-      <text x="41" y="102" textAnchor="end" fill={mutedColor} fontSize="8.5" fontFamily="monospace">
+      <text x="41" y="102" textAnchor="end" fill={mutedColor} fontSize="8.5" fontFamily="var(--font-mono)">
         0.0μm
       </text>
-      <text x="41" y="145" textAnchor="end" fill={mutedColor} fontSize="8.5" fontFamily="monospace">
+      <text x="41" y="145" textAnchor="end" fill={mutedColor} fontSize="8.5" fontFamily="var(--font-mono)">
         -2.0μm
       </text>
 
@@ -289,7 +289,7 @@ export function InterferogramViewportSvg({
           fill={isDark ? "#09090B" : surfaceColor}
           fontSize="8.5"
           fontWeight="600"
-          fontFamily="monospace"
+          fontFamily="var(--font-mono)"
         >
           {activeSt.id} · {liveDeltaUm > 0 ? `+${liveDeltaUm.toFixed(2)}` : liveDeltaUm.toFixed(2)}μm
         </text>
@@ -348,7 +348,7 @@ export function InterferogramViewportSvg({
               fill={selected ? inkColor : mutedColor}
               fontSize="9"
               fontWeight={selected ? "700" : "400"}
-              fontFamily="monospace"
+              fontFamily="var(--font-mono)"
             >
               {st.id}
             </text>
@@ -428,10 +428,10 @@ export function CadIsometricFigure({
         />
         {/* Focal Lock Node */}
         <rect x="117" y="59" width="6" height="6" fill={signalColor} stroke={inkColor} strokeWidth={isDark ? "0" : "1"} />
-        <text x="18" y="114" fill={mutedColor} fontSize="8.5" fontFamily="monospace">
+        <text x="18" y="114" fill={mutedColor} fontSize="8.5" fontFamily="var(--font-mono)">
           Δf = 40.0 MHz
         </text>
-        <text x="168" y="114" fill={mutedColor} fontSize="8.5" fontFamily="monospace">
+        <text x="168" y="114" fill={mutedColor} fontSize="8.5" fontFamily="var(--font-mono)">
           PBS · 90°
         </text>
       </svg>
@@ -461,10 +461,10 @@ export function CadIsometricFigure({
         />
         <circle cx="214" cy="60" r="28" stroke={borderColor} strokeWidth="1" strokeDasharray="2 2" />
         <rect x="211" y="31" width="6" height="6" fill={signalColor} stroke={inkColor} strokeWidth={isDark ? "0" : "1"} />
-        <text x="18" y="114" fill={mutedColor} fontSize="8.5" fontFamily="monospace">
+        <text x="18" y="114" fill={mutedColor} fontSize="8.5" fontFamily="var(--font-mono)">
           θ1 · +18.4°
         </text>
-        <text x="166" y="114" fill={mutedColor} fontSize="8.5" fontFamily="monospace">
+        <text x="166" y="114" fill={mutedColor} fontSize="8.5" fontFamily="var(--font-mono)">
           FOV · 70°
         </text>
       </svg>
@@ -502,10 +502,10 @@ export function CadIsometricFigure({
           />
         </g>
       ))}
-      <text x="18" y="114" fill={mutedColor} fontSize="8.5" fontFamily="monospace">
+      <text x="18" y="114" fill={mutedColor} fontSize="8.5" fontFamily="var(--font-mono)">
         LOOP CLOSURE
       </text>
-      <text x="158" y="114" fill={mutedColor} fontSize="8.5" fontFamily="monospace">
+      <text x="158" y="114" fill={mutedColor} fontSize="8.5" fontFamily="var(--font-mono)">
         σ ≤ 0.3μm
       </text>
     </svg>

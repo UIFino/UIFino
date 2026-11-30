@@ -23,7 +23,7 @@ export const KLAXON_PRODUCTS: readonly BrutalProductItem[] = [
     specEn: "Weighted CNC dial with 256-step optical detents and 4 hot-swap macro keys.",
     priceCny: 649,
     priceUsd: 89,
-    posterBg: "#BAE6FD",
+    posterBg: "#B0E7FD",
     imageSrc: "/styles/neo-brutalism/card-rotary-dock.png"
   },
   {
@@ -36,7 +36,7 @@ export const KLAXON_PRODUCTS: readonly BrutalProductItem[] = [
     specEn: "Smoky polycarbonate shells with exposed copper coils and extra orange foam pads.",
     priceCny: 899,
     priceUsd: 129,
-    posterBg: "#D9F99D",
+    posterBg: "#D7FCA2",
     imageSrc: "/styles/neo-brutalism/card-clear-ears.png"
   },
   {

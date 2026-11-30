@@ -63,7 +63,7 @@ export interface ToleranceSpec {
 
 export const TOLERANCE_SPECS: readonly ToleranceSpec[] = [
   {
-    code: "TOL · 01",
+    code: "repeatability",
     value: "±0.4",
     unitNote: "μm",
     labelZh: "轴向干涉重复精度",
@@ -72,7 +72,7 @@ export const TOLERANCE_SPECS: readonly ToleranceSpec[] = [
     detailEn: "50m Invar heterodyne lock"
   },
   {
-    code: "TOL · 02",
+    code: "point-rate",
     value: "2.40",
     unitNote: "M/s",
     labelZh: "相干相位采样吞吐",
@@ -81,7 +81,7 @@ export const TOLERANCE_SPECS: readonly ToleranceSpec[] = [
     detailEn: "Solid-state Risley scan"
   },
   {
-    code: "TOL · 03",
+    code: "prism-free",
     value: "180",
     unitNote: "m",
     labelZh: "免棱镜直测半径",
@@ -90,7 +90,7 @@ export const TOLERANCE_SPECS: readonly ToleranceSpec[] = [
     detailEn: "Raw concrete & dark steel"
   },
   {
-    code: "TOL · 04",
+    code: "tilt-res",
     value: "0.0008",
     unitNote: "deg",
     labelZh: "双轴倾角绝对分辨",
@@ -227,28 +227,28 @@ export const FIELD_BASELINES: readonly FieldBaselineSpec[] = [
 
 export const CAVITY_SPECS = [
   {
-    code: "MAT · 01",
+    code: "fused-silica",
     keyZh: "分光镜组材质",
     keyEn: "Beam-Splitter Cube",
     valZh: "康宁超低膨胀熔融石英（无胶光胶键合）",
     valEn: "Zero-expansion fused silica, optical-contact bonded"
   },
   {
-    code: "MAT · 02",
+    code: "invar-core",
     keyZh: "腔体热膨胀基准",
     keyEn: "Thermal Datum Core",
     valZh: "整块殷钢 Invar-36 五轴同心铣削（CTE < 1.2 ppm/K）",
     valEn: "Monolithic CNC Invar-36 block (CTE < 1.2 ppm/K)"
   },
   {
-    code: "MAT · 03",
+    code: "c2h2-seed",
     keyZh: "稳频参考光源",
     keyEn: "Frequency Reference",
     valZh: "1550.12 nm 乙炔分子吸收池锁频窄线宽激光",
     valEn: "1550.12 nm C2H2 gas-cell locked narrow-linewidth seed"
   },
   {
-    code: "MAT · 04",
+    code: "ip67-purge",
     keyZh: "野外密封等级",
     keyEn: "Field Sealing",
     valZh: "IP67 正压高纯干氮密封腔（-25°C 至 +55°C）",
@@ -258,7 +258,7 @@ export const CAVITY_SPECS = [
 
 export const SCHEMATIC_MODULES = [
   {
-    fig: "FIG 0.1",
+    fig: "heterodyne-fig",
     kind: "heterodyne" as const,
     titleZh: "双频正交外差锁相",
     titleEn: "Dual-Frequency Heterodyne",
@@ -267,7 +267,7 @@ export const SCHEMATIC_MODULES = [
       "Orthogonal reference and target beams beat on balanced InGaAs photodiodes, resolving sub-micron path shifts immune to ambient glare."
   },
   {
-    fig: "FIG 0.2",
+    fig: "risley-fig",
     kind: "risley" as const,
     titleZh: "固态双楔形棱镜偏转",
     titleEn: "Solid-State Risley Steering",
@@ -276,7 +276,7 @@ export const SCHEMATIC_MODULES = [
       "Counter-rotating fused-silica wedge prisms steer the beam without spinning gimbal mirrors, eliminating bearing wear and motion skew."
   },
   {
-    fig: "FIG 0.3",
+    fig: "geodetic-fig",
     kind: "geodetic" as const,
     titleZh: "多测站大气折射率平差",
     titleEn: "Geodetic Refractive Solver",

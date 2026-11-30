@@ -78,6 +78,7 @@ export const neoBrutalismStyle: UiStyleSpec = {
   ],
   tags: ["neo-brutalism", "gumroad", "hard-shadow", "bold", "commerce", "poster"],
   references: ["gumroad.com", "posthog.com", "wise.com", "nothing.tech"],
+  relatedBrandIds: ["posthog", "wise", "nothing", "lemon-squeezy"],
   specimenUniverse: neoBrutalismSpecimenUniverse,
   Showcase: NeoBrutalismShowcase,
   Thumbnail: NeoBrutalismThumbnail

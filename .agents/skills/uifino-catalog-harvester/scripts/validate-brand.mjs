@@ -1,11 +1,21 @@
 #!/usr/bin/env node
 /**
- * UIFino Catalog Brand Quality Gate Validator (with Pixel-Level Bounds Verification)
+ * UIFino Catalog Brand Quality Gate Validator (v2 — Full 8-Dimension Hard Gate)
+ *
+ * Enforces:
+ *   1. File & asset completeness + zero raw-probe.json residue
+ *   2. Real bitmap dimensions, genuine mobile viewport width (blocks 540px desktop crops), SHA-256 duplicate slice check
+ *   3. Desktop AND mobile 0%–100% contiguous anatomy bounds, navbar height sanity, anti-copy-paste check
+ *   4. UI drawer badge & short-tag length caps (layoutZh 2–6 chars, layoutEn <= 18 chars, tags 2–6 chars)
+ *   5. Dual-mode light/dark 16-hex palette polarity & WCAG contrast (ink/canvas >= 4.5, muted/canvas >= 3.0, accentFg/accent >= 3.0)
+ *   6. Strict open-source font whitelist & "+" format (no "/" multi-choice or proprietary fonts)
+ *   7. Guardrail rules (>= 4 each), real vector logo check, and telemetry array completeness
  *
  * Usage:
  *   node .agents/skills/uifino-catalog-harvester/scripts/validate-brand.mjs <brand-id> [--kind website|app]
  */
 
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -18,6 +28,46 @@ if (!brandId) {
   console.error("Usage: node validate-brand.mjs <brand-id> [--kind website|app]");
   process.exit(1);
 }
+
+const ALLOWED_OPEN_FONTS = new Set([
+  // Sans-Serif
+  "Inter",
+  "Geist",
+  "Plus Jakarta Sans",
+  "DM Sans",
+  "Work Sans",
+  "Public Sans",
+  "Space Grotesk",
+  "Outfit",
+  "Figtree",
+  "Manrope",
+  "IBM Plex Sans",
+  "Instrument Sans",
+  "Sora",
+  "Bricolage Grotesque",
+  "Rubik",
+  "Archivo",
+  "Syne",
+  // Editorial Serif
+  "Newsreader",
+  "Source Serif 4",
+  "Lora",
+  "Cormorant Garamond",
+  "Instrument Serif",
+  "Playfair Display",
+  "Fraunces",
+  "Merriweather",
+  "EB Garamond",
+  "Libre Baskerville",
+  // Monospace
+  "JetBrains Mono",
+  "Geist Mono",
+  "IBM Plex Mono",
+  "Fira Code",
+  "Source Code Pro",
+  "Silkscreen",
+  "Space Mono"
+]);
 
 const repoRoot = process.cwd();
 const brandDir = path.join(repoRoot, "src", "registry", "catalog", kindDir, brandId);
@@ -34,7 +84,7 @@ function readImageDimensions(diskPath) {
 
   // PNG
   if (buf.length >= 24 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
-    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), buf };
   }
 
   // JPEG
@@ -54,7 +104,7 @@ function readImageDimensions(diskPath) {
         marker === 0xc9 ||
         marker === 0xca
       ) {
-        return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+        return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7), buf };
       }
       if (marker === 0xd9 || marker === 0xda) break;
       const segLen = buf.readUInt16BE(i + 2);
@@ -73,12 +123,13 @@ function readImageDimensions(diskPath) {
     if (chunk === "VP8X") {
       const w = 1 + buf.readUIntLE(24, 3);
       const h = 1 + buf.readUIntLE(27, 3);
-      return { width: w, height: h };
+      return { width: w, height: h, buf };
     }
     if (chunk === "VP8 " && buf.length >= 30) {
       return {
         width: buf.readUInt16LE(26) & 0x3fff,
-        height: buf.readUInt16LE(28) & 0x3fff
+        height: buf.readUInt16LE(28) & 0x3fff,
+        buf
       };
     }
     if (chunk === "VP8L" && buf.length >= 25) {
@@ -88,12 +139,39 @@ function readImageDimensions(diskPath) {
       const b3 = buf[24];
       return {
         width: 1 + (((b1 & 0x3f) << 8) | b0),
-        height: 1 + (((b3 & 0x0f) << 10) | (b2 << 2) | ((b1 & 0xc0) >> 6))
+        height: 1 + (((b3 & 0x0f) << 10) | (b2 << 2) | ((b1 & 0xc0) >> 6)),
+        buf
       };
     }
   }
 
   return null;
+}
+
+function sha256(buf) {
+  return crypto.createHash("sha256").update(buf).digest("hex");
+}
+
+function hexLuminance(hex) {
+  if (typeof hex !== "string" || !/^#[0-9A-Fa-f]{6}$/.test(hex)) return null;
+  const r = parseInt(hex.slice(1, 3), 16) / 255;
+  const g = parseInt(hex.slice(3, 5), 16) / 255;
+  const b = parseInt(hex.slice(5, 7), 16) / 255;
+  const lin = (c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+function contrastRatio(hexA, hexB) {
+  const la = hexLuminance(hexA);
+  const lb = hexLuminance(hexB);
+  if (la === null || lb === null) return null;
+  const hi = Math.max(la, lb);
+  const lo = Math.min(la, lb);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+function charLen(str) {
+  return [...String(str || "").trim()].length;
 }
 
 function checkAssetPath(webPath, label, minBytes = 4096) {
@@ -113,6 +191,66 @@ function checkAssetPath(webPath, label, minBytes = 4096) {
   return diskPath;
 }
 
+function validatePalette(modeName, palette) {
+  if (!palette || typeof palette !== "object") {
+    errors.push(`index.ts missing "${modeName}" palette object`);
+    return;
+  }
+  const requiredKeys = ["canvas", "surface", "elevated", "border", "ink", "muted", "accent", "accentFg"];
+  for (const k of requiredKeys) {
+    if (typeof palette[k] !== "string" || !/^#[0-9A-Fa-f]{6}$/.test(palette[k])) {
+      errors.push(`palette.${modeName}.${k} must be a 6-digit #RRGGBB hex (got "${palette[k]}")`);
+    }
+  }
+
+  const canvasLum = hexLuminance(palette.canvas);
+  if (canvasLum !== null) {
+    if (modeName === "light" && canvasLum <= 0.45) {
+      errors.push(`palette.light.canvas (${palette.canvas}) is too dark for a light palette (luminance=${canvasLum.toFixed(2)})`);
+    }
+    if (modeName === "dark" && canvasLum >= 0.25) {
+      errors.push(`palette.dark.canvas (${palette.canvas}) is too bright for a dark palette (luminance=${canvasLum.toFixed(2)})`);
+    }
+  }
+
+  const inkCanvas = contrastRatio(palette.ink, palette.canvas);
+  if (inkCanvas !== null && inkCanvas < 4.5) {
+    errors.push(`palette.${modeName}: ink (${palette.ink}) vs canvas (${palette.canvas}) contrast is ${inkCanvas.toFixed(2)}:1 (< 4.5:1 WCAG AA)`);
+  }
+
+  const inkSurface = contrastRatio(palette.ink, palette.surface);
+  if (inkSurface !== null && inkSurface < 4.2) {
+    errors.push(`palette.${modeName}: ink (${palette.ink}) vs surface (${palette.surface}) contrast is ${inkSurface.toFixed(2)}:1 (< 4.2:1)`);
+  }
+
+  const mutedCanvas = contrastRatio(palette.muted, palette.canvas);
+  if (mutedCanvas !== null && mutedCanvas < 3.0) {
+    errors.push(`palette.${modeName}: muted (${palette.muted}) vs canvas (${palette.canvas}) contrast is ${mutedCanvas.toFixed(2)}:1 (< 3.0:1)`);
+  }
+
+  const accentPair = contrastRatio(palette.accentFg, palette.accent);
+  if (accentPair !== null) {
+    if (accentPair < 3.0) {
+      errors.push(`palette.${modeName}: accentFg (${palette.accentFg}) vs accent (${palette.accent}) contrast is ${accentPair.toFixed(2)}:1 (< 3.0:1 unreadable CTA)`);
+    } else if (accentPair < 4.5) {
+      warnings.push(`palette.${modeName}: accentFg (${palette.accentFg}) vs accent (${palette.accent}) contrast is ${accentPair.toFixed(2)}:1 (recommend >= 4.5:1)`);
+    }
+  }
+}
+
+function validateShortTagList(fieldName, list, minItems = 3) {
+  if (!Array.isArray(list) || list.length < minItems) {
+    errors.push(`index.ts "${fieldName}" must be an array with >= ${minItems} items`);
+    return;
+  }
+  for (const item of list) {
+    const len = charLen(item);
+    if (len < 2 || len > 6) {
+      errors.push(`index.ts ${fieldName} item "${item}" is ${len} chars (must be 2–6 concise chars)`);
+    }
+  }
+}
+
 if (!fs.existsSync(indexFile)) {
   errors.push(`Missing brand spec file: ${indexFile}`);
 }
@@ -120,197 +258,353 @@ if (kindDir === "websites" && !fs.existsSync(scrapedFile)) {
   errors.push(`Missing scraped telemetry file: ${scrapedFile}`);
 }
 
-if (fs.existsSync(indexFile)) {
-  const indexSrc = fs.readFileSync(indexFile, "utf8");
-
-  for (const requiredField of [
-    "id:",
-    "slug:",
-    "name:",
-    "kind:",
-    "defaultTheme:",
-    "coverImg:",
-    "category:",
-    "summaryZh:",
-    "summaryEn:",
-    "openFontAlt:",
-    "goodForZh:",
-    "notForZh:",
-    "light:",
-    "dark:",
-    "rules:",
-    "rulesZh:",
-    "antiAiRulesEn:",
-    "antiAiRulesZh:",
-    "scraped:"
-  ]) {
-    if (!indexSrc.includes(requiredField)) {
-      errors.push(`index.ts missing required field "${requiredField.replace(":", "")}"`);
-    }
-  }
-
-  if (!indexSrc.includes("logoSvg:") && !indexSrc.includes("logoUrl:")) {
-    errors.push(`index.ts must include either "logoSvg" or "logoUrl"`);
-  }
-
-  const coverMatch = indexSrc.match(/coverImg:\s*["']([^"']+)["']/);
-  if (coverMatch) {
-    checkAssetPath(coverMatch[1], "coverImg");
-  }
-
-  const hexMatches = indexSrc.match(/#[0-9A-Fa-f]{6}\b/g) || [];
-  if (hexMatches.length < 16) {
-    errors.push(
-      `index.ts expected >= 16 #RRGGBB hex tokens across light & dark palettes (found ${hexMatches.length})`
-    );
-  }
-}
-
+let scrapedData = null;
 if (fs.existsSync(scrapedFile)) {
-  // Dynamically evaluate the pure data object in scraped.ts by stripping the TS type import/annotation
   const scrapedSrc = fs.readFileSync(scrapedFile, "utf8");
-
-  for (const sectionKey of [
-    "capturedAt:",
-    "containerMaxWidth:",
-    "pages:",
-    "sections:",
-    "measuredColors:",
-    "measuredTypography:",
-    "measuredGeometry:",
-    "hoverDiffs:"
-  ]) {
-    if (!scrapedSrc.includes(sectionKey)) {
-      errors.push(`scraped.ts missing "${sectionKey.replace(":", "")}"`);
-    }
-  }
-
   const jsExpr = scrapedSrc
-    .replace(/^import\s+type[^\n]+\n/gm, "")
-    .replace(/export\s+const\s+\w+\s*(?::\s*\w+)?\s*=\s*/, "return ");
-  let data = null;
+    .replace(/^import\s+[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm, "")
+    .replace(/\bas\s+const\b/g, "")
+    .replace(/export\s+const\s+\w+\s*(?::\s*[^=]+)?\s*=\s*/, "return ");
   try {
-    data = new Function(jsExpr)();
+    scrapedData = new Function(jsExpr)();
   } catch (err) {
     errors.push(`Failed to parse scraped.ts data object: ${err.message}`);
   }
+}
 
-  if (data) {
-    // Find measured header slice height if present (e.g. 01-header.jpg -> 73px)
-    let measuredHeaderPx = null;
-    for (const sec of data.sections || []) {
-      const disk = checkAssetPath(sec.img, `section slice ${sec.id}`);
-      if (disk && sec.selector === "<header>") {
-        const dim = readImageDimensions(disk);
-        if (dim) measuredHeaderPx = dim.height;
-      }
-    }
+let spec = null;
+if (fs.existsSync(indexFile)) {
+  const indexSrc = fs.readFileSync(indexFile, "utf8");
+  const specExpr = indexSrc
+    .replace(/^import\s+[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm, "")
+    .replace(/\bas\s+const\b/g, "")
+    .replace(/scraped\s*:\s*[A-Za-z0-9_]+/g, "scraped: __scraped")
+    .replace(/export\s+const\s+\w+\s*(?::\s*[^=]+)?\s*=\s*/, "return ");
+  try {
+    spec = new Function("__scraped", specExpr)(scrapedData);
+  } catch (err) {
+    errors.push(`Failed to parse index.ts spec object: ${err.message}`);
+  }
+}
 
-    for (const pg of data.pages || []) {
-      const deskDisk = checkAssetPath(pg.desktopImg, `page[${pg.id}].desktopImg`);
-      const mobDisk = checkAssetPath(pg.mobileImg, `page[${pg.id}].mobileImg`);
-      const deskDim = deskDisk ? readImageDimensions(deskDisk) : null;
-      const mobDim = mobDisk ? readImageDimensions(mobDisk) : null;
+if (spec) {
+  if (spec.id !== brandId) {
+    errors.push(`index.ts id "${spec.id}" does not match directory "${brandId}"`);
+  }
+  if (spec.defaultTheme !== "dark" && spec.defaultTheme !== "light") {
+    errors.push(`index.ts defaultTheme must be "dark" or "light" (got "${spec.defaultTheme}")`);
+  }
 
-      if (!deskDim || !mobDim) {
-        errors.push(`page[${pg.id}]: unable to read image dimensions`);
-        continue;
-      }
-
-      // Mobile captures use deviceScaleFactor=2 at 390px CSS viewport (bitmap width ~780px)
-      const deskDpr = deskDim.width > 2000 ? 2 : 1;
-      const mobDpr = mobDim.width > 550 ? 2 : 1;
-      const deskCssH = deskDim.height / deskDpr;
-      const mobCssH = mobDim.height / mobDpr;
-
-      const anatomy = pg.anatomy || [];
-      if (anatomy.length === 0) {
-        errors.push(`page[${pg.id}]: anatomy array is empty`);
-        continue;
-      }
-
-      let prevDeskEnd = 0;
-      for (let i = 0; i < anatomy.length; i += 1) {
-        const item = anatomy[i];
-        const db = item.bounds?.desktop;
-        const mb = item.bounds?.mobile;
-        if (!db || !mb) {
-          errors.push(`page[${pg.id}]#${item.index}: missing desktop or mobile bounds`);
-          continue;
-        }
-
-        if (db.topPct < 0 || db.heightPct <= 0 || db.topPct + db.heightPct > 100.5) {
-          errors.push(
-            `page[${pg.id}]#${item.index}: out-of-range desktop bounds (${db.topPct}% + ${db.heightPct}%)`
-          );
-        }
-
-        // Check gaps/overlaps on multi-section pages
-        if (anatomy.length > 1) {
-          const gap = db.topPct - prevDeskEnd;
-          if (gap > 5.0) {
-            errors.push(
-              `page[${pg.id}]#${item.index}: dead-zone gap of ${gap.toFixed(2)}% before section (prev ended at ${prevDeskEnd}%, current starts at ${db.topPct}%)`
-            );
-          }
-          if (gap < -0.5) {
-            errors.push(
-              `page[${pg.id}]#${item.index}: overlaps previous section by ${Math.abs(gap).toFixed(2)}%`
-            );
-          }
-          prevDeskEnd = Number((db.topPct + db.heightPct).toFixed(2));
-        }
-
-        const renderedDeskPx = Math.round((db.heightPct / 100) * deskCssH);
-        const renderedMobPx = Math.round((mb.heightPct / 100) * mobCssH);
-
-        // Gate A: Navbar / Sticky Header physical height sanity check (must be 44px..115px CSS, never swallowing Hero padding!)
-        const isNavbar =
-          /导航栏|顶栏|navbar|sticky.*bar|sticky.*header/i.test(`${item.nameZh} ${item.nameEn}`) &&
-          !/标题|订阅|hero/i.test(item.nameZh);
-        if (isNavbar) {
-          if (renderedDeskPx < 40 || renderedDeskPx > 115) {
-            errors.push(
-              `page[${pg.id}]#${item.index} "${item.nameZh}": desktop red-box height converts to ${renderedDeskPx}px on ${deskCssH}px page (expected navbar 40px–115px; likely swallowed hero top margin!)`
-            );
-          }
-          if (renderedMobPx < 38 || renderedMobPx > 110) {
-            errors.push(
-              `page[${pg.id}]#${item.index} "${item.nameZh}": mobile red-box height converts to ${renderedMobPx}px on ${mobCssH}px page (expected mobile navbar 38px–110px)`
-            );
-          }
-          if (measuredHeaderPx !== null && Math.abs(renderedDeskPx - measuredHeaderPx) > 18) {
-            errors.push(
-              `page[${pg.id}]#${item.index} "${item.nameZh}": desktop red-box is ${renderedDeskPx}px, which disagrees with measured <header> slice (${measuredHeaderPx}px)`
-            );
-          }
-        }
-
-        // Gate B: Cross-check explicit "高度 XXpx" / "XXpx height" stated in noteZh/noteEn against rendered red-box px
-        const statedHeightMatch =
-          `${item.noteZh} ${item.noteEn}`.match(/高度\s*(\d{2,4})px/i) ||
-          `${item.noteZh} ${item.noteEn}`.match(/\b(\d{2,4})px\s+height\b/i);
-        if (statedHeightMatch) {
-          const statedPx = Number(statedHeightMatch[1]);
-          if (Math.abs(renderedDeskPx - statedPx) > Math.max(20, statedPx * 0.25)) {
-            errors.push(
-              `page[${pg.id}]#${item.index} "${item.nameZh}": note states ${statedPx}px height, but bounds.desktop.heightPct (${db.heightPct}%) renders as ${renderedDeskPx}px on ${deskCssH}px image`
-            );
-          }
-        }
-      }
-
-      if (anatomy.length > 1 && prevDeskEnd < 95) {
+  if (kindDir === "websites") {
+    const coverDisk = checkAssetPath(spec.coverImg, "coverImg", 6144);
+    if (coverDisk) {
+      const coverDim = readImageDimensions(coverDisk);
+      if (!coverDim || coverDim.width < 1000 || coverDim.height < 700) {
         errors.push(
-          `page[${pg.id}]: anatomy stops at ${prevDeskEnd}% instead of covering down to 100% footer`
+          `coverImg dimensions invalid (${coverDim ? `${coverDim.width}x${coverDim.height}` : "unreadable"}; expected >= 1000x700, standard 1440x900)`
         );
       }
     }
   }
 
+  if (!spec.logoSvg && !spec.logoUrl) {
+    errors.push(`index.ts must include either "logoSvg" or "logoUrl"`);
+  } else if (spec.logoSvg) {
+    const hasRealGeometry = /<(path|polygon|polyline|text)\b/i.test(spec.logoSvg);
+    if (!hasRealGeometry && spec.logoSvg.length < 160) {
+      errors.push(
+        `index.ts logoSvg looks like a synthetic placeholder (only basic circle/rect without <path>/<polygon>); extract the real brand SVG mark`
+      );
+    }
+  }
+
+  validateShortTagList("shortTagsZh", spec.shortTagsZh, 3);
+  validateShortTagList("goodForZh", spec.goodForZh, 3);
+  validateShortTagList("notForZh", spec.notForZh, 3);
+
+  if (!Array.isArray(spec.goodForEn) || spec.goodForEn.length < 3) {
+    errors.push(`index.ts "goodForEn" must have >= 3 items`);
+  }
+  if (!Array.isArray(spec.notForEn) || spec.notForEn.length < 3) {
+    errors.push(`index.ts "notForEn" must have >= 3 items`);
+  }
+
+  validatePalette("light", spec.light);
+  validatePalette("dark", spec.dark);
+
+  // Open-source font whitelist & "+" format check
+  if (typeof spec.openFontAlt !== "string" || !spec.openFontAlt.includes("+") || spec.openFontAlt.includes("/")) {
+    errors.push(
+      `index.ts openFontAlt "${spec.openFontAlt}" must join 2–3 open-source fonts with " + " and never use "/"`
+    );
+  } else {
+    const parts = spec.openFontAlt.split("+").map((s) => s.trim());
+    if (parts.length < 2 || parts.length > 3) {
+      errors.push(`index.ts openFontAlt "${spec.openFontAlt}" must have 2 or 3 font parts separated by " + "`);
+    }
+    for (const f of parts) {
+      if (!ALLOWED_OPEN_FONTS.has(f)) {
+        errors.push(
+          `index.ts openFontAlt font "${f}" is not in references/font-alternatives.md approved open-source list`
+        );
+      }
+    }
+  }
+
+  for (const ruleKey of ["rules", "rulesZh", "antiAiRulesEn", "antiAiRulesZh"]) {
+    if (!Array.isArray(spec[ruleKey]) || spec[ruleKey].length < 4) {
+      errors.push(`index.ts "${ruleKey}" must have >= 4 concrete rules (found ${spec[ruleKey]?.length ?? 0})`);
+    }
+  }
+}
+
+if (scrapedData) {
+  if (!Array.isArray(scrapedData.measuredColors) || scrapedData.measuredColors.length < 6) {
+    errors.push(`scraped.ts measuredColors must have >= 6 entries`);
+  }
+  if (!Array.isArray(scrapedData.measuredTypography) || scrapedData.measuredTypography.length < 3) {
+    errors.push(`scraped.ts measuredTypography must have >= 3 entries`);
+  } else {
+    for (const t of scrapedData.measuredTypography) {
+      const alt = String(t.freeAlternative || "").trim();
+      if (!alt || alt.includes("/") || !ALLOWED_OPEN_FONTS.has(alt)) {
+        errors.push(
+          `scraped.ts measuredTypography[${t.level}].freeAlternative "${alt}" must be a single font from references/font-alternatives.md (no "/" multi-choice)`
+        );
+      }
+    }
+  }
+  if (!Array.isArray(scrapedData.measuredGeometry) || scrapedData.measuredGeometry.length < 3) {
+    errors.push(`scraped.ts measuredGeometry must have >= 3 entries`);
+  }
+  if (!Array.isArray(scrapedData.hoverDiffs) || scrapedData.hoverDiffs.length < 2) {
+    errors.push(`scraped.ts hoverDiffs must have >= 2 entries`);
+  }
+  if (!Array.isArray(scrapedData.sections) || scrapedData.sections.length < 2) {
+    errors.push(`scraped.ts sections must have >= 2 slices`);
+  }
+
+  let measuredHeaderPx = null;
+  const sliceHashes = new Map();
+  for (const sec of scrapedData.sections || []) {
+    const disk = checkAssetPath(sec.img, `section slice ${sec.id}`, 4096);
+    if (disk) {
+      const dim = readImageDimensions(disk);
+      if (!dim) {
+        errors.push(`section slice ${sec.id}: unable to decode image ${sec.img}`);
+        continue;
+      }
+      const h = sha256(dim.buf);
+      if (sliceHashes.has(h)) {
+        errors.push(
+          `section slice ${sec.id} (${sec.img}) is byte-for-byte identical to ${sliceHashes.get(h)} (duplicate slice)`
+        );
+      } else {
+        sliceHashes.set(h, sec.img);
+      }
+      if (sec.selector === "<header>") {
+        measuredHeaderPx = dim.height;
+      }
+    }
+  }
+
+  const pageHashes = new Map();
+  if (!Array.isArray(scrapedData.pages) || scrapedData.pages.length === 0) {
+    errors.push(`scraped.ts pages array must have >= 1 captured page`);
+  }
+
+  for (const pg of scrapedData.pages || []) {
+    const deskDisk = checkAssetPath(pg.desktopImg, `page[${pg.id}].desktopImg`, 8192);
+    const mobDisk = checkAssetPath(pg.mobileImg, `page[${pg.id}].mobileImg`, 6144);
+    const deskDim = deskDisk ? readImageDimensions(deskDisk) : null;
+    const mobDim = mobDisk ? readImageDimensions(mobDisk) : null;
+
+    if (!deskDim || !mobDim) {
+      errors.push(`page[${pg.id}]: unable to read desktop or mobile image dimensions`);
+      continue;
+    }
+
+    if (deskDim.width < 1200 || deskDim.height < 750) {
+      errors.push(
+        `page[${pg.id}].desktopImg invalid dimensions ${deskDim.width}x${deskDim.height} (expected >= 1200x750)`
+      );
+    }
+
+    const validMobWidth =
+      (mobDim.width >= 360 && mobDim.width <= 430) || (mobDim.width >= 720 && mobDim.width <= 860);
+    if (!validMobWidth || mobDim.height < 700) {
+      errors.push(
+        `page[${pg.id}].mobileImg invalid dimensions ${mobDim.width}x${mobDim.height} (expected 390px @1x or 780px @2x width and >= 700px height; 540px desktop crops are forbidden)`
+      );
+    }
+
+    for (const [label, dim, webP] of [
+      [`page[${pg.id}].desktopImg`, deskDim, pg.desktopImg],
+      [`page[${pg.id}].mobileImg`, mobDim, pg.mobileImg]
+    ]) {
+      const ph = sha256(dim.buf);
+      if (pageHashes.has(ph)) {
+        errors.push(`${label} (${webP}) is byte-for-byte identical to ${pageHashes.get(ph)}`);
+      } else {
+        pageHashes.set(ph, webP);
+      }
+    }
+
+    const deskDpr = deskDim.width > 2000 ? 2 : 1;
+    const mobDpr = mobDim.width > 550 ? 2 : 1;
+    const deskCssH = deskDim.height / deskDpr;
+    const mobCssH = mobDim.height / mobDpr;
+
+    const anatomy = pg.anatomy || [];
+    if (anatomy.length === 0) {
+      errors.push(`page[${pg.id}]: anatomy array is empty`);
+      continue;
+    }
+
+    let prevDeskEnd = 0;
+    let prevMobEnd = 0;
+    let identicalBodyCount = 0;
+
+    for (let i = 0; i < anatomy.length; i += 1) {
+      const item = anatomy[i];
+      const lZhLen = charLen(item.layoutZh);
+      const lEnLen = String(item.layoutEn || "").trim().length;
+      if (lZhLen < 2 || lZhLen > 6) {
+        errors.push(
+          `page[${pg.id}]#${item.index}: layoutZh "${item.layoutZh}" is ${lZhLen} chars (must be 2–6 chars so 304px drawer badge never overflows)`
+        );
+      }
+      if (lEnLen < 2 || lEnLen > 18) {
+        errors.push(
+          `page[${pg.id}]#${item.index}: layoutEn "${item.layoutEn}" is ${lEnLen} chars (must be 2–18 chars)`
+        );
+      }
+
+      const db = item.bounds?.desktop;
+      const mb = item.bounds?.mobile;
+      if (!db || !mb) {
+        errors.push(`page[${pg.id}]#${item.index}: missing desktop or mobile bounds`);
+        continue;
+      }
+
+      if (i >= 1 && Math.abs(db.topPct - mb.topPct) < 0.05 && Math.abs(db.heightPct - mb.heightPct) < 0.05) {
+        identicalBodyCount += 1;
+      }
+
+      for (const [vpName, b] of [
+        ["desktop", db],
+        ["mobile", mb]
+      ]) {
+        if (b.topPct < 0 || b.heightPct <= 0 || b.topPct + b.heightPct > 100.5) {
+          errors.push(
+            `page[${pg.id}]#${item.index}: out-of-range ${vpName} bounds (${b.topPct}% + ${b.heightPct}%)`
+          );
+        }
+      }
+
+      if (anatomy.length > 1) {
+        if (i === 0 && db.topPct > 1.0) {
+          errors.push(`page[${pg.id}]#01: desktop bounds must start at 0% (got ${db.topPct}%)`);
+        }
+        if (i === 0 && mb.topPct > 1.0) {
+          errors.push(`page[${pg.id}]#01: mobile bounds must start at 0% (got ${mb.topPct}%)`);
+        }
+
+        const dGap = db.topPct - prevDeskEnd;
+        if (dGap > 5.0) {
+          errors.push(
+            `page[${pg.id}]#${item.index}: desktop dead-zone gap of ${dGap.toFixed(2)}% (prev ended ${prevDeskEnd}%, starts ${db.topPct}%)`
+          );
+        }
+        if (dGap < -0.5) {
+          errors.push(
+            `page[${pg.id}]#${item.index}: desktop overlaps previous section by ${Math.abs(dGap).toFixed(2)}%`
+          );
+        }
+        prevDeskEnd = Number((db.topPct + db.heightPct).toFixed(2));
+
+        const mGap = mb.topPct - prevMobEnd;
+        if (mGap > 5.0) {
+          errors.push(
+            `page[${pg.id}]#${item.index}: mobile dead-zone gap of ${mGap.toFixed(2)}% (prev ended ${prevMobEnd}%, starts ${mb.topPct}%)`
+          );
+        }
+        if (mGap < -0.5) {
+          errors.push(
+            `page[${pg.id}]#${item.index}: mobile overlaps previous section by ${Math.abs(mGap).toFixed(2)}%`
+          );
+        }
+        prevMobEnd = Number((mb.topPct + mb.heightPct).toFixed(2));
+      }
+
+      const renderedDeskPx = Math.round((db.heightPct / 100) * deskCssH);
+      const renderedMobPx = Math.round((mb.heightPct / 100) * mobCssH);
+
+      const combinedTitle = `${item.nameZh} ${item.nameEn}`;
+      const mentionsNav = /导航栏|顶栏|navbar|sticky.*bar|sticky.*header|\bheader\b|\bnav\b/i.test(combinedTitle);
+      const mentionsHeroOnly = /首屏|主视觉|套餐|头部|hero|tiers|pricing/i.test(combinedTitle) && !mentionsNav;
+      const isNavbar = (i === 0 && anatomy.length >= 3 && !mentionsHeroOnly) || (mentionsNav && !/页脚|footer/i.test(combinedTitle));
+      const hasAnnouncementStrip = /公告|跑马灯|通告|banner|marquee|strip/i.test(
+        `${combinedTitle} ${item.noteZh} ${item.noteEn}`
+      );
+
+      if (isNavbar) {
+        const maxDeskNav = hasAnnouncementStrip ? 155 : 120;
+        const maxMobNav = hasAnnouncementStrip ? 145 : 115;
+        if (renderedDeskPx < 36 || renderedDeskPx > maxDeskNav) {
+          errors.push(
+            `page[${pg.id}]#${item.index} "${item.nameZh}": desktop navbar converts to ${renderedDeskPx}px on ${deskCssH}px page (expected 36px–${maxDeskNav}px; do not swallow hero top whitespace)`
+          );
+        }
+        if (renderedMobPx < 36 || renderedMobPx > maxMobNav) {
+          errors.push(
+            `page[${pg.id}]#${item.index} "${item.nameZh}": mobile navbar converts to ${renderedMobPx}px on ${mobCssH}px page (expected 36px–${maxMobNav}px)`
+          );
+        }
+        if (pg.id === "home" && measuredHeaderPx !== null && !hasAnnouncementStrip && Math.abs(renderedDeskPx - measuredHeaderPx) > 22) {
+          errors.push(
+            `page[${pg.id}]#${item.index} "${item.nameZh}": desktop red-box is ${renderedDeskPx}px, disagreeing with measured <header> slice (${measuredHeaderPx}px)`
+          );
+        }
+      }
+
+      const statedHeightMatch =
+        `${item.noteZh} ${item.noteEn}`.match(/高度\s*(\d{2,4})px/i) ||
+        `${item.noteZh} ${item.noteEn}`.match(/\b(\d{2,4})px\s+height\b/i);
+      if (statedHeightMatch) {
+        const statedPx = Number(statedHeightMatch[1]);
+        if (Math.abs(renderedDeskPx - statedPx) > Math.max(20, statedPx * 0.25)) {
+          errors.push(
+            `page[${pg.id}]#${item.index} "${item.nameZh}": note states ${statedPx}px height, but bounds.desktop.heightPct (${db.heightPct}%) renders as ${renderedDeskPx}px on ${deskCssH}px image`
+          );
+        }
+      }
+    }
+
+    if (anatomy.length > 1) {
+      if (prevDeskEnd < 95) {
+        errors.push(`page[${pg.id}]: desktop anatomy stops at ${prevDeskEnd}% instead of covering to 100%`);
+      }
+      if (prevMobEnd < 95) {
+        errors.push(`page[${pg.id}]: mobile anatomy stops at ${prevMobEnd}% instead of covering to 100%`);
+      }
+    }
+
+    const bodySectionCount = Math.max(0, anatomy.length - 1);
+    if (
+      anatomy.length >= 3 &&
+      Math.abs(deskCssH - mobCssH) > 250 &&
+      identicalBodyCount >= Math.max(2, Math.ceil(bodySectionCount * 0.66))
+    ) {
+      errors.push(
+        `page[${pg.id}]: ${identicalBodyCount}/${bodySectionCount} body sections in bounds.mobile are copy-pasted verbatim from bounds.desktop despite different page heights (${Math.round(deskCssH)}px vs ${Math.round(mobCssH)}px); calibrate mobile bounds independently`
+      );
+    }
+  }
+
   const rawProbe = path.join(publicRoot, "catalog", brandId, "raw-probe.json");
   if (fs.existsSync(rawProbe)) {
-    warnings.push(`Temporary raw-probe.json still exists at ${rawProbe} (remove before git commit)`);
+    errors.push(`Temporary raw-probe.json still exists at ${rawProbe} (must be deleted before validation passes)`);
   }
 }
 
@@ -323,4 +617,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`[PASS] ${brandId} passed all UIFino catalog quality & pixel-bounds gates!`);
+console.log(`[PASS] ${brandId} passed all UIFino catalog v2 quality, contrast, font, pill & pixel-bounds gates!`);

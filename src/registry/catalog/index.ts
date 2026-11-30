@@ -53,6 +53,7 @@ import { railwaySpec } from "./websites/railway";
 import { rampSpec } from "./websites/ramp";
 import { raycastSpec } from "./websites/raycast";
 import { resendSpec } from "./websites/resend";
+import { riveSpec } from "./websites/rive";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
 import { stripeSpec } from "./websites/stripe";
 import { substackSpec } from "./websites/substack";
@@ -64,6 +65,7 @@ import { teenageEngineeringSpec } from "./websites/teenage-engineering";
 import { timescaleSpec } from "./websites/timescale";
 import { triggerDevSpec } from "./websites/trigger-dev";
 import { tursoSpec } from "./websites/turso";
+import { twentySpec } from "./websites/twenty";
 import { v0Spec } from "./websites/v0";
 import { vercelSpec } from "./websites/vercel";
 import { weaviateSpec } from "./websites/weaviate";
@@ -127,6 +129,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   radixUiSpec,
   railwaySpec,
   rampSpec,
+  riveSpec,
   shadcnUiSpec,
   substackSpec,
   superhumanSpec,
@@ -136,6 +139,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   timescaleSpec,
   triggerDevSpec,
   tursoSpec,
+  twentySpec,
   v0Spec,
   weaviateSpec,
   wiseSpec,

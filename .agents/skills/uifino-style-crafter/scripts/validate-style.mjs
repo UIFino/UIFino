@@ -99,6 +99,14 @@ function checkEnglishPurity(fileLabel, src) {
       );
     }
   }
+  if (fileLabel === "specimen-data.ts") {
+    const avatarBlock = src.match(/\bavatars\s*:\s*\[([^\]]*)\]/);
+    if (avatarBlock && /[\u4e00-\u9fff]/.test(avatarBlock[1])) {
+      errors.push(
+        `${fileLabel} uses Chinese characters inside shared avatars array (${avatarBlock[0]}); use language-neutral initials (e.g. ["CL", "YZ"])`
+      );
+    }
+  }
 }
 
 function checkLocalImageRefs(fileLabel, src) {

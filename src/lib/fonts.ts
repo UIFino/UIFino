@@ -1,4 +1,11 @@
-import { Cormorant_Garamond, Geist, Geist_Mono, Silkscreen } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Geist,
+  Geist_Mono,
+  Instrument_Serif,
+  Noto_Serif_SC,
+  Silkscreen
+} from "next/font/google";
 
 export const geistSans = Geist({
   subsets: ["latin"],
@@ -21,6 +28,14 @@ export const silkscreen = Silkscreen({
   display: "swap"
 });
 
+export const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap"
+});
+
 export const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
@@ -28,9 +43,19 @@ export const cormorant = Cormorant_Garamond({
   display: "swap"
 });
 
+export const notoSerifSc = Noto_Serif_SC({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-serif-sc",
+  display: "swap",
+  preload: false
+});
+
 export const fontVariablesClass = [
   geistSans.variable,
   geistMono.variable,
   silkscreen.variable,
-  cormorant.variable
+  instrumentSerif.variable,
+  cormorant.variable,
+  notoSerifSc.variable
 ].join(" ");

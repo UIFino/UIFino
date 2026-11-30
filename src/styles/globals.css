@@ -36,10 +36,10 @@
   --color-contrast-fg: var(--contrast-fg);
   --color-contrast-hover: var(--contrast-hover);
 
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --font-pixel: var(--font-pixel);
-  --font-serif: var(--font-serif);
+  --font-sans: var(--family-sans);
+  --font-mono: var(--family-mono);
+  --font-pixel: var(--family-pixel);
+  --font-serif: var(--family-serif);
 }
 
 @layer base {

@@ -32,8 +32,12 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale === "zh" ? "zh-CN" : "en"} suppressHydrationWarning>
-      <body className={fontVariablesClass}>
+    <html
+      lang={locale === "zh" ? "zh-CN" : "en"}
+      className={fontVariablesClass}
+      suppressHydrationWarning
+    >
+      <body>
         <NextIntlClientProvider messages={messages}>
           <AppClientProviders>{children}</AppClientProviders>
         </NextIntlClientProvider>

@@ -89,7 +89,7 @@ export interface StyleSpecimenTableRow {
   readonly category: LocalizedText;
   readonly status: "active" | "pending" | "warning";
   readonly statusLabel: LocalizedText;
-  readonly metric: string;
+  readonly metric: string | LocalizedText;
 }
 
 export interface StyleSpecimenUniverse {
@@ -99,18 +99,19 @@ export interface StyleSpecimenUniverse {
   readonly heroImgDark?: string;
   readonly heroCardTitle: LocalizedText;
   readonly heroCardMeta: LocalizedText;
-  readonly heroCardValue: string;
+  readonly heroCardValue: string | LocalizedText;
   readonly displayHeadline: LocalizedText;
   readonly bodySample: LocalizedText;
   readonly quoteSample: LocalizedText;
   readonly kpis: readonly {
     readonly label: LocalizedText;
-    readonly value: string;
+    readonly value: string | LocalizedText;
   }[];
   readonly primaryCta: LocalizedText;
   readonly secondaryCta: LocalizedText;
   readonly dangerCta: LocalizedText;
   readonly searchPlaceholder: LocalizedText;
+  readonly textareaPlaceholder?: LocalizedText;
   readonly inputLabel: LocalizedText;
   readonly inputDefaultValue: string;
   readonly inputValidText: LocalizedText;
@@ -118,7 +119,7 @@ export interface StyleSpecimenUniverse {
   readonly selectLabel: LocalizedText;
   readonly selectOptions: readonly LocalizedText[];
   readonly sliderLabel: LocalizedText;
-  readonly sliderUnit: string;
+  readonly sliderUnit: string | LocalizedText;
   readonly stepperLabel: LocalizedText;
   readonly switches: readonly LocalizedText[];
   readonly checkboxes: readonly LocalizedText[];
@@ -200,6 +201,7 @@ export interface UiStyleSpec extends BrandSkinContract {
   readonly notForZh?: readonly string[];
   readonly tags: readonly string[];
   readonly references?: readonly string[];
+  readonly relatedBrandIds?: readonly string[];
   readonly specimenUniverse?: StyleSpecimenUniverse;
   readonly Showcase?: ComponentType<{
     readonly physics: ResolvedStylePlaygroundPhysics;

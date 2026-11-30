@@ -148,7 +148,7 @@ export function KitchenSinkDataOverlaysSection({
                       </span>
                     </td>
                     <td className="px-4 py-3 text-right font-mono text-xs font-semibold whitespace-nowrap tabular-nums">
-                      {row.metric}
+                      {tLoc(row.metric, isZh)}
                     </td>
                   </tr>
                 );
@@ -190,7 +190,9 @@ export function KitchenSinkDataOverlaysSection({
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="font-mono text-base font-bold tabular-nums">{u.heroCardValue}</span>
+            <span className="font-mono text-base font-bold tabular-nums">
+              {tLoc(u.heroCardValue, isZh)}
+            </span>
             <button
               type="button"
               className="inline-flex h-8 cursor-pointer items-center px-3.5 text-xs font-semibold"

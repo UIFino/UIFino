@@ -2,11 +2,11 @@
 /**
  * UIFino Bespoke Style Cartridge Validator
  *
- * Enforces the reference-fusion cartridge contract:
+ * Enforces the reference-fusion cartridge contract across the entire style folder:
  *  - Required files: index.ts, showcase.tsx, thumbnail.tsx, and specimen-data.ts (or specimen.tsx)
  *  - Dynamic physics binding + Tailwind @container breakpoints
- *  - Anti-AI-slop rules: zero mechanical numbering prefixes (01 //, TOL · 01, FIG 1.0 //),
- *    zero cliché cloud filler, zero placeholder / self-preaching copy
+ *  - Full-folder anti-AI-slop scan (.ts/.tsx including data.ts, schematics.tsx, thumbnail.tsx)
+ *  - English purity check (no stray CJK characters inside `en:` fields or raw `sliderUnit` strings)
  *  - Referenced /styles/<slug>/* local visual assets actually exist under public/
  *  - Dual-mode WCAG AA contrast checks (ink/canvas >= 4.5, muted/surface >= 3.0, accentFg/accent >= 4.5)
  *
@@ -68,7 +68,7 @@ const ANTI_SLOP_PATTERNS = [
   { re: /设计规范\s*·\s*即拷即用/, reason: "forbidden self-preaching design meta-copy" },
   { re: /结构化字阶/, reason: "forbidden self-preaching typography lecture copy" },
   { re: /["'`]\s*0[1-9]\s*\/\/\s*/, reason: "forbidden mechanical AI section prefix (e.g. '01 // ...')" },
-  { re: /["'`]\s*(?:TOL|SEC|AXIS|FIG)\s*[·./]\s*\d/i, reason: "forbidden mechanical AI index label (e.g. 'TOL · 01', 'FIG 1.0')" }
+  { re: /["'`]\s*(?:TOL|SEC|AXIS|FIG|MAT)\s*[·./]\s*\d/i, reason: "forbidden mechanical AI index label (e.g. 'TOL · 01', 'FIG 1.0')" }
 ];
 
 function checkAntiSlop(fileLabel, src) {
@@ -79,11 +79,68 @@ function checkAntiSlop(fileLabel, src) {
   }
 }
 
+function checkEnglishPurity(fileLabel, src) {
+  // Flag Hanzi leaking into `en: "..."` fields
+  const enMatches = [...src.matchAll(/\ben\s*:\s*["']([^"'\n]*[\u4e00-\u9fff][^"'\n]*)["']/g)];
+  for (const m of enMatches) {
+    errors.push(`${fileLabel} leaks Chinese characters into English field: en: "${m[1]}"`);
+  }
+  // Flag Hanzi inside single-string fields that render verbatim in both Chinese and English views
+  const rawFields =
+    fileLabel === "specimen-data.ts"
+      ? ["sliderUnit", "value", "metric", "heroCardValue"]
+      : ["sliderUnit"];
+  for (const field of rawFields) {
+    const re = new RegExp(`\\b${field}\\s*:\\s*["']([^"'\\n]*[\\u4e00-\\u9fff¥][^"'\\n]*)["']`, "g");
+    const matches = [...src.matchAll(re)];
+    for (const m of matches) {
+      errors.push(
+        `${fileLabel} uses raw localized string ${field}: "${m[1]}"; pass a bilingual { zh, en } object instead`
+      );
+    }
+  }
+}
+
+function checkLocalImageRefs(fileLabel, src) {
+  const imgMatches = [...src.matchAll(/["'](\/styles\/[a-z0-9-]+\/[^"']+\.(?:png|jpg|jpeg|webp|svg))["']/gi)];
+  for (const m of imgMatches) {
+    const relImg = m[1];
+    const absImg = path.resolve("public", relImg.replace(/^\//, ""));
+    if (!fs.existsSync(absImg)) {
+      errors.push(`${fileLabel} references missing visual asset ${relImg} (expected at ${absImg})`);
+    }
+  }
+  return imgMatches.length;
+}
+
 if (!fs.existsSync(indexFile)) errors.push(`Missing ${indexFile}`);
 if (!fs.existsSync(showcaseFile)) errors.push(`Missing bespoke ${showcaseFile} (required for crafted styles)`);
 if (!fs.existsSync(thumbnailFile)) errors.push(`Missing bespoke ${thumbnailFile} (required for crafted styles)`);
 if (!fs.existsSync(specimenDataFile) && !fs.existsSync(specimenOverrideFile)) {
   errors.push(`Missing ${specimenDataFile} (brand-coherent Kitchen Sink universe data required for crafted styles)`);
+}
+
+// Scan EVERY .ts / .tsx file in the style folder (catches data.ts, schematics.tsx, thumbnail.tsx, etc.)
+let totalAssetRefs = 0;
+if (fs.existsSync(styleDir)) {
+  const entries = fs
+    .readdirSync(styleDir, { withFileTypes: true })
+    .filter((d) => d.isFile() && /\.(ts|tsx)$/.test(d.name))
+    .map((d) => d.name);
+
+  for (const fileName of entries) {
+    const fullPath = path.join(styleDir, fileName);
+    const src = fs.readFileSync(fullPath, "utf8");
+    checkAntiSlop(fileName, src);
+    checkEnglishPurity(fileName, src);
+    totalAssetRefs += checkLocalImageRefs(fileName, src);
+  }
+}
+
+if (totalAssetRefs === 0 && fs.existsSync(showcaseFile)) {
+  warnings.push(
+    `style/${slug} does not reference any bespoke visual image under /styles/${slug}/; consider generating 1–3 studio assets to avoid wireframe flatness`
+  );
 }
 
 if (fs.existsSync(showcaseFile)) {
@@ -109,35 +166,6 @@ if (fs.existsSync(showcaseFile)) {
     warnings.push(
       `showcase.tsx contains a raw <polyline> chart; prefer crisp typographic anchors, studio imagery, or crafted interactive visuals`
     );
-  }
-  checkAntiSlop("showcase.tsx", scSrc);
-
-  // Verify every referenced /styles/<slug>/... image exists in public/
-  const imgMatches = [...scSrc.matchAll(/["'](\/styles\/[a-z0-9-]+\/[^"']+\.(?:png|jpg|jpeg|webp|svg))["']/gi)];
-  if (imgMatches.length === 0) {
-    warnings.push(
-      `showcase.tsx does not reference any bespoke visual image under /styles/${slug}/; consider generating 1–3 studio assets to avoid wireframe flatness`
-    );
-  }
-  for (const m of imgMatches) {
-    const relImg = m[1];
-    const absImg = path.resolve("public", relImg.replace(/^\//, ""));
-    if (!fs.existsSync(absImg)) {
-      errors.push(`showcase.tsx references missing visual asset ${relImg} (expected at ${absImg})`);
-    }
-  }
-}
-
-if (fs.existsSync(specimenDataFile)) {
-  const spSrc = fs.readFileSync(specimenDataFile, "utf8");
-  checkAntiSlop("specimen-data.ts", spSrc);
-  const imgMatches = [...spSrc.matchAll(/["'](\/styles\/[a-z0-9-]+\/[^"']+\.(?:png|jpg|jpeg|webp|svg))["']/gi)];
-  for (const m of imgMatches) {
-    const relImg = m[1];
-    const absImg = path.resolve("public", relImg.replace(/^\//, ""));
-    if (!fs.existsSync(absImg)) {
-      errors.push(`specimen-data.ts references missing visual asset ${relImg} (expected at ${absImg})`);
-    }
   }
 }
 
@@ -180,4 +208,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`[PASS] style/${slug} passed reference-fusion cartridge, asset, anti-slop & WCAG gates!`);
+console.log(`[PASS] style/${slug} passed full-folder reference-fusion, asset, i18n, anti-slop & WCAG gates!`);

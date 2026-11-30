@@ -30,6 +30,13 @@ export function KitchenSinkFormsNavSection({
   );
 
   const inputValid = inputVal.trim().length >= 4;
+  const resolvedSliderUnit =
+    typeof u.sliderUnit === "string" ? u.sliderUnit : tLoc(u.sliderUnit, isZh);
+  const resolvedTextareaPlaceholder = u.textareaPlaceholder
+    ? tLoc(u.textareaPlaceholder, isZh)
+    : isZh
+      ? "填写补充说明或变更备注…"
+      : "Add optional notes or context…";
 
   return (
     <>
@@ -111,7 +118,7 @@ export function KitchenSinkFormsNavSection({
               maxLength={160}
               value={noteVal}
               onChange={(e) => setNoteVal(e.target.value)}
-              placeholder={tLoc(u.searchPlaceholder, isZh)}
+              placeholder={resolvedTextareaPlaceholder}
               className="w-full resize-none px-3.5 py-2.5 text-xs outline-none"
               style={c.input}
             />
@@ -123,7 +130,7 @@ export function KitchenSinkFormsNavSection({
               <span className="font-medium">{tLoc(u.sliderLabel, isZh)}</span>
               <span className="font-mono text-xs font-semibold tabular-nums">
                 {sliderVal}
-                {u.sliderUnit}
+                {resolvedSliderUnit}
               </span>
             </div>
             <input

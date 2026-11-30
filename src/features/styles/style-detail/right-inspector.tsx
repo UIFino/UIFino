@@ -56,7 +56,7 @@ export function StyleRightInspector({
   const goodFor = isZh ? (item.goodForZh ?? fit.goodForZh) : (item.goodForEn ?? fit.goodForEn);
   const notFor = isZh ? (item.notForZh ?? fit.notForZh) : (item.notForEn ?? fit.notForEn);
 
-  const relatedBrands = fit.relatedBrandIds
+  const relatedBrands = (item.relatedBrandIds ?? fit.relatedBrandIds)
     .map((id) => findCatalogBrandById(id))
     .filter((b): b is NonNullable<typeof b> => Boolean(b));
 
@@ -275,7 +275,6 @@ export function StyleRightInspector({
                         <img
                           src={brand.coverImg}
                           alt={brand.name}
-                          loading="lazy"
                           className="border-hairline h-7 w-11 shrink-0 border object-cover object-top"
                         />
                       ) : (

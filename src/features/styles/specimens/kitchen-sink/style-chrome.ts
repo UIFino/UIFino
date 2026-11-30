@@ -132,12 +132,19 @@ export function buildKitchenSinkChrome(
     borderRadius: `${p.badgeRadiusPx}px`
   };
 
-  const pillSoft: CSSProperties = {
-    backgroundColor: p.accentSoft,
-    color: p.accentText,
-    border: `1px solid ${p.accentBorder}`,
-    borderRadius: `${p.badgeRadiusPx}px`
-  };
+  const pillSoft: CSSProperties = isBrutal
+    ? {
+        backgroundColor: isDark ? "#2D2A1F" : "#FEF3C7",
+        color: palette.ink,
+        border: `2px solid ${palette.border}`,
+        borderRadius: `${p.badgeRadiusPx}px`
+      }
+    : {
+        backgroundColor: p.accentSoft,
+        color: p.accentText,
+        border: `1px solid ${p.accentBorder}`,
+        borderRadius: `${p.badgeRadiusPx}px`
+      };
 
   const posterTints: readonly [string, string, string, string] = universe.posterTints ?? [
     "#FFD600",
@@ -212,6 +219,10 @@ export function buildKitchenSinkChrome(
   };
 }
 
-export function tLoc(text: { readonly zh: string; readonly en: string }, isZh: boolean): string {
+export function tLoc(
+  text: string | { readonly zh: string; readonly en: string },
+  isZh: boolean
+): string {
+  if (typeof text === "string") return text;
   return isZh ? text.zh : text.en;
 }

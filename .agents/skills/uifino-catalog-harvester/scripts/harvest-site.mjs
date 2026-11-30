@@ -248,8 +248,14 @@ async function normalizeForFullPageScreenshot(page) {
         }
 
         if (cs.position === "fixed") {
-          // Full-viewport decorative backdrop: pin once to top instead of tiling every 900px
-          if (r.width >= vw * 0.85 && r.height >= vh * 0.75 && r.top <= 10) {
+          const isHiddenOverlay =
+            cs.pointerEvents === "none" ||
+            cs.opacity === "0" ||
+            cs.visibility === "hidden";
+          if (isHiddenOverlay && !el.querySelector("h1, main")) {
+            el.style.setProperty("display", "none", "important");
+          } else if (r.width >= vw * 0.85 && r.height >= vh * 0.75 && r.top <= 10) {
+            // Full-viewport decorative backdrop: pin once to top instead of tiling every 900px
             el.style.setProperty("position", "absolute", "important");
             el.style.setProperty("top", "0px", "important");
           } else if (r.top > 130 && r.height < 260) {
@@ -640,9 +646,11 @@ async function main() {
       viewport: { width: 1440, height: 900 },
       deviceScaleFactor: 1
     });
+    // Use DPR=1 on mobile when pages exceed 7,800px CSS height to prevent Chromium Skia 16,384px texture wrap-around ghosting;
+    // default to DPR=1 (390px CSS/bitmap) for rock-solid tall-page captures up to 16,384px.
     const mobCtx = await browser.newContext({
       viewport: { width: 390, height: 844 },
-      deviceScaleFactor: 2,
+      deviceScaleFactor: 1,
       isMobile: true
     });
 
@@ -658,6 +666,8 @@ async function main() {
       process.exit(4);
     }
 
+    await dismissBlockingOverlays(homePage, false);
+    await triggerLazyAndReturnTop(homePage);
     await dismissBlockingOverlays(homePage, false);
     await homePage.waitForTimeout(400);
 

@@ -9,6 +9,7 @@ import { anyscaleSpec } from "./websites/anyscale";
 import { axiomSpec } from "./websites/axiom";
 import { brexSpec } from "./websites/brex";
 import { calComSpec } from "./websites/cal-com";
+import { cerbosSpec } from "./websites/cerbos";
 import { claudeSpec } from "./websites/claude";
 import { clerkSpec } from "./websites/clerk";
 import { clickhouseSpec } from "./websites/clickhouse";
@@ -23,9 +24,11 @@ import { dubSpec } from "./websites/dub";
 import { elevenlabsSpec } from "./websites/elevenlabs";
 import { exaSpec } from "./websites/exa";
 import { flightySpec } from "./websites/flighty";
+import { folkSpec } from "./websites/folk";
 import { framerSpec } from "./websites/framer";
 import { ghostSpec } from "./websites/ghost";
 import { hashnodeSpec } from "./websites/hashnode";
+import { infisicalSpec } from "./websites/infisical";
 import { langfuseSpec } from "./websites/langfuse";
 import { layersSpec } from "./websites/layers";
 import { lemonSqueezySpec } from "./websites/lemon-squeezy";
@@ -55,6 +58,7 @@ import { raycastSpec } from "./websites/raycast";
 import { resendSpec } from "./websites/resend";
 import { riveSpec } from "./websites/rive";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
+import { splineSpec } from "./websites/spline";
 import { stripeSpec } from "./websites/stripe";
 import { substackSpec } from "./websites/substack";
 import { supabaseSpec } from "./websites/supabase";
@@ -90,6 +94,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   axiomSpec,
   brexSpec,
   calComSpec,
+  cerbosSpec,
   clerkSpec,
   clickhouseSpec,
   cockroachdbSpec,
@@ -103,9 +108,11 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   elevenlabsSpec,
   exaSpec,
   flightySpec,
+  folkSpec,
   framerSpec,
   ghostSpec,
   hashnodeSpec,
+  infisicalSpec,
   langfuseSpec,
   layersSpec,
   lemonSqueezySpec,
@@ -131,6 +138,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   rampSpec,
   riveSpec,
   shadcnUiSpec,
+  splineSpec,
   substackSpec,
   superhumanSpec,
   tailscaleSpec,

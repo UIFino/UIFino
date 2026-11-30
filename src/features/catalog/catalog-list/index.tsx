@@ -48,6 +48,7 @@ export function CatalogListView() {
     const qOk =
       !q ||
       [
+        item.id,
         item.name,
         item.slug,
         item.category,

@@ -2,6 +2,14 @@
 /**
  * UIFino Bespoke Style Cartridge Validator
  *
+ * Enforces the reference-fusion cartridge contract:
+ *  - Required files: index.ts, showcase.tsx, thumbnail.tsx, and specimen-data.ts (or specimen.tsx)
+ *  - Dynamic physics binding + Tailwind @container breakpoints
+ *  - Anti-AI-slop rules: zero mechanical numbering prefixes (01 //, TOL · 01, FIG 1.0 //),
+ *    zero cliché cloud filler, zero placeholder / self-preaching copy
+ *  - Referenced /styles/<slug>/* local visual assets actually exist under public/
+ *  - Dual-mode WCAG AA contrast checks (ink/canvas >= 4.5, muted/surface >= 3.0, accentFg/accent >= 4.5)
+ *
  * Usage:
  *   node .agents/skills/uifino-style-crafter/scripts/validate-style.mjs <style-slug>
  */
@@ -19,6 +27,8 @@ const styleDir = path.resolve("src", "registry", "styles", slug);
 const indexFile = path.join(styleDir, "index.ts");
 const showcaseFile = path.join(styleDir, "showcase.tsx");
 const thumbnailFile = path.join(styleDir, "thumbnail.tsx");
+const specimenDataFile = path.join(styleDir, "specimen-data.ts");
+const specimenOverrideFile = path.join(styleDir, "specimen.tsx");
 
 const errors = [];
 const warnings = [];
@@ -51,9 +61,30 @@ function extractPalette(src, blockName) {
   return out;
 }
 
+const ANTI_SLOP_PATTERNS = [
+  { re: /lorem ipsum/i, reason: "forbidden Lorem ipsum placeholder" },
+  { re: /DESIGN\.MD VERIFIED/i, reason: "forbidden self-praise badge copy" },
+  { re: /替代模板味/, reason: "forbidden self-preaching design meta-copy" },
+  { re: /设计规范\s*·\s*即拷即用/, reason: "forbidden self-preaching design meta-copy" },
+  { re: /结构化字阶/, reason: "forbidden self-preaching typography lecture copy" },
+  { re: /["'`]\s*0[1-9]\s*\/\/\s*/, reason: "forbidden mechanical AI section prefix (e.g. '01 // ...')" },
+  { re: /["'`]\s*(?:TOL|SEC|AXIS|FIG)\s*[·./]\s*\d/i, reason: "forbidden mechanical AI index label (e.g. 'TOL · 01', 'FIG 1.0')" }
+];
+
+function checkAntiSlop(fileLabel, src) {
+  for (const rule of ANTI_SLOP_PATTERNS) {
+    if (rule.re.test(src)) {
+      errors.push(`${fileLabel} violates anti-AI-slop rule: ${rule.reason} (${rule.re})`);
+    }
+  }
+}
+
 if (!fs.existsSync(indexFile)) errors.push(`Missing ${indexFile}`);
 if (!fs.existsSync(showcaseFile)) errors.push(`Missing bespoke ${showcaseFile} (required for crafted styles)`);
 if (!fs.existsSync(thumbnailFile)) errors.push(`Missing bespoke ${thumbnailFile} (required for crafted styles)`);
+if (!fs.existsSync(specimenDataFile) && !fs.existsSync(specimenOverrideFile)) {
+  errors.push(`Missing ${specimenDataFile} (brand-coherent Kitchen Sink universe data required for crafted styles)`);
+}
 
 if (fs.existsSync(showcaseFile)) {
   const scSrc = fs.readFileSync(showcaseFile, "utf8");
@@ -76,19 +107,36 @@ if (fs.existsSync(showcaseFile)) {
   }
   if (/<polyline\b/i.test(scSrc)) {
     warnings.push(
-      `showcase.tsx contains a raw <polyline> chart; prefer crisp typographic anchors, latency rulers, or geometric schematics unless meticulously crafted`
+      `showcase.tsx contains a raw <polyline> chart; prefer crisp typographic anchors, studio imagery, or crafted interactive visuals`
     );
   }
-  const forbiddenPatterns = [
-    /lorem ipsum/i,
-    /DESIGN\.MD VERIFIED/i,
-    /替代模板味/,
-    /设计规范\s*·\s*即拷即用/,
-    /结构化字阶/
-  ];
-  for (const pat of forbiddenPatterns) {
-    if (pat.test(scSrc)) {
-      errors.push(`showcase.tsx contains forbidden placeholder or self-preaching copy matching ${pat}`);
+  checkAntiSlop("showcase.tsx", scSrc);
+
+  // Verify every referenced /styles/<slug>/... image exists in public/
+  const imgMatches = [...scSrc.matchAll(/["'](\/styles\/[a-z0-9-]+\/[^"']+\.(?:png|jpg|jpeg|webp|svg))["']/gi)];
+  if (imgMatches.length === 0) {
+    warnings.push(
+      `showcase.tsx does not reference any bespoke visual image under /styles/${slug}/; consider generating 1–3 studio assets to avoid wireframe flatness`
+    );
+  }
+  for (const m of imgMatches) {
+    const relImg = m[1];
+    const absImg = path.resolve("public", relImg.replace(/^\//, ""));
+    if (!fs.existsSync(absImg)) {
+      errors.push(`showcase.tsx references missing visual asset ${relImg} (expected at ${absImg})`);
+    }
+  }
+}
+
+if (fs.existsSync(specimenDataFile)) {
+  const spSrc = fs.readFileSync(specimenDataFile, "utf8");
+  checkAntiSlop("specimen-data.ts", spSrc);
+  const imgMatches = [...spSrc.matchAll(/["'](\/styles\/[a-z0-9-]+\/[^"']+\.(?:png|jpg|jpeg|webp|svg))["']/gi)];
+  for (const m of imgMatches) {
+    const relImg = m[1];
+    const absImg = path.resolve("public", relImg.replace(/^\//, ""));
+    if (!fs.existsSync(absImg)) {
+      errors.push(`specimen-data.ts references missing visual asset ${relImg} (expected at ${absImg})`);
     }
   }
 }
@@ -99,6 +147,9 @@ if (fs.existsSync(indexFile)) {
     if (!idxSrc.includes(req)) {
       errors.push(`index.ts missing required crafted field "${req.replace(":", "")}"`);
     }
+  }
+  if (!idxSrc.includes("specimenUniverse:") && !idxSrc.includes("Specimen:")) {
+    errors.push(`index.ts must bind "specimenUniverse" (from ./specimen-data) or a custom "Specimen" override`);
   }
 
   for (const mode of ["dark", "light"]) {
@@ -129,4 +180,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`[PASS] style/${slug} passed bespoke cartridge, container-query, anti-slop & WCAG gates!`);
+console.log(`[PASS] style/${slug} passed reference-fusion cartridge, asset, anti-slop & WCAG gates!`);

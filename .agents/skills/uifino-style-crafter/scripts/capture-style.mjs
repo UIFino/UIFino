@@ -164,7 +164,15 @@ try {
     { file: "02-light-3col.png", url: `${probeUrl}?mode=light`, w: 1440, h: 920 },
     { file: "03-dark-focus.png", url: `${probeUrl}?mode=dark&focus=1`, w: 1440, h: 1320 },
     { file: "04-light-focus.png", url: `${probeUrl}?mode=light&focus=1`, w: 1440, h: 1320 },
-    { file: "05-specimen-light.png", url: `${probeUrl}?mode=light&view=specimen`, w: 1440, h: 960 }
+    { file: "05-specimen-light.png", url: `${probeUrl}?mode=light&view=specimen`, w: 1440, h: 2150 },
+    { file: "06-specimen-dark.png", url: `${probeUrl}?mode=dark&view=specimen`, w: 1440, h: 2150 },
+    {
+      file: "07-specimen-light-scrolled.png",
+      url: `${probeUrl}?mode=light&view=specimen`,
+      w: 1440,
+      h: 920,
+      scrollStageY: 950
+    }
   ];
 
   for (const shot of shots) {
@@ -190,6 +198,12 @@ try {
       awaitPromise: true,
       returnByValue: true
     });
+    if (shot.scrollStageY) {
+      await cdp.send("Runtime.evaluate", {
+        expression: `(() => { const el = document.querySelector("[class*='overflow-y-auto']:not(aside)"); if (el) el.scrollTop = ${shot.scrollStageY}; return el ? el.scrollTop : -1; })()`,
+        returnByValue: true
+      });
+    }
     await sleep(650);
 
     const { data } = await cdp.send("Page.captureScreenshot", { format: "png" });
@@ -199,7 +213,7 @@ try {
   }
 
   cdp.close();
-  console.log(`[DONE] Inspect all 5 screenshots in ${args.outDir} before marking style complete.`);
+  console.log(`[DONE] Inspect all ${shots.length} screenshots in ${args.outDir} before marking style complete.`);
 } finally {
   child.kill();
   try {

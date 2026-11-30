@@ -1,4 +1,7 @@
 import type { UiStyleSpec } from "@/core/styles";
+import { NeoBrutalismShowcase } from "./showcase";
+import { neoBrutalismSpecimenUniverse } from "./specimen-data";
+import { NeoBrutalismThumbnail } from "./thumbnail";
 
 export const neoBrutalismStyle: UiStyleSpec = {
   id: "neo-brutalism",
@@ -7,15 +10,15 @@ export const neoBrutalismStyle: UiStyleSpec = {
   nameZh: "新粗野",
   group: "expressive",
   primaryTone: "light",
-  scenarios: ["landing"],
-  swatch: ["#FFFDF5", "#FF5C00"],
+  scenarios: ["landing", "commerce"],
+  swatch: ["#FFFDF5", "#FF6B1A"],
   summaryEn:
-    "Unapologetic 2px solid ink borders, 4px zero-blur hard offset shadows, warm poster cream canvas, and high-energy orange CTAs.",
+    "Unapologetic 2px solid ink outlines, zero-blur 4px hard offset shadows, poster color-blocking, die-cut price stickers, and tactile press-down buttons.",
   summaryZh:
-    "鲜明的 2px 纯黑实线描边、4px 零模糊硬偏移投影、暖米黄海报底色与高饱和亮橙按钮，第一眼极具冲击力与辨识度。",
+    "鲜明的 2px 纯黑实线描边、零模糊硬偏移色块阴影、高饱和丝网海报撞色与按压回弹实体按钮，自带强烈的独立品牌性格。",
   defaultRadius: 4,
   radiusLabelEn: "4px Poster Cut",
-  radiusLabelZh: "4px 硬朗海报方角",
+  radiusLabelZh: "4px 硬朗海报切角",
   borderSpec: "2px solid #111111",
   shadowSpec: "4px 4px 0px #111111",
   surfaceEffect: "brutalist-offset",
@@ -29,38 +32,53 @@ export const neoBrutalismStyle: UiStyleSpec = {
   light: {
     canvas: "#FFFDF5",
     surface: "#FFFFFF",
-    elevated: "#FFF3C4",
+    elevated: "#FFF3B0",
     border: "#111111",
     ink: "#111111",
-    muted: "#4A4843",
-    accent: "#FF5C00",
-    accentFg: "#FFFFFF"
-  },
-  dark: {
-    canvas: "#121210",
-    surface: "#1B1B18",
-    elevated: "#262520",
-    border: "#F5F2E8",
-    ink: "#FFFDF5",
-    muted: "#B5B0A4",
+    muted: "#4A4740",
     accent: "#FF6B1A",
     accentFg: "#111111"
   },
-  dosEn: [
-    "Use crisp 2px solid borders and zero-blur offset shadows (4px 4px 0px) that shift 2px on active press.",
-    "Pair bold black ink with one punchy poster accent and generous cream whitespace."
+  dark: {
+    canvas: "#121210",
+    surface: "#1C1B18",
+    elevated: "#282621",
+    border: "#F5F2E8",
+    ink: "#FFFDF5",
+    muted: "#B8B2A6",
+    accent: "#FF7A1A",
+    accentFg: "#111111"
+  },
+  goodForZh: ["独立硬件与潮品商店", "创作者数字商品平台", "设计大会与先锋活动页", "年轻化效率工具官网"],
+  goodForEn: [
+    "Indie Hardware & Merch Stores",
+    "Creator Commerce Platforms",
+    "Design Conference Sites",
+    "Expressive Productivity Tools"
   ],
+  notForZh: ["严肃医疗诊断系统", "传统私人银行账本", "高密度政企审批后台"],
+  notForEn: ["Clinical Medical Systems", "Private Wealth Ledgers", "Dense Enterprise ERP Tables"],
   dosZh: [
-    "统一使用 2px 实心描边与零模糊硬阴影，按下时产生 2px 位移反馈。",
-    "用暖白留白控制视觉节奏，高饱和主色集中用于关键行动点。"
+    "统一使用 2px 实线描边与零模糊硬偏移投影，悬停或按下时让按钮向阴影方向位移回弹。",
+    "用暖米白画布托底，把高饱和明黄、亮橙、天蓝集中在海报主窗与贴纸标签上。",
+    "高明度亮橙与明黄色块上统一搭配纯黑粗体文字，确保一眼清晰可读。"
   ],
-  dontsEn: [
-    "Avoid soft Gaussian blur shadows or delicate low-contrast hairlines.",
-    "Avoid applying hard offset shadows to every tiny table row in complex admin screens."
+  dosEn: [
+    "Use crisp 2px solid outlines and zero-blur offset shadows that physically snap down on hover or press.",
+    "Anchor loud yellow, tangerine, and sky-blue poster blocks against generous warm cream canvas space.",
+    "Pair saturated orange and yellow fills with solid black ink text for punchy contrast."
   ],
   dontsZh: [
-    "禁止混用柔和模糊阴影或若隐若现的浅灰细线。",
-    "避免在密集长表格的每一行都叠加硬阴影造成视觉疲劳。"
+    "禁止混用柔和发虚的高斯模糊阴影或若有若无的浅灰细线。",
+    "禁止在密集数据行的每个单元格上堆满硬阴影，避免页面杂乱刺眼。"
   ],
-  tags: ["neo-brutalism", "gumroad-like", "hard-shadow", "bold", "creative"]
+  dontsEn: [
+    "Never mix soft Gaussian blur shadows or faint low-contrast gray borders into brutalist frames.",
+    "Avoid stacking heavy offset shadows on every single row of dense data tables."
+  ],
+  tags: ["neo-brutalism", "gumroad", "hard-shadow", "bold", "commerce", "poster"],
+  references: ["gumroad.com", "posthog.com", "wise.com", "nothing.tech"],
+  specimenUniverse: neoBrutalismSpecimenUniverse,
+  Showcase: NeoBrutalismShowcase,
+  Thumbnail: NeoBrutalismThumbnail
 };

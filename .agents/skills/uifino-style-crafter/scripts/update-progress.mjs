@@ -38,7 +38,9 @@ function isStyleCrafted(slug) {
   return (
     fs.existsSync(path.join(dir, "index.ts")) &&
     fs.existsSync(path.join(dir, "showcase.tsx")) &&
-    fs.existsSync(path.join(dir, "thumbnail.tsx"))
+    fs.existsSync(path.join(dir, "thumbnail.tsx")) &&
+    (fs.existsSync(path.join(dir, "specimen-data.ts")) ||
+      fs.existsSync(path.join(dir, "specimen.tsx")))
   );
 }
 

@@ -383,6 +383,57 @@ try {
       console.log(`[CAPTURED] ${targetPath}`);
     }
 
+    // Scan all full-page screenshots in public/catalog/<id>/pages/*.jpg for >= 1200px continuous blank voids
+    const pagesDir = path.resolve("public", "catalog", args.id, "pages");
+    if (fs.existsSync(pagesDir)) {
+      const pageFiles = fs.readdirSync(pagesDir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f));
+      for (const pf of pageFiles) {
+        const b64 = fs.readFileSync(path.join(pagesDir, pf)).toString("base64");
+        const voidScan = await cdp.send("Runtime.evaluate", {
+          awaitPromise: true,
+          returnByValue: true,
+          expression: `(async () => {
+            const img = new Image();
+            img.src = "data:image/jpeg;base64,${b64}";
+            await img.decode();
+            const c = document.createElement("canvas");
+            c.width = img.width;
+            c.height = img.height;
+            const ctx = c.getContext("2d", { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0);
+            const sliceH = 60;
+            let curRun = 0;
+            let maxRun = 0;
+            let maxStart = 0;
+            let runStart = 0;
+            for (let y = 0; y + sliceH <= c.height; y += sliceH) {
+              const d = ctx.getImageData(0, y, c.width, sliceH).data;
+              const r0 = d[0], g0 = d[1], b0 = d[2];
+              let diff = 0, n = 0;
+              for (let i = 0; i < d.length; i += 32) {
+                diff += Math.abs(d[i] - r0) + Math.abs(d[i + 1] - g0) + Math.abs(d[i + 2] - b0);
+                n += 1;
+              }
+              if (diff / Math.max(1, n) < 1.2) {
+                if (curRun === 0) runStart = y;
+                curRun += sliceH;
+                if (curRun > maxRun) { maxRun = curRun; maxStart = runStart; }
+              } else {
+                curRun = 0;
+              }
+            }
+            return { w: img.width, h: img.height, maxRun, maxStart };
+          })()`
+        });
+        const vr = voidScan?.result?.value;
+        if (vr && vr.maxRun >= 1200) {
+          gateErrors.push(
+            `pages/${pf} (${vr.w}x${vr.h}) has a ${vr.maxRun}px continuous blank solid void starting at y=${vr.maxStart}px (unhydrated or hidden opacity:0 sections!)`
+          );
+        }
+      }
+    }
+
     cdp.close();
     if (gateErrors.length > 0) {
       for (const e of gateErrors) console.error(`[FAIL] ${e}`);

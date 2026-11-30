@@ -402,6 +402,19 @@ if (scrapedData) {
       } else {
         sliceHashes.set(h, sec.img);
       }
+      const bboxMatch = String(sec.bbox || "").match(/(\d+)\s*[×x]\s*(\d+)px/i);
+      if (bboxMatch) {
+        const bw = Number(bboxMatch[1]);
+        const bh = Number(bboxMatch[2]);
+        if (Math.abs(dim.width - bw) > 8 || Math.abs(dim.height - bh) > 8) {
+          errors.push(
+            `section slice ${sec.id} bbox states ${bw}x${bh}px, but actual image is ${dim.width}x${dim.height}px`
+          );
+        }
+      }
+      if (/[\u4e00-\u9fff]/.test(`${sec.nameEn || ""} ${sec.noteEn || ""}`)) {
+        errors.push(`section slice ${sec.id}: English fields (nameEn/noteEn) contain Chinese characters`);
+      }
       if (sec.selector === "<header>") {
         measuredHeaderPx = dim.height;
       }
@@ -477,6 +490,11 @@ if (scrapedData) {
       if (lEnLen < 2 || lEnLen > 18) {
         errors.push(
           `page[${pg.id}]#${item.index}: layoutEn "${item.layoutEn}" is ${lEnLen} chars (must be 2–18 chars)`
+        );
+      }
+      if (/[\u4e00-\u9fff]/.test(`${item.nameEn || ""} ${item.layoutEn || ""} ${item.noteEn || ""}`)) {
+        errors.push(
+          `page[${pg.id}]#${item.index}: English fields (nameEn/layoutEn/noteEn) contain Chinese characters`
         );
       }
 

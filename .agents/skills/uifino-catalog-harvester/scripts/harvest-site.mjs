@@ -234,16 +234,29 @@ async function normalizeForFullPageScreenshot(page) {
           r.height >= 32 &&
           r.height <= 140;
 
-        if (isTopNav) {
-          if (cs.position === "fixed") {
-            el.style.setProperty("position", "absolute", "important");
-            el.style.setProperty("top", "0px", "important");
-            el.style.setProperty("left", "0px", "important");
-            el.style.setProperty("right", "0px", "important");
-          } else {
-            el.style.setProperty("position", "relative", "important");
-            el.style.setProperty("top", "auto", "important");
+        if (cs.position === "sticky") {
+          // Demote ALL sticky elements (both top navs and scrollytelling sidebars) to relative
+          // so tiled/fullPage captures never clone sticky panels multiple times down the page,
+          // and collapse artificial 200vh–400vh scrollytelling parent runways!
+          el.style.setProperty("position", "relative", "important");
+          el.style.setProperty("top", "auto", "important");
+          el.style.setProperty("bottom", "auto", "important");
+          const parent = el.parentElement;
+          if (parent && parent !== document.body && parent !== document.documentElement) {
+            const pr = parent.getBoundingClientRect();
+            if (pr.height > vh * 1.6 && r.height > 80 && pr.height > r.height * 1.6) {
+              parent.style.setProperty("height", "auto", "important");
+              parent.style.setProperty("min-height", "0px", "important");
+            }
           }
+          continue;
+        }
+
+        if (isTopNav && cs.position === "fixed") {
+          el.style.setProperty("position", "absolute", "important");
+          el.style.setProperty("top", "0px", "important");
+          el.style.setProperty("left", "0px", "important");
+          el.style.setProperty("right", "0px", "important");
           continue;
         }
 
@@ -261,6 +274,29 @@ async function normalizeForFullPageScreenshot(page) {
           } else if (r.top > 130 && r.height < 260) {
             // Floating bottom disclaimer / sticky floating bar / ask-AI pill that covers content
             el.style.setProperty("display", "none", "important");
+          }
+        }
+      }
+
+      // Reveal scroll-fade sections/footers inside main/footer that stayed stuck at opacity: 0
+      const revealCandidates = Array.from(
+        document.querySelectorAll("main section, main div, footer, footer section, footer div")
+      );
+      for (const node of revealCandidates) {
+        const ncs = getComputedStyle(node);
+        if (
+          ncs.opacity === "0" &&
+          ncs.display !== "none" &&
+          ncs.visibility !== "hidden" &&
+          ncs.position !== "fixed" &&
+          ncs.position !== "absolute" &&
+          node.getAttribute("role") !== "dialog" &&
+          node.getAttribute("aria-hidden") !== "true"
+        ) {
+          const nr = node.getBoundingClientRect();
+          if (nr.width >= 200 && nr.height >= 40) {
+            node.style.setProperty("opacity", "1", "important");
+            node.style.setProperty("transform", "none", "important");
           }
         }
       }
@@ -613,7 +649,11 @@ async function extractContiguousBands(page) {
 async function cropViewportSlice(page, topY, heightPx, outPath, hideHeader = false) {
   await page.evaluate(
     ({ y, hide }) => {
-      const hdr = document.querySelector("header");
+      document.documentElement.style.setProperty("height", "auto", "important");
+      document.documentElement.style.setProperty("overflow", "visible", "important");
+      document.body.style.setProperty("height", "auto", "important");
+      document.body.style.setProperty("overflow", "visible", "important");
+      const hdr = document.querySelector("header, nav");
       if (hdr) hdr.style.visibility = hide ? "hidden" : "visible";
       window.scrollTo(0, Math.max(0, y - 12));
     },
@@ -621,8 +661,8 @@ async function cropViewportSlice(page, topY, heightPx, outPath, hideHeader = fal
   );
   await page.waitForTimeout(260);
   const actualY = await page.evaluate(() => window.scrollY);
-  const offsetInVp = Math.max(0, topY - actualY);
-  const clipH = Math.min(Math.max(56, heightPx), 900 - offsetInVp);
+  const offsetInVp = Math.min(820, Math.max(0, topY - actualY));
+  const clipH = Math.max(56, Math.min(Math.max(56, heightPx), 900 - offsetInVp));
   const buf = await page.screenshot({
     clip: { x: 0, y: offsetInVp, width: 1440, height: clipH },
     type: "jpeg",

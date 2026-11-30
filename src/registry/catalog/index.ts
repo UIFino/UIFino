@@ -15,6 +15,7 @@ import { calComSpec } from "./websites/cal-com";
 import { cerebrasSpec } from "./websites/cerebras";
 import { checklySpec } from "./websites/checkly";
 import { claudeSpec } from "./websites/claude";
+import { clerkSpec } from "./websites/clerk";
 import { clickhouseSpec } from "./websites/clickhouse";
 import { cloudflareWorkersSpec } from "./websites/cloudflare-workers";
 import { cockroachdbSpec } from "./websites/cockroachdb";
@@ -101,6 +102,7 @@ import { v0Spec } from "./websites/v0";
 import { vercelSpec } from "./websites/vercel";
 import { weaviateSpec } from "./websites/weaviate";
 import { wiseSpec } from "./websites/wise";
+import { workosSpec } from "./websites/workos";
 import { xataSpec } from "./websites/xata";
 import { zeaburSpec } from "./websites/zeabur";
 
@@ -127,6 +129,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   calComSpec,
   cerebrasSpec,
   checklySpec,
+  clerkSpec,
   clickhouseSpec,
   cloudflareWorkersSpec,
   cockroachdbSpec,
@@ -206,6 +209,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   v0Spec,
   weaviateSpec,
   wiseSpec,
+  workosSpec,
   xataSpec,
   zeaburSpec
 ];

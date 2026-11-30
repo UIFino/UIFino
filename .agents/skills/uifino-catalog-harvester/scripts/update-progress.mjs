@@ -1,23 +1,30 @@
 #!/usr/bin/env node
 /**
- * UIFino Multi-Level Catalog Progress Updater
+ * UIFino Multi-Level Catalog Progress Updater (v2 — Hard Gate Enforced & Theme Synced)
  *
  * Updates the specific category doc under `docs/资产扩充/01-设计图鉴/<分类>.md`,
  * then automatically rolls up totals into `01-设计图鉴/_总览.md` and `docs/资产扩充/README.md`.
  *
+ * When marking `--status 已完成`, automatically executes `validate-brand.mjs <id>` first
+ * and syncs the `主色调` column with `defaultTheme` from `index.ts`.
+ *
  * Usage:
  *   1. Mark single brand status (auto-locates which category doc owns <id>):
- *      node .agents/skills/uifino-catalog-harvester/scripts/update-progress.mjs --id vercel --status 已完成
+ *      node .agents/skills/uifino-catalog-harvester/scripts/update-progress.mjs --id clerk --status 已完成
  *      node .agents/skills/uifino-catalog-harvester/scripts/update-progress.mjs --id airbnb --status 受阻跳过 --note "Cloudflare Turnstile 拦截"
  *
  *   2. Reconcile all category docs against validated websites on disk:
  *      node .agents/skills/uifino-catalog-harvester/scripts/update-progress.mjs --reconcile
  */
 
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const VALID_STATUSES = new Set(["已完成", "进行中", "待采集", "受阻跳过"]);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const validateScriptPath = path.join(__dirname, "validate-brand.mjs");
 
 const CATEGORY_FILES = [
   { file: "人工智能.md", title: "**人工智能**（`AI & LLM`）" },
@@ -51,14 +58,19 @@ function parseArgs(argv) {
 }
 
 function readBrandScrapedSummary(brandId) {
-  const scrapedPath = path.resolve("src", "registry", "catalog", "websites", brandId, "scraped.ts");
+  const brandDir = path.resolve("src", "registry", "catalog", "websites", brandId);
+  const scrapedPath = path.join(brandDir, "scraped.ts");
+  const indexPath = path.join(brandDir, "index.ts");
   if (!fs.existsSync(scrapedPath)) return null;
   const src = fs.readFileSync(scrapedPath, "utf8");
+  const indexSrc = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, "utf8") : "";
   const dateMatch = src.match(/capturedAt:\s*["']([^"']+)["']/);
+  const themeMatch = indexSrc.match(/defaultTheme:\s*["'](dark|light)["']/);
   const pageMatches = [...src.matchAll(/\bdesktopImg:\s*["']([^"']+)["']/g)];
   return {
     capturedAt: dateMatch ? dateMatch[1] : new Date().toISOString().slice(0, 10),
-    pageCount: pageMatches.length
+    pageCount: pageMatches.length,
+    defaultTheme: themeMatch ? themeMatch[1] : null
   };
 }
 
@@ -69,6 +81,18 @@ if (!args.reconcile) {
       "Usage:\n  node update-progress.mjs --id <id> --status <已完成|进行中|待采集|受阻跳过> [--note <原因>]\n  node update-progress.mjs --reconcile"
     );
     process.exit(1);
+  }
+
+  // Enforce hard quality gate before allowing status="已完成"
+  if (args.status === "已完成") {
+    try {
+      execFileSync(process.execPath, [validateScriptPath, args.id], { stdio: "inherit" });
+    } catch {
+      console.error(
+        `[FAIL] Cannot mark "${args.id}" as 已完成: validate-brand.mjs failed. Fix all gate errors first.`
+      );
+      process.exit(1);
+    }
   }
 }
 
@@ -98,7 +122,7 @@ for (const cat of CATEGORY_FILES) {
     const rowId = m[1];
     const nameCol = m[2].trim();
     const urlCol = m[3].trim();
-    const toneCol = m[4].trim();
+    let toneCol = m[4].trim();
     let statusCol = m[5].trim();
     let pagesCol = m[6].trim();
     let dateCol = m[7].trim();
@@ -110,6 +134,7 @@ for (const cat of CATEGORY_FILES) {
         statusCol = "已完成";
         pagesCol = `${info.pageCount} 页`;
         dateCol = info.capturedAt;
+        if (info.defaultTheme) toneCol = `\`${info.defaultTheme}\``;
         noteCol = noteCol.replace(/（替换现有占位蓝图）/g, "").trim();
         fileTouched = true;
       }
@@ -129,6 +154,7 @@ for (const cat of CATEGORY_FILES) {
         }
         pagesCol = `${info.pageCount} 页`;
         dateCol = info.capturedAt || today;
+        if (info.defaultTheme) toneCol = `\`${info.defaultTheme}\``;
         noteCol = noteCol.replace(/（替换现有占位蓝图）/g, "").trim();
       } else {
         pagesCol = "-";

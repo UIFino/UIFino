@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * UIFino Deterministic Website Design Harvester
+ * UIFino Deterministic Website Design Harvester (v2 — Anti-Ghosting, Mobile Lazy Hydration & Modal Shield)
  *
  * Usage:
- *   node .agents/skills/uifino-catalog-harvester/scripts/harvest-site.mjs --id vercel --url https://vercel.com [--proxy http://127.0.0.1:7897]
+ *   node .agents/skills/uifino-catalog-harvester/scripts/harvest-site.mjs --id vercel --url https://vercel.com [--proxy http://127.0.0.1:7897] [--pages "/pricing,/docs,/login"]
  *
  * Outputs:
  *   public/catalog/<id>/cover.jpg
@@ -13,6 +13,7 @@
  *   public/catalog/<id>/raw-probe.json
  */
 
+import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -51,10 +52,10 @@ function resolveBrowserExecutable() {
   return candidates.find((p) => existsSync(p));
 }
 
-async function detectBotChallenge(page) {
-  return page.evaluate(() => {
+async function detectPageGateOrCrash(page, expectedPageId = "home") {
+  return page.evaluate((pageId) => {
     const title = (document.title || "").toLowerCase();
-    const bodyText = (document.body?.innerText || "").slice(0, 1200).toLowerCase();
+    const bodyText = (document.body?.innerText || "").slice(0, 1800).toLowerCase();
     const hasTurnstile = Boolean(
       document.querySelector(
         'iframe[src*="challenges.cloudflare.com"], iframe[src*="hcaptcha.com"], iframe[src*="recaptcha"], #challenge-running, #cf-challenge-running'
@@ -71,51 +72,237 @@ async function detectBotChallenge(page) {
       bodyText.includes("enable javascript and cookies to continue");
 
     if (hasTurnstile || challengeTitle || challengeBody) {
-      return { blocked: true, reason: `Challenge detected (title="${document.title}")` };
+      return {
+        blocked: true,
+        kind: "challenge",
+        reason: `Challenge detected (title="${document.title}")`
+      };
     }
-    return { blocked: false, reason: "" };
-  });
+
+    const clientCrash =
+      bodyText.includes("application error: a client-side exception has occurred") ||
+      bodyText.includes("500 internal server error") ||
+      title.includes("404") ||
+      title.includes("page not found") ||
+      bodyText.startsWith("404\n") ||
+      bodyText.includes("this page could not be found");
+
+    if (clientCrash) {
+      return {
+        blocked: true,
+        kind: "crash_or_404",
+        reason: `Crash or 404 page detected (title="${document.title}")`
+      };
+    }
+
+    if (pageId !== "login") {
+      const p = window.location.pathname.toLowerCase();
+      if (
+        pageId !== "home" &&
+        (/^\/(login|signin|sign-in|signup|sign-up|auth|careers|jobs)(\/|$)/.test(p) || p === "/")
+      ) {
+        return {
+          blocked: true,
+          kind: "redirect_mismatch",
+          reason: `Subpage "${pageId}" redirected to mismatched path "${window.location.pathname}"`
+        };
+      }
+    }
+
+    return { blocked: false, kind: "", reason: "" };
+  }, expectedPageId);
 }
 
-async function dismissCookieOverlaysCss(page) {
-  await page.addStyleTag({
-    content: `
-      #onetrust-consent-sdk,
-      #CybotCookiebotDialog,
-      [id*="cookie-banner" i],
-      [class*="cookie-banner" i],
-      [aria-label*="cookie" i][role="dialog"],
-      #intercom-container,
-      .crisp-client {
-        display: none !important;
-        visibility: hidden !important;
+async function dismissBlockingOverlays(page, isLoginPage = false) {
+  await page
+    .addStyleTag({
+      content: `
+        #onetrust-consent-sdk,
+        #CybotCookiebotDialog,
+        .cky-consent-container,
+        .osano-cm-window,
+        #usercentrics-root,
+        #cookie-notice,
+        [id*="cookie-banner" i],
+        [class*="cookie-banner" i],
+        [id*="cookie-consent" i],
+        [class*="cookie-consent" i],
+        [aria-label*="cookie" i][role="dialog"],
+        #intercom-container,
+        .crisp-client,
+        #hubspot-messages-iframe-container,
+        iframe[title*="chat" i],
+        [class*="chat-widget" i] {
+          display: none !important;
+          visibility: hidden !important;
+          opacity: 0 !important;
+          pointer-events: none !important;
+        }
+      `
+    })
+    .catch(() => {});
+
+  // Dismiss blocking modal dialogs (cookie settings, region switchers, sign-in walls on public pages)
+  await page
+    .evaluate((allowAuthModal) => {
+      const dialogs = Array.from(
+        document.querySelectorAll('[role="dialog"], [aria-modal="true"], [class*="modal" i], [class*="popup" i]')
+      );
+      for (const dlg of dialogs) {
+        const rect = dlg.getBoundingClientRect();
+        if (rect.width < 120 || rect.height < 60) continue;
+        const cs = getComputedStyle(dlg);
+        if (cs.position !== "fixed" && cs.position !== "sticky" && dlg.getAttribute("aria-modal") !== "true") {
+          continue;
+        }
+        const txt = (dlg.innerText || "").slice(0, 600).toLowerCase();
+        const isNoiseModal =
+          txt.includes("cookie") ||
+          txt.includes("privacy") ||
+          txt.includes("consent") ||
+          txt.includes("select your country") ||
+          txt.includes("choose your country") ||
+          txt.includes("region") ||
+          txt.includes("newsletter") ||
+          (!allowAuthModal && (txt.includes("login or sign up") || txt.includes("sign in to")));
+        if (isNoiseModal) {
+          dlg.style.setProperty("display", "none", "important");
+        }
       }
-    `
-  }).catch(() => {});
+      // Unlock body scroll if a dismissed modal locked overflow
+      document.documentElement.style.removeProperty("overflow");
+      document.body.style.removeProperty("overflow");
+    }, isLoginPage)
+    .catch(() => {});
 }
 
 async function triggerLazyAndReturnTop(page) {
-  await page.evaluate(async () => {
-    const maxScroll = Math.min(document.body.scrollHeight || 4000, 8000);
-    for (let y = 0; y <= maxScroll; y += 720) {
-      window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 130));
-    }
-    window.scrollTo(0, 0);
-  });
-  await page.waitForTimeout(1400);
+  await page
+    .evaluate(async () => {
+      // Eagerly load lazy images
+      for (const img of Array.from(document.querySelectorAll('img[loading="lazy"]'))) {
+        img.setAttribute("loading", "eager");
+      }
+      const total = Math.max(
+        document.body?.scrollHeight || 0,
+        document.documentElement?.scrollHeight || 0,
+        2400
+      );
+      const maxScroll = Math.min(total, 16000);
+      for (let y = 0; y <= maxScroll; y += 640) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      await new Promise((r) => setTimeout(r, 600));
+      window.scrollTo(0, 0);
+      if (document.fonts?.ready) {
+        await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
+      }
+    })
+    .catch(() => {});
+  await page.waitForTimeout(1200);
 }
 
-async function discoverSubpages(page, baseOrigin) {
-  return page.evaluate((origin) => {
+/**
+ * Prevents Chromium fullPage:true viewport-tiling ghosting (duplicate hero/navbar halfway down)
+ * and floating fixed disclaimer/CTA bars slicing across content.
+ * Call right before `page.screenshot({ fullPage: true })`.
+ */
+async function normalizeForFullPageScreenshot(page) {
+  await page
+    .evaluate(() => {
+      window.scrollTo(0, 0);
+      document.documentElement.style.setProperty("height", "auto", "important");
+      document.documentElement.style.setProperty("max-height", "none", "important");
+      document.documentElement.style.setProperty("overflow", "visible", "important");
+      document.body.style.setProperty("height", "auto", "important");
+      document.body.style.setProperty("max-height", "none", "important");
+      document.body.style.setProperty("overflow", "visible", "important");
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const all = Array.from(document.querySelectorAll("*"));
+
+      for (const el of all) {
+        const cs = getComputedStyle(el);
+        if (cs.position !== "fixed" && cs.position !== "sticky") continue;
+        const r = el.getBoundingClientRect();
+        const tag = el.tagName.toLowerCase();
+        const isTopNav =
+          (tag === "header" || tag === "nav" || el.querySelector("nav")) &&
+          r.top <= 32 &&
+          r.height >= 32 &&
+          r.height <= 140;
+
+        if (isTopNav) {
+          if (cs.position === "fixed") {
+            el.style.setProperty("position", "absolute", "important");
+            el.style.setProperty("top", "0px", "important");
+            el.style.setProperty("left", "0px", "important");
+            el.style.setProperty("right", "0px", "important");
+          } else {
+            el.style.setProperty("position", "relative", "important");
+            el.style.setProperty("top", "auto", "important");
+          }
+          continue;
+        }
+
+        if (cs.position === "fixed") {
+          // Full-viewport decorative backdrop: pin once to top instead of tiling every 900px
+          if (r.width >= vw * 0.85 && r.height >= vh * 0.75 && r.top <= 10) {
+            el.style.setProperty("position", "absolute", "important");
+            el.style.setProperty("top", "0px", "important");
+          } else if (r.top > 130 && r.height < 260) {
+            // Floating bottom disclaimer / sticky floating bar / ask-AI pill that covers content
+            el.style.setProperty("display", "none", "important");
+          }
+        }
+      }
+    })
+    .catch(() => {});
+  await page.waitForTimeout(200);
+}
+
+async function discoverSubpages(page, baseOrigin, explicitPathsCsv = "") {
+  const found = [{ id: "home", path: "/", titleZh: "产品首页", titleEn: "Home" }];
+
+  if (explicitPathsCsv) {
+    const labelMap = [
+      { id: "pricing", titleZh: "定价方案", titleEn: "Pricing", re: /pricing|plan/i },
+      { id: "changelog", titleZh: "更新日志", titleEn: "Changelog", re: /changelog|release|update|whats-new/i },
+      { id: "docs", titleZh: "技术文档", titleEn: "Docs", re: /doc|guide|reference/i },
+      { id: "login", titleZh: "登录入口", titleEn: "Log in", re: /login|signin|sign-in/i },
+      { id: "features", titleZh: "核心特性", titleEn: "Features", re: /feature|product|platform/i }
+    ];
+    const parts = explicitPathsCsv
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    for (const p of parts) {
+      const cleanPath = p.startsWith("/") ? p : `/${p}`;
+      if (cleanPath === "/") continue;
+      const matched = labelMap.find((m) => m.re.test(cleanPath));
+      const fallbackId = cleanPath.replace(/^\/+|\/+$/g, "").split("/")[0] || "subpage";
+      found.push({
+        id: matched ? matched.id : fallbackId,
+        path: cleanPath,
+        titleZh: matched ? matched.titleZh : "核心子页",
+        titleEn: matched ? matched.titleEn : "Subpage"
+      });
+    }
+    return found.slice(0, 4);
+  }
+
+  const discovered = await page.evaluate((origin) => {
     const anchors = Array.from(document.querySelectorAll("a[href]"));
     const rules = [
       { id: "pricing", titleZh: "定价方案", titleEn: "Pricing", re: /^\/(pricing|plans)\/?$/i },
-      { id: "changelog", titleZh: "更新日志", titleEn: "Changelog", re: /^\/(changelog|releases|updates|whats-new|now)\/?$/i },
-      { id: "docs", titleZh: "技术文档", titleEn: "Docs", re: /^\/(docs|documentation|features|customers)\/?$/i },
-      { id: "login", titleZh: "登录入口", titleEn: "Log in", re: /^\/(login|signin|sign-in)\/?$/i }
+      { id: "changelog", titleZh: "更新日志", titleEn: "Changelog", re: /^\/(changelog|releases|updates|whats-new)\/?$/i },
+      { id: "docs", titleZh: "技术文档", titleEn: "Docs", re: /^\/(docs|documentation|guides)\/?$/i },
+      { id: "login", titleZh: "登录入口", titleEn: "Log in", re: /^\/(login|signin|sign-in)\/?$/i },
+      { id: "features", titleZh: "核心特性", titleEn: "Features", re: /^\/(features|product)\/?$/i }
     ];
-    const found = [{ id: "home", path: "/", titleZh: "产品首页", titleEn: "Home" }];
+    const items = [];
 
     for (const rule of rules) {
       for (const a of anchors) {
@@ -123,7 +310,7 @@ async function discoverSubpages(page, baseOrigin) {
           const u = new URL(a.getAttribute("href") || "", origin);
           if (u.origin !== origin) continue;
           if (rule.re.test(u.pathname)) {
-            found.push({
+            items.push({
               id: rule.id,
               path: u.pathname,
               titleZh: rule.titleZh,
@@ -135,10 +322,12 @@ async function discoverSubpages(page, baseOrigin) {
           // ignore malformed href
         }
       }
-      if (found.length >= 4) break;
+      if (items.length >= 3) break;
     }
-    return found;
+    return items;
   }, baseOrigin);
+
+  return [...found, ...discovered].slice(0, 4);
 }
 
 async function extractDomDesignTelemetry(page) {
@@ -174,12 +363,13 @@ async function extractDomDesignTelemetry(page) {
       };
     const defaultTheme = luminance(bodyBg.hex) < 0.35 ? "dark" : "light";
 
-    // Area-weighted background, text, and border color buckets
     const bgBuckets = new Map();
     const textBuckets = new Map();
     const borderBuckets = new Map();
 
-    const els = Array.from(document.querySelectorAll("body, header, main, section, div, article, footer, button, a, h1, h2, p")).slice(0, 600);
+    const els = Array.from(
+      document.querySelectorAll("body, header, main, section, div, article, footer, button, a, h1, h2, p")
+    ).slice(0, 600);
     let totalBgArea = 0;
 
     for (const el of els) {
@@ -226,7 +416,6 @@ async function extractDomDesignTelemetry(page) {
       .slice(0, 5)
       .map(([color, count]) => ({ color, count }));
 
-    // Sample typography
     function sampleType(selector, level) {
       const el = document.querySelector(selector);
       if (!el) return null;
@@ -252,12 +441,13 @@ async function extractDomDesignTelemetry(page) {
       sampleType("code, pre, kbd, [class*='mono' i]", "Code & Meta")
     ].filter(Boolean);
 
-    // Sample primary button & header geometry
     const headerEl = document.querySelector("header");
     const headerCs = headerEl ? getComputedStyle(headerEl) : null;
     const headerRect = headerEl ? headerEl.getBoundingClientRect() : null;
 
-    const ctaCandidates = Array.from(document.querySelectorAll("header a, header button, main a, main button")).filter((el) => {
+    const ctaCandidates = Array.from(
+      document.querySelectorAll("header a, header button, main a, main button")
+    ).filter((el) => {
       const r = el.getBoundingClientRect();
       const cs = getComputedStyle(el);
       const bg = rgbToHex(cs.backgroundColor);
@@ -267,7 +457,6 @@ async function extractDomDesignTelemetry(page) {
     const btnCs = primaryBtn ? getComputedStyle(primaryBtn) : null;
     const btnRect = primaryBtn ? primaryBtn.getBoundingClientRect() : null;
 
-    // Max content container width
     const containerWidths = Array.from(document.querySelectorAll("main > *, section > div, .container"))
       .map((el) => Math.round(el.getBoundingClientRect().width))
       .filter((w) => w >= 900 && w <= 1380);
@@ -275,7 +464,6 @@ async function extractDomDesignTelemetry(page) {
       ? `${containerWidths.sort((a, b) => b - a)[0]}px`
       : "1200px";
 
-    // Brand SVG logo candidate in header
     let logoSvg = null;
     const headerSvg = document.querySelector("header a svg, nav a svg");
     if (headerSvg && headerSvg.outerHTML.length < 5500) {
@@ -294,27 +482,29 @@ async function extractDomDesignTelemetry(page) {
       topBorders,
       typography,
       geometry: {
-        header: headerCs && headerRect
-          ? {
-              height: `${Math.round(headerRect.height)}px`,
-              background: headerCs.backgroundColor,
-              backdropFilter: headerCs.backdropFilter,
-              borderBottom: `${headerCs.borderBottomWidth} ${headerCs.borderBottomStyle} ${headerCs.borderBottomColor}`
-            }
-          : null,
-        primaryButton: btnCs && btnRect
-          ? {
-              label: (primaryBtn.textContent || "").replace(/\s+/g, " ").trim().slice(0, 28),
-              height: `${Math.round(btnRect.height)}px`,
-              padding: `0 ${btnCs.paddingRight}`,
-              radius: btnCs.borderRadius,
-              background: rgbToHex(btnCs.backgroundColor)?.hex || btnCs.backgroundColor,
-              color: rgbToHex(btnCs.color)?.hex || btnCs.color,
-              border: `${btnCs.borderTopWidth} ${btnCs.borderTopStyle} ${btnCs.borderTopColor}`,
-              shadow: btnCs.boxShadow,
-              transition: btnCs.transition
-            }
-          : null
+        header:
+          headerCs && headerRect
+            ? {
+                height: `${Math.round(headerRect.height)}px`,
+                background: headerCs.backgroundColor,
+                backdropFilter: headerCs.backdropFilter,
+                borderBottom: `${headerCs.borderBottomWidth} ${headerCs.borderBottomStyle} ${headerCs.borderBottomColor}`
+              }
+            : null,
+        primaryButton:
+          btnCs && btnRect
+            ? {
+                label: (primaryBtn.textContent || "").replace(/\s+/g, " ").trim().slice(0, 28),
+                height: `${Math.round(btnRect.height)}px`,
+                padding: `0 ${btnCs.paddingRight}`,
+                radius: btnCs.borderRadius,
+                background: rgbToHex(btnCs.backgroundColor)?.hex || btnCs.backgroundColor,
+                color: rgbToHex(btnCs.color)?.hex || btnCs.color,
+                border: `${btnCs.borderTopWidth} ${btnCs.borderTopStyle} ${btnCs.borderTopColor}`,
+                shadow: btnCs.boxShadow,
+                transition: btnCs.transition
+              }
+            : null
       }
     };
   });
@@ -322,7 +512,7 @@ async function extractDomDesignTelemetry(page) {
 
 async function extractContiguousBands(page) {
   return page.evaluate(() => {
-    const totalH = Math.max(document.documentElement.scrollHeight, 1);
+    const totalH = Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight || 0, 1);
     const rawBlocks = [];
     const candidates = Array.from(
       document.querySelectorAll("header, main > section, main > div, body > section, article, footer")
@@ -332,7 +522,7 @@ async function extractContiguousBands(page) {
       const r = el.getBoundingClientRect();
       const top = Math.max(0, Math.round(r.top + window.scrollY));
       const height = Math.round(r.height);
-      if (height < 52 || r.width < 280) continue;
+      if (height < 52 || r.width < 260) continue;
       if (rawBlocks.some((b) => Math.abs(b.top - top) < 48)) continue;
       const heading = el.querySelector("h1, h2, h3");
       rawBlocks.push({
@@ -346,10 +536,19 @@ async function extractContiguousBands(page) {
     rawBlocks.sort((a, b) => a.top - b.top);
     const merged = rawBlocks.slice(0, 8);
     if (merged.length === 0) {
-      return [{ index: "01", tag: "main", heading: document.title, top: 0, height: totalH, topPct: 0, heightPct: 100 }];
+      return [
+        {
+          index: "01",
+          tag: "main",
+          heading: document.title,
+          top: 0,
+          height: totalH,
+          topPct: 0,
+          heightPct: 100
+        }
+      ];
     }
 
-    // Normalize into contiguous 0% -> 100% bands WITHOUT stretching <header>/<nav> into hero top padding!
     return merged.map((blk, i) => {
       const prev = i > 0 ? merged[i - 1] : null;
       const isHeaderBar = i === 0 && (blk.tag === "header" || blk.tag === "nav") && blk.height <= 120;
@@ -364,7 +563,8 @@ async function extractContiguousBands(page) {
           : merged[i + 1].top;
 
       const topPct = Number(((startPx / totalH) * 100).toFixed(2));
-      const endPct = i === merged.length - 1 && !isHeaderBar ? 100 : Number(((endPx / totalH) * 100).toFixed(2));
+      const endPct =
+        i === merged.length - 1 && !isHeaderBar ? 100 : Number(((endPx / totalH) * 100).toFixed(2));
       const heightPct = Number(Math.max(0.4, endPct - topPct).toFixed(2));
       return {
         index: String(i + 1).padStart(2, "0"),
@@ -392,8 +592,7 @@ async function cropViewportSlice(page, topY, heightPx, outPath, hideHeader = fal
   const actualY = await page.evaluate(() => window.scrollY);
   const offsetInVp = Math.max(0, topY - actualY);
   const clipH = Math.min(Math.max(56, heightPx), 900 - offsetInVp);
-  await page.screenshot({
-    path: outPath,
+  const buf = await page.screenshot({
     clip: { x: 0, y: offsetInVp, width: 1440, height: clipH },
     type: "jpeg",
     quality: 86
@@ -402,12 +601,17 @@ async function cropViewportSlice(page, topY, heightPx, outPath, hideHeader = fal
     const hdr = document.querySelector("header");
     if (hdr) hdr.style.visibility = "visible";
   });
+  const sha = crypto.createHash("sha256").update(buf).digest("hex");
+  await fs.writeFile(outPath, buf);
+  return { sha, byteLength: buf.length };
 }
 
 async function main() {
   const args = parseArgs(process.argv);
   if (!args.id || !args.url) {
-    console.error("Usage: node harvest-site.mjs --id <brand-id> --url <https://example.com> [--proxy <url>]");
+    console.error(
+      "Usage: node harvest-site.mjs --id <brand-id> --url <https://example.com> [--proxy <url>] [--pages \"/pricing,/docs\"]"
+    );
     process.exit(1);
   }
 
@@ -442,23 +646,21 @@ async function main() {
       isMobile: true
     });
 
-    // Probe homepage first to check bot challenges, telemetry, cover, and subpages
     const homePage = await deskCtx.newPage();
     await homePage.goto(`${baseUrl}/`, { waitUntil: "networkidle", timeout: 40000 }).catch(() =>
       homePage.goto(`${baseUrl}/`, { waitUntil: "domcontentloaded", timeout: 35000 })
     );
     await homePage.waitForTimeout(2200);
 
-    const challenge = await detectBotChallenge(homePage);
-    if (challenge.blocked) {
-      console.error(`[BLOCKED_BY_CHALLENGE] ${baseUrl} -> ${challenge.reason}`);
+    const homeGate = await detectPageGateOrCrash(homePage, "home");
+    if (homeGate.blocked) {
+      console.error(`[BLOCKED_BY_CHALLENGE] ${baseUrl} -> ${homeGate.reason}`);
       process.exit(4);
     }
 
-    await dismissCookieOverlaysCss(homePage);
-    await homePage.waitForTimeout(300);
+    await dismissBlockingOverlays(homePage, false);
+    await homePage.waitForTimeout(400);
 
-    // Hero cover screenshot (1440x900)
     await homePage.screenshot({
       path: path.join(outRoot, "cover.jpg"),
       clip: { x: 0, y: 0, width: 1440, height: 900 },
@@ -467,14 +669,16 @@ async function main() {
     });
 
     const telemetry = await extractDomDesignTelemetry(homePage);
-    const targetPages = await discoverSubpages(homePage, origin);
+    const targetPages = await discoverSubpages(homePage, origin, args.pages || "");
     await homePage.close();
 
     const pageCaptures = [];
     const sectionSlices = [];
+    const seenSliceHashes = new Set();
 
     for (const pg of targetPages) {
       const fullUrl = `${origin}${pg.path}`;
+      const isLogin = pg.id === "login";
       console.log(`[harvest] Capturing ${pg.id} -> ${fullUrl}`);
 
       const dPage = await deskCtx.newPage();
@@ -483,15 +687,20 @@ async function main() {
       );
       await dPage.waitForTimeout(2200);
 
-      const subChallenge = await detectBotChallenge(dPage);
-      if (subChallenge.blocked) {
-        console.warn(`[skip] Subpage ${fullUrl} gated by challenge; skipping subpage.`);
+      const subGate = await detectPageGateOrCrash(dPage, pg.id);
+      if (subGate.blocked) {
+        if (pg.id === "home") {
+          console.error(`[BLOCKED_BY_CHALLENGE] ${fullUrl} -> ${subGate.reason}`);
+          process.exit(4);
+        }
+        console.warn(`[skip] Subpage ${fullUrl} skipped: ${subGate.reason}`);
         await dPage.close();
         continue;
       }
 
-      await dismissCookieOverlaysCss(dPage);
+      await dismissBlockingOverlays(dPage, isLogin);
       await triggerLazyAndReturnTop(dPage);
+      await dismissBlockingOverlays(dPage, isLogin);
 
       if (pg.id === "changelog") {
         await dPage.evaluate(() => {
@@ -501,26 +710,27 @@ async function main() {
       }
 
       const desktopBands = await extractContiguousBands(dPage);
-      await dPage.screenshot({
-        path: path.join(pagesDir, `${pg.id}-desktop.jpg`),
-        fullPage: true,
-        type: "jpeg",
-        quality: 84
-      });
 
       if (pg.id === "home") {
         const sliceCandidates = desktopBands.slice(0, 6);
         for (let i = 0; i < sliceCandidates.length; i += 1) {
           const b = sliceCandidates[i];
-          const code = String(i + 1).padStart(2, "0");
+          const code = String(sectionSlices.length + 1).padStart(2, "0");
           const fileName = `${code}-${b.tag}.jpg`;
-          await cropViewportSlice(
+          const diskOut = path.join(sectionsDir, fileName);
+          const { sha, byteLength } = await cropViewportSlice(
             dPage,
             b.top,
             Math.min(b.height, 840),
-            path.join(sectionsDir, fileName),
+            diskOut,
             i > 0
           );
+          if (seenSliceHashes.has(sha) || byteLength < 4200) {
+            await fs.unlink(diskOut).catch(() => {});
+            console.warn(`[skip] Dropped duplicate or blank slice at y=${b.top}px`);
+            continue;
+          }
+          seenSliceHashes.add(sha);
           sectionSlices.push({
             index: code,
             selector: `<${b.tag}>`,
@@ -530,20 +740,44 @@ async function main() {
           });
         }
       }
+
+      await normalizeForFullPageScreenshot(dPage);
+      await dPage.screenshot({
+        path: path.join(pagesDir, `${pg.id}-desktop.jpg`),
+        fullPage: true,
+        type: "jpeg",
+        quality: 84
+      });
       await dPage.close();
 
-      // Mobile capture + mobile contiguous bands
+      // Mobile capture with full lazy-hydration, modal shield, and anti-ghosting normalization
       const mPage = await mobCtx.newPage();
-      await mPage.goto(fullUrl, { waitUntil: "domcontentloaded", timeout: 35000 });
+      await mPage.goto(fullUrl, { waitUntil: "networkidle", timeout: 40000 }).catch(() =>
+        mPage.goto(fullUrl, { waitUntil: "domcontentloaded", timeout: 35000 })
+      );
       await mPage.waitForTimeout(2000);
-      await dismissCookieOverlaysCss(mPage);
+
+      const mobGate = await detectPageGateOrCrash(mPage, pg.id);
+      if (mobGate.blocked) {
+        console.warn(`[skip] Mobile subpage ${fullUrl} blocked (${mobGate.reason}); dropping page pair.`);
+        await mPage.close();
+        await fs.unlink(path.join(pagesDir, `${pg.id}-desktop.jpg`)).catch(() => {});
+        continue;
+      }
+
+      await dismissBlockingOverlays(mPage, isLogin);
+      await triggerLazyAndReturnTop(mPage);
+      await dismissBlockingOverlays(mPage, isLogin);
+
       if (pg.id === "changelog") {
         await mPage.evaluate(() => {
           const articles = Array.from(document.querySelectorAll("article"));
           if (articles.length > 4) articles.slice(4).forEach((el) => el.remove());
         });
       }
+
       const mobileBands = await extractContiguousBands(mPage);
+      await normalizeForFullPageScreenshot(mPage);
       await mPage.screenshot({
         path: path.join(pagesDir, `${pg.id}-mobile.jpg`),
         fullPage: true,

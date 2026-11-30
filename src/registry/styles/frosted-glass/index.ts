@@ -1,23 +1,26 @@
 import type { UiStyleSpec } from "@/core/styles";
+import { FrostedGlassShowcase } from "./showcase";
+import { frostedGlassSpecimenUniverse } from "./specimen-data";
+import { FrostedGlassThumbnail } from "./thumbnail";
 
 export const frostedGlassStyle: UiStyleSpec = {
   id: "frosted-glass",
   slug: "frosted-glass",
   name: "Glass",
-  nameZh: "毛玻璃",
+  nameZh: "毛玻璃态",
   group: "expressive",
   primaryTone: "dark",
-  scenarios: ["ai-workspace", "landing"],
-  swatch: ["#0B1020", "#38BDF8"],
+  scenarios: ["ai-workspace", "landing", "commerce"],
+  swatch: ["#090E1A", "#38BDF8"],
   summaryEn:
-    "Translucent multi-layer glass surfaces with 16px spatial blur, 1px specular top rim highlights, and soft ambient aurora depth.",
+    "Optical spatial glass surfaces with high-vibrancy backdrop diffusion, crisp 1px specular top rim highlights, and real-world Arctic aurora depth.",
   summaryZh:
-    "半透明磨砂面板叠加 16px 背景模糊、1px 顶部高光细边与柔和极光底色，营造轻盈通透的空间悬浮层次。",
+    "源于空间计算光学材质：高饱和背景模糊折射叠加 1px 顶部镜面内高光细边与真实极光景深，兼顾轻盈悬浮感与全天候清晰可读。",
   defaultRadius: 16,
-  radiusLabelEn: "16px Spatial Glass",
+  radiusLabelEn: "16px Spatial Capsule",
   radiusLabelZh: "16px 空间流光圆角",
-  borderSpec: "1px solid rgba(255,255,255,0.14)",
-  shadowSpec: "inset 0 1px 0 rgba(255,255,255,0.16), 0 16px 36px -12px rgba(2,6,23,0.65)",
+  borderSpec: "1px solid rgba(255,255,255,.18)",
+  shadowSpec: "inset 0 1px #fff3, 0 16px 32px",
   surfaceEffect: "frosted-glass",
   fonts: {
     display: "Inter",
@@ -37,30 +40,58 @@ export const frostedGlassStyle: UiStyleSpec = {
     accentFg: "#061320"
   },
   light: {
-    canvas: "#EEF4FF",
+    canvas: "#EDF4FF",
     surface: "#FFFFFF",
-    elevated: "#E2ECFF",
-    border: "#C7D8F8",
-    ink: "#0F172A",
-    muted: "#526585",
-    accent: "#0284C7",
+    elevated: "#E0ECFF",
+    border: "#C3D6F7",
+    ink: "#0B1528",
+    muted: "#475B7A",
+    accent: "#0369A1",
     accentFg: "#FFFFFF"
   },
+  goodForEn: [
+    "Spatial computing apps, ambient audio sanctuaries, and focus companions",
+    "Desktop launcher overlays, media players, and creative AI studios",
+    "Modern hardware companion portals showcasing translucent industrial craft"
+  ],
+  goodForZh: [
+    "空间计算界面、自然声景冥想与桌面专注伴侣应用",
+    "悬浮命令启动器、无损音乐播放器与创意工作台浮窗",
+    "强调光学通透材质的智能音频硬件与穿戴设备官网"
+  ],
+  notForEn: [
+    "Long-form legal contracts or 10,000-row accounting spreadsheets",
+    "Low-power e-ink readers or legacy devices without GPU compositing"
+  ],
+  notForZh: [
+    "超长篇幅严肃法律条文或万行级高密财务核算报表",
+    "无硬件加速的低功耗墨水屏或老旧办公终端"
+  ],
   dosEn: [
-    "Pair backdrop-filter blur(16px) with a subtle 1px inner top highlight to define glass edges.",
-    "Ensure foreground text maintains >= 4.5:1 contrast even over ambient background glows."
+    "Float single-pass blurred windows (blur 16–24px, saturate 165%) over rich photographic or aurora depth with a 1px specular top rim.",
+    "Modulate glass background tint opacity so foreground text maintains >= 4.5:1 contrast across bright and dark zones."
   ],
   dosZh: [
-    "背景模糊（blur 16px）配合 1px 顶部内高光，清晰勾勒玻璃边缘。",
-    "控制底层流光饱和度，确保前景文字对比度始终大于 4.5:1。"
+    "在有色彩层次的真实景深底图上悬浮单层模糊玻璃面板，并配 1px 顶部内高光勾勒镜面边缘。",
+    "严格控制玻璃底层明度阻尼，确保文字在极光亮斑或冰川白底上均保持 4.5:1 以上清晰对比。"
   ],
   dontsEn: [
-    "Avoid nesting more than two blurred glass layers, which muddies legibility and GPU frame rates.",
-    "Avoid opaque heavy dark borders that kill translucency."
+    "Never stack more than two backdrop-filter layers, which causes muddy edges and frame drops.",
+    "Avoid flat gray semi-transparent boxes over plain solid backgrounds—glass needs light behind it to refract."
   ],
   dontsZh: [
-    "避免超过两层的毛玻璃嵌套叠加，防止文字发糊与掉帧。",
-    "避免使用死黑不透明粗描边破坏通透感。"
+    "严禁超过两层的毛玻璃嵌套叠加，防止边缘发脏发灰与滚动掉帧。",
+    "禁止在纯黑纯白死板底色上硬画半透明灰块，玻璃材质必须有背后光影可折射。"
   ],
-  tags: ["glassmorphism", "frosted", "spatial", "blur", "aurora"]
+  references: [
+    "raycast.com",
+    "apple.com/visionos",
+    "lu.ma",
+    "flighty.app"
+  ],
+  relatedBrandIds: ["raycast", "luma", "flighty", "framer"],
+  tags: ["glassmorphism", "frosted-glass", "spatial", "visionos", "aurora", "specular"],
+  specimenUniverse: frostedGlassSpecimenUniverse,
+  Showcase: FrostedGlassShowcase,
+  Thumbnail: FrostedGlassThumbnail
 };

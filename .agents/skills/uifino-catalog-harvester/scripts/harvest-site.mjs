@@ -680,6 +680,9 @@ async function main() {
     });
 
     const homePage = await deskCtx.newPage();
+    // Set 1440x1920 (exact 3:4 portrait desktop frame) so cover.jpg captures full 1440px width
+    // down through y=1920px without horizontal clipping OR top/bottom letterbox bars!
+    await homePage.setViewportSize({ width: 1440, height: 1920 });
     await homePage.goto(`${baseUrl}/`, { waitUntil: "networkidle", timeout: 40000 }).catch(() =>
       homePage.goto(`${baseUrl}/`, { waitUntil: "domcontentloaded", timeout: 35000 })
     );
@@ -696,12 +699,27 @@ async function main() {
     await dismissBlockingOverlays(homePage, false);
     await homePage.waitForTimeout(400);
 
-    await homePage.screenshot({
-      path: path.join(outRoot, "cover.jpg"),
-      clip: { x: 0, y: 0, width: 1440, height: 900 },
-      type: "jpeg",
-      quality: 88
+    const rawCoverBuf = await homePage.screenshot({
+      clip: { x: 0, y: 0, width: 1440, height: 1920 },
+      type: "png"
     });
+    const resizedCoverB64 = await homePage.evaluate(async (pngB64) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${pngB64}`;
+      await img.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1440;
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, 0, 0, 1080, 1440);
+      return canvas.toDataURL("image/jpeg", 0.9).split(",")[1];
+    }, rawCoverBuf.toString("base64"));
+    await fs.writeFile(path.join(outRoot, "cover.jpg"), Buffer.from(resizedCoverB64, "base64"));
+
+    await homePage.setViewportSize({ width: 1440, height: 900 });
+    await homePage.waitForTimeout(200);
 
     const telemetry = await extractDomDesignTelemetry(homePage);
     const targetPages = await discoverSubpages(homePage, origin, args.pages || "");

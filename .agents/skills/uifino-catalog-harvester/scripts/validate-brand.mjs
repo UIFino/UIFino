@@ -299,10 +299,17 @@ if (spec) {
     const coverDisk = checkAssetPath(spec.coverImg, "coverImg", 6144);
     if (coverDisk) {
       const coverDim = readImageDimensions(coverDisk);
-      if (!coverDim || coverDim.width < 1000 || coverDim.height < 700) {
+      if (!coverDim || coverDim.width < 1000 || coverDim.height < 1330) {
         errors.push(
-          `coverImg dimensions invalid (${coverDim ? `${coverDim.width}x${coverDim.height}` : "unreadable"}; expected >= 1000x700, standard 1440x900)`
+          `coverImg dimensions invalid (${coverDim ? `${coverDim.width}x${coverDim.height}` : "unreadable"}; must be 3:4 portrait >= 1000x1330, standard 1080x1440 — 16:10 landscape covers get cropped left/right in catalog cards!)`
         );
+      } else {
+        const coverRatio = coverDim.width / coverDim.height;
+        if (Math.abs(coverRatio - 0.75) > 0.025) {
+          errors.push(
+            `coverImg aspect ratio is ${coverDim.width}x${coverDim.height} (ratio=${coverRatio.toFixed(3)}); must be 3:4 portrait (1080x1440, ratio=0.750) to match catalog list cards without side cropping`
+          );
+        }
       }
     }
   }

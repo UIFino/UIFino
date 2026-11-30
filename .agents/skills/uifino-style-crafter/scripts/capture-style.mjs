@@ -3,8 +3,17 @@
  * UIFino Zero-Dependency Headless Visual Review Capturer for Styles
  *
  * Launches a single headless Edge/Chrome instance via CDP (using Node built-in WebSocket)
- * and captures 5 real rendered screenshots (dark/light 3-column, dark/light full-width focus,
- * and specimen wall) plus the /styles list thumbnail card wall.
+ * and captures 10 crisp standard-height screenshots covering every blind spot:
+ *  01. Dark 3-column showcase (top)
+ *  02. Light 3-column showcase (top)
+ *  03. Dark full-width showcase (top)
+ *  04. Light full-width showcase (top)
+ *  05. Dark full-width showcase (scrolled lower half)
+ *  06. Light 3-column specimen wall (top half: tokens, buttons, forms)
+ *  07. Light 3-column specimen wall (scrolled lower half: table, overlays, calendar, alerts)
+ *  08. Dark 3-column specimen wall (scrolled lower half: verifies dark contrast & full-height bg)
+ *  09. English 3-column showcase + 16px radius stress test (/en?...&r=16)
+ *  10. /zh/styles card wall thumbnail check
  *
  * Usage:
  *   node .agents/skills/uifino-style-crafter/scripts/capture-style.mjs <slug> [--base http://localhost:3000] [--out .tmp/style-review/<slug>]
@@ -102,15 +111,18 @@ if (!browser) {
 }
 
 const baseUrl = args.base.replace(/\/$/, "");
-const probeUrl = `${baseUrl}/zh/styles/${args.slug}`;
+const zhDetailUrl = `${baseUrl}/zh/styles/${args.slug}`;
+const enDetailUrl = `${baseUrl}/en/styles/${args.slug}`;
+const zhListUrl = `${baseUrl}/zh/styles?q=${encodeURIComponent(args.slug)}`;
+
 try {
-  const res = await fetch(probeUrl);
+  const res = await fetch(zhDetailUrl);
   if (!res.ok) {
-    console.error(`[FAIL] Server responded HTTP ${res.status} for ${probeUrl}`);
+    console.error(`[FAIL] Server responded HTTP ${res.status} for ${zhDetailUrl}`);
     process.exit(1);
   }
 } catch {
-  console.error(`[FAIL] Cannot reach ${probeUrl}. Start the dev/prod server first (e.g. pnpm dev).`);
+  console.error(`[FAIL] Cannot reach ${zhDetailUrl}. Start the dev/prod server first (e.g. pnpm dev).`);
   process.exit(1);
 }
 
@@ -160,19 +172,34 @@ try {
   await cdp.send("Runtime.enable");
 
   const shots = [
-    { file: "01-dark-3col.png", url: `${probeUrl}?mode=dark`, w: 1440, h: 920 },
-    { file: "02-light-3col.png", url: `${probeUrl}?mode=light`, w: 1440, h: 920 },
-    { file: "03-dark-focus.png", url: `${probeUrl}?mode=dark&focus=1`, w: 1440, h: 1320 },
-    { file: "04-light-focus.png", url: `${probeUrl}?mode=light&focus=1`, w: 1440, h: 1320 },
-    { file: "05-specimen-light.png", url: `${probeUrl}?mode=light&view=specimen`, w: 1440, h: 2150 },
-    { file: "06-specimen-dark.png", url: `${probeUrl}?mode=dark&view=specimen`, w: 1440, h: 2150 },
+    { file: "01-dark-3col.png", url: `${zhDetailUrl}?mode=dark`, w: 1440, h: 920 },
+    { file: "02-light-3col.png", url: `${zhDetailUrl}?mode=light`, w: 1440, h: 920 },
+    { file: "03-dark-focus.png", url: `${zhDetailUrl}?mode=dark&focus=1`, w: 1440, h: 1180 },
+    { file: "04-light-focus.png", url: `${zhDetailUrl}?mode=light&focus=1`, w: 1440, h: 1180 },
     {
-      file: "07-specimen-light-scrolled.png",
-      url: `${probeUrl}?mode=light&view=specimen`,
+      file: "05-showcase-lower.png",
+      url: `${zhDetailUrl}?mode=dark&focus=1`,
       w: 1440,
-      h: 920,
-      scrollStageY: 950
-    }
+      h: 1180,
+      scrollWindowY: 1050
+    },
+    { file: "06-specimen-light-top.png", url: `${zhDetailUrl}?mode=light&view=specimen`, w: 1440, h: 1150 },
+    {
+      file: "07-specimen-light-bottom.png",
+      url: `${zhDetailUrl}?mode=light&view=specimen`,
+      w: 1440,
+      h: 1150,
+      scrollStageY: 1650
+    },
+    {
+      file: "08-specimen-dark-bottom.png",
+      url: `${zhDetailUrl}?mode=dark&view=specimen`,
+      w: 1440,
+      h: 1150,
+      scrollStageBottom: true
+    },
+    { file: "09-en-radius16.png", url: `${enDetailUrl}?r=16`, w: 1440, h: 960 },
+    { file: "10-styles-list.png", url: zhListUrl, w: 1440, h: 1020 }
   ];
 
   for (const shot of shots) {
@@ -184,7 +211,6 @@ try {
     });
     await cdp.send("Page.navigate", { url: shot.url });
 
-    // Wait for document ready, stylesheets, hydration, and fonts
     for (let i = 0; i < 40; i += 1) {
       const state = await cdp.send("Runtime.evaluate", {
         expression: `document.readyState === "complete" && document.styleSheets.length > 0 && document.querySelectorAll("main, aside, header").length > 0`,
@@ -198,13 +224,24 @@ try {
       awaitPromise: true,
       returnByValue: true
     });
-    if (shot.scrollStageY) {
+    if (shot.scrollStageBottom) {
+      await cdp.send("Runtime.evaluate", {
+        expression: `(() => { const el = document.querySelector("[class*='overflow-y-auto']:not(aside)"); if (el) el.scrollTop = el.scrollHeight; return el ? el.scrollTop : -1; })()`,
+        returnByValue: true
+      });
+    } else if (shot.scrollStageY) {
       await cdp.send("Runtime.evaluate", {
         expression: `(() => { const el = document.querySelector("[class*='overflow-y-auto']:not(aside)"); if (el) el.scrollTop = ${shot.scrollStageY}; return el ? el.scrollTop : -1; })()`,
         returnByValue: true
       });
     }
-    await sleep(650);
+    if (shot.scrollWindowY) {
+      await cdp.send("Runtime.evaluate", {
+        expression: `window.scrollTo(0, ${shot.scrollWindowY}); window.scrollY;`,
+        returnByValue: true
+      });
+    }
+    await sleep(600);
 
     const { data } = await cdp.send("Page.captureScreenshot", { format: "png" });
     const targetPath = path.join(args.outDir, shot.file);

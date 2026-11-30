@@ -52,17 +52,17 @@ function renderDistinctMiniature(style: UiStyleSpec, p: ResolvedStylePlaygroundP
             className="flex items-center justify-between font-mono text-[9.5px]"
             style={{ color: palette.muted }}
           >
-            <span>GRID // 1PX HAIRLINE</span>
-            <span style={{ color: palette.accent }}>● READY</span>
+            <span>1PX ARCHITECTURAL GRID</span>
+            <span style={{ color: palette.accent }}>● LOCKED</span>
           </div>
           <div
             className="grid grid-cols-2 gap-px overflow-hidden"
             style={{ backgroundColor: palette.border, border: `1px solid ${palette.border}` }}
           >
             {[
-              ["P99", "14.2ms"],
-              ["SLA", "99.98%"],
-              ["TOKENS", "24 VARS"],
+              ["SEAM", "1px"],
+              ["CONTRAST", "AAA"],
+              ["PITCH", "8px"],
               ["RADIUS", "0px"]
             ].map(([k, v], idx) => (
               <div

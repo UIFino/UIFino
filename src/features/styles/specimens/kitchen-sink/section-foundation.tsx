@@ -184,7 +184,7 @@ export function KitchenSinkFoundationSection({
             style={{ borderColor: palette.border }}
           >
             {u.kpis.map((kpi) => (
-              <div key={kpi.value} className="grid gap-0.5">
+              <div key={kpi.label.en} className="grid gap-0.5">
                 <span className="text-[11.5px]" style={{ color: palette.muted }}>
                   {tLoc(kpi.label, isZh)}
                 </span>
@@ -192,7 +192,7 @@ export function KitchenSinkFoundationSection({
                   className="font-mono text-[22px] leading-tight font-semibold tabular-nums @2xl:text-[26px]"
                   style={{ fontFamily: p.fontDisplayCss }}
                 >
-                  {kpi.value}
+                  {tLoc(kpi.value, isZh)}
                 </span>
               </div>
             ))}

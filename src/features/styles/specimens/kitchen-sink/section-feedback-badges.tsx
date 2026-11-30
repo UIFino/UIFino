@@ -134,7 +134,7 @@ export function KitchenSinkFeedbackBadgesSection({
             </span>
           </div>
           <div
-            className="h-2.5 w-full overflow-hidden"
+            className={c.isBrutal ? "h-3.5 w-full overflow-hidden" : "h-2.5 w-full overflow-hidden"}
             style={{
               backgroundColor: p.elevatedAlphaBg,
               border: `${p.borderWidthPx}px solid ${palette.border}`,
@@ -171,13 +171,23 @@ export function KitchenSinkFeedbackBadgesSection({
                 <span
                   className="h-7 w-7 shrink-0"
                   style={{
-                    backgroundColor: p.elevatedAlphaBg,
+                    backgroundColor: c.isDark ? "rgba(255, 255, 255, 0.14)" : palette.border,
                     borderRadius: p.ctrlRadiusPx === 0 ? "0px" : "999px"
                   }}
                 />
                 <div className="grid flex-1 gap-1.5">
-                  <span className="h-2.5 w-4/5" style={{ backgroundColor: p.elevatedAlphaBg }} />
-                  <span className="h-2 w-1/2" style={{ backgroundColor: p.elevatedAlphaBg }} />
+                  <span
+                    className="h-2.5 w-4/5"
+                    style={{
+                      backgroundColor: c.isDark ? "rgba(255, 255, 255, 0.16)" : palette.border
+                    }}
+                  />
+                  <span
+                    className="h-2 w-1/2"
+                    style={{
+                      backgroundColor: c.isDark ? "rgba(255, 255, 255, 0.10)" : p.elevatedAlphaBg
+                    }}
+                  />
                 </div>
               </div>
             ))}

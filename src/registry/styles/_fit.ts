@@ -61,7 +61,7 @@ export const STYLE_FIT_REFS: Record<string, StyleFitAndRefs> = {
     goodForEn: ["Indie Micro-Tools", "Hackathon Pages", "Streetwear Stores", "Playful Quizzes"],
     notForZh: ["银行医疗合规后台", "长时间阅读的知识库", "稳重大客户企业 ERP"],
     notForEn: ["Banking & Healthcare", "Longform Reading", "Conservative Enterprise ERP"],
-    relatedBrandIds: ["raycast", "luma-app"]
+    relatedBrandIds: ["posthog", "wise", "nothing", "lemon-squeezy"]
   },
   "soft-tactile": {
     goodForZh: ["移动端硬件控制 App", "金融银行记账与支付", "音频播客与媒体播放器", "习惯打卡工具"],

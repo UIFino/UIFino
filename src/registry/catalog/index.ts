@@ -23,6 +23,7 @@ import { drizzleSpec } from "./websites/drizzle";
 import { dubSpec } from "./websites/dub";
 import { elevenlabsSpec } from "./websites/elevenlabs";
 import { exaSpec } from "./websites/exa";
+import { familyWalletSpec } from "./websites/family-wallet";
 import { flightySpec } from "./websites/flighty";
 import { folkSpec } from "./websites/folk";
 import { framerSpec } from "./websites/framer";
@@ -107,6 +108,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   dubSpec,
   elevenlabsSpec,
   exaSpec,
+  familyWalletSpec,
   flightySpec,
   folkSpec,
   framerSpec,

@@ -79,11 +79,13 @@ import { posthogSpec } from "./websites/posthog";
 import { prefectSpec } from "./websites/prefect";
 import { prismaSpec } from "./websites/prisma";
 import { pulumiSpec } from "./websites/pulumi";
+import { radixUiSpec } from "./websites/radix-ui";
 import { railwaySpec } from "./websites/railway";
 import { rampSpec } from "./websites/ramp";
 import { raycastSpec } from "./websites/raycast";
 import { renderSpec } from "./websites/render";
 import { resendSpec } from "./websites/resend";
+import { shadcnUiSpec } from "./websites/shadcn-ui";
 import { signozSpec } from "./websites/signoz";
 import { spaceliftSpec } from "./websites/spacelift";
 import { stripeSpec } from "./websites/stripe";
@@ -91,6 +93,7 @@ import { substackSpec } from "./websites/substack";
 import { supabaseSpec } from "./websites/supabase";
 import { superhumanSpec } from "./websites/superhuman";
 import { tailscaleSpec } from "./websites/tailscale";
+import { tailwindcssSpec } from "./websites/tailwindcss";
 import { teenageEngineeringSpec } from "./websites/teenage-engineering";
 import { timescaleSpec } from "./websites/timescale";
 import { tinybirdSpec } from "./websites/tinybird";
@@ -191,14 +194,17 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   prefectSpec,
   prismaSpec,
   pulumiSpec,
+  radixUiSpec,
   railwaySpec,
   rampSpec,
   renderSpec,
+  shadcnUiSpec,
   signozSpec,
   spaceliftSpec,
   substackSpec,
   superhumanSpec,
   tailscaleSpec,
+  tailwindcssSpec,
   teenageEngineeringSpec,
   timescaleSpec,
   tinybirdSpec,

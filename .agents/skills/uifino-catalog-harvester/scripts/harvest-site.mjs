@@ -338,18 +338,37 @@ async function discoverSubpages(page, baseOrigin, explicitPathsCsv = "") {
 
 async function extractDomDesignTelemetry(page) {
   return page.evaluate(() => {
+    const colorProbeCtx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
     function rgbToHex(raw) {
       if (!raw || raw === "transparent" || raw === "rgba(0, 0, 0, 0)") return null;
       const m = raw.match(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,/\s]+([\d.]+))?\)/i);
-      if (!m) return null;
-      const alpha = m[4] !== undefined ? Number(m[4]) : 1;
-      if (alpha < 0.04) return null;
-      const toHex = (n) => Number(n).toString(16).padStart(2, "0").toUpperCase();
-      return {
-        hex: `#${toHex(m[1])}${toHex(m[2])}${toHex(m[3])}`,
-        alpha: Number(alpha.toFixed(2)),
-        raw
-      };
+      if (m) {
+        const alpha = m[4] !== undefined ? Number(m[4]) : 1;
+        if (alpha < 0.04) return null;
+        const toHex = (n) => Number(n).toString(16).padStart(2, "0").toUpperCase();
+        return {
+          hex: `#${toHex(m[1])}${toHex(m[2])}${toHex(m[3])}`,
+          alpha: Number(alpha.toFixed(2)),
+          raw
+        };
+      }
+      // Fallback for modern CSS Color 4 formats: oklch(...), lab(...), color(display-p3 ...)
+      if (colorProbeCtx) {
+        try {
+          colorProbeCtx.clearRect(0, 0, 1, 1);
+          colorProbeCtx.fillStyle = "rgba(0,0,0,0)";
+          colorProbeCtx.fillStyle = raw;
+          colorProbeCtx.fillRect(0, 0, 1, 1);
+          const [r, g, b, a] = colorProbeCtx.getImageData(0, 0, 1, 1).data;
+          const alpha = Number((a / 255).toFixed(2));
+          if (alpha < 0.04) return null;
+          const toHex = (n) => Number(n).toString(16).padStart(2, "0").toUpperCase();
+          return { hex: `#${toHex(r)}${toHex(g)}${toHex(b)}`, alpha, raw };
+        } catch {
+          return null;
+        }
+      }
+      return null;
     }
 
     function luminance(hex) {
@@ -471,7 +490,13 @@ async function extractDomDesignTelemetry(page) {
       : "1200px";
 
     let logoSvg = null;
-    const headerSvg = document.querySelector("header a svg, nav a svg");
+    const headerAnchors = Array.from(document.querySelectorAll("header a, nav a"));
+    const brandAnchor = headerAnchors.find((a) => {
+      const href = (a.getAttribute("href") || "").toLowerCase();
+      if (/github\.com|twitter\.com|x\.com|discord|linkedin\.com|youtube\.com/.test(href)) return false;
+      return Boolean(a.querySelector("svg"));
+    });
+    const headerSvg = brandAnchor ? brandAnchor.querySelector("svg") : null;
     if (headerSvg && headerSvg.outerHTML.length < 5500) {
       logoSvg = headerSvg.outerHTML.replace(/\s+/g, " ").trim();
     }

@@ -61,7 +61,8 @@ function readBrandScrapedSummary(brandId) {
   const brandDir = path.resolve("src", "registry", "catalog", "websites", brandId);
   const scrapedPath = path.join(brandDir, "scraped.ts");
   const indexPath = path.join(brandDir, "index.ts");
-  if (!fs.existsSync(scrapedPath)) return null;
+  const coverPath = path.resolve("public", "catalog", brandId, "cover.jpg");
+  if (!fs.existsSync(scrapedPath) || !fs.existsSync(coverPath)) return null;
   const src = fs.readFileSync(scrapedPath, "utf8");
   const indexSrc = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, "utf8") : "";
   const dateMatch = src.match(/capturedAt:\s*["']([^"']+)["']/);

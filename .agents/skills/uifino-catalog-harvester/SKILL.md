@@ -30,7 +30,8 @@ description: >-
 1. **反爬与异常页面即停（安全与画面红线）**
    - 采集或浏览一旦遇到 Cloudflare Turnstile、reCAPTCHA、hCaptcha、「Verify you are human」「Just a moment」拦截页，**立即停止该站点采集**，严禁点击、等待、求解或绕过。
    - **零废片入库**：严禁把 `Application error` 客户端崩溃页、404 页、子页被重定向到 `/login` 或 `/careers` 的挂羊头卖狗肉页、未水合大块纯白/纯黑空洞图、下半截从头重复克隆首屏的重影长图、以及被 Cookie 隐私框 / 登录弹窗 / 国家地区选择框 / 底部固定免责黑条遮挡主体的图片当成正常资产入库。
-2. **零脑补实测数值（真实性红线）**
+2. **零脑补实测数值 & `3:4` 满幅列表封面死令**
+   - **列表卡片封面必须是 `1080 × 1440`（`3:4` 竖幅全宽桌面首屏切片）**：列表页卡片框为竖版 `3:4`，`cover.jpg` 必须以 `1440 × 1920` 桌面视口从顶部 `y=0` 满宽截取并等比输出为 `1080 × 1440`。**严禁使用 `1440 × 900` 横图（会导致列表卡片左右各被裁掉 26% 截断标题）**，**严禁把横图居中贴在纯白/纯黑竖底板上留顶底信箱死边**，**严禁无封面缺图站点进入 `src/registry/catalog/index.ts`**。
    - `defaultTheme`（必须与 `cover.jpg` 首屏真实底色明暗一致）、`measuredColors`（≥ 6 项）、`fonts` 与 `measuredTypography`（≥ 3 项）、`measuredGeometry`（≥ 3 项）、`hoverDiffs`（≥ 2 项），必须源自 [harvest-site.mjs](./scripts/harvest-site.mjs) 产出的 `raw-probe.json` 与真实截图核对，禁止凭空编造。
 3. **像素级解剖坐标对齐 & 真移动视口（禁吞留白 · 禁 540px 假裁切 · 禁双端照抄）**
    - 桌面端与移动端每个页面的 `anatomy` 都必须从 `0%` 连续覆盖至 `100%`（段间死区 `≤ 5%`、重叠 `≤ 0.5%`、末尾覆盖 `≥ 95%`）。
@@ -76,13 +77,15 @@ node .agents/skills/uifino-catalog-harvester/scripts/harvest-site.mjs --id <id> 
    - 核验深浅双模色板对比度（尤其检查 `accentFg` 与 `accent` 按钮字色对比度）及开源字体白名单格式；
    - **删除临时文件 `public/catalog/<id>/raw-probe.json`**（残留会导致 v2 门禁直接 FAIL）。
 
-### 阶段 3：开发本地跑 v2 硬门禁并转交「门禁」会话
+### 阶段 3：开发本地跑 v2 硬门禁 + 真机列表实拍自检并转交「门禁」会话
 ```bash
 node .agents/skills/uifino-catalog-harvester/scripts/validate-brand.mjs <id>
+node .agents/skills/uifino-catalog-harvester/scripts/sync-catalog-index.mjs
 pnpm typecheck
 pnpm exec eslint src/registry/catalog/websites/<id>
+node .agents/skills/uifino-catalog-harvester/scripts/capture-catalog.mjs <id> --base http://localhost:3000
 ```
-确认全部零报错后，**严禁提前标「已完成」、严禁自行执行 `git commit`**，直接调用 `send_message` 把本批 `<id>`、所属行业、各站页数及总控会话 ID 发给「门禁」会话请求独立核验。
+先用 `read_file` 自查 `.tmp/catalog-review/<id>/01-list-card-dark.png` 与 `02-list-card-light.png` 确认 `3:4` 列表卡片满幅无裁字、无顶底黑边白边、无裂图，确认全部零报错后，**严禁提前标「已完成」、严禁自行执行 `git commit`**，直接调用 `send_message` 把本批 `<id>`、所属行业、各站页数及 `.tmp/catalog-review/<id>/` 实拍路径发给「门禁」会话请求独立核验。
 
 ### 阶段 4：收到总控放行令后回写三级进度并精准提交
 收到总控明确放行消息后执行（`update-progress.mjs` v2 会在标 `已完成` 前自动重跑 `validate-brand.mjs <id>` 并自动同步表格中的 `主色调` 列）：
@@ -109,9 +112,16 @@ pnpm typecheck
 
 1. **v2 门禁脚本与静态检查零报错（硬红线）**
    - 独立运行 `node .agents/skills/uifino-catalog-harvester/scripts/validate-brand.mjs <id>`、`pnpm typecheck`、`pnpm exec eslint src/registry/catalog/websites/<id>` 全部零报错，且无残留 `raw-probe.json`。
-2. **全量截图亲眼读图体检（重中之重，严禁只跑脚本不看图！）**
-   - 用 `read_file` 逐张打开该站 `cover.jpg`、每一页的 `*-desktop.jpg` 与 `*-mobile.jpg`、以及 `sections/*.jpg`：
-   - 重点排查历史高频缺陷：① 长图中下部是否出现**顶栏/首屏二次克隆重影**；② 中下部是否有**未加载大块纯白/纯黑空洞**或底部无页脚硬截断；③ 是否为 **`Application error` / 404 / 登录墙锁死 / 重定向到招聘页或登录页**；④ 是否有 **Cookie 框、登录引导框、地区切换弹窗或固定免责横条**遮挡画面；⑤ 移动端是否为真手机竖屏排版（非桌面横切残图）。
+2. **全量原图 + 真机 `/zh/catalog` 列表与详情界面实拍核验（重中之重，严禁只看磁盘原图不看真实页面！）**
+   - **必须先跑真机界面实拍门禁脚本**（确保本地 `http://localhost:3000` 运行中；若目标站点尚未合入 `index.ts`，门禁验收列表墙或放行后必跑 `--audit-wall`）：
+     ```bash
+     node .agents/skills/uifino-catalog-harvester/scripts/capture-catalog.mjs <id> --base http://localhost:3000
+     node .agents/skills/uifino-catalog-harvester/scripts/capture-catalog.mjs --audit-wall --base http://localhost:3000
+     ```
+   - 用 `read_file` 亲眼打开 `.tmp/catalog-review/<id>/01-list-card-dark.png`、`02-list-card-light.png`、`03-detail-stage.png` 及列表墙 `.tmp/catalog-review/_wall/wall-*.png`：
+     - **严查列表卡片三宗罪**：① 卡片内网页标题或首屏左右两边是否被裁断；② 卡片上下是否有居中贴图留下的纯白/纯黑死边；③ 是否有 404 裂图占位。
+   - 同时逐张打开磁盘原图 `cover.jpg`（确认 `1080 × 1440` 满幅无死边）、每一页的 `*-desktop.jpg` 与 `*-mobile.jpg`、以及 `sections/*.jpg`：
+     - 重点排查：① 长图中下部是否出现**顶栏/首屏二次克隆重影**；② 中下部是否有**未加载大块纯白/纯黑空洞**或底部无页脚硬截断；③ 是否为 **`Application error` / 404 / 登录墙锁死 / 重定向到招聘页或登录页**；④ 是否有 **Cookie 框、登录引导框、地区切换弹窗或固定免责横条**遮挡画面；⑤ 移动端是否为真手机竖屏排版。
 3. **明暗主调一致性与品牌真标**
    - `defaultTheme` 与 `cover.jpg` 首屏真实主背景明暗一致；
    - `logoSvg` 确为该品牌真实矢量图标（非空心圆/双矩形等敷衍几何占位）；`category` 归类准确。

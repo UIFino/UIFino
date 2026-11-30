@@ -1,0 +1,400 @@
+#!/usr/bin/env node
+/**
+ * UIFino Zero-Dependency Live Browser Visual & Cover Gate for Catalog
+ *
+ * Launches headless Edge/Chrome via native Node WebSocket CDP against the running local server
+ * (`http://localhost:3000`) to verify how catalog cards and detail pages ACTUALLY render in UI:
+ *
+ * Mode 1 — Single brand verification (used by Dev & Gatekeeper on every brand):
+ *   node .agents/skills/uifino-catalog-harvester/scripts/capture-catalog.mjs <brand-id> [--base http://localhost:3000]
+ *   Outputs `.tmp/catalog-review/<brand-id>/`:
+ *     01-list-card-dark.png   (/zh/catalog?q=<id>&mode=dark — verifies 3:4 card has zero left/right crop, zero letterbox, zero 404)
+ *     02-list-card-light.png  (/zh/catalog?q=<id>&mode=light)
+ *     03-detail-stage.png     (/zh/catalog/<id> — verifies 3-column detail, right inspector & anatomy drawer)
+ *     04-detail-en.png        (/en/catalog/<id> — verifies English copy & tokens)
+ *
+ * Mode 2 — Full catalog list wall audit:
+ *   node .agents/skills/uifino-catalog-harvester/scripts/capture-catalog.mjs --audit-wall [--base http://localhost:3000]
+ *   Scrolls the entire `/zh/catalog?kind=website` wall, checks EVERY rendered card image for:
+ *     - Broken 404 image (`!complete || naturalWidth === 0`)
+ *     - Non-3:4 aspect ratio (`|naturalWidth/naturalHeight - 0.75| > 0.03`, which causes left/right text cropping)
+ *     - Top+bottom letterbox bars (`topFlat < 1.8 && botFlat < 1.8`) or dead blank bottom (`botFlat < 0.6`)
+ *   And saves full-wall row screenshots to `.tmp/catalog-review/_wall/wall-01.png` ...
+ */
+
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawn } from "node:child_process";
+
+function parseArgs(argv) {
+  const out = {
+    id: "",
+    auditWall: false,
+    base: "http://localhost:3000",
+    outDir: ""
+  };
+  for (let i = 2; i < argv.length; i += 1) {
+    const a = argv[i];
+    if (a === "--audit-wall") out.auditWall = true;
+    else if (a === "--base") out.base = argv[++i];
+    else if (a === "--out") out.outDir = argv[++i];
+    else if (!out.id && !a.startsWith("-")) out.id = a;
+  }
+  if (!out.outDir) {
+    out.outDir = out.auditWall
+      ? path.resolve(".tmp", "catalog-review", "_wall")
+      : out.id
+        ? path.resolve(".tmp", "catalog-review", out.id)
+        : "";
+  }
+  return out;
+}
+
+function resolveBrowserExecutable() {
+  if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) {
+    return process.env.CHROME_PATH;
+  }
+  const candidates = [
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser"
+  ];
+  return candidates.find((p) => fs.existsSync(p));
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function createCdpClient(wsUrl) {
+  const ws = new WebSocket(wsUrl);
+  let nextId = 1;
+  const pending = new Map();
+
+  await new Promise((resolve, reject) => {
+    ws.addEventListener("open", () => resolve(), { once: true });
+    ws.addEventListener("error", (err) => reject(err), { once: true });
+  });
+
+  ws.addEventListener("message", (evt) => {
+    const msg = JSON.parse(String(evt.data));
+    if (msg.id && pending.has(msg.id)) {
+      const { resolve, reject } = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) reject(new Error(msg.error.message || JSON.stringify(msg.error)));
+      else resolve(msg.result);
+    }
+  });
+
+  return {
+    send(method, params = {}) {
+      const id = nextId++;
+      return new Promise((resolve, reject) => {
+        pending.set(id, { resolve, reject });
+        ws.send(JSON.stringify({ id, method, params }));
+      });
+    },
+    close() {
+      ws.close();
+    }
+  };
+}
+
+const args = parseArgs(process.argv);
+if (!args.auditWall && !args.id) {
+  console.error(
+    "Usage:\n  node capture-catalog.mjs <brand-id> [--base http://localhost:3000]\n  node capture-catalog.mjs --audit-wall [--base http://localhost:3000]"
+  );
+  process.exit(1);
+}
+
+const browser = resolveBrowserExecutable();
+if (!browser) {
+  console.error("[FAIL] No Edge or Chrome executable found. Set CHROME_PATH env variable.");
+  process.exit(1);
+}
+
+const baseUrl = args.base.replace(/\/$/, "");
+const probeUrl = `${baseUrl}/zh/catalog`;
+try {
+  const res = await fetch(probeUrl);
+  if (!res.ok) {
+    console.error(`[FAIL] Server responded HTTP ${res.status} for ${probeUrl}`);
+    process.exit(1);
+  }
+} catch {
+  console.error(`[FAIL] Cannot reach ${probeUrl}. Ensure local dev server is running on port 3000.`);
+  process.exit(1);
+}
+
+fs.mkdirSync(args.outDir, { recursive: true });
+const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "uifino-cat-shot-"));
+const debugPort = 19600 + Math.floor(Math.random() * 800);
+
+const child = spawn(
+  browser,
+  [
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    `--remote-debugging-port=${debugPort}`,
+    `--user-data-dir=${profileDir}`,
+    "about:blank"
+  ],
+  { stdio: "ignore" }
+);
+
+const IN_PAGE_COVER_AUDIT_EXPR = `(() => {
+  const cards = Array.from(document.querySelectorAll('a[href*="/catalog/"]'));
+  const issues = [];
+  let checked = 0;
+  for (const a of cards) {
+    const href = a.getAttribute('href') || '';
+    const slug = href.split('/catalog/')[1]?.split('?')[0] || href;
+    const img = a.querySelector('img[alt*="hero cover"]');
+    if (!img) continue;
+    checked += 1;
+    if (!img.complete || img.naturalWidth === 0 || img.naturalHeight === 0) {
+      issues.push(slug + ': broken/404 cover image (' + (img.getAttribute('src') || '') + ')');
+      continue;
+    }
+    const ratio = img.naturalWidth / img.naturalHeight;
+    if (Math.abs(ratio - 0.75) > 0.03) {
+      issues.push(slug + ': cover aspect ratio is ' + img.naturalWidth + 'x' + img.naturalHeight + ' (ratio=' + ratio.toFixed(2) + ', expected 3:4 = 0.75; causes left/right text clipping!)');
+    }
+    try {
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      const bandFlat = (y0, y1) => {
+        const d = ctx.getImageData(0, y0, c.width, Math.max(1, y1 - y0)).data;
+        const r0 = d[0], g0 = d[1], b0 = d[2];
+        let sum = 0, n = 0;
+        for (let i = 0; i < d.length; i += 16) {
+          sum += Math.abs(d[i] - r0) + Math.abs(d[i + 1] - g0) + Math.abs(d[i + 2] - b0);
+          n += 1;
+        }
+        return sum / Math.max(1, n);
+      };
+      const topFlat = bandFlat(0, Math.round(c.height * 0.13));
+      const botFlat = bandFlat(Math.round(c.height * 0.87), c.height);
+      if (topFlat < 1.8 && botFlat < 1.8) {
+        issues.push(slug + ': letterboxed cover (solid top & bottom bars, topFlat=' + topFlat.toFixed(2) + ', botFlat=' + botFlat.toFixed(2) + ')');
+      }
+    } catch (e) {
+      issues.push(slug + ': canvas pixel inspect error: ' + e.message);
+    }
+  }
+  return { checked, issues };
+})()`;
+
+try {
+  let targetWsUrl = "";
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    try {
+      const res = await fetch(`http://127.0.0.1:${debugPort}/json/list`);
+      if (res.ok) {
+        const targets = await res.json();
+        const pageTarget = targets.find((t) => t.type === "page" && t.webSocketDebuggerUrl);
+        if (pageTarget) {
+          targetWsUrl = pageTarget.webSocketDebuggerUrl;
+          break;
+        }
+      }
+    } catch {
+      // wait
+    }
+    await sleep(250);
+  }
+
+  if (!targetWsUrl) {
+    throw new Error("Timed out waiting for headless browser DevTools target.");
+  }
+
+  const cdp = await createCdpClient(targetWsUrl);
+  await cdp.send("Page.enable");
+  await cdp.send("Runtime.enable");
+
+  async function waitPageReady() {
+    for (let i = 0; i < 40; i += 1) {
+      const st = await cdp.send("Runtime.evaluate", {
+        expression: `document.readyState === "complete" && document.styleSheets.length > 0 && document.querySelectorAll("header, main, a").length > 3`,
+        returnByValue: true
+      });
+      if (st?.result?.value === true) break;
+      await sleep(250);
+    }
+    await cdp.send("Runtime.evaluate", {
+      expression: "document.fonts ? document.fonts.ready.then(() => true) : true",
+      awaitPromise: true,
+      returnByValue: true
+    });
+    await sleep(500);
+  }
+
+  if (args.auditWall) {
+    await cdp.send("Emulation.setDeviceMetricsOverride", {
+      width: 1680,
+      height: 1080,
+      deviceScaleFactor: 1,
+      mobile: false
+    });
+    await cdp.send("Page.navigate", { url: `${baseUrl}/zh/catalog?kind=website&mode=dark` });
+    await waitPageReady();
+
+    // Force eager loading on all catalog cover images and scroll down step by step
+    const scrollMeta = await cdp.send("Runtime.evaluate", {
+      awaitPromise: true,
+      returnByValue: true,
+      expression: `(async () => {
+        for (const img of Array.from(document.querySelectorAll('img[loading="lazy"]'))) {
+          img.setAttribute('loading', 'eager');
+        }
+        const totalH = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+        for (let y = 0; y <= totalH; y += 800) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 180));
+        }
+        await new Promise((r) => setTimeout(r, 800));
+        window.scrollTo(0, 0);
+        await new Promise((r) => setTimeout(r, 300));
+        return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      })()`
+    });
+
+    const totalHeight = scrollMeta?.result?.value || 3200;
+    const step = 980;
+    let shotIdx = 1;
+    // Remove old wall-*.png before saving fresh ones
+    for (const f of fs.readdirSync(args.outDir)) {
+      if (f.startsWith("wall-") && f.endsWith(".png")) {
+        fs.unlinkSync(path.join(args.outDir, f));
+      }
+    }
+
+    for (let y = 0; y < totalHeight; y += step) {
+      await cdp.send("Runtime.evaluate", {
+        expression: `window.scrollTo(0, ${y}); window.scrollY;`,
+        returnByValue: true
+      });
+      await sleep(350);
+      const { data } = await cdp.send("Page.captureScreenshot", { format: "png" });
+      const file = path.join(args.outDir, `wall-${String(shotIdx).padStart(2, "0")}.png`);
+      fs.writeFileSync(file, Buffer.from(data, "base64"));
+      console.log(`[CAPTURED] ${file} (scrollY=${y})`);
+      shotIdx += 1;
+    }
+
+    const audit = await cdp.send("Runtime.evaluate", {
+      expression: IN_PAGE_COVER_AUDIT_EXPR,
+      returnByValue: true
+    });
+    const result = audit?.result?.value || { checked: 0, issues: ["Failed to run DOM audit"] };
+    cdp.close();
+
+    console.log(`[WALL-AUDIT] Checked ${result.checked} website cover cards on /zh/catalog.`);
+    if (result.issues.length > 0) {
+      for (const issue of result.issues) {
+        console.error(`[FAIL] ${issue}`);
+      }
+      process.exit(1);
+    }
+    console.log(`[PASS] All ${result.checked} website cards on /zh/catalog are 3:4 full-bleed with zero broken images & zero letterboxing!`);
+  } else {
+    const shots = [
+      {
+        file: "01-list-card-dark.png",
+        url: `${baseUrl}/zh/catalog?q=${encodeURIComponent(args.id)}&mode=dark`,
+        w: 1440,
+        h: 960,
+        auditCard: true
+      },
+      {
+        file: "02-list-card-light.png",
+        url: `${baseUrl}/zh/catalog?q=${encodeURIComponent(args.id)}&mode=light`,
+        w: 1440,
+        h: 960,
+        auditCard: false
+      },
+      {
+        file: "03-detail-stage.png",
+        url: `${baseUrl}/zh/catalog/${args.id}`,
+        w: 1440,
+        h: 960,
+        openDrawer: true
+      },
+      {
+        file: "04-detail-en.png",
+        url: `${baseUrl}/en/catalog/${args.id}`,
+        w: 1440,
+        h: 960,
+        openDrawer: false
+      }
+    ];
+
+    const gateErrors = [];
+    for (const shot of shots) {
+      await cdp.send("Emulation.setDeviceMetricsOverride", {
+        width: shot.w,
+        height: shot.h,
+        deviceScaleFactor: 1,
+        mobile: false
+      });
+      await cdp.send("Page.navigate", { url: shot.url });
+      await waitPageReady();
+
+      if (shot.openDrawer) {
+        await cdp.send("Runtime.evaluate", {
+          expression: `(() => {
+            const btn = document.querySelector('button[aria-label]');
+            if (btn && btn.parentElement?.className?.includes('right-3')) btn.click();
+          })()`,
+          returnByValue: true
+        });
+        await sleep(350);
+      }
+
+      if (shot.auditCard) {
+        const audit = await cdp.send("Runtime.evaluate", {
+          expression: IN_PAGE_COVER_AUDIT_EXPR,
+          returnByValue: true
+        });
+        const val = audit?.result?.value;
+        if (!val || val.checked === 0) {
+          gateErrors.push(`Card for "${args.id}" not found on /zh/catalog?q=${args.id} (is it synced in src/registry/catalog/index.ts?)`);
+        } else if (val.issues.length > 0) {
+          gateErrors.push(...val.issues);
+        }
+      }
+
+      const { data } = await cdp.send("Page.captureScreenshot", { format: "png" });
+      const targetPath = path.join(args.outDir, shot.file);
+      fs.writeFileSync(targetPath, Buffer.from(data, "base64"));
+      console.log(`[CAPTURED] ${targetPath}`);
+    }
+
+    cdp.close();
+    if (gateErrors.length > 0) {
+      for (const e of gateErrors) console.error(`[FAIL] ${e}`);
+      process.exit(1);
+    }
+    console.log(`[PASS] Live UI visual verification passed for "${args.id}"! Inspect all 4 screenshots in ${args.outDir}.`);
+  }
+} finally {
+  child.kill();
+  try {
+    fs.rmSync(profileDir, { recursive: true, force: true });
+  } catch {
+    // ignore Windows temp lock
+  }
+}

@@ -48,9 +48,17 @@ function discoverSpecs(subDir, pinnedOrder) {
   });
 
   const items = [];
+  const publicCatalogDir = path.resolve("public", "catalog");
   for (const slug of dirs) {
     const entryPath = path.join(fullDir, slug, "index.ts");
     if (!fs.existsSync(entryPath)) continue;
+    if (subDir === "websites") {
+      const coverDiskPath = path.join(publicCatalogDir, slug, "cover.jpg");
+      if (!fs.existsSync(coverDiskPath)) {
+        console.warn(`[skip-missing-cover] ${slug}: public/catalog/${slug}/cover.jpg missing — excluded from WEBSITE_CATALOG_ITEMS`);
+        continue;
+      }
+    }
     const src = fs.readFileSync(entryPath, "utf8");
     const match = src.match(/export\s+const\s+([A-Za-z0-9_]+)\s*:\s*CatalogBrandSpec\b/);
     if (!match) {

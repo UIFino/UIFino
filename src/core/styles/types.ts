@@ -78,6 +78,98 @@ export type StyleSurfaceEffect =
   | "soft-tactile"
   | "retro-terminal";
 
+export interface LocalizedText {
+  readonly zh: string;
+  readonly en: string;
+}
+
+export interface StyleSpecimenTableRow {
+  readonly code: string;
+  readonly name: LocalizedText;
+  readonly category: LocalizedText;
+  readonly status: "active" | "pending" | "warning";
+  readonly statusLabel: LocalizedText;
+  readonly metric: string;
+}
+
+export interface StyleSpecimenUniverse {
+  readonly brandMark: string;
+  readonly wallSubtitle: LocalizedText;
+  readonly heroImgLight?: string;
+  readonly heroImgDark?: string;
+  readonly heroCardTitle: LocalizedText;
+  readonly heroCardMeta: LocalizedText;
+  readonly heroCardValue: string;
+  readonly displayHeadline: LocalizedText;
+  readonly bodySample: LocalizedText;
+  readonly quoteSample: LocalizedText;
+  readonly kpis: readonly {
+    readonly label: LocalizedText;
+    readonly value: string;
+  }[];
+  readonly primaryCta: LocalizedText;
+  readonly secondaryCta: LocalizedText;
+  readonly dangerCta: LocalizedText;
+  readonly searchPlaceholder: LocalizedText;
+  readonly inputLabel: LocalizedText;
+  readonly inputDefaultValue: string;
+  readonly inputValidText: LocalizedText;
+  readonly inputInvalidText: LocalizedText;
+  readonly selectLabel: LocalizedText;
+  readonly selectOptions: readonly LocalizedText[];
+  readonly sliderLabel: LocalizedText;
+  readonly sliderUnit: string;
+  readonly stepperLabel: LocalizedText;
+  readonly switches: readonly LocalizedText[];
+  readonly checkboxes: readonly LocalizedText[];
+  readonly radioOptions: readonly {
+    readonly title: LocalizedText;
+    readonly meta: LocalizedText;
+  }[];
+  readonly tabs: readonly {
+    readonly label: LocalizedText;
+    readonly summary: LocalizedText;
+  }[];
+  readonly breadcrumbs: readonly LocalizedText[];
+  readonly commandItems: readonly {
+    readonly label: LocalizedText;
+    readonly shortcut: string;
+  }[];
+  readonly alerts: {
+    readonly info: LocalizedText;
+    readonly success: LocalizedText;
+    readonly warning: LocalizedText;
+    readonly error: LocalizedText;
+  };
+  readonly toastTitle: LocalizedText;
+  readonly toastDesc: LocalizedText;
+  readonly progressLabel: LocalizedText;
+  readonly progressValue: number;
+  readonly filterChips: readonly LocalizedText[];
+  readonly statusTags: readonly LocalizedText[];
+  readonly avatars: readonly string[];
+  readonly tableHeaders: {
+    readonly code: LocalizedText;
+    readonly item: LocalizedText;
+    readonly group: LocalizedText;
+    readonly status: LocalizedText;
+    readonly metric: LocalizedText;
+  };
+  readonly tableRows: readonly StyleSpecimenTableRow[];
+  readonly dialogTitle: LocalizedText;
+  readonly dialogBody: LocalizedText;
+  readonly dialogConfirm: LocalizedText;
+  readonly tooltipTrigger: LocalizedText;
+  readonly tooltipContent: LocalizedText;
+  readonly calendarMonth: LocalizedText;
+  readonly accordionItems: readonly {
+    readonly title: LocalizedText;
+    readonly body: LocalizedText;
+  }[];
+  /** Optional pop/poster accent palette for expressive brutalist/playful cards */
+  readonly posterTints?: readonly [string, string, string, string];
+}
+
 export interface UiStyleSpec extends BrandSkinContract {
   readonly id: string;
   readonly slug: string;
@@ -108,7 +200,12 @@ export interface UiStyleSpec extends BrandSkinContract {
   readonly notForZh?: readonly string[];
   readonly tags: readonly string[];
   readonly references?: readonly string[];
+  readonly specimenUniverse?: StyleSpecimenUniverse;
   readonly Showcase?: ComponentType<{
+    readonly physics: ResolvedStylePlaygroundPhysics;
+    readonly isZh: boolean;
+  }>;
+  readonly Specimen?: ComponentType<{
     readonly physics: ResolvedStylePlaygroundPhysics;
     readonly isZh: boolean;
   }>;

@@ -4,6 +4,7 @@ import {
   filterActiveStyleGroups,
   filterActiveStyleScenarios,
   resolveStylePlaygroundPhysics,
+  resolveStyleSpecimenUniverse,
   STYLE_GROUPS,
   STYLE_SCENARIOS,
   type UiStyleSpec
@@ -134,6 +135,22 @@ describe("core/styles engine", () => {
     expect(slottedStyle.references).toEqual(["gumroad.com", "figma.com/brutal"]);
     expect(slottedStyle.Showcase).toBeDefined();
     expect(slottedStyle.Thumbnail).toBeDefined();
+  });
+
+  it("resolves custom brand specimen universes and falls back cleanly for prototypes", () => {
+    const fallback = resolveStyleSpecimenUniverse(MOCK_BRUTAL_STYLE);
+    expect(fallback.brandMark).toBe("NEO-BRUTALISM");
+    expect(fallback.tableRows.length).toBeGreaterThanOrEqual(4);
+    expect(fallback.accordionItems.length).toBeGreaterThanOrEqual(3);
+
+    const customStyle: UiStyleSpec = {
+      ...MOCK_BRUTAL_STYLE,
+      specimenUniverse: {
+        ...fallback,
+        brandMark: "KLAXON!"
+      }
+    };
+    expect(resolveStyleSpecimenUniverse(customStyle).brandMark).toBe("KLAXON!");
   });
 
   it("maintains 8 canonical style families and 6 scenarios with active-only filtering", () => {

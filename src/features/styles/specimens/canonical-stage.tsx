@@ -3,7 +3,7 @@
 import { resolveStylePlaygroundPhysics, type UiStyleSpec } from "@/core/styles";
 import type { RadiusStop, ThemeMode } from "@/core/tokens";
 import { cn } from "@/lib/cn";
-import { StyleSpecimenSheet } from "./specimen-sheet";
+import { StyleKitchenSinkWall } from "./kitchen-sink";
 
 export type StyleStageView = "showcase" | "specimen";
 
@@ -27,11 +27,12 @@ export function LiveStyleCanonicalStage({
   const p = resolveStylePlaygroundPhysics(style, mode, radiusOverride);
   const { palette } = p;
   const CustomShowcase = view === "showcase" ? style.Showcase : undefined;
+  const CustomSpecimen = view === "specimen" ? style.Specimen : undefined;
 
   return (
     <div
       className={cn(
-        "@container relative flex min-h-full flex-1 flex-col transition-colors duration-200",
+        "@container relative flex min-h-full w-full shrink-0 flex-col transition-colors duration-200",
         fullBleed ? "" : "border-hairline border"
       )}
       style={{
@@ -42,8 +43,10 @@ export function LiveStyleCanonicalStage({
     >
       {CustomShowcase ? (
         <CustomShowcase physics={p} isZh={isZh} />
+      ) : CustomSpecimen ? (
+        <CustomSpecimen physics={p} isZh={isZh} />
       ) : (
-        <StyleSpecimenSheet style={style} physics={p} isZh={isZh} />
+        <StyleKitchenSinkWall style={style} physics={p} isZh={isZh} />
       )}
     </div>
   );

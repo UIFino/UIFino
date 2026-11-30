@@ -397,6 +397,11 @@ export function StyleDetailView({ slug }: { readonly slug: string }) {
                     : "min-h-[calc(100dvh-var(--header-h)-44px)] xl:h-[calc(100dvh-var(--header-h)-44px)] xl:overflow-y-auto"
                   : "p-5"
               )}
+              style={
+                tab === "live"
+                  ? { backgroundColor: mode === "light" ? item.light.canvas : item.dark.canvas }
+                  : undefined
+              }
             >
               {tab === "live" ? (
                 <LiveStyleCanonicalStage

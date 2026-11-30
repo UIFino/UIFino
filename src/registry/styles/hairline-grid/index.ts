@@ -78,6 +78,7 @@ export const hairlineGridStyle: UiStyleSpec = {
   ],
   tags: ["hairline", "blueprint", "architectural", "0px", "precision", "hardware"],
   references: ["tailwindcss.com", "linear.app", "nothing.tech", "planetscale.com"],
+  relatedBrandIds: ["linear", "vercel", "nothing", "planetscale"],
   specimenUniverse: hairlineGridSpecimenUniverse,
   Showcase: HairlineGridShowcase,
   Thumbnail: HairlineGridThumbnail

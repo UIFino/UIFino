@@ -32,6 +32,10 @@ export const hairlineGridSpecimenUniverse: StyleSpecimenUniverse = {
   secondaryCta: { zh: "导出观测表", en: "Export RINEX" },
   dangerCta: { zh: "重置零点", en: "Reset Zero" },
   searchPlaceholder: { zh: "检索测站桩号、检定证书或历史闭合环…", en: "Search benchmark stations, certs, or loops…" },
+  textareaPlaceholder: {
+    zh: "记录隧道桩号区间、花岗岩基床工况或现场温压梯度备注…",
+    en: "Log tunnel station range, bedrock conditions, or thermal gradient notes…"
+  },
   inputLabel: { zh: "强制归心基准桩号", en: "Forced-Centering Station ID" },
   inputDefaultValue: "BSL-01-Z04",
   inputValidText: { zh: "基准桩坐标已就绪", en: "Station locked" },

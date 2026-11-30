@@ -37,7 +37,7 @@ export function NeoBrutalismThumbnail({
             borderRadius: `${p.badgeRadiusPx}px`
           }}
         >
-          ¥1,699
+          {isZh ? "¥1,699" : "$239"}
         </span>
       </div>
 
@@ -90,7 +90,7 @@ export function NeoBrutalismThumbnail({
           className="relative overflow-hidden border-l-2"
           style={{
             borderColor: palette.border,
-            backgroundColor: "#FFD600"
+            backgroundColor: "#FDD50A"
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

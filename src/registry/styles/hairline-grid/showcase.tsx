@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Check, Copy, Crosshair, RefreshCw, Terminal } from "lucide-react";
 import type { ResolvedStylePlaygroundPhysics } from "@/core/styles";
 import {
@@ -34,6 +34,8 @@ export function HairlineGridShowcase({
   const [stationIdx, setStationIdx] = useState<number>(5);
   const [pulseSeq, setPulseSeq] = useState<number>(0);
   const [copiedCli, setCopiedCli] = useState<boolean>(false);
+  const [trialBooked, setTrialBooked] = useState<boolean>(false);
+  const specSectionRef = useRef<HTMLElement | null>(null);
 
   const activeSite =
     FIELD_BASELINES.find((b) => b.code === siteCode) ?? FIELD_BASELINES[0]!;
@@ -88,7 +90,7 @@ export function HairlineGridShowcase({
 
   return (
     <div
-      className="flex min-h-full w-full flex-1 flex-col px-1.5 @3xl:px-4 @5xl:px-8"
+      className="flex min-h-full w-full shrink-0 flex-1 flex-col px-1.5 @3xl:px-4 @5xl:px-8"
       style={{ backgroundColor: palette.canvas, color: palette.ink }}
     >
       {/* Architectural Blueprint Wrapper with Flanking 45° Hatched Gutter Rails */}
@@ -158,18 +160,58 @@ export function HairlineGridShowcase({
                 className="hidden font-mono text-[10.5px] tabular-nums @xl:inline"
                 style={{ color: palette.muted }}
               >
-                λ 1550.12nm
+                {beamBand === "1550nm" ? "λ 1550.12nm" : "λ 532.08nm"}
               </span>
               <button
                 type="button"
+                onClick={() => setTrialBooked((v) => !v)}
                 className="inline-flex h-8 cursor-pointer items-center gap-1.5 px-3.5 text-[12px] font-medium transition-opacity hover:opacity-90"
                 style={primaryCtaStyle}
               >
-                <span>{isZh ? "预约样机实测" : "Book Field Trial"}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                {trialBooked ? (
+                  <>
+                    <Check className="h-3.5 w-3.5" />
+                    <span>{isZh ? "已预约排期 #ZRH-12" : "Slot #ZRH-12 Reserved"}</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{isZh ? "预约样机实测" : "Book Field Trial"}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </>
+                )}
               </button>
             </div>
           </header>
+
+          {trialBooked ? (
+            <div
+              className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-2 font-mono text-[11px] @3xl:px-8"
+              style={{
+                borderColor: palette.border,
+                backgroundColor: palette.elevated,
+                color: palette.ink
+              }}
+            >
+              <span className="flex items-center gap-2">
+                <span
+                  className="inline-block h-1.5 w-1.5"
+                  style={{ backgroundColor: p.signalBg }}
+                />
+                <span>
+                  {isZh
+                    ? `苏黎世光学实验室已预留 VNR-M4 工程样机（适配工点：${activeSite.code}）`
+                    : `Zurich Lab reserved VNR-M4 evaluation unit for baseline ${activeSite.code}`}
+                </span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setTrialBooked(false)}
+                className="cursor-pointer underline opacity-75 hover:opacity-100"
+              >
+                {isZh ? "收起回执" : "Dismiss"}
+              </button>
+            </div>
+          ) : null}
 
           {/* 02 · Monumental Asymmetric Optical Hardware Hero */}
           <section
@@ -248,7 +290,7 @@ export function HairlineGridShowcase({
                     </>
                   ) : (
                     <>
-                      <span className="block">Sub-micron coherent optics</span>
+                      <span className="block">Sub-micron laser optics</span>
                       <span className="block">for structural metrology.</span>
                       <span
                         className="mt-2 block text-[18px] leading-[1.36] font-normal @2xl:text-[20px] @4xl:text-[23px]"
@@ -264,6 +306,9 @@ export function HairlineGridShowcase({
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   <button
                     type="button"
+                    onClick={() =>
+                      specSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+                    }
                     className="inline-flex h-10 cursor-pointer items-center gap-2 px-4.5 text-[12.5px] font-medium transition-opacity hover:opacity-90"
                     style={primaryCtaStyle}
                   >
@@ -740,7 +785,7 @@ export function HairlineGridShowcase({
 
               {/* 4-Cell Digital Micrometer Readout Strip */}
               <div
-                className="grid grid-cols-2 gap-px border @2xl:grid-cols-4"
+                className="grid grid-cols-2 gap-px overflow-hidden border @2xl:grid-cols-4"
                 style={{
                   borderColor: palette.border,
                   backgroundColor: palette.border,
@@ -797,6 +842,7 @@ export function HairlineGridShowcase({
 
           {/* 06 · Optical Cavity Macro Cutaway + Linear-Style Dual-Tone Spec Sheet */}
           <section
+            ref={specSectionRef}
             className="grid grid-cols-1 gap-px border-b @3xl:grid-cols-[1.04fr_0.96fr]"
             style={{ backgroundColor: palette.border, borderColor: palette.border }}
           >
@@ -830,7 +876,7 @@ export function HairlineGridShowcase({
 
               {/* 4-Row Collapsed 1px Material Ledger */}
               <div
-                className="grid gap-px border"
+                className="grid gap-px overflow-hidden border"
                 style={{
                   borderColor: palette.border,
                   backgroundColor: palette.border,
@@ -905,7 +951,7 @@ export function HairlineGridShowcase({
               >
                 {/* Precision 1px Isometric Vector Schematic */}
                 <div
-                  className="border px-2 py-2"
+                  className="overflow-hidden border px-2 py-2"
                   style={{
                     borderColor: p.subtleBorder,
                     backgroundColor: palette.canvas,

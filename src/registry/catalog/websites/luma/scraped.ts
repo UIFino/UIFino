@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const lumaScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-02",
   containerMaxWidth: "1200px",
   pages: [
     {
@@ -15,98 +15,43 @@ export const lumaScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
-          layoutEn: "3-Zone Header",
-          noteZh: "实测高度 96px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 96px top navigation bar with brand mark, primary links, and CTA.",
-          bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 6.14
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 5.16
-            }
-          }
+          nameZh: "透明极简星标顶栏",
+          nameEn: "Transparent Minimal Topbar",
+          layoutZh: "左星标右签",
+          layoutEn: "Sparkle + Sign In",
+          noteZh: "实测高 58px，左置星标图标、右置 Discover Events 与浅灰圆角 Sign In 按钮。",
+          noteEn: "58px airy transparent header with left sparkle emblem and right Sign In pill.",
+          bounds: { desktop: { topPct: 0, heightPct: 1.9 }, mobile: { topPct: 0, heightPct: 1.93 } }
         },
         {
           index: "02",
-          nameZh: "核心首屏与视觉焦点",
-          nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
-          bounds: {
-            desktop: {
-              topPct: 6.14,
-              heightPct: 23.32
-            },
-            mobile: {
-              topPct: 5.16,
-              heightPct: 23.64
-            }
-          }
+          nameZh: "环形方图海报簇与洋红渐变大标",
+          nameEn: "Floating Poster Field & Gradient Hero",
+          layoutZh: "方图绕大标",
+          layoutEn: "Posters + Gradient",
+          noteZh: "纯粹留白四周散落 1:1 圆角活动海报卡，居中 80px 标题末尾施以洋红至暖琥珀渐变，配多层阴影 #151515 胶囊主钮。",
+          noteEn: "Square event posters framing an 80px gradient-accented headline and multi-shadow obsidian pill CTA.",
+          bounds: { desktop: { topPct: 1.9, heightPct: 37.1 }, mobile: { topPct: 1.93, heightPct: 34.07 } }
         },
         {
           index: "03",
-          nameZh: "核心能力展示与交互卡片",
-          nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
-          bounds: {
-            desktop: {
-              topPct: 29.46,
-              heightPct: 27.21
-            },
-            mobile: {
-              topPct: 28.8,
-              heightPct: 27.57
-            }
-          }
+          nameZh: "东京热门活动、大事件排期与社区分类网格",
+          nameEn: "Popular Events, Major Summits & Category Grid",
+          layoutZh: "海报网格墙",
+          layoutEn: "Poster + Category",
+          noteZh: "6 列 1:1 活动卡片配紧凑两行标题，衔接 Upcoming Major Events、全球社区卡片与 12 类兴趣分类网格。",
+          noteEn: "6-column city events grid above summit cards, global community cards, and 12-tile category explorer.",
+          bounds: { desktop: { topPct: 39.0, heightPct: 45.0 }, mobile: { topPct: 36.0, heightPct: 48.0 } }
         },
         {
           index: "04",
-          nameZh: "深度架构、生态集成与客户验证",
-          nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
-          bounds: {
-            desktop: {
-              topPct: 56.67,
-              heightPct: 23.32
-            },
-            mobile: {
-              topPct: 56.37,
-              heightPct: 23.64
-            }
-          }
-        },
-        {
-          index: "05",
-          nameZh: "底部转化收口与多列目录页脚",
-          nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
-          bounds: {
-            desktop: {
-              topPct: 79.99,
-              heightPct: 20.01
-            },
-            mobile: {
-              topPct: 80.01,
-              heightPct: 19.99
-            }
-          }
+          nameZh: "渐彩结尾号召与细底脚",
+          nameEn: "Closing Gradient Prompt & Minimal Footer",
+          layoutZh: "尾号召底栏",
+          layoutEn: "Closing + Footer",
+          noteZh: "在星点纹理淡底上放双线渐彩结尾号召，最下方单行收束页面与社媒链接。",
+          noteEn: "Concludes with a warm gradient closing headline above a lightweight dotted footer.",
+          bounds: { desktop: { topPct: 84.0, heightPct: 16.0 }, mobile: { topPct: 84.0, heightPct: 16.0 } }
         }
       ]
     },
@@ -121,196 +66,115 @@ export const lumaScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 96px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 96px global header consistent across subpages.",
-          bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 5.24
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.47
-            }
-          }
+          nameZh: "透明极简顶栏",
+          nameEn: "Minimal Transparent Navbar",
+          layoutZh: "复用顶栏条",
+          layoutEn: "Shared Global Nav",
+          noteZh: "实测高 52px，延续全站左侧星标与右侧登录。",
+          noteEn: "52px minimal navbar with timezone indicator and Sign In pill.",
+          bounds: { desktop: { topPct: 0, heightPct: 2.34 }, mobile: { topPct: 0, heightPct: 1.58 } }
         },
         {
           index: "02",
-          nameZh: "定价方案主体内容区",
-          nameEn: "Pricing Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /pricing 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
-          bounds: {
-            desktop: {
-              topPct: 5.24,
-              heightPct: 74.76
-            },
-            mobile: {
-              topPct: 3.47,
-              heightPct: 77.03
-            }
-          }
+          nameZh: "Free / Luma Plus 双列比价、加购表与企业框",
+          nameEn: "Free vs. Luma Plus Cards, Add-Ons & Enterprise",
+          layoutZh: "双卡加加购",
+          layoutEn: "2-Tier + Add-Ons",
+          noteZh: "居中月付/年付切换下并列纯白卡片对比永久免费与 $59/月洋红按钮方案，下方陈列按量群发价目表。",
+          noteEn: "Monthly/Annual pill toggle above obsidian-button Free and vivid-pink $59 Luma Plus cards and add-on table.",
+          bounds: { desktop: { topPct: 2.34, heightPct: 88.66 }, mobile: { topPct: 1.58, heightPct: 90.42 } }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
-          bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
-          }
+          nameZh: "轻量单行页脚",
+          nameEn: "Minimal Closing Footer",
+          layoutZh: "轻量细底脚",
+          layoutEn: "Clean Footer",
+          noteZh: "延续极简版权条款与 App 入口链接。",
+          noteEn: "Lightweight single-strip footer matching home route.",
+          bounds: { desktop: { topPct: 91.0, heightPct: 9.0 }, mobile: { topPct: 92.0, heightPct: 8.0 } }
         }
       ]
     },
     {
       id: "changelog",
-      titleZh: "更新动态",
-      titleEn: "Changelog",
-      path: "/signin",
-      url: "https://luma.com/signin",
+      titleZh: "移动应用",
+      titleEn: "Mobile App",
+      path: "/app",
+      url: "https://luma.com/app",
       desktopImg: "/catalog/luma/pages/changelog-desktop.jpg",
       mobileImg: "/catalog/luma/pages/changelog-mobile.jpg",
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 96px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 96px global header consistent across subpages.",
-          bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 12.8
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 8.21
-            }
-          }
+          nameZh: "透明极简顶栏",
+          nameEn: "Minimal Transparent Navbar",
+          layoutZh: "复用顶栏条",
+          layoutEn: "Shared Global Nav",
+          noteZh: "实测高 52px，保留简洁全局切换入口。",
+          noteEn: "52px lightweight transparent top header.",
+          bounds: { desktop: { topPct: 0, heightPct: 4.95 }, mobile: { topPct: 0, heightPct: 5.42 } }
         },
         {
           index: "02",
-          nameZh: "更新动态主体内容区",
-          nameEn: "Changelog Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /signin 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /signin.",
-          bounds: {
-            desktop: {
-              topPct: 12.8,
-              heightPct: 67.2
-            },
-            mobile: {
-              topPct: 8.21,
-              heightPct: 71.79
-            }
-          }
+          nameZh: "App Store / Google Play 贴纸与居中小卡二维码",
+          nameEn: "Sticker Badges & Centered QR Download Stage",
+          layoutZh: "贴纸二维码",
+          layoutEn: "QR Download Card",
+          noteZh: "四周环绕趣味 3D 贴纸，正中展示高对比方块二维码卡片引导扫码安装。",
+          noteEn: "Playful floating app badges flanking a clean centered download QR card.",
+          bounds: { desktop: { topPct: 4.95, heightPct: 85.05 }, mobile: { topPct: 5.42, heightPct: 84.58 } }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
-          bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
-          }
+          nameZh: "页尾基础留白区",
+          nameEn: "Minimal Breathing Band",
+          layoutZh: "极简收束区",
+          layoutEn: "Clean Finish",
+          noteZh: "围绕二维码居中收尾。",
+          noteEn: "Balanced minimalist whitespace framing the QR stage.",
+          bounds: { desktop: { topPct: 90.0, heightPct: 10.0 }, mobile: { topPct: 90.0, heightPct: 10.0 } }
         }
       ]
     },
     {
       id: "docs",
-      titleZh: "产品特性",
-      titleEn: "Product",
-      path: "/jlnifjub",
-      url: "https://luma.com/jlnifjub",
+      titleZh: "发现活动",
+      titleEn: "Discover",
+      path: "/discover",
+      url: "https://luma.com/discover",
       desktopImg: "/catalog/luma/pages/docs-desktop.jpg",
       mobileImg: "/catalog/luma/pages/docs-mobile.jpg",
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 96px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 96px global header consistent across subpages.",
-          bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 5.75
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.47
-            }
-          }
+          nameZh: "透明极简顶栏",
+          nameEn: "Minimal Transparent Navbar",
+          layoutZh: "复用顶栏条",
+          layoutEn: "Shared Global Nav",
+          noteZh: "实测高 53px，顶栏保持极简通透。",
+          noteEn: "53px minimal header consistent across routes.",
+          bounds: { desktop: { topPct: 0, heightPct: 2.46 }, mobile: { topPct: 0, heightPct: 2.45 } }
         },
         {
           index: "02",
-          nameZh: "产品特性主体内容区",
-          nameEn: "Product Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /jlnifjub 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /jlnifjub.",
-          bounds: {
-            desktop: {
-              topPct: 5.75,
-              heightPct: 74.25
-            },
-            mobile: {
-              topPct: 3.47,
-              heightPct: 77.03
-            }
-          }
+          nameZh: "精选活动双列、12 类标签与洲际城市徽章索引",
+          nameEn: "Featured Events, Categories & Global City Grid",
+          layoutZh: "三层分类索引",
+          layoutEn: "Feed + Cities",
+          noteZh: "以微网格背景承接 Featured Events、3 列分类卡、Featured Calendars Follow 卡与彩色圆形城市徽标墙。",
+          noteEn: "Combines local featured events, 3-col category cards, followable calendars, and colorful circular city badges.",
+          bounds: { desktop: { topPct: 2.46, heightPct: 89.54 }, mobile: { topPct: 2.45, heightPct: 89.55 } }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
-          bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
-          }
+          nameZh: "轻量单行页脚",
+          nameEn: "Minimal Closing Footer",
+          layoutZh: "轻量细底脚",
+          layoutEn: "Clean Footer",
+          noteZh: "收束 Discover 探索动线。",
+          noteEn: "Concludes with a lightweight global footer strip.",
+          bounds: { desktop: { topPct: 92.0, heightPct: 8.0 }, mobile: { topPct: 92.0, heightPct: 8.0 } }
         }
       ]
     }
@@ -320,67 +184,67 @@ export const lumaScrapedData: CatalogScrapedData = {
       id: "luma-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 96px (y: 0px)",
+      bbox: "1440 × 58px (y: 0px)",
       img: "/catalog/luma/sections/01-header.jpg",
-      nameZh: "通栏顶栏导航",
-      nameEn: "Top Navigation Header",
-      noteZh: "实测高度 58px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 58px top bar organizing logo mark, navigation links, and primary CTA."
+      nameZh: "58px 全透明轻盈顶栏与浅灰登录胶囊",
+      nameEn: "58px Airy Transparent Header & Sign In Pill",
+      noteZh: "绝不塞入厚重导航条，仅以左侧四角星标与右侧极简浅灰胶囊建立轻快感。",
+      noteEn: "58px breathable header featuring just the four-point sparkle emblem and muted Sign In pill."
     },
     {
       id: "luma-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 58px)",
+      bbox: "1440 × 840px (y: 58px)",
       img: "/catalog/luma/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "环形悬浮海报场、渐彩 start here 与黑丸阴影按钮",
+      nameEn: "Floating Poster Halo, Gradient Title & Pill CTA",
+      noteZh: "85% 通透留白托举四周 1:1 彩色海报方卡与洋红渐变标题，黑胶囊按钮下垫柔和多层弥散阴影。",
+      noteEn: "Square poster halo surrounding crisp gradient typography and a multi-shadow obsidian CTA."
     },
     {
       id: "luma-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 815px)",
+      bbox: "1440 × 840px (y: 890px)",
       img: "/catalog/luma/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "6 列热门活动方卡与 Major Events 横卡条",
+      nameEn: "6-Column City Events & Major Summits Strip",
+      noteZh: "1:1 圆角活动海报搭配两行紧凑标题与浅灰时间戳，呈现极高扫视舒适度。",
+      noteEn: "Clean 6-column square poster grid with 2-line titles above horizontal summit badges."
     },
     {
       id: "luma-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 1629px)",
+      bbox: "1440 × 840px (y: 1600px)",
       img: "/catalog/luma/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "全球社区卡片阵与 4×3 兴趣分类瓷砖",
+      nameEn: "Global Communities & 4×3 Category Explorer",
+      noteZh: "用极轻 1px #EBEBEB 细边框圆角白卡展示社区描述及双色线条图标分类。",
+      noteEn: "Hairline-bordered 14px community cards above a 4x3 icon-led category grid."
     },
     {
       id: "luma-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 840px (/pricing y: 80px)",
+      bbox: "1440 × 840px (/pricing y: 70px)",
       img: "/catalog/luma/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "Free 与 $59 洋红 Luma Plus 双列定价卡",
+      nameEn: "Free vs. Vivid-Pink $59 Luma Plus Tiers",
+      noteZh: "纯粹白卡搭配柔和弥散投影，分别使用炭黑按钮与高饱和洋红主按钮区分免费与升级方案。",
+      noteEn: "Dual rounded pricing cards contrasting obsidian Get Started with vivid pink Get Luma Plus."
     },
     {
       id: "luma-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 186px (y: 2723px)",
+      bbox: "1440 × 206px (y: 2853px)",
       img: "/catalog/luma/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "Your next unforgettable memory 收尾渐变与精简页脚",
+      nameEn: "Warm Gradient Closing Prompt & Minimal Footer",
+      noteZh: "用星点纹理衬托渐彩大标，底部单行整齐陈列 Discover/Pricing/App/Help。",
+      noteEn: "Warm dotted closing prompt above a tidy single-row global sitemap footer."
     }
   ],
   measuredColors: [

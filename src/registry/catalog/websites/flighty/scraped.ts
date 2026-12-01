@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const flightyScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-02",
   containerMaxWidth: "1200px",
   pages: [
     {
@@ -15,97 +15,217 @@ export const flightyScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
-          layoutEn: "3-Zone Header",
-          noteZh: "实测高度 64px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 64px top navigation bar with brand mark, primary links, and CTA.",
+          nameZh: "深蓝横幅与极简白底顶栏",
+          nameEn: "Cobalt Alert Strip & Minimal Header",
+          layoutZh: "通知条加顶栏",
+          layoutEn: "Banner + Clean Nav",
+          noteZh: "实测总高 106px，顶部高亮 #032AFF 实时机场通告条，下方纯白导航配小飞机徽标、五项居中链接与右置 Get the app。",
+          noteEn: "106px combined top band pairing the #032AFF Flighty Airports ribbon with a crisp white 5-link navbar.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 7.58
-            }
+            desktop: { topPct: 0, heightPct: 0.77 },
+            mobile: { topPct: 0, heightPct: 0.63 }
           }
         },
         {
           index: "02",
-          nameZh: "核心首屏与视觉焦点",
-          nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
+          nameZh: "65px 标题、手持真机与环形通知流",
+          nameEn: "65px Bold Hero, iPhone & Floating Alerts",
+          layoutZh: "真机加浮卡",
+          layoutEn: "iPhone + Alerts",
+          noteZh: "纯白舞台居中 65px 紧字距粗体标题与苹果设计奖徽章，真机画面四周错落环绕透明轻阴影航班提醒浮卡与底部黑底分栏药丸。",
+          noteEn: "Centered 65px tight-tracked headline and Apple Design Award seals framing a live Flighty iPhone ringed by translucent flight alerts.",
           bounds: {
-            desktop: {
-              topPct: 2,
-              heightPct: 25.62
-            },
-            mobile: {
-              topPct: 7.58,
-              heightPct: 22.87
-            }
+            desktop: { topPct: 0.77, heightPct: 7.73 },
+            mobile: { topPct: 0.63, heightPct: 6.37 }
           }
         },
         {
           index: "03",
-          nameZh: "核心能力展示与交互卡片",
-          nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
+          nameZh: "8 家媒体墙与深空雷达延误预测矩阵",
+          nameEn: "Media Logo Wall & Midnight Delay Telemetry",
+          layoutZh: "暗夜网格卡",
+          layoutEn: "Dark Bento Grid",
+          noteZh: "画面沉入 #05010D 深空夜幕，以 2×4 暗框媒体背书衔接 25 小时预测、控制塔实况、灵动岛等高对比航电圆角卡。",
+          noteEn: "Transitions into #05010D cockpit black featuring 8 monochrome media tiles above delay radar, control tower, and Live Activities cards.",
           bounds: {
-            desktop: {
-              topPct: 27.62,
-              heightPct: 29.89
-            },
-            mobile: {
-              topPct: 30.45,
-              heightPct: 26.68
-            }
+            desktop: { topPct: 8.5, heightPct: 33.5 },
+            mobile: { topPct: 7.0, heightPct: 34.0 }
           }
         },
         {
           index: "04",
-          nameZh: "深度架构、生态集成与客户验证",
-          nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
+          nameZh: "亲友共享、Passport 护照与机场大屏矩阵",
+          nameEn: "Flighty Friends, Passport & Airports Showcase",
+          layoutZh: "白底矩阵卡",
+          layoutEn: "3-Stage Bento",
+          noteZh: "重返明净白灰底展开亲友同步、个人年度航线统计护照与 32 HRS 翻牌延误计时器，以及全球机场实时延误榜。",
+          noteEn: "Clean off-white showcase highlighting Flighty Friends sharing, purple Passport globe, 32-hour split-flap clock, and live airport delays.",
           bounds: {
-            desktop: {
-              topPct: 57.51,
-              heightPct: 25.62
-            },
-            mobile: {
-              topPct: 57.13,
-              heightPct: 22.87
-            }
+            desktop: { topPct: 42.0, heightPct: 48.0 },
+            mobile: { topPct: 41.0, heightPct: 49.0 }
           }
         },
         {
           index: "05",
-          nameZh: "底部转化收口与多列目录页脚",
-          nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
+          nameZh: "苹果全生态设备合集与纯白四列页脚",
+          nameEn: "Apple Ecosystem Lineup & 4-Column Footer",
+          layoutZh: "全设备页脚",
+          layoutEn: "Lineup + Footer",
+          noteZh: "底部一字排开 Vision Pro / iPhone / Watch / MacBook / iPad 全平台真机合影，下接简洁四列站点目录与三城地理徽标。",
+          noteEn: "Full-width Apple hardware lineup (Vision Pro to iPad) above a clean 4-column footer with Austin, Barcelona, and Oslo badges.",
           bounds: {
-            desktop: {
-              topPct: 83.13,
-              heightPct: 16.87
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 90.0, heightPct: 10.0 },
+            mobile: { topPct: 90.0, heightPct: 10.0 }
+          }
+        }
+      ]
+    },
+    {
+      id: "pricing",
+      titleZh: "定价方案",
+      titleEn: "Pricing",
+      path: "/pricing",
+      url: "https://flighty.com/pricing",
+      desktopImg: "/catalog/flighty/pages/pricing-desktop.jpg",
+      mobileImg: "/catalog/flighty/pages/pricing-mobile.jpg",
+      anatomy: [
+        {
+          index: "01",
+          nameZh: "通告窄条与暗夜导航顶栏",
+          nameEn: "Alert Strip & Midnight Nav Header",
+          layoutZh: "通知条加顶栏",
+          layoutEn: "Banner + Clean Nav",
+          noteZh: "实测总高 106px，#032AFF 蓝色公告条下方承接深黑透明导航。",
+          noteEn: "106px top band pairing the #032AFF live alert strip with the dark navigation bar.",
+          bounds: {
+            desktop: { topPct: 0, heightPct: 2.59 },
+            mobile: { topPct: 0, heightPct: 2.1 }
+          }
+        },
+        {
+          index: "02",
+          nameZh: "Flighty Pro 主推卡、30 项对比表与礼品卡",
+          nameEn: "Flighty Pro Card, Feature Matrix & Gift Cards",
+          layoutZh: "紫卡加权益表",
+          layoutEn: "Pro Card + Matrix",
+          noteZh: "深空夜幕舞台展示 $4.99/月渐变紫票面卡（Annual / Weekly / Lifetime / Family 切换）及三十余项 Free 与 Pro 逐条对照矩阵。",
+          noteEn: "Dark cockpit stage spotlighting the $4.99/mo violet ticket card above an exhaustive 30-row Free vs. Pro feature matrix.",
+          bounds: {
+            desktop: { topPct: 2.59, heightPct: 81.41 },
+            mobile: { topPct: 2.1, heightPct: 82.9 }
+          }
+        },
+        {
+          index: "03",
+          nameZh: "FAQ 折叠问答与暗夜四列页脚",
+          nameEn: "FAQ Accordion & Midnight Sitemap Footer",
+          layoutZh: "问答加页脚",
+          layoutEn: "FAQ + Footer",
+          noteZh: "手风琴常见问题衔接深黑四列目录与品牌收尾。",
+          noteEn: "Collapsible FAQ cards closing cleanly with the dark 4-column footer.",
+          bounds: {
+            desktop: { topPct: 84.0, heightPct: 16.0 },
+            mobile: { topPct: 85.0, heightPct: 15.0 }
+          }
+        }
+      ]
+    },
+    {
+      id: "changelog",
+      titleZh: "飞行护照",
+      titleEn: "Passport",
+      path: "/passport",
+      url: "https://flighty.com/passport",
+      desktopImg: "/catalog/flighty/pages/changelog-desktop.jpg",
+      mobileImg: "/catalog/flighty/pages/changelog-mobile.jpg",
+      anatomy: [
+        {
+          index: "01",
+          nameZh: "通告窄条与暗夜导航顶栏",
+          nameEn: "Alert Strip & Midnight Nav Header",
+          layoutZh: "通知条加顶栏",
+          layoutEn: "Banner + Clean Nav",
+          noteZh: "实测总高 106px，保持全站统一导航节奏。",
+          noteEn: "106px header preserving navigation continuity.",
+          bounds: {
+            desktop: { topPct: 0, heightPct: 4.5 },
+            mobile: { topPct: 0, heightPct: 3.9 }
+          }
+        },
+        {
+          index: "02",
+          nameZh: "紫色矩阵护照主图与三大航旅洞察卡",
+          nameEn: "Matrix Passport Stage & 3 Insight Cards",
+          layoutZh: "护照加三卡",
+          layoutEn: "Hero + 3-Col Cards",
+          noteZh: "机场字符点阵紫光背景衬托实体感 Flighty Passport 真机画面，下方三列并排年度地图、延迟翻牌钟与高频执飞机型卡。",
+          noteEn: "Split-flap dot matrix violet backdrop behind the Passport iPhone above 3 vertical insight cards (Passport, 32 HRS Delay, B737-800).",
+          bounds: {
+            desktop: { topPct: 4.5, heightPct: 75.5 },
+            mobile: { topPct: 3.9, heightPct: 78.1 }
+          }
+        },
+        {
+          index: "03",
+          nameZh: "暗夜四列站点目录页脚",
+          nameEn: "Midnight 4-Column Sitemap Footer",
+          layoutZh: "暗夜四列脚",
+          layoutEn: "Dark 4-Col Footer",
+          noteZh: "深空底收束全页并保留城市图标署名。",
+          noteEn: "Concludes with the dark 4-column footer and city badges.",
+          bounds: {
+            desktop: { topPct: 80.0, heightPct: 20.0 },
+            mobile: { topPct: 82.0, heightPct: 18.0 }
+          }
+        }
+      ]
+    },
+    {
+      id: "docs",
+      titleZh: "实时机场",
+      titleEn: "Airports",
+      path: "/airports",
+      url: "https://flighty.com/airports",
+      desktopImg: "/catalog/flighty/pages/docs-desktop.jpg",
+      mobileImg: "/catalog/flighty/pages/docs-mobile.jpg",
+      anatomy: [
+        {
+          index: "01",
+          nameZh: "搜索 Ctrl+K 与 TV Mode 专用顶栏",
+          nameEn: "Airport Search & TV Mode Utility Header",
+          layoutZh: "左标中搜钮",
+          layoutEn: "Logo + Search + TV",
+          noteZh: "实测高 64px，悬浮半透明胶囊顶栏居中嵌入机场 Ctrl+K 搜索框与深灰 TV Mode 大屏切换钮。",
+          noteEn: "64px utility bar integrating centered Ctrl+K airport search and dark TV Mode toggle.",
+          bounds: {
+            desktop: { topPct: 0, heightPct: 1.93 },
+            mobile: { topPct: 0, heightPct: 1.94 }
+          }
+        },
+        {
+          index: "02",
+          nameZh: "全球延误状态点位地图与北美实时排行表",
+          nameEn: "Live Delay Map & Ranked Airport Table",
+          layoutZh: "地图加排表",
+          layoutEn: "Map + Delay Table",
+          noteZh: "上方呈现实景浅黄绿点位航图，下方以高密度纯白细线表格实时列出主要机场延误分钟数、取消率与气象预警。",
+          noteEn: "Top live airport status map flowing into a structured hairline delay & ground-stop table ranked by disruption severity.",
+          bounds: {
+            desktop: { topPct: 1.93, heightPct: 95.07 },
+            mobile: { topPct: 1.94, heightPct: 95.06 }
+          }
+        },
+        {
+          index: "03",
+          nameZh: "免责声明与极简法律底栏",
+          nameEn: "Data Disclaimer & Minimal Legal Footer",
+          layoutZh: "声明极简脚",
+          layoutEn: "Notice + Legal",
+          noteZh: "底部轻量展示机场数据时效说明与 Terms / Privacy 链接。",
+          noteEn: "Lightweight closing disclaimer bar with Terms and Privacy links.",
+          bounds: {
+            desktop: { topPct: 97.0, heightPct: 3.0 },
+            mobile: { topPct: 97.0, heightPct: 3.0 }
           }
         }
       ]
@@ -116,67 +236,67 @@ export const flightyScrapedData: CatalogScrapedData = {
       id: "flighty-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 64px (y: 0px)",
+      bbox: "1440 × 106px (y: 0px)",
       img: "/catalog/flighty/sections/01-header.jpg",
-      nameZh: "通栏顶栏导航",
-      nameEn: "Top Navigation Header",
-      noteZh: "实测高度 64px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 64px top bar organizing logo mark, navigation links, and primary CTA."
+      nameZh: "深蓝新特性条与极简纯白导航",
+      nameEn: "Cobalt Alert Ribbon & Pure White Navbar",
+      noteZh: "106px 组合顶栏采用高饱和 #032AFF 机场实况引流条配极简纯白五项链接与右置 Get the app 入口。",
+      noteEn: "106px top band pairing the vivid #032AFF alert ribbon with crisp white navigation links."
     },
     {
       id: "flighty-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 800px (y: 64px)",
+      bbox: "1440 × 840px (y: 106px)",
       img: "/catalog/flighty/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "65px 粗体标题、获奖徽章与手持真机浮卡",
+      nameEn: "65px Headline, Award Seals & Hand-Held iPhone",
+      noteZh: "纯白舞台中央单手持握显示北美实时航线的 iPhone，左右环绕高真实度登机口/延误推送浮卡与黑底切换药丸。",
+      noteEn: "Hand-held Flighty iPhone centered under a 65px tight-tracked headline flanked by translucent alert notifications."
     },
     {
       id: "flighty-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 720px (y: 896px)",
+      bbox: "1440 × 840px (y: 1180px)",
       img: "/catalog/flighty/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "深空夜幕媒体墙与暗黑导航标题过渡",
+      nameEn: "Cockpit Midnight Press Wall & Feature Lead",
+      noteZh: "沉浸式切入 #05010D 深空夜幕，以 2×4 单色高质感矩形卡片陈列 CNBC、CNN、WSJ、TechCrunch 等八家报道背书。",
+      noteEn: "Dramatic #05010D midnight band presenting 8 monochrome press tiles above the dark telemetry showcase."
     },
     {
       id: "flighty-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 720px (y: 1664px)",
+      bbox: "1440 × 840px (y: 2120px)",
       img: "/catalog/flighty/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "深色延迟雷达双卡：25 小时先知与控制塔预警",
+      nameEn: "Dark Telemetry Cards: Early Prediction & Control Tower",
+      noteZh: "高对比深空圆角卡展示飞机前序航段追踪与塔台天气延误预警图景，红绿琥珀航空语义色一眼分辨。",
+      noteEn: "High-contrast bento cards illustrating incoming-plane tracking and control-tower disruption alerts."
     },
     {
       id: "flighty-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 720px (/home y: 2176px)",
+      bbox: "1440 × 840px (/pricing y: 106px)",
       img: "/catalog/flighty/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "Flighty Pro 票面渐变计费卡与 30 项对比矩阵",
+      nameEn: "Flighty Pro Violet Ticket & Feature Matrix",
+      noteZh: "紫色光效 $4.99/月撕口票面卡内置 Annual/Weekly/Lifetime/Family 周期签，下方紧接清晰钩叉权益表。",
+      noteEn: "Perforated violet ticket pricing card with billing cycle pills above a structured Free vs. Pro table."
     },
     {
       id: "flighty-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 540px (y: 2660px)",
+      bbox: "1440 × 620px (y: 13238px)",
       img: "/catalog/flighty/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "苹果全设备真机陈列与四列纯白页脚",
+      nameEn: "Apple Lineup & Crisp 4-Column White Footer",
+      noteZh: "Vision Pro 至 iPad 横向排阵收束全站设备兼容力，底部纯白四列目录配三座研发城市彩色图标章。",
+      noteEn: "Vision Pro to iPad hardware showcase flowing into a clean 4-column white sitemap footer."
     }
   ],
   measuredColors: [

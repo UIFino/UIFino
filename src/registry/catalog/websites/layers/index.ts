@@ -9,7 +9,7 @@ export const layersSpec: CatalogBrandSpec = {
   kind: "website",
   defaultTheme: "light",
   coverImg: "/catalog/layers/cover.jpg",
-  logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 6.5 12 3l7 3.5v4.2L12 14.2 5 10.7V6.5Z\" fill=\"#030712\"/><path d=\"M5 13.3 12 16.8l7-3.5v4.2L12 21l-7-3.5v-4.2Z\" fill=\"#030712\" fill-opacity=\"0.55\"/></svg>",
+  logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 6.5 12 3l7 3.5v4.2L12 14.2 5 10.7V6.5Z\" fill=\"currentColor\"/><path d=\"M5 13.3 12 16.8l7-3.5v4.2L12 21l-7-3.5v-4.2Z\" fill=\"currentColor\" fill-opacity=\"0.55\"/></svg>",
   platformLabel: "Designer Portfolio & Shot Community",
   category: "Content & Community",
   tags: [
@@ -20,38 +20,42 @@ export const layersSpec: CatalogBrandSpec = {
     "Shots"
   ],
   shortTagsZh: [
-    "纯净白底作品瀑布流",
-    "左侧纤细固定导航轨",
-    "顶部灰底分类标签条",
-    "极简炭黑单主钮"
+    "纯白瀑布流",
+    "左侧导航轨",
+    "柔灰筛选项",
+    "炭黑极简钮"
   ],
   shortTagsEn: [
-    "Pure White Shot Wall",
-    "Slim Left Nav Rail",
-    "Soft Tag Filter Strip",
-    "Monochrome Obsidian CTA"
+    "Pure Shot Wall",
+    "Slim Left Rail",
+    "Soft Filter Strip",
+    "Monochrome CTA"
   ],
   goodForZh: [
-    "UI/UX 设计师作品集社区与灵感聚合平台",
-    "高密度视觉素材、模板与案例展示流",
-    "需要将 UI 边框退隐让作品本身发声的内容产品"
+    "设计作品集",
+    "灵感信息流",
+    "模板市场",
+    "创意社区"
   ],
   goodForEn: [
-    "Design portfolio communities and visual inspiration feeds",
-    "High-density template, UI shot, and showcase directories",
-    "Content platforms where chrome disappears behind user visuals"
+    "Design Portfolios",
+    "Inspiration Feeds",
+    "Asset Markets",
+    "Shot Communities"
   ],
   notForZh: [
-    "长文叙事品牌官网或营销着陆页",
-    "重色彩情绪表达的娱乐与游戏网站"
+    "营销长页",
+    "重彩游戏",
+    "长文杂志"
   ],
   notForEn: [
-    "Long-form storytelling marketing landing pages",
-    "Color-saturated gaming or entertainment portals"
+    "Storytelling LPs",
+    "Neon Gaming",
+    "Long Journals"
   ],
   summaryZh: "Layers 官网采用 79.2% 纯白画布 (#FFFFFF) 与极简左侧固定导航栏，顶部横置 #F3F4F6 软圆角分类筛选条，主体以三列无边框高密设计作品卡片瀑布流配右侧极简岗位卡片构成，全站仅用纯黑 (#030712) 与中性灰阶让设计师作品成为唯一主角。",
   summaryEn: "Layers pairs a 79.2% pure white canvas (#FFFFFF) with a slim fixed left navigation rail, a horizontal #F3F4F6 category tag strip, and a crisp 3-column design-shot masonry grid plus compact job cards—using strictly monochrome #030712 chrome so creator shots carry 100% of the visual color.",
-  openFontAlt: "Inter",
+  openFontAlt: "Inter + JetBrains Mono",
   fonts: {
     display: "Inter",
     body: "Inter",
@@ -103,12 +107,14 @@ export const layersSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "Do not introduce colorful brand gradients or accent ribbons in the sidebar—neutral chrome is essential for design critique.",
     "Avoid large padded card footers with 5+ social icons under every thumbnail.",
-    "Do not center-align a giant hero banner above the feed; surface real design shots immediately at y=0."
+    "Do not center-align a giant hero banner above the feed; surface real design shots immediately at y=0.",
+    "NEVER break the 3-column shot density with wide unaligned full-bleed promotional interruptions."
   ],
   antiAiRulesZh: [
     "禁止在侧边栏或顶部加入彩色品牌渐变条，以免干扰作品图本身的色彩判断。",
     "不要在每张作品缩略图下方堆砌点赞、收藏、浏览量等冗长底栏，保持极简纯图展示。",
-    "避免在社区信息流上方强插巨型营销 Hero，首屏 y=0 即刻进入真实作品浏览态。"
+    "避免在社区信息流上方强插巨型营销 Hero，首屏 y=0 即刻进入真实作品浏览态。",
+    "严禁在三列密集作品墙中横插宽幅营销横幅打断浏览节奏。"
   ],
   scraped: layersScrapedData
 };

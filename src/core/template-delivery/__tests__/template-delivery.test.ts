@@ -1,13 +1,17 @@
 import { inflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { buildShadcnRegistryIndex, buildShadcnRegistryItem } from "@/core/ai-delivery";
+import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
 import { obsidianSaasKit } from "@/registry/templates/obsidian-saas-kit/meta";
 import { parchmentAgentDesk } from "@/registry/templates/parchment-agent-desk/meta";
 import { tieredPricingPage } from "@/registry/templates/tiered-pricing-page/meta";
 import {
+  buildScopedTemplateSkinCss,
   formatTemplateDirectoryTree,
   getDefaultSourceFilePath,
-  getTemplateFiles
+  getTemplateFiles,
+  resolveTemplateSkin,
+  resolveTemplateSkinOptions
 } from "..";
 import { buildTemplateZipArchive } from "../zip";
 
@@ -47,7 +51,8 @@ describe("template-delivery core engine", () => {
     expect(Object.keys(files).length).toBeGreaterThanOrEqual(15);
     expect(files["DESIGN.md"]).toBeTruthy();
     expect(files["package.json"]).toContain('"next"');
-    expect(files["src/styles/tokens.css"]).toContain("--obs-canvas");
+    expect(files["src/styles/tokens.css"]).toContain("--tpl-canvas");
+    expect(files["src/styles/tokens.css"]).toContain('[data-tpl-mode="dark"]');
     expect(files["src/components/shell.tsx"]).toContain("ObsidianShell");
     expect(files["src/app/page.tsx"]).toContain("ObsidianHomeView");
     expect(files["src/app/pricing/page.tsx"]).toContain("ObsidianPricingView");
@@ -114,5 +119,31 @@ describe("template-delivery core engine", () => {
     const index = buildShadcnRegistryIndex();
     const indexEntry = index.items.find((entry) => entry.name === "tpl-obsidian-saas-kit");
     expect(indexEntry?.files.length).toBeGreaterThanOrEqual(15);
+  });
+
+  it("resolves compatible skins and rewrites tokens.css + DESIGN.md consistently across files and registry", () => {
+    const options = resolveTemplateSkinOptions(obsidianSaasKit, ALL_WORKBENCH_SKINS);
+    expect(options.length).toBeGreaterThanOrEqual(2);
+    expect(options[0]?.isDefault).toBe(true);
+
+    const altSkin = resolveTemplateSkin(obsidianSaasKit, ALL_WORKBENCH_SKINS, "clean-saas");
+    expect(altSkin.id).toBe("clean-saas");
+    expect(altSkin.isDefault).toBe(false);
+
+    const adaptedFiles = getTemplateFiles(obsidianSaasKit, altSkin);
+    expect(adaptedFiles["src/styles/tokens.css"]).toContain(altSkin.dark.accent);
+    expect(adaptedFiles["src/styles/tokens.css"]).toContain("--tpl-canvas");
+    expect(adaptedFiles["DESIGN.md"]).toContain("Active UIFino Skin Applied");
+    expect(adaptedFiles["DESIGN.md"]).toContain("clean-saas");
+
+    const scopedCss = buildScopedTemplateSkinCss("stage-1", altSkin, "light");
+    expect(scopedCss).toContain('[data-tpl-skin-scope="stage-1"]');
+    expect(scopedCss).toContain(altSkin.light.canvas);
+
+    const registryItem = buildShadcnRegistryItem("tpl-obsidian-saas-kit", {
+      skinId: "clean-saas"
+    });
+    const tokensFile = registryItem?.files.find((f) => f.target === "src/styles/tokens.css");
+    expect(tokensFile?.content).toContain(altSkin.dark.accent);
   });
 });

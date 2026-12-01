@@ -1,0 +1,41 @@
+/* Atelier Desk — Unified UIFino --tpl-* Semantic Design Tokens (Light Default) */
+:root,
+[data-theme="light"],
+[data-tpl-mode="light"] {
+  --tpl-canvas: #faf9f5;
+  --tpl-surface: #ffffff;
+  --tpl-elevated: #f3f0e8;
+  --tpl-border: #e6e2d8;
+  --tpl-ink: #1c1917;
+  --tpl-muted: #645f59;
+  --tpl-accent: #b85232;
+  --tpl-accent-fg: #ffffff;
+  --tpl-accent-soft: rgba(184, 82, 50, 0.1);
+  --tpl-ok: #1f7a53;
+  --tpl-warn: #b45309;
+  --tpl-danger: #c43d32;
+  --tpl-radius: 10px;
+  --tpl-font-display: "Newsreader", "Source Serif 4", "Songti SC", Georgia, serif;
+  --tpl-font-body: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --tpl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme="dark"],
+[data-tpl-mode="dark"] {
+  --tpl-canvas: #151412;
+  --tpl-surface: #1f1d1a;
+  --tpl-elevated: #282520;
+  --tpl-border: #302d28;
+  --tpl-ink: #f5f2eb;
+  --tpl-muted: #a8a298;
+  --tpl-accent: #e07a56;
+  --tpl-accent-fg: #151412;
+  --tpl-accent-soft: rgba(224, 122, 86, 0.16);
+  --tpl-ok: #46a77a;
+  --tpl-warn: #f0ad4e;
+  --tpl-danger: #f06e64;
+  --tpl-radius: 10px;
+  --tpl-font-display: "Newsreader", "Source Serif 4", "Songti SC", Georgia, serif;
+  --tpl-font-body: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --tpl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}

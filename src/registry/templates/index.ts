@@ -1,4 +1,5 @@
 import { obsidianSaasKit } from "./obsidian-saas-kit/meta";
+import { parchmentAgentDesk } from "./parchment-agent-desk/meta";
 import { tieredPricingPage } from "./tiered-pricing-page/meta";
 import type { StarterTemplateSpec } from "./_taxonomy";
 
@@ -14,6 +15,7 @@ export * from "./live-sandbox";
  */
 export const TEMPLATE_ITEMS: readonly StarterTemplateSpec[] = [
   obsidianSaasKit,
+  parchmentAgentDesk,
   tieredPricingPage
 ];
 

@@ -20,12 +20,19 @@ import {
   TEMPLATE_SCENE_LABELS,
   type TemplateScene
 } from "@/registry/templates";
+import {
+  getActiveVideoCategories,
+  VIDEO_CATEGORY_LABELS,
+  VIDEO_ITEMS,
+  type VideoCategory
+} from "@/registry/videos";
 
 export type NavChannelKey =
   | "catalog"
   | "styles"
   | "components"
   | "templates"
+  | "videos"
   | "tools"
   | "mcp";
 
@@ -219,6 +226,60 @@ export function getGlobalNavFlyouts(
       ]
     },
 
+    videos: {
+      primary: {
+        heading: isZh ? "探索" : "Explore",
+        elevatedLinks: [
+          { label: isZh ? "全部视频" : "All Videos", href: "/videos" },
+          { label: isZh ? "横屏大片" : "Wide 16:9", href: "/videos?aspect=16%3A9" },
+          { label: isZh ? "竖屏社媒" : "Vertical 9:16", href: "/videos?aspect=9%3A16" },
+          { label: isZh ? "方屏卡片" : "Square 1:1", href: "/videos?aspect=1%3A1" }
+        ]
+      },
+      columns: [
+        {
+          heading: isZh ? "品类" : "Categories",
+          links: getActiveVideoCategories(VIDEO_ITEMS)
+            .filter((c): c is VideoCategory => c !== "all")
+            .map((c) => ({
+              label: isZh ? VIDEO_CATEGORY_LABELS[c].zh : VIDEO_CATEGORY_LABELS[c].en,
+              href: `/videos?category=${encodeURIComponent(c)}`
+            }))
+        },
+        {
+          heading: isZh ? "精选成品" : "Featured",
+          links: VIDEO_ITEMS.slice(0, 6).map((vid) => ({
+            label: isZh ? vid.nameZh : vid.name,
+            href: `/videos/${vid.id}`,
+            swatch: [vid.canvas, vid.accent] as const
+          }))
+        },
+        {
+          heading: isZh ? "输出规格" : "Exports",
+          links: [
+            {
+              label: isZh ? "原生 MIT" : "Native MIT",
+              href: VIDEO_ITEMS[0] ? `/videos/${VIDEO_ITEMS[0].id}?tab=source` : "/videos"
+            },
+            {
+              label: "Remotion",
+              href: VIDEO_ITEMS[0]
+                ? `/videos/${VIDEO_ITEMS[0].id}?tab=source&format=remotion`
+                : "/videos"
+            },
+            {
+              label: isZh ? "MP4 渲染" : "MP4 Render",
+              href: VIDEO_ITEMS[0] ? `/videos/${VIDEO_ITEMS[0].id}?tab=breakdown` : "/videos"
+            },
+            {
+              label: isZh ? "封面截图" : "Cover PNG",
+              href: VIDEO_ITEMS[0] ? `/videos/${VIDEO_ITEMS[0].id}` : "/videos"
+            }
+          ]
+        }
+      ]
+    },
+
     tools: {
       primary: {
         heading: isZh ? "探索" : "Explore",
@@ -280,6 +341,7 @@ export function getGlobalNavFlyouts(
             { label: isZh ? "匹配风格" : "Styles", href: "/styles" },
             { label: isZh ? "拉取组件" : "Components", href: "/components" },
             { label: isZh ? "安装模板" : "Templates", href: "/templates" },
+            { label: isZh ? "代码视频" : "Videos", href: "/videos" },
             { label: isZh ? "计算令牌" : "Tokens", href: "/tools" }
           ]
         },

@@ -4,6 +4,7 @@ import { getAllComponentsFlat } from "./components";
 import { STYLE_ITEMS } from "./styles";
 import { TEMPLATE_ITEMS } from "./templates";
 import { BG_PRESETS, SHADOW_PRESETS } from "./tools";
+import { VIDEO_ITEMS } from "./videos";
 
 export function getMcpRegistrySnapshot(): McpRegistrySnapshot {
   return {
@@ -32,6 +33,7 @@ export function getAllSearchableItems() {
     CATALOG_ITEMS,
     getAllComponentsFlat(),
     TEMPLATE_ITEMS,
-    STYLE_ITEMS
+    STYLE_ITEMS,
+    VIDEO_ITEMS
   );
 }

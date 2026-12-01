@@ -11,7 +11,11 @@ function parseRegistryOptions(urlString: string): ShadcnRegistryItemOptions {
     parsedRadius !== undefined && Number.isFinite(parsedRadius) ? parsedRadius : undefined;
   const density = searchParams.get("density")?.trim() || undefined;
   const mode = searchParams.get("mode")?.trim() || undefined;
-  return { skinId, radius, density, mode };
+  const format = searchParams.get("format")?.trim() || undefined;
+  const aspect = searchParams.get("aspect")?.trim() || undefined;
+  const locale = searchParams.get("locale")?.trim() || undefined;
+  const slots = searchParams.get("slots")?.trim() || undefined;
+  return { skinId, radius, density, mode, format, aspect, locale, slots };
 }
 
 export async function GET(

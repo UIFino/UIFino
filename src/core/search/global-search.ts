@@ -4,14 +4,16 @@ import type {
   FlattenedComponentEntry,
   SearchableItem,
   StyleSummaryEntry,
-  TemplateSummaryEntry
+  TemplateSummaryEntry,
+  VideoSummaryEntry
 } from "./types";
 
 export function buildGlobalSearchItems(
   brands: readonly CatalogBrandSpec[],
   assets: readonly FlattenedComponentEntry[],
   templates: readonly TemplateSummaryEntry[],
-  styles: readonly StyleSummaryEntry[] = []
+  styles: readonly StyleSummaryEntry[] = [],
+  videos: readonly VideoSummaryEntry[] = []
 ): readonly SearchableItem[] {
   const entries: SearchableItem[] = [];
 
@@ -60,6 +62,19 @@ export function buildGlobalSearchItems(
       keywords: tpl.id,
       meta: tpl.stack,
       href: `/templates/${tpl.id}`
+    });
+  }
+
+  for (const vid of videos) {
+    const secs = Math.round(vid.totalFrames / Math.max(1, vid.fps));
+    entries.push({
+      id: `vid-${vid.id}`,
+      group: "videos",
+      badge: "VIDEO",
+      label: `${vid.nameZh} · ${vid.name}`,
+      keywords: `${vid.id} ${vid.category} video mp4 remotion`,
+      meta: `${secs}s · ${vid.fps}fps`,
+      href: `/videos/${vid.id}`
     });
   }
 

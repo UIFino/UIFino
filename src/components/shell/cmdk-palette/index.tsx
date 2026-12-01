@@ -24,6 +24,7 @@ const FILTER_TABS: readonly {
   { id: "block", labelEn: "Blocks", labelZh: "模块" },
   { id: "motion", labelEn: "Motion", labelZh: "动效" },
   { id: "templates", labelEn: "Templates", labelZh: "模板" },
+  { id: "videos", labelEn: "Videos", labelZh: "视频" },
   { id: "tools", labelEn: "Tools", labelZh: "工具" }
 ];
 

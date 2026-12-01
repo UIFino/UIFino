@@ -11,11 +11,18 @@ import {
   resolveTemplateSkin
 } from "@/core/template-delivery";
 import { resolveWorkbenchTokens } from "@/core/tokens";
+import {
+  buildVideoProjectFiles,
+  parseSlotOverridesParam,
+  resolveVideoSkin
+} from "@/core/video-delivery";
+import { isVideoAspectRatio, type VideoExportFormat } from "@/core/video-engine";
 import { CATALOG_ITEMS, findCatalogBrandById } from "@/registry/catalog";
 import { COMPONENT_CATEGORIES, getAllComponentsFlat } from "@/registry/components";
 import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
 import { findUiStyleBySlug, STYLE_ITEMS } from "@/registry/styles";
 import { findTemplateById, TEMPLATE_ITEMS } from "@/registry/templates";
+import { findVideoById, VIDEO_ITEMS } from "@/registry/videos";
 
 export type AiRuleFormatId = "claude-skill" | "cursor-mdc" | "agents-md" | "design-md";
 
@@ -62,6 +69,11 @@ description: Enforce high-craft UI engineering using UIFino DESIGN.md tokens, co
 - [ ] Numeric metrics, prices, and timestamps use \`font-variant-numeric: tabular-nums\`.
 - [ ] Every async view handles Empty State, Loading Skeleton, Error State, and long-text \`truncate\` / \`min-w-0\`.
 - [ ] Reduced-motion safe: include \`motion-reduce:transition-none\` for custom animations.
+
+## 4. Code Video Anti-Slop Guardrails
+- [ ] Pure deterministic frame math only (\`spring()\` / \`interpolate()\` from \`(frame, fps)\`); NEVER use CSS \`transition\`, \`@keyframes\`, \`setInterval\`, or \`Math.random()\`.
+- [ ] Hold every information scene for >= 1.6s (>= 96 frames @ 60fps) with one unified spring curve and >= 6% safe margin across \`16:9\`, \`9:16\`, and \`1:1\` native reflows.
+- [ ] Bind all colors to \`--vid-*\` tokens and enforce >= 4.5:1 contrast across all switched skins.
 `
     },
     {
@@ -85,6 +97,7 @@ alwaysApply: true
 - **No Isolated Colors**: Bind Tailwind classes or CSS to theme tokens (\`var(--ui-canvas)\`, \`var(--ui-surface)\`, \`var(--ui-border)\`).
 - **Tabular Metrics**: Add \`tabular-nums\` to prices, KPIs, latency numbers, and table counters.
 - **Edge States Required**: Always implement empty, loading, error, and narrow-screen responsive stacking.
+- **Code Video Discipline**: When generating or editing code videos (\`scaffold_video\`), use pure deterministic \`(frame, fps)\` math with zero CSS transitions/keyframes, >= 1.6s per scene, >= 6% safe margin, and native \`16:9 / 9:16 / 1:1\` reflow.
 `
     },
     {
@@ -101,6 +114,7 @@ alwaysApply: true
 - **Registry & MCP**: Use \`npx shadcn@latest add <site>/r/<item>.json\` or UIFino MCP tools instead of writing generic boilerplate from scratch.
 - **Typography & Contrast**: Enforce >= 4.5:1 contrast for body copy, negative tracking on large headings, and \`tabular-nums\` on numbers.
 - **Forbidden Patterns**: No rainbow headline gradients, no decorative neon box-shadows, no unstyled overflow on narrow screens.
+- **Code Videos**: Drive every animation frame deterministically from \`(frame, fps)\` bound to \`--vid-*\` tokens; keep scenes >= 1.6s with >= 6% safe margins across \`16:9\`, \`9:16\`, and \`1:1\`.
 `
     },
     {
@@ -172,11 +186,30 @@ export function buildShadcnRegistryIndex() {
     };
   });
 
+  const videos: ShadcnRegistryIndexItem[] = VIDEO_ITEMS.map((v) => {
+    const resolvedSkin = resolveVideoSkin(v, ALL_WORKBENCH_SKINS);
+    const vidFiles = buildVideoProjectFiles({ video: v, skin: resolvedSkin, format: "native" });
+    return {
+      name: `vid-${v.id}`,
+      type: "registry:block",
+      title: v.name,
+      description: v.descEn,
+      files: Object.keys(vidFiles)
+        .sort((a, b) => a.localeCompare(b))
+        .map((filePath) => ({
+          path: filePath,
+          type: filePath.endsWith(".tsx")
+            ? ("registry:component" as const)
+            : ("registry:file" as const)
+        }))
+    };
+  });
+
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "uifino",
     homepage: "https://uifino.dev",
-    items: [...styles, ...components, ...templates]
+    items: [...styles, ...components, ...templates, ...videos]
   };
 }
 
@@ -185,7 +218,11 @@ export interface ShadcnRegistryItemOptions {
   readonly radius?: number;
   readonly density?: string;
   readonly mode?: string;
-  readonly expectedKind?: "style" | "brand" | "component" | "template";
+  readonly format?: string;
+  readonly aspect?: string;
+  readonly locale?: string;
+  readonly slots?: string;
+  readonly expectedKind?: "style" | "brand" | "component" | "template" | "video";
   readonly expectedCategory?: string;
 }
 
@@ -365,6 +402,59 @@ export function buildShadcnRegistryItem(
               : ("registry:file" as const),
           target: filePath,
           content: tplFiles[filePath] ?? ""
+        }))
+      };
+    }
+  }
+
+  // 5. Code Video item: vid-<id> or <id>
+  if (!expectedKind || expectedKind === "video") {
+    const vidId = clean.startsWith("vid-") ? clean.slice(4) : clean;
+    const matchedVid = findVideoById(vidId);
+    if (matchedVid) {
+      const format: VideoExportFormat = options.format === "remotion" ? "remotion" : "native";
+      const mode =
+        options.mode === "light" || options.mode === "dark" ? options.mode : matchedVid.defaultMode;
+      const aspect = isVideoAspectRatio(options.aspect)
+        ? options.aspect
+        : matchedVid.defaultAspect;
+      const locale = options.locale === "en" ? "en" : "zh";
+      const resolvedSkin = resolveVideoSkin(matchedVid, ALL_WORKBENCH_SKINS, options.skinId);
+      const slotOverrides = parseSlotOverridesParam(matchedVid, options.slots);
+      const vidFiles = buildVideoProjectFiles({
+        video: matchedVid,
+        skin: resolvedSkin,
+        mode,
+        format,
+        aspect,
+        locale,
+        slotOverrides
+      });
+      const sortedPaths = Object.keys(vidFiles).sort((a, b) => a.localeCompare(b));
+      const deps =
+        format === "remotion"
+          ? Array.from(new Set(["remotion", "@remotion/cli", ...matchedVid.dependencies]))
+          : [...matchedVid.dependencies];
+
+      return {
+        $schema: "https://ui.shadcn.com/schema/registry-item.json",
+        name: `vid-${matchedVid.id}`,
+        type: "registry:block",
+        title:
+          format === "remotion"
+            ? `${matchedVid.name} (Remotion · ${resolvedSkin.name})`
+            : resolvedSkin.isDefault
+              ? matchedVid.name
+              : `${matchedVid.name} (${resolvedSkin.name})`,
+        description: matchedVid.descEn,
+        dependencies: deps,
+        files: sortedPaths.map((filePath) => ({
+          path: filePath,
+          type: filePath.endsWith(".tsx")
+            ? ("registry:component" as const)
+            : ("registry:file" as const),
+          target: filePath,
+          content: vidFiles[filePath] ?? ""
         }))
       };
     }

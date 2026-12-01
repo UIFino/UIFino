@@ -73,10 +73,13 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <div className="eyebrow-mono mb-2.5">TEMPLATES &amp; TOOLS</div>
+          <div className="eyebrow-mono mb-2.5">TEMPLATES, VIDEOS &amp; TOOLS</div>
           <div className="grid gap-1.5 text-[13px] text-muted">
             <Link href="/templates" className="hover:text-ink">
               Starter Templates
+            </Link>
+            <Link href="/videos" className="hover:text-ink">
+              Code Videos (60fps)
             </Link>
             <Link href="/tools/background" className="hover:text-ink">
               Background Generator

@@ -24,6 +24,11 @@ import {
 import { compileStyleCssVariables, compileStyleDesignMd } from "@/core/styles";
 import { getTemplateFiles, resolveTemplateSkin } from "@/core/template-delivery";
 import { type RadiusStop, resolveWorkbenchTokens } from "@/core/tokens";
+import {
+  parseSlotOverridesParam,
+  serializeSlotOverridesParam
+} from "@/core/video-delivery";
+import { isVideoAspectRatio, type VideoExportFormat } from "@/core/video-engine";
 import { CATALOG_ITEMS, findCatalogBrandById } from "@/registry/catalog";
 import {
   COMPONENT_CATEGORIES,
@@ -33,6 +38,7 @@ import {
 import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
 import { findUiStyleBySlug, STYLE_ITEMS } from "@/registry/styles";
 import { findTemplateById, getTemplateDetailBundle, TEMPLATE_ITEMS } from "@/registry/templates";
+import { findVideoById, getVideoDetailBundle, VIDEO_ITEMS } from "@/registry/videos";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -143,6 +149,55 @@ const MCP_TOOLS = [
         scene: {
           type: "string",
           description: "Scene filter (saas, ai-studio, admin, docs, landing, pricing, auth)"
+        }
+      }
+    }
+  },
+  {
+    name: "scaffold_video",
+    description:
+      "Search pure-code 60fps launch/changelog/CLI/spotlight/typography/metrics video templates or fetch complete dual-mode (Native MIT or Remotion) source files, storyboard scenes, copy slots, and AI director prompt.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        id: {
+          type: "string",
+          description: "Optional video template id (e.g. kestrel-launch-film)"
+        },
+        category: {
+          type: "string",
+          enum: ["all", "launch", "changelog", "cli", "spotlight", "typography", "metrics"],
+          default: "all"
+        },
+        query: {
+          type: "string",
+          description: "Optional keyword search across video name, tags, scenes, and summary"
+        },
+        format: {
+          type: "string",
+          enum: ["native", "remotion"],
+          default: "native"
+        },
+        skin: {
+          type: "string",
+          description: "Optional catalog brand or UI style skin id (all 94+ skins supported with AA contrast guard)"
+        },
+        mode: {
+          type: "string",
+          enum: ["dark", "light"]
+        },
+        aspect: {
+          type: "string",
+          enum: ["16:9", "9:16", "1:1"]
+        },
+        locale: {
+          type: "string",
+          enum: ["zh", "en"],
+          default: "zh"
+        },
+        slots: {
+          type: "object",
+          description: "Optional key-value map of text slot overrides injected live into config.ts"
         }
       }
     }
@@ -498,6 +553,115 @@ function executeTool(name: string, args: ToolArgs): unknown {
       };
     }
 
+    case "scaffold_video": {
+      const id = asString(args.id).trim();
+      const format: VideoExportFormat = asString(args.format) === "remotion" ? "remotion" : "native";
+      const requestedSkin = asString(args.skin).trim() || undefined;
+      const modeArg = asString(args.mode).trim();
+      const aspectArg = asString(args.aspect).trim();
+
+      if (id) {
+        const video = findVideoById(id);
+        if (!video) {
+          return {
+            error: `Unknown video "${id}". Available: ${VIDEO_ITEMS.map((v) => v.id).join(", ")}`
+          };
+        }
+        const mode = modeArg === "light" || modeArg === "dark" ? modeArg : video.defaultMode;
+        const aspect = isVideoAspectRatio(aspectArg) ? aspectArg : video.defaultAspect;
+        const locale = asString(args.locale).trim() === "en" ? "en" : "zh";
+        const slotOverrides =
+          typeof args.slots === "object" && args.slots !== null
+            ? parseSlotOverridesParam(video, JSON.stringify(args.slots))
+            : {};
+
+        const bundle = getVideoDetailBundle(video, {
+          skinId: requestedSkin,
+          mode,
+          format,
+          aspect,
+          locale,
+          slotOverrides
+        });
+
+        const qs = new URLSearchParams();
+        if (format !== "native") qs.set("format", format);
+        if (!bundle.activeSkin.isDefault) qs.set("skin", bundle.activeSkin.id);
+        if (mode !== video.defaultMode) qs.set("mode", mode);
+        if (aspect !== video.defaultAspect) qs.set("aspect", aspect);
+        if (locale === "en") qs.set("locale", "en");
+        const encodedSlots = serializeSlotOverridesParam(video, slotOverrides);
+        if (encodedSlots) qs.set("slots", encodedSlots);
+        const querySuffix = qs.toString() ? `?${qs.toString()}` : "";
+
+        const { filesSource: _fs, CompositionComponent: _cc, ...videoMeta } = video;
+        void _fs;
+        void _cc;
+        return {
+          video: videoMeta,
+          format,
+          mode,
+          aspect,
+          activeSkin: {
+            id: bundle.activeSkin.id,
+            name: bundle.activeSkin.name,
+            isDefault: bundle.activeSkin.isDefault,
+            contrastVerifiedAA: true
+          },
+          compatibleSkinIds: bundle.compatibleSkins.map((s) => s.id),
+          scenes: video.scenes,
+          textSlots: video.textSlots,
+          directoryTree: bundle.directoryTree,
+          cssVariables: bundle.cssVariables,
+          aiPrompt: bundle.aiPrompt,
+          files: bundle.files,
+          registryUrl: `/r/vid-${video.id}.json${querySuffix}`,
+          shadcnCli: `npx shadcn@latest add https://uifino.dev/r/vid-${video.id}.json${querySuffix}`,
+          downloadZipPath: `/api/videos/${video.id}/download${querySuffix}`
+        };
+      }
+
+      const category = asString(args.category, "all").toLowerCase();
+      const q = asString(args.query).trim().toLowerCase();
+      const matched = VIDEO_ITEMS.filter((v) => {
+        const catOk = category === "all" || !category || v.category === category;
+        const qOk =
+          !q ||
+          [
+            v.id,
+            v.name,
+            v.nameZh,
+            v.category,
+            v.skinId,
+            v.descEn,
+            v.descZh,
+            ...v.scenes.map((s) => `${s.labelZh} ${s.labelEn}`)
+          ]
+            .join(" ")
+            .toLowerCase()
+            .includes(q);
+        return catOk && qOk;
+      });
+
+      return {
+        total: matched.length,
+        items: matched.map((v) => ({
+          id: v.id,
+          name: v.name,
+          nameZh: v.nameZh,
+          category: v.category,
+          fps: v.fps,
+          totalFrames: v.totalFrames,
+          supportedAspects: v.supportedAspects,
+          skinId: v.skinId,
+          compatibleSkinIds: v.compatibleSkinIds,
+          registryUrl: `/r/vid-${v.id}.json`,
+          shadcnCli: `npx shadcn@latest add https://uifino.dev/r/vid-${v.id}.json`,
+          downloadZipPath: `/api/videos/${v.id}/download`
+        }))
+      };
+    }
+
     case "compute_surface_tokens": {
       const studio = asString(args.studio, "colors");
       const format = asString(args.format, "css") === "tailwind" ? "tailwind" : "css";
@@ -576,7 +740,8 @@ export async function GET() {
         catalog: CATALOG_ITEMS.length,
         styles: STYLE_ITEMS.length,
         componentCategories: COMPONENT_CATEGORIES.length,
-        templates: TEMPLATE_ITEMS.length
+        templates: TEMPLATE_ITEMS.length,
+        videos: VIDEO_ITEMS.length
       },
       tools: MCP_TOOLS
     },

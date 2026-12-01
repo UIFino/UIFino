@@ -5,6 +5,7 @@ import { lumaAppSpec } from "./apps/luma-app";
 import { mercuryAppSpec } from "./apps/mercury-app";
 import { airbnbSpec } from "./websites/airbnb";
 import { airbyteSpec } from "./websites/airbyte";
+import { analogueSpec } from "./websites/analogue";
 import { anyscaleSpec } from "./websites/anyscale";
 import { axiomSpec } from "./websites/axiom";
 import { brexSpec } from "./websites/brex";
@@ -22,6 +23,7 @@ import { dragonflySpec } from "./websites/dragonfly";
 import { drizzleSpec } from "./websites/drizzle";
 import { dubSpec } from "./websites/dub";
 import { elevenlabsSpec } from "./websites/elevenlabs";
+import { endelSpec } from "./websites/endel";
 import { exaSpec } from "./websites/exa";
 import { familyWalletSpec } from "./websites/family-wallet";
 import { flightySpec } from "./websites/flighty";
@@ -48,8 +50,10 @@ import { nothingSpec } from "./websites/nothing";
 import { notionSpec } from "./websites/notion";
 import { ollamaSpec } from "./websites/ollama";
 import { perplexitySpec } from "./websites/perplexity";
+import { phantomSpec } from "./websites/phantom";
 import { plainSpec } from "./websites/plain";
 import { planetscaleSpec } from "./websites/planetscale";
+import { playdateSpec } from "./websites/playdate";
 import { polarSpec } from "./websites/polar";
 import { posthogSpec } from "./websites/posthog";
 import { prefectSpec } from "./websites/prefect";
@@ -79,6 +83,7 @@ import { vercelSpec } from "./websites/vercel";
 import { weaviateSpec } from "./websites/weaviate";
 import { wiseSpec } from "./websites/wise";
 import { workosSpec } from "./websites/workos";
+import { worksInProgressSpec } from "./websites/works-in-progress";
 
 export * from "./_taxonomy";
 export * from "./portrait";
@@ -94,6 +99,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   resendSpec,
   airbnbSpec,
   airbyteSpec,
+  analogueSpec,
   anyscaleSpec,
   axiomSpec,
   brexSpec,
@@ -110,6 +116,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   drizzleSpec,
   dubSpec,
   elevenlabsSpec,
+  endelSpec,
   exaSpec,
   familyWalletSpec,
   flightySpec,
@@ -134,8 +141,10 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   nothingSpec,
   ollamaSpec,
   perplexitySpec,
+  phantomSpec,
   plainSpec,
   planetscaleSpec,
+  playdateSpec,
   polarSpec,
   posthogSpec,
   prefectSpec,
@@ -159,7 +168,8 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   v0Spec,
   weaviateSpec,
   wiseSpec,
-  workosSpec
+  workosSpec,
+  worksInProgressSpec
 ];
 
 export const APP_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [

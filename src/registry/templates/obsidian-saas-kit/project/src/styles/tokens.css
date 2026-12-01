@@ -1,44 +1,41 @@
-/* Obsidian SaaS Multi-Theme Design Tokens */
+/* Cadence SaaS — Unified UIFino --tpl-* Semantic Design Tokens */
 :root,
 [data-theme="dark"],
-[data-obsidian-mode="dark"] {
-  --obs-canvas: #08090a;
-  --obs-surface: #121316;
-  --obs-elevated: #1a1b20;
-  --obs-border: #23252a;
-  --obs-ink: #f4f5f8;
-  --obs-muted: #8a8f98;
-  --obs-accent: #5e6ad2;
-  --obs-accent-fg: #ffffff;
-  --obs-accent-soft: rgba(94, 106, 210, 0.14);
-  --obs-ok: #30a46c;
-
-  /* Cross-template contract aliases */
-  --tpl-canvas: var(--obs-canvas);
-  --tpl-surface: var(--obs-surface);
-  --tpl-border: var(--obs-border);
-  --tpl-accent: var(--obs-accent);
-  --tpl-ink: var(--obs-ink);
-  --tpl-muted: var(--obs-muted);
+[data-tpl-mode="dark"] {
+  --tpl-canvas: #08090a;
+  --tpl-surface: #111215;
+  --tpl-elevated: #181a1f;
+  --tpl-border: #23252c;
+  --tpl-ink: #f3f4f6;
+  --tpl-muted: #8a8f98;
+  --tpl-accent: #5e6ad2;
+  --tpl-accent-fg: #ffffff;
+  --tpl-accent-soft: rgba(94, 106, 210, 0.14);
+  --tpl-ok: #30a46c;
+  --tpl-warn: #f5a524;
+  --tpl-danger: #f06060;
+  --tpl-radius: 6px;
+  --tpl-font-display: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --tpl-font-body: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --tpl-font-mono: "Berkeley Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 [data-theme="light"],
-[data-obsidian-mode="light"] {
-  --obs-canvas: #faf9f6;
-  --obs-surface: #ffffff;
-  --obs-elevated: #f2efe9;
-  --obs-border: #e2dfd7;
-  --obs-ink: #141413;
-  --obs-muted: #5c5b55;
-  --obs-accent: #4c58c4;
-  --obs-accent-fg: #ffffff;
-  --obs-accent-soft: rgba(76, 88, 196, 0.1);
-  --obs-ok: #18794e;
-
-  --tpl-canvas: var(--obs-canvas);
-  --tpl-surface: var(--obs-surface);
-  --tpl-border: var(--obs-border);
-  --tpl-accent: var(--obs-accent);
-  --tpl-ink: var(--obs-ink);
-  --tpl-muted: var(--obs-muted);
+[data-tpl-mode="light"] {
+  --tpl-canvas: #ffffff;
+  --tpl-surface: #fafafb;
+  --tpl-elevated: #f2f3f5;
+  --tpl-border: #e4e5e9;
+  --tpl-ink: #111214;
+  --tpl-muted: #5b606a;
+  --tpl-accent: #4c58c4;
+  --tpl-accent-fg: #ffffff;
+  --tpl-accent-soft: rgba(76, 88, 196, 0.1);
+  --tpl-ok: #18794e;
+  --tpl-warn: #b45309;
+  --tpl-danger: #c62828;
+  --tpl-radius: 6px;
+  --tpl-font-display: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --tpl-font-body: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --tpl-font-mono: "Berkeley Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }

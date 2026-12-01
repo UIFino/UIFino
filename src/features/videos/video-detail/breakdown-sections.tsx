@@ -85,17 +85,20 @@ export function VideoBreakdownSections({
                 <div className="min-w-0 px-0.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex min-w-0 items-center gap-1.5">
-                      <span className="border-hairline bg-surface text-muted shrink-0 border px-1 py-0.5 font-mono text-[9.5px] leading-none tabular-nums">
-                        #{idx + 1} · {formatDurationSeconds(sc.durationInFrames, video.fps)}
+                      <span className="border-hairline bg-surface text-muted shrink-0 border px-1.5 py-0.5 font-mono text-[10px] leading-none tabular-nums">
+                        #{idx + 1}
                       </span>
                       <span className="text-ink truncate text-xs font-semibold">
                         {isZh ? sc.labelZh : sc.labelEn}
                       </span>
                     </span>
-                    <span className="text-accent-text shrink-0 font-mono text-[10.5px] tabular-nums">
-                      {formatTimecode(sc.startFrame, video.fps)}–
-                      {formatTimecode(sc.startFrame + sc.durationInFrames, video.fps)}
+                    <span className="text-muted shrink-0 font-mono text-[10px] tabular-nums">
+                      {formatDurationSeconds(sc.durationInFrames, video.fps)}
                     </span>
+                  </div>
+                  <div className="text-accent-text mt-1 font-mono text-[10px] tabular-nums">
+                    {formatTimecode(sc.startFrame, video.fps)}–
+                    {formatTimecode(sc.startFrame + sc.durationInFrames, video.fps)}
                   </div>
                   <p className="text-muted mt-1 line-clamp-2 text-[11.5px] leading-[1.45]">
                     {isZh ? sc.summaryZh : sc.summaryEn}

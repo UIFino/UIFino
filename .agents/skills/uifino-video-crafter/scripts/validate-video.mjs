@@ -310,6 +310,11 @@ function contrastRatio(hexA, hexB) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
+const tokensContrastState = {
+  accentUnsafeAsText: false,
+  accentUnsafeReasons: []
+};
+
 if (fs.existsSync(tokensCssFile)) {
   const css = fs.readFileSync(tokensCssFile, "utf8");
   for (const token of [
@@ -320,7 +325,8 @@ if (fs.existsSync(tokensCssFile)) {
     "--vid-ink",
     "--vid-muted",
     "--vid-accent",
-    "--vid-accent-fg"
+    "--vid-accent-fg",
+    "--vid-accent-text"
   ]) {
     if (!css.includes(token)) {
       errors.push(`project/src/styles/tokens.css missing required token "${token}"`);
@@ -340,6 +346,7 @@ if (fs.existsSync(tokensCssFile)) {
     const ink = getHex("--vid-ink");
     const accent = getHex("--vid-accent");
     const accentFg = getHex("--vid-accent-fg");
+    const accentText = getHex("--vid-accent-text");
 
     if (ink && canvas) {
       const r = contrastRatio(ink, canvas);
@@ -362,6 +369,40 @@ if (fs.existsSync(tokensCssFile)) {
       if (r !== null && r < 4.5) {
         errors.push(
           `tokens.css block #${idx + 1}: --vid-accent-fg (${accentFg}) on --vid-accent (${accent}) contrast ${r.toFixed(2)}:1 < 4.5:1 AA`
+        );
+      }
+    }
+    if (accentText && canvas) {
+      const r = contrastRatio(accentText, canvas);
+      if (r !== null && r < 4.5) {
+        errors.push(
+          `tokens.css block #${idx + 1}: --vid-accent-text (${accentText}) on --vid-canvas (${canvas}) contrast ${r.toFixed(2)}:1 < 4.5:1 AA`
+        );
+      }
+    }
+    if (accentText && surface) {
+      const r = contrastRatio(accentText, surface);
+      if (r !== null && r < 4.5) {
+        errors.push(
+          `tokens.css block #${idx + 1}: --vid-accent-text (${accentText}) on --vid-surface (${surface}) contrast ${r.toFixed(2)}:1 < 4.5:1 AA`
+        );
+      }
+    }
+    if (accent && canvas) {
+      const r = contrastRatio(accent, canvas);
+      if (r !== null && r < 4.5) {
+        tokensContrastState.accentUnsafeAsText = true;
+        tokensContrastState.accentUnsafeReasons.push(
+          `block #${idx + 1} --vid-accent (${accent}) on --vid-canvas (${canvas}) = ${r.toFixed(2)}:1`
+        );
+      }
+    }
+    if (accent && surface) {
+      const r = contrastRatio(accent, surface);
+      if (r !== null && r < 4.5) {
+        tokensContrastState.accentUnsafeAsText = true;
+        tokensContrastState.accentUnsafeReasons.push(
+          `block #${idx + 1} --vid-accent (${accent}) on --vid-surface (${surface}) = ${r.toFixed(2)}:1`
         );
       }
     }
@@ -444,6 +485,18 @@ const COPY_BANS = [
   { re: /\b(?:0[1-9]\s*\/\/\s*[\u4e00-\u9fffA-Za-z]|SEC\s*·\s*0|TOL\s*·\s*0|FIG\s+1\.0)/, msg: "forbidden mechanical AI numbering eyebrow" }
 ];
 
+function hasRawAccentTextColor(sourceText) {
+  const stripped = sourceText.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+  const parts = stripped.split(/(?<![a-zA-Z0-9_-])color\s*:/);
+  for (let i = 1; i < parts.length; i += 1) {
+    const valueSlice = parts[i].split(/[,};]/)[0] ?? "";
+    if (/var\(\s*--vid-accent\s*\)/.test(valueSlice)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function scanProject(dir) {
   if (!fs.existsSync(dir)) return;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -463,6 +516,11 @@ function scanProject(dir) {
       if (isTs) {
         for (const rule of COPY_BANS) {
           if (rule.re.test(txt)) errors.push(`${rel} contains ${rule.msg}`);
+        }
+        if (tokensContrastState.accentUnsafeAsText && hasRawAccentTextColor(txt)) {
+          errors.push(
+            `${rel} uses var(--vid-accent) directly as text color while bound skin fails 4.5:1 AA (${tokensContrastState.accentUnsafeReasons.join("; ")}). Use var(--vid-accent-text), var(--vid-ok), or var(--vid-ink) instead.`
+          );
         }
       }
     }

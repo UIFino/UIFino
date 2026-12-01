@@ -1,0 +1,43 @@
+/* Meridian v3.4 Changelog — Unified --vid-* Semantic Tokens (Stripe Light Default) */
+:root,
+[data-theme="light"],
+[data-vid-mode="light"] {
+  --vid-canvas: #ffffff;
+  --vid-surface: #f8fafd;
+  --vid-elevated: #f2f7fe;
+  --vid-border: #e5edf5;
+  --vid-ink: #061b31;
+  --vid-muted: #50617a;
+  --vid-accent: #533afd;
+  --vid-accent-fg: #ffffff;
+  --vid-accent-text: #533afd;
+  --vid-accent-soft: rgba(83, 58, 253, 0.11);
+  --vid-ok: #18794e;
+  --vid-warn: #b45309;
+  --vid-danger: #c62828;
+  --vid-radius: 4px;
+  --vid-font-display: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vid-font-body: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vid-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-theme="dark"],
+[data-vid-mode="dark"] {
+  --vid-canvas: #0d1738;
+  --vid-surface: #122054;
+  --vid-elevated: #1a2c44;
+  --vid-border: #2c2484;
+  --vid-ink: #ffffff;
+  --vid-muted: #b9b9f9;
+  --vid-accent: #533afd;
+  --vid-accent-fg: #ffffff;
+  --vid-accent-text: #a99eff;
+  --vid-accent-soft: rgba(83, 58, 253, 0.22);
+  --vid-ok: #30a46c;
+  --vid-warn: #f5a524;
+  --vid-danger: #f06060;
+  --vid-radius: 4px;
+  --vid-font-display: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vid-font-body: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vid-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}

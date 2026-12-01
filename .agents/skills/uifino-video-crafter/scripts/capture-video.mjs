@@ -215,6 +215,9 @@ const child = spawn(
     "--disable-gpu",
     "--no-first-run",
     "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-component-extensions-with-background-pages",
+    "--disable-features=Translate,msEdgeSidebarV2,msEdgeMiniMenu,msEdgeHoverMode",
     `--remote-debugging-port=${debugPort}`,
     `--user-data-dir=${profileDir}`,
     "about:blank"
@@ -460,7 +463,14 @@ try {
     fs.mkdirSync(reviewDir, { recursive: true });
 
     const firstSceneFrame = meta.scenes[0]?.previewFrame ?? 60;
+    const midCandidates = meta.scenes.filter(
+      (scene, idx) =>
+        idx > 0 && idx < meta.scenes.length - 1 && scene.previewFrame !== meta.posterFrame
+    );
+    const fallbackNonPoster = meta.scenes.find((scene) => scene.previewFrame !== meta.posterFrame);
     const midSceneFrame =
+      midCandidates[midCandidates.length - 1]?.previewFrame ??
+      fallbackNonPoster?.previewFrame ??
       meta.scenes[Math.max(0, meta.scenes.length - 2)]?.previewFrame ??
       Math.floor(meta.totalFrames * 0.65);
     const outroFrame =

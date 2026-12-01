@@ -13,6 +13,8 @@ export interface VideoPaletteContrastAudit {
   readonly inkOnSurface: number;
   readonly mutedOnCanvas: number;
   readonly accentFgOnAccent: number;
+  readonly accentTextOnCanvas: number;
+  readonly accentTextOnSurface: number;
   readonly adjusted: boolean;
 }
 
@@ -26,6 +28,8 @@ export interface ResolvedVideoSkin {
   readonly swatch: readonly [string, string];
   readonly dark: ThemePalette;
   readonly light: ThemePalette;
+  readonly darkAccentText: string;
+  readonly lightAccentText: string;
   readonly fonts: BrandTypography;
   readonly darkAudit: VideoPaletteContrastAudit;
   readonly lightAudit: VideoPaletteContrastAudit;
@@ -134,16 +138,22 @@ export function ensureContrastForeground(
 }
 
 /**
- * Hardens a ThemePalette so `--vid-ink`, `--vid-muted`, and `--vid-accent-fg`
+ * Hardens a ThemePalette so `--vid-ink`, `--vid-muted`, `--vid-accent-fg`, and `--vid-accent-text`
  * always satisfy WCAG AA (>= 4.5:1) readability regardless of which of the 94+ skins is applied.
  */
 export function enforceVideoPaletteContrast(palette: ThemePalette): {
   readonly palette: ThemePalette;
+  readonly accentText: string;
   readonly audit: VideoPaletteContrastAudit;
 } {
   const inkRes = ensureContrastForeground(palette.ink, [palette.canvas, palette.surface], 4.5);
   const mutedRes = ensureContrastForeground(palette.muted, [palette.canvas, palette.surface], 4.5);
   const accentFgRes = ensureContrastForeground(palette.accentFg, [palette.accent], 4.5);
+  const accentTextRes = ensureContrastForeground(
+    palette.accent,
+    [palette.canvas, palette.surface],
+    4.5
+  );
 
   const safePalette: ThemePalette = {
     ...palette,
@@ -154,12 +164,15 @@ export function enforceVideoPaletteContrast(palette: ThemePalette): {
 
   return {
     palette: safePalette,
+    accentText: accentTextRes.hex,
     audit: {
       inkOnCanvas: computeWcagContrast(safePalette.ink, safePalette.canvas).ratio,
       inkOnSurface: computeWcagContrast(safePalette.ink, safePalette.surface).ratio,
       mutedOnCanvas: computeWcagContrast(safePalette.muted, safePalette.canvas).ratio,
       accentFgOnAccent: computeWcagContrast(safePalette.accentFg, safePalette.accent).ratio,
-      adjusted: inkRes.adjusted || mutedRes.adjusted || accentFgRes.adjusted
+      accentTextOnCanvas: computeWcagContrast(accentTextRes.hex, safePalette.canvas).ratio,
+      accentTextOnSurface: computeWcagContrast(accentTextRes.hex, safePalette.surface).ratio,
+      adjusted: inkRes.adjusted || mutedRes.adjusted || accentFgRes.adjusted || accentTextRes.adjusted
     }
   };
 }
@@ -197,6 +210,8 @@ function buildFallbackNativeSkin(video: VideoTemplateSpec): ResolvedVideoSkin {
     swatch: [darkChecked.palette.canvas, darkChecked.palette.accent],
     dark: darkChecked.palette,
     light: lightChecked.palette,
+    darkAccentText: darkChecked.accentText,
+    lightAccentText: lightChecked.accentText,
     fonts: {
       display: "Inter",
       body: "Inter",
@@ -227,6 +242,8 @@ function toResolvedSkin(
     swatch: [darkChecked.palette.canvas, darkChecked.palette.accent],
     dark: darkChecked.palette,
     light: lightChecked.palette,
+    darkAccentText: darkChecked.accentText,
+    lightAccentText: lightChecked.accentText,
     fonts: candidate.fonts,
     darkAudit: darkChecked.audit,
     lightAudit: lightChecked.audit
@@ -301,6 +318,11 @@ export function buildVideoCssVarsRecord(
   mode: ThemeMode,
   skin: ResolvedVideoSkin
 ): Readonly<Record<string, string>> {
+  const accentText = ensureContrastForeground(
+    palette.accent,
+    [palette.canvas, palette.surface],
+    4.5
+  ).hex;
   const accentSoft = hexToRgba(palette.accent, mode === "dark" ? 0.16 : 0.11);
   const ok = mode === "dark" ? "#30A46C" : "#18794E";
   const warn = mode === "dark" ? "#F5A524" : "#B45309";
@@ -320,6 +342,7 @@ export function buildVideoCssVarsRecord(
     "--vid-muted": palette.muted,
     "--vid-accent": palette.accent,
     "--vid-accent-fg": palette.accentFg,
+    "--vid-accent-text": accentText,
     "--vid-accent-soft": accentSoft,
     "--vid-ok": ok,
     "--vid-warn": warn,

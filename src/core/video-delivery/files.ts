@@ -909,12 +909,12 @@ function buildRemotionProjectScaffold(
 import { VideoComposition } from "./video/composition";
 import "./index.css";
 
-export interface RemotionBridgeProps {
+export type RemotionBridgeProps = {
   readonly aspect: "16:9" | "9:16" | "1:1";
   readonly mode: "dark" | "light";
   readonly isZh: boolean;
   readonly slots: Readonly<Record<string, string>>;
-}
+};
 
 export function RemotionVideoBridge({ aspect, mode, isZh, slots }: RemotionBridgeProps) {
   const frame = useCurrentFrame();

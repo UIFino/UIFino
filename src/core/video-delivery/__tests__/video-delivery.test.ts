@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { computeWcagContrast } from "@/core/studios/colors";
 import type { BrandSkinContract } from "@/core/tokens";
 import type { VideoTemplateSpec } from "@/registry/videos/_taxonomy";
 import {
+  buildVideoCssVarsRecord,
   buildVideoProjectFiles,
   compileVideoAiDirectorPrompt,
   compileVideoTokensCss,
@@ -208,14 +210,55 @@ describe("video-delivery skin resolution & WCAG AA contrast enforcement", () => 
     expect(lightFixed.audit.accentFgOnAccent).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("compiles unified --vid-* CSS variables for both dark and light modes", () => {
+  it("compiles unified --vid-* CSS variables including AA-safe --vid-accent-text for dark and light modes", () => {
     const skin = resolveVideoSkin(MOCK_VIDEO, MOCK_SKINS, "linear");
     const css = compileVideoTokensCss(MOCK_VIDEO, skin);
     expect(css).toContain("--vid-canvas:");
     expect(css).toContain("--vid-ink:");
     expect(css).toContain("--vid-accent-fg:");
+    expect(css).toContain("--vid-accent-text:");
     expect(css).toContain('[data-vid-mode="dark"]');
     expect(css).toContain('[data-vid-mode="light"]');
+
+    // Regression: Stripe dark navy (#0D1738 / #122054) + blurple (#533AFD) has raw contrast ~2.49:1,
+    // so --vid-accent-text must automatically lighten to satisfy >= 4.5:1 WCAG AA on both surfaces.
+    const stripeSkin: BrandSkinContract = {
+      id: "stripe",
+      name: "Stripe",
+      fonts: MOCK_SKINS[0]!.fonts,
+      dark: {
+        canvas: "#0D1738",
+        surface: "#122054",
+        elevated: "#1A2C44",
+        border: "#2C2484",
+        ink: "#FFFFFF",
+        muted: "#B9B9F9",
+        accent: "#533AFD",
+        accentFg: "#FFFFFF"
+      },
+      light: {
+        canvas: "#FFFFFF",
+        surface: "#F8FAFD",
+        elevated: "#F2F7FE",
+        border: "#E5EDF5",
+        ink: "#061B31",
+        muted: "#50617A",
+        accent: "#533AFD",
+        accentFg: "#FFFFFF"
+      }
+    };
+    const resolvedStripe = resolveVideoSkin(MOCK_VIDEO, [stripeSkin], "stripe");
+    expect(computeWcagContrast("#533AFD", "#0D1738").ratio).toBeLessThan(4.5);
+    expect(resolvedStripe.darkAudit.accentTextOnCanvas).toBeGreaterThanOrEqual(4.5);
+    expect(resolvedStripe.darkAudit.accentTextOnSurface).toBeGreaterThanOrEqual(4.5);
+    expect(resolvedStripe.lightAudit.accentTextOnCanvas).toBeGreaterThanOrEqual(4.5);
+    expect(resolvedStripe.lightAudit.accentTextOnSurface).toBeGreaterThanOrEqual(4.5);
+
+    const darkVars = buildVideoCssVarsRecord(resolvedStripe.dark, "dark", resolvedStripe);
+    const accentTextHex = darkVars["--vid-accent-text"]!;
+    expect(accentTextHex).toBeTruthy();
+    expect(computeWcagContrast(accentTextHex, "#0D1738").ratio).toBeGreaterThanOrEqual(4.5);
+    expect(computeWcagContrast(accentTextHex, "#122054").ratio).toBeGreaterThanOrEqual(4.5);
   });
 });
 

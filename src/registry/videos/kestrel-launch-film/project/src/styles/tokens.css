@@ -10,6 +10,7 @@
   --vid-muted: #9298a4;
   --vid-accent: #5e6ad2;
   --vid-accent-fg: #ffffff;
+  --vid-accent-text: #949df4;
   --vid-accent-soft: rgba(94, 106, 210, 0.16);
   --vid-ok: #30a46c;
   --vid-warn: #f5a524;
@@ -30,6 +31,7 @@
   --vid-muted: #525763;
   --vid-accent: #5e6ad2;
   --vid-accent-fg: #ffffff;
+  --vid-accent-text: #4752bc;
   --vid-accent-soft: rgba(94, 106, 210, 0.11);
   --vid-ok: #18794e;
   --vid-warn: #b45309;

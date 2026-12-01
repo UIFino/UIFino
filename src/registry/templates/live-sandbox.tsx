@@ -1,7 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { ViewportSize } from "@/components/patterns/viewport-frame";
+import {
+  buildScopedTemplateSkinCss,
+  type ResolvedTemplateSkin
+} from "@/core/template-delivery";
 import type { ThemeMode } from "@/core/tokens";
 import { cn } from "@/lib/cn";
 import type { StarterTemplateSpec } from "./_taxonomy";
@@ -14,6 +18,7 @@ export interface TemplateLiveSandboxProps {
   readonly mode: ThemeMode;
   readonly viewport: ViewportSize;
   readonly isZh: boolean;
+  readonly activeSkin?: ResolvedTemplateSkin;
   readonly onSelectRoute?: (path: string) => void;
 }
 
@@ -398,20 +403,42 @@ export function TemplateLiveSandbox({
   mode,
   viewport,
   isZh,
+  activeSkin,
   onSelectRoute
 }: TemplateLiveSandboxProps) {
   const [billingYearly, setBillingYearly] = useState(false);
-  const c = getSandboxPalette(template, mode);
+  const rawScopeId = useId();
+  const scopeId = rawScopeId.replace(/[^a-zA-Z0-9_-]/g, "");
+  const activePalette = activeSkin ? (mode === "light" ? activeSkin.light : activeSkin.dark) : null;
+  const c = activePalette
+    ? {
+        canvas: activePalette.canvas,
+        surface: activePalette.surface,
+        elevated: activePalette.elevated,
+        border: activePalette.border,
+        ink: activePalette.ink,
+        muted: activePalette.muted,
+        accent: activePalette.accent,
+        accentFg: activePalette.accentFg
+      }
+    : getSandboxPalette(template, mode);
   const isMobile = viewport === "mobile";
   const currentRoute = routes.find((r) => r.path === activePath) ?? routes[0]!;
   const CustomSandbox = template.SandboxComponent;
+  const scopedSkinCss =
+    activeSkin && !activeSkin.isDefault
+      ? buildScopedTemplateSkinCss(scopeId, activeSkin, mode)
+      : "";
 
   if (CustomSandbox) {
     return (
       <div
-        className="min-h-[380px] transition-colors duration-200"
+        data-tpl-skin-scope={scopeId}
+        data-tpl-mode={mode}
+        className="@container min-h-[420px] w-full transition-colors duration-200"
         style={{ backgroundColor: c.canvas, color: c.ink }}
       >
+        {scopedSkinCss ? <style dangerouslySetInnerHTML={{ __html: scopedSkinCss }} /> : null}
         <CustomSandbox
           activePath={currentRoute.path}
           mode={mode}
@@ -424,9 +451,12 @@ export function TemplateLiveSandbox({
 
   return (
     <div
-      className="min-h-[380px] transition-colors duration-200"
+      data-tpl-skin-scope={scopeId}
+      data-tpl-mode={mode}
+      className="@container min-h-[380px] transition-colors duration-200"
       style={{ backgroundColor: c.canvas, color: c.ink }}
     >
+      {scopedSkinCss ? <style dangerouslySetInnerHTML={{ __html: scopedSkinCss }} /> : null}
       {/* Interactive In-Sandbox Top Navigation Bar */}
       <div
         className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2.5"
@@ -478,30 +508,67 @@ export function TemplateLiveSandbox({
 
 export function TemplateRouteMiniThumb({
   template,
-  route
+  route,
+  mode = "dark",
+  isZh = true
 }: {
   readonly template: StarterTemplateSpec;
   readonly route: TemplateRoutePageSpec;
+  readonly mode?: ThemeMode;
+  readonly isZh?: boolean;
 }) {
+  const thumbSrc =
+    mode === "light"
+      ? (route.thumbLight ?? route.thumbDark)
+      : (route.thumbDark ?? route.thumbLight);
+
+  if (thumbSrc) {
+    return (
+      <div
+        className="border-hairline relative aspect-[16/10] w-full overflow-hidden border"
+        style={{ backgroundColor: mode === "light" ? "#FAF9F6" : template.canvas }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={thumbSrc}
+          alt={isZh ? `${route.labelZh} 路由实拍` : `${route.labelEn} route preview`}
+          className="block h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+      </div>
+    );
+  }
+
   return (
     <div
-      className="grid h-24 content-between border p-2.5"
-      style={{ backgroundColor: template.canvas, borderColor: template.border }}
+      className="grid aspect-[16/10] w-full content-between border p-2.5"
+      style={{
+        backgroundColor: mode === "light" ? "#FAF9F6" : template.canvas,
+        borderColor: mode === "light" ? "#E2DFD7" : template.border
+      }}
     >
-      <div className="flex items-center justify-between">
-        <span className="font-mono text-[10px]" style={{ color: template.accent }}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="truncate font-mono text-[10px]" style={{ color: template.accent }}>
           {route.path}
         </span>
-        <span className="h-1.5 w-6" style={{ backgroundColor: template.border }} />
+        <span
+          className="h-1.5 w-8 shrink-0"
+          style={{ backgroundColor: mode === "light" ? "#E2DFD7" : template.border }}
+        />
       </div>
       <div className="grid grid-cols-3 gap-1.5">
         <div
-          className="col-span-2 h-8 border"
-          style={{ backgroundColor: template.surface, borderColor: template.border }}
+          className="col-span-2 h-10 border"
+          style={{
+            backgroundColor: mode === "light" ? "#FFFFFF" : template.surface,
+            borderColor: mode === "light" ? "#E2DFD7" : template.border
+          }}
         />
         <div
-          className="h-8 border"
-          style={{ backgroundColor: template.surface, borderColor: template.border }}
+          className="h-10 border"
+          style={{
+            backgroundColor: mode === "light" ? "#FFFFFF" : template.surface,
+            borderColor: mode === "light" ? "#E2DFD7" : template.border
+          }}
         />
       </div>
     </div>

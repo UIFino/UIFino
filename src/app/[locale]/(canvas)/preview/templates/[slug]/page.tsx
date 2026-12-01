@@ -8,7 +8,7 @@ export default async function IsolatedTemplatePreviewPage({
   searchParams
 }: {
   readonly params: Promise<{ locale: string; slug: string }>;
-  readonly searchParams: Promise<{ route?: string; mode?: string }>;
+  readonly searchParams: Promise<{ route?: string; mode?: string; skin?: string }>;
 }) {
   const { locale, slug } = await params;
   const sp = await searchParams;
@@ -17,12 +17,15 @@ export default async function IsolatedTemplatePreviewPage({
     notFound();
   }
 
-  const mode: ThemeMode = sp.mode === "light" ? "light" : "dark";
+  const mode: ThemeMode =
+    sp.mode === "light" || sp.mode === "dark" ? sp.mode : (template.defaultMode ?? "dark");
+
   return (
     <IsolatedTemplateCanvas
       templateId={template.id}
       initialRoute={sp.route}
       initialMode={mode}
+      initialSkin={sp.skin}
       isZh={locale === "zh"}
     />
   );

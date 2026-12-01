@@ -1,34 +1,37 @@
 #!/usr/bin/env node
-// UIFino Self-Contained Multi-File Template Cartridge Validator
+// UIFino Self-Contained Multi-File Template Cartridge Validator & Standalone Compile Gate (v2.0)
 // Usage:
-//   node .agents/skills/uifino-template-crafter/scripts/validate-template.mjs <template-slug>
+//   node .agents/skills/uifino-template-crafter/scripts/validate-template.mjs <template-slug> [--skip-compile]
 
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 
 const slug = process.argv[2];
+const skipCompile = process.argv.includes("--skip-compile");
 if (!slug) {
-  console.error("Usage: node validate-template.mjs <template-slug>");
+  console.error("Usage: node validate-template.mjs <template-slug> [--skip-compile]");
   process.exit(1);
 }
 
 const tplDir = path.resolve("src", "registry", "templates", slug);
 const metaFile = path.join(tplDir, "meta.ts");
 const sandboxFile = path.join(tplDir, "sandbox.tsx");
-const thumbFile = path.join(tplDir, "thumbnail.tsx");
 const sourceFile = path.join(tplDir, "source.ts");
 const projectDir = path.join(tplDir, "project");
 const designMdFile = path.join(projectDir, "DESIGN.md");
 const tokensCssFile = path.join(projectDir, "src", "styles", "tokens.css");
 const projCompDir = path.join(projectDir, "src", "components");
 const projAppDir = path.join(projectDir, "src", "app");
+const publicRoot = path.resolve("public");
 
 const errors = [];
+const warnings = [];
 
 for (const [f, label] of [
   [metaFile, "meta.ts"],
   [sandboxFile, "sandbox.tsx"],
-  [thumbFile, "thumbnail.tsx"],
   [sourceFile, "source.ts (run bundle-template.mjs)"],
   [designMdFile, "project/DESIGN.md"],
   [tokensCssFile, "project/src/styles/tokens.css"]
@@ -46,22 +49,61 @@ if (fs.existsSync(metaFile)) {
 
   for (const field of [
     "SandboxComponent:",
-    "ThumbnailComponent:",
     "filesSource",
+    "compatibleSkinIds:",
+    "references:",
+    "covers:",
     "detailOverride:",
     "routePages:",
     "includedBlocks:"
   ]) {
     if (!mSrc.includes(field)) {
-      errors.push(`meta.ts missing required self-contained binding "${field.replace(":", "")}"`);
+      errors.push(`meta.ts missing required v2.0 binding "${field.replace(":", "")}"`);
+    }
+  }
+
+  // Check compatibleSkinIds count >= 3
+  const compatMatch = mSrc.match(/compatibleSkinIds\s*:\s*\[([^\]]*)\]/);
+  const compatIds = compatMatch ? [...compatMatch[1].matchAll(/["']([^"']+)["']/g)] : [];
+  if (compatIds.length < 3) {
+    errors.push(`meta.ts must declare at least 3 compatibleSkinIds (found ${compatIds.length})`);
+  }
+
+  // Check references count >= 2
+  const refMatch = mSrc.match(/references\s*:\s*\[([^\]]*)\]/);
+  const refs = refMatch ? [...refMatch[1].matchAll(/["']([^"']+)["']/g)] : [];
+  if (refs.length < 2) {
+    errors.push(`meta.ts must record at least 2 studied real reference sites in references[]`);
+  }
+
+  // Verify covers files exist on disk
+  const coverPaths = [...mSrc.matchAll(/["'](\/templates\/[^"']+\.(?:jpg|jpeg|png|webp))["']/g)].map(
+    (m) => m[1]
+  );
+  if (coverPaths.length < 4) {
+    errors.push(`meta.ts covers must reference real captured 16:10 covers in /templates/${slug}/ (run capture-template.mjs)`);
+  }
+  for (const webPath of coverPaths) {
+    const absImg = path.join(publicRoot, webPath.replace(/^\//, ""));
+    if (!fs.existsSync(absImg)) {
+      errors.push(`Missing referenced image on disk: public${webPath}`);
     }
   }
 
   // Extract declared route paths inside detailOverride.routePages
-  const pathMatches = [...mSrc.matchAll(/path\s*:\s*["'](\/[^"']*)["']/g)];
+  const routePagesBlock = mSrc.match(/routePages\s*:\s*\[([\s\S]*?)\]\s*,?\s*\n\s*includedBlocks/);
+  const blockSrc = routePagesBlock ? routePagesBlock[1] : mSrc;
+  const pathMatches = [...blockSrc.matchAll(/path\s*:\s*["'](\/[^"']*)["']/g)];
   routePaths = pathMatches.map((m) => m[1]);
 
-  // Verify all includedBlocks hrefs point to real component directories
+  if (routePaths.length === 0) {
+    errors.push(`meta.ts detailOverride.routePages must declare at least 1 route`);
+  }
+  if (!blockSrc.includes("thumbDark:") || !blockSrc.includes("thumbLight:")) {
+    errors.push(`meta.ts routePages entries must bind real captured thumbDark and thumbLight images`);
+  }
+
+  // Verify includedBlocks hrefs point to existing component directories
   const hrefMatches = [...mSrc.matchAll(/href\s*:\s*["']\/components\/([^/"']+)\/([^/"']+)["']/g)];
   const compRoot = path.resolve("src", "registry", "components");
   for (const hm of hrefMatches) {
@@ -70,15 +112,49 @@ if (fs.existsSync(metaFile)) {
       fs.existsSync(path.join(compRoot, g, catId, compId, "meta.ts"))
     );
     if (!existsInAnyGroup) {
-      errors.push(`includedBlocks href "/components/${catId}/${compId}" does not match any registered component`);
+      errors.push(`includedBlocks href "/components/${catId}/${compId}" does not match any component directory`);
     }
   }
 }
 
+// DESIGN.md length & quality gate
 if (fs.existsSync(designMdFile)) {
-  const dLines = fs.readFileSync(designMdFile, "utf8").split("\n").length;
-  if (dLines < 25) {
-    errors.push(`project/DESIGN.md is too short (${dLines} lines < 25); include tokens, typography, and anti-AI-slop rules`);
+  const dTxt = fs.readFileSync(designMdFile, "utf8");
+  const dLines = dTxt.split("\n").length;
+  if (dLines < 30) {
+    errors.push(`project/DESIGN.md is too short (${dLines} lines < 30); include tokens, typography, layout rhythm, and anti-AI-slop rules`);
+  }
+  if (!dTxt.includes("--tpl-")) {
+    errors.push(`project/DESIGN.md must document the unified --tpl-* semantic token contract`);
+  }
+}
+
+// Unified --tpl-* token contract gate
+if (fs.existsSync(tokensCssFile)) {
+  const css = fs.readFileSync(tokensCssFile, "utf8");
+  for (const token of [
+    "--tpl-canvas",
+    "--tpl-surface",
+    "--tpl-elevated",
+    "--tpl-border",
+    "--tpl-ink",
+    "--tpl-muted",
+    "--tpl-accent",
+    "--tpl-accent-fg"
+  ]) {
+    if (!css.includes(token)) {
+      errors.push(`project/src/styles/tokens.css missing mandatory unified semantic token "${token}"`);
+    }
+  }
+  if (!css.includes('[data-theme="light"]') || !css.includes('[data-tpl-mode="light"]')) {
+    errors.push(`project/src/styles/tokens.css must support both [data-theme="light"] and [data-tpl-mode="light"]`);
+  }
+  if (!css.includes('[data-theme="dark"]') || !css.includes('[data-tpl-mode="dark"]')) {
+    errors.push(`project/src/styles/tokens.css must support both [data-theme="dark"] and [data-tpl-mode="dark"]`);
+  }
+  const legacyPrefixMatch = css.match(/--(?:obs|stp)-canvas\s*:/);
+  if (legacyPrefixMatch) {
+    errors.push(`project/src/styles/tokens.css still uses legacy private prefix (${legacyPrefixMatch[0]}); migrate strictly to --tpl-*`);
   }
 }
 
@@ -97,6 +173,7 @@ if (fs.existsSync(projCompDir)) {
 if (fs.existsSync(projAppDir)) {
   if (kind === "starter" && routePaths.length > 0) {
     for (const rp of routePaths) {
+      if (rp.includes("#")) continue;
       const relPage =
         rp === "/"
           ? path.join(projAppDir, "page.tsx")
@@ -120,29 +197,130 @@ if (fs.existsSync(sandboxFile)) {
   }
 }
 
-// Check forbidden placeholder copy across project/
-function checkForbiddenCopy(dir) {
+// Deep scan project/ for anti-AI-slop, alias leaks, legacy prefixes, and broken public image paths
+const FORBIDDEN_PATTERNS = [
+  { re: /lorem ipsum/i, msg: 'forbidden "lorem ipsum" placeholder copy' },
+  { re: /DESIGN\.MD VERIFIED/i, msg: 'forbidden self-promotional badge "DESIGN.MD VERIFIED"' },
+  { re: /\b(?:10,000\+|12,000\+|100,000\+)\s*(?:happy\s+users|teams|developers|工程团队)/i, msg: "forbidden fake vanity metric hype copy" },
+  { re: /(?:P99\s+Edge\s+Sync|Multi-Region\s+SLA|Deltas\s*\/\s*Second|sync-worker-tyo)/i, msg: "forbidden cliché fake cloud-telemetry AI trope" },
+  { re: /\b(?:0[1-9]\s*\/\/\s*[\u4e00-\u9fffA-Za-z]|SEC\s*·\s*0|TOL\s*·\s*0|FIG\s+1\.0|AXIS\s*·\s*X)/, msg: "forbidden mechanical AI numbering eyebrow" },
+  { re: /from\s+["']@\//, msg: 'forbidden "@/" path alias inside project/ (use clean relative imports)' },
+  { re: /var\(--(?:obs|stp)-/, msg: "legacy private CSS variable prefix (--obs-* / --stp-*); use unified --tpl-*" }
+];
+
+function scanProjectTree(dir) {
   if (!fs.existsSync(dir)) return;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      checkForbiddenCopy(full);
-    } else if (entry.name.endsWith(".tsx") || entry.name.endsWith(".md")) {
+      scanProjectTree(full);
+    } else if (/\.(?:tsx?|md|css)$/.test(entry.name)) {
+      const rel = path.relative(tplDir, full);
       const txt = fs.readFileSync(full, "utf8");
-      if (/lorem ipsum/i.test(txt)) {
-        errors.push(`${path.relative(tplDir, full)} contains forbidden "lorem ipsum" placeholder copy`);
+      for (const rule of FORBIDDEN_PATTERNS) {
+        if (rule.re.test(txt)) {
+          errors.push(`${rel} contains ${rule.msg}`);
+        }
       }
-      if (/DESIGN\.MD VERIFIED/i.test(txt)) {
-        errors.push(`${path.relative(tplDir, full)} contains forbidden self-promotional badge "DESIGN.MD VERIFIED"`);
+      // Verify any /templates/<slug>/... image reference inside TSX exists on disk
+      if (entry.name.endsWith(".tsx")) {
+        for (const m of txt.matchAll(/["'](\/templates\/[^"']+\.(?:png|jpg|jpeg|webp|svg))["']/g)) {
+          const absImg = path.join(publicRoot, m[1].replace(/^\//, ""));
+          if (!fs.existsSync(absImg)) {
+            errors.push(`${rel} references missing image public${m[1]}`);
+          }
+        }
       }
     }
   }
 }
-checkForbiddenCopy(projectDir);
+scanProjectTree(projectDir);
+
+// Standalone Export Compile Verification Gate
+if (!skipCompile && errors.length === 0 && fs.existsSync(sourceFile)) {
+  const srcText = fs.readFileSync(sourceFile, "utf8");
+  const objStart = srcText.indexOf("{");
+  const objEnd = srcText.lastIndexOf("}");
+  if (objStart === -1 || objEnd === -1) {
+    errors.push("Could not parse filesSource object from source.ts");
+  } else {
+    let exportedFiles;
+    try {
+      exportedFiles = JSON.parse(srcText.slice(objStart, objEnd + 1));
+    } catch (err) {
+      errors.push(`source.ts is not cleanly JSON-parseable (re-run bundle-template.mjs): ${err.message}`);
+    }
+
+    if (exportedFiles) {
+      const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), `uifino-tpl-build-${slug}-`));
+      try {
+        for (const [relPath, content] of Object.entries(exportedFiles)) {
+          const dest = path.join(tempRoot, relPath);
+          fs.mkdirSync(path.dirname(dest), { recursive: true });
+          fs.writeFileSync(dest, content, "utf8");
+        }
+
+        if (!exportedFiles["tsconfig.json"]) {
+          fs.writeFileSync(
+            path.join(tempRoot, "tsconfig.json"),
+            JSON.stringify(
+              {
+                compilerOptions: {
+                  target: "ES2022",
+                  lib: ["dom", "dom.iterable", "esnext"],
+                  strict: true,
+                  noEmit: true,
+                  esModuleInterop: true,
+                  module: "esnext",
+                  moduleResolution: "bundler",
+                  jsx: "react-jsx",
+                  skipLibCheck: true
+                },
+                include: ["**/*.ts", "**/*.tsx"]
+              },
+              null,
+              2
+            ),
+            "utf8"
+          );
+        }
+
+        // Link workspace node_modules via junction (Windows) or symlink (POSIX) for zero-latency offline tsc check
+        const repoNodeModules = path.resolve("node_modules");
+        const tempNodeModules = path.join(tempRoot, "node_modules");
+        fs.symlinkSync(repoNodeModules, tempNodeModules, process.platform === "win32" ? "junction" : "dir");
+
+        const tscBin = path.resolve("node_modules", "typescript", "bin", "tsc");
+        const res = spawnSync(process.execPath, [tscBin, "--noEmit", "-p", path.join(tempRoot, "tsconfig.json")], {
+          cwd: tempRoot,
+          encoding: "utf8"
+        });
+
+        if (res.status !== 0) {
+          errors.push(
+            `Standalone exported project failed strict TypeScript check (tsc --noEmit):\n${(res.stdout || res.stderr || "").trim()}`
+          );
+        } else {
+          console.log(`[COMPILE-OK] Standalone unpacked "${slug}" (${Object.keys(exportedFiles).length} files) passed strict tsc --noEmit!`);
+        }
+      } finally {
+        try {
+          const tempNm = path.join(tempRoot, "node_modules");
+          if (fs.existsSync(tempNm)) fs.rmSync(tempNm, { recursive: true, force: true });
+          fs.rmSync(tempRoot, { recursive: true, force: true });
+        } catch {
+          // Ignore temp cleanup errors
+        }
+      }
+    }
+  }
+}
+
+for (const w of warnings) console.warn(`[WARN] template/${slug}: ${w}`);
 
 if (errors.length > 0) {
   for (const e of errors) console.error(`[FAIL] template/${slug}: ${e}`);
   process.exit(1);
 }
 
-console.log(`[PASS] template/${slug} passed multi-file runnable project & single-source sandbox gates!`);
+console.log(`[PASS] template/${slug} passed v2.0 multi-file, anti-slop, unified-token, cover & standalone-compile gates!`);

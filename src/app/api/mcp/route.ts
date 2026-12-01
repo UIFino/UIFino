@@ -22,7 +22,7 @@ import {
   serializeTypographyCode
 } from "@/core/studios/typography";
 import { compileStyleCssVariables, compileStyleDesignMd } from "@/core/styles";
-import { getTemplateFiles } from "@/core/template-delivery";
+import { getTemplateFiles, resolveTemplateSkin } from "@/core/template-delivery";
 import { type RadiusStop, resolveWorkbenchTokens } from "@/core/tokens";
 import { CATALOG_ITEMS, findCatalogBrandById } from "@/registry/catalog";
 import {
@@ -98,12 +98,28 @@ const MCP_TOOLS = [
   {
     name: "get_component_code",
     description:
-      "Generate React + Tailwind component source, Demo.tsx, tokens.css, dependencies, and 6-in-1 AI build prompt tuned to active skin and radius.",
+      "Search published real components (by query, assetType, or category when id is omitted) or fetch exact React + Tailwind component source, clean Demo.tsx, dual-mode tokens.css, dependencies, and 6-in-1 AI build prompt tuned to skin/radius/density.",
     inputSchema: {
       type: "object",
       properties: {
-        category: { type: "string", default: "hero" },
-        id: { type: "string", default: "hero-telemetry-counter" },
+        id: {
+          type: "string",
+          description:
+            "Optional exact component id (e.g. pricing-3tier-divided). Omit to list or search published components."
+        },
+        query: {
+          type: "string",
+          description: "Optional keyword search across component id, name, tags, and description"
+        },
+        assetType: {
+          type: "string",
+          enum: ["all", "section", "block", "motion"],
+          default: "all"
+        },
+        category: {
+          type: "string",
+          description: "Optional category slug filter (e.g. hero, pricing, auth, stats)"
+        },
         skin: { type: "string", default: "linear" },
         radius: { type: "number", enum: [0, 4, 8, 12, 16], default: 8 },
         density: { type: "string", enum: ["compact", "default", "spacious"], default: "default" },
@@ -114,11 +130,15 @@ const MCP_TOOLS = [
   {
     name: "scaffold_template",
     description:
-      "Retrieve multi-page Next.js starter kits or single-page templates with routes, included component blocks, directory tree, and CSS tokens.",
+      "Retrieve multi-page Next.js starter kits or single-page templates with routes, included component blocks, directory tree, skin-adapted CSS tokens, and full multi-file source.",
     inputSchema: {
       type: "object",
       properties: {
         id: { type: "string", description: "Optional template id (e.g. obsidian-saas-kit)" },
+        skin: {
+          type: "string",
+          description: "Optional compatible catalog brand or UI style skin id to apply to tokens.css & DESIGN.md"
+        },
         kind: { type: "string", enum: ["all", "starter", "page"], default: "all" },
         scene: {
           type: "string",
@@ -283,19 +303,67 @@ function executeTool(name: string, args: ToolArgs): unknown {
 
     case "get_component_code": {
       const allFlat = getAllComponentsFlat();
-      const requestedId = asString(args.id, "hero-telemetry-counter");
-      const requestedCat = asString(args.category);
+      const requestedId = asString(args.id).trim();
+      const requestedCat = asString(args.category).trim();
+      const requestedAssetType = asString(args.assetType).trim().toLowerCase();
+      const q = asString(args.query).trim().toLowerCase();
+      const hasAssetTypeFilter = requestedAssetType.length > 0;
+
+      if (!requestedId || q.length > 0 || hasAssetTypeFilter) {
+        const catLower = requestedCat.toLowerCase();
+        const matched = allFlat.filter((item) => {
+          const typeOk =
+            !requestedAssetType ||
+            requestedAssetType === "all" ||
+            item.assetType === requestedAssetType;
+          const catOk =
+            !catLower || catLower === "all" || item.categoryId.toLowerCase() === catLower;
+          const qOk =
+            !q ||
+            [
+              item.id,
+              item.name,
+              item.nameZh ?? "",
+              item.categoryId,
+              item.categoryName,
+              item.categoryNameZh,
+              item.subcat,
+              ...item.tags,
+              item.descEn,
+              item.descZh
+            ]
+              .join(" ")
+              .toLowerCase()
+              .includes(q);
+          return typeOk && catOk && qOk;
+        });
+
+        return {
+          total: matched.length,
+          items: matched.map((c) => ({
+            id: c.id,
+            name: c.name,
+            nameZh: c.nameZh ?? c.name,
+            category: c.categoryId,
+            assetType: c.assetType,
+            descEn: c.descEn,
+            dependencies: [...getComponentDependencies(c)],
+            shadcnRegistryPath: `/r/components/${c.categoryId}/${c.id}.json`
+          }))
+        };
+      }
 
       let resolved = requestedCat ? findComponentAsset(requestedCat, requestedId) : undefined;
-      if (!resolved) {
-        const byId = allFlat.find((a) => a.id === requestedId) ?? allFlat[0];
+      if (!resolved && !requestedCat) {
+        const byId = allFlat.find((a) => a.id === requestedId);
         if (byId) {
           resolved = findComponentAsset(byId.categoryId, byId.id);
         }
       }
       if (!resolved) {
         return {
-          error: "Component not found",
+          error: `Unknown component id "${requestedId}"${requestedCat ? ` in category "${requestedCat}"` : ""}.`,
+          availableIds: allFlat.map((c) => c.id),
           availableCategories: COMPONENT_CATEGORIES.map((c) => c.id)
         };
       }
@@ -348,13 +416,17 @@ function executeTool(name: string, args: ToolArgs): unknown {
         component: {
           id: resolved.item.id,
           name: resolved.item.name,
+          nameZh: resolved.item.nameZh ?? resolved.item.name,
           category: resolved.category.id,
           assetType: resolved.category.assetType,
           dependencies,
-          props: getComponentPropsSpec(resolved.item)
+          props: getComponentPropsSpec(resolved.item),
+          shadcnRegistryPath: `/r/components/${resolved.category.id}/${resolved.item.id}.json`
         },
         skin: tokens.skinName,
         radius: tokens.radius,
+        density: tokens.density,
+        mode: tokens.mode,
         componentCode,
         demoCode,
         tokensCss: cssTokens,
@@ -364,6 +436,7 @@ function executeTool(name: string, args: ToolArgs): unknown {
 
     case "scaffold_template": {
       const id = asString(args.id).trim();
+      const requestedSkin = asString(args.skin).trim() || undefined;
       if (id) {
         const tpl = findTemplateById(id);
         if (!tpl) {
@@ -371,21 +444,31 @@ function executeTool(name: string, args: ToolArgs): unknown {
             error: `Unknown template "${id}". Available: ${TEMPLATE_ITEMS.map((t) => t.id).join(", ")}`
           };
         }
-        const detail = getTemplateDetailBundle(tpl);
-        const files = getTemplateFiles(tpl);
+        const resolvedSkin = resolveTemplateSkin(tpl, ALL_WORKBENCH_SKINS, requestedSkin);
+        const detail = getTemplateDetailBundle(tpl, resolvedSkin.id);
+        const files = getTemplateFiles(tpl, resolvedSkin);
+        const skinQuery = resolvedSkin.isDefault ? "" : `?skin=${encodeURIComponent(resolvedSkin.id)}`;
         const { filesSource: _fs, SandboxComponent: _sb, ThumbnailComponent: _th, ...templateMeta } = tpl;
         void _fs;
         void _sb;
         void _th;
         return {
           template: templateMeta,
+          activeSkin: {
+            id: resolvedSkin.id,
+            name: resolvedSkin.name,
+            isDefault: resolvedSkin.isDefault
+          },
+          compatibleSkinIds: detail.compatibleSkins.map((s) => s.id),
           routePages: detail.routePages,
           includedBlocks: detail.includedBlocks,
           directoryTree: detail.directoryTree,
           cssVariables: detail.cssVariables,
           aiPrompt: detail.aiPrompt,
           files,
-          downloadZipPath: `/api/templates/${tpl.id}/download`
+          registryUrl: `/r/tpl-${tpl.id}.json${skinQuery}`,
+          shadcnCli: `npx shadcn@latest add https://uifino.dev/r/tpl-${tpl.id}.json${skinQuery}`,
+          downloadZipPath: `/api/templates/${tpl.id}/download${skinQuery}`
         };
       }
 
@@ -407,7 +490,10 @@ function executeTool(name: string, args: ToolArgs): unknown {
           scene: t.scene,
           routes: t.routes,
           skinId: t.skinId,
-          cli: `npx uifino@latest create ${t.id}`
+          compatibleSkinIds: t.compatibleSkinIds ?? [t.skinId],
+          registryUrl: `/r/tpl-${t.id}.json`,
+          shadcnCli: `npx shadcn@latest add https://uifino.dev/r/tpl-${t.id}.json`,
+          downloadZipPath: `/api/templates/${t.id}/download`
         }))
       };
     }

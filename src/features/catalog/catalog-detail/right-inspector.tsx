@@ -9,7 +9,9 @@ import { SegmentedControl } from "@/components/primitives/segmented";
 import type { CatalogBrandSpec } from "@/core/design-md";
 import type { ThemeMode } from "@/core/tokens";
 import { useClipboard } from "@/hooks/use-clipboard";
+import { Link } from "@/i18n/navigation";
 import { BrandLogoMark, CATALOG_CATEGORY_LABELS } from "@/registry/catalog";
+import { findTemplatesForSkin } from "@/registry/templates";
 
 export interface CatalogRightInspectorProps {
   readonly item: CatalogBrandSpec;
@@ -75,6 +77,7 @@ export function CatalogRightInspector({
       : item.fonts.display;
 
   const openAltCss = `/* ${item.name} Free Open-Source Font Stack */\n--font-sans: "${openAlt.split("+")[0]?.trim() || "Inter"}", system-ui, sans-serif;\n--font-mono: "${openAlt.split("+")[1]?.trim() || "JetBrains Mono"}", ui-monospace, monospace;`;
+  const matchingTemplates = findTemplatesForSkin(item.id).slice(0, 3);
 
   return (
     <aside className="border-t border-hairline bg-surface/40 xl:sticky xl:top-[calc(var(--header-h)+44px)] xl:h-[calc(100dvh-var(--header-h)-44px)] xl:overflow-y-auto xl:border-t-0 xl:border-l">
@@ -231,6 +234,69 @@ export function CatalogRightInspector({
           </div>
         </div>
       </div>
+
+      {/* Region 5: Matching Ready Templates carrying this brand's skin */}
+      {matchingTemplates.length > 0 ? (
+        <div className="grid gap-2.5 border-t border-hairline p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="eyebrow-mono">
+              {isZh ? "同气质现成模板" : "READY TEMPLATES"}
+            </span>
+            <Link
+              href="/templates"
+              className="font-mono text-[10.5px] text-muted hover:text-accent-text"
+            >
+              {isZh ? "全部模板 →" : "All →"}
+            </Link>
+          </div>
+          <div className="grid gap-1.5">
+            {matchingTemplates.map((tpl) => {
+              const coverThumb =
+                paletteMode === "light"
+                  ? (tpl.covers?.light ?? tpl.covers?.dark)
+                  : (tpl.covers?.dark ?? tpl.covers?.light);
+              return (
+                <Link
+                  key={tpl.id}
+                  href={`/templates/${tpl.id}?skin=${encodeURIComponent(item.id)}`}
+                  className="group flex items-center justify-between gap-2.5 border border-hairline bg-canvas p-2 transition-colors hover:border-accent-border"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    {coverThumb ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={coverThumb}
+                        alt={isZh ? tpl.nameZh : tpl.name}
+                        className="h-7 w-11 shrink-0 border border-hairline object-cover object-top"
+                      />
+                    ) : (
+                      <span
+                        className="inline-block h-7 w-11 shrink-0 border border-hairline"
+                        style={{ backgroundColor: tpl.canvas }}
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <div className="truncate text-xs font-semibold text-ink group-hover:text-accent-text">
+                        {isZh ? tpl.nameZh : tpl.name}
+                      </div>
+                      <div className="truncate font-mono text-[9.5px] text-subtle">
+                        {tpl.kind === "starter"
+                          ? isZh
+                            ? `整站 ${tpl.pagesCount} 页 · 套用 ${item.name}`
+                            : `${tpl.pagesCount}P Starter · ${item.name}`
+                          : isZh
+                            ? `单页模板 · 套用 ${item.name}`
+                            : `Page Kit · ${item.name}`}
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-subtle group-hover:text-accent-text" />
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
     </aside>
   );
 }

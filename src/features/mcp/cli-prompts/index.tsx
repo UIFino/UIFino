@@ -81,9 +81,9 @@ export function McpCliAndPromptsSection() {
             descEn: "Install component + Demo.tsx + tokens.css"
           },
           {
-            cmd: `npx uifino@latest create obsidian-saas-kit`,
-            descZh: "初始化整站工程模板",
-            descEn: "Scaffold full Next.js starter template"
+            cmd: `node scripts/uifino-cli.mjs create obsidian-saas-kit --url ${origin}`,
+            descZh: "从本地或自建站点一键拉取多文件整站工程（含 .mcp.json）",
+            descEn: "Scaffold complete multi-file starter project + .mcp.json locally"
           }
         ];
 

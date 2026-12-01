@@ -1,21 +1,23 @@
 "use client";
 
-import { ArrowUpRight, Blocks, Layers } from "lucide-react";
+import { ArrowUpRight, Blocks, FileText, Layers } from "lucide-react";
 import { CodeViewer } from "@/components/patterns/code-viewer";
 import { Badge } from "@/components/primitives/badge";
-import { useClipboard } from "@/hooks/use-clipboard";
+import type { ThemeMode } from "@/core/tokens";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { getAllComponentsFlat } from "@/registry/components";
 import {
+  type ResolvedTemplateDetailBundle,
   type StarterTemplateSpec,
-  type TemplateDetailBundle,
   TemplateRouteMiniThumb
 } from "@/registry/templates";
 
 export interface TemplateBreakdownSectionsProps {
   readonly template: StarterTemplateSpec;
-  readonly bundle: TemplateDetailBundle;
+  readonly bundle: ResolvedTemplateDetailBundle;
   readonly activePath: string;
+  readonly mode: ThemeMode;
   readonly isZh: boolean;
   readonly onPickRouteCard: (path: string) => void;
 }
@@ -24,32 +26,27 @@ export function TemplateBreakdownSections({
   template,
   bundle,
   activePath,
+  mode,
   isZh,
   onPickRouteCard
 }: TemplateBreakdownSectionsProps) {
-  const { copy } = useClipboard();
-  const swatches = [
-    { role: isZh ? "画布底色 Canvas" : "Canvas", hex: template.canvas },
-    { role: isZh ? "表面卡片 Surface" : "Surface", hex: template.surface },
-    { role: isZh ? "细线描边 Border" : "Border", hex: template.border },
-    { role: isZh ? "品牌强调色 Accent" : "Accent", hex: template.accent }
-  ];
+  const publishedComponentIds = new Set(getAllComponentsFlat().map((item) => item.id));
 
   return (
-    <div className="grid gap-6">
-      {/* 1. All Pages Included Thumbnail Matrix */}
-      <section className="border border-hairline bg-surface p-5">
-        <div className="mb-4 flex items-center justify-between gap-2">
+    <div className="grid gap-5">
+      {/* 1. All Pages Included Real Screenshot Matrix */}
+      <section className="border-hairline bg-surface border p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Layers className="h-4 w-4 text-accent-text" />
-            <h2 className="eyebrow-mono m-0 text-ink">
+            <Layers className="text-accent-text h-4 w-4" />
+            <h2 className="eyebrow-mono text-ink m-0">
               {isZh
-                ? `01 — 包含页面矩阵 (${bundle.routePages.length} 屏 / 路由)`
-                : `01 — ALL PAGES INCLUDED (${bundle.routePages.length})`}
+                ? `包含页面与路由矩阵 (${bundle.routePages.length})`
+                : `ALL PAGES INCLUDED (${bundle.routePages.length})`}
             </h2>
           </div>
-          <span className="font-mono-ui text-[11px] text-subtle">
-            {isZh ? "点击任意子页同步切换上方沙盒" : "Click any route to preview above"}
+          <span className="font-mono-ui text-subtle text-[11px]">
+            {isZh ? "点击任意子页直接切入真机预览" : "Click any route to launch live preview"}
           </span>
         </div>
 
@@ -62,21 +59,28 @@ export function TemplateBreakdownSections({
                 type="button"
                 onClick={() => onPickRouteCard(rp.path)}
                 className={cn(
-                  "flex cursor-pointer flex-col gap-2.5 border p-3 text-left transition-colors",
+                  "group flex cursor-pointer flex-col gap-2.5 border p-2.5 text-left transition-colors",
                   active
                     ? "border-accent-border bg-accent-soft/40"
                     : "border-hairline bg-canvas hover:border-accent-border"
                 )}
               >
-                <TemplateRouteMiniThumb template={template} route={rp} />
-                <div className="min-w-0">
+                <TemplateRouteMiniThumb
+                  template={template}
+                  route={rp}
+                  mode={mode}
+                  isZh={isZh}
+                />
+                <div className="min-w-0 px-0.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-xs font-semibold text-ink">
+                    <span className="text-ink truncate text-xs font-semibold">
                       {isZh ? rp.labelZh : rp.labelEn}
                     </span>
-                    <span className="font-mono text-[11px] text-accent-text">{rp.path}</span>
+                    <span className="text-accent-text shrink-0 font-mono text-[11px]">
+                      {rp.path}
+                    </span>
                   </div>
-                  <p className="mt-1 line-clamp-2 text-[11.5px] leading-[1.45] text-muted">
+                  <p className="text-muted mt-1 line-clamp-2 text-[11.5px] leading-[1.45]">
                     {isZh ? rp.summaryZh : rp.summaryEn}
                   </p>
                 </div>
@@ -87,97 +91,108 @@ export function TemplateBreakdownSections({
       </section>
 
       {/* 2. Included Blocks Linking Directly to Component Library */}
-      <section className="border border-hairline bg-surface p-5">
-        <div className="mb-4 flex items-center justify-between gap-2">
+      <section className="border-hairline bg-surface border p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Blocks className="h-4 w-4 text-accent-text" />
-            <h2 className="eyebrow-mono m-0 text-ink">
+            <Blocks className="text-accent-text h-4 w-4" />
+            <h2 className="eyebrow-mono text-ink m-0">
               {isZh
-                ? `02 — 组成积木拆解（点击单独拿走某一块）`
-                : "02 — INCLUDED BLOCKS (CLICK TO EXTRACT)"}
+                ? "组成积木拆解（点击单独提取组件）"
+                : "INCLUDED BLOCKS (EXTRACT INDIVIDUAL COMPONENTS)"}
             </h2>
           </div>
           <Link
             href="/components"
-            className="font-mono-ui text-xs text-muted hover:text-accent-text"
+            className="font-mono-ui text-muted hover:text-accent-text text-xs"
           >
             {isZh ? "全部组件库 →" : "All Components →"}
           </Link>
         </div>
 
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          {bundle.includedBlocks.map((block) => (
-            <Link
-              key={block.id}
-              href={block.href}
-              className="group flex items-center justify-between gap-3 border border-hairline bg-canvas p-3.5 transition-colors hover:border-accent-border"
-            >
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <Badge>{isZh ? block.roleZh : block.roleEn}</Badge>
+          {bundle.includedBlocks.map((block) => {
+            const isPublished = publishedComponentIds.has(block.id);
+            if (!isPublished) {
+              return (
+                <div
+                  key={block.id}
+                  className="border-hairline bg-canvas/70 flex items-start justify-between gap-3 border p-3.5"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <Badge>{isZh ? block.roleZh : block.roleEn}</Badge>
+                    </div>
+                    <div className="text-ink mt-2 truncate text-xs font-semibold">
+                      {isZh ? block.nameZh : block.nameEn}
+                    </div>
+                    <div className="text-subtle mt-0.5 truncate font-mono text-[11px]">
+                      {block.id}
+                    </div>
+                  </div>
+                  <Badge className="text-subtle shrink-0">
+                    {isZh ? "模板内置" : "Built-in"}
+                  </Badge>
                 </div>
-                <div className="mt-2 truncate text-xs font-semibold text-ink group-hover:text-accent-text">
-                  {isZh ? block.nameZh : block.nameEn}
+              );
+            }
+
+            return (
+              <Link
+                key={block.id}
+                href={`${block.href}?skin=${encodeURIComponent(bundle.activeSkin.id)}`}
+                className="group border-hairline bg-canvas hover:border-accent-border flex items-center justify-between gap-3 border p-3.5 transition-colors"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <Badge>{isZh ? block.roleZh : block.roleEn}</Badge>
+                  </div>
+                  <div className="text-ink group-hover:text-accent-text mt-2 truncate text-xs font-semibold">
+                    {isZh ? block.nameZh : block.nameEn}
+                  </div>
+                  <div className="text-subtle mt-0.5 truncate font-mono text-[11px]">
+                    {block.id}
+                  </div>
                 </div>
-                <div className="mt-0.5 truncate font-mono text-[11px] text-subtle">
-                  {block.id}
-                </div>
-              </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-subtle transition-colors group-hover:text-accent-text" />
-            </Link>
-          ))}
+                <ArrowUpRight className="text-subtle group-hover:text-accent-text h-4 w-4 shrink-0 transition-colors" />
+              </Link>
+            );
+          })}
         </div>
       </section>
 
-      {/* 3. Global Tokens, Fonts & Project Tree */}
+      {/* 3. Root DESIGN.md Guardrails & Project Directory Tree */}
       <section className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-        <div className="grid content-start gap-4 border border-hairline bg-surface p-5">
-          <div className="eyebrow-mono">
-            {isZh ? "03 — 全局令牌与字体授权" : "03 — GLOBAL TOKENS & TYPOGRAPHY"}
+        <div className="min-w-0">
+          <div className="mb-2 flex items-center gap-1.5">
+            <FileText className="text-accent-text h-3.5 w-3.5" />
+            <span className="eyebrow-mono">
+              {isZh ? "根目录 DESIGN.md（AI 扩写护栏）" : "ROOT DESIGN.MD (AI GUARDRAILS)"}
+            </span>
           </div>
-
-          <div className="grid grid-cols-2 gap-2.5">
-            {swatches.map((s) => (
-              <button
-                key={s.role}
-                type="button"
-                onClick={() => void copy(s.hex, `Copied ${s.hex}`)}
-                className="flex cursor-pointer items-center gap-2.5 border border-hairline bg-canvas p-2.5 text-left transition-colors hover:border-accent-border"
-              >
-                <span
-                  className="h-7 w-7 shrink-0 border border-hairline"
-                  style={{ backgroundColor: s.hex }}
-                />
-                <div className="min-w-0">
-                  <div className="truncate text-[11.5px] font-medium text-ink">{s.role}</div>
-                  <div className="font-mono text-[11px] text-accent-text">{s.hex}</div>
-                </div>
-              </button>
-            ))}
-          </div>
-
-          <div className="grid gap-2 border border-hairline bg-code p-3.5 text-xs">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-muted">{isZh ? "字体配对" : "Font Stack"}</span>
-              <span className="font-mono font-semibold text-ink">
-                {bundle.fontDisplay} / {bundle.fontBody} / {bundle.fontMono}
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-2 border-t border-hairline pt-2">
-              <span className="text-muted">{isZh ? "商用授权" : "License"}</span>
-              <span className="text-emerald-400">
-                {isZh ? bundle.licenseNoteZh : bundle.licenseNoteEn}
-              </span>
-            </div>
-          </div>
+          <CodeViewer
+            code={bundle.designMd || bundle.aiPrompt}
+            lang="markdown"
+            title="DESIGN.md"
+            copyLabel={isZh ? "复制 DESIGN.md" : "Copy DESIGN.md"}
+            maxHeightClassName="max-h-[420px]"
+          />
         </div>
 
-        <CodeViewer
-          code={bundle.directoryTree}
-          lang="bash"
-          title={isZh ? "Next.js 工程目录树" : "Next.js App Router Tree"}
-          copyLabel={isZh ? "复制目录" : "Copy Tree"}
-        />
+        <div className="min-w-0">
+          <div className="mb-2 flex items-center gap-1.5">
+            <Layers className="text-accent-text h-3.5 w-3.5" />
+            <span className="eyebrow-mono">
+              {isZh ? "真实多文件目录树" : "MULTI-FILE PROJECT TREE"}
+            </span>
+          </div>
+          <CodeViewer
+            code={bundle.directoryTree}
+            lang="bash"
+            title={`${template.id}/ (${Object.keys(bundle.files).length} files)`}
+            copyLabel={isZh ? "复制目录" : "Copy Tree"}
+            maxHeightClassName="max-h-[420px]"
+          />
+        </div>
       </section>
     </div>
   );

@@ -112,10 +112,33 @@ describe("core/search", () => {
     expect(styleFiltered[0]?.href).toBe("/styles/frosted-glass");
   });
 
-  it("queries MCP sandbox and emits structured protocol JSON", () => {
-    const res = queryMcpSandbox(MOCK_SNAPSHOT, { style: "dark-minimal", query: "counter" });
+  it("queries MCP sandbox and emits structured protocol JSON including matched templates", () => {
+    const snapshotWithTemplates: McpRegistrySnapshot = {
+      ...MOCK_SNAPSHOT,
+      templates: [
+        {
+          id: "obsidian-saas-kit",
+          kind: "starter",
+          scene: "saas",
+          category: "SaaS",
+          name: "Obsidian SaaS",
+          nameZh: "黑曜石官网",
+          skinId: "linear",
+          compatibleSkinIds: ["linear", "vercel"],
+          routes: ["Landing", "Pricing", "Docs"],
+          descEn: "Dark minimal multi-page SaaS starter kit",
+          descZh: "深色极简多路由 SaaS 产品官网"
+        }
+      ]
+    };
+    const res = queryMcpSandbox(snapshotWithTemplates, {
+      style: "dark-minimal",
+      query: "saas pricing"
+    });
     expect(res.brands[0]?.id).toBe("linear");
-    expect(res.assets[0]?.id).toBe("hero-telemetry-counter");
-    expect(JSON.parse(res.jsonPayload).protocol).toBe("uifino-mcp/1.0");
+    expect(res.templates[0]?.id).toBe("obsidian-saas-kit");
+    const parsed = JSON.parse(res.jsonPayload);
+    expect(parsed.protocol).toBe("uifino-mcp/1.0");
+    expect(parsed.matched_templates[0]?.registry).toBe("/r/tpl-obsidian-saas-kit.json");
   });
 });

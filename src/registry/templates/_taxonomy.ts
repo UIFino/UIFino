@@ -23,6 +23,13 @@ export type TemplateSceneFilter = "all" | TemplateScene;
 export type SandboxRouteKind =
   "landing" | "pricing" | "docs" | "changelog" | "login" | "dashboard" | "chat" | "settings";
 
+export interface TemplateCoverSet {
+  readonly dark: string;
+  readonly light: string;
+  readonly enDark?: string;
+  readonly enLight?: string;
+}
+
 export interface TemplateRoutePageSpec {
   readonly path: string;
   readonly labelZh: string;
@@ -30,6 +37,8 @@ export interface TemplateRoutePageSpec {
   readonly summaryZh: string;
   readonly summaryEn: string;
   readonly kind?: SandboxRouteKind;
+  readonly thumbDark?: string;
+  readonly thumbLight?: string;
 }
 
 export interface TemplateIncludedBlock {
@@ -116,8 +125,12 @@ export interface StarterTemplateSpec {
   readonly name: string;
   readonly nameZh: string;
   readonly stack: string;
+  readonly defaultMode?: ThemeMode;
   readonly skinId: string;
   readonly skinLabel: string;
+  readonly compatibleSkinIds?: readonly string[];
+  readonly references?: readonly string[];
+  readonly covers?: TemplateCoverSet;
   readonly accent: string;
   readonly canvas: string;
   readonly surface: string;
@@ -138,4 +151,19 @@ export interface StarterTemplateSpec {
     readonly mode: ThemeMode;
   }>;
   readonly detailOverride?: TemplateDetailOverride;
+}
+
+export function getActiveTemplateScenes(
+  items: readonly StarterTemplateSpec[],
+  kind: TemplateKindFilter = "all"
+): readonly TemplateSceneFilter[] {
+  const scoped = kind === "all" ? items : items.filter((item) => item.kind === kind);
+  const present = new Set<TemplateScene>(scoped.map((item) => item.scene));
+  const ordered =
+    kind === "starter"
+      ? STARTER_SCENES
+      : kind === "page"
+        ? PAGE_SCENES
+        : [...STARTER_SCENES, ...PAGE_SCENES];
+  return ["all", ...ordered.filter((scene) => present.has(scene))];
 }

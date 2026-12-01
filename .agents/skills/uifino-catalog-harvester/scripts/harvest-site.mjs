@@ -298,11 +298,11 @@ async function triggerLazyAndReturnTop(cdp, maxScrollCap = 16000) {
         }
         const total = Math.max(document.body?.scrollHeight || 0, document.documentElement?.scrollHeight || 0, 2400);
         const cap = Math.min(total, ${maxScrollCap});
-        for (let y = 0; y <= cap; y += 600) {
+        for (let y = 0; y <= cap; y += 500) {
           window.scrollTo(0, y);
-          await new Promise(r => setTimeout(r, 180));
+          await new Promise(r => setTimeout(r, 340));
         }
-        // Wait up to 4s for decoded images across the page so avatars & cards don't stay gray placeholders
+        // Wait up to 4.5s for decoded images across the page so avatars & cards don't stay gray placeholders
         const waitImgs = Promise.all(
           Array.from(document.images).map((img) => {
             if (!img.src && !img.srcset) return Promise.resolve();
@@ -311,13 +311,16 @@ async function triggerLazyAndReturnTop(cdp, maxScrollCap = 16000) {
               const done = () => res();
               img.addEventListener("load", done, { once: true });
               img.addEventListener("error", done, { once: true });
-              setTimeout(done, 3500);
+              setTimeout(done, 4000);
             });
           })
         );
-        await Promise.race([waitImgs, new Promise(r => setTimeout(r, 4200))]);
-        await new Promise(r => setTimeout(r, 400));
+        await Promise.race([waitImgs, new Promise(r => setTimeout(r, 4500))]);
+        await new Promise(r => setTimeout(r, 500));
         window.scrollTo(0, 0);
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
         if (document.fonts?.ready) {
           await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
         }
@@ -326,13 +329,16 @@ async function triggerLazyAndReturnTop(cdp, maxScrollCap = 16000) {
       true
     )
     .catch(() => {});
-  await sleep(900);
+  await sleep(1100);
 }
 
 async function normalizeForFullPageCapture(cdp) {
   await cdp
     .eval(`(() => {
       window.scrollTo(0, 0);
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
       document.documentElement.style.setProperty("height", "auto", "important");
       document.documentElement.style.setProperty("max-height", "none", "important");
       document.documentElement.style.setProperty("overflow", "visible", "important");
@@ -356,23 +362,27 @@ async function normalizeForFullPageCapture(cdp) {
         const tag = el.tagName.toLowerCase();
         const isTopNav =
           (tag === "header" || tag === "nav" || Boolean(el.querySelector("nav"))) &&
-          r.top <= 36 &&
+          r.top <= 48 &&
           r.height >= 32 &&
-          r.height <= 145;
+          r.height <= 180;
 
         if (cs.position === "sticky") {
           const isBottomStickyBar =
             cs.bottom !== "auto" &&
-            parseFloat(cs.bottom) <= 24 &&
+            parseFloat(cs.bottom) <= 32 &&
             r.top >= vh * 0.55 &&
-            r.height <= 180;
+            r.height <= 200;
           if (isBottomStickyBar) {
             el.style.setProperty("display", "none", "important");
             continue;
           }
-          el.style.setProperty("position", "relative", "important");
-          el.style.setProperty("top", "auto", "important");
-          el.style.setProperty("bottom", "auto", "important");
+          if (tag === "th" || tag === "td" || tag === "tr" || tag === "thead" || cs.display === "table-cell") {
+            el.style.setProperty("position", "static", "important");
+          } else {
+            el.style.setProperty("position", "relative", "important");
+            el.style.setProperty("top", "auto", "important");
+            el.style.setProperty("bottom", "auto", "important");
+          }
           const parent = el.parentElement;
           if (parent && parent !== document.body && parent !== document.documentElement) {
             const pr = parent.getBoundingClientRect();
@@ -395,17 +405,19 @@ async function normalizeForFullPageCapture(cdp) {
         if (cs.position === "fixed") {
           const isHiddenOverlay =
             cs.pointerEvents === "none" || cs.opacity === "0" || cs.visibility === "hidden";
-          const isBottomBar = r.bottom >= vh - 80 && r.top >= vh * 0.5 && r.height <= 260;
-          if ((isHiddenOverlay && !el.querySelector("h1, main")) || isBottomBar) {
+          const isBottomAnchored =
+            (cs.bottom !== "auto" && parseFloat(cs.bottom) <= 64 && r.height <= 360) ||
+            (r.bottom >= vh - 80 && r.top >= vh * 0.45 && r.height <= 360);
+          if ((isHiddenOverlay && !el.querySelector("h1, main")) || isBottomAnchored) {
             el.style.setProperty("display", "none", "important");
           } else if (r.width >= vw * 0.85 && r.height >= vh * 0.75 && r.top <= 10) {
             el.style.setProperty("position", "absolute", "important");
             el.style.setProperty("top", "0px", "important");
-          } else if (r.top <= 140 && r.height <= 180) {
-            // Top-corner fixed logo / floating nav button: pin once at top so it never stamps 15x on tiles!
+          } else if (r.top <= 160) {
+            // Pin once at top so ZERO position:fixed elements survive into multi-tile capture
             el.style.setProperty("position", "absolute", "important");
             el.style.setProperty("top", Math.max(0, Math.round(r.top)) + "px", "important");
-          } else if (r.top > 130 && r.height < 360) {
+          } else {
             el.style.setProperty("display", "none", "important");
           }
         }
@@ -419,12 +431,17 @@ async function normalizeForFullPageCapture(cdp) {
           ncs.opacity === "0" &&
           ncs.display !== "none" &&
           ncs.visibility !== "hidden" &&
+          ncs.pointerEvents !== "none" &&
           ncs.position !== "fixed" &&
           ncs.position !== "absolute" &&
           !node.hasAttribute("hidden") &&
           node.getAttribute("data-state") !== "closed" &&
           node.getAttribute("role") !== "dialog" &&
-          node.getAttribute("aria-hidden") !== "true"
+          node.getAttribute("role") !== "tooltip" &&
+          node.getAttribute("role") !== "menu" &&
+          node.getAttribute("aria-hidden") !== "true" &&
+          !node.closest('[role="tooltip"], [role="dialog"], [role="menu"], [data-state="closed"], [aria-hidden="true"]') &&
+          !/tooltip|popover|dropdown|opt-out|sr-only|skip-to/i.test(String(node.className || "") + " " + String(node.id || ""))
         ) {
           const nr = node.getBoundingClientRect();
           if (nr.width >= 60 && nr.height >= 20) {

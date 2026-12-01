@@ -20,15 +20,15 @@ export const ghostSpec: CatalogBrandSpec = {
     "dark-dashboard"
   ],
   shortTagsZh: [
-    "桌面网站",
-    "内容社区",
     "超大标题",
+    "黑白强反差",
+    "明黄徽章",
     "独立出版"
   ],
   shortTagsEn: [
-    "Website",
-    "Content & Community",
     "96px Display",
+    "Dark-White Split",
+    "Amber Release Pill",
     "Indie Publishing"
   ],
   goodForZh: [
@@ -44,7 +44,7 @@ export const ghostSpec: CatalogBrandSpec = {
     "CMS Platforms"
   ],
   notForZh: [
-    "低密度极简画廊",
+    "极简画廊",
     "复古拟物",
     "纯暗黑游戏"
   ],
@@ -117,12 +117,14 @@ export const ghostSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER shrink Ghost's signature 96px/700 hero display headline down to timid 40px SaaS copy.",
     "NEVER put drop-shadowed white cards everywhere when Ghost's drama comes from stark white-vs-#15171A dark block contrast.",
-    "NEVER muddy the crisp #FEC137 release pill into translucent glassmorphism."
+    "NEVER muddy the crisp #FEC137 release pill into translucent glassmorphism.",
+    "NEVER dilute the dark #15171A creator revenue showcase with decorative pastel backgrounds."
   ],
   antiAiRulesZh: [
     "严禁把 Ghost 极具出版冲击力的 96px/700 超大标题缩水成平淡的 40px 常规标题。",
     "严禁满屏堆砌白底灰影小卡片，Ghost 的节奏来自纯净白底与 #15171A 暗色数据台的强烈对比。",
-    "严禁把明快实底的 #FEC137 发布胶囊改成模糊半透明玻璃态。"
+    "严禁把明快实底的 #FEC137 发布胶囊改成模糊半透明玻璃态。",
+    "严禁在暗色创作者收益数据台中混入柔粉装饰背景破坏锐利反差。"
   ],
   scraped: ghostScrapedData
 };

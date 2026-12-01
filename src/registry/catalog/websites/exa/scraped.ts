@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const exaScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-01",
   containerMaxWidth: "1280px",
   pages: [
     {
@@ -15,97 +15,67 @@ export const exaScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
-          layoutEn: "3-Zone Header",
-          noteZh: "实测高度 64px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 64px top navigation bar with brand mark, primary links, and CTA.",
+          nameZh: "浅蓝通知条与极简锐角顶栏",
+          nameEn: "Event Banner & Sharp Minimal Navbar",
+          layoutZh: "通知条加顶栏",
+          layoutEn: "Banner + Clean Nav",
+          noteZh: "实测总高 88px，顶部冰蓝会议通知条下接纯白导航（几何方框 exa 徽标、五项菜单与 4px 锐角 Sign up 纯黑主钮）。",
+          noteEn: "88px top band pairing a pale-blue event banner with the geometric exa mark, 5 links, and 4px #000000 Sign up button.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 1.88
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 12.36
-            }
+            desktop: { topPct: 0, heightPct: 1.09 },
+            mobile: { topPct: 0, heightPct: 0.78 }
           }
         },
         {
           index: "02",
-          nameZh: "核心首屏与视觉焦点",
-          nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
+          nameZh: "63px 衬线首屏与实时检索 API 演练窗",
+          nameEn: "63px Serif Hero & Live API Playground",
+          layoutZh: "衬线加演练窗",
+          layoutEn: "Serif + Playground",
+          noteZh: "居中 63px Arizona 人文衬线大标题与 4px 纯黑按钮，正下方直接嵌入可切换 Search/Agent、延迟档位与结构化 JSON 的实时查询台。",
+          noteEn: "63px Arizona serif headline and 4px black CTA above an interactive Search/Agent playground with latency and JSON tabs.",
           bounds: {
-            desktop: {
-              topPct: 1.88,
-              heightPct: 25.97
-            },
-            mobile: {
-              topPct: 12.36,
-              heightPct: 21.36
-            }
+            desktop: { topPct: 1.09, heightPct: 13.91 },
+            mobile: { topPct: 0.78, heightPct: 13.22 }
           }
         },
         {
           index: "03",
-          nameZh: "核心能力展示与交互卡片",
-          nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
+          nameZh: "2×6 客户网格、深黑评测柱状图与三大检索卡",
+          nameEn: "2x6 Logo Grid, Dark Benchmarks & API Cards",
+          layoutZh: "细线加柱状图",
+          layoutEn: "Logos + Benchmarks",
+          noteZh: "1px 细线网格陈列 Vercel、Cognition、Cursor、AWS，紧接左黑右白高反差钴蓝基准评测柱状图与三列蓝色光影 API 能力卡。",
+          noteEn: "2x6 hairline logo grid (Vercel, Cognition, Cursor) above a split #181815 cobalt-blue benchmark chart and 3 API showcase cards.",
           bounds: {
-            desktop: {
-              topPct: 27.85,
-              heightPct: 30.3
-            },
-            mobile: {
-              topPct: 33.72,
-              heightPct: 24.92
-            }
+            desktop: { topPct: 15.0, heightPct: 43.0 },
+            mobile: { topPct: 14.0, heightPct: 45.0 }
           }
         },
         {
           index: "04",
-          nameZh: "深度架构、生态集成与客户验证",
-          nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
+          nameZh: "暗黑合规六宫格、等宽算力墙与客户案例",
+          nameEn: "Dark Security Matrix, Scale Counters & Cases",
+          layoutZh: "合规加等宽数",
+          layoutEn: "Security + Stats",
+          noteZh: "全宽 #181815 暗黑带排布 SOC 2 / GDPR / HIPAA 六大安全徽章，下方以等宽大数字展示百亿文档索引规模及 Cognition、HubSpot 案例实拍。",
+          noteEn: "Full-bleed #181815 security grid (SOC 2, GDPR, HIPAA) above Geist Mono scale counters and Cognition/HubSpot case studies.",
           bounds: {
-            desktop: {
-              topPct: 58.15,
-              heightPct: 25.97
-            },
-            mobile: {
-              topPct: 58.64,
-              heightPct: 21.36
-            }
+            desktop: { topPct: 58.0, heightPct: 30.0 },
+            mobile: { topPct: 59.0, heightPct: 29.0 }
           }
         },
         {
           index: "05",
-          nameZh: "底部转化收口与多列目录页脚",
-          nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
+          nameZh: "手风琴常见问题与衬线大字收口页脚",
+          nameEn: "Accordion FAQ & Serif Closing Footer",
+          layoutZh: "问答加收口脚",
+          layoutEn: "FAQ + Closing CTA",
+          noteZh: "左标题右细线折叠问答与对话追问框，底部在纯白留白中居中排布 Search built for your AI 衬线标题与 4px 纯黑主钮。",
+          noteEn: "Split FAQ accordion and AI prompt input above a calm white closing section with serif display type and 4px black CTA.",
           bounds: {
-            desktop: {
-              topPct: 84.12,
-              heightPct: 15.88
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 88.0, heightPct: 12.0 },
+            mobile: { topPct: 88.0, heightPct: 12.0 }
           }
         }
       ]
@@ -121,59 +91,41 @@ export const exaScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 64px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 64px global header consistent across subpages.",
+          nameZh: "浅蓝通知条与极简锐角顶栏",
+          nameEn: "Event Banner & Global Minimal Header",
+          layoutZh: "通知条加顶栏",
+          layoutEn: "Banner + Clean Nav",
+          noteZh: "实测总高 88px，跨子页延续高辨识几何徽标与 4px 锐角按钮。",
+          noteEn: "88px global header preserving crisp 4px button geometry.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.56
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 12.36
-            }
+            desktop: { topPct: 0, heightPct: 1.33 },
+            mobile: { topPct: 0, heightPct: 0.82 }
           }
         },
         {
           index: "02",
-          nameZh: "定价方案主体内容区",
-          nameEn: "Pricing Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /pricing 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
+          nameZh: "四档渐变头订阅卡、端点单价表与资助横幅",
+          nameEn: "4-Tier Cards, Endpoint Tables & Grants",
+          layoutZh: "四档加单价表",
+          layoutEn: "4-Col + Rate Sheet",
+          noteZh: "四列柔和色阶抬头卡片排布 Starter 至 Enterprise，下方详列产品单价卡、零数据留存 FAQ、场景切换窗、端点计费明细表与初创资助块。",
+          noteEn: "4-column plan cards above cobalt startup banner, ZDR FAQ, use-case tabs, endpoint pricing tables, and research grants.",
           bounds: {
-            desktop: {
-              topPct: 2.56,
-              heightPct: 77.44
-            },
-            mobile: {
-              topPct: 12.36,
-              heightPct: 67.64
-            }
+            desktop: { topPct: 1.33, heightPct: 88.67 },
+            mobile: { topPct: 0.82, heightPct: 89.18 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "居中衬线号召收尾页脚",
+          nameEn: "Centered Serif Closing Footer",
+          layoutZh: "衬线收口页脚",
+          layoutEn: "Serif Closing Band",
+          noteZh: "统一以大面积纯白留白托起 Search built for your AI 与 4px 纯黑行动按钮。",
+          noteEn: "Concludes with generous white space framing Search built for your AI and a 4px black CTA.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 90.0, heightPct: 10.0 },
+            mobile: { topPct: 90.0, heightPct: 10.0 }
           }
         }
       ]
@@ -189,59 +141,41 @@ export const exaScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 64px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 64px global header consistent across subpages.",
+          nameZh: "浅蓝通知条与极简锐角顶栏",
+          nameEn: "Event Banner & Global Minimal Header",
+          layoutZh: "通知条加顶栏",
+          layoutEn: "Banner + Clean Nav",
+          noteZh: "实测高度 88px，博客频道保持纯净纸白留白。",
+          noteEn: "88px global header above the research blog masthead.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.56
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 12.36
-            }
+            desktop: { topPct: 0, heightPct: 1.04 },
+            mobile: { topPct: 0, heightPct: 1.17 }
           }
         },
         {
           index: "02",
-          nameZh: "技术博客主体内容区",
-          nameEn: "Blog Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /blog 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /blog.",
+          nameZh: "Exa 3.0 基准对照头条与三列技术文章墙",
+          nameEn: "Exa 3.0 Benchmark Lead & 3-Col Post Grid",
+          layoutZh: "头条加三列墙",
+          layoutEn: "Lead + 3-Col Grid",
+          noteZh: "顶部左置 Introducing Exa 3.0 衬线标题、右置钴蓝高亮评测表格，下方以三列高饱和钴蓝数据图与团队实拍卡片铺展精选技术长文。",
+          noteEn: "Split Introducing Exa 3.0 lead with cobalt benchmark table above a curated multi-column grid of engineering and benchmark articles.",
           bounds: {
-            desktop: {
-              topPct: 2.56,
-              heightPct: 77.44
-            },
-            mobile: {
-              topPct: 12.36,
-              heightPct: 67.64
-            }
+            desktop: { topPct: 1.04, heightPct: 89.96 },
+            mobile: { topPct: 1.17, heightPct: 88.83 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "居中衬线号召收尾页脚",
+          nameEn: "Centered Serif Closing Footer",
+          layoutZh: "衬线收口页脚",
+          layoutEn: "Serif Closing Band",
+          noteZh: "底部回归纯白留白与 Search built for your AI 行动收口。",
+          noteEn: "Closes with the centered serif CTA callout on pure white.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 91.0, heightPct: 9.0 },
+            mobile: { topPct: 90.0, heightPct: 10.0 }
           }
         }
       ]
@@ -257,59 +191,41 @@ export const exaScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 64px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 64px global header consistent across subpages.",
+          nameZh: "开发者文档专用顶栏",
+          nameEn: "Developer Documentation Header",
+          layoutZh: "左标中签右钮",
+          layoutEn: "Logo + Tabs + CTA",
+          noteZh: "实测高度 64px，左置 Exa 徽标，居中切换 Documentation / API Reference / Changelog，右置纯黑 API Dashboard 按钮。",
+          noteEn: "64px docs bar pairing the Exa mark, Documentation / API Reference tabs, and black API Dashboard button.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 4.04
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 12.46
-            }
+            desktop: { topPct: 0, heightPct: 3.36 },
+            mobile: { topPct: 0, heightPct: 2.45 }
           }
         },
         {
           index: "02",
-          nameZh: "技术文档主体内容区",
-          nameEn: "Docs Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /docs 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /docs.",
+          nameZh: "左目录树、钴蓝快速上手条与多语言代码台",
+          nameEn: "Sidebar Tree, Cobalt Banner & Code Stage",
+          layoutZh: "目录加代码台",
+          layoutEn: "Sidebar + Code",
+          noteZh: "左侧置 Ctrl+K 搜索与分组目录，中央附 LLMs.txt 入口、高纯度 #0137E1 钴蓝引导横幅、Python/JS/cURL 交互代码框及四宫格 API 卡片。",
+          noteEn: "Left search & tree nav beside LLMs.txt badge, #0137E1 quickstart banner, Python/JS/cURL code switcher, and 2x2 API cards.",
           bounds: {
-            desktop: {
-              topPct: 4.04,
-              heightPct: 75.96
-            },
-            mobile: {
-              topPct: 12.46,
-              heightPct: 67.54
-            }
+            desktop: { topPct: 3.36, heightPct: 86.64 },
+            mobile: { topPct: 2.45, heightPct: 88.55 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "AI 提问输入框与 llms.txt 极简底栏",
+          nameEn: "Ask-AI Input & llms.txt Footer",
+          layoutZh: "提问框加底栏",
+          layoutEn: "Ask Bar + Footer",
+          noteZh: "底部居中悬浮 Ask a question 胶囊提问框，单细线下左置社媒图标、右置 llms.txt for AI agents。",
+          noteEn: "Centered Ask a question pill bar above a hairline footer with social icons and llms.txt link.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 90.0, heightPct: 10.0 },
+            mobile: { topPct: 91.0, heightPct: 9.0 }
           }
         }
       ]
@@ -320,67 +236,67 @@ export const exaScrapedData: CatalogScrapedData = {
       id: "exa-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 64px (y: 0px)",
+      bbox: "1440 × 88px (y: 0px)",
       img: "/catalog/exa/sections/01-header.jpg",
-      nameZh: "通栏顶栏导航",
-      nameEn: "Top Navigation Header",
-      noteZh: "实测高度 64px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 64px top bar organizing logo mark, navigation links, and primary CTA."
+      nameZh: "冰蓝通知窄条与 4px 锐角纯白导航栏",
+      nameEn: "Ice-Blue Banner & 4px Sharp White Navbar",
+      noteZh: "实测 88px 顶部带完整收纳浅蓝活动提示条与纯白主导航（钴蓝线框 exa 徽标、五项菜单与 4px 纯黑 Sign up）。",
+      noteEn: "88px top band framing the pale-blue banner and white navbar with cobalt wireframe logo and 4px black Sign up."
     },
     {
       id: "exa-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 64px)",
+      bbox: "1440 × 840px (y: 88px)",
       img: "/catalog/exa/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "63px 学术衬线首屏与实时 API 检索工作台",
+      nameEn: "63px Editorial Serif Hero & API Playground",
+      noteZh: "63px Arizona 衬线标题配 4px 纯黑主钮，正下方内嵌真实可运行的 Search/Agent 双模演练窗与钴蓝提交箭头。",
+      noteEn: "63px Arizona serif headline and 4px black CTA above an interactive Search/Agent query workbench with #0137E1 submit icon."
     },
     {
       id: "exa-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 2531px)",
+      bbox: "1440 × 840px (y: 960px)",
       img: "/catalog/exa/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "90 万开发者标题与 2×6 细线标杆客户墙",
+      nameEn: "900K Developers Headline & 2x6 Logo Grid",
+      noteZh: "左对齐 42px 衬线副标题配暖灰小按钮，下方以 1px #E4E2DF 细线严丝合缝排布 Vercel、Cognition、Cursor、AWS 等 12 家 AI 团队。",
+      noteEn: "42px serif heading above a crisp 2x6 1px-bordered customer grid featuring Vercel, Cognition, Cursor, and AWS."
     },
     {
       id: "exa-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 5062px)",
+      bbox: "1440 × 840px (y: 1920px)",
       img: "/catalog/exa/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "左黑右白高反差钴蓝基准评测柱状图",
+      nameEn: "Split Dark/Light Cobalt Benchmark Chart",
+      noteZh: "左侧 #181815 深炭黑控制栏切换四大检索评测集，右侧纯白画布以高纯度 #0137E1 钴蓝柱状图直观拉出 Exa 3.0 领先分差。",
+      noteEn: "Left #181815 dark vertical switcher paired with vivid #0137E1 cobalt benchmark bars on a clean white chart stage."
     },
     {
       id: "exa-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 840px (/pricing y: 80px)",
+      bbox: "1440 × 840px (/pricing y: 88px)",
       img: "/catalog/exa/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "四列柔彩抬头阶梯订阅方案卡",
+      nameEn: "4-Column Tinted-Header Pricing Cards",
+      noteZh: "Starter / Developer / Growth / Enterprise 四列等高细框卡以薄荷绿、钴蓝与淡紫微渐变区分档位，按钮统一保持 4px 锐角纯黑。",
+      noteEn: "Four equal-height 1px cards using subtle mint, cobalt, and lavender header washes anchored by sharp 4px black CTAs."
     },
     {
       id: "exa-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 580px (y: 7615px)",
+      bbox: "1440 × 820px (y: 7446px)",
       img: "/catalog/exa/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "折叠常见问题尾段与衬线号召收口页脚",
+      nameEn: "FAQ Tail & Centered Serif Closing Footer",
+      noteZh: "细线手风琴问答与 AI 提问栏自然过渡至大留白居中 Search built for your AI 衬线大字与 4px 纯黑行动按钮。",
+      noteEn: "Hairline FAQ items and AI prompt input flowing into a generous white Search built for your AI closing band."
     }
   ],
   measuredColors: [
@@ -389,14 +305,14 @@ export const exaScrapedData: CatalogScrapedData = {
       roleEn: "Pure Paper White Canvas",
       cssVar: "--brand-canvas",
       hex: "#FFFFFF",
-      share: "67.2%"
+      share: "69.3%"
     },
     {
       roleZh: "暖米浅灰辅助底",
       roleEn: "Warm Paper Surface",
       cssVar: "--brand-surface",
       hex: "#FAF9F7",
-      share: "13.2%"
+      share: "15.3%"
     },
     {
       roleZh: "深炭黑评测对照带",
@@ -410,21 +326,21 @@ export const exaScrapedData: CatalogScrapedData = {
       roleEn: "Cobalt Blue Accent",
       cssVar: "--brand-accent",
       hex: "#0137E1",
-      share: "5.4%"
+      share: "3.4%"
     },
     {
       roleZh: "纯黑主按钮与标题",
       roleEn: "Pure Black Ink & CTA",
       cssVar: "--brand-ink",
       hex: "#000000",
-      share: "2.4%"
+      share: "1.4%"
     },
     {
       roleZh: "浅灰细框网格线",
       roleEn: "Crisp Grid Border",
       cssVar: "--brand-border",
       hex: "#E4E2DF",
-      share: "2.2%"
+      share: "1.0%"
     }
   ],
   measuredTypography: [
@@ -442,31 +358,31 @@ export const exaScrapedData: CatalogScrapedData = {
       level: "H2 Section",
       detectedFamily: "Arizona",
       freeAlternative: "Newsreader",
-      size: "48px",
+      size: "41.6px",
       weight: "400",
-      lineHeight: "52.8px (1.10)",
-      tracking: "-1.44px (-0.03em)",
-      cssSnippet: "font-family: \"Newsreader\", Georgia, serif; font-size: 48px; font-weight: 400; line-height: 1.1; letter-spacing: -0.03em; color: #101321;"
+      lineHeight: "45.8px (1.10)",
+      tracking: "-1.04px (-0.025em)",
+      cssSnippet: "font-family: \"Newsreader\", Georgia, serif; font-size: 42px; font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; color: #101321;"
     },
     {
       level: "Body Copy",
       detectedFamily: "ABCDiatype",
       freeAlternative: "Inter",
-      size: "18px",
+      size: "16px",
       weight: "400",
-      lineHeight: "26px (1.44)",
-      tracking: "-0.01em",
-      cssSnippet: "font-family: \"Inter\", system-ui, sans-serif; font-size: 18px; font-weight: 400; line-height: 1.44; color: #444444;"
+      lineHeight: "22.4px (1.40)",
+      tracking: "-0.32px",
+      cssSnippet: "font-family: \"Inter\", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.4; color: #5F5A54;"
     },
     {
       level: "Code & Meta",
       detectedFamily: "GeistMono",
       freeAlternative: "Geist Mono",
       size: "12px",
-      weight: "400",
+      weight: "500",
       lineHeight: "16.8px (1.40)",
-      tracking: "normal",
-      cssSnippet: "font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 12px; font-weight: 400; line-height: 1.4; color: #0137E1;"
+      tracking: "0.06em",
+      cssSnippet: "font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 12px; font-weight: 500; line-height: 1.4; color: #0137E1;"
     }
   ],
   measuredGeometry: [

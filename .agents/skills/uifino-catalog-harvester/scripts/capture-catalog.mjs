@@ -170,6 +170,9 @@ const IN_PAGE_COVER_AUDIT_EXPR = `(() => {
     if (Math.abs(ratio - 0.75) > 0.03) {
       issues.push(slug + ': cover aspect ratio is ' + img.naturalWidth + 'x' + img.naturalHeight + ' (ratio=' + ratio.toFixed(2) + ', expected 3:4 = 0.75; causes left/right text clipping!)');
     }
+    if (img.naturalWidth < 1400 || img.naturalHeight < 1860) {
+      issues.push(slug + ': blurry low-res cover ' + img.naturalWidth + 'x' + img.naturalHeight + ' (v3 Retina HD requires >= 1400x1860, standard 1440x1920)');
+    }
     try {
       const c = document.createElement('canvas');
       c.width = img.naturalWidth;

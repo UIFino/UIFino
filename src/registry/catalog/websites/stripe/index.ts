@@ -117,12 +117,14 @@ export const stripeSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER replace Stripe's sharp 4px button radius with bloated 9999px rounded pills.",
     "NEVER use flat pure #000000 black ink—Stripe's warmth and precision come from #061B31 deep navy and #50617A steel slate.",
-    "NEVER let colorful gradients flood text cards; confine the multi-hue silk ribbon strictly to the hero canvas edge."
+    "NEVER let colorful gradients flood text cards; confine the multi-hue silk ribbon strictly to the hero canvas edge.",
+    "NEVER omit visible 1px #E5EDF5 structural column hairlines when laying out enterprise metrics and customer logo grids."
   ],
   antiAiRulesZh: [
     "严禁把 Stripe 标志性的 4px 锐利小圆角按钮改成臃肿的全圆角胶囊。",
     "严禁使用生硬纯黑（#000000）排字，必须保留 #061B31 深海蓝与 #50617A 钢灰的金融质感。",
-    "严禁让炫彩渐变侵入正文或定价卡片底色，彩带只作为首屏右翼的视觉动势点缀。"
+    "严禁让炫彩渐变侵入正文或定价卡片底色，彩带只作为首屏右翼的视觉动势点缀。",
+    "严禁省去 1266px 容器内外的 1px #E5EDF5 纵横建筑网格线，避免卡片悬浮失重。"
   ],
   scraped: stripeScrapedData
 };

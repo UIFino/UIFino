@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const stripeScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-01",
   containerMaxWidth: "1266px",
   pages: [
     {
@@ -17,95 +17,65 @@ export const stripeScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏导航",
           nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
+          layoutZh: "三段式顶栏",
           layoutEn: "3-Zone Header",
-          noteZh: "实测高度 76px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 76px top navigation bar with brand mark, primary links, and CTA.",
+          noteZh: "实测高度 76px，左侧品牌标与主导航，右侧白底 Sign in 配 4px 电光蓝紫 Contact sales。",
+          noteEn: "Measured 76px navigation bar with brand mark, menus, and 4px blurple CTA.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.24
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 13.33
-            }
+            desktop: { topPct: 0, heightPct: 0.49 },
+            mobile: { topPct: 0, heightPct: 0.35 }
           }
         },
         {
           index: "02",
-          nameZh: "核心首屏与视觉焦点",
-          nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
+          nameZh: "彩虹丝带首屏与标杆客户墙",
+          nameEn: "Silk Ribbon Hero & Logo Grid",
+          layoutZh: "左标题右彩带",
+          layoutEn: "Ribbon Hero + Grid",
+          noteZh: "实时全球 GDP 计数器领衔 48px Söhne 300 轻字重主标题与 4px 双行动钮，下方衔接 1px #E5EDF5 网格分割的 15 枚客户标。",
+          noteEn: "Live GDP ticker above light-300 Söhne display copy, 4px CTAs, silk rainbow ribbon, and a 5×3 hairline logo grid.",
           bounds: {
-            desktop: {
-              topPct: 2.24,
-              heightPct: 25.85
-            },
-            mobile: {
-              topPct: 13.33,
-              heightPct: 21.05
-            }
+            desktop: { topPct: 0.49, heightPct: 7.71 },
+            mobile: { topPct: 0.35, heightPct: 6.65 }
           }
         },
         {
           index: "03",
-          nameZh: "核心能力展示与交互卡片",
-          nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
+          nameZh: "模块化支付计费便当卡矩阵",
+          nameEn: "Modular Payments & Billing Bento",
+          layoutZh: "多列便当卡片",
+          layoutEn: "Modular Bento",
+          noteZh: "以纯白与冰灰细框卡片拆解全球收单、按量计费、嵌入式金融与稳定币结算实景界面。",
+          noteEn: "Crisp hairline bento cards showcasing Checkout UI, usage-based billing meters, Connect, and stablecoin flows.",
           bounds: {
-            desktop: {
-              topPct: 28.09,
-              heightPct: 30.17
-            },
-            mobile: {
-              topPct: 34.38,
-              heightPct: 24.56
-            }
+            desktop: { topPct: 8.2, heightPct: 24.3 },
+            mobile: { topPct: 7, heightPct: 25 }
           }
         },
         {
           index: "04",
-          nameZh: "深度架构、生态集成与客户验证",
-          nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
+          nameZh: "深夜蓝全球商业规模与企业案例",
+          nameEn: "Global Scale Band & Enterprise Stories",
+          layoutZh: "暗带加案例流",
+          layoutEn: "Navy Band + Cases",
+          noteZh: "以 #0D1738 深夜蓝四列核心指标带形成强节奏反差，随后展开 Toyota、MLB、Nikkei 等大型企业落地实证。",
+          noteEn: "Midnight-navy #0D1738 global telemetry band transitioning into Toyota, MLB, and Nikkei enterprise case studies.",
           bounds: {
-            desktop: {
-              topPct: 58.26,
-              heightPct: 25.85
-            },
-            mobile: {
-              topPct: 58.94,
-              heightPct: 21.05
-            }
+            desktop: { topPct: 32.5, heightPct: 40.5 },
+            mobile: { topPct: 32, heightPct: 39 }
           }
         },
         {
           index: "05",
-          nameZh: "底部转化收口与多列目录页脚",
-          nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
+          nameZh: "开发者架构暗带与多列建筑页脚",
+          nameEn: "Developer Stack & Architectural Footer",
+          layoutZh: "开发者加页脚",
+          layoutEn: "Dev Band + Footer",
+          noteZh: "第二段深夜蓝区块呈现 API 吞吐量与 SDK 集成矩阵，收尾衔接年度信卡片与四列精细网格页脚。",
+          noteEn: "Developer API throughput and integration paths followed by Annual Letter highlights and 4-column grid footer.",
           bounds: {
-            desktop: {
-              topPct: 84.11,
-              heightPct: 15.89
-            },
-            mobile: {
-              topPct: 79.99,
-              heightPct: 20.01
-            }
+            desktop: { topPct: 73, heightPct: 27 },
+            mobile: { topPct: 71, heightPct: 29 }
           }
         }
       ]
@@ -123,57 +93,52 @@ export const stripeScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏导航",
           nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 76px，跨页面保持一致导航结构与操作入口。",
+          layoutZh: "三段式顶栏",
+          layoutEn: "Shared Header",
+          noteZh: "实测高度 76px，跨页面保持一致导航结构与 4px 电光蓝紫操作入口。",
           noteEn: "Measured 76px global header consistent across subpages.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 3.04
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.47
-            }
+            desktop: { topPct: 0, heightPct: 0.44 },
+            mobile: { topPct: 0, heightPct: 0.32 }
           }
         },
         {
           index: "02",
-          nameZh: "定价方案主体内容区",
-          nameEn: "Pricing Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /pricing 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
+          nameZh: "双模费率首屏与八项内置能力",
+          nameEn: "Dual Rate Hero & Included Grid",
+          layoutZh: "双卡加八宫格",
+          layoutEn: "2-Card + 8-Grid",
+          noteZh: "左白底 Standard（2.9% + 30¢）与右深夜蓝 Custom 企业卡并置，下方两排四列单色图标罗列开箱即用能力。",
+          noteEn: "White Standard rate card paired with dark navy Custom card above a 2×4 included-features grid.",
           bounds: {
-            desktop: {
-              topPct: 3.04,
-              heightPct: 76.96
-            },
-            mobile: {
-              topPct: 3.47,
-              heightPct: 77.03
-            }
+            desktop: { topPct: 0.44, heightPct: 7.56 },
+            mobile: { topPct: 0.32, heightPct: 9.68 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "全产品线左目录分域费率表",
+          nameEn: "Full Platform Rate Directory",
+          layoutZh: "左目录右费率",
+          layoutEn: "Sidebar + Rates",
+          noteZh: "左侧产品域索引，右侧逐卡列明全球支付、Terminal、Connect、Billing、Tax 与 Radar 精细单价。",
+          noteEn: "Left category rail paired with granular rate cards across Global Payments, Connect, Billing, Tax, and Radar.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 8, heightPct: 74 },
+            mobile: { topPct: 10, heightPct: 75 }
+          }
+        },
+        {
+          index: "04",
+          nameZh: "企业回报实证、问答与页脚",
+          nameEn: "Enterprise ROI, FAQ & Footer",
+          layoutZh: "实证问答页脚",
+          layoutEn: "ROI + FAQ + Footer",
+          noteZh: "串联企业定制评估器、Amazon 案例、折叠问答与全站标准四列网格页脚。",
+          noteEn: "Enterprise package builder, Amazon proof, collapsible FAQs, and 4-column sitemap footer.",
+          bounds: {
+            desktop: { topPct: 82, heightPct: 18 },
+            mobile: { topPct: 85, heightPct: 15 }
           }
         }
       ]
@@ -191,57 +156,39 @@ export const stripeScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏导航",
           nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 76px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 76px global header consistent across subpages.",
+          layoutZh: "三段式顶栏",
+          layoutEn: "Shared Header",
+          noteZh: "实测高度 76px，衔接 Blog 频道副导航条。",
+          noteEn: "Measured 76px global header paired with Blog sub-navigation.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 3.04
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.47
-            }
+            desktop: { topPct: 0, heightPct: 0.65 },
+            mobile: { topPct: 0, heightPct: 0.52 }
           }
         },
         {
           index: "02",
-          nameZh: "技术博客主体内容区",
-          nameEn: "Blog Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /blog 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /blog.",
+          nameZh: "置顶峰会专题与深夜蓝精选文章流",
+          nameEn: "Featured Post, Recent Highlights & Feed",
+          layoutZh: "置顶加精选流",
+          layoutEn: "Hero + Highlights",
+          noteZh: "彩带衬托双栏置顶白卡与 5 枚深夜蓝 Recent highlights 精选卡，下方展开工程与产品深度长文。",
+          noteEn: "Silk-ribbon featured card and 5 dark-navy Recent highlights cards followed by engineering stories.",
           bounds: {
-            desktop: {
-              topPct: 3.04,
-              heightPct: 76.96
-            },
-            mobile: {
-              topPct: 3.47,
-              heightPct: 77.03
-            }
+            desktop: { topPct: 0.65, heightPct: 76.35 },
+            mobile: { topPct: 0.52, heightPct: 75.48 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "博客邮件订阅与四列网格页脚",
+          nameEn: "Newsletter Banner & Sitemap Footer",
+          layoutZh: "订阅条加页脚",
+          layoutEn: "Subscribe + Footer",
+          noteZh: "提供简洁邮箱订阅条与招聘反馈入口，底部收口至标准四列建筑网格页脚。",
+          noteEn: "Blog subscription strip and hiring callout flowing into the 4-column architectural footer.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 77, heightPct: 23 },
+            mobile: { topPct: 76, heightPct: 24 }
           }
         }
       ]
@@ -259,57 +206,52 @@ export const stripeScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏导航",
           nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 76px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 76px global header consistent across subpages.",
+          layoutZh: "三段式顶栏",
+          layoutEn: "Shared Header",
+          noteZh: "实测高度 76px，下方紧接 Customers 频道二级导航。",
+          noteEn: "Measured 76px global header above the Customers sub-bar.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 3.04
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.47
-            }
+            desktop: { topPct: 0, heightPct: 0.79 },
+            mobile: { topPct: 0, heightPct: 0.62 }
           }
         },
         {
           index: "02",
-          nameZh: "客户案例主体内容区",
-          nameEn: "Customers Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /customers 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /customers.",
+          nameZh: "客户故事拼贴首屏与量化指标",
+          nameEn: "Customer Collage Hero & Metrics",
+          layoutZh: "左标题右拼贴",
+          layoutEn: "Hero + Collage",
+          noteZh: "左侧主标题配右侧多行业故事竖卡拼贴，下方以四等列数字与八枚品牌标验证商业成效。",
+          noteEn: "Split headline beside vertical story cards, anchored by 4 impact metrics and an 8-logo grid.",
           bounds: {
-            desktop: {
-              topPct: 3.04,
-              heightPct: 76.96
-            },
-            mobile: {
-              topPct: 3.47,
-              heightPct: 77.03
-            }
+            desktop: { topPct: 0.79, heightPct: 20.21 },
+            mobile: { topPct: 0.62, heightPct: 21.38 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "按规模与场景切换案例矩阵",
+          nameEn: "Segmented Case Study Showcases",
+          layoutZh: "标签切换矩阵",
+          layoutEn: "Tabbed Showcases",
+          noteZh: "按企业规模、联合共创与行业场景分段展示 Lyft、Kickstarter、Instacart 等高饱和视觉卡片。",
+          noteEn: "Segmented enterprise, co-innovation, and marketplace bento showcases featuring Lyft and Instacart.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 21, heightPct: 65 },
+            mobile: { topPct: 22, heightPct: 62 }
+          }
+        },
+        {
+          index: "04",
+          nameZh: "收尾转化条与四列网格页脚",
+          nameEn: "Closing CTA & Sitemap Footer",
+          layoutZh: "转化条加页脚",
+          layoutEn: "CTA + 4-Col Footer",
+          noteZh: "双列辅助入口与蓝紫主按钮收束转化，底部回归统一四列站点地图。",
+          noteEn: "Dual quicklinks and blurple Start now CTA above the 4-column sitemap footer.",
+          bounds: {
+            desktop: { topPct: 86, heightPct: 14 },
+            mobile: { topPct: 84, heightPct: 16 }
           }
         }
       ]
@@ -324,63 +266,63 @@ export const stripeScrapedData: CatalogScrapedData = {
       img: "/catalog/stripe/sections/01-header.jpg",
       nameZh: "通栏顶栏导航",
       nameEn: "Top Navigation Header",
-      noteZh: "实测高度 76px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 76px top bar organizing logo mark, navigation links, and primary CTA."
+      noteZh: "实测高度 76px，清晰组织品牌标识、主导航菜单与 4px 电光蓝紫核心转化按钮。",
+      noteEn: "Measured 76px top bar organizing logo mark, navigation links, and 4px blurple CTA."
     },
     {
       id: "stripe-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 788px (y: 112px)",
+      bbox: "1440 × 820px (y: 112px)",
       img: "/catalog/stripe/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "丝带首屏与客户徽标墙",
+      nameEn: "Silk Ribbon Hero & Logo Grid",
+      noteZh: "首屏以实时 GDP 计数器、48px 轻字重标题、右翼丝绸彩带与 5×3 细线网格客户标确立金融气场。",
+      noteEn: "Establishes brand identity with live GDP counter, light-300 headline, silk ribbon, and 5×3 logo grid."
     },
     {
       id: "stripe-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 648px (y: 252px)",
+      bbox: "1440 × 840px (y: 1120px)",
       img: "/catalog/stripe/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "全球收单与计费模型便当格",
+      nameEn: "Payments & Billing Bento Cards",
+      noteZh: "通过双列细框大卡片展示移动端收银与按 Token 用量计费的真实高精度界面。",
+      noteEn: "Pairs real mobile/web Checkout UI with token usage-based billing telemetry cards."
     },
     {
       id: "stripe-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 396px (y: 504px)",
+      bbox: "1440 × 820px (y: 5080px)",
       img: "/catalog/stripe/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "深夜蓝全球商业规模暗带",
+      nameEn: "Midnight-Navy Global Scale Band",
+      noteZh: "以 #0D1738 深夜蓝底板配发光地球经纬线，醒目陈列 135+ 货币、$1.9T 交易额与 99.999% 可用性。",
+      noteEn: "Midnight-navy #0D1738 band highlighting 135+ currencies, $1.9T volume, and 99.999% uptime."
     },
     {
       id: "stripe-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 820px (/pricing y: 80px)",
+      bbox: "1440 × 820px (/pricing y: 76px)",
       img: "/catalog/stripe/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "双模费率卡片与内置能力",
+      nameEn: "Standard vs Custom Pricing Hero",
+      noteZh: "透明对比按笔 2.9% + 30¢ 标准费率白卡与企业级定制暗卡，维持全站一致的 4px 锐利几何规范。",
+      noteEn: "Contrasts transparent 2.9% + 30¢ Standard card against midnight-navy Custom enterprise pricing."
     },
     {
       id: "stripe-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 580px (y: 320px)",
+      bbox: "1440 × 840px (y: 14789px)",
       img: "/catalog/stripe/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "四列精密网格建筑页脚",
+      nameEn: "4-Column Architectural Grid Footer",
+      noteZh: "在 1266px 纵向 1px #E5EDF5 网格参考线内规整排布全产品目录、开发者入口与区域切换。",
+      noteEn: "Aligns comprehensive product and developer directories strictly along 1px #E5EDF5 vertical gridlines."
     }
   ],
   measuredColors: [

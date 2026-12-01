@@ -426,9 +426,13 @@ try {
           })()`
         });
         const vr = voidScan?.result?.value;
-        if (vr && vr.maxRun >= 1200) {
+        if (vr && vr.maxRun >= 650) {
           gateErrors.push(
-            `pages/${pf} (${vr.w}x${vr.h}) has a ${vr.maxRun}px continuous blank solid void starting at y=${vr.maxStart}px (unhydrated or hidden opacity:0 sections!)`
+            `pages/${pf} (${vr.w}x${vr.h}) has a ${vr.maxRun}px continuous blank solid void starting at y=${vr.maxStart}px (unhydrated or empty spacer container >= 650px!)`
+          );
+        } else if (vr && vr.maxRun >= 450) {
+          console.warn(
+            `[WARN] pages/${pf} (${vr.w}x${vr.h}) has a ${vr.maxRun}px continuous solid band at y=${vr.maxStart}px — visually verify it is intentional padding and not a missing section`
           );
         }
       }

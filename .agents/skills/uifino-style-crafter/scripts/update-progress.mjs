@@ -35,10 +35,15 @@ function parseArgs(argv) {
 
 function isStyleCrafted(slug) {
   const dir = path.resolve("src", "registry", "styles", slug);
+  const pubDir = path.resolve("public", "styles", slug);
+  const hasRealCover =
+    fs.existsSync(path.join(pubDir, "cover-dark.jpg")) &&
+    fs.existsSync(path.join(pubDir, "cover-light.jpg"));
+  const hasLegacyThumb = fs.existsSync(path.join(dir, "thumbnail.tsx"));
   return (
     fs.existsSync(path.join(dir, "index.ts")) &&
     fs.existsSync(path.join(dir, "showcase.tsx")) &&
-    fs.existsSync(path.join(dir, "thumbnail.tsx")) &&
+    (hasRealCover || hasLegacyThumb) &&
     (fs.existsSync(path.join(dir, "specimen-data.ts")) ||
       fs.existsSync(path.join(dir, "specimen.tsx")))
   );

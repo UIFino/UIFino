@@ -292,6 +292,54 @@ function readSkinPalettes(skinId) {
   return { dark: extract("dark"), light: extract("light") };
 }
 
+function parseTokensCssModeBlocks(css) {
+  const results = [];
+  const blockRegex = /([^{}]+)\{([^{}]+)\}/g;
+  for (const m of css.matchAll(blockRegex)) {
+    const selector = m[1].trim();
+    const body = m[2];
+    const modeLabel =
+      selector.includes('data-tpl-mode="dark"') || selector.includes('data-theme="dark"')
+        ? "dark"
+        : selector.includes('data-tpl-mode="light"') || selector.includes('data-theme="light"')
+          ? "light"
+          : null;
+    if (!modeLabel) continue;
+    const getHex = (varName) =>
+      body.match(new RegExp(`${varName}\\s*:\\s*(#[0-9a-fA-F]{3,6})`))?.[1] ?? null;
+    results.push({
+      mode: modeLabel,
+      canvas: getHex("--tpl-canvas"),
+      ink: getHex("--tpl-ink"),
+      accent: getHex("--tpl-accent"),
+      accentFg: getHex("--tpl-accent-fg")
+    });
+  }
+  return results;
+}
+
+if (fs.existsSync(tokensCssFile)) {
+  const css = fs.readFileSync(tokensCssFile, "utf8");
+  for (const blk of parseTokensCssModeBlocks(css)) {
+    if (blk.ink && blk.canvas) {
+      const inkRatio = contrastRatio(blk.ink, blk.canvas);
+      if (inkRatio !== null && inkRatio < 4.5) {
+        errors.push(
+          `tokens.css (${blk.mode}) --tpl-ink (${blk.ink}) on --tpl-canvas (${blk.canvas}) contrast is ${inkRatio.toFixed(2)}:1 (< 4.5:1 AA)`
+        );
+      }
+    }
+    if (blk.accentFg && blk.accent) {
+      const btnRatio = contrastRatio(blk.accentFg, blk.accent);
+      if (btnRatio !== null && btnRatio < 4.5) {
+        errors.push(
+          `tokens.css (${blk.mode}) --tpl-accent-fg (${blk.accentFg}) on --tpl-accent (${blk.accent}) contrast is ${btnRatio.toFixed(2)}:1 (< 4.5:1 AA for primary buttons)`
+        );
+      }
+    }
+  }
+}
+
 if (usesAccentAsText && fs.existsSync(metaFile)) {
   const mSrc = fs.readFileSync(metaFile, "utf8");
   const compatMatch = mSrc.match(/compatibleSkinIds\s*:\s*\[([^\]]*)\]/);

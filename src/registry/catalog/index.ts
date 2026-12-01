@@ -35,6 +35,7 @@ import { layersSpec } from "./websites/layers";
 import { lemonSqueezySpec } from "./websites/lemon-squeezy";
 import { linearSpec } from "./websites/linear";
 import { lumaSpec } from "./websites/luma";
+import { medusaSpec } from "./websites/medusa";
 import { mercurySpec } from "./websites/mercury";
 import { midjourneySpec } from "./websites/midjourney";
 import { milvusSpec } from "./websites/milvus";
@@ -61,6 +62,7 @@ import { riveSpec } from "./websites/rive";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
 import { splineSpec } from "./websites/spline";
 import { stripeSpec } from "./websites/stripe";
+import { stripePressSpec } from "./websites/stripe-press";
 import { substackSpec } from "./websites/substack";
 import { supabaseSpec } from "./websites/supabase";
 import { superhumanSpec } from "./websites/superhuman";
@@ -71,6 +73,7 @@ import { timescaleSpec } from "./websites/timescale";
 import { triggerDevSpec } from "./websites/trigger-dev";
 import { tursoSpec } from "./websites/turso";
 import { twentySpec } from "./websites/twenty";
+import { ugmonkSpec } from "./websites/ugmonk";
 import { v0Spec } from "./websites/v0";
 import { vercelSpec } from "./websites/vercel";
 import { weaviateSpec } from "./websites/weaviate";
@@ -119,6 +122,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   layersSpec,
   lemonSqueezySpec,
   lumaSpec,
+  medusaSpec,
   mercurySpec,
   midjourneySpec,
   milvusSpec,
@@ -141,6 +145,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   riveSpec,
   shadcnUiSpec,
   splineSpec,
+  stripePressSpec,
   substackSpec,
   superhumanSpec,
   tailscaleSpec,
@@ -150,6 +155,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   triggerDevSpec,
   tursoSpec,
   twentySpec,
+  ugmonkSpec,
   v0Spec,
   weaviateSpec,
   wiseSpec,

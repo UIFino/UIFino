@@ -298,11 +298,25 @@ async function triggerLazyAndReturnTop(cdp, maxScrollCap = 16000) {
         }
         const total = Math.max(document.body?.scrollHeight || 0, document.documentElement?.scrollHeight || 0, 2400);
         const cap = Math.min(total, ${maxScrollCap});
-        for (let y = 0; y <= cap; y += 640) {
+        for (let y = 0; y <= cap; y += 600) {
           window.scrollTo(0, y);
-          await new Promise(r => setTimeout(r, 110));
+          await new Promise(r => setTimeout(r, 180));
         }
-        await new Promise(r => setTimeout(r, 500));
+        // Wait up to 4s for decoded images across the page so avatars & cards don't stay gray placeholders
+        const waitImgs = Promise.all(
+          Array.from(document.images).map((img) => {
+            if (!img.src && !img.srcset) return Promise.resolve();
+            if (img.complete && img.naturalWidth > 0) return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+            return new Promise((res) => {
+              const done = () => res();
+              img.addEventListener("load", done, { once: true });
+              img.addEventListener("error", done, { once: true });
+              setTimeout(done, 3500);
+            });
+          })
+        );
+        await Promise.race([waitImgs, new Promise(r => setTimeout(r, 4200))]);
+        await new Promise(r => setTimeout(r, 400));
         window.scrollTo(0, 0);
         if (document.fonts?.ready) {
           await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
@@ -325,6 +339,13 @@ async function normalizeForFullPageCapture(cdp) {
       document.body.style.setProperty("height", "auto", "important");
       document.body.style.setProperty("max-height", "none", "important");
       document.body.style.setProperty("overflow", "visible", "important");
+
+      // Collapse GSAP ScrollTrigger pin-spacers so desktop scroll-jacking leaves zero blank runways
+      for (const ps of Array.from(document.querySelectorAll(".pin-spacer, [class*='pin-spacer']"))) {
+        ps.style.setProperty("height", "auto", "important");
+        ps.style.setProperty("min-height", "0px", "important");
+        ps.style.setProperty("padding-bottom", "0px", "important");
+      }
 
       const vw = window.innerWidth;
       const vh = window.innerHeight;
@@ -370,13 +391,19 @@ async function normalizeForFullPageCapture(cdp) {
           } else if (r.width >= vw * 0.85 && r.height >= vh * 0.75 && r.top <= 10) {
             el.style.setProperty("position", "absolute", "important");
             el.style.setProperty("top", "0px", "important");
+          } else if (r.top <= 140 && r.height <= 180) {
+            // Top-corner fixed logo / floating nav button: pin once at top so it never stamps 15x on tiles!
+            el.style.setProperty("position", "absolute", "important");
+            el.style.setProperty("top", Math.max(0, Math.round(r.top)) + "px", "important");
           } else if (r.top > 130 && r.height < 260) {
             el.style.setProperty("display", "none", "important");
           }
         }
       }
 
-      for (const node of Array.from(document.querySelectorAll("main section, main div, footer, footer section, footer div"))) {
+      for (const node of Array.from(
+        document.querySelectorAll("section, article, main div, footer, footer div, h1, h2, h3, img, figure")
+      )) {
         const ncs = getComputedStyle(node);
         if (
           ncs.opacity === "0" &&
@@ -384,11 +411,13 @@ async function normalizeForFullPageCapture(cdp) {
           ncs.visibility !== "hidden" &&
           ncs.position !== "fixed" &&
           ncs.position !== "absolute" &&
+          !node.hasAttribute("hidden") &&
+          node.getAttribute("data-state") !== "closed" &&
           node.getAttribute("role") !== "dialog" &&
           node.getAttribute("aria-hidden") !== "true"
         ) {
           const nr = node.getBoundingClientRect();
-          if (nr.width >= 200 && nr.height >= 40) {
+          if (nr.width >= 60 && nr.height >= 20) {
             node.style.setProperty("opacity", "1", "important");
             node.style.setProperty("transform", "none", "important");
           }

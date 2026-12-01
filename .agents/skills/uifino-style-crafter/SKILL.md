@@ -34,7 +34,7 @@ description: >-
 3. **严禁把产品局部卖点或技术特性塞进顶部全局导航栏**：顶栏菜单只能放符合真实网站心智的一级栏目（产品官网用「产品 / 案例 / 文档 / 支持」，商店用「商店 / 配件 / 下载 / 支持」，出版/媒体用「专栏 / 专题 / 归档 / 订阅」），严禁把「干涉解算」「现场基线」「巨型旋钮」「透明监听」这类局部特性词放进顶栏。
 4. **严禁烂大街 AI 假云计算题材与「CSS 画小方块凑数」**：明令封杀「边缘算力 / 99.99% SLA / P99 延迟 / 云节点部署」这类全网写烂的廉价模板题材；严禁拿十来个空白小方格子、几条干灰进度条或粗糙折线图硬充视觉主角——视觉主角必须靠**定制高清无文字主视觉图**（存 `public/styles/<slug>/`）或**高保真多层景深交互工作台**撑起场面。
 5. **主操作色与信号高亮色分离 + 双模高级感**：主按钮优先绑定 `physics.actionBg / actionFg`，小面积信号点缀绑定 `physics.signalBg / signalFg`，行内高亮字绑定 `physics.accentText`；**严禁在亮色模式下把荧光色压暗成浑浊泥巴绿/土黄色涂满按钮或图表**。同时双模均须满足 WCAG 对比度红线（主字/画布 ≥ 4.5:1、次字/卡片 ≥ 3.0:1、强调前景/强调底 ≥ 4.5:1）。
-6. **四件套同品牌宇宙闭环 + 一页式全量组件墙语境包**：每套风格在 `src/registry/styles/<slug>/` 下交付 **`showcase.tsx` + `specimen-data.ts` + `thumbnail.tsx` + `index.ts`** 四件套。组件标本墙已由全站统一的业界标准「单列全宽一页式 7 大区 30+ 零件引擎」承载（自动按流派物理法则变换材质，绝不在窄舞台里拆分左右两列挤爆），每套风格只需提供同品牌故事的 `specimen-data.ts` 即可 100% 贴合自身语境零串戏（仅极特殊流派如纯字符终端可额外挂载 `Specimen` 独立覆写）。
+6. **三件套代码 + 真实成品 16:10 实拍封面（废弃手绘简笔画缩略图）**：每套风格在 `src/registry/styles/<slug>/` 下交付 **`showcase.tsx` + `specimen-data.ts` + `index.ts`** 三件套，再通过 `capture-cover.mjs <slug>` 直接从无框纯画布 `/zh|en/style-preview/<slug>` 截取深/浅 × 中/英 4 张 `1440×900`（16:10）高清真实成品封面写入 `public/styles/<slug>/cover-*.jpg` 并绑定至 `index.ts` 的 `covers` 字段，彻底杜绝廉价手绘缩略图。组件标本墙已由全站统一的业界标准「单列全宽一页式 7 大区 30+ 零件引擎」承载，每套风格只需提供同品牌故事的 `specimen-data.ts` 即可 100% 贴合自身语境零串戏。
 7. **容器查询自适应 + 圆角裁切 + 非纯色图边缘融合 + 真机 10 图魔鬼审图**：
    - 外层舞台已启用 `@container` 容器查询与固定高度内部滚动，多列布局必须使用 `@md:` / `@2xl:` / `@3xl:` / `@4xl:` 容器断点，根节点使用 `shrink-0` 防止向下滚动时画布截断露黑底；
    - 凡动态绑定圆角的分格容器必须加 `overflow-hidden`，杜绝切到 `8px/16px` 圆角时内部子格尖角穿模；
@@ -71,23 +71,32 @@ node .agents/skills/uifino-style-crafter/scripts/update-progress.mjs --id <slug>
 1. 使用生图工具（内置 `image-generator` 或 `imagegen` skill）为该原创品牌生成 **1～3 张高清无文字定制视觉图**，存放在 `public/styles/<slug>/`（如 `hero-dark.png`、`hero-light.png`、`card-*.png`）。
 2. **生图红线**：画面内**严禁任何文字、字母或伪 UI 乱码**；边缘底色与布光必须能与深/浅网页画布自然融合（拒绝生硬贴一张孤岛方图）；每张出图后**必须用读图工具亲眼验收**，有变形、塑料感或乱码字立刻重画。
 
-### 阶段 4：四件套同品牌宇宙编码落地
-在 `src/registry/styles/<slug>/` 下完成 4 个文件（复杂数据或 SVG 结构图可拆分为同目录 `data.ts` / `schematics.tsx`）：
+### 阶段 4：三件套同品牌宇宙编码落地（不再手写 `thumbnail.tsx`）
+在 `src/registry/styles/<slug>/` 下完成 3 个核心文件（复杂数据或 SVG 结构图可拆分为同目录 `data.ts` / `schematics.tsx`）：
 1. **`showcase.tsx`**：导出 `export function <PascalSlug>Showcase({ physics, isZh }: { readonly physics: ResolvedStylePlaygroundPhysics; readonly isZh: boolean })`——完整饱满的高定代表作页面（建议 `280 ~ 520` 行），包含 2～3 处高拟真交互、容器查询自适应、中英双语切换、根节点 `shrink-0` 防滚屏截断、动态圆角分格容器加 `overflow-hidden` 防穿模、彩色底产品图做精确底色对齐与边缘羽化、严守顶栏一级栏目与零假编号。
-2. **`specimen-data.ts`**：导出 `export const <camelSlug>SpecimenUniverse: StyleSpecimenUniverse`——为全站一页式 7 大区 30+ 零件组件墙提供 100% 同品牌宇宙的中英双语业务语境数据（含按钮、校验输入、多行文本域专用 `textareaPlaceholder`、下拉选项、双语对象 `sliderUnit: { zh, en }`、单选、页签、命令菜单、四色告警、可删筛选标签、数据表格 4 行、弹窗、月历、折叠问答及产品缩略图路径；凡含中文单位或币种的 `kpis[].value`、`tableRows[].metric`、`heroCardValue`、`sliderUnit` 均须使用 `{ zh, en }` 双语对象，英文区币种一致且零汉字泄露）。
-3. **`thumbnail.tsx`**：导出 `export function <PascalSlug>Thumbnail({ physics, isZh }: { readonly physics: ResolvedStylePlaygroundPhysics; readonly isZh: boolean })`——在 `aspect-[16/10]` 容器内浓缩呈现该流派最具冲击力的视觉特征与定制主图质感。
-4. **`index.ts`**：导出 `export const <camelSlug>Style: UiStyleSpec`，挂载 `Showcase`、`specimenUniverse`、`Thumbnail`、`references: [...]` 与契合气质的 `relatedBrandIds: [...]`（指向 `src/registry/catalog/` 已有真站 id），配齐双语 `goodForZh/En`、`notForZh/En`、`dosZh/En`、`dontsZh/En` 与通过对比度核验的深浅 8 色色板（注意 `borderSpec` 与 `shadowSpec` 保持简洁单行，避免右侧栏截断）。
+2. **`specimen-data.ts`**：导出 `export const <camelSlug>SpecimenUniverse: StyleSpecimenUniverse`——为全站一页式 7 大区 30+ 零件组件墙提供 100% 同品牌宇宙的中英双语业务语境数据（含按钮、校验输入、多行文本域专用 `textareaPlaceholder`、下拉选项、双语对象 `sliderUnit: { zh, en }`、单选、页签、命令菜单、四色告警、可删筛选标签、跨语言首字母 `avatars`、数据表格 4 行、弹窗、月历、折叠问答及产品缩略图路径；凡含中文单位或币种的 `kpis[].value`、`tableRows[].metric`、`heroCardValue`、`sliderUnit` 均须使用 `{ zh, en }` 双语对象，英文区币种一致且零汉字泄露）。
+3. **`index.ts`**：导出 `export const <camelSlug>Style: UiStyleSpec`，挂载 `Showcase`、`specimenUniverse`、`references: [...]`、契合气质的 `relatedBrandIds: [...]`（指向 `src/registry/catalog/` 已有真站 id）以及真实成品封面配置：
+   ```ts
+   covers: {
+     dark: "/styles/<slug>/cover-dark.jpg",
+     light: "/styles/<slug>/cover-light.jpg",
+     enDark: "/styles/<slug>/cover-en-dark.jpg",
+     enLight: "/styles/<slug>/cover-en-light.jpg"
+   }
+   ```
+   配齐双语 `goodForZh/En`、`notForZh/En`、`dosZh/En`、`dontsZh/En` 与通过对比度核验的深浅 8 色色板（注意 `borderSpec` 与 `shadowSpec` 保持简洁单行，避免右侧栏截断）。
 
-### 阶段 5：开发自检与交接门禁
-执行静态自检与 10 图实机截取（确保本地 `http://localhost:3000` 运行中）：
+### 阶段 5：自动实拍 16:10 真实成品封面、开发自检与交接门禁
+先同步注册表并自动截取 4 张 1440×900（16:10）真实成品封面，再执行静态自检与 10 图实机验收截取（确保本地 `http://localhost:3000` 运行中）：
 ```bash
-node .agents/skills/uifino-style-crafter/scripts/validate-style.mjs <slug>
 node .agents/skills/uifino-style-crafter/scripts/sync-styles-index.mjs
+node .agents/skills/uifino-style-crafter/scripts/capture-cover.mjs <slug> --base http://localhost:3000
+node .agents/skills/uifino-style-crafter/scripts/validate-style.mjs <slug>
 pnpm typecheck
 pnpm exec eslint src/registry/styles/<slug>
 node .agents/skills/uifino-style-crafter/scripts/capture-style.mjs <slug> --base http://localhost:3000
 ```
-开发自己先过一遍 `.tmp/style-review/<slug>/` 下的 10 张截图确认无低级错误，然后**暂不标已完成、暂不提交 git**，直接发消息交接给「门禁」会话验收。
+开发自己先过一遍 `public/styles/<slug>/cover-*.jpg` 与 `.tmp/style-review/<slug>/` 下的 10 张截图确认无低级错误，然后**暂不标已完成、暂不提交 git**，直接发消息交接给「门禁」会话验收。
 
 ### 阶段 6：总控放行后回写进度并精准提交
 收到总控明确放行命令后执行：
@@ -138,9 +147,9 @@ node .agents/skills/uifino-style-crafter/scripts/update-progress.mjs --id <slug>
    - 默认三栏、宽屏预览与下半屏（`05`）均舒展平衡、无挤压、无截断、无底部死黑空洞？
    - `09-en-radius16.png` 下切到 `16px` 圆角时所有分格边框是否完整裁切无尖角穿模？英文界面是否零汉字泄露且币种一致？
    - 中文大标题字重克制、无单字孤行？右侧栏「边框规则 / 阴影质感」说明无末尾截断？
-8. **真实交互、双语完整性与列表封面（含 `10-styles-list.png`）**
+8. **真实交互、双语完整性与 16:10 真机实拍成品封面（含 `10-styles-list.png`）**
    - 代表作至少包含 2～3 处有真实视觉反馈的交互（代码核查非死按钮）；中英文切换覆盖所有可见文案无遗漏；
-   - `10-styles-list.png` 中 `thumbnail.tsx` 封面构图饱满、辨识度强、与代表作视觉语言一致。
+   - `public/styles/<slug>/cover-{dark,light,en-dark,en-light}.jpg` 4 张 16:10 真实成品实拍封面均已生成且完整加载，`10-styles-list.png` 中呈现的即代表作真实首屏画面（无裁切错位、无外层站壳杂物、无字体回退或空图）。
 
 ### 门禁分级裁决与汇报模板（统一发给总控）
 

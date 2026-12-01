@@ -123,7 +123,6 @@ function checkLocalImageRefs(fileLabel, src) {
 
 if (!fs.existsSync(indexFile)) errors.push(`Missing ${indexFile}`);
 if (!fs.existsSync(showcaseFile)) errors.push(`Missing bespoke ${showcaseFile} (required for crafted styles)`);
-if (!fs.existsSync(thumbnailFile)) errors.push(`Missing bespoke ${thumbnailFile} (required for crafted styles)`);
 if (!fs.existsSync(specimenDataFile) && !fs.existsSync(specimenOverrideFile)) {
   errors.push(`Missing ${specimenDataFile} (brand-coherent Kitchen Sink universe data required for crafted styles)`);
 }
@@ -179,7 +178,7 @@ if (fs.existsSync(showcaseFile)) {
 
 if (fs.existsSync(indexFile)) {
   const idxSrc = fs.readFileSync(indexFile, "utf8");
-  for (const req of ["Showcase:", "Thumbnail:", "goodForZh:", "notForZh:", "dosZh:", "dontsZh:", "references:"]) {
+  for (const req of ["Showcase:", "covers:", "goodForZh:", "notForZh:", "dosZh:", "dontsZh:", "references:"]) {
     if (!idxSrc.includes(req)) {
       errors.push(`index.ts missing required crafted field "${req.replace(":", "")}"`);
     }

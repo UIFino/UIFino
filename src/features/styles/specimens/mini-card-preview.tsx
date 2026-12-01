@@ -430,7 +430,45 @@ export function StyleMiniPreview({ style, mode, isZh = true }: StyleMiniPreviewP
     palette.border,
     palette.accent
   ];
+  const coverSrc = style.covers
+    ? isZh
+      ? mode === "dark"
+        ? style.covers.dark
+        : style.covers.light
+      : mode === "dark"
+        ? (style.covers.enDark ?? style.covers.dark)
+        : (style.covers.enLight ?? style.covers.light)
+    : undefined;
   const CustomThumb = style.Thumbnail;
+
+  if (coverSrc) {
+    return (
+      <div
+        className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden select-none"
+        style={{ backgroundColor: palette.canvas }}
+      >
+        <div className="relative flex-1 overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={coverSrc}
+            alt={isZh ? `${style.nameZh}风格代表作实拍` : `${style.name} showcase preview`}
+            className="block h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.018]"
+          />
+        </div>
+
+        {/* Crisp Semantic 5-Token Palette Ribbon */}
+        <div
+          aria-hidden="true"
+          className="relative z-10 grid h-1.5 w-full shrink-0 grid-cols-5 border-t"
+          style={{ borderColor: palette.border }}
+        >
+          {ribbon.map((hex, i) => (
+            <span key={`${hex}-${i}`} style={{ backgroundColor: hex }} />
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -478,7 +516,7 @@ export function StyleMiniPreview({ style, mode, isZh = true }: StyleMiniPreviewP
       {/* Crisp Semantic 5-Token Palette Ribbon */}
       <div
         aria-hidden="true"
-        className="relative z-10 grid h-2 w-full shrink-0 grid-cols-5 border-t"
+        className="relative z-10 grid h-1.5 w-full shrink-0 grid-cols-5 border-t"
         style={{ borderColor: palette.border }}
       >
         {ribbon.map((hex, i) => (

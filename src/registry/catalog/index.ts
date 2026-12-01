@@ -9,6 +9,7 @@ import { analogueSpec } from "./websites/analogue";
 import { anyscaleSpec } from "./websites/anyscale";
 import { axiomSpec } from "./websites/axiom";
 import { brexSpec } from "./websites/brex";
+import { brilliantSpec } from "./websites/brilliant";
 import { calComSpec } from "./websites/cal-com";
 import { cerbosSpec } from "./websites/cerbos";
 import { claudeSpec } from "./websites/claude";
@@ -49,6 +50,7 @@ import { northflankSpec } from "./websites/northflank";
 import { nothingSpec } from "./websites/nothing";
 import { notionSpec } from "./websites/notion";
 import { ollamaSpec } from "./websites/ollama";
+import { ouraSpec } from "./websites/oura";
 import { perplexitySpec } from "./websites/perplexity";
 import { phantomSpec } from "./websites/phantom";
 import { plainSpec } from "./websites/plain";
@@ -77,6 +79,7 @@ import { timescaleSpec } from "./websites/timescale";
 import { triggerDevSpec } from "./websites/trigger-dev";
 import { tursoSpec } from "./websites/turso";
 import { twentySpec } from "./websites/twenty";
+import { typstSpec } from "./websites/typst";
 import { ugmonkSpec } from "./websites/ugmonk";
 import { v0Spec } from "./websites/v0";
 import { vercelSpec } from "./websites/vercel";
@@ -103,6 +106,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   anyscaleSpec,
   axiomSpec,
   brexSpec,
+  brilliantSpec,
   calComSpec,
   cerbosSpec,
   clerkSpec,
@@ -140,6 +144,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   northflankSpec,
   nothingSpec,
   ollamaSpec,
+  ouraSpec,
   perplexitySpec,
   phantomSpec,
   plainSpec,
@@ -164,6 +169,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   triggerDevSpec,
   tursoSpec,
   twentySpec,
+  typstSpec,
   ugmonkSpec,
   v0Spec,
   weaviateSpec,

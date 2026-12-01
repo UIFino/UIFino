@@ -20,38 +20,42 @@ export const airbnbSpec: CatalogBrandSpec = {
     "Consumer"
   ],
   shortTagsZh: [
-    "纯净暖白画布",
-    "Rausch 珊瑚红",
-    "高密摄影卡片墙",
-    "胶囊搜索栏"
+    "纯白画布",
+    "珊瑚红点",
+    "摄影卡墙",
+    "胶囊搜索"
   ],
   shortTagsEn: [
-    "Pure White Canvas",
+    "Pure White",
     "Rausch Coral",
-    "Photo Card Wall",
-    "Pill Search Bar"
+    "Photo Grid",
+    "Pill Search"
   ],
   goodForZh: [
-    "住宿与本地体验双边市场",
-    "摄影主导型高频检索电商与出行平台",
-    "需要极高信任感与温和留白的生活消费产品"
+    "民宿预订",
+    "本地体验",
+    "摄影市集",
+    "生活消费"
   ],
   goodForEn: [
-    "Two-sided hospitality & local experience marketplaces",
-    "Photo-first high-frequency discovery platforms",
-    "Consumer lifestyle products prioritizing trust and airy legibility"
+    "Stays Marketplaces",
+    "Local Experiences",
+    "Photo Discovery",
+    "Consumer Travel"
   ],
   notForZh: [
-    "需要高密度数据表格与暗黑终端体验的开发者后台",
-    "重工业赛博朋克或高饱和霓虹风格品牌"
+    "暗黑终端",
+    "高密报表",
+    "赛博朋克"
   ],
   notForEn: [
-    "Dense developer consoles or dark-mode trading terminals",
-    "Cyberpunk or neon-heavy experimental sites"
+    "Dark Terminals",
+    "Dense ERP Tables",
+    "Neon Cyberpunk"
   ],
   summaryZh: "Airbnb 官网以 60% 纯白画布 (#FFFFFF) 与 30.6% 浅暖灰分隔面 (#F7F7F7) 搭建高信任摄影卡片网格，配合极具辨识度的胶囊聚合搜索栏与 Airbnb Cereal VF 柔和无衬线字体，仅在品牌徽标与核心检索按钮处点亮 Rausch 珊瑚红 (#DA1249 / #FF385C)。",
   summaryEn: "Airbnb pairs a 60% pure white canvas (#FFFFFF) and 30.6% soft warm gray surface (#F7F7F7) with dense photographic listing carousels, its signature pill search bar, and Airbnb Cereal VF typography—reserving Rausch coral (#DA1249 / #FF385C) strictly for the mark and primary search action.",
-  openFontAlt: "Plus Jakarta Sans / DM Sans",
+  openFontAlt: "Plus Jakarta Sans + DM Sans + JetBrains Mono",
   fonts: {
     display: "Plus Jakarta Sans",
     body: "DM Sans",
@@ -102,12 +106,14 @@ export const airbnbSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "Avoid purple/blue SaaS gradients or generic stock 3D blobs behind the search bar.",
     "Do not wrap every photographic listing card in heavy drop shadows or bordered boxes—let rounded photos sit directly on #FFFFFF.",
-    "Avoid tiny multi-badge clutter below listing photos; limit metadata to title, price/nights, and star rating."
+    "Avoid tiny multi-badge clutter below listing photos; limit metadata to title, price/nights, and star rating.",
+    "Never wash the top navigation or footer in full-bleed Rausch coral; keep coral strictly on the symbol and circular search CTA."
   ],
   antiAiRulesZh: [
     "禁止在搜索区背景添加紫蓝 SaaS 渐变或通用 3D 装饰球。",
     "不要给每张实拍房源卡片叠加厚重投影或粗边框，直接让大圆角照片干净落在 #FFFFFF 画布上。",
-    "避免在照片下方堆砌五颜六色的促销标签，仅保留标题、价格晚数与星级评分三项核心信息。"
+    "避免在照片下方堆砌五颜六色的促销标签，仅保留标题、价格晚数与星级评分三项核心信息。",
+    "严禁用高饱和珊瑚红大面积铺染顶栏或页脚，红色仅点缀品牌标与圆形搜索主按钮。"
   ],
   scraped: airbnbScrapedData
 };

@@ -117,12 +117,14 @@ export const notionSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER paint Notion's monochrome white canvas with bright blue gradients or heavy outer shadows.",
     "NEVER over-complicate navigation; keep top-level menu groups sparse and airy.",
-    "NEVER replace crisp black/stone pill buttons with boxy heavy-bordered boxes."
+    "NEVER replace crisp black/stone pill buttons with boxy heavy-bordered boxes.",
+    "NEVER obscure live document tables or slash-command menus behind dark frosted overlays."
   ],
   antiAiRulesZh: [
     "严禁在 Notion 纯白画布上添加浮夸蓝紫渐变或厚重卡片投影。",
     "严禁把极简 64px 对称顶栏塞成多行复杂菜单。",
-    "严禁用生硬粗框方钮取代标志性的纯黑与暖石全胶囊按钮。"
+    "严禁用生硬粗框方钮取代标志性的纯黑与暖石全胶囊按钮。",
+    "严禁用暗色毛玻璃遮罩掩盖真实的块级文档与多工具数据表界面。"
   ],
   scraped: notionScrapedData
 };

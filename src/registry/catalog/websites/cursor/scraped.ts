@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const cursorScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-01",
   containerMaxWidth: "1300px",
   pages: [
     {
@@ -15,97 +15,67 @@ export const cursorScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
-          layoutEn: "3-Zone Header",
-          noteZh: "实测高度 52px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 52px top navigation bar with brand mark, primary links, and CTA.",
+          nameZh: "暖石米白极简通栏顶栏",
+          nameEn: "Warm-Stone Minimal Top Navbar",
+          layoutZh: "左标中链右钮",
+          layoutEn: "3-Zone Minimal Nav",
+          noteZh: "实测高度 56px，#F7F7F4 纸感底色左置立方体 CURSOR 徽标，居中五项轻量导航，右侧配描边 Contact sales 与深炭黑 Download 胶囊。",
+          noteEn: "56px #F7F7F4 top bar pairing the geometric CURSOR mark, 5 clean links, outlined Contact sales, and #26251E Download pill.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 1.53
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 2.6
-            }
+            desktop: { topPct: 0, heightPct: 0.62 },
+            mobile: { topPct: 0, heightPct: 0.6 }
           }
         },
         {
           index: "02",
-          nameZh: "核心首屏与视觉焦点",
-          nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
+          nameZh: "品牌升级横幅与双窗口智能体桌面舞台",
+          nameEn: "Announcement Lead & Dual-Window Agent Hero",
+          layoutZh: "左文双窗舞台",
+          layoutEn: "Lead + Agent Stage",
+          noteZh: "先居中呈现品牌公告，再左置 26px 克制标题与 macOS 下载胶囊，下方在暖砂色画框内叠放 Cursor Desktop 多任务窗与 CLI 终端面板。",
+          noteEn: "Follows a centered announcement with left-aligned copy and a warm-sand frame housing Cursor Desktop and Cursor CLI windows.",
           bounds: {
-            desktop: {
-              topPct: 1.53,
-              heightPct: 26.08
-            },
-            mobile: {
-              topPct: 2.6,
-              heightPct: 24.6
-            }
+            desktop: { topPct: 0.62, heightPct: 20.38 },
+            mobile: { topPct: 0.6, heightPct: 18.4 }
           }
         },
         {
           index: "03",
-          nameZh: "核心能力展示与交互卡片",
-          nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
+          nameZh: "标杆企业墙与四段错位智能体工作流演示",
+          nameEn: "Enterprise Logos & 4-Row Agentic Showcases",
+          layoutZh: "标墙左右交替",
+          layoutEn: "Logos + Split Rows",
+          noteZh: "八宫格暖砂卡陈列 Stripe、NVIDIA、Figma、Linear 等客户，随后以左右交替大画框拆解本地编码、云端并行 Agent 与全工具链协同。",
+          noteEn: "8-tile warm-sand logo strip (Stripe, NVIDIA, Figma) above alternating split rows for Mission Control, Cloud Agents, and CLI/PRs.",
           bounds: {
-            desktop: {
-              topPct: 27.61,
-              heightPct: 30.42
-            },
-            mobile: {
-              topPct: 27.2,
-              heightPct: 28.7
-            }
+            desktop: { topPct: 21.0, heightPct: 44.0 },
+            mobile: { topPct: 19.0, heightPct: 44.5 }
           }
         },
         {
           index: "04",
-          nameZh: "深度架构、生态集成与客户验证",
-          nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
+          nameZh: "领袖口碑六宫格、前沿模型矩阵与研究速递",
+          nameEn: "Founder Quotes, Frontier Bento & Research",
+          layoutZh: "语录加三列卡",
+          layoutEn: "Quotes + 3-Col",
+          noteZh: "两行三列引用 Garry Tan、Jensen Huang、Andrej Karpathy 等真实评价，衔接多模型切换器、更新日志四连卡与研究精选。",
+          noteEn: "6-card founder testimonial grid (Jensen Huang, Andrej Karpathy) above model-picker bento cards, changelog tiles, and research notes.",
           bounds: {
-            desktop: {
-              topPct: 58.03,
-              heightPct: 26.08
-            },
-            mobile: {
-              topPct: 55.9,
-              heightPct: 24.6
-            }
+            desktop: { topPct: 65.0, heightPct: 26.0 },
+            mobile: { topPct: 63.5, heightPct: 26.5 }
           }
         },
         {
           index: "05",
-          nameZh: "底部转化收口与多列目录页脚",
-          nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
+          nameZh: "巨字下载号召与暖砂五列目录页脚",
+          nameEn: "Oversized Download CTA & Warm-Sand Footer",
+          layoutZh: "巨字加五列脚",
+          layoutEn: "Big CTA + 5-Col",
+          noteZh: "居中 72px Try Cursor now. 配深炭胶囊按钮，底部在 #F2F1ED 暖砂底面规整排布五列产品与合规链接及 SOC 2 认证章。",
+          noteEn: "72px Try Cursor now. callout above a #F2F1ED 5-column footer with SOC 2 certification and language switcher.",
           bounds: {
-            desktop: {
-              topPct: 84.11,
-              heightPct: 15.89
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 91.0, heightPct: 9.0 },
+            mobile: { topPct: 90.0, heightPct: 10.0 }
           }
         }
       ]
@@ -121,59 +91,41 @@ export const cursorScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 52px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 52px global header consistent across subpages.",
+          nameZh: "统一极简通栏顶栏",
+          nameEn: "Minimal Global Header",
+          layoutZh: "左标中链右钮",
+          layoutEn: "Minimal Top Nav",
+          noteZh: "实测高度 64px，保持跨页一致的克制无边框顶栏与右侧双胶囊入口。",
+          noteEn: "64px borderless header keeping navigation links and right-aligned action pills crisp.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.08
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 2.6
-            }
+            desktop: { topPct: 0, heightPct: 1.31 },
+            mobile: { topPct: 0, heightPct: 0.8 }
           }
         },
         {
           index: "02",
-          nameZh: "定价方案主体内容区",
-          nameEn: "Pricing Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /pricing 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
+          nameZh: "五档纵向梯度价格卡与 36 项对照明细表",
+          nameEn: "5-Tier Pricing Columns & Feature Table",
+          layoutZh: "五列加对照表",
+          layoutEn: "5-Col + Table",
+          noteZh: "横向并排 $0 / $8 / $30 / $100 / $200 五档圆角白卡（高亮 Most popular 蓝标），下方衔接清爽细线能力对照矩阵、企业定制卡与折叠 FAQ。",
+          noteEn: "5 side-by-side plan columns ($0 to $200) above a clean hairline comparison table, Enterprise SSO/SCIM bento, and FAQ.",
           bounds: {
-            desktop: {
-              topPct: 2.08,
-              heightPct: 77.92
-            },
-            mobile: {
-              topPct: 2.6,
-              heightPct: 77.9
-            }
+            desktop: { topPct: 1.31, heightPct: 86.69 },
+            mobile: { topPct: 0.8, heightPct: 89.2 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "交互输入框收口与五列页脚",
+          nameEn: "Interactive Prompt Card & 5-Column Footer",
+          layoutZh: "输入加五列脚",
+          layoutEn: "Prompt + Footer",
+          noteZh: "底部嵌入可直接体验的对话框卡片，衔接五列开发者与企业站点地图。",
+          noteEn: "Closes with an interactive prompt composer card above a 5-column developer and enterprise sitemap.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 88.0, heightPct: 12.0 },
+            mobile: { topPct: 90.0, heightPct: 10.0 }
           }
         }
       ]
@@ -189,59 +141,41 @@ export const cursorScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 52px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 52px global header consistent across subpages.",
+          nameZh: "顶部通知条与极简导航栏",
+          nameEn: "Announcement Bar & Minimal Header",
+          layoutZh: "黑条极简顶栏",
+          layoutEn: "Banner + Navbar",
+          noteZh: "实测总高 84px，深色窄通知条配 #F7F7F4 暖石顶栏。",
+          noteEn: "84px combined announcement strip and #F7F7F4 global navigation bar.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.08
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 2.6
-            }
+            desktop: { topPct: 0, heightPct: 0.83 },
+            mobile: { topPct: 0, heightPct: 0.78 }
           }
         },
         {
           index: "02",
-          nameZh: "更新日志主体内容区",
-          nameEn: "Changelog Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /changelog 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /changelog.",
+          nameZh: "左日期轴右正文的单栏纪实发版流",
+          nameEn: "Date-Gutter Editorial Release Feed",
+          layoutZh: "左轴右发版流",
+          layoutEn: "Date Rail + Feed",
+          noteZh: "左侧窄栏固定发版日期，右侧阅读栏以出版级留白依次呈现 Voice Chat、Build Live Apps、Agent SDK 与 Origin Marketplace 实机演示。",
+          noteEn: "Left date gutter paired with a calm editorial column detailing Voice Chat, Live Apps, Agent SDK, and Origin Marketplace.",
           bounds: {
-            desktop: {
-              topPct: 2.08,
-              heightPct: 77.92
-            },
-            mobile: {
-              topPct: 2.6,
-              heightPct: 77.9
-            }
+            desktop: { topPct: 0.83, heightPct: 92.17 },
+            mobile: { topPct: 0.78, heightPct: 90.72 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "分页按钮与暖砂五列页脚",
+          nameEn: "Pagination Pill & Warm-Sand Footer",
+          layoutZh: "翻页加五列脚",
+          layoutEn: "Pager + 5-Col",
+          noteZh: "以暖砂色 Older posts 通栏按钮优雅过渡至底部五列目录与主题切换器。",
+          noteEn: "Full-width warm-sand Older posts bar above the 5-column sitemap and theme toggle.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 93.0, heightPct: 7.0 },
+            mobile: { topPct: 91.5, heightPct: 8.5 }
           }
         }
       ]
@@ -257,59 +191,41 @@ export const cursorScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 52px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 52px global header consistent across subpages.",
+          nameZh: "含快捷键搜索框的文档专用顶栏",
+          nameEn: "Docs Navbar with Ctrl+K Search",
+          layoutZh: "导航加搜索框",
+          layoutEn: "Nav + Ctrl+K Bar",
+          noteZh: "实测高度 64px，集成 API / Grok Build 下拉切换、深浅色按钮与 Ctrl+K 胶囊搜索框。",
+          noteEn: "64px docs top bar integrating product switchers, theme toggle, and Ctrl+K pill search.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 6.93
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 6.16
-            }
+            desktop: { topPct: 0, heightPct: 2.77 },
+            mobile: { topPct: 0, heightPct: 2.0 }
           }
         },
         {
           index: "02",
-          nameZh: "技术文档主体内容区",
-          nameEn: "Docs Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /docs 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /docs.",
+          nameZh: "三栏技术文档台与双列快速入门卡",
+          nameEn: "3-Column Docs Workbench & Quickstart Cards",
+          layoutZh: "三栏技术文档",
+          layoutEn: "3-Col Docs Stage",
+          noteZh: "左侧清晰分组 Agent / Customize / Reference 目录树，中央展示 Agents Window 实机界面与双列无阴影暖灰导航卡（配 Copy for LLM），右侧悬浮本页锚点。",
+          noteEn: "Left tree nav, center Agents Window preview with Copy for LLM and 2-column warm-gray cards, plus right TOC.",
           bounds: {
-            desktop: {
-              topPct: 6.93,
-              heightPct: 73.07
-            },
-            mobile: {
-              topPct: 6.16,
-              heightPct: 73.84
-            }
+            desktop: { topPct: 2.77, heightPct: 92.23 },
+            mobile: { topPct: 2.0, heightPct: 91.5 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "终端 CLI 提示卡与更新时间底栏",
+          nameEn: "CLI Callout & Timestamp Footer",
+          layoutZh: "提示加时间线",
+          layoutEn: "Callout + Meta",
+          noteZh: "底部以圆角信息卡提示终端 CLI 命令与 ACP 协议入口，单细线标注最近更新日期。",
+          noteEn: "Rounded Terminal UI callout card above a hairline Last updated metadata row.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 95.0, heightPct: 5.0 },
+            mobile: { topPct: 93.5, heightPct: 6.5 }
           }
         }
       ]
@@ -320,67 +236,67 @@ export const cursorScrapedData: CatalogScrapedData = {
       id: "cursor-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 52px (y: 0px)",
+      bbox: "1440 × 56px (y: 0px)",
       img: "/catalog/cursor/sections/01-header.jpg",
-      nameZh: "通栏顶栏导航",
-      nameEn: "Top Navigation Header",
-      noteZh: "实测高度 52px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 52px top bar organizing logo mark, navigation links, and primary CTA."
+      nameZh: "56px 暖石米白无边框极简顶栏",
+      nameEn: "56px Borderless Warm-Stone Header",
+      noteZh: "实测 56px 高度直接融于 #F7F7F4 画布，零分割线干扰，右侧以描边与深炭实心双胶囊形成克制视觉锚点。",
+      noteEn: "56px header blending seamlessly into #F7F7F4 with zero bottom rule and crisp dual-pill right actions."
     },
     {
       id: "cursor-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 52px)",
+      bbox: "1440 × 840px (y: 56px)",
       img: "/catalog/cursor/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "静谧留白品牌公告首屏",
+      nameEn: "Quiet Editorial Announcement Lead",
+      noteZh: "大面积暖米白呼吸留白托起居中三行精炼文案与黑白双胶囊按钮，彻底摒弃 AI 工具常见的霓虹渐变光晕。",
+      noteEn: "Generous #F7F7F4 negative space framing centered announcement copy and dual pill buttons with zero neon glow."
     },
     {
       id: "cursor-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 2296px)",
+      bbox: "1440 × 840px (y: 900px)",
       img: "/catalog/cursor/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "Cursor Desktop 与 CLI 双窗实景产品舞台",
+      nameEn: "Cursor Desktop & CLI Dual-Window Stage",
+      noteZh: "左对齐 26px 沉稳标题与下载主钮，下方在 #EAE8E3 暖灰画框内高保真叠放多智能体桌面端与 Berkeley Mono 命令行窗口。",
+      noteEn: "26px left-aligned headline above a #EAE8E3 frame layering the multi-agent Desktop IDE and Berkeley Mono CLI window."
     },
     {
       id: "cursor-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 4591px)",
+      bbox: "1440 × 840px (y: 1810px)",
       img: "/catalog/cursor/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "标杆企业徽标带与 Mission Control 分栏演示",
+      nameEn: "Enterprise Logo Strip & Mission Control Row",
+      noteZh: "八枚低饱和暖砂卡片完整陈列 Stripe、Datadog、Linear、NVIDIA、Figma、Ramp、Decagon、Adobe，下方衔接左文右窗多智能体调度界面。",
+      noteEn: "8 warm-sand logo tiles (Stripe, Datadog, Linear, NVIDIA, Figma, Ramp, Decagon, Adobe) above the Mission Control split showcase."
     },
     {
       id: "cursor-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 840px (/pricing y: 80px)",
+      bbox: "1440 × 840px (/pricing y: 64px)",
       img: "/catalog/cursor/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "五档清晰订阅卡片矩阵",
+      nameEn: "5-Column Transparent Plan Matrix",
+      noteZh: "五列等宽圆角卡片统一对齐价格字号、胶囊操作钮与权益勾选项，仅用一枚蓝色胶囊克制标注推荐档位。",
+      noteEn: "Five equal-width rounded cards aligning price numerals, pill CTAs, and checklists with a single blue Most popular badge."
     },
     {
       id: "cursor-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 526px (y: 7673px)",
+      bbox: "1440 × 560px (y: 8507px)",
       img: "/catalog/cursor/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "72px 收尾标题与暖砂五列合规页脚",
+      nameEn: "72px Closing CTA & Warm-Sand Sitemap Footer",
+      noteZh: "Try Cursor now. 巨型无衬线收口衔接 #F2F1ED 五列站点目录、SOC 2 认证说明与胶囊语言切换器。",
+      noteEn: "72px Try Cursor now. headline above a #F2F1ED 5-column sitemap with SOC 2 Type II badge and locale pill."
     }
   ],
   measuredColors: [
@@ -496,13 +412,13 @@ export const cursorScrapedData: CatalogScrapedData = {
       cssSnippet: "border-radius: 10px; background: #F2F1ED; border: 1px solid rgba(38,37,30,0.06);"
     },
     {
-      targetZh: "极简 52px 通栏顶栏",
-      targetEn: "52px Minimal Top Navbar",
+      targetZh: "极简 56px 通栏顶栏",
+      targetEn: "56px Minimal Top Navbar",
       radius: "0px",
       border: "none",
       shadow: "none",
-      extra: "height: 52px · bg: #F7F7F4",
-      cssSnippet: "height: 52px; background: #F7F7F4; max-width: 1300px; margin: 0 auto;"
+      extra: "height: 56px · bg: #F7F7F4",
+      cssSnippet: "height: 56px; background: #F7F7F4; max-width: 1300px; margin: 0 auto;"
     }
   ],
   hoverDiffs: [

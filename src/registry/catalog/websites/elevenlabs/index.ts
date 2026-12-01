@@ -117,12 +117,14 @@ export const elevenlabsSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER apply heavy drop shadows to cards on #FDFCFC; rely on gentle #F5F3F1 tonal shifts and 1px #E5E5E5 hairlines.",
     "NEVER use bright colored text buttons; monochrome #000000 pills preserve gallery elegance next to vivid audio spheres.",
-    "NEVER crank display headlines to heavy 700/800 bold."
+    "NEVER crank display headlines to heavy 700/800 bold.",
+    "NEVER clutter the airy audio showcase with dense multi-border SaaS metric widgets."
   ],
   antiAiRulesZh: [
     "严禁在 #FDFCFC 浅白画布上堆砌深灰投影，层级靠 #F5F3F1 柔砂面与 1px #E5E5E5 细线区隔。",
     "严禁把胶囊主按钮改成刺眼彩色，纯黑 #000000 按钮才能托住中央绚丽的 3D 声波球体。",
-    "严禁将 300 细字重主标题强行加粗为厚重粗黑体。"
+    "严禁将 300 细字重主标题强行加粗为厚重粗黑体。",
+    "严禁在留白声景舞台上塞入高密度双层描边后台统计框。"
   ],
   scraped: elevenlabsScrapedData
 };

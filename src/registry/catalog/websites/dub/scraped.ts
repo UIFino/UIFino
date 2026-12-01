@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const dubScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-01",
   containerMaxWidth: "1200px",
   pages: [
     {
@@ -15,97 +15,67 @@ export const dubScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
-          layoutEn: "3-Zone Header",
-          noteZh: "实测高度 68px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 68px top navigation bar with brand mark, primary links, and CTA.",
+          nameZh: "极简纯白细线通栏顶栏",
+          nameEn: "Crisp White Global Navbar",
+          layoutZh: "左标中链右钮",
+          layoutEn: "3-Zone Clean Nav",
+          noteZh: "实测高度 68px，左侧几何圆润 dub 字标，中央置五项轻量下拉导航，右侧配白底细框 Log in 与 #171717 炭黑 8px Sign up 按钮。",
+          noteEn: "68px pure-white navbar pairing the geometric dub wordmark, 5 clean nav items, outlined Log in, and #171717 Sign up CTA.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.39
-            }
+            desktop: { topPct: 0, heightPct: 0.55 },
+            mobile: { topPct: 0, heightPct: 0.46 }
           }
         },
         {
           index: "02",
-          nameZh: "核心首屏与视觉焦点",
-          nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
+          nameZh: "微灰方格首屏与三色标签归因看板",
+          nameEn: "Graph-Grid Hero & Tabbed Analytics Stage",
+          layoutZh: "方格底加看板",
+          layoutEn: "Grid Hero + UI",
+          noteZh: "建筑感微弱方格白底居中 48px Satoshi 标题，下方以紫/绿/橙微图标切换卡包裹真实的 Partner Payouts 打款对账表格与黑色底部说明条。",
+          noteEn: "Subtle graph-paper grid centering 48px Satoshi copy above pastel-chipped switcher tabs and a live Partner Payouts table.",
           bounds: {
-            desktop: {
-              topPct: 2,
-              heightPct: 25.93
-            },
-            mobile: {
-              topPct: 3.39,
-              heightPct: 24.35
-            }
+            desktop: { topPct: 0.55, heightPct: 12.45 },
+            mobile: { topPct: 0.46, heightPct: 11.54 }
           }
         },
         {
           index: "03",
-          nameZh: "核心能力展示与交互卡片",
-          nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
+          nameZh: "12 格细线客户墙与四大核心模块演示",
+          nameEn: "12-Cell Hairline Logo Grid & Core Modules",
+          layoutZh: "细线网加模块",
+          layoutEn: "1px Grid + Demos",
+          noteZh: "以 1px #E5E5E5 细框网格展示 Framer、Polymarket、Perplexity 等案例标章，依次展开短链管理、桑基转化漏斗、工具连接与分销佣金。",
+          noteEn: "1px #E5E5E5 bordered logo matrix (Framer, Polymarket, Perplexity) above Short Links, Sankey Analytics, Integrations, and Partners.",
           bounds: {
-            desktop: {
-              topPct: 27.93,
-              heightPct: 30.26
-            },
-            mobile: {
-              topPct: 27.74,
-              heightPct: 28.41
-            }
+            desktop: { topPct: 13.0, heightPct: 52.0 },
+            mobile: { topPct: 12.0, heightPct: 54.0 }
           }
         },
         {
           index: "04",
-          nameZh: "深度架构、生态集成与客户验证",
-          nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
+          nameZh: "等宽实时数据墙、API 架构与客户故事格",
+          nameEn: "Tabular Scale Counters, API & Case Bento",
+          layoutZh: "等宽数加案例",
+          layoutEn: "Mono Stats + Bento",
+          noteZh: "橙色 Geist Mono 大数字实时跳动点击与归因营收规模，衔接 webhook 事件拓扑图、Twilio/Vercel/Raycast 客户证言卡与发版时间轴。",
+          noteEn: "Orange Geist Mono tabular counters (282M+ clicks, $2.98B+ revenue) above API topology, Vercel/Raycast case cards, and changelog.",
           bounds: {
-            desktop: {
-              topPct: 58.19,
-              heightPct: 25.93
-            },
-            mobile: {
-              topPct: 56.15,
-              heightPct: 24.35
-            }
+            desktop: { topPct: 65.0, heightPct: 26.0 },
+            mobile: { topPct: 66.0, heightPct: 25.0 }
           }
         },
         {
           index: "05",
-          nameZh: "底部转化收口与多列目录页脚",
-          nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
+          nameZh: "暗黑点阵转化横幅与四列状态页脚",
+          nameEn: "Dark Dot-Matrix CTA & 4-Column Footer",
+          layoutZh: "暗黑条加页脚",
+          layoutEn: "Dark CTA + Footer",
+          noteZh: "以高反差 #171717 暗黑放射光晕横幅收束转化（附 G2 五星徽章），底部回归纯白四列目录、绿点运行状态与 SOC 2 认证章。",
+          noteEn: "High-contrast #171717 radial-glow CTA banner with G2 badges above a clean white 4-column footer and SOC 2 mark.",
           bounds: {
-            desktop: {
-              topPct: 84.12,
-              heightPct: 15.88
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 91.0, heightPct: 9.0 },
+            mobile: { topPct: 91.0, heightPct: 9.0 }
           }
         }
       ]
@@ -121,59 +91,41 @@ export const dubScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 68px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 68px global header consistent across subpages.",
+          nameZh: "极简纯白通栏顶栏",
+          nameEn: "Clean White Global Header",
+          layoutZh: "左标中链右钮",
+          layoutEn: "3-Zone Clean Nav",
+          noteZh: "实测高度 68px，跨子页维持零干扰纯白细线导航。",
+          noteEn: "68px white global navigation bar consistent across routes.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.72
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.39
-            }
+            desktop: { topPct: 0, heightPct: 1.1 },
+            mobile: { topPct: 0, heightPct: 1.0 }
           }
         },
         {
           index: "02",
-          nameZh: "定价方案主体内容区",
-          nameEn: "Pricing Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /pricing 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
+          nameZh: "阶梯订阅卡片、全量权益对照表与 FAQ",
+          nameEn: "Plan Tier Cards, Comparison Table & FAQ",
+          layoutZh: "套餐加对照表",
+          layoutEn: "Tiers + Matrix",
+          noteZh: "1px #E5E5E5 细框白卡清晰排列免费至企业各档配额，下方紧接分组细线能力对照矩阵与手风琴常见问题。",
+          noteEn: "1px #E5E5E5 plan cards above a structured hairline feature comparison matrix and accordion FAQ.",
           bounds: {
-            desktop: {
-              topPct: 2.72,
-              heightPct: 77.28
-            },
-            mobile: {
-              topPct: 3.39,
-              heightPct: 77.11
-            }
+            desktop: { topPct: 1.1, heightPct: 86.9 },
+            mobile: { topPct: 1.0, heightPct: 86.0 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "暗黑转化横幅与纯白四列页脚",
+          nameEn: "Dark CTA Banner & White Sitemap Footer",
+          layoutZh: "暗黑条加页脚",
+          layoutEn: "Dark CTA + Footer",
+          noteZh: "延续深炭黑转化横幅与纯白四列目录页脚。",
+          noteEn: "Concludes with the dark radial CTA band and 4-column sitemap footer.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 88.0, heightPct: 12.0 },
+            mobile: { topPct: 87.0, heightPct: 13.0 }
           }
         }
       ]
@@ -189,59 +141,41 @@ export const dubScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 68px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 68px global header consistent across subpages.",
+          nameZh: "极简纯白通栏顶栏",
+          nameEn: "Clean White Global Header",
+          layoutZh: "左标中链右钮",
+          layoutEn: "3-Zone Clean Nav",
+          noteZh: "实测高度 68px，保持全站统一的导航几何与按钮对比。",
+          noteEn: "68px white global header maintaining consistent geometry.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.72
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 5.69
-            }
+            desktop: { topPct: 0, heightPct: 0.82 },
+            mobile: { topPct: 0, heightPct: 0.88 }
           }
         },
         {
           index: "02",
-          nameZh: "更新日志主体内容区",
-          nameEn: "Changelog Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /changelog 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /changelog.",
+          nameZh: "左日期轴右高清界面实拍的发版时间流",
+          nameEn: "Date-Rail Product Release Timeline",
+          layoutZh: "左轴右实景卡",
+          layoutEn: "Date Rail + Cards",
+          noteZh: "左侧固定发版日期与分类胶囊，右侧以 1px 细框圆角画框逐条展示新功能的真实后台图表与配置界面。",
+          noteEn: "Left date gutter paired with 1px-bordered UI preview cards illustrating shipped analytics and partner features.",
           bounds: {
-            desktop: {
-              topPct: 2.72,
-              heightPct: 77.28
-            },
-            mobile: {
-              topPct: 5.69,
-              heightPct: 74.31
-            }
+            desktop: { topPct: 0.82, heightPct: 89.18 },
+            mobile: { topPct: 0.88, heightPct: 87.12 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "暗黑转化横幅与纯白四列页脚",
+          nameEn: "Dark CTA Banner & White Sitemap Footer",
+          layoutZh: "暗黑条加页脚",
+          layoutEn: "Dark CTA + Footer",
+          noteZh: "底部统一收束于暗黑行动条与四列目录。",
+          noteEn: "Closes with the dark CTA banner and 4-column footer.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 90.0, heightPct: 10.0 },
+            mobile: { topPct: 88.0, heightPct: 12.0 }
           }
         }
       ]
@@ -257,59 +191,41 @@ export const dubScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 68px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 68px global header consistent across subpages.",
+          nameZh: "带 Ctrl+K 搜索与双层频道签的文档顶栏",
+          nameEn: "Dual-Row Docs Header with Ctrl+K Search",
+          layoutZh: "搜索加频道签",
+          layoutEn: "Search + Doc Tabs",
+          noteZh: "实测高度 96px，上层集成居中搜索框与蓝色 Dashboard 胶囊，下层切换 Developer Docs / API Reference / Webhooks。",
+          noteEn: "96px dual-row docs header pairing centered Ctrl+K search and blue Dashboard pill with API Reference tabs.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.72
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.39
-            }
+            desktop: { topPct: 0, heightPct: 2.98 },
+            mobile: { topPct: 0, heightPct: 1.8 }
           }
         },
         {
           index: "02",
-          nameZh: "技术文档主体内容区",
-          nameEn: "Docs Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /docs 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /docs.",
+          nameZh: "三栏开发文档台与集成及 SDK 矩阵",
+          nameEn: "3-Column Docs Stage, Integrations & SDKs",
+          layoutZh: "三栏加集成网",
+          layoutEn: "3-Col + SDK Grid",
+          noteZh: "左置分组目录树，中央配 Copy page 按钮及双列 1px 细框 Stripe/Shopify 集成卡与五语言 SDK 卡片，右置本页锚点。",
+          noteEn: "Left tree nav, center Copy page button with 2-column Stripe/Shopify integration cards and 5-language SDK grid, plus right TOC.",
           bounds: {
-            desktop: {
-              topPct: 2.72,
-              heightPct: 77.28
-            },
-            mobile: {
-              topPct: 3.39,
-              heightPct: 77.11
-            }
+            desktop: { topPct: 2.98, heightPct: 89.02 },
+            mobile: { topPct: 1.8, heightPct: 90.2 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "文档反馈胶囊与极简底栏",
+          nameEn: "Docs Feedback Pills & Mintlify Footer",
+          layoutZh: "反馈钮加底栏",
+          layoutEn: "Feedback + Footer",
+          noteZh: "提供 Yes/No 评价胶囊、下一页导引卡与单行社媒图标底栏。",
+          noteEn: "Helpful feedback pills and next-page card above a minimal single-row social footer.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 92.0, heightPct: 8.0 },
+            mobile: { topPct: 92.0, heightPct: 8.0 }
           }
         }
       ]
@@ -322,65 +238,65 @@ export const dubScrapedData: CatalogScrapedData = {
       selector: "<header>",
       bbox: "1440 × 68px (y: 0px)",
       img: "/catalog/dub/sections/01-header.jpg",
-      nameZh: "通栏顶栏导航",
-      nameEn: "Top Navigation Header",
-      noteZh: "实测高度 64px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 64px top bar organizing logo mark, navigation links, and primary CTA."
+      nameZh: "68px 纯白极简三区导航栏",
+      nameEn: "68px Crisp White 3-Zone Header",
+      noteZh: "实测 68px 高度，左置圆润几何 dub 字标，居中五项轻量菜单，右侧配 1px 描边 Log in 与 #171717 实心 Sign up。",
+      noteEn: "68px header balancing the geometric dub mark, 5 clean nav items, 1px outlined Log in, and solid #171717 Sign up."
     },
     {
       id: "dub-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 64px)",
+      bbox: "1440 × 840px (y: 68px)",
       img: "/catalog/dub/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "建筑微灰方格首屏与归因打款看板",
+      nameEn: "Graph-Grid Hero & Partner Payouts Stage",
+      noteZh: "48px Satoshi 标题居于微弱方格白底之上，下方三枚彩标切换卡托起高完成度 Partner Payouts 实时表格与悬浮深色说明条。",
+      noteEn: "48px Satoshi headline over faint graph paper above 3 pastel-chipped tabs and a live Partner Payouts dashboard."
     },
     {
       id: "dub-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 648px (y: 252px)",
+      bbox: "1440 × 840px (y: 1040px)",
       img: "/catalog/dub/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "1px 细线 12 宫格标杆客户墙与产品宣言",
+      nameEn: "1px Hairline 12-Logo Matrix & Manifesto",
+      noteZh: "三行四列 1px #E5E5E5 细线方格整齐陈列 Framer、Polymarket、Superhuman、Perplexity（附 CASE STUDY 角标），衔接图文混排宣言。",
+      noteEn: "3x4 1px #E5E5E5 logo cells (Framer, Polymarket, Superhuman, Perplexity with CASE STUDY badges) above inline-icon editorial copy."
     },
     {
       id: "dub-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 396px (y: 504px)",
+      bbox: "1440 × 840px (y: 2150px)",
       img: "/catalog/dub/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "短链管理实景卡片与客户证言模块",
+      nameEn: "Short-Link UI Showcase & Customer Quote",
+      noteZh: "橙色小徽标引导 It starts with a link 标题，下方在柔和灰框内展示带点击计数的真实短链列表与企业创始人具名推荐。",
+      noteEn: "Orange category badge and 48px heading above a clean short-link list UI frame and verified founder testimonial."
     },
     {
       id: "dub-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 840px (/pricing y: 80px)",
+      bbox: "1440 × 840px (/pricing y: 68px)",
       img: "/catalog/dub/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "1px 细框透明阶梯定价卡片矩阵",
+      nameEn: "1px-Bordered Transparent Pricing Tiers",
+      noteZh: "纯白卡片配 1px #E5E5E5 细描边与等宽配额数字，主推档位以 #171717 炭黑按钮形成清晰视觉重心。",
+      noteEn: "Crisp white cards with 1px #E5E5E5 hairlines, tabular quota numerals, and #171717 primary action buttons."
     },
     {
       id: "dub-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 402px (y: 320px)",
+      bbox: "1440 × 780px (y: 11502px)",
       img: "/catalog/dub/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "暗黑放射光晕转化带与纯白四列合规页脚",
+      nameEn: "Dark Radial-Glow CTA & 4-Col SOC2 Footer",
+      noteZh: "上半段为深黑点阵 Supercharge your marketing efforts 横幅，下半段为纯白四列彩色微图标目录与 All systems operational 状态标。",
+      noteEn: "Pairs the dark Supercharge your marketing efforts band with a white 4-column icon-badged sitemap and operational status pill."
     }
   ],
   measuredColors: [
@@ -389,42 +305,42 @@ export const dubScrapedData: CatalogScrapedData = {
       roleEn: "Pure White Surface",
       cssVar: "--brand-surface",
       hex: "#FFFFFF",
-      share: "46.2%"
+      share: "48.6%"
     },
     {
       roleZh: "浅灰白页面主画布",
       roleEn: "Off-White Canvas",
       cssVar: "--brand-canvas",
       hex: "#FAFAFA",
-      share: "37.8%"
+      share: "42.5%"
     },
     {
       roleZh: "1px 结构边框细灰",
       roleEn: "1px Hairline Border",
       cssVar: "--brand-border",
       hex: "#E5E5E5",
-      share: "6.4%"
+      share: "4.4%"
     },
     {
       roleZh: "浅中灰次级悬停面",
       roleEn: "Subtle Hover Fill",
       cssVar: "--brand-elevated",
       hex: "#F5F5F5",
-      share: "4.4%"
+      share: "2.3%"
     },
     {
       roleZh: "炭黑主按钮与主墨色",
       roleEn: "Obsidian Primary & Ink",
       cssVar: "--brand-ink",
       hex: "#171717",
-      share: "3.9%"
+      share: "1.4%"
     },
     {
       roleZh: "归因统计琥珀橙高亮",
       roleEn: "Metric Orange Accent",
       cssVar: "--brand-metric",
       hex: "#EA580C",
-      share: "1.3%"
+      share: "0.8%"
     }
   ],
   measuredTypography: [
@@ -452,11 +368,11 @@ export const dubScrapedData: CatalogScrapedData = {
       level: "Body Copy",
       detectedFamily: "Inter",
       freeAlternative: "Inter",
-      size: "20px",
+      size: "16px",
       weight: "400",
-      lineHeight: "28px (1.40)",
+      lineHeight: "24px (1.50)",
       tracking: "normal",
-      cssSnippet: "font-family: \"Inter\", sans-serif; font-size: 20px; font-weight: 400; line-height: 1.4; color: #525252;"
+      cssSnippet: "font-family: \"Inter\", sans-serif; font-size: 16px; font-weight: 400; line-height: 1.5; color: #525252;"
     },
     {
       level: "Code & Metric",

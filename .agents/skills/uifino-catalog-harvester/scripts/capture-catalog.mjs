@@ -152,13 +152,16 @@ const child = spawn(
   { stdio: "ignore" }
 );
 
-const IN_PAGE_COVER_AUDIT_EXPR = `(() => {
+function buildInPageCoverAuditExpr(targetSlug = "") {
+  return `(() => {
+  const targetSlug = ${JSON.stringify(targetSlug)};
   const cards = Array.from(document.querySelectorAll('a[href*="/catalog/"]'));
   const issues = [];
   let checked = 0;
   for (const a of cards) {
     const href = a.getAttribute('href') || '';
     const slug = href.split('/catalog/')[1]?.split('?')[0] || href;
+    if (targetSlug && slug !== targetSlug) continue;
     const img = a.querySelector('img[alt*="hero cover"]');
     if (!img) continue;
     checked += 1;
@@ -200,6 +203,7 @@ const IN_PAGE_COVER_AUDIT_EXPR = `(() => {
   }
   return { checked, issues };
 })()`;
+}
 
 try {
   let targetWsUrl = "";
@@ -299,7 +303,7 @@ try {
     }
 
     const audit = await cdp.send("Runtime.evaluate", {
-      expression: IN_PAGE_COVER_AUDIT_EXPR,
+      expression: buildInPageCoverAuditExpr(""),
       returnByValue: true
     });
     const result = audit?.result?.value || { checked: 0, issues: ["Failed to run DOM audit"] };
@@ -369,7 +373,7 @@ try {
 
       if (shot.auditCard) {
         const audit = await cdp.send("Runtime.evaluate", {
-          expression: IN_PAGE_COVER_AUDIT_EXPR,
+          expression: buildInPageCoverAuditExpr(args.id),
           returnByValue: true
         });
         const val = audit?.result?.value;
@@ -386,7 +390,8 @@ try {
       console.log(`[CAPTURED] ${targetPath}`);
     }
 
-    // Scan all full-page screenshots in public/catalog/<id>/pages/*.jpg for >= 1200px continuous blank voids
+    // Scan all full-page screenshots in public/catalog/<id>/pages/*.jpg for >= 650px CSS continuous blank voids
+    // Uses chunked 4000px strip canvas so ultra-tall 2x Retina images (>32,767px) are scanned all the way to the bottom!
     const pagesDir = path.resolve("public", "catalog", args.id, "pages");
     if (fs.existsSync(pagesDir)) {
       const pageFiles = fs.readdirSync(pagesDir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f));
@@ -399,43 +404,50 @@ try {
             const img = new Image();
             img.src = "data:image/jpeg;base64,${b64}";
             await img.decode();
+            const dpr = img.width >= 2000 || (img.width >= 680 && img.width <= 860) ? 2 : 1;
+            const sliceH = 60 * dpr;
+            const stripCap = Math.floor(4000 / sliceH) * sliceH;
             const c = document.createElement("canvas");
             c.width = img.width;
-            c.height = img.height;
+            c.height = Math.min(img.height, stripCap);
             const ctx = c.getContext("2d", { willReadFrequently: true });
-            ctx.drawImage(img, 0, 0);
-            const sliceH = 60;
             let curRun = 0;
             let maxRun = 0;
             let maxStart = 0;
             let runStart = 0;
-            for (let y = 0; y + sliceH <= c.height; y += sliceH) {
-              const d = ctx.getImageData(0, y, c.width, sliceH).data;
-              const r0 = d[0], g0 = d[1], b0 = d[2];
-              let diff = 0, n = 0;
-              for (let i = 0; i < d.length; i += 32) {
-                diff += Math.abs(d[i] - r0) + Math.abs(d[i + 1] - g0) + Math.abs(d[i + 2] - b0);
-                n += 1;
-              }
-              if (diff / Math.max(1, n) < 1.2) {
-                if (curRun === 0) runStart = y;
-                curRun += sliceH;
-                if (curRun > maxRun) { maxRun = curRun; maxStart = runStart; }
-              } else {
-                curRun = 0;
+            for (let sy = 0; sy < img.height; sy += stripCap) {
+              const sh = Math.min(stripCap, img.height - sy);
+              if (c.height !== sh) c.height = sh;
+              ctx.clearRect(0, 0, c.width, sh);
+              ctx.drawImage(img, 0, sy, img.width, sh, 0, 0, img.width, sh);
+              for (let ly = 0; ly + sliceH <= sh; ly += sliceH) {
+                const d = ctx.getImageData(0, ly, c.width, sliceH).data;
+                const r0 = d[0], g0 = d[1], b0 = d[2];
+                let diff = 0, n = 0;
+                for (let i = 0; i < d.length; i += 48) {
+                  diff += Math.abs(d[i] - r0) + Math.abs(d[i + 1] - g0) + Math.abs(d[i + 2] - b0);
+                  n += 1;
+                }
+                if (diff / Math.max(1, n) < 1.2) {
+                  if (curRun === 0) runStart = sy + ly;
+                  curRun += sliceH;
+                  if (curRun > maxRun) { maxRun = curRun; maxStart = runStart; }
+                } else {
+                  curRun = 0;
+                }
               }
             }
-            return { w: img.width, h: img.height, maxRun, maxStart };
+            return { w: img.width, h: img.height, dpr, maxRunCss: Math.round(maxRun / dpr), maxStartCss: Math.round(maxStart / dpr) };
           })()`
         });
         const vr = voidScan?.result?.value;
-        if (vr && vr.maxRun >= 650) {
+        if (vr && vr.maxRunCss >= 650) {
           gateErrors.push(
-            `pages/${pf} (${vr.w}x${vr.h}) has a ${vr.maxRun}px continuous blank solid void starting at y=${vr.maxStart}px (unhydrated or empty spacer container >= 650px!)`
+            `pages/${pf} (${vr.w}x${vr.h} @${vr.dpr}x) has a ${vr.maxRunCss}px CSS continuous blank solid void starting at y=${vr.maxStartCss}px CSS (unhydrated or empty spacer >= 650px CSS!)`
           );
-        } else if (vr && vr.maxRun >= 450) {
+        } else if (vr && vr.maxRunCss >= 450) {
           console.warn(
-            `[WARN] pages/${pf} (${vr.w}x${vr.h}) has a ${vr.maxRun}px continuous solid band at y=${vr.maxStart}px — visually verify it is intentional padding and not a missing section`
+            `[WARN] pages/${pf} (${vr.w}x${vr.h} @${vr.dpr}x) has a ${vr.maxRunCss}px CSS continuous solid band at y=${vr.maxStartCss}px CSS — visually verify it is intentional padding`
           );
         }
       }

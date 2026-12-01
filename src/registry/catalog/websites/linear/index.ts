@@ -18,7 +18,7 @@ export const linearSpec: CatalogBrandSpec = {
   shortTagsEn: ["Website", "Productivity", "Dark-First", "1px Hairline"],
   goodForZh: ["开发者官网", "软件定价页", "更新日志", "极简登录页"],
   goodForEn: ["Developer Landing", "SaaS Pricing", "Release Changelog", "Minimal Login"],
-  notForZh: ["促销大卖场电商", "高饱和节日活动页", "多图密集资讯门户"],
+  notForZh: ["促销电商", "节日活动", "多图门户"],
   notForEn: ["Flash-Sale E-Commerce", "Festive Campaign Pages", "Image-Heavy News Portals"],
   summaryZh:
     "深曜石纯黑底板（#08090A）配 8% 透明度白细线、Inter Variable 510 字重紧凑大标题与高反差银白/靛紫胶囊按钮，现代工程软件官网标杆。",

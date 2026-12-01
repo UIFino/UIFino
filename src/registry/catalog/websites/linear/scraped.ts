@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const linearScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-27",
+  capturedAt: "2026-12-01",
   containerMaxWidth: "1200px",
   pages: [
     {
@@ -19,17 +19,11 @@ export const linearScrapedData: CatalogScrapedData = {
           nameEn: "Sticky Blur Navbar",
           layoutZh: "单行三段式",
           layoutEn: "3-Zone Bar",
-          noteZh: "高度 73px，73px 背景模糊配 8% 透明度细底边，右侧放置实心银白胶囊注册按钮。",
-          noteEn: "73px height, blur(73px) backdrop, 1px rgba(255,255,255,0.08) bottom rule, silver-white pill CTA.",
+          noteZh: "高度 73px，20px 背景模糊配 8% 透明度细底边，右侧放置实心银白胶囊注册按钮。",
+          noteEn: "73px height, blur(20px) backdrop, 1px rgba(255,255,255,0.08) bottom rule, silver-white pill CTA.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 1.74
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 4
-            }
+            desktop: { topPct: 0, heightPct: 0.73 },
+            mobile: { topPct: 0, heightPct: 1.1 }
           }
         },
         {
@@ -41,52 +35,34 @@ export const linearScrapedData: CatalogScrapedData = {
           noteZh: "64px Inter Variable 紧凑主标题（字重 510），下方紧接带侧边栏与 Agent 浮窗的真实软件界面框。",
           noteEn: "64px Inter Variable headline (510 weight, -1.4px tracking) above a framed dark workspace + Agent PR drawer.",
           bounds: {
-            desktop: {
-              topPct: 1.74,
-              heightPct: 11.8
-            },
-            mobile: {
-              topPct: 4,
-              heightPct: 13.83
-            }
+            desktop: { topPct: 0.73, heightPct: 17.77 },
+            mobile: { topPct: 1.1, heightPct: 20.9 }
           }
         },
         {
           index: "03",
           nameZh: "客户标志横条与三栏核心理念",
           nameEn: "Logo Strip & 3-Pillar Grid",
-          layoutZh: "7 标 + 3 等列",
+          layoutZh: "徽标加三列",
           layoutEn: "7 Logos + 3-Col",
           noteZh: "纯白单色客户标志居中横排，下方以细线线框插画呈现三列产品哲学。",
           noteEn: "Monochrome white customer logos followed by a 3-column architectural wireframe illustration grid.",
           bounds: {
-            desktop: {
-              topPct: 13.54,
-              heightPct: 11.82
-            },
-            mobile: {
-              topPct: 17.83,
-              heightPct: 16.02
-            }
+            desktop: { topPct: 18.5, heightPct: 10.51 },
+            mobile: { topPct: 22, heightPct: 14.5 }
           }
         },
         {
           index: "04",
           nameZh: "需求收集与规划双栏展示组",
           nameEn: "Intake & Planning Split Showcases",
-          layoutZh: "双栏错位 + 叠卡",
-          layoutEn: "2-Col Header + Cards",
+          layoutZh: "双栏错位叠卡",
+          layoutEn: "2-Col + Cards",
           noteZh: "上左 48px 章节标题、上右正文导语，下方并排叠放 Slack 对话流与看板视图卡片。",
           noteEn: "2-column header (48px title left, copy right) above layered Slack thread and issue board surfaces.",
           bounds: {
-            desktop: {
-              topPct: 25.36,
-              heightPct: 23.64
-            },
-            mobile: {
-              topPct: 33.85,
-              heightPct: 19.15
-            }
+            desktop: { topPct: 29.01, heightPct: 24.49 },
+            mobile: { topPct: 36.5, heightPct: 21.5 }
           }
         },
         {
@@ -98,33 +74,21 @@ export const linearScrapedData: CatalogScrapedData = {
           noteZh: "采用 Berkeley Mono 等宽字体渲染红绿行级代码差异与 PR 状态。",
           noteEn: "Renders syntax-highlighted code review diffs and agent task timelines in Berkeley Mono.",
           bounds: {
-            desktop: {
-              topPct: 49,
-              heightPct: 38.14
-            },
-            mobile: {
-              topPct: 53,
-              heightPct: 26.99
-            }
+            desktop: { topPct: 53.5, heightPct: 36 },
+            mobile: { topPct: 58, heightPct: 22 }
           }
         },
         {
           index: "06",
           nameZh: "居中转化横幅与六栏页脚",
           nameEn: "Centered CTA & 6-Column Footer",
-          layoutZh: "居中主行动 + 6 列",
+          layoutZh: "居中加六列",
           layoutEn: "Centered + 6-Col",
           noteZh: "收尾仅保留一句主标题与双胶囊按钮，页脚按品牌标 + 5 组纯文字链接网格对齐。",
           noteEn: "Minimal closing headline with dual pill buttons, anchored by a 6-column muted sitemap footer.",
           bounds: {
-            desktop: {
-              topPct: 87.14,
-              heightPct: 12.86
-            },
-            mobile: {
-              topPct: 79.99,
-              heightPct: 20.01
-            }
+            desktop: { topPct: 89.5, heightPct: 10.5 },
+            mobile: { topPct: 80, heightPct: 20 }
           }
         }
       ]
@@ -140,59 +104,54 @@ export const linearScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "四档细线竖分套餐卡",
-          nameEn: "4-Tier Vertical Hairline Cards",
-          layoutZh: "4 等列竖线",
-          layoutEn: "4-Col Divided",
-          noteZh: "Free / Basic / Business / Enterprise 四列仅靠 1px 竖向细线分隔，主推档采用实心浅白按钮与靛紫开关。",
-          noteEn: "4 equal columns separated by 1px vertical hairlines; Business tier highlighted strictly via inverse white CTA.",
+          nameZh: "吸顶毛玻璃导航栏",
+          nameEn: "Sticky Blur Navbar",
+          layoutZh: "单行三段式",
+          layoutEn: "3-Zone Bar",
+          noteZh: "高度 73px，跨频道保持一致的暗色毛玻璃导航与银白胶囊注册入口。",
+          noteEn: "73px backdrop-blur global bar consistent across marketing routes.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.28
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 4
-            }
+            desktop: { topPct: 0, heightPct: 1.17 },
+            mobile: { topPct: 0, heightPct: 0.84 }
           }
         },
         {
           index: "02",
-          nameZh: "分组全量特性对比矩阵",
-          nameEn: "Grouped Feature Comparison Matrix",
-          layoutZh: "5 列吸顶对账表",
-          layoutEn: "5-Col Matrix",
-          noteZh: "左侧功能分组名，右侧四列勾选圆点对齐，无花哨背景底色干扰。",
-          noteEn: "Clean 5-column check/cross feature table grouped by Core, AI Agents, Integrations, and Security.",
+          nameZh: "四档细线竖分套餐卡",
+          nameEn: "4-Tier Vertical Hairline Cards",
+          layoutZh: "四列竖线卡",
+          layoutEn: "4-Col Divided",
+          noteZh: "Free / Basic / Business / Enterprise 四列仅靠 1px 竖向细线分隔，主推档采用实心浅白按钮与靛紫开关。",
+          noteEn: "4 equal columns separated by 1px vertical hairlines; Business tier highlighted strictly via inverse white CTA.",
           bounds: {
-            desktop: {
-              topPct: 2.28,
-              heightPct: 80.84
-            },
-            mobile: {
-              topPct: 4,
-              heightPct: 76
-            }
+            desktop: { topPct: 1.17, heightPct: 16.32 },
+            mobile: { topPct: 0.84, heightPct: 32.29 }
           }
         },
         {
           index: "03",
+          nameZh: "分组全量特性对比矩阵",
+          nameEn: "Grouped Feature Comparison Matrix",
+          layoutZh: "五列对账表",
+          layoutEn: "5-Col Matrix",
+          noteZh: "左侧功能分组名，右侧四列勾选圆点对齐，无花哨背景底色干扰。",
+          noteEn: "Clean 5-column check/cross feature table grouped by Core, AI Agents, Integrations, and Security.",
+          bounds: {
+            desktop: { topPct: 17.49, heightPct: 68.51 },
+            mobile: { topPct: 33.13, heightPct: 50.87 }
+          }
+        },
+        {
+          index: "04",
           nameZh: "底部双按钮转化与页脚",
           nameEn: "Bottom CTA & Footer",
-          layoutZh: "居中 + 6 列",
+          layoutZh: "居中加六列",
           layoutEn: "Centered + 6-Col",
           noteZh: "与首页保持完全一致的底部转化区与六栏站点地图。",
           noteEn: "Consistent closing conversion band and 6-column architectural footer.",
           bounds: {
-            desktop: {
-              topPct: 83.12,
-              heightPct: 16.88
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 86, heightPct: 14 },
+            mobile: { topPct: 84, heightPct: 16 }
           }
         }
       ]
@@ -208,40 +167,54 @@ export const linearScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "Now 频道头部与订阅入口",
-          nameEn: "Changelog Header",
-          layoutZh: "单栏左对齐",
-          layoutEn: "Single-Col Header",
-          noteZh: "简洁大号标题配极淡分割线，直入最近版本动态。",
-          noteEn: "Clean editorial header leading directly into chronological product releases.",
+          nameZh: "吸顶毛玻璃导航栏",
+          nameEn: "Sticky Blur Navbar",
+          layoutZh: "单行三段式",
+          layoutEn: "3-Zone Bar",
+          noteZh: "高度 73px，保持统一的暗色毛玻璃顶栏与主操作入口。",
+          noteEn: "73px consistent global header leading into the Now release channel.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.28
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 4
-            }
+            desktop: { topPct: 0, heightPct: 1.29 },
+            mobile: { topPct: 0, heightPct: 1.1 }
           }
         },
         {
           index: "02",
-          nameZh: "左日期轴 + 右图文日志流",
-          nameEn: "Sticky Date Rail + Release Stream",
-          layoutZh: "左窄右宽双栏",
-          layoutEn: "2-Col Timeline",
-          noteZh: "左侧固定等宽发布日期，右侧展示 16:10 功能配图与精炼更新正文。",
-          noteEn: "Left monospace release date rail paired with wide dark product screenshots and release notes.",
+          nameZh: "Now 频道标题与检索条",
+          nameEn: "Channel Title & Filter",
+          layoutZh: "单栏左对齐",
+          layoutEn: "Single-Col Header",
+          noteZh: "简洁大号 Now 标题配子频道切换与右侧搜索框。",
+          noteEn: "Clean editorial Now header with category tabs and search input.",
           bounds: {
-            desktop: {
-              topPct: 2.28,
-              heightPct: 97.72
-            },
-            mobile: {
-              topPct: 4,
-              heightPct: 96
-            }
+            desktop: { topPct: 1.29, heightPct: 4.21 },
+            mobile: { topPct: 1.1, heightPct: 4.1 }
+          }
+        },
+        {
+          index: "03",
+          nameZh: "左日期轴与图文日志流",
+          nameEn: "Date Rail & Release Stream",
+          layoutZh: "左窄右宽流",
+          layoutEn: "2-Col Timeline",
+          noteZh: "左侧等宽发布日期轴，右侧展示高清暗色产品配图与精炼更新说明。",
+          noteEn: "Left monospace release date rail paired with dark product screenshots and release notes.",
+          bounds: {
+            desktop: { topPct: 5.5, heightPct: 85.25 },
+            mobile: { topPct: 5.2, heightPct: 79 }
+          }
+        },
+        {
+          index: "04",
+          nameZh: "六栏极简建筑页脚",
+          nameEn: "6-Column Sitemap Footer",
+          layoutZh: "六列目录格",
+          layoutEn: "6-Col Footer",
+          noteZh: "底部衔接 Older updates 翻页入口与标准六栏站点地图。",
+          noteEn: "Older updates pagination leading into the standard 6-column sitemap footer.",
+          bounds: {
+            desktop: { topPct: 90.75, heightPct: 9.25 },
+            mobile: { topPct: 84.2, heightPct: 15.8 }
           }
         }
       ]
@@ -259,19 +232,13 @@ export const linearScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "全屏纯黑居中认证栈",
           nameEn: "Centered Auth Pill Stack",
-          layoutZh: "单列 320px 居中",
+          layoutZh: "单列居中栈",
           layoutEn: "Centered 320px",
           noteZh: "零外框卡片，纯 #08090A 背景正中纵向排列品牌图标、标题与 4 枚全圆角登录胶囊按钮（主项采用 #5E6AD2 靛紫）。",
           noteEn: "Zero outer card box; centered logo + 4 stacked full-pill buttons (#5E6AD2 Google primary + 3 #1A1C20 secondary options).",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 100
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 100
-            }
+            desktop: { topPct: 0, heightPct: 100 },
+            mobile: { topPct: 0, heightPct: 100 }
           }
         }
       ]
@@ -295,7 +262,7 @@ export const linearScrapedData: CatalogScrapedData = {
       nameZh: "大字首屏与双层应用舞台",
       nameEn: "Hero & Layered Workspace Stage",
       selector: "<section>",
-      bbox: "1440 × 1024px (y: 271px)",
+      bbox: "1440 × 840px (y: 220px)",
       img: "/catalog/linear/sections/02-section.jpg",
       noteZh: "64px Inter Variable 标题左对齐，下方嵌套真实暗色三栏应用界面与右下角 Agent 审查浮窗。",
       noteEn: "64px tight-tracked Inter Variable title above a multi-pane dark product UI and floating Agent review card."
@@ -306,7 +273,7 @@ export const linearScrapedData: CatalogScrapedData = {
       nameZh: "双栏错位标题与叠层看板",
       nameEn: "Intake & Kanban Split Section",
       selector: "<section>",
-      bbox: "1440 × 1226px (y: 2546px)",
+      bbox: "1440 × 840px (y: 2520px)",
       img: "/catalog/linear/sections/03-section.jpg",
       noteZh: "48px 标题与灰白导语左右分栏，下方前景悬浮讨论串卡片、背景平铺多列任务看板。",
       noteEn: "2-column split heading above an elevated foreground thread card overlapping a dark kanban grid."
@@ -317,7 +284,7 @@ export const linearScrapedData: CatalogScrapedData = {
       nameZh: "项目规划与周期时间轴",
       nameEn: "Planning & Timeline Telemetry",
       selector: "<section>",
-      bbox: "1440 × 1229px (y: 3782px)",
+      bbox: "1440 × 840px (y: 3820px)",
       img: "/catalog/linear/sections/04-section.jpg",
       noteZh: "极低饱和度暗色甘特时间轴与折线指标卡，仅靠微亮描边与小圆点标识关键节点。",
       noteEn: "Restrained dark timeline & cycle telemetry cards accented only by subtle hairline borders."
@@ -328,7 +295,7 @@ export const linearScrapedData: CatalogScrapedData = {
       nameZh: "四列竖线分割定价矩阵",
       nameEn: "4-Tier Hairline Pricing Grid",
       selector: "<section>",
-      bbox: "1440 × 760px (/pricing y: 80px)",
+      bbox: "1440 × 820px (/pricing y: 73px)",
       img: "/catalog/linear/sections/05-pricing-tiers.jpg",
       noteZh: "四档套餐零独立方框背景，共用纵向 1px 细分割线，靛紫色仅用于年付开关拨片。",
       noteEn: "Border-collapsed 4-tier pricing columns; #5E6AD2 reserved for billing switches and inverse white pill on Business."
@@ -437,7 +404,7 @@ export const linearScrapedData: CatalogScrapedData = {
     {
       level: "Code & Meta",
       detectedFamily: "Berkeley Mono",
-      freeAlternative: "JetBrains Mono / Geist Mono",
+      freeAlternative: "JetBrains Mono",
       size: "12px",
       weight: "400",
       lineHeight: "20px (1.66)",

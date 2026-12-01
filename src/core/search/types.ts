@@ -11,7 +11,17 @@ export type CmdkFilterGroup =
   | "block"
   | "motion"
   | "templates"
+  | "videos"
   | "tools";
+
+export interface VideoSummaryEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly nameZh: string;
+  readonly category: string;
+  readonly fps: number;
+  readonly totalFrames: number;
+}
 
 export interface FlattenedComponentEntry extends ComponentAssetMeta {
   readonly categoryId: string;

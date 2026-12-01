@@ -14,6 +14,12 @@ import {
   STYLE_ITEMS,
   STYLE_SCENARIO_LABELS
 } from "@/registry/styles";
+import {
+  getActiveTemplateScenes,
+  TEMPLATE_ITEMS,
+  TEMPLATE_SCENE_LABELS,
+  type TemplateScene
+} from "@/registry/templates";
 
 export type NavChannelKey =
   | "catalog"
@@ -167,50 +173,48 @@ export function getGlobalNavFlyouts(
         heading: isZh ? "探索" : "Explore",
         elevatedLinks: [
           { label: isZh ? "全部模板" : "All", href: "/templates" },
-          { label: isZh ? "整站工程" : "Starters", href: "/templates?kind=starter" },
-          { label: isZh ? "单页模板" : "Pages", href: "/templates?kind=page" }
+          ...(TEMPLATE_ITEMS.some((t) => t.kind === "starter")
+            ? [{ label: isZh ? "整站工程" : "Starters", href: "/templates?kind=starter" }]
+            : []),
+          ...(TEMPLATE_ITEMS.some((t) => t.kind === "page")
+            ? [{ label: isZh ? "单页模板" : "Pages", href: "/templates?kind=page" }]
+            : [])
         ]
       },
       columns: [
-        {
-          heading: isZh ? "整站场景" : "Starters",
-          links: [
-            { label: isZh ? "产品官网" : "SaaS", href: "/templates?kind=starter&scene=saas" },
-            {
-              label: isZh ? "智能工作台" : "AI Studio",
-              href: "/templates?kind=starter&scene=ai-studio"
-            },
-            { label: isZh ? "数据后台" : "Admin", href: "/templates?kind=starter&scene=admin" },
-            { label: isZh ? "技术文档" : "Docs", href: "/templates?kind=starter&scene=docs" },
-            {
-              label: isZh ? "个人主页" : "Portfolio",
-              href: "/templates?kind=starter&scene=portfolio"
-            },
-            { label: isZh ? "博客周刊" : "Blog", href: "/templates?kind=starter&scene=blog" }
-          ]
-        },
-        {
-          heading: isZh ? "单页模板" : "Pages",
-          links: [
-            { label: isZh ? "落地首页" : "Landing", href: "/templates?kind=page&scene=landing" },
-            { label: isZh ? "定价方案" : "Pricing", href: "/templates?kind=page&scene=pricing" },
-            { label: isZh ? "登录认证" : "Auth", href: "/templates?kind=page&scene=auth" },
-            { label: isZh ? "监控看板" : "Overview", href: "/templates?kind=page&scene=overview" },
-            {
-              label: isZh ? "更新日志" : "Changelog",
-              href: "/templates?kind=page&scene=changelog"
-            },
-            { label: isZh ? "设置中心" : "Settings", href: "/templates?kind=page&scene=settings" }
-          ]
-        },
+        ...(getActiveTemplateScenes(TEMPLATE_ITEMS, "starter").length > 1
+          ? [
+              {
+                heading: isZh ? "整站场景" : "Starters",
+                links: getActiveTemplateScenes(TEMPLATE_ITEMS, "starter")
+                  .filter((sc): sc is TemplateScene => sc !== "all")
+                  .map((sc) => ({
+                    label: isZh ? TEMPLATE_SCENE_LABELS[sc].zh : TEMPLATE_SCENE_LABELS[sc].en,
+                    href: `/templates?kind=starter&scene=${sc}`
+                  }))
+              }
+            ]
+          : []),
+        ...(getActiveTemplateScenes(TEMPLATE_ITEMS, "page").length > 1
+          ? [
+              {
+                heading: isZh ? "单页模板" : "Pages",
+                links: getActiveTemplateScenes(TEMPLATE_ITEMS, "page")
+                  .filter((sc): sc is TemplateScene => sc !== "all")
+                  .map((sc) => ({
+                    label: isZh ? TEMPLATE_SCENE_LABELS[sc].zh : TEMPLATE_SCENE_LABELS[sc].en,
+                    href: `/templates?kind=page&scene=${sc}`
+                  }))
+              }
+            ]
+          : []),
         {
           heading: isZh ? "精选成品" : "Featured",
-          links: [
-            { label: isZh ? "黑曜石官网" : "Obsidian", href: "/templates/obsidian-saas-kit" },
-            { label: isZh ? "人文工作台" : "Editorial", href: "/templates/parchment-agent-desk" },
-            { label: isZh ? "极简文档站" : "Protocol", href: "/templates/monochrome-docs-hub" },
-            { label: isZh ? "金融监控台" : "Ledger", href: "/templates/ledger-telemetry-admin" }
-          ]
+          links: TEMPLATE_ITEMS.slice(0, 6).map((tpl) => ({
+            label: isZh ? tpl.nameZh : tpl.name,
+            href: `/templates/${tpl.id}`,
+            swatch: [tpl.canvas, tpl.accent] as const
+          }))
         }
       ]
     },

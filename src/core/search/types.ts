@@ -34,6 +34,20 @@ export interface TemplateSummaryEntry {
   readonly stack: string;
 }
 
+export interface McpTemplateEntry {
+  readonly id: string;
+  readonly kind: "starter" | "page";
+  readonly scene: string;
+  readonly category: string;
+  readonly name: string;
+  readonly nameZh: string;
+  readonly skinId: string;
+  readonly compatibleSkinIds?: readonly string[];
+  readonly routes: readonly string[];
+  readonly descEn: string;
+  readonly descZh: string;
+}
+
 export interface SearchableItem {
   readonly id: string;
   readonly group: Exclude<CmdkFilterGroup, "all">;
@@ -54,6 +68,7 @@ export interface McpQueryFilter {
 export interface McpRegistrySnapshot {
   readonly brands: readonly CatalogBrandSpec[];
   readonly assets: readonly FlattenedComponentEntry[];
+  readonly templates?: readonly McpTemplateEntry[];
   readonly bgPresets: readonly BackgroundPreset[];
   readonly shadowPresets: readonly ShadowPreset[];
 }
@@ -61,6 +76,7 @@ export interface McpRegistrySnapshot {
 export interface McpQueryResult {
   readonly brands: readonly CatalogBrandSpec[];
   readonly assets: readonly FlattenedComponentEntry[];
+  readonly templates: readonly McpTemplateEntry[];
   readonly toolPreset: BackgroundPreset | undefined;
   readonly shadowPreset: ShadowPreset | undefined;
   readonly jsonPayload: string;

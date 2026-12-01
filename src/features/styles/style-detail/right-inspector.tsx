@@ -14,6 +14,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { BrandLogoMark, findCatalogBrandById } from "@/registry/catalog";
 import { getStyleFitAndRefs, STYLE_GROUP_LABELS, STYLE_TONE_LABELS } from "@/registry/styles";
+import { findTemplatesForSkin } from "@/registry/templates";
 
 export interface StyleRightInspectorProps {
   readonly item: UiStyleSpec;
@@ -59,6 +60,7 @@ export function StyleRightInspector({
   const relatedBrands = (item.relatedBrandIds ?? fit.relatedBrandIds)
     .map((id) => findCatalogBrandById(id))
     .filter((b): b is NonNullable<typeof b> => Boolean(b));
+  const matchingTemplates = findTemplatesForSkin(item.slug).slice(0, 3);
 
   const swatches = [
     [isZh ? "画布" : "Bg", activePalette.canvas],
@@ -235,9 +237,73 @@ export function StyleRightInspector({
         </div>
       </div>
 
-      {/* Region 5: References & Related Real Brand Catalog Entry */}
-      {(item.references && item.references.length > 0) || relatedBrands.length > 0 ? (
-        <div className="grid gap-2.5 p-4">
+      {/* Region 5: References, Matching Templates & Related Real Brand Catalog Entry */}
+      {(item.references && item.references.length > 0) ||
+      matchingTemplates.length > 0 ||
+      relatedBrands.length > 0 ? (
+        <div className="grid gap-3 p-4">
+          {matchingTemplates.length > 0 ? (
+            <div className="grid gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="eyebrow-mono">
+                  {isZh ? "适配此风格的模板" : "MATCHING TEMPLATES"}
+                </span>
+                <Link
+                  href="/templates"
+                  className="text-muted hover:text-accent-text font-mono text-[10.5px]"
+                >
+                  {isZh ? "全部模板 →" : "All →"}
+                </Link>
+              </div>
+              <div className="grid gap-1.5">
+                {matchingTemplates.map((tpl) => {
+                  const coverThumb =
+                    paletteMode === "light"
+                      ? (tpl.covers?.light ?? tpl.covers?.dark)
+                      : (tpl.covers?.dark ?? tpl.covers?.light);
+                  return (
+                    <Link
+                      key={tpl.id}
+                      href={`/templates/${tpl.id}?skin=${encodeURIComponent(item.slug)}`}
+                      className="group border-hairline bg-canvas hover:border-accent-border flex items-center justify-between gap-2.5 border p-2 transition-colors"
+                    >
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        {coverThumb ? (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={coverThumb}
+                            alt={isZh ? tpl.nameZh : tpl.name}
+                            className="border-hairline h-7 w-11 shrink-0 border object-cover object-top"
+                          />
+                        ) : (
+                          <span
+                            className="border-hairline inline-block h-7 w-11 shrink-0 border"
+                            style={{ backgroundColor: tpl.canvas }}
+                          />
+                        )}
+                        <div className="min-w-0">
+                          <div className="text-ink group-hover:text-accent-text truncate text-xs font-semibold">
+                            {isZh ? tpl.nameZh : tpl.name}
+                          </div>
+                          <div className="text-subtle truncate font-mono text-[9.5px]">
+                            {tpl.kind === "starter"
+                              ? isZh
+                                ? `整站 ${tpl.pagesCount} 页 · 套用此风格`
+                                : `${tpl.pagesCount}P Starter`
+                              : isZh
+                                ? "单页模板 · 套用此风格"
+                                : "Single Page Kit"}
+                          </div>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="text-subtle group-hover:text-accent-text h-3.5 w-3.5 shrink-0" />
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+
           {item.references && item.references.length > 0 ? (
             <div className="grid gap-1.5 pb-1">
               <div className="eyebrow-mono">{isZh ? "标杆参考站" : "REFERENCES"}</div>

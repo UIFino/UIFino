@@ -29,10 +29,14 @@ function parseArgs(argv) {
 
 function isTemplateCrafted(slug) {
   const dir = path.resolve("src", "registry", "templates", slug);
+  const pubDir = path.resolve("public", "templates", slug);
   return (
     fs.existsSync(path.join(dir, "meta.ts")) &&
     fs.existsSync(path.join(dir, "sandbox.tsx")) &&
-    fs.existsSync(path.join(dir, "thumbnail.tsx"))
+    fs.existsSync(path.join(dir, "source.ts")) &&
+    fs.existsSync(path.join(dir, "project", "DESIGN.md")) &&
+    fs.existsSync(path.join(pubDir, "cover-dark.jpg")) &&
+    fs.existsSync(path.join(pubDir, "cover-light.jpg"))
   );
 }
 
@@ -78,7 +82,7 @@ for (const cat of FILES) {
       matched = true;
       touched = true;
       if (args.status === "已完成" && !isTemplateCrafted(id)) {
-        console.error(`[FAIL] Cannot mark "${id}" as 已完成: sandbox.tsx / thumbnail.tsx missing!`);
+        console.error(`[FAIL] Cannot mark "${id}" as 已完成: sandbox.tsx / source.ts / project/DESIGN.md / real 16:10 covers missing!`);
         process.exit(1);
       }
       cols[stIdx] = args.status;

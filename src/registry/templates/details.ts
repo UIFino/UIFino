@@ -1,5 +1,12 @@
-import { formatTemplateDirectoryTree, getTemplateFiles } from "@/core/template-delivery";
+import {
+  formatTemplateDirectoryTree,
+  getTemplateFiles,
+  type ResolvedTemplateSkin,
+  resolveTemplateSkin,
+  resolveTemplateSkinOptions
+} from "@/core/template-delivery";
 import { findCatalogBrandById } from "@/registry/catalog";
+import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
 import { findUiStyleBySlug } from "@/registry/styles";
 import type {
   SandboxRouteKind,
@@ -243,12 +250,25 @@ const ROUTE_SUMMARIES: Record<SandboxRouteKind, { readonly zh: string; readonly 
   }
 };
 
-export function getTemplateDetailBundle(template: StarterTemplateSpec): TemplateDetailBundle {
+export interface ResolvedTemplateDetailBundle extends TemplateDetailBundle {
+  readonly activeSkin: ResolvedTemplateSkin;
+  readonly compatibleSkins: readonly ResolvedTemplateSkin[];
+  readonly files: Readonly<Record<string, string>>;
+  readonly designMd: string;
+}
+
+export function getTemplateDetailBundle(
+  template: StarterTemplateSpec,
+  requestedSkinId?: string
+): ResolvedTemplateDetailBundle {
   const ov = template.detailOverride;
-  const brand = findCatalogBrandById(template.skinId);
-  const style = findUiStyleBySlug(template.skinId);
+  const compatibleSkins = resolveTemplateSkinOptions(template, ALL_WORKBENCH_SKINS);
+  const activeSkin = resolveTemplateSkin(template, ALL_WORKBENCH_SKINS, requestedSkinId);
+  const brand = findCatalogBrandById(activeSkin.id);
+  const style = findUiStyleBySlug(activeSkin.id);
   const fonts = brand?.fonts ??
-    style?.fonts ?? {
+    style?.fonts ??
+    activeSkin.fonts ?? {
       display: "Geist",
       body: "Inter",
       mono: "JetBrains Mono",
@@ -301,21 +321,21 @@ export function getTemplateDetailBundle(template: StarterTemplateSpec): Template
   const includedBlocks =
     ov?.includedBlocks ?? DEFAULT_BLOCKS_BY_SCENE[template.scene] ?? MARKETING_BLOCKS;
 
-  const fontDisplay = ov?.fontDisplay ?? fonts.display;
-  const fontBody = ov?.fontBody ?? fonts.body;
-  const fontMono = ov?.fontMono ?? fonts.mono;
+  const fontDisplay = activeSkin.isDefault ? (ov?.fontDisplay ?? fonts.display) : fonts.display;
+  const fontBody = activeSkin.isDefault ? (ov?.fontBody ?? fonts.body) : fonts.body;
+  const fontMono = activeSkin.isDefault ? (ov?.fontMono ?? fonts.mono) : fonts.mono;
   const licenseNoteZh = ov?.licenseNoteZh ?? "开源可商用字体配对（Google Fonts OFL 协议）";
   const licenseNoteEn = ov?.licenseNoteEn ?? "Commercial-ready open-source font pairing (OFL)";
 
-  const files = getTemplateFiles(template);
+  const files = getTemplateFiles(template, activeSkin);
   const directoryTree = ov?.directoryTree ?? formatTemplateDirectoryTree(template.id, files);
 
-  const fallbackCssVariables = `/* Template Tokens: ${template.name} (${template.skinLabel}) */
+  const fallbackCssVariables = `/* Template Tokens: ${template.name} (${activeSkin.name}) */
 :root {
-  --tpl-canvas: ${template.canvas};
-  --tpl-surface: ${template.surface};
-  --tpl-border: ${template.border};
-  --tpl-accent: ${template.accent};
+  --tpl-canvas: ${activeSkin.dark.canvas};
+  --tpl-surface: ${activeSkin.dark.surface};
+  --tpl-border: ${activeSkin.dark.border};
+  --tpl-accent: ${activeSkin.dark.accent};
   --tpl-font-display: "${fontDisplay}", system-ui, sans-serif;
   --tpl-font-body: "${fontBody}", system-ui, sans-serif;
   --tpl-font-mono: "${fontMono}", ui-monospace, monospace;
@@ -332,13 +352,17 @@ export function getTemplateDetailBundle(template: StarterTemplateSpec): Template
     .map((f) => `- \`${f}\``)
     .join("\n");
 
+  const skinQuery = activeSkin.isDefault ? "" : `?skin=${encodeURIComponent(activeSkin.id)}`;
+  const shadcnPullCmd = `npx shadcn@latest add https://uifino.dev/r/tpl-${template.id}.json${skinQuery}`;
+  const downloadPath = `/api/templates/${template.id}/download${skinQuery}`;
+
   const aiPrompt = `# UIFino Full-Project Specification — ${template.nameZh} (${template.id})
 
 Please generate or refactor the target workspace strictly following this multi-file architecture. Do not improvise unrelated colors, rounded blob shells, or single-file monoliths.
 
 ## 1. Template & Visual Baseline
 - Type: ${isStarter ? "Multi-Route Starter Kit (Next.js App Router)" : "Modular Single-Page Template (TSX)"}
-- Visual Baseline: ${template.skinLabel}
+- Active Visual Skin: ${activeSkin.name} (\`${activeSkin.id}\` · Base Radius \`${activeSkin.radiusPx}px\`)
 - Fonts: Display \`${fontDisplay}\` / Body \`${fontBody}\` / Mono \`${fontMono}\`
 
 ## 2. Route & Section Responsibilities
@@ -360,11 +384,11 @@ ${directoryTree}
 ### Included Files
 ${fileListSummary}
 
-## 6. Instant Pull & Scaffold Commands
-- Scaffold full runnable repository locally:
-  \`npx uifino@latest create ${template.id}\`
-- Or pull files via shadcn registry protocol:
-  \`npx shadcn@latest add https://uifino.dev/r/tpl-${template.id}.json\``;
+## 6. Direct Install & Download
+- Install directly via shadcn Registry protocol:
+  \`${shadcnPullCmd}\`
+- Or download complete ZIP package:
+  \`${downloadPath}\``;
 
   return {
     goodForZh,
@@ -380,6 +404,10 @@ ${fileListSummary}
     licenseNoteEn,
     directoryTree,
     cssVariables,
-    aiPrompt
+    aiPrompt,
+    activeSkin,
+    compatibleSkins,
+    files,
+    designMd: designGuardrails
   };
 }

@@ -1,4 +1,5 @@
 import type { StarterTemplateSpec } from "@/registry/templates/_taxonomy";
+import { applyTemplateSkinToFiles, type ResolvedTemplateSkin } from "./skins";
 
 interface FallbackRouteDescriptor {
   readonly path: string;
@@ -211,15 +212,18 @@ export function getTemplateDependencies(template: StarterTemplateSpec): readonly
     : ["lucide-react"];
 }
 
-export function getTemplateFiles(template: StarterTemplateSpec): Readonly<Record<string, string>> {
-  if (template.filesSource && Object.keys(template.filesSource).length > 0) {
-    return template.filesSource;
-  }
+export function getTemplateFiles(
+  template: StarterTemplateSpec,
+  activeSkin?: ResolvedTemplateSkin
+): Readonly<Record<string, string>> {
+  const baseFiles =
+    template.filesSource && Object.keys(template.filesSource).length > 0
+      ? template.filesSource
+      : template.kind === "starter"
+        ? buildSynthesizedStarterFiles(template, getTemplateDependencies(template))
+        : buildSynthesizedSinglePageFiles(template);
 
-  const deps = getTemplateDependencies(template);
-  return template.kind === "starter"
-    ? buildSynthesizedStarterFiles(template, deps)
-    : buildSynthesizedSinglePageFiles(template);
+  return applyTemplateSkinToFiles(template, baseFiles, activeSkin);
 }
 
 export function getDefaultSourceFilePath(files: Readonly<Record<string, string>>): string {

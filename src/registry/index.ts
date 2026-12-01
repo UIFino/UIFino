@@ -9,6 +9,19 @@ export function getMcpRegistrySnapshot(): McpRegistrySnapshot {
   return {
     brands: CATALOG_ITEMS,
     assets: getAllComponentsFlat(),
+    templates: TEMPLATE_ITEMS.map((tpl) => ({
+      id: tpl.id,
+      kind: tpl.kind,
+      scene: tpl.scene,
+      category: tpl.category,
+      name: tpl.name,
+      nameZh: tpl.nameZh,
+      skinId: tpl.skinId,
+      compatibleSkinIds: tpl.compatibleSkinIds,
+      routes: tpl.routes,
+      descEn: tpl.descEn,
+      descZh: tpl.descZh
+    })),
     bgPresets: BG_PRESETS,
     shadowPresets: SHADOW_PRESETS
   };

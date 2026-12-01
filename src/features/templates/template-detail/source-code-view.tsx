@@ -12,6 +12,8 @@ import type { StarterTemplateSpec } from "@/registry/templates";
 export interface TemplateSourceCodeViewProps {
   readonly template: StarterTemplateSpec;
   readonly files: Readonly<Record<string, string>>;
+  readonly downloadHref?: string;
+  readonly activeSkinLabel?: string;
   readonly isZh: boolean;
 }
 
@@ -152,6 +154,8 @@ function TreeBranch({
 export function TemplateSourceCodeView({
   template,
   files,
+  downloadHref,
+  activeSkinLabel,
   isZh
 }: TemplateSourceCodeViewProps) {
   const filePaths = useMemo(
@@ -166,6 +170,7 @@ export function TemplateSourceCodeView({
   const activePath = selectedPath in files ? selectedPath : defaultPath;
   const activeCode = files[activePath] ?? "";
   const rootTree = useMemo(() => buildTree(filePaths), [filePaths]);
+  const resolvedDownloadHref = downloadHref ?? `/api/templates/${template.id}/download`;
 
   const toggleDir = (dirPath: string) => {
     setCollapsedDirs((prev) => {
@@ -177,15 +182,15 @@ export function TemplateSourceCodeView({
   };
 
   return (
-    <div className="border-hairline bg-surface grid grid-cols-1 overflow-hidden border lg:grid-cols-[260px_minmax(0,1fr)]">
+    <div className="border-hairline bg-surface grid grid-cols-1 overflow-hidden border lg:grid-cols-[248px_minmax(0,1fr)]">
       {/* Left Multi-File Project Tree */}
       <aside className="border-hairline bg-canvas flex flex-col border-b lg:border-r lg:border-b-0">
-        <div className="border-hairline flex items-center justify-between border-b px-3.5 py-2.5 font-mono text-[11px]">
+        <div className="border-hairline flex items-center justify-between gap-2 border-b px-3.5 py-2.5 font-mono text-[11px]">
           <span className="text-ink truncate font-semibold">{template.id}/</span>
-          <Badge>{isZh ? `${filePaths.length} 个文件` : `${filePaths.length} files`}</Badge>
+          <Badge>{isZh ? `${filePaths.length} 文件` : `${filePaths.length} files`}</Badge>
         </div>
 
-        <div className="max-h-[300px] overflow-y-auto py-1.5 lg:max-h-[600px]">
+        <div className="max-h-[300px] overflow-y-auto py-1.5 lg:max-h-[calc(100dvh-var(--header-h)-140px)]">
           <TreeBranch
             node={rootTree}
             depth={0}
@@ -204,16 +209,24 @@ export function TemplateSourceCodeView({
           lang={resolveLang(activePath)}
           title={activePath}
           copyLabel={isZh ? "复制当前文件" : "Copy File"}
-          maxHeightClassName="max-h-[600px]"
+          maxHeightClassName="max-h-[calc(100dvh-var(--header-h)-140px)]"
           className="border-0"
           headerRight={
-            <a
-              href={`/api/templates/${template.id}/download`}
-              className="border-hairline bg-surface text-ink hover:border-accent-border inline-flex h-6 items-center gap-1 border px-2 font-mono text-[11px] transition-colors"
-            >
-              <Download className="h-3 w-3" />
-              <span>{isZh ? "下载 .zip" : "Download .zip"}</span>
-            </a>
+            <div className="flex items-center gap-2">
+              {activeSkinLabel ? (
+                <Badge className="hidden font-mono text-[10px] sm:inline-flex">
+                  {activeSkinLabel}
+                </Badge>
+              ) : null}
+              <a
+                href={resolvedDownloadHref}
+                download
+                className="border-hairline bg-surface text-ink hover:border-accent-border inline-flex h-6 items-center gap-1 border px-2 font-mono text-[11px] transition-colors"
+              >
+                <Download className="h-3 w-3" />
+                <span>{isZh ? "下载 .zip" : "Download .zip"}</span>
+              </a>
+            </div>
           }
         />
       </div>

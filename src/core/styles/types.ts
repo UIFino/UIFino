@@ -171,6 +171,13 @@ export interface StyleSpecimenUniverse {
   readonly posterTints?: readonly [string, string, string, string];
 }
 
+export interface StyleCoverSet {
+  readonly dark: string;
+  readonly light: string;
+  readonly enDark?: string;
+  readonly enLight?: string;
+}
+
 export interface UiStyleSpec extends BrandSkinContract {
   readonly id: string;
   readonly slug: string;
@@ -202,6 +209,7 @@ export interface UiStyleSpec extends BrandSkinContract {
   readonly tags: readonly string[];
   readonly references?: readonly string[];
   readonly relatedBrandIds?: readonly string[];
+  readonly covers?: StyleCoverSet;
   readonly specimenUniverse?: StyleSpecimenUniverse;
   readonly Showcase?: ComponentType<{
     readonly physics: ResolvedStylePlaygroundPhysics;

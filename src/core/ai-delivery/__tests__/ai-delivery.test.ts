@@ -59,8 +59,22 @@ describe("core/ai-delivery component registry", () => {
   });
 
   it("excludes unpublished draft placeholder components from registry lookup", () => {
-    expect(buildShadcnRegistryItem("bento-protocol-grid")).toBeNull();
+    expect(buildShadcnRegistryItem("hero-split-interactive")).toBeNull();
     expect(buildShadcnRegistryItem("motion-smooth-accordion")).toBeNull();
+  });
+
+  it("admits newly crafted Wave 2 components into registry lookup", () => {
+    const bento = buildShadcnRegistryItem("bento-protocol-grid.json", {
+      expectedKind: "component",
+      expectedCategory: "bento"
+    });
+    expect(bento?.name).toBe("bento-protocol-grid");
+
+    const cmdk = buildShadcnRegistryItem("cmdk-protocol-palette.json", {
+      expectedKind: "component",
+      expectedCategory: "command"
+    });
+    expect(cmdk?.name).toBe("cmdk-protocol-palette");
   });
 
   it("recommends only published components in default one-shot recipe", () => {
@@ -71,7 +85,7 @@ describe("core/ai-delivery component registry", () => {
       componentIds: []
     });
     expect(recipe).toContain("hero-telemetry-counter, pricing-3tier-divided");
-    expect(recipe).not.toContain("bento-protocol-grid");
+    expect(recipe).not.toContain("motion-smooth-accordion");
   });
 
   it("rejects mismatched categories and non-component assets on /r/components/[category]/[name]", async () => {

@@ -1,7 +1,6 @@
 import type { UiStyleSpec } from "@/core/styles";
 import { SwissTypographicShowcase } from "./showcase";
 import { swissTypographicSpecimenUniverse } from "./specimen-data";
-import { SwissTypographicThumbnail } from "./thumbnail";
 
 export const swissTypographicStyle: UiStyleSpec = {
   id: "swiss-typographic",
@@ -91,7 +90,12 @@ export const swissTypographicStyle: UiStyleSpec = {
   ],
   relatedBrandIds: ["teenage-engineering", "nothing", "cosmos", "daylight-computer"],
   tags: ["swiss", "typographic", "international-style", "vermilion", "editorial-grid"],
+  covers: {
+    dark: "/styles/swiss-typographic/cover-dark.jpg",
+    light: "/styles/swiss-typographic/cover-light.jpg",
+    enDark: "/styles/swiss-typographic/cover-en-dark.jpg",
+    enLight: "/styles/swiss-typographic/cover-en-light.jpg"
+  },
   specimenUniverse: swissTypographicSpecimenUniverse,
-  Showcase: SwissTypographicShowcase,
-  Thumbnail: SwissTypographicThumbnail
+  Showcase: SwissTypographicShowcase
 };

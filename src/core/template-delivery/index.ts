@@ -7,6 +7,7 @@ export {
 export {
   applyTemplateSkinToFiles,
   buildScopedTemplateSkinCss,
+  buildTemplateNativeScopedCss,
   compileTemplateSkinDesignMdOverride,
   compileTemplateTokensCss,
   type ExtendedSkinCandidate,

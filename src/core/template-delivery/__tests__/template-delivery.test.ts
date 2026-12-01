@@ -7,6 +7,7 @@ import { obsidianSaasKit } from "@/registry/templates/obsidian-saas-kit/meta";
 import { tieredPricingPage } from "@/registry/templates/tiered-pricing-page/meta";
 import {
   buildScopedTemplateSkinCss,
+  buildTemplateNativeScopedCss,
   formatTemplateDirectoryTree,
   getDefaultSourceFilePath,
   getTemplateFiles,
@@ -137,8 +138,18 @@ describe("template-delivery core engine", () => {
     expect(adaptedFiles["DESIGN.md"]).toContain("clean-saas");
 
     const scopedCss = buildScopedTemplateSkinCss("stage-1", altSkin, "light");
-    expect(scopedCss).toContain('[data-tpl-skin-scope="stage-1"]');
+    expect(scopedCss).toContain('[data-tpl-skin-scope="stage-1"][data-tpl-skin-scope="stage-1"]');
+    expect(scopedCss).toContain("[data-tpl-kit][data-tpl-mode=\"light\"]");
     expect(scopedCss).toContain(altSkin.light.canvas);
+
+    const nativeScoped = buildTemplateNativeScopedCss(
+      "stage-native",
+      obsidianSaasKit.filesSource?.["src/styles/tokens.css"],
+      "dark"
+    );
+    expect(nativeScoped).toContain('[data-tpl-skin-scope="stage-native"]');
+    expect(nativeScoped).toContain("--tpl-canvas:");
+    expect(nativeScoped).toContain("--tpl-accent:");
 
     const registryItem = buildShadcnRegistryItem("tpl-obsidian-saas-kit", {
       skinId: "clean-saas"

@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import type { ViewportSize } from "@/components/patterns/viewport-frame";
 import {
   buildScopedTemplateSkinCss,
+  buildTemplateNativeScopedCss,
   type ResolvedTemplateSkin
 } from "@/core/template-delivery";
 import type { ThemeMode } from "@/core/tokens";
@@ -428,7 +429,7 @@ export function TemplateLiveSandbox({
   const scopedSkinCss =
     activeSkin && !activeSkin.isDefault
       ? buildScopedTemplateSkinCss(scopeId, activeSkin, mode)
-      : "";
+      : buildTemplateNativeScopedCss(scopeId, template.filesSource?.["src/styles/tokens.css"], mode);
 
   if (CustomSandbox) {
     return (

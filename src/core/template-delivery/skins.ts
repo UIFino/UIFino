@@ -286,14 +286,63 @@ export function buildScopedTemplateSkinCss(
   const palette = mode === "light" ? skin.light : skin.dark;
   const varLines = buildThemeVarLines(palette, mode, skin);
   const legacyAliases = buildLegacyAliasLines(["obs", "stp"], mode);
-  const scope = `[data-tpl-skin-scope="${scopeId}"]`;
+  const s = `[data-tpl-skin-scope="${scopeId}"]`;
+  const ss = `${s}${s}`;
 
-  return `${scope},
-${scope} [data-tpl-mode="${mode}"],
-${scope} [data-theme="${mode}"],
-${scope} [data-obsidian-mode="${mode}"],
-${scope} [data-stripe-mode="${mode}"] {
+  return `${ss},
+${ss}[data-tpl-mode="${mode}"],
+${ss} [data-tpl-mode="${mode}"],
+${ss} [data-tpl-kit][data-tpl-mode="${mode}"],
+${ss} [data-tpl-kit],
+${ss} [data-theme="${mode}"],
+${ss} [data-obsidian-mode="${mode}"],
+${ss} [data-stripe-mode="${mode}"] {
 ${varLines}${legacyAliases}
+}`;
+}
+
+/**
+ * Extracts a template's own `--tpl-*` CSS declarations for a given ThemeMode from its
+ * verbatim `project/src/styles/tokens.css` and scopes them cleanly inside the active
+ * sandbox container at high specificity, preventing cross-template global CSS bleed
+ * when multiple templates are statically imported in `src/registry/templates/index.ts`.
+ */
+export function buildTemplateNativeScopedCss(
+  scopeId: string,
+  tokensCss: string | undefined,
+  mode: ThemeMode
+): string {
+  if (!tokensCss) return "";
+  const matchedDeclarations: string[] = [];
+  const blockRegex = /([^{}]+)\{([^{}]+)\}/g;
+
+  for (const match of tokensCss.matchAll(blockRegex)) {
+    const selector = match[1]?.trim() ?? "";
+    const body = match[2] ?? "";
+    const isTargetMode =
+      selector.includes(`data-tpl-mode="${mode}"`) ||
+      selector.includes(`data-theme="${mode}"`);
+    if (!isTargetMode) continue;
+
+    for (const line of body.split("\n")) {
+      const trimmed = line.trim();
+      if (trimmed.startsWith("--tpl-") && trimmed.includes(":")) {
+        matchedDeclarations.push(`  ${trimmed.endsWith(";") ? trimmed : `${trimmed};`}`);
+      }
+    }
+  }
+
+  if (matchedDeclarations.length === 0) return "";
+
+  const s = `[data-tpl-skin-scope="${scopeId}"]`;
+  const ss = `${s}${s}`;
+  return `${ss},
+${ss}[data-tpl-mode="${mode}"],
+${ss} [data-tpl-mode="${mode}"],
+${ss} [data-tpl-kit][data-tpl-mode="${mode}"],
+${ss} [data-tpl-kit],
+${ss} [data-theme="${mode}"] {
+${matchedDeclarations.join("\n")}
 }`;
 }
 

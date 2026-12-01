@@ -6,7 +6,7 @@ export const tablesCategory: RegisteredComponentCategory = {
   assetType: "block",
   name: "Tables",
   nameZh: "数据表格",
-  totalCount: 22,
+  totalCount: 1,
   miniKind: "table",
   descEn: "Sortable data grids, API audit logs, and inline-filterable resource directories.",
   descZh: "可排序数据网格、接口审计日志表与带行内筛选的资源目录。",

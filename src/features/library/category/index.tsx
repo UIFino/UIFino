@@ -81,7 +81,13 @@ export function LibraryCategoryView({
               >
                 <div className="border-hairline bg-code group-hover:border-accent-border relative aspect-[16/10] w-full overflow-hidden border opacity-88 transition-all duration-180 group-hover:opacity-100">
                   <div className="flex h-full w-full flex-col justify-center">
-                    <AssetStage item={item} tokens={previewTokens} viewport="desktop" compact />
+                    <AssetStage
+                      item={item}
+                      tokens={previewTokens}
+                      viewport="desktop"
+                      compact
+                      isZh={isZh}
+                    />
                   </div>
                 </div>
                 <div className="mt-3 w-full">

@@ -9,7 +9,7 @@ import { sidebarsCategory } from "./sidebars/_category";
 import { statsCategory } from "./stats/_category";
 import { tablesCategory } from "./tables/_category";
 
-export const BLOCK_CATEGORIES: readonly RegisteredComponentCategory[] = [
+export const ALL_BLOCK_CATEGORIES: readonly RegisteredComponentCategory[] = [
   navbarsCategory,
   sidebarsCategory,
   aiChatCategory,
@@ -20,3 +20,6 @@ export const BLOCK_CATEGORIES: readonly RegisteredComponentCategory[] = [
   commandCategory,
   emptyCategory
 ];
+
+export const BLOCK_CATEGORIES: readonly RegisteredComponentCategory[] =
+  ALL_BLOCK_CATEGORIES.filter((cat) => cat.items.length > 0);

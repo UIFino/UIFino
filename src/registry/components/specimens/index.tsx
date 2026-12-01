@@ -36,6 +36,7 @@ export interface AssetStageProps {
   readonly compact?: boolean;
   readonly stateView?: boolean;
   readonly replayKey?: number;
+  readonly isZh?: boolean;
 }
 
 export function AssetStage({
@@ -44,7 +45,8 @@ export function AssetStage({
   viewport = "desktop",
   compact = false,
   stateView = false,
-  replayKey = 0
+  replayKey = 0,
+  isZh = true
 }: AssetStageProps) {
   if (item.DemoComponent) {
     const CustomDemo = item.DemoComponent;
@@ -55,6 +57,7 @@ export function AssetStage({
         compact={compact}
         stateView={stateView}
         replayKey={replayKey}
+        isZh={isZh}
       />
     );
   }

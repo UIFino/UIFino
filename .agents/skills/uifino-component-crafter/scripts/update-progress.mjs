@@ -9,6 +9,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const VALID_STATUSES = new Set(["已完成", "进行中", "初稿待精修", "待生产"]);
 const FILES = [
@@ -75,9 +76,21 @@ for (const cat of FILES) {
     } else if (id === args.id) {
       matched = true;
       touched = true;
-      if (args.status === "已完成" && !isComponentCrafted(cat.group, subcat, id)) {
-        console.error(`[FAIL] Cannot mark "${id}" as 已完成: component.tsx / demo.tsx / source.ts missing!`);
-        process.exit(1);
+      if (args.status === "已完成") {
+        if (!isComponentCrafted(cat.group, subcat, id)) {
+          console.error(`[FAIL] Cannot mark "${id}" as 已完成: component.tsx / demo.tsx / source.ts missing!`);
+          process.exit(1);
+        }
+        try {
+          execFileSync(
+            process.execPath,
+            [path.resolve(".agents/skills/uifino-component-crafter/scripts/validate-component.mjs"), id],
+            { stdio: "inherit" }
+          );
+        } catch {
+          console.error(`[FAIL] Cannot mark "${id}" as 已完成: validate-component.mjs failed!`);
+          process.exit(1);
+        }
       }
       st = args.status;
       dt = st === "已完成" || st === "进行中" ? today : "-";

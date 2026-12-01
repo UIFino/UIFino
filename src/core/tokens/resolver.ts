@@ -2,7 +2,8 @@ import {
   DEFAULT_UIFINO_PALETTE,
   DENSITY_SCALE_MAP,
   RADIUS_SCALE_MAP,
-  RADIUS_STOP_VALUES
+  RADIUS_STOP_VALUES,
+  SURFACE_ELEVATION_MAP
 } from "./scales";
 import type {
   DensityMode,
@@ -41,18 +42,23 @@ export function resolveWorkbenchTokens(input: WorkbenchTokenInput = {}): Resolve
   const radiusTokens = RADIUS_SCALE_MAP[radius];
   const densityTokens = DENSITY_SCALE_MAP[density];
 
-  let palette: ThemePalette = DEFAULT_UIFINO_PALETTE[mode];
+  let lightPalette: ThemePalette = DEFAULT_UIFINO_PALETTE.light;
+  let darkPalette: ThemePalette = DEFAULT_UIFINO_PALETTE.dark;
   let fontDisplay = "var(--font-sans)";
   let skinName = "uifino Architectural";
 
   if (skinId !== "default" && input.brands?.length) {
     const matchedBrand = input.brands.find((brand) => brand.id === skinId);
     if (matchedBrand) {
-      palette = mode === "light" ? matchedBrand.light : matchedBrand.dark;
+      lightPalette = matchedBrand.light;
+      darkPalette = matchedBrand.dark;
       fontDisplay = matchedBrand.fonts.serif ? "var(--font-serif)" : "var(--font-sans)";
       skinName = matchedBrand.name;
     }
   }
+
+  const palette = mode === "light" ? lightPalette : darkPalette;
+  const elevation = SURFACE_ELEVATION_MAP[mode];
 
   return {
     radius,
@@ -61,8 +67,11 @@ export function resolveWorkbenchTokens(input: WorkbenchTokenInput = {}): Resolve
     skinId,
     skinName,
     fontDisplay,
+    lightPalette,
+    darkPalette,
     ...radiusTokens,
     ...densityTokens,
-    ...palette
+    ...palette,
+    ...elevation
   };
 }

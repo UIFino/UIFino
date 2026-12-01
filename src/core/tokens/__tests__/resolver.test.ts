@@ -45,9 +45,13 @@ describe("core/tokens", () => {
     expect(tk.canvas).toBe("#161618");
     expect(tk.accent).toBe("#CEFF00");
     expect(tk.twCard).toBe("rounded-lg");
+    expect(tk.shadowCard).toContain("rgba(0, 0, 0");
+    expect(tk.highlight).toContain("inset 0 1px 0");
+    expect(tk.lightPalette.canvas).toBe("#F5F4F0");
+    expect(tk.darkPalette.canvas).toBe("#161618");
   });
 
-  it("applies brand skin palette across light and dark modes and serializes CSS", () => {
+  it("applies brand skin palette across light and dark modes and serializes dual-theme CSS", () => {
     const tk = resolveWorkbenchTokens({
       radius: 4,
       density: "compact",
@@ -59,9 +63,22 @@ describe("core/tokens", () => {
     expect(tk.accent).toBe("#5E6AD2");
     expect(tk.card).toBe("4px");
     expect(tk.padCard).toBe("12px");
+    expect(tk.lightPalette.canvas).toBe("#FFFFFF");
+    expect(tk.darkPalette.canvas).toBe("#08090A");
 
     const css = serializeTokensCss(tk);
+    expect(css).toContain(":root {");
+    expect(css).toContain(".dark {");
+    expect(css).toContain("--ui-canvas: #FFFFFF;");
+    expect(css).toContain("--ui-canvas: #08090A;");
+    expect(css).toContain("--ui-elevated: #ECEEF2;");
+    expect(css).toContain("--ui-elevated: #1A1C20;");
     expect(css).toContain("--ui-accent: #5E6AD2;");
     expect(css).toContain("--ui-radius-card: 4px;");
+    expect(css).toContain("--ui-radius-badge: 2px;");
+    expect(css).toContain("--ui-btn-h: 32px;");
+    expect(css).toContain("--ui-font-display: var(--font-sans);");
+    expect(css).toContain("--ui-shadow-card:");
+    expect(css).toContain("--ui-highlight:");
   });
 });

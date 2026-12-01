@@ -6,7 +6,7 @@ export const statsCategory: RegisteredComponentCategory = {
   assetType: "block",
   name: "Stats",
   nameZh: "统计卡片",
-  totalCount: 16,
+  totalCount: 1,
   miniKind: "stats",
   descEn: "KPI metric strips, quota usage gauges, and real-time status cards.",
   descZh: "核心业务指标卡、配额用量条与实时运行状态面板。",

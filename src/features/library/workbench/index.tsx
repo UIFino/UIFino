@@ -13,7 +13,13 @@ import {
   getComponentVirtualFiles,
   toPascalCase
 } from "@/core/codegen";
-import { resolveWorkbenchTokens } from "@/core/tokens";
+import {
+  type DensityMode,
+  type RadiusStop,
+  RADIUS_STOP_VALUES,
+  resolveWorkbenchTokens,
+  type ThemeMode
+} from "@/core/tokens";
 import { useClipboard } from "@/hooks/use-clipboard";
 import { getAllComponentsFlat } from "@/registry/components";
 import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
@@ -28,15 +34,31 @@ export interface ComponentWorkbenchViewProps {
   readonly item: ComponentAssetMeta;
 }
 
+function parseRadiusParam(raw: string): RadiusStop | null {
+  if (!raw.trim()) return null;
+  const n = Number(raw);
+  return RADIUS_STOP_VALUES.includes(n as RadiusStop) ? (n as RadiusStop) : null;
+}
+
+function parseDensityParam(raw: string): DensityMode | null {
+  if (raw === "compact" || raw === "default" || raw === "spacious") return raw;
+  return null;
+}
+
+function parseModeParam(raw: string): ThemeMode | null {
+  if (raw === "dark" || raw === "light") return raw;
+  return null;
+}
+
 export function ComponentWorkbenchView({ category, item }: ComponentWorkbenchViewProps) {
   const locale = useLocale();
   const isZh = locale === "zh";
   const { copy } = useClipboard();
 
-  const radius = useWorkbenchPresetStore((s) => s.radius);
-  const density = useWorkbenchPresetStore((s) => s.density);
-  const skin = useWorkbenchPresetStore((s) => s.skin);
-  const stageMode = useWorkbenchPresetStore((s) => s.stageMode);
+  const storedRadius = useWorkbenchPresetStore((s) => s.radius);
+  const storedDensity = useWorkbenchPresetStore((s) => s.density);
+  const storedSkin = useWorkbenchPresetStore((s) => s.skin);
+  const storedStageMode = useWorkbenchPresetStore((s) => s.stageMode);
   const setRadius = useWorkbenchPresetStore((s) => s.setRadius);
   const setDensity = useWorkbenchPresetStore((s) => s.setDensity);
   const setSkin = useWorkbenchPresetStore((s) => s.setSkin);
@@ -47,22 +69,49 @@ export function ComponentWorkbenchView({ category, item }: ComponentWorkbenchVie
   const [vpRaw, setVpQuery] = useQueryState("vp", parseAsString.withDefault("desktop"));
   const [fileQuery, setFileQuery] = useQueryState("file", parseAsString.withDefault(""));
   const [skinQuery, setSkinQuery] = useQueryState("skin", parseAsString.withDefault(""));
+  const [modeQuery, setModeQuery] = useQueryState("mode", parseAsString.withDefault(""));
+  const [radiusQuery, setRadiusQuery] = useQueryState("radius", parseAsString.withDefault(""));
+  const [densityQuery, setDensityQuery] = useQueryState("density", parseAsString.withDefault(""));
+  const [variantQuery, setVariantQuery] = useQueryState(
+    "variant",
+    parseAsString.withDefault("default")
+  );
 
-  const [stageVariant, setStageVariant] = useState<WorkbenchStageVariant>("default");
   const [bgPattern, setBgPattern] = useState<CanvasPattern>("solid");
+  const [wideStage, setWideStage] = useState(false);
   const [replayKey, setReplayKey] = useState(0);
 
+  const parsedRadius = parseRadiusParam(radiusQuery);
+  const parsedDensity = parseDensityParam(densityQuery);
+  const parsedMode = parseModeParam(modeQuery);
+  const trimmedSkinQuery = skinQuery.trim();
+
+  // Sync URL query overrides into store when query strings change
   useEffect(() => {
-    if (skinQuery && skinQuery !== skin) {
-      setSkin(skinQuery);
-    }
-  }, [skinQuery, skin, setSkin]);
+    if (trimmedSkinQuery) setSkin(trimmedSkinQuery);
+  }, [trimmedSkinQuery, setSkin]);
 
   useEffect(() => {
-    if (category.assetType !== "block" && stageVariant === "state") {
-      setStageVariant("default");
-    }
-  }, [category.assetType, stageVariant]);
+    if (parsedMode) setStageMode(parsedMode);
+  }, [parsedMode, setStageMode]);
+
+  useEffect(() => {
+    if (parsedRadius !== null) setRadius(parsedRadius);
+  }, [parsedRadius, setRadius]);
+
+  useEffect(() => {
+    if (parsedDensity) setDensity(parsedDensity);
+  }, [parsedDensity, setDensity]);
+
+  const skin = trimmedSkinQuery || storedSkin;
+  const stageMode: ThemeMode = parsedMode ?? storedStageMode;
+  const radius: RadiusStop = parsedRadius ?? storedRadius;
+  const density: DensityMode = parsedDensity ?? storedDensity;
+
+  const rawVariant: WorkbenchStageVariant =
+    variantQuery === "compact" || variantQuery === "state" ? variantQuery : "default";
+  const stageVariant: WorkbenchStageVariant =
+    category.assetType !== "block" && rawVariant === "state" ? "default" : rawVariant;
 
   const stageTab: WorkbenchStageTab = tabRaw === "code" ? "code" : "preview";
   const viewport: ViewportSize = vpRaw === "mobile" || vpRaw === "tablet" ? vpRaw : "desktop";
@@ -129,7 +178,7 @@ export function ComponentWorkbenchView({ category, item }: ComponentWorkbenchVie
     void copy(promptText, isZh ? "已复制 6 合 1 AI 施工指令" : "Copied 6-in-1 AI Prompt");
   };
 
-  const canvasPreviewHref = `/preview/components/${category.id}/${item.id}?skin=${skin}&radius=${radius}&density=${density}&mode=${stageMode}`;
+  const canvasPreviewHref = `/preview/components/${category.id}/${item.id}?skin=${encodeURIComponent(skin)}&radius=${radius}&density=${density}&mode=${stageMode}&vp=${viewport}`;
 
   const handleSelectFile = (nextFile: string) => {
     void setFileQuery(nextFile);
@@ -138,10 +187,16 @@ export function ComponentWorkbenchView({ category, item }: ComponentWorkbenchVie
 
   return (
     <div className="band-full">
-      <div className="workbench-grid shell-wrap">
-        <WorkbenchTreeSidebar category={category} item={item} />
+      <div className={wideStage ? "workbench-grid-wide shell-wrap" : "workbench-grid shell-wrap"}>
+        {!wideStage ? <WorkbenchTreeSidebar category={category} item={item} /> : null}
 
-        <main className="order-1 min-w-0 px-6 pt-6 pb-12 lg:order-2">
+        <main
+          className={
+            wideStage
+              ? "mx-auto w-full max-w-[1360px] min-w-0 px-6 pt-6 pb-12"
+              : "order-1 min-w-0 px-6 pt-6 pb-12 lg:order-2"
+          }
+        >
           <div className="grid w-full content-start gap-6">
             <WorkbenchToolbar
               category={category}
@@ -151,16 +206,21 @@ export function ComponentWorkbenchView({ category, item }: ComponentWorkbenchVie
               bgPattern={bgPattern}
               viewport={viewport}
               stageMode={stageMode}
+              wideStage={wideStage}
               canvasPreviewHref={canvasPreviewHref}
               prevComponentHref={prevComponentHref}
               nextComponentHref={nextComponentHref}
               prevComponentTitle={prevComponentTitle}
               nextComponentTitle={nextComponentTitle}
               onStageTabChange={(next) => void setTabQuery(next)}
-              onStageVariantChange={setStageVariant}
+              onStageVariantChange={(next) => void setVariantQuery(next)}
               onBgPatternChange={setBgPattern}
               onViewportChange={(next) => void setVpQuery(next)}
-              onStageModeChange={setStageMode}
+              onStageModeChange={(nextMode) => {
+                setStageMode(nextMode);
+                void setModeQuery(nextMode);
+              }}
+              onToggleWideStage={() => setWideStage((v) => !v)}
               onReplay={() => setReplayKey((k) => k + 1)}
               onCopyAiPrompt={handleCopyAiPrompt}
               onCopySource={() => void copy(codeOutput, `Copied ${activeFile}`)}
@@ -178,28 +238,42 @@ export function ComponentWorkbenchView({ category, item }: ComponentWorkbenchVie
               activeFile={activeFile}
               codeOutput={codeOutput}
               replayKey={replayKey}
+              isZh={isZh}
               onSelectFile={handleSelectFile}
             />
           </div>
         </main>
 
-        <WorkbenchParamsPanel
-          tokens={tokens}
-          radius={radius}
-          density={density}
-          skin={skin}
-          viewport={viewport}
-          onRadiusChange={setRadius}
-          onDensityChange={setDensity}
-          onSkinChange={(nextSkin) => {
-            setSkin(nextSkin);
-            void setSkinQuery(nextSkin);
-          }}
-          onReset={() => {
-            resetPreset();
-            void setSkinQuery("");
-          }}
-        />
+        {!wideStage ? (
+          <WorkbenchParamsPanel
+            componentId={item.id}
+            tokens={tokens}
+            radius={radius}
+            density={density}
+            skin={skin}
+            viewport={viewport}
+            onRadiusChange={(nextRadius) => {
+              setRadius(nextRadius);
+              void setRadiusQuery(String(nextRadius));
+            }}
+            onDensityChange={(nextDensity) => {
+              setDensity(nextDensity);
+              void setDensityQuery(nextDensity);
+            }}
+            onSkinChange={(nextSkin) => {
+              setSkin(nextSkin);
+              void setSkinQuery(nextSkin);
+            }}
+            onReset={() => {
+              resetPreset();
+              void setSkinQuery("");
+              void setModeQuery("");
+              void setRadiusQuery("");
+              void setDensityQuery("");
+              void setVariantQuery("default");
+            }}
+          />
+        ) : null}
       </div>
     </div>
   );

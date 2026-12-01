@@ -6,7 +6,7 @@ export const aiChatCategory: RegisteredComponentCategory = {
   assetType: "block",
   name: "AI Chat",
   nameZh: "智能对话",
-  totalCount: 20,
+  totalCount: 1,
   miniKind: "chat",
   descEn: "Prompt composers, streaming agent threads, and tool-call inspection cards.",
   descZh: "提示词输入框、流式回答消息流与工具调用状态卡片。",

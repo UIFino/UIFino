@@ -7,7 +7,7 @@ import { heroCategory } from "./hero/_category";
 import { pricingCategory } from "./pricing/_category";
 import { reviewsCategory } from "./reviews/_category";
 
-export const SECTION_CATEGORIES: readonly RegisteredComponentCategory[] = [
+export const ALL_SECTION_CATEGORIES: readonly RegisteredComponentCategory[] = [
   heroCategory,
   bentoCategory,
   pricingCategory,
@@ -16,3 +16,6 @@ export const SECTION_CATEGORIES: readonly RegisteredComponentCategory[] = [
   ctaCategory,
   footersCategory
 ];
+
+export const SECTION_CATEGORIES: readonly RegisteredComponentCategory[] =
+  ALL_SECTION_CATEGORIES.filter((cat) => cat.items.length > 0);

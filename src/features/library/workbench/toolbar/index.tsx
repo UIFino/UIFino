@@ -5,6 +5,8 @@ import {
   ChevronRight,
   Copy,
   ExternalLink,
+  Maximize2,
+  Minimize2,
   Monitor,
   RotateCcw,
   Smartphone,
@@ -31,6 +33,7 @@ export interface WorkbenchToolbarProps {
   readonly bgPattern: CanvasPattern;
   readonly viewport: ViewportSize;
   readonly stageMode: ThemeMode;
+  readonly wideStage: boolean;
   readonly canvasPreviewHref: string;
   readonly prevComponentHref: string;
   readonly nextComponentHref: string;
@@ -41,6 +44,7 @@ export interface WorkbenchToolbarProps {
   readonly onBgPatternChange: (p: CanvasPattern) => void;
   readonly onViewportChange: (vp: ViewportSize) => void;
   readonly onStageModeChange: (mode: ThemeMode) => void;
+  readonly onToggleWideStage: () => void;
   readonly onReplay: () => void;
   readonly onCopyAiPrompt: () => void;
   readonly onCopySource: () => void;
@@ -60,6 +64,7 @@ export function WorkbenchToolbar({
   bgPattern,
   viewport,
   stageMode,
+  wideStage,
   canvasPreviewHref,
   prevComponentHref,
   nextComponentHref,
@@ -70,6 +75,7 @@ export function WorkbenchToolbar({
   onBgPatternChange,
   onViewportChange,
   onStageModeChange,
+  onToggleWideStage,
   onReplay,
   onCopyAiPrompt,
   onCopySource
@@ -221,6 +227,25 @@ export function WorkbenchToolbar({
           <Button variant="hairline" size="sm" onClick={onReplay} className="gap-1 text-xs">
             <RotateCcw className="h-3 w-3" />
             <span>{isZh ? "重播" : "Replay"}</span>
+          </Button>
+
+          <Button
+            variant="hairline"
+            size="sm"
+            onClick={onToggleWideStage}
+            title={
+              wideStage
+                ? isZh
+                  ? "退出宽屏展台"
+                  : "Exit wide stage"
+                : isZh
+                  ? "展开宽屏展台"
+                  : "Expand wide stage"
+            }
+            className="gap-1 text-xs"
+          >
+            {wideStage ? <Minimize2 className="h-3 w-3" /> : <Maximize2 className="h-3 w-3" />}
+            <span>{wideStage ? (isZh ? "还原" : "Exit") : isZh ? "宽屏" : "Wide"}</span>
           </Button>
 
           <Link

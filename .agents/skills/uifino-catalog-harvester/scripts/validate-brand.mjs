@@ -104,7 +104,13 @@ function readImageDimensions(diskPath) {
         marker === 0xc9 ||
         marker === 0xca
       ) {
-        return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7), buf };
+        const height = buf.readUInt16BE(i + 5);
+        const width = buf.readUInt16BE(i + 7);
+        const comps = i + 11 < buf.length ? buf[i + 9] : 0;
+        const ySamp = comps >= 3 && i + 11 < buf.length ? buf[i + 11] : 0;
+        const chroma =
+          ySamp === 0x11 ? "4:4:4" : ySamp === 0x21 ? "4:2:2" : ySamp === 0x22 ? "4:2:0" : "unknown";
+        return { height, width, chroma, buf };
       }
       if (marker === 0xd9 || marker === 0xda) break;
       const segLen = buf.readUInt16BE(i + 2);
@@ -296,18 +302,23 @@ if (spec) {
   }
 
   if (kindDir === "websites") {
-    const coverDisk = checkAssetPath(spec.coverImg, "coverImg", 6144);
+    const coverDisk = checkAssetPath(spec.coverImg, "coverImg", 24576);
     if (coverDisk) {
       const coverDim = readImageDimensions(coverDisk);
-      if (!coverDim || coverDim.width < 1000 || coverDim.height < 1330) {
+      if (!coverDim || coverDim.width < 1400 || coverDim.height < 1860) {
         errors.push(
-          `coverImg dimensions invalid (${coverDim ? `${coverDim.width}x${coverDim.height}` : "unreadable"}; must be 3:4 portrait >= 1000x1330, standard 1080x1440 — 16:10 landscape covers get cropped left/right in catalog cards!)`
+          `coverImg dimensions invalid (${coverDim ? `${coverDim.width}x${coverDim.height}` : "unreadable"}; v3 Retina HD requires 3:4 >= 1400x1860, standard 1440x1920 supersampled 2:1 from 2880x3840)`
         );
       } else {
         const coverRatio = coverDim.width / coverDim.height;
         if (Math.abs(coverRatio - 0.75) > 0.025) {
           errors.push(
-            `coverImg aspect ratio is ${coverDim.width}x${coverDim.height} (ratio=${coverRatio.toFixed(3)}); must be 3:4 portrait (1080x1440, ratio=0.750) to match catalog list cards without side cropping`
+            `coverImg aspect ratio is ${coverDim.width}x${coverDim.height} (ratio=${coverRatio.toFixed(3)}); must be 3:4 portrait (1440x1920, ratio=0.750) to match catalog list cards without side cropping`
+          );
+        }
+        if (coverDim.chroma === "4:2:0") {
+          errors.push(
+            `coverImg uses blurry 4:2:0 JPEG chroma subsampling; re-encode via stitch-hd.py (subsampling=0 4:4:4) for razor-sharp UI typography`
           );
         }
       }
@@ -409,13 +420,26 @@ if (scrapedData) {
       } else {
         sliceHashes.set(h, sec.img);
       }
+      if (dim.width < 2160) {
+        errors.push(
+          `section slice ${sec.id} (${sec.img}) width is ${dim.width}px; v3 Retina HD requires 2x width >= 2160px (standard 2880px)`
+        );
+      }
+      if (dim.chroma === "4:2:0") {
+        errors.push(
+          `section slice ${sec.id} (${sec.img}) uses blurry 4:2:0 JPEG subsampling; re-encode via stitch-hd.py (4:4:4)`
+        );
+      }
+      const secDpr = dim.width >= 2600 ? 2 : dim.width >= 2000 ? 1.5 : 1;
+      const cssW = Math.round(dim.width / secDpr);
+      const cssH = Math.round(dim.height / secDpr);
       const bboxMatch = String(sec.bbox || "").match(/(\d+)\s*[×x]\s*(\d+)px/i);
       if (bboxMatch) {
         const bw = Number(bboxMatch[1]);
         const bh = Number(bboxMatch[2]);
-        if (Math.abs(dim.width - bw) > 8 || Math.abs(dim.height - bh) > 8) {
+        if (Math.abs(cssW - bw) > 10 || Math.abs(cssH - bh) > 10) {
           errors.push(
-            `section slice ${sec.id} bbox states ${bw}x${bh}px, but actual image is ${dim.width}x${dim.height}px`
+            `section slice ${sec.id} bbox states ${bw}x${bh}px (CSS), but actual image is ${cssW}x${cssH}px CSS (${dim.width}x${dim.height}px @${secDpr}x)`
           );
         }
       }
@@ -423,7 +447,7 @@ if (scrapedData) {
         errors.push(`section slice ${sec.id}: English fields (nameEn/noteEn) contain Chinese characters`);
       }
       if (sec.selector === "<header>") {
-        measuredHeaderPx = dim.height;
+        measuredHeaderPx = cssH;
       }
     }
   }
@@ -444,17 +468,26 @@ if (scrapedData) {
       continue;
     }
 
-    if (deskDim.width < 1200 || deskDim.height < 750) {
+    if (deskDim.width < 2160 || deskDim.height < 1500) {
       errors.push(
-        `page[${pg.id}].desktopImg invalid dimensions ${deskDim.width}x${deskDim.height} (expected >= 1200x750)`
+        `page[${pg.id}].desktopImg invalid dimensions ${deskDim.width}x${deskDim.height} (v3 Retina HD requires >= 2160x1500, standard 2880px @2x Retina; 1x 1440px/1200px blurry shots are forbidden)`
+      );
+    }
+    if (deskDim.chroma === "4:2:0") {
+      errors.push(
+        `page[${pg.id}].desktopImg uses blurry 4:2:0 JPEG subsampling; re-encode via stitch-hd.py (4:4:4)`
       );
     }
 
-    const validMobWidth =
-      (mobDim.width >= 360 && mobDim.width <= 430) || (mobDim.width >= 720 && mobDim.width <= 860);
-    if (!validMobWidth || mobDim.height < 700) {
+    const validMobWidth = mobDim.width >= 720 && mobDim.width <= 860;
+    if (!validMobWidth || mobDim.height < 1300) {
       errors.push(
-        `page[${pg.id}].mobileImg invalid dimensions ${mobDim.width}x${mobDim.height} (expected 390px @1x or 780px @2x width and >= 700px height; 540px desktop crops are forbidden)`
+        `page[${pg.id}].mobileImg invalid dimensions ${mobDim.width}x${mobDim.height} (v3 Retina HD requires 2x mobile width 720–860px, standard 780px @2x, height >= 1300px; 390px @1x blurry shots and 540px desktop crops are forbidden)`
+      );
+    }
+    if (mobDim.chroma === "4:2:0") {
+      errors.push(
+        `page[${pg.id}].mobileImg uses blurry 4:2:0 JPEG subsampling; re-encode via stitch-hd.py (4:4:4)`
       );
     }
 
@@ -470,8 +503,8 @@ if (scrapedData) {
       }
     }
 
-    const deskDpr = deskDim.width > 2000 ? 2 : 1;
-    const mobDpr = mobDim.width > 550 ? 2 : 1;
+    const deskDpr = deskDim.width >= 2600 ? 2 : deskDim.width >= 2000 ? 1.5 : 1;
+    const mobDpr = mobDim.width >= 680 ? 2 : 1;
     const deskCssH = deskDim.height / deskDpr;
     const mobCssH = mobDim.height / mobDpr;
 

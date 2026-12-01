@@ -1,7 +1,6 @@
 import type { UiStyleSpec } from "@/core/styles";
 import { HairlineGridShowcase } from "./showcase";
 import { hairlineGridSpecimenUniverse } from "./specimen-data";
-import { HairlineGridThumbnail } from "./thumbnail";
 
 export const hairlineGridStyle: UiStyleSpec = {
   id: "hairline-grid",
@@ -79,7 +78,12 @@ export const hairlineGridStyle: UiStyleSpec = {
   tags: ["hairline", "blueprint", "architectural", "0px", "precision", "hardware"],
   references: ["tailwindcss.com", "linear.app", "nothing.tech", "planetscale.com"],
   relatedBrandIds: ["linear", "vercel", "nothing", "planetscale"],
+  covers: {
+    dark: "/styles/hairline-grid/cover-dark.jpg",
+    light: "/styles/hairline-grid/cover-light.jpg",
+    enDark: "/styles/hairline-grid/cover-en-dark.jpg",
+    enLight: "/styles/hairline-grid/cover-en-light.jpg"
+  },
   specimenUniverse: hairlineGridSpecimenUniverse,
-  Showcase: HairlineGridShowcase,
-  Thumbnail: HairlineGridThumbnail
+  Showcase: HairlineGridShowcase
 };

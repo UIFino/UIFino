@@ -1,7 +1,6 @@
 import type { UiStyleSpec } from "@/core/styles";
 import { FrostedGlassShowcase } from "./showcase";
 import { frostedGlassSpecimenUniverse } from "./specimen-data";
-import { FrostedGlassThumbnail } from "./thumbnail";
 
 export const frostedGlassStyle: UiStyleSpec = {
   id: "frosted-glass",
@@ -91,7 +90,12 @@ export const frostedGlassStyle: UiStyleSpec = {
   ],
   relatedBrandIds: ["raycast", "luma", "flighty", "framer"],
   tags: ["glassmorphism", "frosted-glass", "spatial", "visionos", "aurora", "specular"],
+  covers: {
+    dark: "/styles/frosted-glass/cover-dark.jpg",
+    light: "/styles/frosted-glass/cover-light.jpg",
+    enDark: "/styles/frosted-glass/cover-en-dark.jpg",
+    enLight: "/styles/frosted-glass/cover-en-light.jpg"
+  },
   specimenUniverse: frostedGlassSpecimenUniverse,
-  Showcase: FrostedGlassShowcase,
-  Thumbnail: FrostedGlassThumbnail
+  Showcase: FrostedGlassShowcase
 };

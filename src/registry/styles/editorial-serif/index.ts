@@ -1,7 +1,6 @@
 import type { UiStyleSpec } from "@/core/styles";
 import { EditorialSerifShowcase } from "./showcase";
 import { editorialSerifSpecimenUniverse } from "./specimen-data";
-import { EditorialSerifThumbnail } from "./thumbnail";
 
 export const editorialSerifStyle: UiStyleSpec = {
   id: "editorial-serif",
@@ -91,7 +90,12 @@ export const editorialSerifStyle: UiStyleSpec = {
   ],
   relatedBrandIds: ["claude", "substack", "ghost", "daylight-computer"],
   tags: ["editorial", "serif", "warm-paper", "parchment", "literary", "terracotta"],
+  covers: {
+    dark: "/styles/editorial-serif/cover-dark.jpg",
+    light: "/styles/editorial-serif/cover-light.jpg",
+    enDark: "/styles/editorial-serif/cover-en-dark.jpg",
+    enLight: "/styles/editorial-serif/cover-en-light.jpg"
+  },
   specimenUniverse: editorialSerifSpecimenUniverse,
-  Showcase: EditorialSerifShowcase,
-  Thumbnail: EditorialSerifThumbnail
+  Showcase: EditorialSerifShowcase
 };

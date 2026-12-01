@@ -1,7 +1,6 @@
 import type { UiStyleSpec } from "@/core/styles";
 import { RetroTerminalShowcase } from "./showcase";
 import { retroTerminalSpecimenUniverse } from "./specimen-data";
-import { RetroTerminalThumbnail } from "./thumbnail";
 
 export const retroTerminalStyle: UiStyleSpec = {
   id: "retro-terminal",
@@ -91,7 +90,12 @@ export const retroTerminalStyle: UiStyleSpec = {
   ],
   relatedBrandIds: ["planetscale", "axiom", "clickhouse", "nothing"],
   tags: ["retro-terminal", "crt", "phosphor", "monospace", "cli", "greenbar"],
+  covers: {
+    dark: "/styles/retro-terminal/cover-dark.jpg",
+    light: "/styles/retro-terminal/cover-light.jpg",
+    enDark: "/styles/retro-terminal/cover-en-dark.jpg",
+    enLight: "/styles/retro-terminal/cover-en-light.jpg"
+  },
   specimenUniverse: retroTerminalSpecimenUniverse,
-  Showcase: RetroTerminalShowcase,
-  Thumbnail: RetroTerminalThumbnail
+  Showcase: RetroTerminalShowcase
 };

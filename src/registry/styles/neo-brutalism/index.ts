@@ -1,7 +1,6 @@
 import type { UiStyleSpec } from "@/core/styles";
 import { NeoBrutalismShowcase } from "./showcase";
 import { neoBrutalismSpecimenUniverse } from "./specimen-data";
-import { NeoBrutalismThumbnail } from "./thumbnail";
 
 export const neoBrutalismStyle: UiStyleSpec = {
   id: "neo-brutalism",
@@ -79,7 +78,12 @@ export const neoBrutalismStyle: UiStyleSpec = {
   tags: ["neo-brutalism", "gumroad", "hard-shadow", "bold", "commerce", "poster"],
   references: ["gumroad.com", "posthog.com", "wise.com", "nothing.tech"],
   relatedBrandIds: ["posthog", "wise", "nothing", "lemon-squeezy"],
+  covers: {
+    dark: "/styles/neo-brutalism/cover-dark.jpg",
+    light: "/styles/neo-brutalism/cover-light.jpg",
+    enDark: "/styles/neo-brutalism/cover-en-dark.jpg",
+    enLight: "/styles/neo-brutalism/cover-en-light.jpg"
+  },
   specimenUniverse: neoBrutalismSpecimenUniverse,
-  Showcase: NeoBrutalismShowcase,
-  Thumbnail: NeoBrutalismThumbnail
+  Showcase: NeoBrutalismShowcase
 };

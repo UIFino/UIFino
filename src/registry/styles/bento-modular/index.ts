@@ -1,7 +1,6 @@
 import type { UiStyleSpec } from "@/core/styles";
 import { BentoModularShowcase } from "./showcase";
 import { bentoModularSpecimenUniverse } from "./specimen-data";
-import { BentoModularThumbnail } from "./thumbnail";
 
 export const bentoModularStyle: UiStyleSpec = {
   id: "bento-modular",
@@ -91,7 +90,12 @@ export const bentoModularStyle: UiStyleSpec = {
   ],
   relatedBrandIds: ["framer", "linear", "raycast", "flighty"],
   tags: ["bento", "modular", "apple-keynote", "concentric", "violet", "hardware"],
+  covers: {
+    dark: "/styles/bento-modular/cover-dark.jpg",
+    light: "/styles/bento-modular/cover-light.jpg",
+    enDark: "/styles/bento-modular/cover-en-dark.jpg",
+    enLight: "/styles/bento-modular/cover-en-light.jpg"
+  },
   specimenUniverse: bentoModularSpecimenUniverse,
-  Showcase: BentoModularShowcase,
-  Thumbnail: BentoModularThumbnail
+  Showcase: BentoModularShowcase
 };

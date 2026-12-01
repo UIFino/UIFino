@@ -1,5 +1,6 @@
 import { obsidianSaasKit } from "./obsidian-saas-kit/meta";
 import { parchmentAgentDesk } from "./parchment-agent-desk/meta";
+import { passkeyAuthPage } from "./passkey-auth-page/meta";
 import { tieredPricingPage } from "./tiered-pricing-page/meta";
 import type { StarterTemplateSpec } from "./_taxonomy";
 
@@ -16,7 +17,8 @@ export * from "./live-sandbox";
 export const TEMPLATE_ITEMS: readonly StarterTemplateSpec[] = [
   obsidianSaasKit,
   parchmentAgentDesk,
-  tieredPricingPage
+  tieredPricingPage,
+  passkeyAuthPage
 ];
 
 export function findTemplateById(id: string): StarterTemplateSpec | undefined {

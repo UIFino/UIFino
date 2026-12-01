@@ -1,4 +1,6 @@
+import { anvilCliWorkflow } from "./anvil-cli-workflow/meta";
 import { kestrelLaunchFilm } from "./kestrel-launch-film/meta";
+import { meridianV3Changelog } from "./meridian-v3-changelog/meta";
 import type { VideoTemplateSpec } from "./_taxonomy";
 
 export * from "./_taxonomy";
@@ -10,7 +12,9 @@ export * from "./details";
  * Maintained automatically by `.agents/skills/uifino-video-crafter/scripts/sync-videos-index.mjs`.
  */
 export const VIDEO_ITEMS: readonly VideoTemplateSpec[] = [
-  kestrelLaunchFilm
+  kestrelLaunchFilm,
+  meridianV3Changelog,
+  anvilCliWorkflow
 ];
 
 export function findVideoById(id: string): VideoTemplateSpec | undefined {

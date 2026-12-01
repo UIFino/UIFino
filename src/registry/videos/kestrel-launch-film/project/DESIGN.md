@@ -15,7 +15,7 @@ Inspired by Linear's obsidian hairline discipline and Vercel's architectural gri
 
 All scenes bind strictly to CSS custom properties defined in `src/styles/tokens.css`:
 - Surfaces & Structure: `--vid-canvas`, `--vid-surface`, `--vid-elevated`, `--vid-border`
-- Typography & Contrast: `--vid-ink`, `--vid-muted`, `--vid-accent`, `--vid-accent-fg`, `--vid-accent-soft`
+- Typography & Contrast: `--vid-ink`, `--vid-muted`, `--vid-accent`, `--vid-accent-fg`, `--vid-accent-text`, `--vid-accent-soft`
 - Semantic Telemetry & Geometry: `--vid-ok`, `--vid-warn`, `--vid-danger`, `--vid-radius`
 - Font Stacks: `--vid-font-display`, `--vid-font-body`, `--vid-font-mono`
 

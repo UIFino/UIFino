@@ -1,0 +1,43 @@
+/* Anvil CLI Workflow — Unified --vid-* Semantic Tokens (Vercel Dark Default) */
+:root,
+[data-theme="dark"],
+[data-vid-mode="dark"] {
+  --vid-canvas: #000000;
+  --vid-surface: #0a0a0a;
+  --vid-elevated: #141414;
+  --vid-border: #242424;
+  --vid-ink: #ededed;
+  --vid-muted: #9a9a9a;
+  --vid-accent: #ededed;
+  --vid-accent-fg: #000000;
+  --vid-accent-text: #ededed;
+  --vid-accent-soft: rgba(237, 237, 237, 0.1);
+  --vid-ok: #30a46c;
+  --vid-warn: #f5a524;
+  --vid-danger: #f06060;
+  --vid-radius: 6px;
+  --vid-font-display: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vid-font-body: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vid-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-theme="light"],
+[data-vid-mode="light"] {
+  --vid-canvas: #fafafa;
+  --vid-surface: #ffffff;
+  --vid-elevated: #f2f2f2;
+  --vid-border: #e2e2e2;
+  --vid-ink: #171717;
+  --vid-muted: #525252;
+  --vid-accent: #171717;
+  --vid-accent-fg: #ffffff;
+  --vid-accent-text: #171717;
+  --vid-accent-soft: rgba(23, 23, 23, 0.08);
+  --vid-ok: #18794e;
+  --vid-warn: #b45309;
+  --vid-danger: #c62828;
+  --vid-radius: 6px;
+  --vid-font-display: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vid-font-body: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vid-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}

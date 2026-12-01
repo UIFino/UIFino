@@ -1,44 +1,41 @@
-/* Tiered Pricing Page — Stripe Fintech Design Tokens */
+/* Tiered Pricing Page — Unified UIFino --tpl-* Semantic Design Tokens (Light Default) */
 :root,
-[data-theme="dark"],
-[data-stripe-mode="dark"] {
-  --stp-canvas: #0a2540;
-  --stp-surface: #112f4e;
-  --stp-elevated: #163a5f;
-  --stp-border: #1e3f63;
-  --stp-ink: #f6f9fc;
-  --stp-muted: #9eb3c8;
-  --stp-accent: #635bff;
-  --stp-accent-fg: #ffffff;
-  --stp-accent-soft: rgba(99, 91, 255, 0.16);
-  --stp-mint: #00d4b6;
-
-  /* Shared UIFino aliases */
-  --tpl-canvas: var(--stp-canvas);
-  --tpl-surface: var(--stp-surface);
-  --tpl-border: var(--stp-border);
-  --tpl-accent: var(--stp-accent);
-  --tpl-ink: var(--stp-ink);
-  --tpl-muted: var(--stp-muted);
+[data-theme="light"],
+[data-tpl-mode="light"] {
+  --tpl-canvas: #f6f9fc;
+  --tpl-surface: #ffffff;
+  --tpl-elevated: #eef2f7;
+  --tpl-border: #dfe5ee;
+  --tpl-ink: #0a2540;
+  --tpl-muted: #425466;
+  --tpl-accent: #5850ec;
+  --tpl-accent-fg: #ffffff;
+  --tpl-accent-soft: rgba(88, 80, 236, 0.1);
+  --tpl-ok: #0e7c52;
+  --tpl-warn: #b45309;
+  --tpl-danger: #c62828;
+  --tpl-radius: 10px;
+  --tpl-font-display: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --tpl-font-body: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --tpl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-[data-theme="light"],
-[data-stripe-mode="light"] {
-  --stp-canvas: #f6f9fc;
-  --stp-surface: #ffffff;
-  --stp-elevated: #eef3f8;
-  --stp-border: #dce4ee;
-  --stp-ink: #0a2540;
-  --stp-muted: #425466;
-  --stp-accent: #635bff;
-  --stp-accent-fg: #ffffff;
-  --stp-accent-soft: rgba(99, 91, 255, 0.1);
-  --stp-mint: #0b875b;
-
-  --tpl-canvas: var(--stp-canvas);
-  --tpl-surface: var(--stp-surface);
-  --tpl-border: var(--stp-border);
-  --tpl-accent: var(--stp-accent);
-  --tpl-ink: var(--stp-ink);
-  --tpl-muted: var(--stp-muted);
+[data-theme="dark"],
+[data-tpl-mode="dark"] {
+  --tpl-canvas: #0a1628;
+  --tpl-surface: #11223a;
+  --tpl-elevated: #182e4d;
+  --tpl-border: #243d5e;
+  --tpl-ink: #f1f5f9;
+  --tpl-muted: #94a3b8;
+  --tpl-accent: #818cf8;
+  --tpl-accent-fg: #0a1628;
+  --tpl-accent-soft: rgba(129, 140, 248, 0.16);
+  --tpl-ok: #34d399;
+  --tpl-warn: #fbbf24;
+  --tpl-danger: #f87171;
+  --tpl-radius: 10px;
+  --tpl-font-display: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --tpl-font-body: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --tpl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }

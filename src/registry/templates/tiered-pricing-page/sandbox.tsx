@@ -1,6 +1,7 @@
 "use client";
 
 import "./project/src/styles/tokens.css";
+import { useEffect } from "react";
 import type { ThemeMode } from "@/core/tokens";
 import { TieredPricingView } from "./project/src/app/pricing/page";
 
@@ -23,11 +24,21 @@ export function TieredPricingSandbox({
   readonly isZh: boolean;
   readonly onSelectRoute?: (path: string) => void;
 }) {
+  const focused = resolveSectionFocus(activePath);
+
+  useEffect(() => {
+    if (!activePath.includes("#") || !focused) return;
+    const el = document.getElementById(focused);
+    if (el) {
+      el.scrollIntoView({ behavior: "instant", block: "start" });
+    }
+  }, [activePath, focused]);
+
   return (
     <TieredPricingView
       mode={mode}
       isZh={isZh}
-      highlightedSection={resolveSectionFocus(activePath)}
+      highlightedSection={focused}
     />
   );
 }

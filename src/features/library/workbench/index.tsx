@@ -80,13 +80,22 @@ export function ComponentWorkbenchView({ category, item }: ComponentWorkbenchVie
   const [bgPattern, setBgPattern] = useState<CanvasPattern>("solid");
   const [wideStage, setWideStage] = useState(false);
   const [replayKey, setReplayKey] = useState(0);
+  const [syncedItemId, setSyncedItemId] = useState<string>(item.id);
+  const [manualMode, setManualMode] = useState<ThemeMode | null>(null);
+  const [manualSkin, setManualSkin] = useState<string | null>(null);
+
+  if (syncedItemId !== item.id) {
+    setSyncedItemId(item.id);
+    setManualMode(null);
+    setManualSkin(null);
+  }
 
   const parsedRadius = parseRadiusParam(radiusQuery);
   const parsedDensity = parseDensityParam(densityQuery);
   const parsedMode = parseModeParam(modeQuery);
   const trimmedSkinQuery = skinQuery.trim();
 
-  // Sync URL query overrides into store when query strings change
+  // Sync explicit URL query overrides into store when query strings change
   useEffect(() => {
     if (trimmedSkinQuery) setSkin(trimmedSkinQuery);
   }, [trimmedSkinQuery, setSkin]);
@@ -103,8 +112,8 @@ export function ComponentWorkbenchView({ category, item }: ComponentWorkbenchVie
     if (parsedDensity) setDensity(parsedDensity);
   }, [parsedDensity, setDensity]);
 
-  const skin = trimmedSkinQuery || storedSkin;
-  const stageMode: ThemeMode = parsedMode ?? storedStageMode;
+  const skin = trimmedSkinQuery || manualSkin || item.defaultSkin || storedSkin;
+  const stageMode: ThemeMode = parsedMode ?? manualMode ?? item.defaultStageMode ?? storedStageMode;
   const radius: RadiusStop = parsedRadius ?? storedRadius;
   const density: DensityMode = parsedDensity ?? storedDensity;
 
@@ -132,7 +141,8 @@ export function ComponentWorkbenchView({ category, item }: ComponentWorkbenchVie
   const prevComp = allComponents[(currentIdx - 1 + allComponents.length) % allComponents.length];
   const nextComp = allComponents[(currentIdx + 1) % allComponents.length];
 
-  const skinSuffix = skin !== "linear" ? `?skin=${encodeURIComponent(skin)}` : "";
+  const explicitSkinOverride = trimmedSkinQuery || manualSkin;
+  const skinSuffix = explicitSkinOverride ? `?skin=${encodeURIComponent(explicitSkinOverride)}` : "";
   const prevComponentHref = prevComp
     ? `/components/${prevComp.categoryId}/${prevComp.id}${skinSuffix}`
     : `/components/${category.id}/${item.id}`;
@@ -217,6 +227,7 @@ export function ComponentWorkbenchView({ category, item }: ComponentWorkbenchVie
               onBgPatternChange={setBgPattern}
               onViewportChange={(next) => void setVpQuery(next)}
               onStageModeChange={(nextMode) => {
+                setManualMode(nextMode);
                 setStageMode(nextMode);
                 void setModeQuery(nextMode);
               }}
@@ -261,11 +272,14 @@ export function ComponentWorkbenchView({ category, item }: ComponentWorkbenchVie
               void setDensityQuery(nextDensity);
             }}
             onSkinChange={(nextSkin) => {
+              setManualSkin(nextSkin);
               setSkin(nextSkin);
               void setSkinQuery(nextSkin);
             }}
             onReset={() => {
               resetPreset();
+              setManualMode(null);
+              setManualSkin(null);
               void setSkinQuery("");
               void setModeQuery("");
               void setRadiusQuery("");

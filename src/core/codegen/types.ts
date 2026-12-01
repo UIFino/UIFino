@@ -65,6 +65,8 @@ export interface ComponentAssetMeta {
   readonly tags: readonly string[];
   readonly descEn: string;
   readonly descZh: string;
+  readonly defaultStageMode?: "light" | "dark";
+  readonly defaultSkin?: string;
   readonly contract: readonly string[];
   readonly contractZh?: readonly string[];
   readonly references?: readonly ComponentReferenceItem[];

@@ -65,8 +65,20 @@ const ANTI_SLOP_PATTERNS = [
   { re: /lorem ipsum/i, reason: "forbidden Lorem ipsum placeholder" },
   { re: /["'`]\s*0[1-9]\s*\/\/\s*/, reason: "forbidden mechanical AI section prefix ('01 // ...')" },
   { re: /["'`]\s*(?:TOL|SEC|AXIS|FIG|MAT)\s*[·./]\s*\d/i, reason: "forbidden mechanical AI index label" },
-  { re: /from-(?:purple|violet|fuchsia)-\d+\s+to-(?:cyan|blue|pink)-\d+/i, reason: "forbidden generic AI rainbow gradient" }
+  { re: /from-(?:purple|violet|fuchsia)-\d+\s+to-(?:cyan|blue|pink)-\d+/i, reason: "forbidden generic AI rainbow gradient" },
+  { re: /\b(?:Agenforce|Aceternity|Acebuilder)\b/i, reason: "leaked reference template brand name into component/demo copy (must customize with original brand)" }
 ];
+
+function checkLocalComponentImages(fileLabel, src, targetArr) {
+  const matches = [...src.matchAll(/["'](\/components\/[a-z0-9-]+\/[^"']+\.(?:png|jpg|jpeg|webp|svg))["']/gi)];
+  for (const m of matches) {
+    const rel = m[1];
+    const abs = path.resolve("public", rel.replace(/^\//, ""));
+    if (!fs.existsSync(abs)) {
+      targetArr.push(`${fileLabel}: references missing local asset ${rel} (expected at ${abs})`);
+    }
+  }
+}
 
 const CLOUD_CLICHE_PATTERNS = [
   { re: /\bfra1\b|\biad1\b|\bsin1\b/i, reason: "overused cloud edge region cliché (fra1/iad1/sin1)" },
@@ -99,7 +111,20 @@ if (!fs.existsSync(usageFile)) {
   }
 }
 
-// 1. Validate pure component.tsx
+  if (fs.existsSync(usageFile)) {
+    const uSrc = fs.readFileSync(usageFile, "utf8");
+    checkLocalComponentImages("usage.tsx", uSrc, errors);
+  }
+  if (fs.existsSync(demoFile)) {
+    const dSrc = fs.readFileSync(demoFile, "utf8");
+    checkLocalComponentImages("demo.tsx", dSrc, errors);
+  }
+  if (fs.existsSync(compFile)) {
+    const cSrc = fs.readFileSync(compFile, "utf8");
+    checkLocalComponentImages("component.tsx", cSrc, errors);
+  }
+
+  // 1. Validate pure component.tsx
 if (fs.existsSync(compFile)) {
   const cSrc = fs.readFileSync(compFile, "utf8");
   scanPatterns("component.tsx", cSrc, ANTI_SLOP_PATTERNS, errors);

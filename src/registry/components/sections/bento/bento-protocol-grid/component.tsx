@@ -1,260 +1,462 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  Archive,
-  Check,
-  Command,
+  CheckCircle2,
+  Clock3,
+  FileSpreadsheet,
+  FileText,
   GitBranch,
-  GitPullRequest,
+  LayoutGrid,
+  Mail,
+  Send,
   ShieldCheck,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Sparkles,
+  UserCheck,
+  Workflow
 } from "lucide-react";
 
-export interface BentoReviewItem {
+export type BentoActivityTone = "blue" | "rose" | "amber" | "ink" | "violet";
+export type BentoActivityStatusKind = "duration" | "failed" | "processing" | "verified";
+export type BentoGuardrailTone = "blue" | "emerald" | "indigo" | "neutral" | "violet";
+
+export interface BentoAuditEntry {
   readonly id: string;
-  readonly code: string;
+  readonly label: string;
+  readonly statusKind: BentoActivityStatusKind;
+  readonly statusText: string;
+  readonly summary: string;
+  readonly iconTone: BentoActivityTone;
+}
+
+export interface BentoAccessMember {
+  readonly id: string;
+  readonly name: string;
+  readonly role: string;
+  readonly initials: string;
+  readonly avatarUrl?: string;
+}
+
+export interface BentoOrbitalCard {
+  readonly id: string;
   readonly title: string;
-  readonly owner: string;
-  readonly ownerInitials: string;
-  readonly statusLabel: string;
-  readonly diffAdded: number;
-  readonly diffRemoved: number;
-  readonly note: string;
+  readonly subtitle: string;
 }
 
-export interface BentoReviewStage {
+export interface BentoGuardrailPreset {
   readonly id: string;
   readonly label: string;
-  readonly items: readonly BentoReviewItem[];
-}
-
-export interface BentoGuardrailRule {
-  readonly id: string;
-  readonly label: string;
-  readonly detail: string;
-  readonly defaultEnabled: boolean;
-}
-
-export interface BentoShortcutItem {
-  readonly id: string;
-  readonly keys: readonly string[];
-  readonly label: string;
-  readonly description: string;
-}
-
-export interface BentoDiffLine {
-  readonly id: string;
-  readonly kind: "context" | "add" | "remove";
-  readonly content: string;
-}
-
-export interface BentoArchiveEntry {
-  readonly id: string;
-  readonly version: string;
-  readonly title: string;
-  readonly dateLabel: string;
-  readonly countLabel: string;
+  readonly tone: BentoGuardrailTone;
+  readonly guidelineTitle: string;
+  readonly ruleBody: string;
+  readonly integrations: readonly string[];
 }
 
 export interface BentoProtocolGridProps {
-  readonly eyebrow?: string;
-  readonly title: string;
-  readonly subtitle?: string;
-  readonly queueTitle: string;
-  readonly queueDescription: string;
-  readonly stages: readonly BentoReviewStage[];
-  readonly guardrailsTitle: string;
-  readonly guardrailsDescription: string;
-  readonly guardrailsPassLabel?: string;
-  readonly rules: readonly BentoGuardrailRule[];
-  readonly shortcutsTitle: string;
-  readonly shortcutsDescription: string;
-  readonly shortcuts: readonly BentoShortcutItem[];
-  readonly diffTitle: string;
-  readonly diffDescription: string;
-  readonly diffBranch: string;
-  readonly diffSummary: string;
-  readonly diffLines: readonly BentoDiffLine[];
-  readonly archiveTitle: string;
-  readonly archiveDescription: string;
-  readonly archives: readonly BentoArchiveEntry[];
+  readonly auditTitle: string;
+  readonly auditDescription: string;
+  readonly auditPanelTitle?: string;
+  readonly auditEntries: readonly BentoAuditEntry[];
+  readonly accessTitle: string;
+  readonly accessDescription: string;
+  readonly accessMembers: readonly BentoAccessMember[];
+  readonly orchestrationTitle: string;
+  readonly orchestrationDescription: string;
+  readonly orbitalCards: readonly [BentoOrbitalCard, BentoOrbitalCard];
+  readonly guardrailTitle: string;
+  readonly guardrailDescription: string;
+  readonly guardrails: readonly BentoGuardrailPreset[];
   readonly compact?: boolean;
-  readonly onRuleToggle?: (ruleId: string, enabled: boolean) => void;
+  readonly onGuardrailChange?: (presetId: string) => void;
   readonly className?: string;
 }
 
-export function BentoProtocolGrid({
-  eyebrow,
-  title,
-  subtitle,
-  queueTitle,
-  queueDescription,
-  stages,
-  guardrailsTitle,
-  guardrailsDescription,
-  guardrailsPassLabel = "Checks Active",
-  rules,
-  shortcutsTitle,
-  shortcutsDescription,
-  shortcuts,
-  diffTitle,
-  diffDescription,
-  diffBranch,
-  diffSummary,
-  diffLines,
-  archiveTitle,
-  archiveDescription,
-  archives,
-  compact = false,
-  onRuleToggle,
-  className = ""
-}: BentoProtocolGridProps) {
-  const [activeStageId, setActiveStageId] = useState<string>(stages[0]?.id ?? "");
-  const [selectedReviewId, setSelectedReviewId] = useState<string>(
-    stages[0]?.items[0]?.id ?? ""
+const ACTIVITY_ICON_STYLE: Record<BentoActivityTone, { readonly bg: string; readonly fg: string }> = {
+  blue: { bg: "#2563EB", fg: "#FFFFFF" },
+  rose: { bg: "#E11D48", fg: "#FFFFFF" },
+  amber: { bg: "#EA580C", fg: "#FFFFFF" },
+  ink: { bg: "#18181B", fg: "#FFFFFF" },
+  violet: { bg: "#6366F1", fg: "#FFFFFF" }
+};
+
+const GUARDRAIL_TONE_STYLE: Record<
+  BentoGuardrailTone,
+  {
+    readonly bg: string;
+    readonly border: string;
+    readonly fg: string;
+    readonly badgeBg: string;
+  }
+> = {
+  blue: {
+    bg: "rgba(59, 130, 246, 0.14)",
+    border: "rgba(59, 130, 246, 0.34)",
+    fg: "#3B82F6",
+    badgeBg: "rgba(59, 130, 246, 0.18)"
+  },
+  emerald: {
+    bg: "rgba(16, 185, 129, 0.14)",
+    border: "rgba(16, 185, 129, 0.34)",
+    fg: "#10B981",
+    badgeBg: "rgba(16, 185, 129, 0.18)"
+  },
+  indigo: {
+    bg: "rgba(99, 102, 241, 0.14)",
+    border: "rgba(99, 102, 241, 0.34)",
+    fg: "#6366F1",
+    badgeBg: "rgba(99, 102, 241, 0.18)"
+  },
+  neutral: {
+    bg: "var(--ui-elevated, #F4F4F5)",
+    border: "var(--ui-border, #D4D4D8)",
+    fg: "var(--ui-ink, #171717)",
+    badgeBg: "var(--ui-elevated, #F4F4F5)"
+  },
+  violet: {
+    bg: "rgba(168, 85, 247, 0.15)",
+    border: "rgba(168, 85, 247, 0.36)",
+    fg: "#A855F7",
+    badgeBg: "rgba(168, 85, 247, 0.20)"
+  }
+};
+
+const INTEGRATION_DOTS = ["#2563EB", "#EA580C", "#10B981"];
+
+function KovaPixelEmblem({ size = 26 }: { readonly size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <rect x="2" y="2" width="6.2" height="6.2" rx="1" fill="currentColor" />
+      <rect x="15.8" y="2" width="6.2" height="6.2" rx="1" fill="currentColor" />
+      <rect x="8.9" y="8.9" width="6.2" height="6.2" rx="1" fill="currentColor" />
+      <rect x="2" y="15.8" width="6.2" height="6.2" rx="1" fill="currentColor" />
+      <rect x="15.8" y="15.8" width="6.2" height="6.2" rx="1" fill="currentColor" />
+    </svg>
   );
-  const [enabledRules, setEnabledRules] = useState<Record<string, boolean>>(() => {
-    const initial: Record<string, boolean> = {};
-    for (const rule of rules) {
-      initial[rule.id] = rule.defaultEnabled;
-    }
-    return initial;
-  });
-  const [activeShortcutId, setActiveShortcutId] = useState<string>(shortcuts[0]?.id ?? "");
+}
 
-  const activeStage = stages.find((s) => s.id === activeStageId) ?? stages[0] ?? null;
-  const activeReview =
-    activeStage?.items.find((it) => it.id === selectedReviewId) ??
-    activeStage?.items[0] ??
-    null;
+function ActivityGlyph({ tone }: { readonly tone: BentoActivityTone }) {
+  const cls = "h-3.5 w-3.5 shrink-0";
+  switch (tone) {
+    case "blue":
+      return <Mail className={cls} aria-hidden="true" />;
+    case "rose":
+      return <UserCheck className={cls} aria-hidden="true" />;
+    case "amber":
+      return <FileText className={cls} aria-hidden="true" />;
+    case "ink":
+      return <ShieldCheck className={cls} aria-hidden="true" />;
+    default:
+      return <Sparkles className={cls} aria-hidden="true" />;
+  }
+}
 
-  const enabledCount = rules.filter((r) => enabledRules[r.id]).length;
-  const enabledRatio = rules.length > 0 ? Math.round((enabledCount / rules.length) * 100) : 0;
+function GuardrailGlyph({ tone }: { readonly tone: BentoGuardrailTone }) {
+  const cls = "h-3.5 w-3.5 shrink-0";
+  switch (tone) {
+    case "blue":
+      return <FileText className={cls} aria-hidden="true" />;
+    case "emerald":
+      return <ShieldCheck className={cls} aria-hidden="true" />;
+    case "indigo":
+      return <Sparkles className={cls} aria-hidden="true" />;
+    case "neutral":
+      return <Send className={cls} aria-hidden="true" />;
+    default:
+      return <SlidersHorizontal className={cls} aria-hidden="true" />;
+  }
+}
 
-  const activeShortcut =
-    shortcuts.find((s) => s.id === activeShortcutId) ?? shortcuts[0] ?? null;
+function StripedEmptyTile({ compact = false }: { readonly compact?: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={
+        compact
+          ? "h-8 w-8 border border-[var(--ui-border,#E5E5E5)]/80 bg-[var(--ui-surface,#FFFFFF)]"
+          : "h-[48px] w-[48px] border border-[var(--ui-border,#E5E5E5)]/80 bg-[var(--ui-surface,#FFFFFF)] @[330px]:h-[56px] @[330px]:w-[56px] @[395px]:h-[66px] @[395px]:w-[66px] @[465px]:h-[76px] @[465px]:w-[76px]"
+      }
+      style={{
+        borderRadius: compact
+          ? "min(8px, calc(var(--ui-radius-card, 8px) * 0.9))"
+          : "min(16px, calc(var(--ui-radius-card, 8px) * 1.5))",
+        backgroundImage:
+          "repeating-linear-gradient(135deg, transparent 0px, transparent 5px, var(--ui-border, #E5E5E5) 5px, var(--ui-border, #E5E5E5) 6px)",
+        opacity: 0.55
+      }}
+    />
+  );
+}
 
-  const handleToggleRule = (ruleId: string) => {
-    setEnabledRules((prev) => {
-      const nextVal = !prev[ruleId];
-      onRuleToggle?.(ruleId, nextVal);
-      return { ...prev, [ruleId]: nextVal };
-    });
-  };
+interface MemberAvatarTileProps {
+  readonly member: BentoAccessMember;
+  readonly active: boolean;
+  readonly compact?: boolean;
+  readonly onFocusMember?: () => void;
+}
+
+function MemberAvatarTile({
+  member,
+  active,
+  compact = false,
+  onFocusMember
+}: MemberAvatarTileProps) {
+  const [imgBroken, setImgBroken] = useState(false);
+  const showImage = Boolean(member.avatarUrl) && !imgBroken;
 
   if (compact) {
-    const compactReviews = (activeStage?.items ?? []).slice(0, 2);
-    const compactRules = rules.slice(0, 2);
+    return (
+      <div
+        className="relative h-8 w-8 overflow-hidden border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-elevated,#F4F4F5)]"
+        style={{ borderRadius: "min(8px, calc(var(--ui-radius-card, 8px) * 0.9))" }}
+      >
+        {showImage ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={member.avatarUrl}
+            alt={member.name}
+            onError={() => setImgBroken(true)}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <span className="flex h-full w-full items-center justify-center text-[9px] font-semibold text-[var(--ui-ink,#171717)]">
+            {member.initials}
+          </span>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onMouseEnter={onFocusMember}
+      onFocus={onFocusMember}
+      onClick={onFocusMember}
+      aria-label={`${member.name} · ${member.role}`}
+      className="group/tile relative h-[48px] w-[48px] cursor-pointer overflow-hidden border bg-[var(--ui-elevated,#F4F4F5)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-accent,#171717)] motion-reduce:transition-none @[330px]:h-[56px] @[330px]:w-[56px] @[395px]:h-[66px] @[395px]:w-[66px] @[465px]:h-[76px] @[465px]:w-[76px]"
+      style={{
+        borderRadius: "min(16px, calc(var(--ui-radius-card, 8px) * 1.5))",
+        borderColor: active ? "var(--ui-accent, #171717)" : "var(--ui-border, #E5E5E5)",
+        boxShadow: active
+          ? "0 10px 24px -8px rgba(0, 0, 0, 0.24)"
+          : "0 6px 16px -10px rgba(0, 0, 0, 0.18)"
+      }}
+    >
+      {showImage ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={member.avatarUrl}
+          alt={member.name}
+          onError={() => setImgBroken(true)}
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <span className="flex h-full w-full items-center justify-center text-[15px] font-semibold text-[var(--ui-ink,#171717)]">
+          {member.initials}
+        </span>
+      )}
+    </button>
+  );
+}
+
+export function BentoProtocolGrid({
+  auditTitle,
+  auditDescription,
+  auditPanelTitle = "Recent Activity",
+  auditEntries,
+  accessTitle,
+  accessDescription,
+  accessMembers,
+  orchestrationTitle,
+  orchestrationDescription,
+  orbitalCards,
+  guardrailTitle,
+  guardrailDescription,
+  guardrails,
+  compact = false,
+  onGuardrailChange,
+  className = ""
+}: BentoProtocolGridProps) {
+  const [selectedAuditId, setSelectedAuditId] = useState<string>(auditEntries[0]?.id ?? "");
+  const [activeMemberIdx, setActiveMemberIdx] = useState<number>(0);
+  const [activeGuardrailIdx, setActiveGuardrailIdx] = useState<number>(
+    Math.min(4, Math.max(0, guardrails.length - 1))
+  );
+  const [guardrailPaused, setGuardrailPaused] = useState(false);
+
+  useEffect(() => {
+    if (compact || guardrailPaused || guardrails.length <= 1) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveGuardrailIdx((prev) => (prev + 1) % guardrails.length);
+    }, 3600);
+    return () => window.clearInterval(timer);
+  }, [compact, guardrailPaused, guardrails.length]);
+
+  const activeGuardrail =
+    guardrails[activeGuardrailIdx % Math.max(1, guardrails.length)] ?? guardrails[0];
+  const activeMember = accessMembers[activeMemberIdx] ?? accessMembers[0];
+
+  const outerBezelRadius = "min(20px, calc(var(--ui-radius-card, 8px) * 1.75))";
+  const innerCardRadius = "min(14px, calc(var(--ui-radius-card, 8px) * 1.25))";
+
+  if (compact) {
+    const compactAudits = auditEntries.slice(0, 3);
+    const compactMembers = accessMembers.slice(0, 4);
+    const compactGuardrails = guardrails.slice(0, 3);
 
     return (
       <section
-        className={`@container w-full min-w-0 bg-[var(--ui-canvas,#161618)] text-[var(--ui-ink,#ECECEE)] antialiased ${className}`}
-        style={{ padding: "12px" }}
+        className={`@container flex h-full w-full min-w-0 flex-col justify-center overflow-hidden bg-[var(--ui-canvas,#FFFFFF)] text-[var(--ui-ink,#171717)] antialiased ${className}`}
+        style={{ padding: "10px" }}
       >
-        <div className="mx-auto grid w-full grid-cols-12 gap-2">
-          <div
-            className="col-span-7 overflow-hidden border border-[var(--ui-border,#29292E)] bg-[var(--ui-surface,#1D1D20)] p-2.5"
-            style={{
-              borderRadius: "var(--ui-radius-card, 8px)",
-              boxShadow: "var(--ui-shadow-card, none)"
-            }}
-          >
-            <div className="flex items-center justify-between gap-1">
-              <span className="truncate text-[10.5px] font-semibold text-[var(--ui-ink,#ECECEE)]">
-                {queueTitle}
-              </span>
-              <span
-                className="shrink-0 bg-[var(--ui-accent,#5E6AD2)] px-1.5 py-0.5 text-[8.5px] font-semibold text-[var(--ui-accent-fg,#FFFFFF)]"
-                style={{ borderRadius: "var(--ui-radius-badge, 4px)" }}
+        <div className="grid h-full w-full grid-cols-2 border border-[var(--ui-border,#E5E5E5)]">
+          {/* Mini Cell 1: Audit Double-Bezel */}
+          <div className="relative flex flex-col justify-between overflow-hidden border-b border-r border-[var(--ui-border,#E5E5E5)] p-2.5">
+            <div className="truncate text-[10px] font-bold text-[var(--ui-ink,#171717)]">
+              {auditTitle}
+            </div>
+            <div
+              className="mt-1.5 border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-elevated,#F4F4F5)] p-1"
+              style={{ borderRadius: "min(10px, calc(var(--ui-radius-card, 8px) * 1.1))" }}
+            >
+              <div
+                className="grid gap-1 border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] p-1.5"
+                style={{ borderRadius: "min(7px, calc(var(--ui-radius-card, 8px) * 0.85))" }}
               >
-                {activeStage?.label ?? ""}
-              </span>
+                {compactAudits.map((row) => (
+                  <div key={row.id} className="flex items-center gap-1.5 text-[8px]">
+                    <span
+                      className="h-2.5 w-2.5 shrink-0 rounded-[3px]"
+                      style={{ backgroundColor: ACTIVITY_ICON_STYLE[row.iconTone].bg }}
+                    />
+                    <span className="truncate font-medium text-[var(--ui-ink,#171717)]">
+                      {row.label}
+                    </span>
+                    <span
+                      className="ml-auto shrink-0 rounded-full px-1 py-px text-[7px] font-semibold"
+                      style={{
+                        backgroundColor:
+                          row.statusKind === "failed"
+                            ? "rgba(225, 29, 72, 0.14)"
+                            : row.statusKind === "processing"
+                              ? "rgba(234, 88, 12, 0.15)"
+                              : "var(--ui-elevated, #F4F4F5)",
+                        color:
+                          row.statusKind === "failed"
+                            ? "#E11D48"
+                            : row.statusKind === "processing"
+                              ? "#D97706"
+                              : "var(--ui-muted, #737373)"
+                      }}
+                    >
+                      {row.statusText}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="mt-2 grid gap-1.5">
-              {compactReviews.map((item) => (
+          </div>
+
+          {/* Mini Cell 2: Striped Avatar Matrix */}
+          <div className="flex flex-col justify-between overflow-hidden border-b border-[var(--ui-border,#E5E5E5)] p-2.5">
+            <div className="truncate text-[10px] font-bold text-[var(--ui-ink,#171717)]">
+              {accessTitle}
+            </div>
+            <div className="mt-1 flex flex-col items-center gap-1">
+              <div className="flex items-center gap-1">
+                <StripedEmptyTile compact />
+                {compactMembers[0] ? <MemberAvatarTile member={compactMembers[0]} active={false} compact /> : null}
+                {compactMembers[1] ? <MemberAvatarTile member={compactMembers[1]} active={false} compact /> : null}
+                <StripedEmptyTile compact />
+              </div>
+              <div className="flex items-center gap-1.5">
+                {compactMembers[2] ? <MemberAvatarTile member={compactMembers[2]} active={false} compact /> : null}
                 <div
-                  key={item.id}
-                  className="flex min-w-0 items-center justify-between gap-1.5 border border-[var(--ui-border,#29292E)] bg-[var(--ui-canvas,#161618)] px-2 py-1 text-[9.5px]"
-                  style={{ borderRadius: "calc(var(--ui-radius-card, 8px) * 0.55)" }}
+                  className="flex h-8 w-8 items-center justify-center border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] text-[var(--ui-ink,#171717)] shadow-sm"
+                  style={{ borderRadius: "min(8px, calc(var(--ui-radius-card, 8px) * 0.9))" }}
                 >
-                  <span className="truncate font-medium text-[var(--ui-ink,#ECECEE)]">
-                    {item.title}
-                  </span>
-                  <span className="shrink-0 font-mono text-[8.5px] tabular-nums text-[var(--ui-muted,#A0A0A8)]">
-                    +{item.diffAdded}
-                  </span>
+                  <KovaPixelEmblem size={14} />
                 </div>
-              ))}
+                {compactMembers[3] ? <MemberAvatarTile member={compactMembers[3]} active={false} compact /> : null}
+              </div>
             </div>
           </div>
 
-          <div
-            className="col-span-5 overflow-hidden border border-[var(--ui-border,#29292E)] bg-[var(--ui-surface,#1D1D20)] p-2.5"
-            style={{
-              borderRadius: "var(--ui-radius-card, 8px)",
-              boxShadow: "var(--ui-shadow-card, none)"
-            }}
-          >
-            <div className="flex items-center justify-between gap-1">
-              <span className="truncate text-[10.5px] font-semibold text-[var(--ui-ink,#ECECEE)]">
-                {guardrailsTitle}
-              </span>
-              <span className="shrink-0 font-mono text-[9px] tabular-nums text-[var(--ui-muted,#A0A0A8)]">
-                {enabledCount}/{rules.length}
-              </span>
+          {/* Mini Cell 3: Orbital Rings + Tilted Card */}
+          <div className="relative flex flex-col justify-between overflow-hidden border-r border-[var(--ui-border,#E5E5E5)] p-2.5">
+            <div className="truncate text-[10px] font-bold text-[var(--ui-ink,#171717)]">
+              {orchestrationTitle}
             </div>
-            <div className="mt-2 grid gap-1.5">
-              {compactRules.map((rule) => (
+            <div className="relative mt-1 flex h-[64px] items-center justify-center">
+              <span className="h-[78px] w-[78px] rounded-full border border-[var(--ui-border,#E5E5E5)]/80" />
+              <span className="absolute h-[52px] w-[52px] rounded-full border border-[var(--ui-border,#E5E5E5)]" />
+              <span className="absolute flex h-8 w-8 items-center justify-center rounded-full border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] text-[var(--ui-ink,#171717)] shadow-sm">
+                <KovaPixelEmblem size={12} />
+              </span>
+              <div
+                className="absolute right-1.5 top-3 flex items-center gap-1 border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] px-2 py-1 text-[7.5px] font-semibold text-[var(--ui-ink,#171717)] shadow-md"
+                style={{
+                  borderRadius: "min(7px, calc(var(--ui-radius-card, 8px) * 0.85))",
+                  transform: "rotate(-12deg)"
+                }}
+              >
+                <CheckCircle2 className="h-2.5 w-2.5 shrink-0 text-[var(--ui-muted,#737373)]" aria-hidden="true" />
+                <span className="truncate max-w-[78px]">{orbitalCards[1].title}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Mini Cell 4: Guardrail Pastel Pills + Tray */}
+          <div className="flex flex-col justify-between overflow-hidden p-2.5">
+            <div className="truncate text-[10px] font-bold text-[var(--ui-ink,#171717)]">
+              {guardrailTitle}
+            </div>
+            <div className="mt-1 flex flex-col items-center gap-1.5">
+              <div className="flex flex-wrap justify-center gap-1">
+                {compactGuardrails.map((g) => {
+                  const st = GUARDRAIL_TONE_STYLE[g.tone];
+                  return (
+                    <span
+                      key={g.id}
+                      className="rounded-md border px-1.5 py-0.5 text-[7.5px] font-medium"
+                      style={{
+                        backgroundColor: st.bg,
+                        borderColor: st.border,
+                        color: st.fg
+                      }}
+                    >
+                      {g.label}
+                    </span>
+                  );
+                })}
+              </div>
+              <div
+                className="w-full border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-elevated,#F4F4F5)] p-1"
+                style={{ borderRadius: "min(9px, calc(var(--ui-radius-card, 8px) * 1.0))" }}
+              >
                 <div
-                  key={rule.id}
-                  className="flex min-w-0 items-center justify-between gap-1 border border-[var(--ui-border,#29292E)] bg-[var(--ui-canvas,#161618)] px-2 py-1 text-[9px]"
-                  style={{ borderRadius: "calc(var(--ui-radius-card, 8px) * 0.55)" }}
+                  className="truncate border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] px-2 py-1 text-[8px] font-semibold text-[var(--ui-ink,#171717)]"
+                  style={{ borderRadius: "min(6px, calc(var(--ui-radius-card, 8px) * 0.75))" }}
                 >
-                  <span className="truncate text-[var(--ui-muted,#A0A0A8)]">{rule.label}</span>
-                  <span
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{
-                      backgroundColor: enabledRules[rule.id]
-                        ? "var(--ui-accent, #5E6AD2)"
-                        : "var(--ui-border, #29292E)"
-                    }}
-                  />
+                  {activeGuardrail?.label ?? guardrailTitle}
                 </div>
-              ))}
+              </div>
             </div>
-          </div>
-
-          <div
-            className="col-span-6 flex min-w-0 items-center justify-between gap-2 overflow-hidden border border-[var(--ui-border,#29292E)] bg-[var(--ui-surface,#1D1D20)] px-2.5 py-2"
-            style={{ borderRadius: "var(--ui-radius-card, 8px)" }}
-          >
-            <span className="truncate text-[9.5px] font-medium text-[var(--ui-ink,#ECECEE)]">
-              {shortcutsTitle}
-            </span>
-            <div className="flex shrink-0 items-center gap-1">
-              {(activeShortcut?.keys ?? ["⌘", "K"]).map((k) => (
-                <kbd
-                  key={k}
-                  className="border border-[var(--ui-border,#29292E)] bg-[var(--ui-canvas,#161618)] px-1.5 py-0.5 font-mono text-[8.5px] text-[var(--ui-ink,#ECECEE)]"
-                  style={{ borderRadius: "calc(var(--ui-radius-card, 8px) * 0.4)" }}
-                >
-                  {k}
-                </kbd>
-              ))}
-            </div>
-          </div>
-
-          <div
-            className="col-span-6 flex min-w-0 items-center justify-between gap-2 overflow-hidden border border-[var(--ui-border,#29292E)] bg-[var(--ui-surface,#1D1D20)] px-2.5 py-2"
-            style={{ borderRadius: "var(--ui-radius-card, 8px)" }}
-          >
-            <span className="truncate text-[9.5px] font-medium text-[var(--ui-ink,#ECECEE)]">
-              {archiveTitle}
-            </span>
-            <span className="shrink-0 font-mono text-[9px] tabular-nums text-[var(--ui-muted,#A0A0A8)]">
-              {archives[0]?.version ?? "v3.8"}
-            </span>
           </div>
         </div>
       </section>
@@ -263,538 +465,525 @@ export function BentoProtocolGrid({
 
   return (
     <section
-      className={`@container w-full min-w-0 bg-[var(--ui-canvas,#161618)] text-[var(--ui-ink,#ECECEE)] antialiased ${className}`}
-      style={{ padding: "var(--ui-pad-stage, 32px)" }}
+      className={`@container w-full min-w-0 bg-[var(--ui-canvas,#FFFFFF)] text-[var(--ui-ink,#171717)] antialiased ${className}`}
+      style={{
+        paddingBlock: "var(--ui-pad-stage, 36px)",
+        paddingInline: "var(--ui-pad-stage, 32px)"
+      }}
     >
-      <div className="mx-auto w-full max-w-[1080px]">
-        {/* Section Header */}
-        <header className="mb-6 flex flex-col gap-2 @md:flex-row @md:items-end @md:justify-between">
-          <div className="min-w-0 max-w-[560px]">
-            {eyebrow ? (
-              <div className="mb-2 inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--ui-muted,#A0A0A8)]">
-                <span
-                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--ui-accent,#5E6AD2)]"
-                  aria-hidden="true"
-                />
-                <span className="truncate">{eyebrow}</span>
-              </div>
-            ) : null}
-            <h2
-              className="text-[22px] font-semibold tracking-[-0.028em] leading-[1.18] text-balance text-[var(--ui-ink,#ECECEE)] @md:text-[28px]"
+      <div className="mx-auto w-full max-w-[1160px] border-y border-[var(--ui-border,#E5E5E5)]">
+        <div className="grid grid-cols-1 @2xl:grid-cols-2">
+          {/* ================================================================
+              CELL 1 (Top-Left): Audit Trail — Double-Bezel Activity Stream
+             ================================================================ */}
+          <article
+            className="flex min-w-0 flex-col overflow-hidden border-b border-[var(--ui-border,#E5E5E5)] @2xl:border-r"
+            style={{ padding: "calc(var(--ui-pad-card, 20px) * 1.45)" }}
+          >
+            <h3
+              className="text-[18px] font-bold leading-[1.45] tracking-[-0.015em] text-[var(--ui-ink,#171717)]"
               style={{ fontFamily: "var(--ui-font-display, inherit)" }}
             >
-              {title}
-            </h2>
-          </div>
-          {subtitle ? (
-            <p className="max-w-[380px] text-[13.5px] leading-[1.55] text-[var(--ui-muted,#A0A0A8)]">
-              {subtitle}
+              {auditTitle}
+            </h3>
+            <p className="mt-1.5 max-w-[380px] text-[14px] leading-[1.6] text-[var(--ui-muted,#737373)]">
+              {auditDescription}
             </p>
-          ) : null}
-        </header>
 
-        {/* Asymmetric 5-Tile Bento Grid (12-col at @md+, single column on mobile) */}
-        <div
-          className="grid grid-cols-1 @md:grid-cols-12"
-          style={{ gap: "var(--ui-gap, 16px)" }}
-        >
-          {/* Tile 1 (Large 7-col): Interactive Review Queue */}
-          <article
-            className="flex min-w-0 flex-col gap-4 overflow-hidden border border-[var(--ui-border,#29292E)] bg-[var(--ui-surface,#1D1D20)] @md:col-span-7"
-            style={{
-              padding: "var(--ui-pad-card, 20px)",
-              borderRadius: "var(--ui-radius-card, 8px)",
-              boxShadow: "var(--ui-shadow-card, none)"
-            }}
-          >
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center justify-between gap-2.5">
-                <div className="flex min-w-0 items-center gap-2">
-                  <GitPullRequest
-                    className="h-4 w-4 shrink-0 text-[var(--ui-accent,#5E6AD2)]"
-                    aria-hidden="true"
-                  />
-                  <h3
-                    className="truncate text-[15px] font-semibold tracking-[-0.015em] text-[var(--ui-ink,#ECECEE)]"
-                    style={{ fontFamily: "var(--ui-font-display, inherit)" }}
-                  >
-                    {queueTitle}
-                  </h3>
-                </div>
-
-                {/* Interactive Stage Switcher */}
+            {/* Double-Bezel Activity Visual Stage with Right & Bottom Dissolve */}
+            <div className="relative mt-7 h-[296px] w-full overflow-hidden @md:h-[312px]">
+              <div
+                className="w-[118%] border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-elevated,#F4F4F5)] p-2.5"
+                style={{
+                  borderRadius: outerBezelRadius,
+                  boxShadow: "var(--ui-highlight, none)"
+                }}
+              >
                 <div
-                  role="tablist"
-                  aria-label={queueTitle}
-                  className="inline-flex shrink-0 flex-wrap items-center gap-1 border border-[var(--ui-border,#29292E)] bg-[var(--ui-canvas,#161618)] p-0.5"
-                  style={{ borderRadius: "var(--ui-radius-ctrl, 6px)" }}
+                  className="overflow-hidden border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)]"
+                  style={{
+                    borderRadius: innerCardRadius,
+                    boxShadow: "var(--ui-shadow-card, 0 2px 8px rgba(0, 0, 0, 0.04))"
+                  }}
                 >
-                  {stages.map((stage) => {
-                    const selected = stage.id === activeStage?.id;
-                    return (
-                      <button
-                        key={stage.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={selected}
-                        onClick={() => {
-                          setActiveStageId(stage.id);
-                          setSelectedReviewId(stage.items[0]?.id ?? "");
-                        }}
-                        className="cursor-pointer px-2.5 py-1 text-[11.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-accent,#5E6AD2)]"
-                        style={{
-                          borderRadius: "var(--ui-radius-badge, 4px)",
-                          backgroundColor: selected
-                            ? "var(--ui-accent, #5E6AD2)"
-                            : "transparent",
-                          color: selected
-                            ? "var(--ui-accent-fg, #FFFFFF)"
-                            : "var(--ui-muted, #A0A0A8)"
-                        }}
-                      >
-                        {stage.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+                  {/* Activity Card Header */}
+                  <div className="flex items-center gap-2 border-b border-[var(--ui-border,#E5E5E5)]/80 px-4 py-3 text-[13px] font-semibold text-[var(--ui-ink,#171717)]">
+                    <LayoutGrid
+                      className="h-3.5 w-3.5 shrink-0 text-[var(--ui-ink,#171717)] opacity-80"
+                      aria-hidden="true"
+                    />
+                    <span>{auditPanelTitle}</span>
+                  </div>
 
-              <p className="mt-1.5 text-[13px] leading-[1.5] text-[var(--ui-muted,#A0A0A8)]">
-                {queueDescription}
-              </p>
-            </div>
-
-            {/* Embedded Product Queue List + Selected Detail Strip */}
-            <div
-              className="flex flex-1 flex-col justify-between overflow-hidden border border-[var(--ui-border,#29292E)] bg-[var(--ui-canvas,#161618)]"
-              style={{
-                borderRadius: "calc(var(--ui-radius-card, 8px) * 0.65)",
-                boxShadow: "var(--ui-highlight, none)"
-              }}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--ui-border,#29292E)] bg-[var(--ui-surface,#1D1D20)] px-3.5 py-2 text-[11px] text-[var(--ui-muted,#A0A0A8)]">
-                  <span className="font-medium text-[var(--ui-ink,#ECECEE)]">
-                    {activeStage?.label ?? ""} · {(activeStage?.items ?? []).length}
-                  </span>
-                  <span className="font-mono tabular-nums">
-                    <span className="text-emerald-500">
-                      +
-                      {(activeStage?.items ?? []).reduce(
-                        (sum, it) => sum + it.diffAdded,
-                        0
-                      )}
-                    </span>{" "}
-                    <span className="text-rose-500">
-                      -
-                      {(activeStage?.items ?? []).reduce(
-                        (sum, it) => sum + it.diffRemoved,
-                        0
-                      )}
-                    </span>
-                  </span>
-                </div>
-
-                <div className="divide-y divide-[var(--ui-border,#29292E)]">
-                  {(activeStage?.items ?? []).map((item) => {
-                    const isSelected = item.id === activeReview?.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setSelectedReviewId(item.id)}
-                        className="flex w-full min-w-0 cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ui-accent,#5E6AD2)]"
-                        style={{
-                          backgroundColor: isSelected
-                            ? "var(--ui-elevated, #26262A)"
-                            : "transparent"
-                        }}
-                      >
-                        <div className="flex min-w-0 items-center gap-2.5">
+                  {/* 5 Crisp Semantic Audit Rows */}
+                  <div className="divide-y divide-[var(--ui-border,#E5E5E5)]/60">
+                    {auditEntries.map((entry) => {
+                      const iconColors = ACTIVITY_ICON_STYLE[entry.iconTone];
+                      const isSelected = entry.id === selectedAuditId;
+                      return (
+                        <button
+                          key={entry.id}
+                          type="button"
+                          onClick={() => setSelectedAuditId(entry.id)}
+                          className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[var(--ui-elevated,#F4F4F5)]/60 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ui-accent,#171717)]"
+                          style={{
+                            backgroundColor: isSelected
+                              ? "var(--ui-elevated, #F4F4F5)"
+                              : "transparent"
+                          }}
+                        >
                           <span
-                            className="flex h-6 w-6 shrink-0 items-center justify-center border border-[var(--ui-border,#29292E)] bg-[var(--ui-surface,#1D1D20)] text-[10px] font-semibold text-[var(--ui-ink,#ECECEE)]"
+                            className="flex h-7 w-7 shrink-0 items-center justify-center shadow-[0_1px_2px_rgba(0,0,0,0.12)]"
                             style={{
-                              borderRadius: "calc(var(--ui-radius-card, 8px) * 0.45)"
+                              borderRadius: "min(8px, calc(var(--ui-radius-card, 8px) * 0.9))",
+                              backgroundColor: iconColors.bg,
+                              color: iconColors.fg
                             }}
                           >
-                            {item.ownerInitials}
+                            <ActivityGlyph tone={entry.iconTone} />
                           </span>
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-2">
-                              <span className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--ui-muted,#A0A0A8)]">
-                                {item.code}
-                              </span>
-                              <span className="truncate text-[13px] font-medium text-[var(--ui-ink,#ECECEE)]">
-                                {item.title}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
 
-                        <div className="flex shrink-0 items-center gap-2.5">
-                          <span className="hidden font-mono text-[11px] tabular-nums @sm:inline">
-                            <span className="text-emerald-500">+{item.diffAdded}</span>{" "}
-                            <span className="text-rose-500">-{item.diffRemoved}</span>
+                          <span className="w-[82px] shrink-0 text-[12px] font-medium leading-[1.25] text-[var(--ui-ink,#171717)]">
+                            {entry.label}
                           </span>
-                          <span
-                            className="border border-[var(--ui-border,#29292E)] bg-[var(--ui-surface,#1D1D20)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--ui-muted,#A0A0A8)]"
-                            style={{ borderRadius: "var(--ui-radius-badge, 4px)" }}
-                          >
-                            {item.statusLabel}
+
+                          {entry.statusKind === "duration" ? (
+                            <span
+                              className="inline-flex shrink-0 items-center gap-1 border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-canvas,#FFFFFF)] px-2 py-0.5 font-mono text-[10.5px] font-medium tabular-nums text-[var(--ui-muted,#737373)]"
+                              style={{ borderRadius: "var(--ui-radius-badge, 6px)" }}
+                            >
+                              <Clock3 className="h-2.5 w-2.5 shrink-0 opacity-75" aria-hidden="true" />
+                              <span>{entry.statusText}</span>
+                            </span>
+                          ) : entry.statusKind === "failed" ? (
+                            <span
+                              className="inline-flex shrink-0 items-center border border-rose-500/30 bg-rose-500/14 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[0.02em] text-rose-500"
+                              style={{ borderRadius: "var(--ui-radius-badge, 6px)" }}
+                            >
+                              {entry.statusText}
+                            </span>
+                          ) : entry.statusKind === "processing" ? (
+                            <span
+                              className="inline-flex shrink-0 items-center border border-amber-500/35 bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[0.02em] text-amber-500"
+                              style={{ borderRadius: "var(--ui-radius-badge, 6px)" }}
+                            >
+                              {entry.statusText}
+                            </span>
+                          ) : (
+                            <span
+                              className="inline-flex shrink-0 items-center border border-emerald-500/30 bg-emerald-500/14 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[0.02em] text-emerald-500"
+                              style={{ borderRadius: "var(--ui-radius-badge, 6px)" }}
+                            >
+                              {entry.statusText}
+                            </span>
+                          )}
+
+                          <span className="truncate text-[12px] text-[var(--ui-muted,#737373)]">
+                            {entry.summary}
                           </span>
-                        </div>
-                      </button>
-                    );
-                  })}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 
-              {activeReview ? (
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ui-border,#29292E)] bg-[var(--ui-surface,#1D1D20)] px-3.5 py-2.5 text-[12px]">
-                  <span className="min-w-0 flex-1 leading-[1.45] text-[var(--ui-muted,#A0A0A8)]">
-                    <strong className="font-medium text-[var(--ui-ink,#ECECEE)]">
-                      {activeReview.owner}
-                    </strong>{" "}
-                    · {activeReview.note}
+              {/* Seamless Right & Bottom Canvas Dissolve Veils */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-24"
+                style={{
+                  background:
+                    "linear-gradient(to left, var(--ui-canvas, #FFFFFF) 12%, transparent 100%)"
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-20"
+                style={{
+                  background:
+                    "linear-gradient(to top, var(--ui-canvas, #FFFFFF) 18%, transparent 100%)"
+                }}
+              />
+            </div>
+          </article>
+
+          {/* ================================================================
+              CELL 2 (Top-Right): Role-Based Access — 4-5-4 Striped Avatar Grid
+             ================================================================ */}
+          <article
+            className="flex min-w-0 flex-col overflow-hidden border-b border-[var(--ui-border,#E5E5E5)]"
+            style={{ padding: "calc(var(--ui-pad-card, 20px) * 1.45)" }}
+          >
+            <h3
+              className="text-[18px] font-bold leading-[1.45] tracking-[-0.015em] text-[var(--ui-ink,#171717)]"
+              style={{ fontFamily: "var(--ui-font-display, inherit)" }}
+            >
+              {accessTitle}
+            </h3>
+            <p className="mt-1.5 max-w-[380px] text-[14px] leading-[1.6] text-[var(--ui-muted,#737373)]">
+              {accessDescription}
+            </p>
+
+            {/* 4-5-4 Staggered Square Tile Matrix with 45-deg Hatched Empties */}
+            <div className="@container relative mt-7 flex h-[296px] w-full flex-col items-center justify-center overflow-hidden @md:h-[312px]">
+              <div className="flex flex-col items-center gap-2 @[395px]:gap-2.5 @[465px]:gap-3">
+                {/* Row 1: 4 tiles [empty, member 0, member 1, empty] */}
+                <div className="flex items-center gap-2 @[395px]:gap-2.5 @[465px]:gap-3">
+                  <StripedEmptyTile />
+                  {accessMembers[0] ? (
+                    <MemberAvatarTile
+                      member={accessMembers[0]}
+                      active={activeMemberIdx === 0}
+                      onFocusMember={() => setActiveMemberIdx(0)}
+                    />
+                  ) : null}
+                  {accessMembers[1] ? (
+                    <MemberAvatarTile
+                      member={accessMembers[1]}
+                      active={activeMemberIdx === 1}
+                      onFocusMember={() => setActiveMemberIdx(1)}
+                    />
+                  ) : null}
+                  <StripedEmptyTile />
+                </div>
+
+                {/* Row 2: 5 tiles [empty, member 2, CENTER KOVA TILE, member 3, empty] */}
+                <div className="flex items-center gap-2 @[395px]:gap-2.5 @[465px]:gap-3">
+                  <StripedEmptyTile />
+                  {accessMembers[2] ? (
+                    <MemberAvatarTile
+                      member={accessMembers[2]}
+                      active={activeMemberIdx === 2}
+                      onFocusMember={() => setActiveMemberIdx(2)}
+                    />
+                  ) : null}
+
+                  <div
+                    className="flex h-[48px] w-[48px] shrink-0 items-center justify-center border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] text-[var(--ui-ink,#171717)] @[330px]:h-[56px] @[330px]:w-[56px] @[395px]:h-[66px] @[395px]:w-[66px] @[465px]:h-[76px] @[465px]:w-[76px]"
+                    style={{
+                      borderRadius: "min(16px, calc(var(--ui-radius-card, 8px) * 1.5))",
+                      boxShadow:
+                        "0 12px 30px -10px rgba(0, 0, 0, 0.14), var(--ui-highlight, inset 0 1px 0 rgba(255,255,255,0.9))"
+                    }}
+                  >
+                    <KovaPixelEmblem size={26} />
+                  </div>
+
+                  {accessMembers[3] ? (
+                    <MemberAvatarTile
+                      member={accessMembers[3]}
+                      active={activeMemberIdx === 3}
+                      onFocusMember={() => setActiveMemberIdx(3)}
+                    />
+                  ) : null}
+                  <StripedEmptyTile />
+                </div>
+
+                {/* Row 3: 4 tiles [empty, member 4, member 5, empty] */}
+                <div className="flex items-center gap-2 @[395px]:gap-2.5 @[465px]:gap-3">
+                  <StripedEmptyTile />
+                  {accessMembers[4] ? (
+                    <MemberAvatarTile
+                      member={accessMembers[4]}
+                      active={activeMemberIdx === 4}
+                      onFocusMember={() => setActiveMemberIdx(4)}
+                    />
+                  ) : null}
+                  {accessMembers[5] ? (
+                    <MemberAvatarTile
+                      member={accessMembers[5]}
+                      active={activeMemberIdx === 5}
+                      onFocusMember={() => setActiveMemberIdx(5)}
+                    />
+                  ) : null}
+                  <StripedEmptyTile />
+                </div>
+              </div>
+
+              {/* Subtle Active Member Role Pill */}
+              {activeMember ? (
+                <div
+                  aria-live="polite"
+                  className="mt-4 inline-flex items-center gap-2 border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] px-3 py-1 text-[11.5px] text-[var(--ui-muted,#737373)] shadow-[0_2px_10px_-4px_rgba(0,0,0,0.08)]"
+                  style={{ borderRadius: "var(--ui-radius-badge, 999px)" }}
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                  <span className="font-semibold text-[var(--ui-ink,#171717)]">
+                    {activeMember.name}
                   </span>
-                  <span className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--ui-accent,#5E6AD2)]">
-                    {activeReview.code}
-                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>{activeMember.role}</span>
                 </div>
               ) : null}
             </div>
           </article>
 
-          {/* Tile 2 (Medium 5-col): Interactive Guardrail Rule Toggles */}
+          {/* ================================================================
+              CELL 3 (Bottom-Left): Multi-Workflow Orchestration — Concentric Orbit + Tilted Cards
+             ================================================================ */}
           <article
-            className="flex min-w-0 flex-col justify-between overflow-hidden border border-[var(--ui-border,#29292E)] bg-[var(--ui-surface,#1D1D20)] @md:col-span-5"
-            style={{
-              padding: "var(--ui-pad-card, 20px)",
-              borderRadius: "var(--ui-radius-card, 8px)",
-              boxShadow: "var(--ui-shadow-card, none)"
-            }}
+            className="group/orbit flex min-w-0 flex-col overflow-hidden border-b border-[var(--ui-border,#E5E5E5)] @2xl:border-b-0 @2xl:border-r"
+            style={{ padding: "calc(var(--ui-pad-card, 20px) * 1.45)" }}
           >
-            <div>
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck
-                      className="h-4 w-4 shrink-0 text-[var(--ui-accent,#5E6AD2)]"
-                      aria-hidden="true"
-                    />
-                    <h3
-                      className="truncate text-[15px] font-semibold tracking-[-0.015em] text-[var(--ui-ink,#ECECEE)]"
-                      style={{ fontFamily: "var(--ui-font-display, inherit)" }}
-                    >
-                      {guardrailsTitle}
-                    </h3>
-                  </div>
-                  <p className="mt-1.5 text-[13px] leading-[1.5] text-[var(--ui-muted,#A0A0A8)]">
-                    {guardrailsDescription}
-                  </p>
-                </div>
+            <h3
+              className="text-[18px] font-bold leading-[1.45] tracking-[-0.015em] text-[var(--ui-ink,#171717)]"
+              style={{ fontFamily: "var(--ui-font-display, inherit)" }}
+            >
+              {orchestrationTitle}
+            </h3>
+            <p className="mt-1.5 max-w-[380px] text-[14px] leading-[1.6] text-[var(--ui-muted,#737373)]">
+              {orchestrationDescription}
+            </p>
 
-                <span
-                  className="shrink-0 border border-[var(--ui-border,#29292E)] bg-[var(--ui-canvas,#161618)] px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[var(--ui-ink,#ECECEE)]"
-                  style={{ borderRadius: "var(--ui-radius-badge, 4px)" }}
-                >
-                  {enabledCount}/{rules.length}
+            {/* Concentric Orbital Rings + Floating Badges + Dual 3D Tilted Workflow Cards */}
+            <div className="relative mt-7 flex h-[296px] w-full items-center justify-center overflow-hidden @md:h-[312px]">
+              {/* Radial Masked Concentric Rings */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center"
+                style={{
+                  WebkitMaskImage:
+                    "radial-gradient(circle at 46% 52%, black 38%, transparent 76%)",
+                  maskImage:
+                    "radial-gradient(circle at 46% 52%, black 38%, transparent 76%)"
+                }}
+              >
+                <div className="relative -translate-x-4 flex items-center justify-center">
+                  <div className="h-[360px] w-[360px] rounded-full border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-elevated,#F4F4F5)]/25" />
+                  <div className="absolute h-[284px] w-[284px] rounded-full border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-elevated,#F4F4F5)]/35" />
+                  <div className="absolute h-[212px] w-[212px] rounded-full border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-elevated,#F4F4F5)]/45" />
+                  <div className="absolute h-[144px] w-[144px] rounded-full border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-elevated,#F4F4F5)]/55" />
+                </div>
+              </div>
+
+              {/* Center Floating Disc */}
+              <div
+                className="relative -translate-x-5 flex h-[112px] w-[112px] items-center justify-center rounded-full border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] text-[var(--ui-ink,#171717)]"
+                style={{
+                  boxShadow:
+                    "0 16px 38px -12px rgba(0, 0, 0, 0.14), var(--ui-highlight, inset 0 1px 0 rgba(255,255,255,0.9))"
+                }}
+              >
+                <span className="opacity-70">
+                  <KovaPixelEmblem size={30} />
                 </span>
               </div>
 
-              <div className="mt-4 grid gap-2">
-                {rules.map((rule) => {
-                  const isOn = Boolean(enabledRules[rule.id]);
+              {/* Floating Tilted Tool Badges on Orbit */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[34px] left-[22%] flex h-11 w-11 items-center justify-center border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] text-emerald-600 transition-transform duration-300 group-hover/orbit:-translate-y-1 motion-reduce:transition-none"
+                style={{
+                  borderRadius: "min(12px, calc(var(--ui-radius-card, 8px) * 1.2))",
+                  transform: "rotate(-12deg)",
+                  boxShadow: "0 10px 24px -8px rgba(0, 0, 0, 0.14)"
+                }}
+              >
+                <FileSpreadsheet className="h-5 w-5" />
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[24%] top-[44px] flex h-9 w-9 items-center justify-center border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] text-blue-600 transition-transform duration-300 group-hover/orbit:translate-y-1 motion-reduce:transition-none"
+                style={{
+                  borderRadius: "min(10px, calc(var(--ui-radius-card, 8px) * 1.1))",
+                  transform: "rotate(9deg)",
+                  boxShadow: "0 8px 20px -8px rgba(0, 0, 0, 0.12)"
+                }}
+              >
+                <GitBranch className="h-4 w-4" />
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute right-[20%] top-[42px] flex h-9 w-9 items-center justify-center border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] text-amber-600 transition-transform duration-300 group-hover/orbit:-translate-y-1 motion-reduce:transition-none"
+                style={{
+                  borderRadius: "min(10px, calc(var(--ui-radius-card, 8px) * 1.1))",
+                  transform: "rotate(-8deg)",
+                  boxShadow: "0 8px 20px -8px rgba(0, 0, 0, 0.12)"
+                }}
+              >
+                <Workflow className="h-4 w-4" />
+              </div>
+
+              {/* Dual Overlapping 3D-Tilted Floating Workflow Cards */}
+              <div
+                className="pointer-events-none absolute left-[43%] top-[34%] w-[184px] border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] px-4 py-3.5 transition-transform duration-300 group-hover/orbit:-translate-y-1 motion-reduce:transition-none @sm:w-[216px]"
+                style={{
+                  borderRadius: innerCardRadius,
+                  transform: "perspective(900px) rotateZ(-17deg) rotateY(-10deg) rotateX(8deg)",
+                  boxShadow:
+                    "0 18px 36px -14px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.04)"
+                }}
+              >
+                <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[var(--ui-ink,#171717)]">
+                  <CheckCircle2
+                    className="h-3.5 w-3.5 shrink-0 text-[var(--ui-muted,#737373)]"
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{orbitalCards[0].title}</span>
+                </div>
+                <p className="mt-1 truncate text-[11px] text-[var(--ui-muted,#737373)]">
+                  {orbitalCards[0].subtitle}
+                </p>
+              </div>
+
+              <div
+                className="pointer-events-none absolute left-[46%] top-[51%] w-[188px] border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] px-4 py-3.5 transition-transform duration-300 group-hover/orbit:-translate-y-2 group-hover/orbit:translate-x-1 motion-reduce:transition-none @sm:w-[222px]"
+                style={{
+                  borderRadius: innerCardRadius,
+                  transform: "perspective(900px) rotateZ(-17deg) rotateY(-10deg) rotateX(8deg)",
+                  boxShadow:
+                    "0 24px 48px -12px rgba(0, 0, 0, 0.22), 0 4px 10px -2px rgba(0, 0, 0, 0.06)"
+                }}
+              >
+                <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--ui-ink,#171717)]">
+                  <CheckCircle2
+                    className="h-3.5 w-3.5 shrink-0 text-[var(--ui-ink,#171717)]"
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{orbitalCards[1].title}</span>
+                </div>
+                <p className="mt-1 truncate text-[11px] text-[var(--ui-muted,#737373)]">
+                  {orbitalCards[1].subtitle}
+                </p>
+              </div>
+            </div>
+          </article>
+
+          {/* ================================================================
+              CELL 4 (Bottom-Right): Guardrail Engine — Pastel Pills + Double-Bezel Card
+             ================================================================ */}
+          <article
+            className="flex min-w-0 flex-col overflow-hidden"
+            style={{ padding: "calc(var(--ui-pad-card, 20px) * 1.45)" }}
+            onMouseEnter={() => setGuardrailPaused(true)}
+            onMouseLeave={() => setGuardrailPaused(false)}
+          >
+            <h3
+              className="text-[18px] font-bold leading-[1.45] tracking-[-0.015em] text-[var(--ui-ink,#171717)]"
+              style={{ fontFamily: "var(--ui-font-display, inherit)" }}
+            >
+              {guardrailTitle}
+            </h3>
+            <p className="mt-1.5 max-w-[380px] text-[14px] leading-[1.6] text-[var(--ui-muted,#737373)]">
+              {guardrailDescription}
+            </p>
+
+            {/* Interactive Pastel Guardrail Pills + Double-Bezel Rule Card */}
+            <div className="relative mt-6 flex h-[296px] w-full flex-col items-center overflow-hidden @md:h-[312px]">
+              {/* 5 Pastel Micro-Icon Pills */}
+              <div
+                role="tablist"
+                aria-label={guardrailTitle}
+                className="flex max-w-[410px] flex-wrap items-center justify-center gap-2"
+              >
+                {guardrails.map((preset, idx) => {
+                  const selected = idx === activeGuardrailIdx % Math.max(1, guardrails.length);
+                  const st = GUARDRAIL_TONE_STYLE[preset.tone];
                   return (
                     <button
-                      key={rule.id}
+                      key={preset.id}
                       type="button"
-                      role="switch"
-                      aria-checked={isOn}
-                      onClick={() => handleToggleRule(rule.id)}
-                      className="flex w-full min-w-0 cursor-pointer items-center justify-between gap-3 border border-[var(--ui-border,#29292E)] bg-[var(--ui-canvas,#161618)] px-3 py-2 text-left transition-colors hover:bg-[var(--ui-elevated,#26262A)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-accent,#5E6AD2)]"
-                      style={{ borderRadius: "calc(var(--ui-radius-card, 8px) * 0.6)" }}
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => {
+                        setActiveGuardrailIdx(idx);
+                        onGuardrailChange?.(preset.id);
+                      }}
+                      className="inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-[11.5px] font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-accent,#171717)] motion-reduce:transition-none"
+                      style={{
+                        borderRadius: "var(--ui-radius-badge, 8px)",
+                        backgroundColor: st.bg,
+                        borderColor: selected ? st.fg : st.border,
+                        color: st.fg,
+                        opacity: selected ? 1 : 0.72,
+                        boxShadow: selected
+                          ? "0 4px 12px -4px rgba(0, 0, 0, 0.14)"
+                          : "none"
+                      }}
                     >
-                      <div className="min-w-0">
-                        <div className="truncate text-[12.5px] font-medium text-[var(--ui-ink,#ECECEE)]">
-                          {rule.label}
-                        </div>
-                        <div className="truncate text-[11px] text-[var(--ui-muted,#A0A0A8)]">
-                          {rule.detail}
-                        </div>
-                      </div>
-
-                      <span
-                        aria-hidden="true"
-                        className="relative inline-flex h-5 w-9 shrink-0 items-center p-0.5 transition-colors"
-                        style={{
-                          borderRadius: "9999px",
-                          backgroundColor: isOn
-                            ? "var(--ui-accent, #5E6AD2)"
-                            : "var(--ui-border, #29292E)"
-                        }}
-                      >
-                        <span
-                          className="block h-4 w-4 rounded-full transition-transform motion-reduce:transition-none"
-                          style={{
-                            backgroundColor: isOn
-                              ? "var(--ui-accent-fg, #FFFFFF)"
-                              : "var(--ui-surface, #1D1D20)",
-                            transform: isOn ? "translateX(16px)" : "translateX(0px)"
-                          }}
-                        />
-                      </span>
+                      <GuardrailGlyph tone={preset.tone} />
+                      <span>{preset.label}</span>
                     </button>
                   );
                 })}
               </div>
-            </div>
 
-            {/* Live Active Coverage Bar */}
-            <div className="mt-4 pt-3 border-t border-[var(--ui-border,#29292E)]">
-              <div className="flex items-center justify-between text-[11.5px]">
-                <span className="text-[var(--ui-muted,#A0A0A8)]">{guardrailsPassLabel}</span>
-                <span className="font-mono font-semibold tabular-nums text-[var(--ui-ink,#ECECEE)]">
-                  {enabledRatio}%
-                </span>
-              </div>
-              <div
-                className="mt-1.5 h-1.5 w-full overflow-hidden bg-[var(--ui-canvas,#161618)]"
-                style={{ borderRadius: "9999px" }}
-              >
+              {/* Double-Bezel Active Guardrail Preview Card */}
+              {activeGuardrail ? (
                 <div
-                  className="h-full bg-[var(--ui-accent,#5E6AD2)] transition-all duration-200 motion-reduce:transition-none"
-                  style={{ width: `${enabledRatio}%`, borderRadius: "9999px" }}
-                />
-              </div>
-            </div>
-          </article>
-
-          {/* Tile 3 (4-col): Interactive Keyboard Workflow */}
-          <article
-            className="flex min-w-0 flex-col justify-between overflow-hidden border border-[var(--ui-border,#29292E)] bg-[var(--ui-surface,#1D1D20)] @md:col-span-4"
-            style={{
-              padding: "var(--ui-pad-card, 20px)",
-              borderRadius: "var(--ui-radius-card, 8px)",
-              boxShadow: "var(--ui-shadow-card, none)"
-            }}
-          >
-            <div>
-              <div className="flex items-center gap-2">
-                <Command
-                  className="h-4 w-4 shrink-0 text-[var(--ui-accent,#5E6AD2)]"
-                  aria-hidden="true"
-                />
-                <h3
-                  className="truncate text-[14.5px] font-semibold tracking-[-0.015em] text-[var(--ui-ink,#ECECEE)]"
-                  style={{ fontFamily: "var(--ui-font-display, inherit)" }}
+                  className="mt-4 w-full max-w-[336px] border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-elevated,#F4F4F5)] p-2.5"
+                  style={{
+                    borderRadius: outerBezelRadius,
+                    boxShadow: "var(--ui-highlight, none)"
+                  }}
                 >
-                  {shortcutsTitle}
-                </h3>
-              </div>
-              <p className="mt-1 text-[12.5px] leading-[1.5] text-[var(--ui-muted,#A0A0A8)]">
-                {shortcutsDescription}
-              </p>
-
-              <div className="mt-4 grid gap-2">
-                {shortcuts.map((sc) => {
-                  const selected = sc.id === activeShortcut?.id;
-                  return (
-                    <button
-                      key={sc.id}
-                      type="button"
-                      onClick={() => setActiveShortcutId(sc.id)}
-                      className="flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-accent,#5E6AD2)]"
-                      style={{
-                        borderRadius: "calc(var(--ui-radius-card, 8px) * 0.6)",
-                        borderColor: selected
-                          ? "var(--ui-accent, #5E6AD2)"
-                          : "var(--ui-border, #29292E)",
-                        backgroundColor: selected
-                          ? "var(--ui-elevated, #26262A)"
-                          : "var(--ui-canvas, #161618)"
-                      }}
-                    >
-                      <span className="truncate text-[12.5px] font-medium text-[var(--ui-ink,#ECECEE)]">
-                        {sc.label}
-                      </span>
-                      <span className="flex shrink-0 items-center gap-1">
-                        {sc.keys.map((keyCap) => (
-                          <kbd
-                            key={`${sc.id}-${keyCap}`}
-                            className="inline-flex min-w-[22px] items-center justify-center border border-[var(--ui-border,#29292E)] bg-[var(--ui-surface,#1D1D20)] px-1.5 py-0.5 font-mono text-[10.5px] font-medium text-[var(--ui-ink,#ECECEE)]"
-                            style={{
-                              borderRadius: "calc(var(--ui-radius-card, 8px) * 0.4)",
-                              boxShadow: "var(--ui-highlight, none)"
-                            }}
-                          >
-                            {keyCap}
-                          </kbd>
-                        ))}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {activeShortcut ? (
-              <div className="mt-3.5 border-t border-[var(--ui-border,#29292E)] pt-2.5 text-[11.5px] text-[var(--ui-muted,#A0A0A8)]">
-                {activeShortcut.description}
-              </div>
-            ) : null}
-          </article>
-
-          {/* Tile 4 (4-col): Visual Token & Spec Diff */}
-          <article
-            className="flex min-w-0 flex-col justify-between overflow-hidden border border-[var(--ui-border,#29292E)] bg-[var(--ui-surface,#1D1D20)] @md:col-span-4"
-            style={{
-              padding: "var(--ui-pad-card, 20px)",
-              borderRadius: "var(--ui-radius-card, 8px)",
-              boxShadow: "var(--ui-shadow-card, none)"
-            }}
-          >
-            <div>
-              <div className="flex items-center gap-2">
-                <SlidersHorizontal
-                  className="h-4 w-4 shrink-0 text-[var(--ui-accent,#5E6AD2)]"
-                  aria-hidden="true"
-                />
-                <h3
-                  className="truncate text-[14.5px] font-semibold tracking-[-0.015em] text-[var(--ui-ink,#ECECEE)]"
-                  style={{ fontFamily: "var(--ui-font-display, inherit)" }}
-                >
-                  {diffTitle}
-                </h3>
-              </div>
-              <p className="mt-1 text-[12.5px] leading-[1.5] text-[var(--ui-muted,#A0A0A8)]">
-                {diffDescription}
-              </p>
-
-              <div
-                className="mt-4 overflow-hidden border border-[var(--ui-border,#29292E)] bg-[var(--ui-canvas,#161618)] font-mono text-[11px]"
-                style={{ borderRadius: "calc(var(--ui-radius-card, 8px) * 0.65)" }}
-              >
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--ui-border,#29292E)] bg-[var(--ui-elevated,#26262A)] px-3 py-1.5 text-[10.5px]">
-                  <span className="flex min-w-0 items-center gap-1.5 text-[var(--ui-ink,#ECECEE)]">
-                    <GitBranch className="h-3 w-3 shrink-0 opacity-75" aria-hidden="true" />
-                    <span className="truncate">{diffBranch}</span>
-                  </span>
-                  <span className="shrink-0 tabular-nums text-[var(--ui-muted,#A0A0A8)]">
-                    {diffSummary}
-                  </span>
-                </div>
-                <div className="divide-y divide-[var(--ui-border,#29292E)]/50">
-                  {diffLines.map((line) => (
-                    <div
-                      key={line.id}
-                      className="flex min-w-0 items-center gap-2 px-3 py-1.5"
-                      style={{
-                        backgroundColor:
-                          line.kind === "add"
-                            ? "rgba(16, 185, 129, 0.10)"
-                            : line.kind === "remove"
-                              ? "rgba(244, 63, 94, 0.10)"
-                              : "transparent"
-                      }}
-                    >
-                      <span
-                        className="w-3 shrink-0 font-semibold select-none"
-                        style={{
-                          color:
-                            line.kind === "add"
-                              ? "#10B981"
-                              : line.kind === "remove"
-                                ? "#F43F5E"
-                                : "var(--ui-muted, #A0A0A8)"
-                        }}
-                      >
-                        {line.kind === "add" ? "+" : line.kind === "remove" ? "-" : " "}
-                      </span>
-                      <span className="truncate text-[var(--ui-ink,#ECECEE)]">
-                        {line.content}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </article>
-
-          {/* Tile 5 (4-col): Automated Release Archive */}
-          <article
-            className="flex min-w-0 flex-col justify-between overflow-hidden border border-[var(--ui-border,#29292E)] bg-[var(--ui-surface,#1D1D20)] @md:col-span-4"
-            style={{
-              padding: "var(--ui-pad-card, 20px)",
-              borderRadius: "var(--ui-radius-card, 8px)",
-              boxShadow: "var(--ui-shadow-card, none)"
-            }}
-          >
-            <div>
-              <div className="flex items-center gap-2">
-                <Archive
-                  className="h-4 w-4 shrink-0 text-[var(--ui-accent,#5E6AD2)]"
-                  aria-hidden="true"
-                />
-                <h3
-                  className="truncate text-[14.5px] font-semibold tracking-[-0.015em] text-[var(--ui-ink,#ECECEE)]"
-                  style={{ fontFamily: "var(--ui-font-display, inherit)" }}
-                >
-                  {archiveTitle}
-                </h3>
-              </div>
-              <p className="mt-1 text-[12.5px] leading-[1.5] text-[var(--ui-muted,#A0A0A8)]">
-                {archiveDescription}
-              </p>
-
-              <div className="mt-4 grid gap-2">
-                {archives.map((entry, idx) => (
                   <div
-                    key={entry.id}
-                    className="flex min-w-0 items-center justify-between gap-2.5 border border-[var(--ui-border,#29292E)] px-3 py-2"
+                    className="border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] p-4"
                     style={{
-                      borderRadius: "calc(var(--ui-radius-card, 8px) * 0.6)",
-                      backgroundColor:
-                        idx === 0
-                          ? "var(--ui-elevated, #26262A)"
-                          : "var(--ui-canvas, #161618)"
+                      borderRadius: innerCardRadius,
+                      boxShadow: "var(--ui-shadow-card, 0 2px 10px rgba(0, 0, 0, 0.04))"
                     }}
                   >
-                    <div className="flex min-w-0 items-center gap-2">
+                    <div className="flex items-center gap-2.5">
                       <span
-                        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full"
                         style={{
-                          backgroundColor:
-                            idx === 0
-                              ? "var(--ui-accent, #5E6AD2)"
-                              : "var(--ui-surface, #1D1D20)",
-                          color:
-                            idx === 0
-                              ? "var(--ui-accent-fg, #FFFFFF)"
-                              : "var(--ui-muted, #A0A0A8)"
+                          backgroundColor: GUARDRAIL_TONE_STYLE[activeGuardrail.tone].badgeBg,
+                          color: GUARDRAIL_TONE_STYLE[activeGuardrail.tone].fg
                         }}
                       >
-                        <Check className="h-3 w-3" aria-hidden="true" />
+                        <GuardrailGlyph tone={activeGuardrail.tone} />
                       </span>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <span className="shrink-0 font-mono text-[11px] font-semibold tabular-nums text-[var(--ui-ink,#ECECEE)]">
-                            {entry.version}
-                          </span>
-                          <span className="truncate text-[12px] text-[var(--ui-muted,#A0A0A8)]">
-                            {entry.title}
-                          </span>
-                        </div>
-                      </div>
+                      <span className="truncate text-[14.5px] font-bold tracking-[-0.01em] text-[var(--ui-ink,#171717)]">
+                        {activeGuardrail.label}
+                      </span>
                     </div>
 
-                    <div className="shrink-0 text-right font-mono text-[10.5px] tabular-nums text-[var(--ui-muted,#A0A0A8)]">
-                      <div>{entry.countLabel}</div>
-                      <div className="opacity-70">{entry.dateLabel}</div>
+                    <div className="mt-3 text-[12.5px] font-medium text-[var(--ui-ink,#171717)]">
+                      {activeGuardrail.guidelineTitle}
+                    </div>
+
+                    <div
+                      className="mt-2 border border-dashed border-[var(--ui-border,#D4D4D8)] bg-[var(--ui-canvas,#FAFAFA)]/70 px-3 py-2.5 text-[12px] leading-[1.5] text-[var(--ui-muted,#737373)]"
+                      style={{ borderRadius: "min(10px, calc(var(--ui-radius-card, 8px) * 0.9))" }}
+                    >
+                      {activeGuardrail.ruleBody}
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                      {activeGuardrail.integrations.map((tool, iIdx) => (
+                        <span
+                          key={tool}
+                          className="inline-flex items-center gap-1.5 border border-[var(--ui-border,#E5E5E5)] bg-[var(--ui-surface,#FFFFFF)] px-2 py-0.5 text-[11px] font-medium text-[var(--ui-ink,#171717)]"
+                          style={{ borderRadius: "var(--ui-radius-badge, 6px)" }}
+                        >
+                          <span
+                            className="h-2 w-2 rounded-full"
+                            style={{
+                              backgroundColor: INTEGRATION_DOTS[iIdx % INTEGRATION_DOTS.length]
+                            }}
+                            aria-hidden="true"
+                          />
+                          <span>{tool}</span>
+                        </span>
+                      ))}
                     </div>
                   </div>
-                ))}
-              </div>
+                </div>
+              ) : null}
+
+              {/* Seamless Bottom Dissolve Veil */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-14"
+                style={{
+                  background:
+                    "linear-gradient(to top, var(--ui-canvas, #FFFFFF) 18%, transparent 100%)"
+                }}
+              />
             </div>
           </article>
         </div>

@@ -3,11 +3,9 @@
 import type { CSSProperties } from "react";
 import {
   BentoProtocolGrid,
-  type BentoArchiveEntry,
-  type BentoDiffLine,
-  type BentoGuardrailRule,
-  type BentoReviewStage,
-  type BentoShortcutItem
+  type BentoAccessMember,
+  type BentoAuditEntry,
+  type BentoGuardrailPreset
 } from "./component";
 
 export interface BentoProtocolGridDemoTokens {
@@ -40,289 +38,271 @@ export interface BentoProtocolGridDemoProps {
   readonly isZh?: boolean;
 }
 
-const STAGES_ZH: readonly BentoReviewStage[] = [
+const AUDIT_ZH: readonly BentoAuditEntry[] = [
   {
-    id: "review",
-    label: "评审队列",
-    items: [
-      {
-        id: "r1",
-        code: "DES-418",
-        title: "账单抽屉留白与同心圆角",
-        owner: "林清禾",
-        ownerInitials: "林",
-        statusLabel: "评审中",
-        diffAdded: 48,
-        diffRemoved: 12,
-        note: "已完成移动端横向滚动与深浅双模对比度核验。"
-      },
-      {
-        id: "r2",
-        code: "ENG-926",
-        title: "弹窗与菜单键盘焦点环",
-        owner: "陈明远",
-        ownerInitials: "陈",
-        statusLabel: "待签发",
-        diffAdded: 31,
-        diffRemoved: 9,
-        note: "覆盖 12 类高频表单控件，焦点轮廓对比度均高于 4.8:1。"
-      },
-      {
-        id: "r3",
-        code: "DOC-204",
-        title: "双模设计变量升级清单",
-        owner: "周安宁",
-        ownerInitials: "周",
-        statusLabel: "已通过",
-        diffAdded: 64,
-        diffRemoved: 18,
-        note: "附带双模主题样式表自动迁移脚本与回滚说明。"
-      },
-      {
-        id: "r4",
-        code: "PRF-310",
-        title: "主题切换零闪烁重绘优化",
-        owner: "苏见山",
-        ownerInitials: "苏",
-        statusLabel: "评审中",
-        diffAdded: 22,
-        diffRemoved: 15,
-        note: "消除深浅模式切换瞬间的边框闪动与排版抖动。"
-      }
-    ]
+    id: "zh-a1",
+    label: "更新简报",
+    statusKind: "duration",
+    statusText: "15s",
+    summary: "已向 240 位团队订阅者推送 v4.2 发布摘要",
+    iconTone: "blue"
   },
   {
-    id: "checks",
-    label: "自动检查",
-    items: [
-      {
-        id: "c1",
-        code: "CHK-112",
-        title: "双模正文与徽章对比度巡检",
-        owner: "规范机器人",
-        ownerInitials: "检",
-        statusLabel: "已通过",
-        diffAdded: 14,
-        diffRemoved: 0,
-        note: "42 组表面配色组合全部满足无障碍可读标准。"
-      },
-      {
-        id: "c2",
-        code: "CHK-119",
-        title: "390px 窄屏容器零溢出核验",
-        owner: "版式校验",
-        ownerInitials: "版",
-        statusLabel: "已通过",
-        diffAdded: 8,
-        diffRemoved: 4,
-        note: "五个特性分格在手机视口下均平滑重排为单列。"
-      },
-      {
-        id: "c3",
-        code: "CHK-124",
-        title: "大圆角同心裁切回归测试",
-        owner: "视觉门禁",
-        ownerInitials: "视",
-        statusLabel: "已通过",
-        diffAdded: 11,
-        diffRemoved: 3,
-        note: "16px 极值圆角下内嵌面板与卡片边缘严丝合缝。"
-      }
-    ]
+    id: "zh-a2",
+    label: "同行评审",
+    statusKind: "failed",
+    statusText: "待复核",
+    summary: "账单抽屉深色对比度尚缺二次确认记录",
+    iconTone: "rose"
   },
   {
-    id: "release",
-    label: "灰度签发",
-    items: [
-      {
-        id: "s1",
-        code: "REL-308",
-        title: "工作区 v3.8 评审协作归档",
-        owner: "许知夏",
-        ownerInitials: "许",
-        statusLabel: "排期中",
-        diffAdded: 192,
-        diffRemoved: 61,
-        note: "更新日志已自动生成并同步至团队发布日历。"
-      },
-      {
-        id: "s2",
-        code: "REL-309",
-        title: "快捷键面板键盘无障碍增强",
-        owner: "陈明远",
-        ownerInitials: "陈",
-        statusLabel: "已就绪",
-        diffAdded: 54,
-        diffRemoved: 19,
-        note: "通过读屏软件与纯键盘焦点循环全链路实测。"
-      }
-    ]
+    id: "zh-a3",
+    label: "方案起草",
+    statusKind: "processing",
+    statusText: "处理中",
+    summary: "正在汇总季度产品路线图与发布排期说明",
+    iconTone: "amber"
+  },
+  {
+    id: "zh-a4",
+    label: "终审签发",
+    statusKind: "processing",
+    statusText: "处理中",
+    summary: "等待安全负责人签署企业单点登录策略变更",
+    iconTone: "ink"
+  },
+  {
+    id: "zh-a5",
+    label: "周度归档",
+    statusKind: "verified",
+    statusText: "已签发",
+    summary: "已将 14 条通过门禁的评审快照归档入库",
+    iconTone: "violet"
   }
 ];
 
-const STAGES_EN: readonly BentoReviewStage[] = [
+const AUDIT_EN: readonly BentoAuditEntry[] = [
   {
-    id: "review",
-    label: "Review Queue",
-    items: [
-      {
-        id: "r1",
-        code: "DES-418",
-        title: "Billing drawer concentric radii",
-        owner: "Maya Lin",
-        ownerInitials: "ML",
-        statusLabel: "In Review",
-        diffAdded: 48,
-        diffRemoved: 12,
-        note: "Verified concentric radii and narrow-screen scroll padding."
-      },
-      {
-        id: "r2",
-        code: "ENG-926",
-        title: "Dialog & menu focus rings",
-        owner: "Daniel Park",
-        ownerInitials: "DP",
-        statusLabel: "Ready",
-        diffAdded: 31,
-        diffRemoved: 9,
-        note: "Checked ring visibility across paper light and dark surfaces."
-      },
-      {
-        id: "r3",
-        code: "DOC-204",
-        title: "Dual-mode token migration",
-        owner: "Claire Zhou",
-        ownerInitials: "CZ",
-        statusLabel: "Approved",
-        diffAdded: 64,
-        diffRemoved: 18,
-        note: "Includes dual-theme stylesheet snippets and rollback notes."
-      },
-      {
-        id: "r4",
-        code: "PRF-310",
-        title: "Zero-flash theme repaint",
-        owner: "Evan Brooks",
-        ownerInitials: "EB",
-        statusLabel: "In Review",
-        diffAdded: 22,
-        diffRemoved: 15,
-        note: "Removed border flicker when toggling light and dark modes."
-      }
-    ]
+    id: "en-a1",
+    label: "Release Mail",
+    statusKind: "duration",
+    statusText: "15s",
+    summary: "Digest delivered to 240 workspace subscribers",
+    iconTone: "blue"
   },
   {
-    id: "checks",
-    label: "Auto Checks",
-    items: [
-      {
-        id: "c1",
-        code: "CHK-112",
-        title: "WCAG AA surface contrast sweep",
-        owner: "Spec Bot",
-        ownerInitials: "SB",
-        statusLabel: "Passed",
-        diffAdded: 14,
-        diffRemoved: 0,
-        note: "All 42 surface combinations verified above 4.8:1 ratio."
-      },
-      {
-        id: "c2",
-        code: "CHK-119",
-        title: "390px narrow container audit",
-        owner: "Layout CI",
-        ownerInitials: "LC",
-        statusLabel: "Passed",
-        diffAdded: 8,
-        diffRemoved: 4,
-        note: "All five bento cells collapse smoothly to a single column."
-      },
-      {
-        id: "c3",
-        code: "CHK-124",
-        title: "16px corner clipping check",
-        owner: "Visual Gate",
-        ownerInitials: "VG",
-        statusLabel: "Passed",
-        diffAdded: 11,
-        diffRemoved: 3,
-        note: "Inner containers track card radius with zero corner bleed."
-      }
-    ]
+    id: "en-a2",
+    label: "Peer Review",
+    statusKind: "failed",
+    statusText: "FAILED",
+    summary: "Missing contrast verification on billing drawer diff",
+    iconTone: "rose"
   },
   {
-    id: "release",
-    label: "Staged",
-    items: [
-      {
-        id: "s1",
-        code: "REL-308",
-        title: "Workspace v3.8 review release",
-        owner: "Hannah Wu",
-        ownerInitials: "HW",
-        statusLabel: "Scheduled",
-        diffAdded: 192,
-        diffRemoved: 61,
-        note: "Release notes drafted and synced to the team calendar."
-      },
-      {
-        id: "s2",
-        code: "REL-309",
-        title: "Palette keyboard navigation",
-        owner: "Daniel Park",
-        ownerInitials: "DP",
-        statusLabel: "Ready",
-        diffAdded: 54,
-        diffRemoved: 19,
-        note: "Verified screen-reader announcements and arrow key loops."
-      }
-    ]
+    id: "en-a3",
+    label: "Spec Drafting",
+    statusKind: "processing",
+    statusText: "PROCESSING",
+    summary: "Generated draft launch brief from Q4 roadmap",
+    iconTone: "amber"
+  },
+  {
+    id: "en-a4",
+    label: "Admin Sign-off",
+    statusKind: "processing",
+    statusText: "PROCESSING",
+    summary: "Final approval for enterprise SSO policy update",
+    iconTone: "ink"
+  },
+  {
+    id: "en-a5",
+    label: "Weekly Digest",
+    statusKind: "verified",
+    statusText: "VERIFIED",
+    summary: "Archived 14 approved reviews into release ledger",
+    iconTone: "violet"
   }
 ];
 
-const RULES_ZH: readonly BentoGuardrailRule[] = [
-  { id: "contrast", label: "正文对比度 AA 校验", detail: "深浅主题正文可读性 ≥ 4.5:1", defaultEnabled: true },
-  { id: "radii", label: "同心圆角一致性检查", detail: "内嵌控件圆角跟随外层卡片联动", defaultEnabled: true },
-  { id: "i18n", label: "多语言文案溢出保护", detail: "防止窄屏按钮换行或标题裁切", defaultEnabled: true },
-  { id: "motion", label: "减弱动态效果兜底", detail: "自动响应系统无障碍动效偏好", defaultEnabled: false }
+const MEMBERS_ZH: readonly BentoAccessMember[] = [
+  {
+    id: "zh-m1",
+    name: "林清禾",
+    role: "工作区管理员",
+    initials: "林",
+    avatarUrl: "/components/bento-protocol-grid/avatar-1.jpg"
+  },
+  {
+    id: "zh-m2",
+    name: "陈明远",
+    role: "发版签发人",
+    initials: "陈",
+    avatarUrl: "/components/bento-protocol-grid/avatar-2.jpg"
+  },
+  {
+    id: "zh-m3",
+    name: "周安宁",
+    role: "设计系统负责人",
+    initials: "周",
+    avatarUrl: "/components/bento-protocol-grid/avatar-3.jpg"
+  },
+  {
+    id: "zh-m4",
+    name: "苏见山",
+    role: "规范复核员",
+    initials: "苏",
+    avatarUrl: "/components/bento-protocol-grid/avatar-4.jpg"
+  },
+  {
+    id: "zh-m5",
+    name: "许知夏",
+    role: "安全审计专员",
+    initials: "许",
+    avatarUrl: "/components/bento-protocol-grid/avatar-5.jpg"
+  },
+  {
+    id: "zh-m6",
+    name: "顾言深",
+    role: "研发运维主管",
+    initials: "顾",
+    avatarUrl: "/components/bento-protocol-grid/avatar-6.jpg"
+  }
 ];
 
-const RULES_EN: readonly BentoGuardrailRule[] = [
-  { id: "contrast", label: "AA Contrast Verification", detail: "Body copy >= 4.5:1 across themes", defaultEnabled: true },
-  { id: "radii", label: "Concentric Corner Sync", detail: "Inner control radii track outer card", defaultEnabled: true },
-  { id: "i18n", label: "Bilingual Length Guard", detail: "Prevents narrow-screen button wraps", defaultEnabled: true },
-  { id: "motion", label: "Reduced-Motion Fallback", detail: "Honors system accessibility setting", defaultEnabled: false }
+const MEMBERS_EN: readonly BentoAccessMember[] = [
+  {
+    id: "en-m1",
+    name: "Maya Lin",
+    role: "Workspace Owner",
+    initials: "ML",
+    avatarUrl: "/components/bento-protocol-grid/avatar-1.jpg"
+  },
+  {
+    id: "en-m2",
+    name: "Daniel Park",
+    role: "Release Approver",
+    initials: "DP",
+    avatarUrl: "/components/bento-protocol-grid/avatar-2.jpg"
+  },
+  {
+    id: "en-m3",
+    name: "Claire Zhou",
+    role: "Design Lead",
+    initials: "CZ",
+    avatarUrl: "/components/bento-protocol-grid/avatar-3.jpg"
+  },
+  {
+    id: "en-m4",
+    name: "Evan Brooks",
+    role: "Policy Reviewer",
+    initials: "EB",
+    avatarUrl: "/components/bento-protocol-grid/avatar-4.jpg"
+  },
+  {
+    id: "en-m5",
+    name: "Hannah Wu",
+    role: "Security Auditor",
+    initials: "HW",
+    avatarUrl: "/components/bento-protocol-grid/avatar-5.jpg"
+  },
+  {
+    id: "en-m6",
+    name: "Noah Patel",
+    role: "Operations Lead",
+    initials: "NP",
+    avatarUrl: "/components/bento-protocol-grid/avatar-6.jpg"
+  }
 ];
 
-const SHORTCUTS_ZH: readonly BentoShortcutItem[] = [
-  { id: "cmdk", keys: ["⌘", "K"], label: "快速切换评审单", description: "跨项目直达任意设计稿、变更记录与规范文档。" },
-  { id: "approve", keys: ["G", "A"], label: "签发当前版本", description: "确认差异无误后一键推进至下一协作环节。" },
-  { id: "diff", keys: ["⇧", "D"], label: "切换双模对比", description: "并排对照浅色与深色皮肤下的细节表现。" }
+const GUARDRAILS_ZH: readonly BentoGuardrailPreset[] = [
+  {
+    id: "brand",
+    label: "品牌与语调",
+    tone: "blue",
+    guidelineTitle: "表达与术语规范",
+    ruleBody: "对外文案统一沿用团队术语表，确保标题精炼、语气克制且避免夸大宣传。",
+    integrations: ["Notion", "Figma", "Slack"]
+  },
+  {
+    id: "compliance",
+    label: "合规与制度",
+    tone: "emerald",
+    guidelineTitle: "数据留痕核验",
+    ruleBody: "发布前自动筛查脱敏字段、数据保留声明与区域合规条款，缺项即阻断。",
+    integrations: ["Linear", "GitHub", "Jira"]
+  },
+  {
+    id: "safety",
+    label: "内容安全过滤",
+    tone: "indigo",
+    guidelineTitle: "自动风险拦截",
+    ruleBody: "在进入人工评审前预检失效链接、未证实数据与敏感词，减少无效返工。",
+    integrations: ["Slack", "Linear", "Notion"]
+  },
+  {
+    id: "approval",
+    label: "审批触发条件",
+    tone: "neutral",
+    guidelineTitle: "分级签发路由",
+    ruleBody: "涉及计费策略、权限变更与公开日志的改动自动分派至对应领域负责人。",
+    integrations: ["GitHub", "Slack", "Linear"]
+  },
+  {
+    id: "quality",
+    label: "输出质量核验",
+    tone: "violet",
+    guidelineTitle: "语调与交付准则",
+    ruleBody: "按预设验收规则自动触发人工复核与门禁签发，保障每次交付及时合规。",
+    integrations: ["Figma", "Linear", "Slack"]
+  }
 ];
 
-const SHORTCUTS_EN: readonly BentoShortcutItem[] = [
-  { id: "cmdk", keys: ["⌘", "K"], label: "Jump to review", description: "Open quick switcher across active specs and PRs." },
-  { id: "approve", keys: ["G", "A"], label: "Approve iteration", description: "Sign off the active diff and advance the queue." },
-  { id: "diff", keys: ["⇧", "D"], label: "Split theme diff", description: "Compare light and dark surfaces side by side." }
-];
-
-const DIFF_LINES: readonly BentoDiffLine[] = [
-  { id: "d1", kind: "context", content: "surface.card.border: var(--ui-border)" },
-  { id: "d2", kind: "remove", content: "surface.card.radius: 4px" },
-  { id: "d3", kind: "add", content: "surface.card.radius: var(--ui-radius-card)" },
-  { id: "d4", kind: "add", content: "surface.card.shadow: var(--ui-shadow-card)" }
-];
-
-const ARCHIVES_ZH: readonly BentoArchiveEntry[] = [
-  { id: "a1", version: "v3.8", title: "评审流转队列", dateLabel: "11/28", countLabel: "14 项变更" },
-  { id: "a2", version: "v3.7", title: "设计变量比对", dateLabel: "11/14", countLabel: "11 项变更" },
-  { id: "a3", version: "v3.6", title: "快捷指令工作流", dateLabel: "10/30", countLabel: "9 项变更" }
-];
-
-const ARCHIVES_EN: readonly BentoArchiveEntry[] = [
-  { id: "a1", version: "v3.8", title: "Review Queues", dateLabel: "Nov 28", countLabel: "14 items" },
-  { id: "a2", version: "v3.7", title: "Token Diffing", dateLabel: "Nov 14", countLabel: "11 items" },
-  { id: "a3", version: "v3.6", title: "Quick Actions", dateLabel: "Oct 30", countLabel: "9 items" }
+const GUARDRAILS_EN: readonly BentoGuardrailPreset[] = [
+  {
+    id: "brand",
+    label: "Brand & Style",
+    tone: "blue",
+    guidelineTitle: "Voice & Terminology",
+    ruleBody:
+      "Enforce approved product naming and concise sentence cadence across every customer-facing draft.",
+    integrations: ["Notion", "Figma", "Slack"]
+  },
+  {
+    id: "compliance",
+    label: "Compliance & Policy",
+    tone: "emerald",
+    guidelineTitle: "Policy Verification",
+    ruleBody:
+      "Check customer data redaction and regional retention disclosures before external publication.",
+    integrations: ["Linear", "GitHub", "Jira"]
+  },
+  {
+    id: "safety",
+    label: "Content Safety Filters",
+    tone: "indigo",
+    guidelineTitle: "Automated Screening",
+    ruleBody:
+      "Flag unverified claims, broken links, or missing disclaimers prior to reviewer assignment.",
+    integrations: ["Slack", "Linear", "Notion"]
+  },
+  {
+    id: "approval",
+    label: "Approval Triggers",
+    tone: "neutral",
+    guidelineTitle: "Escalation Routing",
+    ruleBody:
+      "Route billing, security, and public changelog updates to designated domain owners automatically.",
+    integrations: ["GitHub", "Slack", "Linear"]
+  },
+  {
+    id: "quality",
+    label: "Output Quality Checks",
+    tone: "violet",
+    guidelineTitle: "Tone Guidelines",
+    ruleBody:
+      "Automatically trigger approvals based on predefined criteria, ensuring timely review and compliance.",
+    integrations: ["Figma", "Linear", "Slack"]
+  }
 ];
 
 export function BentoProtocolGridDemo({
@@ -334,81 +314,71 @@ export function BentoProtocolGridDemo({
   const isMobile = !compact && viewport === "mobile";
 
   const tokenStyle = {
-    "--ui-canvas": tokens?.canvas ?? "#08090A",
-    "--ui-surface": tokens?.surface ?? "#0F1011",
-    "--ui-elevated": tokens?.elevated ?? "#1A1C20",
-    "--ui-border": tokens?.border ?? "#23252A",
-    "--ui-ink": tokens?.ink ?? "#F7F8F8",
-    "--ui-muted": tokens?.muted ?? "#8A8F98",
-    "--ui-accent": tokens?.accent ?? "#5E6AD2",
+    "--ui-canvas": tokens?.canvas ?? "#FAFAFA",
+    "--ui-surface": tokens?.surface ?? "#FFFFFF",
+    "--ui-elevated": tokens?.elevated ?? "#F2F2F2",
+    "--ui-border": tokens?.border ?? "#EBEBEB",
+    "--ui-ink": tokens?.ink ?? "#171717",
+    "--ui-muted": tokens?.muted ?? "#525252",
+    "--ui-accent": tokens?.accent ?? "#171717",
     "--ui-accent-fg": tokens?.accentFg ?? "#FFFFFF",
     "--ui-radius-card": tokens?.card ?? "8px",
     "--ui-radius-ctrl": tokens?.ctrl ?? "6px",
-    "--ui-radius-badge": tokens?.badge ?? "4px",
-    "--ui-pad-stage": compact ? "12px" : isMobile ? "16px" : (tokens?.padStage ?? "32px"),
-    "--ui-pad-card": compact ? "10px" : (tokens?.padCard ?? "18px"),
+    "--ui-radius-badge": tokens?.badge ?? "6px",
+    "--ui-pad-stage": compact ? "10px" : isMobile ? "16px" : (tokens?.padStage ?? "32px"),
+    "--ui-pad-card": compact ? "10px" : isMobile ? "14px" : (tokens?.padCard ?? "20px"),
     "--ui-gap": compact ? "8px" : (tokens?.gap ?? "16px"),
     "--ui-btn-h": compact ? "28px" : (tokens?.btnH ?? "36px"),
     "--ui-font-display": tokens?.fontDisplay ?? "var(--font-sans, inherit)",
     "--ui-shadow-card":
       tokens?.shadowCard ??
-      "0 20px 50px -24px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
-    "--ui-highlight": tokens?.highlight ?? "inset 0 1px 0 rgba(255, 255, 255, 0.07)"
+      "0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px -12px rgba(15, 23, 42, 0.08)",
+    "--ui-highlight": tokens?.highlight ?? "inset 0 1px 0 rgba(255, 255, 255, 0.8)"
   } as CSSProperties;
 
   return (
-    <div style={tokenStyle}>
+    <div style={tokenStyle} className={compact ? "h-full" : undefined}>
       <BentoProtocolGrid
         key={isZh ? "zh" : "en"}
-        eyebrow={isZh ? "产品研发与设计评审协作" : "Product Collaboration System"}
-        title={
+        auditTitle={isZh ? "审计追踪流" : "Audit Trail"}
+        auditDescription={
           isZh
-            ? "把评审流转、规范校验与版本归档收进同一块画布"
-            : "One calm grid for specs, reviews, diffs, and releases"
+            ? "完整记录每一次自动化协作执行轨迹，保留输入输出摘要与精确耗时。"
+            : "Tracks every workflow action with full input-output visibility and timestamps."
         }
-        subtitle={
+        auditPanelTitle={isZh ? "近期动态" : "Recent Activity"}
+        auditEntries={isZh ? AUDIT_ZH : AUDIT_EN}
+        accessTitle={isZh ? "角色权限矩阵" : "Role-Based Access"}
+        accessDescription={
           isZh
-            ? "不对称五宫格承载真实可交互的评审队列与实时检查开关，自然适配任意品牌皮肤与圆角密度。"
-            : "Asymmetric five-tile bento pairing live review queues and guardrail switches with full semantic token theming."
+            ? "按团队职责精细控制谁可以发起流程、复核内容与最终签发上线。"
+            : "Controls who can launch, review, or approve workflows based on roles."
         }
-        queueTitle={isZh ? "评审流转队列" : "Review Flow"}
-        queueDescription={
+        accessMembers={isZh ? MEMBERS_ZH : MEMBERS_EN}
+        orchestrationTitle={isZh ? "多流程智能编排" : "Multi-Flow Orchestration"}
+        orchestrationDescription={
           isZh
-            ? "按阶段切换待评审任务，点选条目即刻核对改动摘要。"
-            : "Switch workflow stages and inspect active review notes in place."
+            ? "借助共享上下文、审批断点与条件分支，让多条协作流顺畅接力。"
+            : "Coordinate specialized workflows across tools using memory, gates, and rules."
         }
-        stages={isZh ? STAGES_ZH : STAGES_EN}
-        guardrailsTitle={isZh ? "实时规范校验" : "Live Spec Guardrails"}
-        guardrailsDescription={
+        orbitalCards={
           isZh
-            ? "按需启停团队质量门禁，实时更新生效覆盖率。"
-            : "Toggle workspace quality gates and track active rule coverage."
+            ? [
+                { id: "zh-o1", title: "发版编排器", subtitle: "自动对齐里程碑与评审清单" },
+                { id: "zh-o2", title: "开箱即用方案", subtitle: "预置团队验证过的协作模板" }
+              ]
+            : [
+                { id: "en-o1", title: "Release Planner", subtitle: "Align milestones & review gates" },
+                { id: "en-o2", title: "Ready-made playbooks", subtitle: "Verified workflow templates" }
+              ]
         }
-        guardrailsPassLabel={isZh ? "门禁覆盖率" : "Active Coverage"}
-        rules={isZh ? RULES_ZH : RULES_EN}
-        shortcutsTitle={isZh ? "快捷键工作流" : "Keyboard First"}
-        shortcutsDescription={
+        guardrailTitle={isZh ? "质量护栏引擎" : "Guardrail Engine"}
+        guardrailDescription={
           isZh
-            ? "双手不离主键区完成切换、对比与版本签发。"
-            : "Jump across reviews and approve specs without leaving home row."
+            ? "在内容正式对外发布前，自动完成品牌语调、合规政策与质量核验。"
+            : "Applies brand, tone, and policy checks before output goes live."
         }
-        shortcuts={isZh ? SHORTCUTS_ZH : SHORTCUTS_EN}
-        diffTitle={isZh ? "版本变量对比" : "Visual Token Diff"}
-        diffDescription={
-          isZh
-            ? "合并前精准审阅圆角、阴影与描边变量改动。"
-            : "Review exact radius, border, and elevation deltas before merge."
-        }
-        diffBranch="main ← feat/card-surface"
-        diffSummary="+2 -1"
-        diffLines={DIFF_LINES}
-        archiveTitle={isZh ? "自动版本归档" : "Release Archive"}
-        archiveDescription={
-          isZh
-            ? "每次签发自动沉淀版本快照与更新日志条目。"
-            : "Every signed-off milestone is versioned and ready for changelog."
-        }
-        archives={isZh ? ARCHIVES_ZH : ARCHIVES_EN}
+        guardrails={isZh ? GUARDRAILS_ZH : GUARDRAILS_EN}
         compact={compact}
       />
     </div>

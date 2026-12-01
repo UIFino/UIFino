@@ -24,20 +24,26 @@ export function LibraryCategoryView({
   const presetSkin = useWorkbenchPresetStore((s) => s.skin);
 
   const [subfilter, setSubfilter] = useState<string>("All");
-  const [cols, setCols] = useState<2 | 3>(3);
+  const [cols, setCols] = useState<2 | 3>(2);
 
   const subcats = ["All", ...Array.from(new Set(category.items.map((item) => item.subcat)))];
   const visibleItems = category.items.filter(
     (item) => subfilter === "All" || item.subcat === subfilter
   );
 
-  const previewTokens = resolveWorkbenchTokens({
-    radius: presetRadius,
-    density: "compact",
-    skinId: presetSkin,
-    mode: resolvedTheme === "light" ? "light" : "dark",
-    brands: ALL_WORKBENCH_SKINS
-  });
+  const globalMode = resolvedTheme === "light" ? "light" : "dark";
+  const resolveItemTokens = (item: (typeof visibleItems)[number]) => {
+    const resolvedSkin =
+      presetSkin === "linear" && item.defaultSkin ? item.defaultSkin : presetSkin;
+    const resolvedMode = item.defaultStageMode ?? globalMode;
+    return resolveWorkbenchTokens({
+      radius: presetRadius,
+      density: "compact",
+      skinId: resolvedSkin,
+      mode: resolvedMode,
+      brands: ALL_WORKBENCH_SKINS
+    });
+  };
 
   return (
     <div className="band-full">
@@ -62,8 +68,8 @@ export function LibraryCategoryView({
               </span>
               <SegmentedControl
                 options={[
-                  { value: 3 as const, label: isZh ? "三列" : "3-Col" },
-                  { value: 2 as const, label: isZh ? "双列" : "2-Col" }
+                  { value: 2 as const, label: isZh ? "双列" : "2-Col" },
+                  { value: 3 as const, label: isZh ? "三列" : "3-Col" }
                 ]}
                 value={cols}
                 onChange={setCols}
@@ -73,37 +79,45 @@ export function LibraryCategoryView({
         />
 
         <div className={cols === 2 ? "lined-grid-2" : "lined-grid-3"}>
-          {visibleItems.map((item) => (
-            <div key={item.id} className="lined-cell">
-              <Link
-                href={`/components/${category.id}/${item.id}`}
-                className="group flex w-full flex-col p-[18px] text-left"
-              >
-                <div className="border-hairline bg-code group-hover:border-accent-border relative aspect-[16/10] w-full overflow-hidden border opacity-88 transition-all duration-180 group-hover:opacity-100">
-                  <div className="flex h-full w-full flex-col justify-center">
-                    <AssetStage
-                      item={item}
-                      tokens={previewTokens}
-                      viewport="desktop"
-                      compact
-                      isZh={isZh}
-                    />
+          {visibleItems.map((item) => {
+            const itemTokens = resolveItemTokens(item);
+            return (
+              <div key={item.id} className="lined-cell">
+                <Link
+                  href={`/components/${category.id}/${item.id}`}
+                  className="group flex w-full flex-col p-5 text-left sm:p-6"
+                >
+                  <div className="border-hairline bg-code/70 group-hover:border-accent-border group-hover:bg-code rounded-2xl border p-2.5 transition-all duration-200">
+                    <div
+                      className="border-hairline relative aspect-[16/10] w-full overflow-hidden rounded-xl border opacity-95 transition-all duration-200 group-hover:opacity-100"
+                      style={{ backgroundColor: itemTokens.canvas }}
+                    >
+                      <div className="flex h-full w-full flex-col justify-center">
+                        <AssetStage
+                          item={item}
+                          tokens={itemTokens}
+                          viewport="desktop"
+                          compact
+                          isZh={isZh}
+                        />
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <div className="mt-3 w-full">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-ink truncate text-[14.5px] font-semibold">
-                      {isZh && item.nameZh ? item.nameZh : item.name}
-                    </span>
-                    <Badge>{item.subcat}</Badge>
+                  <div className="mt-4 w-full">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-ink truncate text-[15px] font-semibold">
+                        {isZh && item.nameZh ? item.nameZh : item.name}
+                      </span>
+                      <Badge>{item.subcat}</Badge>
+                    </div>
+                    <p className="text-muted mt-[6px] line-clamp-2 text-[13px] leading-[1.5]">
+                      {isZh ? item.descZh : item.descEn}
+                    </p>
                   </div>
-                  <p className="text-muted mt-[5px] line-clamp-2 text-[12.5px] leading-[1.45]">
-                    {isZh ? item.descZh : item.descEn}
-                  </p>
-                </div>
-              </Link>
-            </div>
-          ))}
+                </Link>
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>

@@ -1,8 +1,8 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const lemonSqueezyScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
-  containerMaxWidth: "1200px",
+  capturedAt: "2026-12-02",
+  containerMaxWidth: "1233px",
   pages: [
     {
       id: "home",
@@ -15,105 +15,50 @@ export const lemonSqueezyScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
-          layoutEn: "3-Zone Header",
-          noteZh: "实测高度 68px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 68px top navigation bar with brand mark, primary links, and CTA.",
-          bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.46
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.39
-            }
-          }
+          nameZh: "柠檬黄公告条与电光紫三段导航",
+          nameEn: "Amber Announcement & Violet Header",
+          layoutZh: "黄条加紫顶",
+          layoutEn: "Banner + 3-Zone",
+          noteZh: "实测首屏顶栏总高 152px（48px 明黄公告条 + 电光紫通栏导航及安全边距），右置纯白胶囊起步按钮。",
+          noteEn: "152px stacked top bar combining the 48px amber banner and electric-violet nav bar with white pill CTA.",
+          bounds: { desktop: { topPct: 0, heightPct: 4.05 }, mobile: { topPct: 0, heightPct: 4.58 } }
         },
         {
           index: "02",
-          nameZh: "核心首屏与视觉焦点",
-          nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
-          bounds: {
-            desktop: {
-              topPct: 2.46,
-              heightPct: 24.64
-            },
-            mobile: {
-              topPct: 3.39,
-              heightPct: 24.35
-            }
-          }
+          nameZh: "80px 紧凑电光紫舞台与纯白大胶囊",
+          nameEn: "80px Electric Violet Hero & Pill CTA",
+          layoutZh: "紫幕加白丸",
+          layoutEn: "Violet Hero + Pill",
+          noteZh: "居中排布 80px Circular 紧字距大标、柔和白字说明及 40px 圆角纯白 Explore Managed Payments 主按钮。",
+          noteEn: "Centered 80px regular-weight tight display headline above muted white lead copy and 40px white pill button.",
+          bounds: { desktop: { topPct: 4.05, heightPct: 31.43 }, mobile: { topPct: 4.58, heightPct: 36.21 } }
         },
         {
           index: "03",
-          nameZh: "核心能力展示与交互卡片",
-          nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
-          bounds: {
-            desktop: {
-              topPct: 27.1,
-              heightPct: 28.74
-            },
-            mobile: {
-              topPct: 27.74,
-              heightPct: 28.41
-            }
-          }
+          nameZh: "四段彩虹细线与编号白底折叠问答",
+          nameEn: "Spectrum Hairline & Numbered FAQ Rows",
+          layoutZh: "彩线配问答",
+          layoutEn: "Rainbow + FAQ",
+          noteZh: "用黄/紫/橙/青四色细带明快过渡到纯粹白底，展示 01–09 紫色等宽编号折叠问答列表。",
+          noteEn: "4-segment rainbow hairline transitioning into clean numbered (01-09) expandable white FAQ rows.",
+          bounds: { desktop: { topPct: 35.48, heightPct: 54.52 }, mobile: { topPct: 40.79, heightPct: 50.21 } }
         },
         {
           index: "04",
-          nameZh: "深度架构、生态集成与客户验证",
-          nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
-          bounds: {
-            desktop: {
-              topPct: 55.84,
-              heightPct: 24.64
-            },
-            mobile: {
-              topPct: 56.15,
-              heightPct: 24.35
-            }
-          }
-        },
-        {
-          index: "05",
-          nameZh: "底部转化收口与多列目录页脚",
-          nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
-          bounds: {
-            desktop: {
-              topPct: 80.48,
-              heightPct: 19.52
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
-          }
+          nameZh: "电光紫单行极简版权收尾",
+          nameEn: "Compact Electric-Violet Footer Strip",
+          layoutZh: "紫底单行脚",
+          layoutEn: "Violet Single Row",
+          noteZh: "底部重新回归 #5423E7 电光紫背景，一行居中放置 Link/Stripe 版权、Privacy/Terms/DPA 条款。",
+          noteEn: "Concludes with a deep #5423E7 band carrying single-line Link/Stripe legal attribution.",
+          bounds: { desktop: { topPct: 90.0, heightPct: 10.0 }, mobile: { topPct: 91.0, heightPct: 9.0 } }
         }
       ]
     },
     {
       id: "pricing",
-      titleZh: "定价方案",
-      titleEn: "Pricing",
+      titleZh: "帮助中心",
+      titleEn: "Help Center",
       path: "/help",
       url: "https://www.lemonsqueezy.com/help",
       desktopImg: "/catalog/lemon-squeezy/pages/pricing-desktop.jpg",
@@ -121,60 +66,33 @@ export const lemonSqueezyScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 68px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 68px global header consistent across subpages.",
-          bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.72
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.39
-            }
-          }
+          nameZh: "公告条与帮助中心紫底主头",
+          nameEn: "Amber Banner & Help Center Violet Header",
+          layoutZh: "黄条配紫头",
+          layoutEn: "Shared Top + Hero",
+          noteZh: "延续顶栏公告与电光紫 Help Center 居中抬头。",
+          noteEn: "Preserves global header framing the centered Help Center masthead.",
+          bounds: { desktop: { topPct: 0, heightPct: 2.47 }, mobile: { topPct: 0, heightPct: 3.07 } }
         },
         {
           index: "02",
-          nameZh: "定价方案主体内容区",
-          nameEn: "Pricing Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /help 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /help.",
-          bounds: {
-            desktop: {
-              topPct: 2.72,
-              heightPct: 77.28
-            },
-            mobile: {
-              topPct: 3.39,
-              heightPct: 77.11
-            }
-          }
+          nameZh: "AI 问答助手卡片与彩虹交错图文区",
+          nameEn: "AI Support Assistant Card & Staggered Help Blocks",
+          layoutZh: "对话卡交错",
+          layoutEn: "AI Card + Grid",
+          noteZh: "浅灰舞台居顶放置 AI 助手问答白卡，彩虹细线下交错排布柔粉/亮粉 Help Docs、API Reference 与 Guides 模块。",
+          noteEn: "Interactive AI help widget above staggered pastel-pink documentation, API reference, and email support rows.",
+          bounds: { desktop: { topPct: 2.47, heightPct: 90.53 }, mobile: { topPct: 3.07, heightPct: 89.93 } }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
-          bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
-          }
+          nameZh: "电光紫精简版权底栏",
+          nameEn: "Compact Electric-Violet Footer",
+          layoutZh: "紫底收口脚",
+          layoutEn: "Violet Footer",
+          noteZh: "延续首页统一纯紫单行版权页脚收尾。",
+          noteEn: "Consistent compact violet closing footer.",
+          bounds: { desktop: { topPct: 93.0, heightPct: 7.0 }, mobile: { topPct: 93.0, heightPct: 7.0 } }
         }
       ]
     }
@@ -184,67 +102,67 @@ export const lemonSqueezyScrapedData: CatalogScrapedData = {
       id: "lemon-squeezy-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 68px (y: 0px)",
+      bbox: "1440 × 152px (y: 0px)",
       img: "/catalog/lemon-squeezy/sections/01-header.jpg",
-      nameZh: "通栏顶栏导航",
-      nameEn: "Top Navigation Header",
-      noteZh: "实测高度 64px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 64px top bar organizing logo mark, navigation links, and primary CTA."
+      nameZh: "明黄公告横幅与电光紫通栏导航",
+      nameEn: "Amber Top Bar & Violet Navbar",
+      noteZh: "完整包含 48px #FFC233 公告条与 64px #5423E7 导航区及 Logo 底部安全边距，右置 40px 纯白起步胶囊。",
+      noteEn: "Full #FFC233 banner and #5423E7 navbar with clean bottom padding around brand mark and white pill CTA."
     },
     {
       id: "lemon-squeezy-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 64px)",
+      bbox: "1440 × 818px (y: 152px)",
       img: "/catalog/lemon-squeezy/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "80px 几何无衬线首屏大标与纯白大胶囊",
+      nameEn: "80px Electric-Violet Hero & White Pill",
+      noteZh: "紧接顶栏底部起始（y: 152px），纯平电光紫背景居中 80px 紧距主标题配 57px 纯白胶囊主按钮。",
+      noteEn: "Starts cleanly below the header (y: 152px) on flat #5423E7 canvas centering 80px typography and white pill CTA."
     },
     {
       id: "lemon-squeezy-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 775px)",
+      bbox: "1440 × 820px (y: 955px)",
       img: "/catalog/lemon-squeezy/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "四段彩虹分界细线与 01–06 编号问答前排",
+      nameEn: "Rainbow Divider & Numbered FAQ Top Rows",
+      noteZh: "以极简四色彩带利落切入纯白阅读区，等宽紫色编号 01–06 对齐细分割线问答。",
+      noteEn: "Segmented spectrum line transitioning into spacious white accordion FAQ items 01-06."
     },
     {
       id: "lemon-squeezy-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 1550px)",
+      bbox: "1440 × 820px (y: 1700px)",
       img: "/catalog/lemon-squeezy/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "问答列表下段与高对比细线网格秩序",
+      nameEn: "Lower FAQ Matrix & Clean 1px Borders",
+      noteZh: "展示 04–09 展开问答列表在纯白背景与 #E5E2F2 细线分隔下的秩序感。",
+      noteEn: "FAQ rows 04-09 separated by 1px #E5E2F2 hairlines above the closing band."
     },
     {
       id: "lemon-squeezy-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 840px (/pricing y: 80px)",
+      bbox: "1440 × 840px (/help y: 390px)",
       img: "/catalog/lemon-squeezy/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "帮助中心 AI 助手对话白卡与提问标签",
+      nameEn: "Help Center AI Assistant White Card",
+      noteZh: "干净无遮挡呈现浅灰底浮动 AI 客服白卡与无重叠边界的提问示例标签。",
+      noteEn: "Clean unobstructed AI assistant card over a soft off-white canvas with separated prompt pill rows."
     },
     {
       id: "lemon-squeezy-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 580px (y: 2188px)",
+      bbox: "1440 × 345px (y: 2423px)",
       img: "/catalog/lemon-squeezy/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "电光紫单行极简法律条款页脚",
+      nameEn: "Single-Line Electric-Violet Footer",
+      noteZh: "克制留白的深紫结尾横带，仅单行居中显示版权归属与合规条款链接。",
+      noteEn: "Minimalist #5423E7 closing strip centering legal and Stripe compliance links."
     }
   ],
   measuredColors: [
@@ -289,6 +207,13 @@ export const lemonSqueezyScrapedData: CatalogScrapedData = {
       cssVar: "--brand-border",
       hex: "#E5E2F2",
       share: "0.1%"
+    },
+    {
+      roleZh: "帮助中心交错柔粉底板",
+      roleEn: "Pastel Blush Card Base",
+      cssVar: "--brand-blush",
+      hex: "#FDF2FB",
+      share: "—"
     }
   ],
   measuredTypography: [

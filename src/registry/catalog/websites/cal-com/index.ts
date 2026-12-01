@@ -9,7 +9,7 @@ export const calComSpec: CatalogBrandSpec = {
   kind: "website",
   defaultTheme: "light",
   coverImg: "/catalog/cal-com/cover.jpg",
-  logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"3.5\" stroke=\"#242424\" stroke-width=\"1.9\"/><path d=\"M3 9.5H21M8 2.5V6M16 2.5V6\" stroke=\"#242424\" stroke-width=\"1.9\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"15\" r=\"2.2\" fill=\"#242424\"/></svg>",
+  logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"3.5\" stroke=\"currentColor\" stroke-width=\"1.9\"/><path d=\"M3 9.5H21M8 2.5V6M16 2.5V6\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"15\" r=\"2.2\" fill=\"currentColor\"/></svg>",
   platformLabel: "Web · Open Scheduling Infrastructure",
   category: "Productivity",
   tags: [
@@ -117,12 +117,14 @@ export const calComSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER dilute Cal.com's crisp monochrome #242424/#FFFFFF authority with pastel gradient fills.",
     "NEVER shrink the hero OAuth buttons into tiny cramped inputs; their generous 64px presence drives immediate conversion.",
-    "NEVER add heavy drop shadows around the bordered #E5E7EB cards."
+    "NEVER add heavy drop shadows around the bordered #E5E7EB cards.",
+    "NEVER strip away the inline UTC clock and booking micro-chips that give Cal Sans headlines tactile scheduling context."
   ],
   antiAiRulesZh: [
     "严禁用粉彩渐变破坏 Cal.com 干脆利落的 #242424 / #FFFFFF 黑白秩序。",
     "严禁把首屏 64px 大气双轨注册按钮压缩成局促小按钮。",
-    "严禁给 1px #E5E7EB 细框卡片叠加厚重弥散阴影。"
+    "严禁给 1px #E5E7EB 细框卡片叠加厚重弥散阴影。",
+    "严禁抽空大标题行间的内联实体时钟与预约状态微件，避免退化为平庸纯文字横幅。"
   ],
   scraped: calComScrapedData
 };

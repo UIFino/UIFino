@@ -117,12 +117,14 @@ export const raycastSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER replace Raycast's crimson-red architectural beams with generic indigo/cyan SaaS gradients.",
     "NEVER make the primary download button bright red over the crimson beams; stark #FFFFFF provides vastly cleaner contrast.",
-    "NEVER bloat the centered hero with multi-column side forms."
+    "NEVER bloat the centered hero with multi-column side forms.",
+    "NEVER drop subtle 1px top inner rim highlights and monospace shortcut keycaps from dark launcher panels."
   ],
   antiAiRulesZh: [
     "严禁用千篇一律的科技紫蓝渐变取代 Raycast 标志性的猩红斜切光束。",
     "严禁在红黑背景上再放置红底主按钮，高反差纯白按钮才具备最佳可点击聚焦。",
-    "严禁在居中冲击力首屏里强塞双栏表单或冗余角标。"
+    "严禁在居中冲击力首屏里强塞双栏表单或冗余角标。",
+    "严禁省去暗色命令面板顶部的 1px 微亮内高光边与等宽快捷键帽细节。"
   ],
   scraped: raycastScrapedData
 };

@@ -1,13 +1,13 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const layersScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-02",
   containerMaxWidth: "1200px",
   pages: [
     {
       id: "home",
-      titleZh: "产品首页",
-      titleEn: "Home",
+      titleZh: "灵感瀑布流",
+      titleEn: "Home Feed",
       path: "/",
       url: "https://layers.to/",
       desktopImg: "/catalog/layers/pages/home-desktop.jpg",
@@ -15,97 +15,178 @@ export const layersScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
-          layoutEn: "3-Zone Header",
-          noteZh: "实测高度 64px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 64px top navigation bar with brand mark, primary links, and CTA.",
+          nameZh: "左侧 240px 固定导航轨与分类筛条",
+          nameEn: "Fixed Left Rail & Top Category Strip",
+          layoutZh: "左轨加分类条",
+          layoutEn: "Rail + Filter Bar",
+          noteZh: "实测顶带 72px，左侧常驻纯白搜索与频道导航栏（含底部 Log in / Join for free），右区顶部排布 #F3F4F6 分类标签卡。",
+          noteEn: "72px top filter bar paired with a monochrome left sidebar rail anchoring search, channel links, and auth actions.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 7.58
-            }
+            desktop: { topPct: 0, heightPct: 2.42 },
+            mobile: { topPct: 0, heightPct: 3.1 }
           }
         },
         {
           index: "02",
-          nameZh: "核心首屏与视觉焦点",
-          nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
+          nameZh: "首屏三列设计作品墙与右侧招聘栏",
+          nameEn: "Top 3-Col Shot Feed & Latest Jobs Card",
+          layoutZh: "作品墙加招聘",
+          layoutEn: "Shots + Jobs",
+          noteZh: "零营销大标直奔主题：三列无边框高清 UI/品牌作品缩略图瀑布流，右上首栏嵌入简洁 Latest jobs 招聘简表。",
+          noteEn: "Zero marketing banner—drops straight into a dense 3-column shot gallery alongside a compact Latest jobs list.",
           bounds: {
-            desktop: {
-              topPct: 2,
-              heightPct: 25.62
-            },
-            mobile: {
-              topPct: 7.58,
-              heightPct: 22.87
-            }
+            desktop: { topPct: 2.42, heightPct: 29.58 },
+            mobile: { topPct: 3.1, heightPct: 30.9 }
           }
         },
         {
           index: "03",
-          nameZh: "核心能力展示与交互卡片",
-          nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
+          nameZh: "中段精选仪表盘、动效界面与设计师新作流",
+          nameEn: "Mid-Feed Dashboards & UI Shot Cards",
+          layoutZh: "高清作品瀑布",
+          layoutEn: "Masonry Grid",
+          noteZh: "1px #E5E7EB 细描边圆角卡高密陈列深色图表、移动端与极简设计组件图，仅左下角保留迷你作者头像。",
+          noteEn: "Crisp 10px-radius cards framed by 1px borders display high-density UI shots with minimal bottom-left author avatars.",
           bounds: {
-            desktop: {
-              topPct: 27.62,
-              heightPct: 29.89
-            },
-            mobile: {
-              topPct: 30.45,
-              heightPct: 26.68
-            }
+            desktop: { topPct: 32.0, heightPct: 48.0 },
+            mobile: { topPct: 34.0, heightPct: 48.0 }
           }
         },
         {
           index: "04",
-          nameZh: "深度架构、生态集成与客户验证",
-          nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
+          nameZh: "底部精选视觉卡收束区",
+          nameEn: "Lower Curated Shot Grid",
+          layoutZh: "底部作品收束",
+          layoutEn: "Lower Shot Grid",
+          noteZh: "延续三列纯粹作品陈列，全部界面装饰元素始终维持单色中性灰阶不喧宾夺主。",
+          noteEn: "Continues the seamless monochrome gallery without promotional clutter.",
           bounds: {
-            desktop: {
-              topPct: 57.51,
-              heightPct: 25.62
-            },
-            mobile: {
-              topPct: 57.13,
-              heightPct: 22.87
-            }
+            desktop: { topPct: 80.0, heightPct: 20.0 },
+            mobile: { topPct: 82.0, heightPct: 18.0 }
+          }
+        }
+      ]
+    },
+    {
+      id: "pricing",
+      titleZh: "设计资源库",
+      titleEn: "Resources",
+      path: "/resources",
+      url: "https://layers.to/resources",
+      desktopImg: "/catalog/layers/pages/pricing-desktop.jpg",
+      mobileImg: "/catalog/layers/pages/pricing-mobile.jpg",
+      anatomy: [
+        {
+          index: "01",
+          nameZh: "左栏导航与分组资源频道条",
+          nameEn: "Left Rail & Resource Category Strip",
+          layoutZh: "左轨加频道条",
+          layoutEn: "Rail + Filter",
+          noteZh: "延续左侧统一固定导航，顶部按 Trending / Category / Price 组织工具与组件筛选。",
+          noteEn: "Preserves the monochrome left rail above Trending, Category, and Price resource controls.",
+          bounds: {
+            desktop: { topPct: 0, heightPct: 1.43 },
+            mobile: { topPct: 0, heightPct: 1.4 }
           }
         },
         {
-          index: "05",
-          nameZh: "底部转化收口与多列目录页脚",
-          nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
+          index: "02",
+          nameZh: "八大分类横滑工具卡片库（AI / MCP / Kits / Icons）",
+          nameEn: "Categorized Tool & UI Kit Library Rows",
+          layoutZh: "多行横向卡",
+          layoutEn: "Category Rows",
+          noteZh: "按 Design apps、AI builders、AI skills、MCP servers、Kits、Icons 等 11 个分类横排 16:9 封面 + 点赞收藏卡片。",
+          noteEn: "Horizontal category shelves spanning Design Apps, AI Builders, MCP Servers, UI Kits, Icons, and Mockups.",
           bounds: {
-            desktop: {
-              topPct: 83.13,
-              heightPct: 16.87
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 1.43, heightPct: 93.57 },
+            mobile: { topPct: 1.4, heightPct: 92.6 }
+          }
+        },
+        {
+          index: "03",
+          nameZh: "精选学习资源收尾行",
+          nameEn: "Learning Shelf Closing Band",
+          layoutZh: "学习卡收尾",
+          layoutEn: "Closing Shelf",
+          noteZh: "底部以设计书单与交互课程卡片收束全页。",
+          noteEn: "Concludes cleanly with curated UI engineering and motion learning cards.",
+          bounds: {
+            desktop: { topPct: 95.0, heightPct: 5.0 },
+            mobile: { topPct: 94.0, heightPct: 6.0 }
+          }
+        }
+      ]
+    },
+    {
+      id: "changelog",
+      titleZh: "招聘广场",
+      titleEn: "Jobs",
+      path: "/jobs",
+      url: "https://layers.to/jobs",
+      desktopImg: "/catalog/layers/pages/changelog-desktop.jpg",
+      mobileImg: "/catalog/layers/pages/changelog-mobile.jpg",
+      anatomy: [
+        {
+          index: "01",
+          nameZh: "左侧导航轨与 $99 发布岗位主标题区",
+          nameEn: "Left Rail & $99 Job Post Hero",
+          layoutZh: "左轨加发布台",
+          layoutEn: "Rail + Job Hero",
+          noteZh: "实测高 72px 顶部延续，居中 Find work you'll want to show off 标题配 6px 纯黑 Post a job for $99 主钮。",
+          noteEn: "Centered masthead spotlighting the sharp obsidian $99 job-posting CTA above 62,000+ designer reach stats.",
+          bounds: {
+            desktop: { topPct: 0, heightPct: 14.0 },
+            mobile: { topPct: 0, heightPct: 16.0 }
+          }
+        },
+        {
+          index: "02",
+          nameZh: "Type/Experience/Remote 筛选条与极简岗位列表",
+          nameEn: "Filter Bar & Monochrome Design Job List",
+          layoutZh: "筛栏职位表",
+          layoutEn: "Filter + Job Rows",
+          noteZh: "单列细边框卡片展示 Figma、Perplexity、Duolingo、PostHog 等名企设计岗位，严格保持纯白底与灰度发布日期。",
+          noteEn: "Single-column bordered rows listing design roles at Figma, Perplexity, Duolingo, and PostHog with zero decorative clutter.",
+          bounds: {
+            desktop: { topPct: 14.0, heightPct: 86.0 },
+            mobile: { topPct: 16.0, heightPct: 84.0 }
+          }
+        }
+      ]
+    },
+    {
+      id: "docs",
+      titleZh: "设计师名录",
+      titleEn: "Designers",
+      path: "/designers",
+      url: "https://layers.to/designers",
+      desktopImg: "/catalog/layers/pages/docs-desktop.jpg",
+      mobileImg: "/catalog/layers/pages/docs-mobile.jpg",
+      anatomy: [
+        {
+          index: "01",
+          nameZh: "推荐设计师横卡与七维技能筛栏",
+          nameEn: "Trending Designers & 7-Filter Toolbar",
+          layoutZh: "横卡加筛栏",
+          layoutEn: "Trending + Filters",
+          noteZh: "顶部横向滚动陈列头部创作者头像及代表作缩略图，下方提供国家、技能、时薪与 Available for hire 拨片。",
+          noteEn: "Horizontal featured creator carousel above Country, Skill, Experience, Budget, and Available-for-hire controls.",
+          bounds: {
+            desktop: { topPct: 0, heightPct: 24.0 },
+            mobile: { topPct: 0, heightPct: 20.0 }
+          }
+        },
+        {
+          index: "02",
+          nameZh: "三列设计师三联作品集卡矩阵与注册收口",
+          nameEn: "3-Col Designer Trio-Shot Grid & Sign-Up Gate",
+          layoutZh: "三联名片墙",
+          layoutEn: "Trio-Shot Cards",
+          noteZh: "每张名片内置三幅最新作品缩略图、头像昵称与纯黑 Follow 钮，底部以虚化渐变接 See every designer 注册卡片。",
+          noteEn: "Each creator card pairs 3 mini-thumbnails with a sharp black Follow pill above the blurred See every designer CTA.",
+          bounds: {
+            desktop: { topPct: 24.0, heightPct: 76.0 },
+            mobile: { topPct: 20.0, heightPct: 80.0 }
           }
         }
       ]
@@ -116,67 +197,67 @@ export const layersScrapedData: CatalogScrapedData = {
       id: "layers-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 64px (y: 0px)",
+      bbox: "1440 × 72px (y: 0px)",
       img: "/catalog/layers/sections/01-header.jpg",
-      nameZh: "通栏顶栏导航",
-      nameEn: "Top Navigation Header",
-      noteZh: "实测高度 64px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 64px top bar organizing logo mark, navigation links, and primary CTA."
+      nameZh: "左侧导航轨顶端与横排分类筛选条",
+      nameEn: "Left Rail Top & Horizontal Category Filter Strip",
+      noteZh: "实测 72px 顶部在极简灰色标签（Minimalist / Mobile Design / Landing Page）旁右置 Trending 排序下拉。",
+      noteEn: "72px filter header pairing #F3F4F6 category chips with the Trending sort dropdown and monochrome sidebar header."
     },
     {
       id: "layers-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 800px (y: 64px)",
+      bbox: "1440 × 840px (y: 72px)",
       img: "/catalog/layers/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "首屏三列高清作品瀑布流与右侧最新岗位卡",
+      nameEn: "3-Column Masonry Shot Feed & Latest Jobs Card",
+      noteZh: "无任何营销横幅遮挡，左 Rail 配三列设计师作品缩略图与右侧 SumUp/Perplexity/Figma 极简招聘列表同步入眼。",
+      noteEn: "Direct-to-feed layout pairing the 200px left sidebar, 3-column creator shots, and crisp Latest jobs card."
     },
     {
       id: "layers-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 720px (y: 896px)",
+      bbox: "1440 × 840px (y: 920px)",
       img: "/catalog/layers/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "高密度设计系统、硬件及暗黑图表作品网格",
+      nameEn: "High-Density UI Systems & Dark Telemetry Shots",
+      noteZh: "统一 10px 圆角与 1px 细描边承托高反差仪表盘、实体品牌与网页概念作品，底角仅保留迷你创作者头像。",
+      noteEn: "10px-radius monochrome card grid putting 100% focus on community UI dashboards and brand explorations."
     },
     {
       id: "layers-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 720px (y: 1664px)",
+      bbox: "1440 × 840px (/docs y: 60px)",
       img: "/catalog/layers/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "设计师名录页三联作品卡片与纯黑 Follow 按钮",
+      nameEn: "Designers Directory Trio-Shot Cards & Follow Pill",
+      noteZh: "七维条件筛选栏下方按三列排布每位设计师的三连作品缩略图、@账号与 6px 纯黑 Follow 按钮。",
+      noteEn: "Filter toolbar above 3-column creator cards featuring trio thumbnails and sharp obsidian Follow buttons."
     },
     {
       id: "layers-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 720px (/home y: 2176px)",
+      bbox: "1440 × 840px (/pricing y: 60px)",
       img: "/catalog/layers/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "设计资源库分组货架（Design Apps / AI Builders）",
+      nameEn: "Resources Library Shelves (Design Apps & Code Tools)",
+      noteZh: "清晰分类横列 Figma、Framer、Webflow、Sketch 与前端 AI 工具卡，保持整洁统一纯白灰阶骨架。",
+      noteEn: "Categorized resource shelves showcasing Figma, Framer, Webflow, Sketch, and developer tools."
     },
     {
       id: "layers-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 540px (y: 2660px)",
+      bbox: "1440 × 480px (/docs y: 1547px)",
       img: "/catalog/layers/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "模糊渐隐预览与 See every designer 引导收尾",
+      nameEn: "Blurred Gallery Tail & See Every Designer Gate",
+      noteZh: "在设计师名录末排轻柔雾化渐变之上居中落位 See every designer 注册双按钮，保持瀑布流克制收束。",
+      noteEn: "Centered Log in / Join for free directory gate floating over softly faded portfolio rows."
     }
   ],
   measuredColors: [
@@ -243,6 +324,16 @@ export const layersScrapedData: CatalogScrapedData = {
       lineHeight: "20px",
       tracking: "0px",
       cssSnippet: "font-family: \"Inter\", sans-serif; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0px; color: #374151;"
+    },
+    {
+      level: "Job Meta Micro",
+      detectedFamily: "Inter",
+      freeAlternative: "Inter",
+      size: "12px",
+      weight: "500",
+      lineHeight: "16px",
+      tracking: "0px",
+      cssSnippet: "font-family: \"Inter\", sans-serif; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: 0px; color: #6B7280;"
     }
   ],
   measuredGeometry: [

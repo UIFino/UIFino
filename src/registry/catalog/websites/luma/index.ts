@@ -20,22 +20,22 @@ export const lumaSpec: CatalogBrandSpec = {
     "gradient-accent"
   ],
   shortTagsZh: [
-    "桌面网站",
-    "生活出行",
-    "海报图卡",
-    "轻盈活动"
+    "明澈留白",
+    "方图海报",
+    "洋红渐标",
+    "黑丸阴影"
   ],
   shortTagsEn: [
-    "Website",
-    "Consumer & Travel",
-    "Event Posters",
-    "Airy Light"
+    "Airy White",
+    "Square Posters",
+    "Magenta Gradient",
+    "Shadow Pill CTA"
   ],
   goodForZh: [
     "活动报名",
     "社区聚会",
     "城市发现",
-    "轻量化消费产品"
+    "轻量社交"
   ],
   goodForEn: [
     "Event Ticketing",
@@ -89,7 +89,7 @@ export const lumaSpec: CatalogBrandSpec = {
     border: "#EBEBEB",
     ink: "#151515",
     muted: "#757575",
-    accent: "#E13880",
+    accent: "#C82368",
     accentFg: "#FFFFFF"
   },
   dark: {
@@ -100,7 +100,7 @@ export const lumaSpec: CatalogBrandSpec = {
     ink: "#FFFFFF",
     muted: "#9DA3AE",
     accent: "#F25CA2",
-    accentFg: "#FFFFFF"
+    accentFg: "#131517"
   },
   rules: [
     "Keep 85% of the page crisp #FFFFFF with ultra-minimal 1px #EBEBEB borders so colorful square event posters become the visual heroes.",
@@ -117,12 +117,14 @@ export const lumaSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER drown the entire page in purple/pink hero gradients—Luma's magic is pure white space letting poster art shine.",
     "NEVER crop square 1:1 event posters into narrow 16:9 strips or overlay loud text badges on top of poster artwork.",
-    "NEVER bloat the 58px transparent top bar with multi-level menus; keep just the left sparkle icon and right Sign In pill."
+    "NEVER bloat the 58px transparent top bar with multi-level menus; keep just the left sparkle icon and right Sign In pill.",
+    "NEVER flatten the primary Create Your First Event pill shadow or tint card borders heavy gray."
   ],
   antiAiRulesZh: [
     "严禁把纯白页面改成大面积粉紫弥散底色，Luma 的高级感源于干净留白托举海报本身。",
     "严禁把 1:1 正方形活动海报硬裁成扁长条或在海报表面叠加杂乱标签。",
-    "58px 极简顶栏严禁塞入复杂菜单，仅保留左侧星标与右侧浅灰 Sign In 胶囊。"
+    "58px 极简顶栏严禁塞入复杂菜单，仅保留左侧星标与右侧浅灰 Sign In 胶囊。",
+    "严禁去掉深黑主按钮的柔和多层弥散阴影，或用厚重边框包围轻盈卡片。"
   ],
   scraped: lumaScrapedData
 };

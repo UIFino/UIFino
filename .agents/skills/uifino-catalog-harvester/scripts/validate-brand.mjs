@@ -334,6 +334,25 @@ if (spec) {
         `index.ts logoSvg looks like a synthetic placeholder (only basic circle/rect without <path>/<polygon>); extract the real brand SVG mark`
       );
     }
+    if (!/currentColor/i.test(spec.logoSvg)) {
+      const hexFills = [...spec.logoSvg.matchAll(/(?:fill|stroke)\s*=\s*["'](#[0-9A-Fa-f]{3,6}|black)["']/gi)].map(
+        (m) => {
+          const raw = m[1].toLowerCase();
+          if (raw === "black") return "#000000";
+          if (raw.length === 4) return `#${raw[1]}${raw[1]}${raw[2]}${raw[2]}${raw[3]}${raw[3]}`;
+          return raw;
+        }
+      );
+      if (hexFills.length > 0) {
+        const lums = hexFills.map((h) => hexLuminance(h)).filter((v) => v !== null);
+        const maxLum = lums.length ? Math.max(...lums) : 1;
+        if (maxLum < 0.08) {
+          warnings.push(
+            `index.ts logoSvg only uses hardcoded near-black fill/stroke (${[...new Set(hexFills)].join(", ")}) which disappears in Dark UI; prefer fill="currentColor" unless it sits on an explicit bright backing badge`
+          );
+        }
+      }
+    }
   }
 
   validateShortTagList("shortTagsZh", spec.shortTagsZh, 3);
@@ -488,6 +507,11 @@ if (scrapedData) {
     if (mobDim.chroma === "4:2:0") {
       errors.push(
         `page[${pg.id}].mobileImg uses blurry 4:2:0 JPEG subsampling; re-encode via stitch-hd.py (4:4:4)`
+      );
+    }
+    if (mobDim.height >= 35900 || deskDim.height >= 35900) {
+      warnings.push(
+        `page[${pg.id}] height (${deskDim.height}px desktop / ${mobDim.height}px mobile) is near/at capture ceiling (>=35900px); visually inspect bottom to verify zero mid-card truncation and complete footer`
       );
     }
 

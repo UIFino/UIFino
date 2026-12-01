@@ -361,6 +361,15 @@ async function normalizeForFullPageCapture(cdp) {
           r.height <= 145;
 
         if (cs.position === "sticky") {
+          const isBottomStickyBar =
+            cs.bottom !== "auto" &&
+            parseFloat(cs.bottom) <= 24 &&
+            r.top >= vh * 0.55 &&
+            r.height <= 180;
+          if (isBottomStickyBar) {
+            el.style.setProperty("display", "none", "important");
+            continue;
+          }
           el.style.setProperty("position", "relative", "important");
           el.style.setProperty("top", "auto", "important");
           el.style.setProperty("bottom", "auto", "important");
@@ -386,7 +395,8 @@ async function normalizeForFullPageCapture(cdp) {
         if (cs.position === "fixed") {
           const isHiddenOverlay =
             cs.pointerEvents === "none" || cs.opacity === "0" || cs.visibility === "hidden";
-          if (isHiddenOverlay && !el.querySelector("h1, main")) {
+          const isBottomBar = r.bottom >= vh - 80 && r.top >= vh * 0.5 && r.height <= 260;
+          if ((isHiddenOverlay && !el.querySelector("h1, main")) || isBottomBar) {
             el.style.setProperty("display", "none", "important");
           } else if (r.width >= vw * 0.85 && r.height >= vh * 0.75 && r.top <= 10) {
             el.style.setProperty("position", "absolute", "important");
@@ -395,7 +405,7 @@ async function normalizeForFullPageCapture(cdp) {
             // Top-corner fixed logo / floating nav button: pin once at top so it never stamps 15x on tiles!
             el.style.setProperty("position", "absolute", "important");
             el.style.setProperty("top", Math.max(0, Math.round(r.top)) + "px", "important");
-          } else if (r.top > 130 && r.height < 260) {
+          } else if (r.top > 130 && r.height < 360) {
             el.style.setProperty("display", "none", "important");
           }
         }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { POST } from "@/app/api/mcp/route";
+import { getAllComponentsFlat } from "@/registry/components";
 
 async function invokeComponentTool(args: Record<string, unknown>) {
   const req = new Request("http://localhost:3000/api/mcp", {
@@ -48,16 +49,16 @@ describe("POST /api/mcp get_component_code", () => {
 
   it("returns explicit error and availableIds for unknown or excluded draft ids even with assetType='all'", async () => {
     const payload = await invokeComponentTool({
-      id: "bento-protocol-grid",
+      id: "motion-smooth-accordion",
       assetType: "all"
     });
 
     expect(typeof payload.error).toBe("string");
-    expect(String(payload.error)).toContain("bento-protocol-grid");
+    expect(String(payload.error)).toContain("motion-smooth-accordion");
     expect(payload.componentCode).toBeUndefined();
     expect(Array.isArray(payload.availableIds)).toBe(true);
     expect((payload.availableIds as string[]).length).toBeGreaterThan(0);
-    expect(payload.availableIds).not.toContain("bento-protocol-grid");
+    expect(payload.availableIds).not.toContain("motion-smooth-accordion");
   });
 
   it("lists and filters published components by query and assetType with descZh and tags", async () => {
@@ -69,10 +70,14 @@ describe("POST /api/mcp get_component_code", () => {
     expect(Array.isArray(qItems[0]?.tags)).toBe(true);
     expect(typeof qItems[0]?.shadcnRegistryPath).toBe("string");
 
+    const expectedBlocks = getAllComponentsFlat().filter(
+      (item) => item.assetType === "block"
+    ).length;
     const byBlocks = await invokeComponentTool({ assetType: "block" });
     const bItems = byBlocks.items as Array<Record<string, unknown>>;
     expect(byBlocks.total).toBe(bItems.length);
-    expect(bItems.length).toBe(4);
+    expect(bItems.length).toBe(expectedBlocks);
+    expect(bItems.some((item) => item.id === "cmdk-protocol-palette")).toBe(true);
     expect(bItems.every((item) => item.assetType === "block")).toBe(true);
   });
 });

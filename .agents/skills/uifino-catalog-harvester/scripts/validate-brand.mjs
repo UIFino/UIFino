@@ -684,6 +684,38 @@ if (scrapedData) {
     }
   }
 
+  if (kindDir === "websites") {
+    const referencedSections = new Set(
+      (scrapedData.sections || []).map((s) => path.basename(String(s.img || "")))
+    );
+    const sectionsDirDisk = path.join(publicRoot, "catalog", brandId, "sections");
+    if (fs.existsSync(sectionsDirDisk)) {
+      for (const f of fs.readdirSync(sectionsDirDisk)) {
+        if (!referencedSections.has(f)) {
+          errors.push(
+            `Orphan unreferenced file in sections/: public/catalog/${brandId}/sections/${f} (not referenced by scraped.ts; delete stale files before commit)`
+          );
+        }
+      }
+    }
+
+    const referencedPages = new Set();
+    for (const pg of scrapedData.pages || []) {
+      if (pg.desktopImg) referencedPages.add(path.basename(String(pg.desktopImg)));
+      if (pg.mobileImg) referencedPages.add(path.basename(String(pg.mobileImg)));
+    }
+    const pagesDirDisk = path.join(publicRoot, "catalog", brandId, "pages");
+    if (fs.existsSync(pagesDirDisk)) {
+      for (const f of fs.readdirSync(pagesDirDisk)) {
+        if (!referencedPages.has(f)) {
+          errors.push(
+            `Orphan unreferenced file in pages/: public/catalog/${brandId}/pages/${f} (not referenced by scraped.ts; delete stale files before commit)`
+          );
+        }
+      }
+    }
+  }
+
   const rawProbe = path.join(publicRoot, "catalog", brandId, "raw-probe.json");
   if (fs.existsSync(rawProbe)) {
     errors.push(`Temporary raw-probe.json still exists at ${rawProbe} (must be deleted before validation passes)`);

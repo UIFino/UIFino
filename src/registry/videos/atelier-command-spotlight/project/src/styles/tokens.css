@@ -1,0 +1,43 @@
+/* Atelier Command Spotlight — Unified --vid-* Semantic Tokens (Raycast Dark Default) */
+:root,
+[data-theme="dark"],
+[data-vid-mode="dark"] {
+  --vid-canvas: #07080a;
+  --vid-surface: #111214;
+  --vid-elevated: #1b1c1e;
+  --vid-border: #2f3031;
+  --vid-ink: #ffffff;
+  --vid-muted: #9c9c9d;
+  --vid-accent: #ff6363;
+  --vid-accent-fg: #07080a;
+  --vid-accent-text: #ff7e7e;
+  --vid-accent-soft: rgba(255, 99, 99, 0.14);
+  --vid-ok: #30a46c;
+  --vid-warn: #f5a524;
+  --vid-danger: #f06060;
+  --vid-radius: 10px;
+  --vid-font-display: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vid-font-body: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vid-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-theme="light"],
+[data-vid-mode="light"] {
+  --vid-canvas: #f8f8f9;
+  --vid-surface: #ffffff;
+  --vid-elevated: #efeff2;
+  --vid-border: #e1e1e6;
+  --vid-ink: #121215;
+  --vid-muted: #575762;
+  --vid-accent: #d72a2a;
+  --vid-accent-fg: #ffffff;
+  --vid-accent-text: #c42323;
+  --vid-accent-soft: rgba(215, 42, 42, 0.1);
+  --vid-ok: #18794e;
+  --vid-warn: #b45309;
+  --vid-danger: #c62828;
+  --vid-radius: 10px;
+  --vid-font-display: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vid-font-body: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vid-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}

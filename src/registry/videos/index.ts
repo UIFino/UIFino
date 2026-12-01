@@ -1,6 +1,9 @@
 import { anvilCliWorkflow } from "./anvil-cli-workflow/meta";
+import { atelierCommandSpotlight } from "./atelier-command-spotlight/meta";
 import { kestrelLaunchFilm } from "./kestrel-launch-film/meta";
 import { meridianV3Changelog } from "./meridian-v3-changelog/meta";
+import { monolithKineticManifesto } from "./monolith-kinetic-manifesto/meta";
+import { solsticeAnnualMetrics } from "./solstice-annual-metrics/meta";
 import type { VideoTemplateSpec } from "./_taxonomy";
 
 export * from "./_taxonomy";
@@ -14,7 +17,10 @@ export * from "./details";
 export const VIDEO_ITEMS: readonly VideoTemplateSpec[] = [
   kestrelLaunchFilm,
   meridianV3Changelog,
-  anvilCliWorkflow
+  anvilCliWorkflow,
+  atelierCommandSpotlight,
+  monolithKineticManifesto,
+  solsticeAnnualMetrics
 ];
 
 export function findVideoById(id: string): VideoTemplateSpec | undefined {

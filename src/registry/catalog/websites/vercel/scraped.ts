@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const vercelScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-01",
   containerMaxWidth: "1200px",
   pages: [
     {
@@ -22,33 +22,21 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "高度 64px，左侧三角标与 4 项精简导航，右侧以 1px #EBEBEB 细环白底按钮配纯黑 Sign Up 锚点。",
           noteEn: "64px height; triangle mark and 4 links left, #FFFFFF 1px-ring secondary actions paired with #171717 Sign Up right.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 1.52
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.71
-            }
+            desktop: { topPct: 0, heightPct: 1.04 },
+            mobile: { topPct: 0, heightPct: 0.91 }
           }
         },
         {
           index: "02",
           nameZh: "三栏首屏舞台与客户标志带",
           nameEn: "3-Column Hero & Logo Strip",
-          layoutZh: "三栏对称 + 6 标",
+          layoutZh: "三栏加六标",
           layoutEn: "3-Col + 6 Logos",
           noteZh: "左侧 64px GeistSans 紧字距大标题与黑白双胶囊，居中黑三角视觉锚点，右侧 Geist Mono 三行宣言，底部 6 枚单色标杆客户标。",
           noteEn: "Left 64px tight-tracked GeistSans title with black/white pills, central triangle mark, right Geist Mono manifesto, anchored by 6 monochrome logos.",
           bounds: {
-            desktop: {
-              topPct: 1.52,
-              heightPct: 14.11
-            },
-            mobile: {
-              topPct: 3.71,
-              heightPct: 13.11
-            }
+            desktop: { topPct: 1.04, heightPct: 15.66 },
+            mobile: { topPct: 0.91, heightPct: 14.89 }
           }
         },
         {
@@ -56,37 +44,25 @@ export const vercelScrapedData: CatalogScrapedData = {
           nameZh: "三段错位客户案例实景带",
           nameEn: "Alternating Customer Showcases",
           layoutZh: "左右交替三段",
-          layoutEn: "3 Alternating Splits",
+          layoutEn: "3-Stage Split",
           noteZh: "依次以 Notion AI 对话、Zapier 百万级流量与 Mintlify 文档平台为实景，56px 标题配右侧 24px 导语与精简能力清单。",
           noteEn: "Three alternating real-product case studies (Notion, Zapier, Mintlify) pairing 56px headings with 24px lead copy and feature lists.",
           bounds: {
-            desktop: {
-              topPct: 15.63,
-              heightPct: 44.28
-            },
-            mobile: {
-              topPct: 16.82,
-              heightPct: 40.8
-            }
+            desktop: { topPct: 16.7, heightPct: 43.33 },
+            mobile: { topPct: 15.8, heightPct: 41.2 }
           }
         },
         {
           index: "04",
           nameZh: "近期发布不对称便当格",
           nameEn: "Recently Shipped Bento Grid",
-          layoutZh: "左 1 右 2 便当格",
-          layoutEn: "1+2 Asymmetric Bento",
+          layoutZh: "不对称便当格",
+          layoutEn: "1+2 Bento Grid",
           noteZh: "纯白 1px 细框卡片组成 1+2 网格，左侧高卡展示 Backends 折角视觉，右侧上下叠放 Agents 对话卡与 Sandbox 阵列卡。",
           noteEn: "Crisp 1px-bordered white cards in a 1+2 asymmetric bento highlighting Backends, Agents chat stream, and Sandbox matrix.",
           bounds: {
-            desktop: {
-              topPct: 59.91,
-              heightPct: 15.62
-            },
-            mobile: {
-              topPct: 57.62,
-              heightPct: 15.28
-            }
+            desktop: { topPct: 60.03, heightPct: 14.97 },
+            mobile: { topPct: 57, heightPct: 15.5 }
           }
         },
         {
@@ -98,33 +74,21 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "大留白衬托居中 56px 收尾标题，下方并列纯黑 Deploy now 主胶囊与带生态图标的一键复制命令胶囊。",
           noteEn: "Generous #FAFAFA whitespace framing a centered headline over black Deploy now pill and agent onboarding copy pill.",
           bounds: {
-            desktop: {
-              topPct: 75.53,
-              heightPct: 11.61
-            },
-            mobile: {
-              topPct: 72.9,
-              heightPct: 7.1
-            }
+            desktop: { topPct: 75, heightPct: 11.2 },
+            mobile: { topPct: 72.5, heightPct: 6.8 }
           }
         },
         {
           index: "06",
           nameZh: "六列双层站点地图与状态页脚",
           nameEn: "6-Column Sitemap & Status Footer",
-          layoutZh: "两排 6 列 + 状态条",
-          layoutEn: "2×6 Grid + Telemetry",
+          layoutZh: "双排六列目录",
+          layoutEn: "2×6 + Status Bar",
           noteZh: "两排 6 列高密度目录覆盖产品、框架、SDK 与合规，左下角以 #0072F5 蓝点配等宽体展示系统状态，右下角提供主题切换器。",
           noteEn: "Two 6-column directory tiers anchored by a #0072F5 monospace status indicator on the left and theme switcher on the right.",
           bounds: {
-            desktop: {
-              topPct: 87.14,
-              heightPct: 12.86
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 86.2, heightPct: 13.8 },
+            mobile: { topPct: 79.3, heightPct: 20.7 }
           }
         }
       ]
@@ -147,71 +111,47 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "高度 64px，与首页保持完全一致的极简顶栏与按钮尺寸。",
           noteEn: "64px height matching the homepage navigation chrome and 64px action buttons.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.71
-            }
+            desktop: { topPct: 0, heightPct: 0.4 },
+            mobile: { topPct: 0, heightPct: 0.33 }
           }
         },
         {
           index: "02",
           nameZh: "三档竖线分割套餐卡",
           nameEn: "3-Tier Hairline Pricing Cards",
-          layoutZh: "3 等列 1px 竖线",
+          layoutZh: "三列竖线卡",
           layoutEn: "3-Col Divided",
           noteZh: "Hobby（$0）、Pro（$20，附 Popular 灰标）与 Enterprise（Custom）三列共框竖线分割，仅 Pro 主行动钮使用实心纯黑胶囊。",
           noteEn: "Shared-border 3-column grid for Hobby ($0), Pro ($20 with subtle Popular tag), and Enterprise (Custom); only Pro uses solid #171717 CTA.",
           bounds: {
-            desktop: {
-              topPct: 2,
-              heightPct: 6.06
-            },
-            mobile: {
-              topPct: 3.71,
-              heightPct: 8.8
-            }
+            desktop: { topPct: 0.4, heightPct: 7.6 },
+            mobile: { topPct: 0.33, heightPct: 9.67 }
           }
         },
         {
           index: "03",
           nameZh: "按量计费架构与全量价目表",
           nameEn: "Usage-Based & Full Rate Matrix",
-          layoutZh: "分组细线对账表",
-          layoutEn: "Grouped Rate Tables",
+          layoutZh: "分组细线表",
+          layoutEn: "Grouped Tables",
           noteZh: "按 CDN 流量、Fluid Compute、AI Gateway、安全防护与可观测性逐项列明配额与超额单价，全部数字严格等宽对齐。",
           noteEn: "Comprehensive hairline comparison tables covering Delivery Network, Fluid Compute, AI Gateway, and Security with tabular pricing figures.",
           bounds: {
-            desktop: {
-              topPct: 8.06,
-              heightPct: 75.06
-            },
-            mobile: {
-              topPct: 12.51,
-              heightPct: 67.49
-            }
+            desktop: { topPct: 8, heightPct: 84.5 },
+            mobile: { topPct: 10, heightPct: 79.8 }
           }
         },
         {
           index: "04",
           nameZh: "底部企业咨询与六栏页脚",
           nameEn: "Enterprise CTA & 6-Column Footer",
-          layoutZh: "转化条 + 6 列页脚",
-          layoutEn: "CTA + 6-Col Footer",
+          layoutZh: "转化加页脚",
+          layoutEn: "CTA + 6-Col",
           noteZh: "页尾衔接团队迁移与企业顾问入口，底部收口至统一的双排六栏页脚。",
           noteEn: "Closing enterprise consultation banner flowing directly into the standard 2×6 sitemap footer.",
           bounds: {
-            desktop: {
-              topPct: 83.12,
-              heightPct: 16.88
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 92.5, heightPct: 7.5 },
+            mobile: { topPct: 89.8, heightPct: 10.2 }
           }
         }
       ]
@@ -234,14 +174,8 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "高度 64px，保持全站统一的顶栏高度与纯黑注册主钮。",
           noteEn: "Consistent 64px global navigation bar across marketing and editorial routes.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 3.1
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.71
-            }
+            desktop: { topPct: 0, heightPct: 2.61 },
+            mobile: { topPct: 0, heightPct: 1.55 }
           }
         },
         {
@@ -253,52 +187,34 @@ export const vercelScrapedData: CatalogScrapedData = {
           noteZh: "大号左对齐 Changelog 标题下方平铺 9 枚频道切换标签，右侧对齐圆角搜索框与 RSS 订阅图标。",
           noteEn: "Left-aligned heading above 9 category tabs paired with a pill search input and RSS icon on the right.",
           bounds: {
-            desktop: {
-              topPct: 3.1,
-              heightPct: 10.22
-            },
-            mobile: {
-              topPct: 3.71,
-              heightPct: 9.77
-            }
+            desktop: { topPct: 2.61, heightPct: 8.59 },
+            mobile: { topPct: 1.55, heightPct: 6.45 }
           }
         },
         {
           index: "03",
           nameZh: "左时间竖轴与双栏日志流",
           nameEn: "Date Timeline & Release Stream",
-          layoutZh: "左日期轴 + 右条目",
+          layoutZh: "左日期右条目",
           layoutEn: "2-Col Timeline",
           noteZh: "左侧以 1px 浅灰细竖线串联发布日期，右侧纵向排列无外框更新标题、一句话摘要与作者小头像组。",
           noteEn: "1px vertical hairline date rail on the left paired with frameless release titles, crisp summaries, and author avatar stacks.",
           bounds: {
-            desktop: {
-              topPct: 13.32,
-              heightPct: 66.68
-            },
-            mobile: {
-              topPct: 13.48,
-              heightPct: 66.52
-            }
+            desktop: { topPct: 11.2, heightPct: 54.25 },
+            mobile: { topPct: 8, heightPct: 44.6 }
           }
         },
         {
           index: "04",
           nameZh: "六列双层站点地图与页脚",
           nameEn: "6-Column Sitemap Footer",
-          layoutZh: "两排 6 列",
+          layoutZh: "两排六列格",
           layoutEn: "2×6 Directory",
           noteZh: "底部保留完整的 12 组全站目录与系统状态遥测条。",
           noteEn: "Full 12-group architectural directory footer with live system status telemetry.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 65.45, heightPct: 34.55 },
+            mobile: { topPct: 52.6, heightPct: 47.4 }
           }
         }
       ]
@@ -316,95 +232,65 @@ export const vercelScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "文档顶栏与快捷键入口",
           nameEn: "Docs Topbar & Ask AI Chrome",
-          layoutZh: "品牌 + 子导航 + 操作",
+          layoutZh: "子导航顶栏",
           layoutEn: "Docs Header Bar",
           noteZh: "高度 64px，左侧接入 Docs 子目录切换，右侧提供 Ask AI、Log In 与纯黑 Sign Up 按钮。",
           noteEn: "64px docs navigation bar featuring section menus on the left and Ask AI / Log In / Sign Up actions on the right.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.71
-            }
+            desktop: { topPct: 0, heightPct: 1.18 },
+            mobile: { topPct: 0, heightPct: 0.57 }
           }
         },
         {
           index: "02",
           nameZh: "左侧树导航与文档首屏终端卡",
           nameEn: "Sidebar Tree & Quickstart CLI",
-          layoutZh: "左树 + 双栏首屏",
-          layoutEn: "Sidebar + Split Hero",
+          layoutZh: "左树加双栏",
+          layoutEn: "Sidebar + Hero",
           noteZh: "左侧固定 ⌘K 搜索框与折叠树目录，主区左右分排大标题三按钮组与可切换终端命令卡片。",
           noteEn: "Fixed left ⌘K search and tree menu beside a split hero combining quickstart actions and a tabbed CLI terminal card.",
           bounds: {
-            desktop: {
-              topPct: 2,
-              heightPct: 7.28
-            },
-            mobile: {
-              topPct: 3.71,
-              heightPct: 6.84
-            }
+            desktop: { topPct: 1.18, heightPct: 6.82 },
+            mobile: { topPct: 0.57, heightPct: 8.43 }
           }
         },
         {
           index: "03",
           nameZh: "编码代理接入卡与最近更新",
           nameEn: "Coding Agent Grid & What's New",
-          layoutZh: "3 列卡片 + 日期列表",
-          layoutEn: "3-Col Cards + List",
+          layoutZh: "三列加列表",
+          layoutEn: "3-Col + Feed",
           noteZh: "上方内置一键复制 Agent Prompt 折叠框与 6 枚 3 列白底细框插件卡，下方衔接带日期前缀的最近更新流。",
           noteEn: "Copyable Agent Prompt box and 6 hairline white integration cards above a dated What's New feed.",
           bounds: {
-            desktop: {
-              topPct: 9.28,
-              heightPct: 24.98
-            },
-            mobile: {
-              topPct: 10.55,
-              heightPct: 18.82
-            }
+            desktop: { topPct: 8, heightPct: 26 },
+            mobile: { topPct: 9, heightPct: 22 }
           }
         },
         {
           index: "04",
           nameZh: "分组三列产品能力卡片矩阵",
           nameEn: "Grouped 3-Column Capability Matrix",
-          layoutZh: "多组 3 等列卡片",
-          layoutEn: "Grouped 3-Col Grid",
+          layoutZh: "分组三列卡",
+          layoutEn: "Grouped 3-Col",
           noteZh: "按 Build with AI、Build your app、Secure、Deploy 与 Guides 分组，统一使用单色线框图标 + 1px 浅灰描边白卡。",
           noteEn: "Five thematic sections (AI, App, Security, Deploy, Guides) rendered as uniform 3-column 1px-bordered white cards with monochrome icons.",
           bounds: {
-            desktop: {
-              topPct: 34.26,
-              heightPct: 48.86
-            },
-            mobile: {
-              topPct: 29.37,
-              heightPct: 50.63
-            }
+            desktop: { topPct: 34, heightPct: 48 },
+            mobile: { topPct: 31, heightPct: 50 }
           }
         },
         {
           index: "05",
           nameZh: "文档反馈条与全站页脚",
           nameEn: "Feedback Strip & Footer",
-          layoutZh: "反馈胶囊 + 页脚",
+          layoutZh: "反馈加页脚",
           layoutEn: "Feedback + Footer",
           noteZh: "正文底部提供轻量表情反馈胶囊与下一页引导，底端回归全站标准页脚。",
           noteEn: "Compact emoji helpfulness pill and next-page link transitioning cleanly into the standard footer.",
           bounds: {
-            desktop: {
-              topPct: 83.12,
-              heightPct: 16.88
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 82, heightPct: 18 },
+            mobile: { topPct: 81, heightPct: 19 }
           }
         }
       ]
@@ -439,7 +325,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       nameZh: "客户实景错位叙事段",
       nameEn: "Notion AI Customer Showcase",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 1108px)",
+      bbox: "1440 × 820px (y: 1120px)",
       img: "/catalog/vercel/sections/03-showcase.jpg",
       noteZh: "56px（450 字重、-3.36px 字距）大标题领衔，下方展示纯白 1px 细框真实软件对话界面，右侧紧排 24px 导语与 Features 列表。",
       noteEn: "56px 450-weight section heading over a crisp white real-app preview paired with 24px summary copy and feature links."
@@ -450,7 +336,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       nameZh: "近期发布不对称便当格",
       nameEn: "Recently Shipped 1+2 Bento",
       selector: "<section>",
-      bbox: "1440 × 840px (y: 3526px)",
+      bbox: "1440 × 840px (y: 3680px)",
       img: "/catalog/vercel/sections/04-bento.jpg",
       noteZh: "纯白底色与 1px #EBEBEB 细框构建左 1 右 2 便当格，仅在左下折角点缀一抹克制蓝，其余全部保持极致黑白灰。",
       noteEn: "1+2 white hairline bento grid keeping >95% neutral monochrome surfaces with a single restrained blue corner accent."
@@ -472,7 +358,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       nameZh: "双排六列建筑页脚与遥测条",
       nameEn: "2×6 Directory Footer & Status",
       selector: "<footer>",
-      bbox: "1440 × 840px (y: 5140px)",
+      bbox: "1440 × 846px (y: 4906px)",
       img: "/catalog/vercel/sections/06-footer.jpg",
       noteZh: "两排 6 列无修饰文字目录覆盖 12 个业务域，底部用 #0072F5 蓝色等宽体显示 ALL SYSTEMS NORMAL. 并附三态主题切换器。",
       noteEn: "12-column two-tier sitemap anchored by a #0072F5 monospace status badge and compact 3-mode theme switcher."

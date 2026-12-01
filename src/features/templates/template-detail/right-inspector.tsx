@@ -79,9 +79,9 @@ export function TemplateRightInspector({
       : ["lucide-react"];
 
   return (
-    <aside className="border-hairline bg-surface/40 border-t xl:sticky xl:top-[calc(var(--header-h)+44px)] xl:h-[calc(100dvh-var(--header-h)-44px)] xl:overflow-y-auto xl:border-t-0 xl:border-l">
+    <aside className="border-hairline bg-surface/40 min-w-0 overflow-x-hidden border-t xl:sticky xl:top-[calc(var(--header-h)+44px)] xl:h-[calc(100dvh-var(--header-h)-44px)] xl:overflow-y-auto xl:border-t-0 xl:border-l">
       {/* Region 1: Identity & Primary Delivery Actions */}
-      <div className="border-hairline grid gap-3 border-b p-4">
+      <div className="border-hairline grid min-w-0 gap-3 border-b p-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <DualSwatch swatch={activeSkin.swatch} size="md" />
@@ -113,11 +113,11 @@ export function TemplateRightInspector({
           </Button>
         </a>
 
-        <div className="grid grid-cols-3 gap-1.5">
+        <div className="grid min-w-0 grid-cols-3 gap-1.5">
           <Button
             variant="hairline"
             size="xs"
-            className="h-8 gap-1"
+            className="h-8 min-w-0 gap-1 px-1.5 text-[11px]"
             onClick={() =>
               void copy(
                 shadcnCommand,
@@ -128,12 +128,17 @@ export function TemplateRightInspector({
             <Terminal className="h-3 w-3 shrink-0" />
             <span className="truncate">{t("copyRegistryCmd")}</span>
           </Button>
-          <Button variant="hairline" size="xs" className="h-8 gap-1" onClick={onCopyAiPrompt}>
+          <Button
+            variant="hairline"
+            size="xs"
+            className="h-8 min-w-0 gap-1 px-1.5 text-[11px]"
+            onClick={onCopyAiPrompt}
+          >
             <Sparkles className="h-3 w-3 shrink-0" />
             <span className="truncate">{t("copyAiPromptShort")}</span>
           </Button>
-          <Link href={isolatedHref} target="_blank" rel="noreferrer" className="block">
-            <Button variant="contrast" size="xs" className="h-8 w-full gap-1">
+          <Link href={isolatedHref} target="_blank" rel="noreferrer" className="block min-w-0">
+            <Button variant="contrast" size="xs" className="h-8 w-full min-w-0 gap-1 px-1.5 text-[11px]">
               <span className="truncate">{t("openLiveSandbox")}</span>
               <ExternalLink className="h-3 w-3 shrink-0" />
             </Button>
@@ -150,9 +155,9 @@ export function TemplateRightInspector({
             )
           }
           title={shadcnCommand}
-          className="border-hairline bg-code hover:border-accent-border group flex w-full cursor-pointer items-center justify-between gap-2 border px-2.5 py-2 text-left transition-colors"
+          className="border-hairline bg-code hover:border-accent-border group flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 overflow-hidden border px-2.5 py-2 text-left transition-colors"
         >
-          <span className="text-muted group-hover:text-ink truncate font-mono text-[10.5px]">
+          <span className="text-muted group-hover:text-ink min-w-0 flex-1 truncate font-mono text-[10.5px]">
             $ {shadcnCommand}
           </span>
           <Copy className="text-subtle group-hover:text-accent-text h-3 w-3 shrink-0" />

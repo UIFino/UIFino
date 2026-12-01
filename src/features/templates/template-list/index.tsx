@@ -175,9 +175,12 @@ export function TemplatesListView() {
                       </p>
 
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        {tpl.routes.map((route) => (
-                          <Badge key={route} className="text-muted text-[10.5px]">
-                            {route}
+                        {(tpl.detailOverride?.routePages?.length
+                          ? tpl.detailOverride.routePages.map((rp) => (isZh ? rp.labelZh : rp.labelEn))
+                          : tpl.routes
+                        ).map((routeLabel) => (
+                          <Badge key={routeLabel} className="text-muted text-[10.5px]">
+                            {routeLabel}
                           </Badge>
                         ))}
                       </div>

@@ -65,7 +65,7 @@ describe("template-delivery core engine", () => {
   it("returns modular split sections for gold single-page tiered-pricing-page", () => {
     const files = getTemplateFiles(tieredPricingPage);
     expect(files["DESIGN.md"]).toContain("Tiered Pricing Page");
-    expect(files["src/styles/tokens.css"]).toContain("--stp-accent");
+    expect(files["src/styles/tokens.css"]).toContain("--tpl-accent");
     expect(files["src/components/tier-cards.tsx"]).toContain("TierCards");
     expect(files["src/components/plan-comparison.tsx"]).toContain("PlanComparison");
     expect(files["src/components/pricing-faq.tsx"]).toContain("PricingFaq");

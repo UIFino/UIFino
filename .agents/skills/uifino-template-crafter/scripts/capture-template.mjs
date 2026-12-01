@@ -470,6 +470,11 @@ try {
     for (const err of [...runtimeErrors, ...auditFindings]) {
       console.error(`[AUDIT FAIL] ${err}`);
     }
+    if (runtimeErrors.length > 0) {
+      console.error(
+        `[HINT] If a runtime error stack originates outside src/registry/templates/${args.slug}, it may be transient HMR jitter from another parallel track on the shared dev server—re-run once compilation stabilizes.`
+      );
+    }
     process.exit(1);
   }
 

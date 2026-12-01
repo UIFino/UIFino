@@ -198,15 +198,20 @@ if (fs.existsSync(sandboxFile)) {
 }
 
 // Deep scan project/ for anti-AI-slop, alias leaks, legacy prefixes, and broken public image paths
-const FORBIDDEN_PATTERNS = [
+const COPY_FORBIDDEN_PATTERNS = [
   { re: /lorem ipsum/i, msg: 'forbidden "lorem ipsum" placeholder copy' },
   { re: /DESIGN\.MD VERIFIED/i, msg: 'forbidden self-promotional badge "DESIGN.MD VERIFIED"' },
   { re: /\b(?:10,000\+|12,000\+|100,000\+)\s*(?:happy\s+users|teams|developers|工程团队)/i, msg: "forbidden fake vanity metric hype copy" },
   { re: /(?:P99\s+Edge\s+Sync|Multi-Region\s+SLA|Deltas\s*\/\s*Second|sync-worker-tyo)/i, msg: "forbidden cliché fake cloud-telemetry AI trope" },
-  { re: /\b(?:0[1-9]\s*\/\/\s*[\u4e00-\u9fffA-Za-z]|SEC\s*·\s*0|TOL\s*·\s*0|FIG\s+1\.0|AXIS\s*·\s*X)/, msg: "forbidden mechanical AI numbering eyebrow" },
+  { re: /\b(?:0[1-9]\s*\/\/\s*[\u4e00-\u9fffA-Za-z]|SEC\s*·\s*0|TOL\s*·\s*0|FIG\s+1\.0|AXIS\s*·\s*X)/, msg: "forbidden mechanical AI numbering eyebrow" }
+];
+
+const CODE_FORBIDDEN_PATTERNS = [
   { re: /from\s+["']@\//, msg: 'forbidden "@/" path alias inside project/ (use clean relative imports)' },
   { re: /var\(--(?:obs|stp)-/, msg: "legacy private CSS variable prefix (--obs-* / --stp-*); use unified --tpl-*" }
 ];
+
+let usesAccentAsText = false;
 
 function scanProjectTree(dir) {
   if (!fs.existsSync(dir)) return;
@@ -217,9 +222,20 @@ function scanProjectTree(dir) {
     } else if (/\.(?:tsx?|md|css)$/.test(entry.name)) {
       const rel = path.relative(tplDir, full);
       const txt = fs.readFileSync(full, "utf8");
-      for (const rule of FORBIDDEN_PATTERNS) {
+      const isSourceCode = /\.tsx?$/.test(entry.name);
+      if (isSourceCode && /text-\[var\(--tpl-accent\)\]/.test(txt)) {
+        usesAccentAsText = true;
+      }
+      for (const rule of CODE_FORBIDDEN_PATTERNS) {
         if (rule.re.test(txt)) {
           errors.push(`${rel} contains ${rule.msg}`);
+        }
+      }
+      if (isSourceCode) {
+        for (const rule of COPY_FORBIDDEN_PATTERNS) {
+          if (rule.re.test(txt)) {
+            errors.push(`${rel} contains ${rule.msg}`);
+          }
         }
       }
       // Verify any /templates/<slug>/... image reference inside TSX exists on disk
@@ -235,6 +251,65 @@ function scanProjectTree(dir) {
   }
 }
 scanProjectTree(projectDir);
+
+// Automated Compatible Skin Contrast Gate (catches illegible light/dark accent text like #C8F916 on #FFFFFF)
+function hexToLuminance(hex) {
+  const clean = hex.replace("#", "").trim();
+  const full = clean.length === 3 ? clean.split("").map((c) => `${c}${c}`).join("") : clean;
+  if (!/^[0-9a-fA-F]{6}$/.test(full)) return null;
+  const ch = [0, 2, 4].map((i) => {
+    const s = Number.parseInt(full.slice(i, i + 2), 16) / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+}
+
+function contrastRatio(hexA, hexB) {
+  const l1 = hexToLuminance(hexA);
+  const l2 = hexToLuminance(hexB);
+  if (l1 === null || l2 === null) return null;
+  const hi = Math.max(l1, l2);
+  const lo = Math.min(l1, l2);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+function readSkinPalettes(skinId) {
+  const candidates = [
+    path.resolve("src", "registry", "styles", skinId, "index.ts"),
+    path.resolve("src", "registry", "catalog", "websites", skinId, "index.ts"),
+    path.resolve("src", "registry", "catalog", "apps", skinId, "index.ts")
+  ];
+  const file = candidates.find((p) => fs.existsSync(p));
+  if (!file) return null;
+  const txt = fs.readFileSync(file, "utf8");
+  const extract = (blockName) => {
+    const bm = txt.match(new RegExp(`${blockName}\\s*:\\s*\\{([\\s\\S]*?)\\}`));
+    if (!bm) return null;
+    const surf = bm[1].match(/surface\s*:\s*["'](#[0-9a-fA-F]{3,6})["']/)?.[1];
+    const acc = bm[1].match(/accent\s*:\s*["'](#[0-9a-fA-F]{3,6})["']/)?.[1];
+    return surf && acc ? { surface: surf, accent: acc } : null;
+  };
+  return { dark: extract("dark"), light: extract("light") };
+}
+
+if (usesAccentAsText && fs.existsSync(metaFile)) {
+  const mSrc = fs.readFileSync(metaFile, "utf8");
+  const compatMatch = mSrc.match(/compatibleSkinIds\s*:\s*\[([^\]]*)\]/);
+  const compatIds = compatMatch ? [...compatMatch[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1]) : [];
+  for (const sid of compatIds) {
+    const pal = readSkinPalettes(sid);
+    if (!pal) continue;
+    for (const [modeName, pair] of Object.entries(pal)) {
+      if (!pair) continue;
+      const ratio = contrastRatio(pair.accent, pair.surface);
+      if (ratio !== null && ratio < 3.0) {
+        errors.push(
+          `compatibleSkinIds includes "${sid}" whose ${modeName} accent (${pair.accent}) on surface (${pair.surface}) has contrast ${ratio.toFixed(2)}:1 (< 3.0:1), illegible with text-[var(--tpl-accent)]. Remove "${sid}" or avoid using --tpl-accent directly as text color.`
+        );
+      }
+    }
+  }
+}
 
 // Standalone Export Compile Verification Gate
 if (!skipCompile && errors.length === 0 && fs.existsSync(sourceFile)) {

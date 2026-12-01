@@ -2,8 +2,8 @@ import { inflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { buildShadcnRegistryIndex, buildShadcnRegistryItem } from "@/core/ai-delivery";
 import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
+import { ledgerTelemetryAdmin } from "@/registry/templates/ledger-telemetry-admin/meta";
 import { obsidianSaasKit } from "@/registry/templates/obsidian-saas-kit/meta";
-import { parchmentAgentDesk } from "@/registry/templates/parchment-agent-desk/meta";
 import { tieredPricingPage } from "@/registry/templates/tiered-pricing-page/meta";
 import {
   buildScopedTemplateSkinCss,
@@ -73,12 +73,12 @@ describe("template-delivery core engine", () => {
   });
 
   it("synthesizes clean runnable starter files for draft templates without filesSource", () => {
-    const files = getTemplateFiles(parchmentAgentDesk);
-    expect(files["DESIGN.md"]).toContain(parchmentAgentDesk.name);
-    expect(files["package.json"]).toContain(parchmentAgentDesk.id);
+    const files = getTemplateFiles(ledgerTelemetryAdmin);
+    expect(files["DESIGN.md"]).toContain(ledgerTelemetryAdmin.name);
+    expect(files["package.json"]).toContain(ledgerTelemetryAdmin.id);
     expect(files["src/components/shell.tsx"]).toContain("TemplateShell");
     expect(files["src/app/page.tsx"]).toBeTruthy();
-    expect(files["src/app/prompts/page.tsx"]).toBeTruthy();
+    expect(files["src/app/invoices/page.tsx"]).toBeTruthy();
   });
 
   it("builds deterministic ASCII directory trees and chooses smart default files", () => {

@@ -5,10 +5,15 @@ import {
 } from "@/core/codegen";
 import { compileBrandDesignMd, compileBrandTokensCss } from "@/core/design-md";
 import { compileStyleCssVariables, compileStyleDesignMd } from "@/core/styles";
-import { getTemplateDependencies, getTemplateFiles } from "@/core/template-delivery";
+import {
+  getTemplateDependencies,
+  getTemplateFiles,
+  resolveTemplateSkin
+} from "@/core/template-delivery";
 import { resolveWorkbenchTokens } from "@/core/tokens";
 import { CATALOG_ITEMS, findCatalogBrandById } from "@/registry/catalog";
 import { COMPONENT_CATEGORIES, getAllComponentsFlat } from "@/registry/components";
+import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
 import { findUiStyleBySlug, STYLE_ITEMS } from "@/registry/styles";
 import { findTemplateById, TEMPLATE_ITEMS } from "@/registry/templates";
 
@@ -175,141 +180,194 @@ export function buildShadcnRegistryIndex() {
   };
 }
 
-export function buildShadcnRegistryItem(name: string) {
+export interface ShadcnRegistryItemOptions {
+  readonly skinId?: string;
+  readonly radius?: number;
+  readonly density?: string;
+  readonly mode?: string;
+  readonly expectedKind?: "style" | "brand" | "component" | "template";
+  readonly expectedCategory?: string;
+}
+
+export function buildShadcnRegistryItem(
+  name: string,
+  options: ShadcnRegistryItemOptions = {}
+) {
   const clean = name.replace(/\.json$/i, "").trim();
+  const { expectedKind, expectedCategory } = options;
 
   // 1. Style item: style-<slug> or direct <slug>
-  const styleSlug = clean.startsWith("style-") ? clean.slice(6) : clean;
-  const matchedStyle = findUiStyleBySlug(styleSlug);
-  if (matchedStyle) {
-    return {
-      $schema: "https://ui.shadcn.com/schema/registry-item.json",
-      name: `style-${matchedStyle.slug}`,
-      type: "registry:style",
-      title: matchedStyle.name,
-      description: matchedStyle.summaryEn,
-      cssVars: {
-        light: {
-          background: matchedStyle.light.canvas,
-          foreground: matchedStyle.light.ink,
-          card: matchedStyle.light.surface,
-          border: matchedStyle.light.border,
-          primary: matchedStyle.light.accent,
-          "primary-foreground": matchedStyle.light.accentFg
+  if (!expectedKind || expectedKind === "style") {
+    const styleSlug = clean.startsWith("style-") ? clean.slice(6) : clean;
+    const matchedStyle = findUiStyleBySlug(styleSlug);
+    if (matchedStyle) {
+      return {
+        $schema: "https://ui.shadcn.com/schema/registry-item.json",
+        name: `style-${matchedStyle.slug}`,
+        type: "registry:style",
+        title: matchedStyle.name,
+        description: matchedStyle.summaryEn,
+        cssVars: {
+          light: {
+            background: matchedStyle.light.canvas,
+            foreground: matchedStyle.light.ink,
+            card: matchedStyle.light.surface,
+            border: matchedStyle.light.border,
+            primary: matchedStyle.light.accent,
+            "primary-foreground": matchedStyle.light.accentFg
+          },
+          dark: {
+            background: matchedStyle.dark.canvas,
+            foreground: matchedStyle.dark.ink,
+            card: matchedStyle.dark.surface,
+            border: matchedStyle.dark.border,
+            primary: matchedStyle.dark.accent,
+            "primary-foreground": matchedStyle.dark.accentFg
+          }
         },
-        dark: {
-          background: matchedStyle.dark.canvas,
-          foreground: matchedStyle.dark.ink,
-          card: matchedStyle.dark.surface,
-          border: matchedStyle.dark.border,
-          primary: matchedStyle.dark.accent,
-          "primary-foreground": matchedStyle.dark.accentFg
-        }
-      },
-      files: [
-        {
-          path: `styles/${matchedStyle.slug}.css`,
-          type: "registry:file",
-          target: `src/styles/${matchedStyle.slug}.css`,
-          content: compileStyleCssVariables(matchedStyle)
-        },
-        {
-          path: "DESIGN.md",
-          type: "registry:file",
-          target: "DESIGN.md",
-          content: compileStyleDesignMd(matchedStyle)
-        }
-      ]
-    };
+        files: [
+          {
+            path: `styles/${matchedStyle.slug}.css`,
+            type: "registry:file",
+            target: `src/styles/${matchedStyle.slug}.css`,
+            content: compileStyleCssVariables(matchedStyle)
+          },
+          {
+            path: "DESIGN.md",
+            type: "registry:file",
+            target: "DESIGN.md",
+            content: compileStyleDesignMd(matchedStyle)
+          }
+        ]
+      };
+    }
   }
 
   // 2. Brand catalog item: design-<id>
-  const brandId = clean.startsWith("design-") ? clean.slice(7) : clean;
-  const matchedBrand = findCatalogBrandById(brandId);
-  if (matchedBrand) {
-    return {
-      $schema: "https://ui.shadcn.com/schema/registry-item.json",
-      name: `design-${matchedBrand.id}`,
-      type: "registry:style",
-      title: `${matchedBrand.name} DESIGN.md`,
-      description: matchedBrand.summaryEn,
-      files: [
-        {
-          path: "DESIGN.md",
-          type: "registry:file",
-          target: "DESIGN.md",
-          content: compileBrandDesignMd(matchedBrand)
-        },
-        {
-          path: `styles/${matchedBrand.id}-tokens.css`,
-          type: "registry:file",
-          target: `src/styles/${matchedBrand.id}-tokens.css`,
-          content: compileBrandTokensCss(matchedBrand)
-        }
-      ]
-    };
+  if (!expectedKind || expectedKind === "brand") {
+    const brandId = clean.startsWith("design-") ? clean.slice(7) : clean;
+    const matchedBrand = findCatalogBrandById(brandId);
+    if (matchedBrand) {
+      return {
+        $schema: "https://ui.shadcn.com/schema/registry-item.json",
+        name: `design-${matchedBrand.id}`,
+        type: "registry:style",
+        title: `${matchedBrand.name} DESIGN.md`,
+        description: matchedBrand.summaryEn,
+        files: [
+          {
+            path: "DESIGN.md",
+            type: "registry:file",
+            target: "DESIGN.md",
+            content: compileBrandDesignMd(matchedBrand)
+          },
+          {
+            path: `styles/${matchedBrand.id}-tokens.css`,
+            type: "registry:file",
+            target: `src/styles/${matchedBrand.id}-tokens.css`,
+            content: compileBrandTokensCss(matchedBrand)
+          }
+        ]
+      };
+    }
   }
 
   // 3. Component item
-  const compFlat = getAllComponentsFlat().find((c) => c.id === clean);
-  if (compFlat) {
-    const cat = COMPONENT_CATEGORIES.find((c) => c.id === compFlat.categoryId)!;
-    const tokens = resolveWorkbenchTokens({ radius: 8, density: "default", mode: "dark" });
-    const vFiles = getComponentVirtualFiles(compFlat);
+  if (!expectedKind || expectedKind === "component") {
+    const compFlat = getAllComponentsFlat().find((c) => c.id === clean);
+    if (compFlat) {
+      if (expectedCategory && compFlat.categoryId !== expectedCategory) {
+        return null;
+      }
+      const cat = COMPONENT_CATEGORIES.find((c) => c.id === compFlat.categoryId)!;
+      const tokens = resolveWorkbenchTokens({
+        skinId: options.skinId ?? "linear",
+        radius: options.radius ?? 8,
+        density: options.density ?? "default",
+        mode: options.mode ?? "dark",
+        brands: ALL_WORKBENCH_SKINS
+      });
+      const vFiles = getComponentVirtualFiles(compFlat);
 
-    return {
-      $schema: "https://ui.shadcn.com/schema/registry-item.json",
-      name: compFlat.id,
-      type: compFlat.assetType === "section" ? "registry:block" : "registry:component",
-      title: compFlat.name,
-      description: compFlat.descEn,
-      dependencies: [...getComponentDependencies(compFlat)],
-      files: vFiles
-        .filter((fname) => fname !== "DESIGN.md")
-        .map((fname) => {
-          const content = generateComponentSource(compFlat, cat, tokens, fname);
-          if (fname === "tokens.css") {
+      return {
+        $schema: "https://ui.shadcn.com/schema/registry-item.json",
+        name: compFlat.id,
+        type: compFlat.assetType === "section" ? "registry:block" : "registry:component",
+        title: compFlat.name,
+        description: compFlat.descEn,
+        dependencies: [...getComponentDependencies(compFlat)],
+        cssVars: {
+          light: {
+            background: tokens.lightPalette.canvas,
+            foreground: tokens.lightPalette.ink,
+            card: tokens.lightPalette.surface,
+            border: tokens.lightPalette.border,
+            primary: tokens.lightPalette.accent,
+            "primary-foreground": tokens.lightPalette.accentFg,
+            radius: tokens.card
+          },
+          dark: {
+            background: tokens.darkPalette.canvas,
+            foreground: tokens.darkPalette.ink,
+            card: tokens.darkPalette.surface,
+            border: tokens.darkPalette.border,
+            primary: tokens.darkPalette.accent,
+            "primary-foreground": tokens.darkPalette.accentFg,
+            radius: tokens.card
+          }
+        },
+        files: vFiles
+          .filter((fname) => fname !== "DESIGN.md")
+          .map((fname) => {
+            const content = generateComponentSource(compFlat, cat, tokens, fname);
+            if (fname === "tokens.css") {
+              return {
+                path: "styles/uifino-tokens.css",
+                type: "registry:file",
+                target: "src/styles/uifino-tokens.css",
+                content
+              };
+            }
             return {
-              path: "styles/uifino-tokens.css",
-              type: "registry:file",
-              target: "src/styles/uifino-tokens.css",
+              path: `components/uifino/${fname}`,
+              type: "registry:component",
               content
             };
-          }
-          return {
-            path: `components/uifino/${fname}`,
-            type: "registry:component",
-            content
-          };
-        })
-    };
+          })
+      };
+    }
   }
 
   // 4. Template item: tpl-<id> or <id>
-  const tplId = clean.startsWith("tpl-") ? clean.slice(4) : clean;
-  const matchedTpl = findTemplateById(tplId);
-  if (matchedTpl) {
-    const tplFiles = getTemplateFiles(matchedTpl);
-    const tplDeps = getTemplateDependencies(matchedTpl);
-    const sortedPaths = Object.keys(tplFiles).sort((a, b) => a.localeCompare(b));
+  if (!expectedKind || expectedKind === "template") {
+    const tplId = clean.startsWith("tpl-") ? clean.slice(4) : clean;
+    const matchedTpl = findTemplateById(tplId);
+    if (matchedTpl) {
+      const resolvedSkin = resolveTemplateSkin(matchedTpl, ALL_WORKBENCH_SKINS, options.skinId);
+      const tplFiles = getTemplateFiles(matchedTpl, resolvedSkin);
+      const tplDeps = getTemplateDependencies(matchedTpl);
+      const sortedPaths = Object.keys(tplFiles).sort((a, b) => a.localeCompare(b));
 
-    return {
-      $schema: "https://ui.shadcn.com/schema/registry-item.json",
-      name: `tpl-${matchedTpl.id}`,
-      type: "registry:block",
-      title: matchedTpl.name,
-      description: matchedTpl.descEn,
-      dependencies: [...tplDeps],
-      files: sortedPaths.map((filePath) => ({
-        path: filePath,
-        type:
-          filePath.endsWith(".tsx") && !filePath.startsWith("src/app/")
-            ? ("registry:component" as const)
-            : ("registry:file" as const),
-        target: filePath,
-        content: tplFiles[filePath] ?? ""
-      }))
-    };
+      return {
+        $schema: "https://ui.shadcn.com/schema/registry-item.json",
+        name: `tpl-${matchedTpl.id}`,
+        type: "registry:block",
+        title: resolvedSkin.isDefault
+          ? matchedTpl.name
+          : `${matchedTpl.name} (${resolvedSkin.name})`,
+        description: matchedTpl.descEn,
+        dependencies: [...tplDeps],
+        files: sortedPaths.map((filePath) => ({
+          path: filePath,
+          type:
+            filePath.endsWith(".tsx") && !filePath.startsWith("src/app/")
+              ? ("registry:component" as const)
+              : ("registry:file" as const),
+          target: filePath,
+          content: tplFiles[filePath] ?? ""
+        }))
+      };
+    }
   }
 
   return null;
@@ -320,12 +378,17 @@ export function compileOneShotAiRecipe(params: {
   readonly brandId: string;
   readonly styleSlug: string;
   readonly componentIds: readonly string[];
+  readonly templateId?: string;
 }): string {
   const brand = findCatalogBrandById(params.brandId) ?? CATALOG_ITEMS[0]!;
   const style = findUiStyleBySlug(params.styleSlug) ?? STYLE_ITEMS[0]!;
+  const matchedTemplate = params.templateId ? findTemplateById(params.templateId) : undefined;
   const cssVars = compileStyleCssVariables(style);
   const dos = style.dosEn.map((r) => `- DO: ${r}`).join("\n");
   const donts = style.dontsEn.map((r) => `- DON'T: ${r}`).join("\n");
+  const templateSection = matchedTemplate
+    ? `\n## Recommended Starter Architecture\n- **Template**: ${matchedTemplate.name} (${matchedTemplate.nameZh}) — \`${matchedTemplate.kind}\` · Routes: ${matchedTemplate.routes.join(" / ")}\n- **Install via shadcn Registry**: \`npx shadcn@latest add https://uifino.dev/r/tpl-${matchedTemplate.id}.json?skin=${encodeURIComponent(style.slug)}\`\n- **Direct ZIP Download**: \`/api/templates/${matchedTemplate.id}/download?skin=${encodeURIComponent(style.slug)}\`\n`
+    : "";
 
   return `# UIFino One-Shot Build Prompt
 
@@ -335,7 +398,8 @@ ${params.prompt.trim() || "Build a crisp, production-grade web interface followi
 ## Visual Reference & Style Contract
 - **Benchmark Product**: ${brand.name} (${brand.siteUrl ?? brand.slug})
 - **UI Style Genre**: ${style.name} (${style.nameZh}) — radius \`${style.defaultRadius}px\`, border \`${style.borderSpec}\`
-- **Recommended Blocks**: ${params.componentIds.join(", ") || "hero-telemetry-counter, bento-protocol-grid"}
+- **Recommended Blocks**: ${params.componentIds.join(", ") || "hero-telemetry-counter, pricing-3tier-divided"}
+${templateSection}
 
 ## Mandatory CSS Tokens (Paste into globals.css)
 \`\`\`css

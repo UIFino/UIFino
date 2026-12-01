@@ -1,16 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { ViewportSize } from "@/components/patterns/viewport-frame";
 import { DualSwatch } from "@/components/primitives/dual-swatch";
+import { SearchInput } from "@/components/primitives/input";
 import { SegmentedControl } from "@/components/primitives/segmented";
 import type { DensityMode, RadiusStop, ResolvedWorkbenchTokens } from "@/core/tokens";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { CATALOG_ITEMS } from "@/registry/catalog";
 import { STYLE_ITEMS } from "@/registry/styles";
+import { findTemplatesForBlock } from "@/registry/templates";
 
 export interface WorkbenchParamsPanelProps {
+  readonly componentId?: string;
   readonly tokens: ResolvedWorkbenchTokens;
   readonly radius: RadiusStop;
   readonly density: DensityMode;
@@ -35,6 +40,7 @@ const DENSITY_ZH: Record<DensityMode, string> = {
 };
 
 export function WorkbenchParamsPanel({
+  componentId,
   tokens,
   radius,
   density,
@@ -50,20 +56,36 @@ export function WorkbenchParamsPanel({
   const isZh = locale === "zh";
 
   const [expandBrands, setExpandBrands] = useState(false);
+  const relatedTemplates = componentId ? findTemplatesForBlock(componentId) : [];
+  const [brandQuery, setBrandQuery] = useState("");
 
-  const brandChoices = [
-    { id: "default", name: "uifino", swatch: ["#111318", "#9EFF00"] as const },
-    ...CATALOG_ITEMS.map((b) => ({
-      id: b.id,
-      name: b.name,
-      swatch: [b.dark.canvas, b.dark.accent] as const
-    }))
-  ];
+  const brandChoices = useMemo(
+    () => [
+      { id: "default", name: "uifino", swatch: ["#111318", "#9EFF00"] as const },
+      ...CATALOG_ITEMS.map((b) => ({
+        id: b.id,
+        name: b.name,
+        swatch: [b.dark.canvas, b.dark.accent] as const
+      }))
+    ],
+    []
+  );
 
-  // Show all brands smoothly when expanded, or ensure selected brand stays visible when collapsed
-  const visibleBrands = expandBrands
-    ? brandChoices
-    : brandChoices.filter((b, idx) => idx < 6 || b.id === skin);
+  const normalizedBrandQuery = brandQuery.trim().toLowerCase();
+
+  // Filter by name/id when searching; otherwise preserve compact toggle while keeping active skin visible
+  const visibleBrands = useMemo(() => {
+    if (normalizedBrandQuery) {
+      return brandChoices.filter(
+        (b) =>
+          b.name.toLowerCase().includes(normalizedBrandQuery) ||
+          b.id.toLowerCase().includes(normalizedBrandQuery)
+      );
+    }
+    return expandBrands
+      ? brandChoices
+      : brandChoices.filter((b, idx) => idx < 6 || b.id === skin);
+  }, [brandChoices, normalizedBrandQuery, expandBrands, skin]);
 
   const tocItems = isZh
     ? ([
@@ -143,44 +165,68 @@ export function WorkbenchParamsPanel({
           />
         </div>
 
-        {/* All Brand Catalog Skins (Expandable) */}
+        {/* All Brand Catalog Skins (Searchable & Expandable) */}
         <div>
           <div className="mb-1.5 flex items-center justify-between text-xs">
             <span className="text-muted">
-              {t("wbBrandSkin")} ({CATALOG_ITEMS.length})
+              {t("wbBrandSkin")} ({brandChoices.length})
             </span>
-            <button
-              type="button"
-              onClick={() => setExpandBrands((v) => !v)}
-              className="text-accent-text cursor-pointer font-mono text-[10.5px] hover:underline"
-            >
-              {expandBrands
-                ? isZh
-                  ? "收起"
-                  : "Less"
-                : isZh
-                  ? `全部 ${brandChoices.length} ▾`
-                  : `All ${brandChoices.length} ▾`}
-            </button>
-          </div>
-          <div className="grid max-h-[164px] grid-cols-2 gap-[5px] overflow-y-auto pr-0.5">
-            {visibleBrands.map((b) => (
+            {normalizedBrandQuery ? (
               <button
-                key={b.id}
                 type="button"
-                onClick={() => onSkinChange(b.id)}
-                className={cn(
-                  "flex h-7 cursor-pointer items-center gap-1.5 border px-2 text-[11.5px] font-medium transition-colors",
-                  skin === b.id
-                    ? "border-accent-border bg-accent-soft text-accent-text"
-                    : "border-hairline bg-surface text-ink hover:bg-gray-100"
-                )}
+                onClick={() => setBrandQuery("")}
+                className="text-accent-text cursor-pointer font-mono text-[10.5px] hover:underline"
               >
-                <DualSwatch swatch={b.swatch} />
-                <span className="truncate">{b.name}</span>
+                {isZh ? "清空" : "Clear"}
               </button>
-            ))}
+            ) : (
+              <button
+                type="button"
+                onClick={() => setExpandBrands((v) => !v)}
+                className="text-accent-text cursor-pointer font-mono text-[10.5px] hover:underline"
+              >
+                {expandBrands
+                  ? isZh
+                    ? "收起"
+                    : "Less"
+                  : isZh
+                    ? `全部 ${brandChoices.length} ▾`
+                    : `All ${brandChoices.length} ▾`}
+              </button>
+            )}
           </div>
+          <SearchInput
+            value={brandQuery}
+            onChange={(e) => setBrandQuery(e.target.value)}
+            placeholder={isZh ? "搜索品牌名或标识…" : "Search brand name or id…"}
+            aria-label={isZh ? "搜索品牌皮肤" : "Search brand skins"}
+            wrapperClassName="mb-1.5 h-7 px-2"
+            className="text-[11.5px]"
+          />
+          {visibleBrands.length === 0 ? (
+            <div className="border-hairline bg-surface text-muted border px-2.5 py-2 text-center text-[11px]">
+              {isZh ? "未找到匹配品牌" : "No matching brands"}
+            </div>
+          ) : (
+            <div className="grid max-h-[164px] grid-cols-2 gap-[5px] overflow-y-auto pr-0.5">
+              {visibleBrands.map((b) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => onSkinChange(b.id)}
+                  className={cn(
+                    "flex h-7 cursor-pointer items-center gap-1.5 border px-2 text-[11.5px] font-medium transition-colors",
+                    skin === b.id
+                      ? "border-accent-border bg-accent-soft text-accent-text"
+                      : "border-hairline bg-surface text-ink hover:bg-gray-100"
+                  )}
+                >
+                  <DualSwatch swatch={b.swatch} />
+                  <span className="truncate">{b.name}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* All 10 UI Style Presets */}
@@ -228,6 +274,39 @@ export function WorkbenchParamsPanel({
           ))}
         </nav>
       </div>
+
+      {relatedTemplates.length > 0 ? (
+        <div className="border-hairline grid gap-2 border-t pt-4">
+          <div className="eyebrow-mono">
+            {isZh ? "包含此积木的模板" : "USED IN TEMPLATES"}
+          </div>
+          <div className="grid gap-1.5">
+            {relatedTemplates.map((tpl) => (
+              <Link
+                key={tpl.id}
+                href={`/templates/${tpl.id}${skin && skin !== "default" ? `?skin=${encodeURIComponent(skin)}` : ""}`}
+                className="group border-hairline bg-surface hover:border-accent-border flex items-center justify-between gap-2 border px-2.5 py-2 transition-colors"
+              >
+                <div className="min-w-0">
+                  <div className="text-ink group-hover:text-accent-text truncate text-xs font-semibold">
+                    {isZh ? tpl.nameZh : tpl.name}
+                  </div>
+                  <div className="text-subtle truncate font-mono text-[10px]">
+                    {tpl.kind === "starter"
+                      ? isZh
+                        ? `整站 ${tpl.pagesCount} 页`
+                        : `${tpl.pagesCount}P Starter`
+                      : isZh
+                        ? "单页模板"
+                        : "Single Page"}
+                  </div>
+                </div>
+                <ArrowUpRight className="text-subtle group-hover:text-accent-text h-3.5 w-3.5 shrink-0" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </aside>
   );
 }

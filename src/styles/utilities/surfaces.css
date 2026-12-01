@@ -198,18 +198,21 @@
 
   /* Preview Canvas Well */
   .preview-canvas-well {
-    padding: 20px;
+    padding: 24px;
     background-color: var(--bg-code);
     background-image: radial-gradient(var(--border-hairline) 1px, transparent 1px);
     background-size: 16px 16px;
     border: 1px solid var(--border-hairline);
+    border-radius: 10px;
     overflow-x: auto;
   }
 
   .preview-viewport-box {
     margin-inline: auto;
-    border: 1px solid var(--border-strong);
+    border: 1px solid color-mix(in srgb, var(--border-strong) 78%, transparent);
+    border-radius: 10px;
     overflow: hidden;
+    box-shadow: 0 10px 32px -12px rgba(0, 0, 0, 0.32);
     transition: max-width 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
@@ -230,6 +233,12 @@
     .workbench-grid {
       grid-template-columns: 248px minmax(0, 1fr) 272px;
     }
+  }
+
+  .workbench-grid-wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
   }
 
   /* Shiki Dual Theme Adaptive Code Blocks */

@@ -48,6 +48,13 @@ export type CategoryMiniKind =
   | "hover"
   | "accordion";
 
+export interface ComponentReferenceItem {
+  readonly name: string;
+  readonly url?: string;
+  readonly noteZh: string;
+  readonly noteEn: string;
+}
+
 export interface ComponentAssetMeta {
   readonly id: string;
   readonly name: string;
@@ -60,12 +67,14 @@ export interface ComponentAssetMeta {
   readonly descZh: string;
   readonly contract: readonly string[];
   readonly contractZh?: readonly string[];
+  readonly references?: readonly ComponentReferenceItem[];
   readonly DemoComponent?: ComponentType<{
     readonly tokens: ResolvedWorkbenchTokens;
     readonly viewport: "desktop" | "tablet" | "mobile";
     readonly compact?: boolean;
     readonly stateView?: boolean;
     readonly replayKey?: number;
+    readonly isZh?: boolean;
   }>;
   readonly filesSource?: Readonly<Record<string, string>>;
   readonly dependencies?: readonly string[];

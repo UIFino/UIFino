@@ -48,7 +48,11 @@ describe("core/codegen", () => {
     const mdOut = generateComponentSource(ITEM, CATEGORY, tokens, "DESIGN.md");
 
     expect(tsxCode).toContain("rounded-none");
+    expect(cssCode).toContain(":root {");
+    expect(cssCode).toContain(".dark {");
     expect(cssCode).toContain("--ui-radius-card: 0px;");
+    expect(cssCode).toContain("--ui-shadow-card:");
+    expect(cssCode).toContain("--ui-highlight:");
     expect(mdOut).toContain('asset: "hero-telemetry-counter"');
   });
 

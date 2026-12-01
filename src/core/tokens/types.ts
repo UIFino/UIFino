@@ -13,6 +13,11 @@ export interface ThemePalette {
   readonly accentFg: string;
 }
 
+export interface SurfaceElevationEntry {
+  readonly shadowCard: string;
+  readonly highlight: string;
+}
+
 export interface BrandTypography {
   readonly display: string;
   readonly body: string;
@@ -58,11 +63,14 @@ export interface WorkbenchTokenInput {
 export interface ResolvedWorkbenchTokens
   extends RadiusScaleEntry,
     DensityScaleEntry,
-    ThemePalette {
+    ThemePalette,
+    SurfaceElevationEntry {
   readonly radius: RadiusStop;
   readonly density: DensityMode;
   readonly mode: ThemeMode;
   readonly skinId: string;
   readonly skinName: string;
   readonly fontDisplay: string;
+  readonly lightPalette: ThemePalette;
+  readonly darkPalette: ThemePalette;
 }

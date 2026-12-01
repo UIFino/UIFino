@@ -14,6 +14,7 @@ import { useClipboard } from "@/hooks/use-clipboard";
 import { Link } from "@/i18n/navigation";
 import { getMcpRegistrySnapshot } from "@/registry";
 import { CATALOG_ITEMS } from "@/registry/catalog";
+import { getAllComponentsFlat } from "@/registry/components";
 import { STYLE_ITEMS } from "@/registry/styles";
 import { TEMPLATE_ITEMS } from "@/registry/templates";
 
@@ -43,10 +44,13 @@ export function McpQuerySandbox() {
   const [demandLayout, setDemandLayout] = useState("all");
 
   // Direct Tool Runner
+  const publishedComponents = useMemo(() => getAllComponentsFlat(), []);
   const [toolName, setToolName] = useState<McpToolName>("search_catalog");
   const [catalogId, setCatalogId] = useState("linear");
   const [styleSlug, setStyleSlug] = useState("hairline-grid");
-  const [componentId, setComponentId] = useState("hero-telemetry-counter");
+  const [componentId, setComponentId] = useState(
+    () => publishedComponents[0]?.id ?? "hero-telemetry-counter"
+  );
   const [componentRadius, setComponentRadius] = useState("8");
   const [templateId, setTemplateId] = useState("obsidian-saas-kit");
   const [tokenStudio, setTokenStudio] = useState("colors");
@@ -69,6 +73,7 @@ export function McpQuerySandbox() {
   );
 
   const matchedBrand = sim.brands[0] ?? CATALOG_ITEMS[0]!;
+  const matchedTemplate = sim.templates[0];
   const matchedStyleSlug =
     demandStyle === "warm-editorial"
       ? "editorial-serif"
@@ -84,9 +89,10 @@ export function McpQuerySandbox() {
         prompt: demandQuery,
         brandId: matchedBrand.id,
         styleSlug: matchedStyleSlug,
-        componentIds: sim.assets.map((a) => `${a.categoryId}/${a.id}`)
+        componentIds: sim.assets.map((a) => `${a.categoryId}/${a.id}`),
+        templateId: matchedTemplate?.id
       }),
-    [demandQuery, matchedBrand.id, matchedStyleSlug, sim.assets]
+    [demandQuery, matchedBrand.id, matchedStyleSlug, sim.assets, matchedTemplate?.id]
   );
 
   const rpcRequestBody = useMemo(() => {
@@ -242,6 +248,46 @@ export function McpQuerySandbox() {
 
             <div className="grid grid-cols-1 items-start gap-[18px] lg:grid-cols-2">
               <div className="grid min-w-0 gap-3.5">
+                {sim.templates.length > 0 ? (
+                  <div className="border border-hairline bg-surface p-4">
+                    <div className="eyebrow-mono mb-2.5 text-accent-text">
+                      {isZh
+                        ? `推荐现成模板骨架 (${sim.templates.length})`
+                        : `MATCHED STARTER TEMPLATES (${sim.templates.length})`}
+                    </div>
+                    <div className="grid gap-2">
+                      {sim.templates.map((tpl) => (
+                        <Link
+                          key={tpl.id}
+                          href={`/templates/${tpl.id}?skin=${encodeURIComponent(matchedStyleSlug)}`}
+                          className="flex items-center justify-between border border-hairline bg-surface px-3 py-2.5 text-[12.5px] transition-colors hover:border-strong hover:bg-gray-100"
+                        >
+                          <span className="flex min-w-0 items-center gap-2">
+                            <Badge variant="accent">
+                              {tpl.kind === "starter"
+                                ? isZh
+                                  ? "整站"
+                                  : "STARTER"
+                                : isZh
+                                  ? "单页"
+                                  : "PAGE"}
+                            </Badge>
+                            <span className="truncate font-semibold">
+                              {isZh ? tpl.nameZh : tpl.name}
+                            </span>
+                            <span className="hidden truncate font-mono text-[10.5px] text-subtle sm:inline">
+                              {tpl.routes.slice(0, 3).join(" · ")}
+                            </span>
+                          </span>
+                          <span className="font-mono-ui shrink-0 text-[11px] text-accent-text">
+                            {isZh ? "预览与下载 →" : "Inspect →"}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
                 <div className="border border-hairline bg-surface p-4">
                   <div className="eyebrow-mono mb-2.5">
                     MATCHED DESIGN.MD &amp; STYLE ({sim.brands.length})
@@ -379,11 +425,11 @@ export function McpQuerySandbox() {
                     value={componentId}
                     onChange={(e) => setComponentId(e.target.value)}
                   >
-                    <option value="hero-telemetry-counter">hero-telemetry-counter</option>
-                    <option value="pricing-3tier-divided">pricing-3tier-divided</option>
-                    <option value="auth-passkey-card">auth-passkey-card</option>
-                    <option value="bento-protocol-grid">bento-protocol-grid</option>
-                    <option value="motion-smooth-accordion">motion-smooth-accordion</option>
+                    {publishedComponents.map((comp) => (
+                      <option key={comp.id} value={comp.id}>
+                        {comp.id} — {isZh && comp.nameZh ? comp.nameZh : comp.name}
+                      </option>
+                    ))}
                   </NativeSelect>
                   <NativeSelect
                     label={isZh ? "套用皮肤" : "SKIN"}

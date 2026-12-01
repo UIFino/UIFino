@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ExternalLink } from "lucide-react";
 import { useLocale } from "next-intl";
 import { CodeViewer } from "@/components/patterns/code-viewer";
 import {
@@ -24,7 +25,6 @@ import { AssetStage, BlockStateStage } from "@/registry/components";
 import type { WorkbenchStageTab, WorkbenchStageVariant } from "../toolbar";
 
 type PkgManager = "pnpm" | "npm" | "bun";
-type CliFlavor = "shadcn" | "uifino";
 
 export interface WorkbenchStagePanelProps {
   readonly item: ComponentAssetMeta;
@@ -38,6 +38,7 @@ export interface WorkbenchStagePanelProps {
   readonly activeFile: string;
   readonly codeOutput: string;
   readonly replayKey: number;
+  readonly isZh?: boolean;
   readonly onSelectFile: (file: string) => void;
 }
 
@@ -53,13 +54,13 @@ export function WorkbenchStagePanel({
   activeFile,
   codeOutput,
   replayKey,
+  isZh: isZhProp,
   onSelectFile
 }: WorkbenchStagePanelProps) {
   const locale = useLocale();
-  const isZh = locale === "zh";
+  const isZh = isZhProp ?? locale === "zh";
   const { copy } = useClipboard();
   const [pkg, setPkg] = useState<PkgManager>("pnpm");
-  const [cliFlavor, setCliFlavor] = useState<CliFlavor>("shadcn");
   const [origin, setOrigin] = useState("https://uifino.dev");
 
   useEffect(() => {
@@ -82,10 +83,8 @@ export function WorkbenchStagePanel({
       : null;
 
   const execPrefix = pkg === "pnpm" ? "pnpm dlx" : pkg === "bun" ? "bunx" : "npx";
-  const cliCmd =
-    cliFlavor === "shadcn"
-      ? `${execPrefix} shadcn@latest add ${origin}/r/components/${category.id}/${item.id}.json`
-      : `${execPrefix} uifino@latest add ${category.assetType}/${item.id} --radius ${tokens.radius}`;
+  const registryUrl = `${origin}/r/components/${category.id}/${item.id}.json?skin=${encodeURIComponent(tokens.skinId)}&radius=${tokens.radius}&density=${tokens.density}&mode=${tokens.mode}`;
+  const cliCmd = `${execPrefix} shadcn@latest add "${registryUrl}"`;
 
   const copyBtnText = isZh ? "复制" : "Copy";
 
@@ -109,6 +108,7 @@ export function WorkbenchStagePanel({
                 compact={stageVariant === "compact"}
                 stateView={stageVariant === "state"}
                 replayKey={replayKey}
+                isZh={isZh}
               />
             )}
           </ViewportFrame>
@@ -151,30 +151,19 @@ export function WorkbenchStagePanel({
             <h2 className="eyebrow-mono text-ink m-0">
               {isZh ? "安装与依赖" : "INSTALLATION & DEPENDENCIES"}
             </h2>
-            <span className="font-mono-ui text-subtle text-[11px]">React · Tailwind</span>
+            <span className="font-mono-ui text-subtle text-[11px]">shadcn · React · Tailwind</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <SegmentedControl
-              ariaLabel={isZh ? "命令风格" : "CLI Format"}
-              options={[
-                { value: "shadcn" as CliFlavor, label: "shadcn" },
-                { value: "uifino" as CliFlavor, label: "uifino" }
-              ]}
-              value={cliFlavor}
-              onChange={setCliFlavor}
-            />
-            <SegmentedControl
-              ariaLabel={isZh ? "包管理器" : "Package Manager"}
-              options={[
-                { value: "pnpm" as PkgManager, label: "pnpm" },
-                { value: "npm" as PkgManager, label: "npm" },
-                { value: "bun" as PkgManager, label: "bun" }
-              ]}
-              value={pkg}
-              onChange={setPkg}
-            />
-          </div>
+          <SegmentedControl
+            ariaLabel={isZh ? "包管理器" : "Package Manager"}
+            options={[
+              { value: "pnpm" as PkgManager, label: "pnpm" },
+              { value: "npm" as PkgManager, label: "npm" },
+              { value: "bun" as PkgManager, label: "bun" }
+            ]}
+            value={pkg}
+            onChange={setPkg}
+          />
         </div>
 
         <div className="mt-3 grid gap-2">
@@ -195,7 +184,7 @@ export function WorkbenchStagePanel({
           ) : (
             <div className="border-hairline bg-code text-muted border px-3 py-2 font-mono text-[12px]">
               {isZh
-                ? "✓ 零外部第三方依赖包，可直接通过 CLI 装入或拷贝源码落地。"
+                ? "✓ 零外部第三方依赖包，可直接通过 shadcn 命令装入或拷贝源码落地。"
                 : "✓ Zero third-party package dependencies."}
             </div>
           )}
@@ -206,7 +195,7 @@ export function WorkbenchStagePanel({
             </span>
             <button
               type="button"
-              onClick={() => void copy(cliCmd, "Copied component CLI")}
+              onClick={() => void copy(cliCmd, "Copied shadcn install command")}
               className="shrink-0 cursor-pointer"
             >
               <Badge className="text-ink hover:border-accent-border">{copyBtnText}</Badge>
@@ -225,6 +214,34 @@ export function WorkbenchStagePanel({
             <li key={rule}>{rule}</li>
           ))}
         </ul>
+
+        {item.references && item.references.length > 0 ? (
+          <div className="border-hairline mt-4 border-t pt-4">
+            <h3 className="eyebrow-mono text-muted m-0">
+              {isZh ? "标杆参考来源" : "BENCHMARK REFERENCES"}
+            </h3>
+            <ul className="mt-2.5 grid gap-1.5 text-[13px]">
+              {item.references.map((ref) => (
+                <li key={ref.name} className="flex flex-wrap items-baseline gap-2">
+                  {ref.url ? (
+                    <a
+                      href={ref.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-ink hover:text-accent-text inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline"
+                    >
+                      <span>{ref.name}</span>
+                      <ExternalLink className="h-3 w-3 shrink-0 opacity-70" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span className="text-ink font-medium">{ref.name}</span>
+                  )}
+                  <span className="text-muted">— {isZh ? ref.noteZh : ref.noteEn}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </section>
 
       {/* Standard 4-Column Props API Table */}

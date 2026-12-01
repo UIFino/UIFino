@@ -55,10 +55,18 @@ export function HomeCategoryGrid() {
                     <span className="truncate text-sm font-semibold text-ink">
                       {isZh ? cat.nameZh : cat.name}
                     </span>
-                    <Badge>{cat.assetType.toUpperCase()}</Badge>
+                    <Badge>
+                      {isZh
+                        ? cat.assetType === "section"
+                          ? "官网区块"
+                          : cat.assetType === "block"
+                            ? "功能模块"
+                            : "交互动效"
+                        : cat.assetType.toUpperCase()}
+                    </Badge>
                   </div>
                   <div className="font-mono-ui mt-[3px] text-xs text-subtle">
-                    {cat.totalCount} assets
+                    {isZh ? `${cat.totalCount} 项资产` : `${cat.totalCount} assets`}
                   </div>
                 </div>
                 <CategoryMiniStack miniKind={cat.miniKind} />

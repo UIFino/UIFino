@@ -18,7 +18,7 @@ export interface WorkbenchPresetState {
 }
 
 const DEFAULT_PRESET = {
-  radius: 4 as RadiusStop,
+  radius: 8 as RadiusStop,
   density: "default" as DensityMode,
   skin: "linear",
   stageMode: "dark" as ThemeMode

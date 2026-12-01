@@ -307,15 +307,13 @@ function executeTool(name: string, args: ToolArgs): unknown {
       const requestedCat = asString(args.category).trim();
       const requestedAssetType = asString(args.assetType).trim().toLowerCase();
       const q = asString(args.query).trim().toLowerCase();
-      const hasAssetTypeFilter = requestedAssetType.length > 0;
+      const hasAssetTypeFilter =
+        requestedAssetType.length > 0 && requestedAssetType !== "all";
 
-      if (!requestedId || q.length > 0 || hasAssetTypeFilter) {
+      if (!requestedId || q.length > 0) {
         const catLower = requestedCat.toLowerCase();
         const matched = allFlat.filter((item) => {
-          const typeOk =
-            !requestedAssetType ||
-            requestedAssetType === "all" ||
-            item.assetType === requestedAssetType;
+          const typeOk = !hasAssetTypeFilter || item.assetType === requestedAssetType;
           const catOk =
             !catLower || catLower === "all" || item.categoryId.toLowerCase() === catLower;
           const qOk =
@@ -347,6 +345,8 @@ function executeTool(name: string, args: ToolArgs): unknown {
             category: c.categoryId,
             assetType: c.assetType,
             descEn: c.descEn,
+            descZh: c.descZh,
+            tags: [...c.tags],
             dependencies: [...getComponentDependencies(c)],
             shadcnRegistryPath: `/r/components/${c.categoryId}/${c.id}.json`
           }))

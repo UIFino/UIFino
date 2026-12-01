@@ -3,6 +3,7 @@ import type {
   DensityScaleEntry,
   RadiusScaleEntry,
   RadiusStop,
+  SurfaceElevationEntry,
   ThemeMode,
   ThemePalette
 } from "./types";
@@ -97,5 +98,18 @@ export const DEFAULT_UIFINO_PALETTE: Record<ThemeMode, ThemePalette> = {
     muted: "#A0A0A8",
     accent: "#CEFF00",
     accentFg: "#111113"
+  }
+};
+
+export const SURFACE_ELEVATION_MAP: Record<ThemeMode, SurfaceElevationEntry> = {
+  light: {
+    shadowCard:
+      "0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px -12px rgba(15, 23, 42, 0.08)",
+    highlight: "inset 0 1px 0 rgba(255, 255, 255, 0.8)"
+  },
+  dark: {
+    shadowCard:
+      "0 20px 50px -24px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
+    highlight: "inset 0 1px 0 rgba(255, 255, 255, 0.07)"
   }
 };

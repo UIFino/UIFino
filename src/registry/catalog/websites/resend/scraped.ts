@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const resendScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-01",
   containerMaxWidth: "1200px",
   pages: [
     {
@@ -17,133 +17,91 @@ export const resendScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "纯黑透明吸顶导航栏",
           nameEn: "Obsidian Translucent Navbar",
-          layoutZh: "左字标中导航右胶囊",
+          layoutZh: "三段暗黑栏",
           layoutEn: "3-Zone Dark Header",
-          noteZh: "高度 58px，左侧 Resend 极简字标，中间 7 项 #A1A4A5 银灰导航，右侧为文字 Log in 与 58px 圆角暗玻璃 Get started 主钮。",
-          noteEn: "58px height featuring the Resend wordmark left, 7 muted #A1A4A5 links center, and Log in + 58px-radius dark-glass Get started right.",
+          noteZh: "高度 58px，左侧 Resend 极简字标，中间 7 项 #A1A4A5 银灰导航，右侧为文字 Log in 与 16px 圆角暗玻璃 Get started 主钮。",
+          noteEn: "58px height featuring the Resend wordmark left, 7 muted #A1A4A5 links center, and Log in + dark-glass Get started right.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 1.71
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 2.89
-            }
+            desktop: { topPct: 0, heightPct: 0.47 },
+            mobile: { topPct: 0, heightPct: 0.41 }
           }
         },
         {
           index: "02",
           nameZh: "衬线首屏宣言与哑光黑魔方",
           nameEn: "Editorial Serif Hero & Obsidian Cube",
-          layoutZh: "左大衬线右 3D 魔方",
-          layoutEn: "Split Serif + 3D Art",
+          layoutZh: "左衬线右魔方",
+          layoutEn: "Serif + 3D Cube",
           noteZh: "左侧 96px domaine 衬线大标题配 18px 灰字导语及双操作入口，右侧斜置低反光纯黑魔方雕塑强化暗黑质感。",
           noteEn: "Left 96px domaine serif headline over 18px muted copy and dual actions; right matte-black sculpted cube on pitch #000000.",
           bounds: {
-            desktop: {
-              topPct: 1.71,
-              heightPct: 6.92
-            },
-            mobile: {
-              topPct: 2.89,
-              heightPct: 4.99
-            }
+            desktop: { topPct: 0.47, heightPct: 7.53 },
+            mobile: { topPct: 0.41, heightPct: 6.59 }
           }
         },
         {
           index: "03",
           nameZh: "客户信任墙与多语言 SDK 代码窗",
           nameEn: "Trusted Logos & Multi-SDK Code Window",
-          layoutZh: "单色标阵 + 切换代码卡",
+          layoutZh: "标阵加代码窗",
           layoutEn: "Logos + Tabbed SDK",
           noteZh: "单色客户徽标带下方紧接 Integrate this weekend，以 56px 标题引领多语言 SDK 切换标签与 Commit Mono 14px 代码块。",
           noteEn: "Monochrome customer grid leading into Integrate this weekend with a multi-language SDK switcher and 14px Commit Mono code block.",
           bounds: {
-            desktop: {
-              topPct: 8.63,
-              heightPct: 13.16
-            },
-            mobile: {
-              topPct: 7.88,
-              heightPct: 11.37
-            }
+            desktop: { topPct: 8, heightPct: 14 },
+            mobile: { topPct: 7, heightPct: 12.5 }
           }
         },
         {
           index: "04",
           nameZh: "开发者体验、群发编辑器与扩展能力",
           nameEn: "Developer DX & Broadcast Editor",
-          layoutZh: "分栏卡片 + 暗黑编辑器",
-          layoutEn: "Bento + Live Editor",
+          layoutZh: "便当加编辑器",
+          layoutEn: "Bento + Editor",
           noteZh: "围绕 First-class developer experience 与可视化邮件编辑器展开，采用 rgba(214,235,253,0.12) 极细冰蓝微光描边界定卡片。",
           noteEn: "Showcases test mode, webhooks, and the visual email editor framed by ultra-subtle rgba(214,235,253,0.12) hairline glass borders.",
           bounds: {
-            desktop: {
-              topPct: 21.79,
-              heightPct: 22.78
-            },
-            mobile: {
-              topPct: 19.25,
-              heightPct: 26.22
-            }
+            desktop: { topPct: 22, heightPct: 23 },
+            mobile: { topPct: 19.5, heightPct: 26 }
           }
         },
         {
           index: "05",
           nameZh: "React Email 代码预览与送达率架构",
           nameEn: "React Email Live Split & Deliverability",
-          layoutZh: "双栏预览 + 三列指标",
-          layoutEn: "Code/Preview + Grid",
+          layoutZh: "双栏预览指标",
+          layoutEn: "Split + Telemetry",
           noteZh: "以 React 组件实时渲染邮件预览，随后用高对比图标网格阐述 SPF/DKIM、专属 IP 与防进垃圾箱能力。",
           noteEn: "Side-by-side React Email source and live render followed by deliverability telemetry covering DKIM, dedicated IPs, and suppression.",
           bounds: {
-            desktop: {
-              topPct: 44.57,
-              heightPct: 20.76
-            },
-            mobile: {
-              topPct: 45.47,
-              heightPct: 22.09
-            }
+            desktop: { topPct: 45, heightPct: 21 },
+            mobile: { topPct: 45.5, heightPct: 22 }
           }
         },
         {
           index: "06",
           nameZh: "全链路控制台、客户背书与收尾转化",
           nameEn: "Control Console, Testimonials & CTA",
-          layoutZh: "控制台 + 口碑 + 转化",
-          layoutEn: "Console + Proof + CTA",
+          layoutZh: "控制台加背书",
+          layoutEn: "Console + CTA",
           noteZh: "展示事件日志与实时分析面板，穿插开发者证言卡片，底部以大衬线标题 Email reimagined 收束转化。",
           noteEn: "Event logs and analytics preview leading through developer quotes into a centered editorial closing CTA.",
           bounds: {
-            desktop: {
-              topPct: 65.33,
-              heightPct: 18.79
-            },
-            mobile: {
-              topPct: 67.56,
-              heightPct: 12.94
-            }
+            desktop: { topPct: 66, heightPct: 28.8 },
+            mobile: { topPct: 67.5, heightPct: 24.5 }
           }
         },
         {
           index: "07",
           nameZh: "五列暗黑目录与绿点状态页脚",
           nameEn: "5-Column Obsidian Directory Footer",
-          layoutZh: "左状态胶囊 + 5 列目录",
-          layoutEn: "Status Pill + 5 Cols",
+          layoutZh: "状态加五列",
+          layoutEn: "Status + 5 Cols",
           noteZh: "左侧陈列旧金山地址、圆框社媒图标与 #43FEA4 绿点 All systems operational 状态胶囊，右侧五列清晰分域。",
           noteEn: "Left office address, circular social icons, and #43FEA4 operational status pill paired with 5 clean navigation columns.",
           bounds: {
-            desktop: {
-              topPct: 84.12,
-              heightPct: 15.88
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 94.8, heightPct: 5.2 },
+            mobile: { topPct: 92, heightPct: 8 }
           }
         }
       ]
@@ -161,76 +119,52 @@ export const resendScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "吸顶导航栏",
           nameEn: "Sticky Navbar",
-          layoutZh: "左字标中导航右胶囊",
+          layoutZh: "三段暗黑栏",
           layoutEn: "3-Zone Header",
           noteZh: "高度 58px，与首页共用统一纯黑顶栏与暗玻璃主按钮。",
-          noteEn: "Consistent 58px obsidian navigation bar shared across all marketing routes.",
+          noteEn: "58px height consistent across all marketing routes.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.32
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 2.89
-            }
+            desktop: { topPct: 0, heightPct: 0.62 },
+            mobile: { topPct: 0, heightPct: 0.44 }
           }
         },
         {
           index: "02",
           nameZh: "产品线切换与四档暗黑定价卡",
           nameEn: "Product Switcher & 4-Tier Plan Cards",
-          layoutZh: "4 等列极细框卡片",
-          layoutEn: "4-Column Tier Cards",
+          layoutZh: "四等列细框卡",
+          layoutEn: "4-Column Tiers",
           noteZh: "支持 Transactional 与 Marketing 切换，四档卡片以冰蓝微光细框分割，清晰标注每日/每月发送额度。",
           noteEn: "Transactional/Marketing toggle over 4 hairline dark cards detailing monthly email quotas and recommended tiers.",
           bounds: {
-            desktop: {
-              topPct: 2.32,
-              heightPct: 10.45
-            },
-            mobile: {
-              topPct: 2.89,
-              heightPct: 20.91
-            }
+            desktop: { topPct: 0.62, heightPct: 12.38 },
+            mobile: { topPct: 0.44, heightPct: 22.56 }
           }
         },
         {
           index: "03",
           nameZh: "按量增配与全量功能对账矩阵",
           nameEn: "Pay-As-You-Go & Feature Comparison",
-          layoutZh: "分组细线暗黑对照表",
-          layoutEn: "Grouped Dark Matrix",
+          layoutZh: "分组对账矩阵",
+          layoutEn: "Grouped Matrix",
           noteZh: "纵向细表按发送配额、域名、Webhook、安全合规与 SLA 逐行对照，以极淡横线保持高密度可读性。",
           noteEn: "Exhaustive dark-surface comparison matrix covering quotas, domains, webhooks, security, and enterprise SLAs.",
           bounds: {
-            desktop: {
-              topPct: 12.77,
-              heightPct: 67.23
-            },
-            mobile: {
-              topPct: 23.8,
-              heightPct: 56.7
-            }
+            desktop: { topPct: 13, heightPct: 73 },
+            mobile: { topPct: 23, heightPct: 62 }
           }
         },
         {
           index: "04",
           nameZh: "收尾转化与五列暗黑页脚",
           nameEn: "Closing CTA & 5-Column Footer",
-          layoutZh: "转化横幅 + 5 列页脚",
+          layoutZh: "转化条加页脚",
           layoutEn: "CTA + 5-Col Footer",
           noteZh: "以 Start sending this weekend 收口转化，底部无缝衔接 5 列目录与系统状态胶囊。",
           noteEn: "Start sending this weekend closing banner transitioning directly into the 5-column directory footer.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 86, heightPct: 14 },
+            mobile: { topPct: 85, heightPct: 15 }
           }
         }
       ]
@@ -248,57 +182,39 @@ export const resendScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "吸顶导航栏",
           nameEn: "Sticky Navbar",
-          layoutZh: "左字标中导航右胶囊",
+          layoutZh: "三段暗黑栏",
           layoutEn: "3-Zone Header",
           noteZh: "高度 58px，保持与官网一致的纯黑无边界顶栏。",
-          noteEn: "Consistent 58px borderless dark header across editorial changelog routes.",
+          noteEn: "58px height borderless dark header across editorial changelog routes.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.03
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.33
-            }
+            desktop: { topPct: 0, heightPct: 1.72 },
+            mobile: { topPct: 0, heightPct: 1.57 }
           }
         },
         {
           index: "02",
           nameZh: "单栏图文版本演进时间线",
           nameEn: "Editorial Release Timeline Stream",
-          layoutZh: "左日期轴 + 右图文流",
-          layoutEn: "Date Rail + Releases",
-          noteZh: "极简居中时间线配高对比深色产品截图与精炼说明，记录 SDK、API 与控制台核心更新。",
-          noteEn: "Minimalist chronological timeline pairing sharp dark UI captures with concise release notes.",
+          layoutZh: "左轴右图文流",
+          layoutEn: "Date Rail + Stream",
+          noteZh: "左侧日期细轴配合 4 张高对比暗黑 3D 微距海报（TruffleHog、MCP Server、Image Editor、Laravel Cloud）详列更新。",
+          noteEn: "Chronological date rail paired with 4 sculpted dark 3D feature banners and concise release notes.",
           bounds: {
-            desktop: {
-              topPct: 2.03,
-              heightPct: 79.12
-            },
-            mobile: {
-              topPct: 3.33,
-              heightPct: 76.67
-            }
+            desktop: { topPct: 1.72, heightPct: 83.28 },
+            mobile: { topPct: 1.57, heightPct: 80.43 }
           }
         },
         {
           index: "03",
           nameZh: "五列暗黑目录页脚",
           nameEn: "5-Column Obsidian Footer",
-          layoutZh: "左状态胶囊 + 5 列目录",
-          layoutEn: "Status Pill + 5 Cols",
-          noteZh: "标准五列暗黑站点地图配左下角系统状态绿点指示器。",
-          noteEn: "Standard 5-column dark directory footer with green operational status indicator.",
+          layoutZh: "状态加五列",
+          layoutEn: "Status + 5 Cols",
+          noteZh: "标准五列暗黑站点地图配左下角地址与状态胶囊。",
+          noteEn: "Standard 5-column dark directory footer with San Francisco address and status indicator.",
           bounds: {
-            desktop: {
-              topPct: 81.15,
-              heightPct: 18.85
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 85, heightPct: 15 },
+            mobile: { topPct: 82, heightPct: 18 }
           }
         }
       ]
@@ -308,7 +224,7 @@ export const resendScrapedData: CatalogScrapedData = {
       titleZh: "技术文档",
       titleEn: "Docs",
       path: "/docs",
-      url: "https://resend.com/docs",
+      url: "https://resend.com/docs/introduction",
       desktopImg: "/catalog/resend/pages/docs-desktop.jpg",
       mobileImg: "/catalog/resend/pages/docs-mobile.jpg",
       anatomy: [
@@ -316,38 +232,39 @@ export const resendScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "文档浅色顶栏与频道切换",
           nameEn: "Light Docs Topbar & Channel Tabs",
-          layoutZh: "字标 + 3 频道 + 行动钮",
+          layoutZh: "三频道白顶栏",
           layoutEn: "Docs Top Chrome",
-          noteZh: "高度 58px，文档区主动切换为高亮读白底，顶栏提供 Documentation、Guides、API Reference 切换与纯黑 Get Started 按钮。",
-          noteEn: "58px light-surface docs header featuring Documentation, Guides, and API Reference tabs with a solid black Get Started button.",
+          noteZh: "高度 58px，文档区主动切换为高可读纯白底，顶栏提供 Documentation、Guides、API Reference 切换与纯黑 Get Started 按钮。",
+          noteEn: "58px height light-surface docs header featuring Documentation, Guides, and API Reference tabs with black CTA.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 7.73
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 6.84
-            }
+            desktop: { topPct: 0, heightPct: 2.67 },
+            mobile: { topPct: 0, heightPct: 1.6 }
           }
         },
         {
           index: "02",
-          nameZh: "三栏结构化 API 文档工作区",
-          nameEn: "3-Column Structured Docs Workspace",
-          layoutZh: "左树 + 正文卡 + 右大纲",
-          layoutEn: "Sidebar + Body + ToC",
-          noteZh: "左侧集成 Ctrl K 搜索与分组目录树，中央呈现 Quickstart 运行时卡片（Node.js / Next.js / Express），右侧固定页内锚点。",
-          noteEn: "Left Ctrl-K search and tree menu, center prose with runtime quickstart cards, and right sticky On This Page outline.",
+          nameZh: "三栏 API 导览与 14 语言快速起步网格",
+          nameEn: "3-Column Docs & 14-SDK Quickstart Grid",
+          layoutZh: "三栏加卡片阵",
+          layoutEn: "3-Col + SDK Cards",
+          noteZh: "左侧集成 Ctrl K 搜索与目录树，中央完整展开 Node.js、Next.js、Python、Rust 等 14 枚运行时起步卡与 Explore 模块。",
+          noteEn: "Left Ctrl-K tree menu, center prose with all 14 framework Quickstart cards and Explore cards, right On This Page rail.",
           bounds: {
-            desktop: {
-              topPct: 7.73,
-              heightPct: 92.27
-            },
-            mobile: {
-              topPct: 6.84,
-              heightPct: 93.16
-            }
+            desktop: { topPct: 2.67, heightPct: 84.33 },
+            mobile: { topPct: 1.6, heightPct: 88.4 }
+          }
+        },
+        {
+          index: "03",
+          nameZh: "文档反馈、下一篇卡片与社媒页脚",
+          nameEn: "Feedback Prompt, Next Card & Footer",
+          layoutZh: "反馈加翻页脚",
+          layoutEn: "Feedback + Next",
+          noteZh: "底部提供 Was this page helpful 投票、Create an API key 下一章卡片与极简社媒图标收口。",
+          noteEn: "Concludes with helpfulness voting, Create an API key next-step card, and monochrome social links.",
+          bounds: {
+            desktop: { topPct: 87, heightPct: 13 },
+            mobile: { topPct: 90, heightPct: 10 }
           }
         }
       ]
@@ -382,7 +299,7 @@ export const resendScrapedData: CatalogScrapedData = {
       nameZh: "极简单色客户徽标矩阵",
       nameEn: "Monochrome Enterprise Logo Grid",
       selector: "<section>",
-      bbox: "1440 × 567px (y: 1038px)",
+      bbox: "1440 × 620px (y: 1040px)",
       img: "/catalog/resend/sections/03-section.jpg",
       noteZh: "纯黑画布上以低饱和银灰单色徽标矩阵建立开发者信任，绝不引入高饱和原色破坏暗黑舞台。",
       noteEn: "Desaturated monochrome customer logo matrix preserving pure obsidian visual discipline."
@@ -393,7 +310,7 @@ export const resendScrapedData: CatalogScrapedData = {
       nameZh: "送达率指标与冰蓝细框网格",
       nameEn: "Deliverability & Hairline Grid",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 7492px)",
+      bbox: "1440 × 820px (y: 7480px)",
       img: "/catalog/resend/sections/04-section.jpg",
       noteZh: "56px aBCFavorit 紧字距标题引领三列能力网格，卡片使用 1px 冰蓝半透明描边与柔和顶部高光界定层级。",
       noteEn: "56px tight-tracked section headline above capability modules defined by hairline ice-blue translucent borders."
@@ -415,7 +332,7 @@ export const resendScrapedData: CatalogScrapedData = {
       nameZh: "五列目录与绿点状态页脚",
       nameEn: "5-Column Directory & Status Footer",
       selector: "<footer>",
-      bbox: "1440 × 637px (y: 11723px)",
+      bbox: "1440 × 640px (y: 11650px)",
       img: "/catalog/resend/sections/06-footer.jpg",
       noteZh: "纯黑底板上分排左侧地址与 #43FEA4 状态胶囊，右侧五列清晰罗列 Features、Resources、Company、Help 与 Community。",
       noteEn: "Clean 5-column dark directory anchored by a circular social cluster and #43FEA4 operational status pill."

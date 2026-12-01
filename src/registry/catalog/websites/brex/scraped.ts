@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const brexScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-01",
   containerMaxWidth: "1200px",
   pages: [
     {
@@ -15,97 +15,67 @@ export const brexScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
-          layoutEn: "3-Zone Header",
-          noteZh: "实测高度 60px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 60px top navigation bar with brand mark, primary links, and CTA.",
+          nameZh: "深墨公告条与洁白吸顶顶栏",
+          nameEn: "Announcement Strip & White Navbar",
+          layoutZh: "公告加三段栏",
+          layoutEn: "Banner + 3-Zone",
+          noteZh: "实测总高度 108px（44px #000710 秋季发布公告条 + 64px 纯白导航栏），右侧点亮 #FF3D00 朱砂橙 Apply now 主钮。",
+          noteEn: "108px height combining a 44px #000710 release strip and 64px white navbar with vermilion Apply now CTA.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 1.76
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 11.53
-            }
+            desktop: { topPct: 0, heightPct: 1.19 },
+            mobile: { topPct: 0, heightPct: 0.87 }
           }
         },
         {
           index: "02",
-          nameZh: "核心首屏与视觉焦点",
-          nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
+          nameZh: "72px 紧字距首屏与五列产品矩阵",
+          nameEn: "72px Split Hero & 5-Column Suite",
+          layoutZh: "左文右卡五列",
+          layoutEn: "Split + 5-Card Row",
+          noteZh: "左侧 72px Inter 600 大字配内嵌朱砂橙按钮邮箱框，右侧陈列黑卡与手机摄影；下方衔接 35,000+ 徽标带与五列 #F3F3F7 产品矩阵。",
+          noteEn: "72px Inter 600 copy and inline email capture beside studio card photography, above 35,000+ logos and a 5-card #F3F3F7 bento.",
           bounds: {
-            desktop: {
-              topPct: 1.76,
-              heightPct: 26.01
-            },
-            mobile: {
-              topPct: 11.53,
-              heightPct: 21.62
-            }
+            desktop: { topPct: 1.19, heightPct: 24.81 },
+            mobile: { topPct: 0.87, heightPct: 29.13 }
           }
         },
         {
           index: "03",
-          nameZh: "核心能力展示与交互卡片",
-          nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
+          nameZh: "成长阶段分栏与五大财务引擎特写",
+          nameEn: "Growth Stages & Operations Showcases",
+          layoutZh: "三阶加五分栏",
+          layoutEn: "3-Stage + 5 Splits",
+          noteZh: "按初创、中型与大型企业分栏导航后，逐段以冷雾灰大画框放大费控规则、自动报销、财资收益与 AI 对账界面。",
+          noteEn: "Startups/Mid-size/Enterprise cards followed by alternating deep-dive showcases for spend controls, expense AI, and treasury.",
           bounds: {
-            desktop: {
-              topPct: 27.77,
-              heightPct: 30.35
-            },
-            mobile: {
-              topPct: 33.15,
-              heightPct: 25.23
-            }
+            desktop: { topPct: 26, heightPct: 38 },
+            mobile: { topPct: 30, heightPct: 40 }
           }
         },
         {
           index: "04",
-          nameZh: "深度架构、生态集成与客户验证",
-          nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
+          nameZh: "朱砂橙量化指标、客户证言与洞察",
+          nameEn: "Vermilion Metrics, Quotes & Insights",
+          layoutZh: "三指标加证言",
+          layoutEn: "3 Metrics + Quotes",
+          noteZh: "以 #FF3D00 突出 756 hours、71%、Up to 4.00% 三组硬核数字，衔接 DoorDash 财务高管证言与智能财务专栏。",
+          noteEn: "Highlights 756 hours, 71%, and Up to 4.00% in vermilion orange above DoorDash executive proof and editorial insights.",
           bounds: {
-            desktop: {
-              topPct: 58.12,
-              heightPct: 26.01
-            },
-            mobile: {
-              topPct: 58.38,
-              heightPct: 21.62
-            }
+            desktop: { topPct: 64, heightPct: 21 },
+            mobile: { topPct: 70, heightPct: 15 }
           }
         },
         {
           index: "05",
-          nameZh: "底部转化收口与多列目录页脚",
-          nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
+          nameZh: "深夜黑转化横幅与金融合规页脚",
+          nameEn: "Obsidian Closing CTA & Legal Footer",
+          layoutZh: "暗带加合规脚",
+          layoutEn: "Dark CTA + Footer",
+          noteZh: "在 #000710 深夜黑底上居中点亮朱砂橙主按钮，平滑过渡至四列站点地图与 FDIC 银行监管披露声明。",
+          noteEn: "Centers a vermilion Apply now CTA on #000710 obsidian above a 4-column sitemap and FDIC banking disclosures.",
           bounds: {
-            desktop: {
-              topPct: 84.13,
-              heightPct: 15.87
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 85, heightPct: 15 },
+            mobile: { topPct: 85, heightPct: 15 }
           }
         }
       ]
@@ -121,59 +91,41 @@ export const brexScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 60px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 60px global header consistent across subpages.",
+          nameZh: "深墨公告条与洁白顶栏",
+          nameEn: "Announcement Strip & Navbar",
+          layoutZh: "公告加三段栏",
+          layoutEn: "Shared Top Chrome",
+          noteZh: "实测总高度 108px，跨页面维持一致的公告条、主菜单与朱砂橙申请入口。",
+          noteEn: "108px height preserving the global announcement banner and white navigation bar.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.4
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 11.53
-            }
+            desktop: { topPct: 0, heightPct: 2.27 },
+            mobile: { topPct: 0, heightPct: 1.44 }
           }
         },
         {
           index: "02",
-          nameZh: "定价方案主体内容区",
-          nameEn: "Pricing Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /pricing 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
+          nameZh: "三档企业套餐卡与功能对账表",
+          nameEn: "3-Tier Plan Cards & Feature Matrix",
+          layoutZh: "三列卡加细表",
+          layoutEn: "3-Tier + Matrix",
+          noteZh: "Essentials（$0）、Premium（$12/user）与 Enterprise 三列清晰对比全球多币种卡、定制审批流与 ERP 对接。",
+          noteEn: "Contrasts Essentials ($0), Premium ($12/user), and Enterprise plans above a structured capability breakdown.",
           bounds: {
-            desktop: {
-              topPct: 2.4,
-              heightPct: 77.6
-            },
-            mobile: {
-              topPct: 11.53,
-              heightPct: 68.47
-            }
+            desktop: { topPct: 2.27, heightPct: 71.73 },
+            mobile: { topPct: 1.44, heightPct: 73.56 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "计费问答与深夜黑合规页脚",
+          nameEn: "Billing FAQs & Obsidian Footer",
+          layoutZh: "问答加合规脚",
+          layoutEn: "FAQ + Legal Footer",
+          noteZh: "折叠式计费问答衔接全站统一 #000710 四列目录与金融监管声明页脚。",
+          noteEn: "Collapsible pricing FAQs leading into the #000710 4-column directory and regulatory footer.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 74, heightPct: 26 },
+            mobile: { topPct: 75, heightPct: 25 }
           }
         }
       ]
@@ -189,59 +141,41 @@ export const brexScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 60px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 60px global header consistent across subpages.",
+          nameZh: "深墨公告条与洁白顶栏",
+          nameEn: "Announcement Strip & Navbar",
+          layoutZh: "公告加三段栏",
+          layoutEn: "Shared Top Chrome",
+          noteZh: "实测总高度 108px，衔接企业使命宣言首屏。",
+          noteEn: "108px height framing the corporate mission page.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.4
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3
-            }
+            desktop: { topPct: 0, heightPct: 2.29 },
+            mobile: { topPct: 0, heightPct: 1.84 }
           }
         },
         {
           index: "02",
-          nameZh: "关于我们主体内容区",
-          nameEn: "About Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /about 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /about.",
+          nameZh: "使命宣言长文、客户与投资方标阵",
+          nameEn: "Mission Letter, Investors & Press",
+          layoutZh: "宣言加双标墙",
+          layoutEn: "Letter + Logos",
+          noteZh: "冷雾灰首屏引出居中单栏使命长文，下方依次展开 Y Combinator、Kleiner Perkins 投资方徽标墙与 Bloomberg 媒体报道。",
+          noteEn: "Cool-mist hero leading into a centered mission essay, investor logo wall, and Bloomberg/CNBC press cards.",
           bounds: {
-            desktop: {
-              topPct: 2.4,
-              heightPct: 77.6
-            },
-            mobile: {
-              topPct: 3,
-              heightPct: 77.5
-            }
+            desktop: { topPct: 2.29, heightPct: 71.71 },
+            mobile: { topPct: 1.84, heightPct: 72.16 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "深夜黑四列目录与监管披露页脚",
+          nameEn: "Obsidian Sitemap & Regulatory Footer",
+          layoutZh: "四列合规页脚",
+          layoutEn: "4-Col Legal Footer",
+          noteZh: "延续 #000710 深色高信任度金融信息披露页脚。",
+          noteEn: "Consistent #000710 directory and banking compliance disclosures.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 74, heightPct: 26 },
+            mobile: { topPct: 74, heightPct: 26 }
           }
         }
       ]
@@ -257,59 +191,41 @@ export const brexScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 60px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 60px global header consistent across subpages.",
+          nameZh: "深墨公告条与洁白顶栏",
+          nameEn: "Announcement Strip & Navbar",
+          layoutZh: "公告加三段栏",
+          layoutEn: "Shared Top Chrome",
+          noteZh: "实测总高度 108px，领起标杆企业财务转型案例库。",
+          noteEn: "108px height anchoring the enterprise customer showcase.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.4
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3
-            }
+            desktop: { topPct: 0, heightPct: 1.29 },
+            mobile: { topPct: 0, heightPct: 0.8 }
           }
         },
         {
           index: "02",
-          nameZh: "客户案例主体内容区",
-          nameEn: "Customers Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /customers 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /customers.",
+          nameZh: "高管肖像案例集与量化节省实证",
+          nameEn: "Executive Case Studies & ROI Proof",
+          layoutZh: "肖像卡加指标",
+          layoutEn: "Portraits + ROI",
+          noteZh: "以高质感 CFO 实拍肖像结合工时节省、合规率提升指标卡片，分行业呈现企业费控落地成果。",
+          noteEn: "Pairs studio CFO portraits with quantified time-saved metrics across startup and enterprise cohorts.",
           bounds: {
-            desktop: {
-              topPct: 2.4,
-              heightPct: 77.6
-            },
-            mobile: {
-              topPct: 3,
-              heightPct: 77.5
-            }
+            desktop: { topPct: 1.29, heightPct: 81.71 },
+            mobile: { topPct: 0.8, heightPct: 84.2 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "转化收尾与深夜黑合规页脚",
+          nameEn: "Closing CTA & Obsidian Footer",
+          layoutZh: "转化加合规脚",
+          layoutEn: "CTA + Legal Footer",
+          noteZh: "收尾申请引导衔接四列目录与金融牌照披露页脚。",
+          noteEn: "Closing application prompt above the 4-column sitemap and licensing footer.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 83, heightPct: 17 },
+            mobile: { topPct: 85, heightPct: 15 }
           }
         }
       ]
@@ -320,67 +236,67 @@ export const brexScrapedData: CatalogScrapedData = {
       id: "brex-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 60px (y: 50px)",
+      bbox: "1440 × 108px (y: 0px)",
       img: "/catalog/brex/sections/01-header.jpg",
-      nameZh: "通栏顶栏导航",
-      nameEn: "Top Navigation Header",
-      noteZh: "实测高度 60px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 60px top bar organizing logo mark, navigation links, and primary CTA."
+      nameZh: "深墨公告条与洁白导航顶栏",
+      nameEn: "Announcement Strip & White Header",
+      noteZh: "实测高度 108px，上层 44px #000710 秋季发布通告条衔接下层 64px 纯白主导航与 #FF3D00 Apply now 按钮。",
+      noteEn: "Measured 108px top chrome pairing a 44px #000710 release strip with a 64px white navbar and #FF3D00 CTA."
     },
     {
       id: "brex-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 110px)",
+      bbox: "1440 × 820px (y: 108px)",
       img: "/catalog/brex/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "72px 紧字距首屏与实体商务卡摄影",
+      nameEn: "72px Split Hero & Studio Card Stage",
+      noteZh: "左翼 72px Inter 600 标题配内嵌朱砂橙按钮邮箱框，右翼以俯拍黑卡与 iPhone 钱包实景建立金融硬件信任感。",
+      noteEn: "72px Inter 600 headline and inline email capture paired with studio corporate card and Apple Wallet photography."
     },
     {
       id: "brex-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 2565px)",
+      bbox: "1440 × 840px (y: 1350px)",
       img: "/catalog/brex/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "五列冷雾灰核心财务产品矩阵",
+      nameEn: "5-Column Cool-Mist Product Bento",
+      noteZh: "在无边框 #F3F3F7 12px 圆角卡片内并排展示商务卡、自动报销、商旅预订、账单支付与高息财资。",
+      noteEn: "Displays Corporate Cards, Expense Management, Travel, Bill Pay, and Treasury across 5 flat #F3F3F7 cards."
     },
     {
       id: "brex-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 5129px)",
+      bbox: "1440 × 820px (y: 4200px)",
       img: "/catalog/brex/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "费用审批流与财资收益深度分栏",
+      nameEn: "Spend Controls & Treasury Deep-Dive",
+      noteZh: "双栏交替放大真实费控额度卡片与 4.00% 财资收益曲线，以极净留白烘托精细财务表单。",
+      noteEn: "Alternating 2-column splits zooming into live spend policy cards and treasury yield charts."
     },
     {
       id: "brex-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 840px (/pricing y: 80px)",
+      bbox: "1440 × 840px (/pricing y: 108px)",
       img: "/catalog/brex/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "三档企业套餐透明对比首屏",
+      nameEn: "3-Tier Enterprise Pricing Hero",
+      noteZh: "并列对比 $0 Essentials、$12 Premium 与定制 Enterprise，清晰切分初创公司与跨国集团权益。",
+      noteEn: "Side-by-side Essentials ($0), Premium ($12), and Enterprise cards tailored by company scale."
     },
     {
       id: "brex-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 580px (y: 7550px)",
+      bbox: "1440 × 840px (y: 7620px)",
       img: "/catalog/brex/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "深夜黑四列目录与金融牌照页脚",
+      nameEn: "Midnight-Obsidian Directory & FDIC Footer",
+      noteZh: "以 #000710 深黑底板承载四列全站导航、应用商店徽章与详尽合作银行及 FDIC 保险声明。",
+      noteEn: "Grounds the page in #000710 obsidian with 4 sitemap columns, app badges, and FDIC disclosures."
     }
   ],
   measuredColors: [
@@ -471,7 +387,7 @@ export const brexScrapedData: CatalogScrapedData = {
   ],
   measuredGeometry: [
     {
-      targetZh: "朱砂橙 8px 主行动钮（Get started）",
+      targetZh: "朱砂橙 8px 主行动钮（Apply now）",
       targetEn: "Vermilion 8px Primary CTA",
       radius: "8px",
       border: "none",
@@ -500,7 +416,7 @@ export const brexScrapedData: CatalogScrapedData = {
   ],
   hoverDiffs: [
     {
-      targetZh: "朱砂橙主钮（Get started）",
+      targetZh: "朱砂橙主钮（Apply now）",
       targetEn: "Vermilion Primary CTA",
       restBg: "#FF3D00",
       restBorder: "transparent",

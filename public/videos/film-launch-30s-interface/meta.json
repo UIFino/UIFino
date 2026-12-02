@@ -1,0 +1,55 @@
+{
+  "id": "film-launch-30s-interface",
+  "publishedAt": "2026-12-02T08:47:43.062Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 1271084,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 30
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 86054,
+    "at": 6
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "file": "beats/hook.jpg",
+      "bytes": 102954,
+      "at": 2
+    },
+    {
+      "id": "guardrail",
+      "file": "beats/guardrail.jpg",
+      "bytes": 86582,
+      "at": 7
+    },
+    {
+      "id": "steps",
+      "file": "beats/steps.jpg",
+      "bytes": 63461,
+      "at": 13.5
+    },
+    {
+      "id": "approval",
+      "file": "beats/approval.jpg",
+      "bytes": 35016,
+      "at": 19
+    },
+    {
+      "id": "proof",
+      "file": "beats/proof.jpg",
+      "bytes": 53452,
+      "at": 23.5
+    },
+    {
+      "id": "endcard",
+      "file": "beats/endcard.jpg",
+      "bytes": 34295,
+      "at": 28
+    }
+  ]
+}

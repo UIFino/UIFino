@@ -5,14 +5,14 @@
     {
       "id": "film-launch-30s-interface",
       "layer": "film",
-      "status": "review",
+      "status": "published",
       "title": {
         "zh": "界面演示型 30 秒发布片",
         "en": "30-Second Interface-Led Launch Film"
       },
       "summary": {
-        "zh": "先亮成品，再推近一个任务、点击后甩镜到执行过程，用结果卡收束，最后点击翻页到结尾卡；30 秒、120 BPM，适合有清晰界面的产品首发。",
-        "en": "Show the finished board, push into one task, click and whip to the run, land on the result card, then click through to the end card; 30 seconds at 120 BPM, for a product whose interface does the talking."
+        "zh": "浅色真实录屏：先亮运行记录和主张，窗口展开后三个功能依次点击演示，用真实的已批准状态收束，点击处翻开深色结尾卡；120 BPM。",
+        "en": "Real light-theme recordings: a run log and a claim, the window opens into three clicked demos, a real approved state closes it, and the click opens a dark end card; 120 BPM."
       },
       "purposes": [
         "launch"
@@ -27,11 +27,11 @@
       "tags": [
         "interface-led",
         "launch",
-        "focus-pull",
+        "real-recording",
+        "cursor-overlay",
         "whip-pan",
-        "click-cut",
+        "iris",
         "end-card",
-        "product-ui",
         "120bpm"
       ],
       "canvas": {
@@ -44,7 +44,9 @@
         "motion-headline-settle",
         "shot-ui-focus-pull",
         "motion-whip-pan"
-      ]
+      ],
+      "poster": "/videos/film-launch-30s-interface/poster.jpg",
+      "preview": "/videos/film-launch-30s-interface/preview.mp4"
     },
     {
       "id": "motion-headline-settle",

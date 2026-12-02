@@ -1,0 +1,42 @@
+{
+ "file": "guardrail-rules-light.mp4",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "duration": 8,
+ "actions": [
+  {
+   "t": 0,
+   "action": "start",
+   "x": 1200,
+   "y": 400
+  },
+  {
+   "t": 1.21,
+   "action": "click",
+   "x": 1268,
+   "y": 599,
+   "label": "Compliance & Policy"
+  },
+  {
+   "t": 3.61,
+   "action": "click",
+   "x": 1476,
+   "y": 599,
+   "label": "Content Safety Filters"
+  },
+  {
+   "t": 6.01,
+   "action": "click",
+   "x": 1387,
+   "y": 645,
+   "label": "Output Quality Checks"
+  },
+  {
+   "t": 8,
+   "action": "end",
+   "x": 1387,
+   "y": 645
+  }
+ ]
+}

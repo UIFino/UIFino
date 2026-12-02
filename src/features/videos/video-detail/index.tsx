@@ -15,6 +15,7 @@ import { parseAsString, useQueryState } from "nuqs";
 import { DualSwatch } from "@/components/primitives/dual-swatch";
 import { SearchInput } from "@/components/primitives/input";
 import { SegmentedControl } from "@/components/primitives/segmented";
+import { SITE_ORIGIN } from "@/core/site";
 import type { ThemeMode } from "@/core/tokens";
 import {
   parseSlotOverridesParam,
@@ -67,7 +68,7 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
   const [autoplayParam] = useQueryState("autoplay", parseAsString);
   const [slotsParam, setSlotsParam] = useQueryState("slots", parseAsString);
 
-  const [origin, setOrigin] = useState("https://uifino.dev");
+  const [origin, setOrigin] = useState<string>(SITE_ORIGIN);
   useEffect(() => {
     if (typeof window !== "undefined" && window.location?.origin) {
       setOrigin(window.location.origin);

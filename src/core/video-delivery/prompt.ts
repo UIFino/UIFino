@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/core/site";
 import type { ThemeMode } from "@/core/tokens";
 import {
   formatDurationSeconds,
@@ -106,7 +107,7 @@ ${tokensCss}
 \`\`\`
 ${directoryTree}
 \`\`\`
-- **shadcn Registry Pull**: \`npx shadcn@latest add https://uifino.dev/r/vid-${video.id}.json${qs}\`
+- **shadcn Registry Pull**: \`npx shadcn@latest add ${SITE_ORIGIN}/r/vid-${video.id}.json${qs}\`
 - **Direct ZIP Download**: \`/api/videos/${video.id}/download${qs}\`
 - **Local MP4 Render**: ${format === "native" ? "\`pnpm install && pnpm render\` (add \`--sfx\` for zero-copyright UI sound effects or \`--aspect 9:16\` for vertical export)" : "\`pnpm install && pnpm build\`"}
 `;

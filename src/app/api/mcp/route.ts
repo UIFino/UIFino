@@ -8,6 +8,7 @@ import {
   toPascalCase
 } from "@/core/codegen";
 import { compileBrandDesignMd, compileBrandTokensCss } from "@/core/design-md";
+import { SITE_ORIGIN } from "@/core/site";
 import { computeBackgroundStudio } from "@/core/studios/background";
 import {
   computeWcagContrast,
@@ -522,7 +523,7 @@ function executeTool(name: string, args: ToolArgs): unknown {
           aiPrompt: detail.aiPrompt,
           files,
           registryUrl: `/r/tpl-${tpl.id}.json${skinQuery}`,
-          shadcnCli: `npx shadcn@latest add https://uifino.dev/r/tpl-${tpl.id}.json${skinQuery}`,
+          shadcnCli: `npx shadcn@latest add ${SITE_ORIGIN}/r/tpl-${tpl.id}.json${skinQuery}`,
           downloadZipPath: `/api/templates/${tpl.id}/download${skinQuery}`
         };
       }
@@ -547,7 +548,7 @@ function executeTool(name: string, args: ToolArgs): unknown {
           skinId: t.skinId,
           compatibleSkinIds: t.compatibleSkinIds ?? [t.skinId],
           registryUrl: `/r/tpl-${t.id}.json`,
-          shadcnCli: `npx shadcn@latest add https://uifino.dev/r/tpl-${t.id}.json`,
+          shadcnCli: `npx shadcn@latest add ${SITE_ORIGIN}/r/tpl-${t.id}.json`,
           downloadZipPath: `/api/templates/${t.id}/download`
         }))
       };
@@ -616,7 +617,7 @@ function executeTool(name: string, args: ToolArgs): unknown {
           aiPrompt: bundle.aiPrompt,
           files: bundle.files,
           registryUrl: `/r/vid-${video.id}.json${querySuffix}`,
-          shadcnCli: `npx shadcn@latest add https://uifino.dev/r/vid-${video.id}.json${querySuffix}`,
+          shadcnCli: `npx shadcn@latest add ${SITE_ORIGIN}/r/vid-${video.id}.json${querySuffix}`,
           downloadZipPath: `/api/videos/${video.id}/download${querySuffix}`
         };
       }
@@ -656,7 +657,7 @@ function executeTool(name: string, args: ToolArgs): unknown {
           skinId: v.skinId,
           compatibleSkinIds: v.compatibleSkinIds,
           registryUrl: `/r/vid-${v.id}.json`,
-          shadcnCli: `npx shadcn@latest add https://uifino.dev/r/vid-${v.id}.json`,
+          shadcnCli: `npx shadcn@latest add ${SITE_ORIGIN}/r/vid-${v.id}.json`,
           downloadZipPath: `/api/videos/${v.id}/download`
         }))
       };

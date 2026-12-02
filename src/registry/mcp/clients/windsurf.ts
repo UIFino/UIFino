@@ -1,3 +1,4 @@
+import { MCP_ENDPOINT_URL } from "@/core/site";
 import type { McpClientConfig } from "./types";
 
 export const windsurfClient: McpClientConfig = {
@@ -9,7 +10,7 @@ export const windsurfClient: McpClientConfig = {
   snippet: `{
   "mcpServers": {
     "uifino": {
-      "serverUrl": "https://mcp.uifino.dev/mcp"
+      "serverUrl": "${MCP_ENDPOINT_URL}"
     }
   }
 }`,

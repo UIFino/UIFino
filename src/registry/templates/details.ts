@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/core/site";
 import {
   formatTemplateDirectoryTree,
   getTemplateFiles,
@@ -353,7 +354,7 @@ export function getTemplateDetailBundle(
     .join("\n");
 
   const skinQuery = activeSkin.isDefault ? "" : `?skin=${encodeURIComponent(activeSkin.id)}`;
-  const shadcnPullCmd = `npx shadcn@latest add https://uifino.dev/r/tpl-${template.id}.json${skinQuery}`;
+  const shadcnPullCmd = `npx shadcn@latest add ${SITE_ORIGIN}/r/tpl-${template.id}.json${skinQuery}`;
   const downloadPath = `/api/templates/${template.id}/download${skinQuery}`;
 
   const aiPrompt = `# UIFino Full-Project Specification — ${template.nameZh} (${template.id})

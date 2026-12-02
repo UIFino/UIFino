@@ -13,7 +13,7 @@ export type ShadcnVarMap = Readonly<Record<string, string>>;
 export interface ShadcnTheme {
   readonly id: string;
   readonly name: string;
-  /** Mode-independent variables: radius, density (Tailwind --spacing) and body font. */
+  /** Mode-independent variables: radius, density (Tailwind --spacing), body and display fonts. */
   readonly shared: ShadcnVarMap;
   readonly light: ShadcnVarMap;
   readonly dark: ShadcnVarMap;
@@ -46,9 +46,42 @@ const DESTRUCTIVE: Record<ThemeMode, string> = {
   dark: "oklch(0.704 0.191 22.216)"
 };
 
+/** WCAG AA for body-size text, which is what button labels are. */
+const MIN_TEXT_CONTRAST = 4.5;
+
+function relativeLuminance(hex: string): number | undefined {
+  const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m?.[1]) return undefined;
+  const digits = m[1].length === 3 ? [...m[1]].map((c) => c + c).join("") : m[1];
+  const channel = (offset: number) => {
+    const v = parseInt(digits.slice(offset, offset + 2), 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4);
+}
+
+export function contrastRatio(a: string, b: string): number | undefined {
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
+  if (la === undefined || lb === undefined) return undefined;
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+/**
+ * Some scraped skins pair their accent with a label colour that fails AA (Claude's terracotta with
+ * white is 3.8:1). Keep the brand accent as the button colour and use the first of the skin's own
+ * colours that passes; only if none does, take the most legible one.
+ */
+function legibleOn(background: string, preferred: string, alternatives: readonly string[]): string {
+  const ratio = (fg: string) => contrastRatio(background, fg) ?? MIN_TEXT_CONTRAST;
+  const passing = [preferred, ...alternatives].find((fg) => ratio(fg) >= MIN_TEXT_CONTRAST);
+  if (passing) return passing;
+  return [preferred, ...alternatives].reduce((best, fg) => (ratio(fg) > ratio(best) ? fg : best));
+}
 
 /** Popovers sit on surface so hover rows and key caps (accent / muted = elevated) stay visible on them. */
 function paletteToShadcn(p: ThemePalette, mode: ThemeMode): ShadcnVarMap {
+  const onAccent = legibleOn(p.accent, p.accentFg, [p.ink, p.canvas, "#FFFFFF", "#000000"]);
   return {
     background: p.canvas,
     foreground: p.ink,
@@ -57,7 +90,7 @@ function paletteToShadcn(p: ThemePalette, mode: ThemeMode): ShadcnVarMap {
     popover: p.surface,
     "popover-foreground": p.ink,
     primary: p.accent,
-    "primary-foreground": p.accentFg,
+    "primary-foreground": onAccent,
     secondary: p.elevated,
     "secondary-foreground": p.ink,
     muted: p.elevated,
@@ -76,7 +109,7 @@ function paletteToShadcn(p: ThemePalette, mode: ThemeMode): ShadcnVarMap {
     sidebar: p.surface,
     "sidebar-foreground": p.ink,
     "sidebar-primary": p.accent,
-    "sidebar-primary-foreground": p.accentFg,
+    "sidebar-primary-foreground": onAccent,
     "sidebar-accent": p.elevated,
     "sidebar-accent-foreground": p.ink,
     "sidebar-border": p.border,
@@ -97,6 +130,9 @@ export function buildShadcnTheme(input: ShadcnThemeInput = {}): ShadcnTheme {
   };
   if (skin) {
     shared["font-body"] = `"${skin.fonts.body}", var(--font-geist-sans)`;
+    shared["font-display"] = skin.fonts.serif
+      ? `"${skin.fonts.display}", var(--font-instrument-serif), var(--font-noto-serif-sc), serif`
+      : `"${skin.fonts.display}", var(--font-geist-sans)`;
   }
 
   return {

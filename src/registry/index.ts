@@ -1,14 +1,34 @@
 import { buildGlobalSearchItems } from "@/core/search";
 import { CATALOG_ITEMS } from "./catalog";
-import { getAllComponentsFlat } from "./components";
+import { BLOCK_ENTRIES, findBlockCategory } from "./blocks";
 import { STYLE_ITEMS } from "./styles";
 import { TEMPLATE_ITEMS } from "./templates";
 import { VIDEO_ITEMS } from "./videos";
 
+function blockSearchEntries() {
+  return BLOCK_ENTRIES.flatMap(({ meta }) => {
+    const category = findBlockCategory(meta.category);
+    return category
+      ? [
+          {
+            id: meta.name,
+            name: meta.title.en,
+            nameZh: meta.title.zh,
+            tags: meta.tags,
+            categoryId: category.id,
+            categoryName: category.title.en,
+            categoryNameZh: category.title.zh,
+            assetType: category.kind
+          }
+        ]
+      : [];
+  });
+}
+
 export function getAllSearchableItems() {
   return buildGlobalSearchItems(
     CATALOG_ITEMS,
-    getAllComponentsFlat(),
+    blockSearchEntries(),
     TEMPLATE_ITEMS,
     STYLE_ITEMS,
     VIDEO_ITEMS

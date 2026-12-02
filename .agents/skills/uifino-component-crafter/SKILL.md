@@ -23,12 +23,13 @@ src/registry/blocks/<分类>/<名字>/
 
 - 分类见 `src/registry/blocks/categories.ts`；名字全站唯一，kebab-case。
 - 每个示例文件：`"use client"` + `export default function Example({ lang = "en" }: { lang?: "en" | "zh" })`，外层自己负责页面布局（居中、留白、背景）。
-- 已有基础件：accordion alert avatar badge button button-group card checkbox command dialog dropdown-menu empty field hover-card input input-group input-otp item kbd label popover progress radio-group scroll-area select separator sheet skeleton slider spinner switch table tabs textarea toggle toggle-group tooltip。缺了不要自己造，写进回报。
+- 已有基础件：accordion alert avatar badge breadcrumb button button-group card checkbox collapsible command dialog dropdown-menu empty field hover-card input input-group input-otp item kbd label navigation-menu popover progress radio-group scroll-area select separator sheet sidebar skeleton slider spinner switch table tabs textarea toggle toggle-group tooltip。缺了不要自己造，写进回报。
 
 ## 2. 写法规矩
 
 - **颜色只用 shadcn 语义类**：`bg-background` `bg-card` `bg-muted` `bg-primary` `text-foreground` `text-muted-foreground` `border-border` `ring-ring` `bg-chart-1..5` 等，配合 `/透明度`。不许写色值、Tailwind 调色板颜色、`white/black`、`dark:`。
 - **圆角按角色只用一档**：外层容器 `rounded-xl`、控件 `rounded-md`（基础件自带）、标签或头像 `rounded-full`。嵌套的内层圆角 = 外层圆角 − 内边距，一般用 `rounded-lg` 或 `rounded-md`。不许 `rounded-2xl` 及以上、不许 `rounded-[..]`。
+- **字体只用 `font-heading`**：大标题、刊名这类加 `font-heading`，皮肤决定它是衬线还是无衬线；正文不写字体类，代码用 `font-mono`。不许 `font-serif`、`font-sans`、`font-[...]`。
 - **尺寸只用刻度**：`p-4` `gap-3` `text-sm` 这类。不许 `p-[18px]` `text-[13px]`，否则密度切换失效。
 - **响应式用容器查询**：根节点 `@container`，内部用 `@md:` `@3xl:`。区块会被放进各种宽度的容器，不能只看屏幕宽度。
 - **参数是数据，不是文案碎片**：功能模块收 `items` + 回调 + 一个 `labels` 对象；官网区块收 `title / description / actions / items` 这类，顶层参数控制在 6 个以内。

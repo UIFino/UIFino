@@ -81,7 +81,7 @@ export function HeroLiveMetrics({
   return (
     <section className="@container relative flex min-h-svh flex-col overflow-hidden bg-background text-foreground">
       <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-4 pt-16 text-center @3xl:pt-24">
-        <h1 className="text-4xl font-medium tracking-tight text-balance whitespace-pre-line @3xl:text-6xl @3xl:leading-[1.05]">
+        <h1 className="font-heading text-4xl font-medium tracking-tight text-balance whitespace-pre-line @3xl:text-6xl @3xl:leading-[1.05]">
           {title}
         </h1>
         <p className="mt-6 max-w-xl text-base text-muted-foreground @3xl:text-lg">{description}</p>

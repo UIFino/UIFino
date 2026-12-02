@@ -342,6 +342,24 @@ async function dismissBlockingOverlays(cdp, isLoginPage = false) {
       }
       document.documentElement.style.removeProperty("overflow");
       document.body.style.removeProperty("overflow");
+      // Auto-dismiss common bottom cookie consent bars (e.g. "We use cookies" / "Accept non-essential cookies")
+      for (const btn of Array.from(document.querySelectorAll("button, a[role='button']"))) {
+        const txt = (btn.innerText || "").replace(/\\s+/g, " ").trim().toLowerCase();
+        if (
+          txt === "reject non-essential cookies" ||
+          txt === "accept non-essential cookies" ||
+          txt === "accept all cookies" ||
+          txt === "reject all cookies" ||
+          txt === "accept cookies" ||
+          txt === "decline all"
+        ) {
+          const br = btn.getBoundingClientRect();
+          if (br.width > 30 && br.height > 16) {
+            try { btn.click(); } catch {}
+            break;
+          }
+        }
+      }
       return true;
     })()`)
     .catch(() => {});
@@ -861,6 +879,7 @@ async function main() {
     "--no-default-browser-check",
     "--hide-scrollbars",
     "--force-color-profile=srgb",
+    "--lang=en-US",
     `--remote-debugging-port=${debugPort}`,
     `--user-data-dir=${profileDir}`,
     ...(proxyServer ? [`--proxy-server=${proxyServer}`] : []),
@@ -899,7 +918,8 @@ async function main() {
     await cdp.send("Network.enable");
     await cdp.send("Network.setUserAgentOverride", {
       userAgent:
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0"
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0",
+      acceptLanguage: "en-US,en;q=0.9"
     });
 
     // 1. Capture 2x Retina 3:4 Cover (1440x1920 CSS @ 2x -> 2880x3840 PNG -> Lanczos 2:1 -> 1440x1920 4:4:4 JPEG)

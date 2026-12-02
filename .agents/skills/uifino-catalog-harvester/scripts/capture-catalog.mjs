@@ -159,6 +159,7 @@ function buildInPageCoverAuditExpr(targetSlug = "") {
   const targetSlug = ${JSON.stringify(targetSlug)};
   const cards = Array.from(document.querySelectorAll('a[href*="/catalog/"]'));
   const issues = [];
+  const seenSlugs = new Set();
   let checked = 0;
   for (const a of cards) {
     const href = a.getAttribute('href') || '';
@@ -166,6 +167,8 @@ function buildInPageCoverAuditExpr(targetSlug = "") {
     if (targetSlug && slug !== targetSlug) continue;
     const img = a.querySelector('img[alt*="hero cover"]');
     if (!img) continue;
+    if (seenSlugs.has(slug)) continue;
+    seenSlugs.add(slug);
     checked += 1;
     if (!img.complete || img.naturalWidth === 0 || img.naturalHeight === 0) {
       issues.push(slug + ': broken/404 cover image (' + (img.getAttribute('src') || '') + ')');
@@ -234,21 +237,53 @@ try {
   await cdp.send("Page.enable");
   await cdp.send("Runtime.enable");
 
-  async function waitPageReady() {
+  async function waitPageReady(expectedUrl = "") {
+    let expectedPathSearch = "";
+    if (expectedUrl) {
+      try {
+        const u = new URL(expectedUrl);
+        expectedPathSearch = `${u.pathname}${u.search}`;
+      } catch {
+        // ignore
+      }
+    }
     for (let i = 0; i < 40; i += 1) {
       const st = await cdp.send("Runtime.evaluate", {
-        expression: `document.readyState === "complete" && document.styleSheets.length > 0 && document.querySelectorAll("header, main, a").length > 3`,
+        expression: `(() => {
+          const want = ${JSON.stringify(expectedPathSearch)};
+          const cur = location.pathname + location.search;
+          const urlOk = !want || cur === want || cur.startsWith(want);
+          return urlOk && document.readyState === "complete" && document.styleSheets.length > 0 && document.querySelectorAll("header, main, a").length > 3;
+        })()`,
         returnByValue: true
       });
       if (st?.result?.value === true) break;
-      await sleep(250);
+      await sleep(200);
     }
     await cdp.send("Runtime.evaluate", {
-      expression: "document.fonts ? document.fonts.ready.then(() => true) : true",
+      expression: `(async () => {
+        if (document.fonts) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
+        const imgs = Array.from(document.querySelectorAll('img[alt*="hero cover"], main img'));
+        for (const img of imgs) {
+          if (img.getAttribute("loading") === "lazy") img.setAttribute("loading", "eager");
+        }
+        const waitAll = Promise.all(imgs.map((img) => {
+          if (!img.src) return Promise.resolve();
+          if (img.complete && img.naturalWidth > 0) return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+          return new Promise((res) => {
+            const done = () => res();
+            img.addEventListener("load", done, { once: true });
+            img.addEventListener("error", done, { once: true });
+            setTimeout(done, 3500);
+          });
+        }));
+        await Promise.race([waitAll, new Promise(r => setTimeout(r, 4000))]);
+        return true;
+      })()`,
       awaitPromise: true,
       returnByValue: true
     });
-    await sleep(500);
+    await sleep(300);
   }
 
   if (args.auditWall) {
@@ -364,7 +399,7 @@ try {
           mobile: false
         });
         await cdp.send("Page.navigate", { url: shot.url });
-        await waitPageReady();
+        await waitPageReady(shot.url);
 
         if (shot.openDrawer) {
           await cdp.send("Runtime.evaluate", {

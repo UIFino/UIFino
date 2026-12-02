@@ -1,4 +1,4 @@
-// Runs ON THE MAC (shipped over ssh by vgate / vpublish). Usage: node subset-fonts.mjs <projectDir>
+// Runs inside the video toolchain (copied there by vgate / vpublish, local or on the mac). Usage: node subset-fonts.mjs <projectDir>
 // Builds subset woff2 files of the curated variable fonts (toolchain/fonts/<slug>/font.ttf + OFL.txt), containing only the characters
 // the project can show, and keeps the weight axis. Skips work when the character set is unchanged.
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, statSync } from 'node:fs';

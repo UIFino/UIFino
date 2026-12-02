@@ -6,13 +6,16 @@
  * Usage: node scripts/blocks/shoot.mjs [name...] [--base http://localhost:3000] [--skin linear]
  *        [--out .tmp/blocks] [--no-impeccable] [--widths 1280,390]
  * Needs Google Chrome (CHROME_PATH overrides the default location) and the dev server running.
- * Writes <out>/<name>/<example>-<mode>-<width>.png and <out>/<name>/report.json.
+ * Writes <out>/<name>/<example>-<mode>-<width>.png, stress-<variant>.png, sheet-states.png,
+ * sheet-stress.png and report.json. Stress variants put the default example under other skins,
+ * radius and density extremes and Chinese copy, to catch blocks that only work in their own skin.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import puppeteer from "puppeteer-core";
 import { listBlocks, ROOT } from "./lib.mjs";
+import { buildSheets } from "./sheet.mjs";
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -60,6 +63,44 @@ function runImpeccable(url, viewport) {
   }
 }
 
+/** Default example under conditions the author did not tune for. */
+const STRESS_VARIANTS = [
+  ["skin-linear-dark", { skin: "linear", mode: "dark" }],
+  ["skin-claude-light", { skin: "claude", mode: "light" }],
+  ["skin-editorial-serif", { skin: "editorial-serif", mode: "light" }],
+  ["radius-0", { radius: 0 }],
+  ["radius-16", { radius: 16 }],
+  ["density-compact", { density: "compact" }],
+  ["density-spacious", { density: "spacious" }],
+  ["zh", { lang: "zh" }]
+];
+
+async function shootStress(browser, opts, block) {
+  const results = [];
+  for (const [label, params] of STRESS_VARIANTS) {
+    const page = await browser.newPage();
+    const problems = [];
+    page.on("pageerror", (err) => problems.push(`pageerror: ${err.message}`));
+    await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 1 });
+    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+    const url = viewUrl(opts.base, block.name, { lang: "en", ...params });
+    await page.goto(url, { waitUntil: "networkidle0", timeout: 60_000 });
+    await page.addStyleTag({ content: FREEZE_CSS });
+    await page.evaluate(() => document.fonts.ready);
+    await new Promise((r) => setTimeout(r, 300));
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (overflow > 1) problems.push(`horizontal overflow ${overflow}px`);
+    const file = path.join(opts.out, block.name, `stress-${label}.png`);
+    await page.screenshot({ path: file, fullPage: true, captureBeyondViewport: true });
+    results.push({ example: "default", variant: label, url, file: path.relative(opts.out, file), problems });
+    await page.close();
+  }
+  return results;
+}
+
+const FREEZE_CSS =
+  "nextjs-portal{display:none!important}*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important}";
+
 async function shootExample(browser, opts, block, example) {
   const results = [];
   for (const mode of ["light", "dark"]) {
@@ -75,10 +116,7 @@ async function shootExample(browser, opts, block, example) {
       const url = viewUrl(opts.base, block.name, { example, mode, skin: opts.skin, lang: "en" });
       const response = await page.goto(url, { waitUntil: "networkidle0", timeout: 60_000 });
       if (!response || !response.ok()) problems.push(`http ${response?.status() ?? "no response"}`);
-      await page.addStyleTag({
-        content:
-          "nextjs-portal{display:none!important}*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important}"
-      });
+      await page.addStyleTag({ content: FREEZE_CSS });
       await page.evaluate(() => document.fonts.ready);
       await new Promise((r) => setTimeout(r, 400));
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -108,6 +146,9 @@ try {
     fs.rmSync(path.join(opts.out, block.name), { recursive: true, force: true });
     const shots = [];
     for (const example of block.examples) shots.push(...(await shootExample(browser, opts, block, example)));
+    fs.mkdirSync(path.join(opts.out, block.name), { recursive: true });
+    shots.push(...(await shootStress(browser, opts, block)));
+    await buildSheets(browser, path.join(opts.out, block.name), block, STRESS_VARIANTS.map(([label]) => label));
     const entry = { name: block.name, category: block.category, shots };
     if (opts.impeccable) {
       entry.impeccable = [];

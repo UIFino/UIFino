@@ -1,0 +1,236 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "shot-ui-focus-pull",
+  "layer": "shot",
+  "status": "published",
+  "title": {
+    "zh": "界面推近聚焦",
+    "en": "UI focus pull"
+  },
+  "summary": {
+    "zh": "先给观众看整屏产品界面，再推近到一个控件，周围加白纱虚化，视线被带到要讲的操作上。",
+    "en": "Show the full product screen, then push in on one control while the rest washes out and blurs, so the eye lands on the action being explained."
+  },
+  "purposes": [
+    "launch",
+    "feature"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "要在一屏复杂界面里指出某一个操作",
+      "功能介绍里从全貌讲到细节"
+    ],
+    "en": [
+      "Pointing at one action inside a busy screen",
+      "Going from overview to detail in a feature walkthrough"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "界面文字本身很小且没有高清截图",
+      "需要同时讲多个区域"
+    ],
+    "en": [
+      "Screens with tiny text and no hi-res capture",
+      "Calling out several regions at once"
+    ]
+  },
+  "tags": [
+    "camera",
+    "zoom",
+    "focus",
+    "product-ui",
+    "light-ui"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "establish",
+      "start": 0,
+      "duration": 1.2,
+      "purpose": {
+        "zh": "先交代整个工作区",
+        "en": "Establish the whole workspace"
+      },
+      "visual": {
+        "zh": "定价区全貌居中，整屏落定一次",
+        "en": "Pricing section centred, one small settle"
+      }
+    },
+    {
+      "id": "pull",
+      "start": 1.2,
+      "duration": 1.2,
+      "purpose": {
+        "zh": "把视线带到月付/年付切换",
+        "en": "Bring the eye to the billing toggle"
+      },
+      "visual": {
+        "zh": "推近 1.6 倍到切换器，周围加 72% 白纱和 3px 虚化，焦点只留一个圆角矩形",
+        "en": "1.6x push-in on the toggle, 72% white wash and 3px blur outside, only a rounded rectangle stays sharp"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 2.4,
+      "duration": 2.6,
+      "purpose": {
+        "zh": "给观众读的时间并点出操作",
+        "en": "Give time to read and name the action"
+      },
+      "visual": {
+        "zh": "镜头不动，焦点清晰，一句指向提示",
+        "en": "Camera still, focus sharp, one pointer hint"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "focusW",
+      "label": {
+        "zh": "焦点框宽（推近前舞台像素）",
+        "en": "Focus box width (stage px)"
+      },
+      "default": 287,
+      "min": 100,
+      "max": 900,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "focusH",
+      "label": {
+        "zh": "焦点框高（推近前舞台像素）",
+        "en": "Focus box height (stage px)"
+      },
+      "default": 96,
+      "min": 50,
+      "max": 600,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "focusPad",
+      "label": {
+        "zh": "焦点框留白",
+        "en": "Focus box padding"
+      },
+      "default": 24,
+      "min": 8,
+      "max": 60,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "focusScale",
+      "label": {
+        "zh": "推近倍率",
+        "en": "Zoom factor"
+      },
+      "default": 1.6,
+      "min": 1.6,
+      "max": 2,
+      "unit": "x",
+      "role": "motion"
+    },
+    {
+      "id": "focusX",
+      "label": {
+        "zh": "焦点 X（推近前舞台像素）",
+        "en": "Focus X (stage px, before zoom)"
+      },
+      "default": 360,
+      "min": 0,
+      "max": 1920,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "focusY",
+      "label": {
+        "zh": "焦点 Y（推近前舞台像素）",
+        "en": "Focus Y (stage px, before zoom)"
+      },
+      "default": 600,
+      "min": 0,
+      "max": 1080,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "dimWash",
+      "label": {
+        "zh": "周围白纱",
+        "en": "Surround white wash"
+      },
+      "default": 0.72,
+      "min": 0.5,
+      "max": 0.85,
+      "role": "look"
+    },
+    {
+      "id": "dimBlur",
+      "label": {
+        "zh": "周围虚化",
+        "en": "Surround blur"
+      },
+      "default": 3,
+      "min": 0,
+      "max": 6,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "pullDuration",
+      "label": {
+        "zh": "推近时长",
+        "en": "Push-in duration"
+      },
+      "default": 1.2,
+      "min": 1,
+      "max": 1.5,
+      "unit": "s",
+      "role": "timing"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "screen",
+    "focusX",
+    "focusY",
+    "focusW",
+    "focusH",
+    "focusPad",
+    "focusScale",
+    "dimWash",
+    "dimBlur",
+    "pullDuration",
+    "hint"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "ui-focus-zoom",
+      "title": "UI Focus Zoom",
+      "url": "https://hyperframes.heygen.com/catalog/components/ui-focus-zoom",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "asset",
+      "name": "kestrel-pricing-light-en.jpg",
+      "license": "Apache-2.0"
+    }
+  ],
+  "poster": 2.5,
+  "license": "Apache-2.0"
+}

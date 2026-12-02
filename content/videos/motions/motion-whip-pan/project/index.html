@@ -1,0 +1,62 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"imageA","type":"string","label":"Image A (before the whip)","default":"assets/ui/kestrel-home-dark-en.jpg"},
+    {"id":"imageB","type":"string","label":"Image B (after the whip)","default":"assets/ui/crop-kestrel-features-dark-en.jpg"},
+    {"id":"direction","type":"enum","label":"Whip direction","default":"left","options":[{"value":"left","label":"left"},{"value":"right","label":"right"}]},
+    {"id":"moveStart","type":"number","label":"Whip start (s)","default":0.8,"min":0.2,"max":1.5,"step":0.05},
+    {"id":"moveDuration","type":"number","label":"Whip total duration (s)","default":0.8,"min":0.6,"max":0.9,"step":0.05},
+    {"id":"accelShare","type":"number","label":"Share of the move spent accelerating","default":0.45,"min":0.3,"max":0.6,"step":0.05},
+    {"id":"aWidth","type":"number","label":"A image width in its 1920x1080 pane (px)","default":2560},
+    {"id":"aLeft","type":"number","label":"A image left (px)","default":-320},
+    {"id":"aTop","type":"number","label":"A image top (px)","default":-160},
+    {"id":"bWidth","type":"number","label":"B image width in its pane (px)","default":1920},
+    {"id":"bLeft","type":"number","label":"B image left (px)","default":0},
+    {"id":"bTop","type":"number","label":"B image top (px)","default":-100}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0a0a0a;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="2.5"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+      data-motion-blur="on"
+      data-motion-blur-shutter="240"
+    >
+      <div
+        id="whip"
+        class="clip"
+        data-composition-id="whip"
+        data-composition-src="compositions/whip.html"
+        data-start="0"
+        data-duration="2.5"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

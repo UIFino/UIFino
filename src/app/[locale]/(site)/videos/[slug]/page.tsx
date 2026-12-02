@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { PageJsonLd } from "@/components/seo/json-ld";
 import { VideoDetailView } from "@/features/videos/video-detail";
+import { routing } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { getSeoPage } from "@/registry/seo";
-import { findVideoById, VIDEO_ITEMS } from "@/registry/videos";
+import { findVideoById, VIDEO_ITEMS } from "@/registry/videos/library";
 
 export function generateStaticParams() {
-  return VIDEO_ITEMS.map((vid) => ({ slug: vid.id }));
+  return routing.locales.flatMap((locale) =>
+    VIDEO_ITEMS.map((video) => ({ locale, slug: video.id }))
+  );
 }
 
 interface DetailPageProps {
@@ -22,6 +25,7 @@ export async function generateMetadata({ params }: DetailPageProps): Promise<Met
 
 export default async function VideoDetailPage({ params }: DetailPageProps) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const video = findVideoById(slug);
   if (!video) {
     notFound();
@@ -30,9 +34,7 @@ export default async function VideoDetailPage({ params }: DetailPageProps) {
   return (
     <>
       <PageJsonLd page={getSeoPage(locale, ["videos", video.id])} />
-      <Suspense fallback={null}>
-        <VideoDetailView videoId={video.id} />
-      </Suspense>
+      <VideoDetailView entry={video} locale={locale} />
     </>
   );
 }

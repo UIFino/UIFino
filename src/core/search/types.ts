@@ -16,11 +16,10 @@ export type CmdkFilterGroup =
 
 export interface VideoSummaryEntry {
   readonly id: string;
-  readonly name: string;
-  readonly nameZh: string;
-  readonly category: string;
-  readonly fps: number;
-  readonly totalFrames: number;
+  readonly layer: string;
+  readonly title: { readonly zh: string; readonly en: string };
+  readonly tags: readonly string[];
+  readonly duration: number;
 }
 
 export interface FlattenedComponentEntry extends ComponentAssetMeta {

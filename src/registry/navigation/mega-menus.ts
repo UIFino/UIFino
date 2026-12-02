@@ -20,7 +20,14 @@ import {
   TEMPLATE_SCENE_LABELS,
   type TemplateScene
 } from "@/registry/templates";
-import { VIDEO_CATEGORY_LABELS, VIDEO_ITEMS } from "@/registry/videos";
+import {
+  VIDEO_LAYER_LABELS,
+  VIDEO_PLATFORM_LABELS,
+  VIDEO_PURPOSE_LABELS,
+  type VideoLayer,
+  type VideoPlatform,
+  type VideoPurpose
+} from "@/registry/videos";
 
 export type NavChannelKey =
   | "catalog"
@@ -225,52 +232,37 @@ export function getGlobalNavFlyouts(
       primary: {
         heading: isZh ? "探索" : "Explore",
         elevatedLinks: [
-          { label: isZh ? "全部资产" : "All Videos", href: "/videos" },
-          { label: isZh ? "标杆大片" : "Cinema Films", href: "/videos?kind=film" },
-          { label: isZh ? "动作原语" : "Primitives", href: "/videos?kind=primitive" },
-          { label: isZh ? "竖屏 9:16" : "Vertical 9:16", href: "/videos?aspect=9%3A16" }
+          { label: isZh ? "全部" : "All", href: "/videos" },
+          ...(["film", "shot", "motion"] as const satisfies readonly VideoLayer[]).map((l) => ({
+            label: isZh ? VIDEO_LAYER_LABELS[l].zh : VIDEO_LAYER_LABELS[l].en,
+            href: `/videos?layer=${l}`
+          }))
         ]
       },
       columns: [
         {
-          heading: isZh ? "电影原语" : "Primitives",
-          links: (["camera", "transition", "kinetic", "stage"] as const).map((c) => ({
-            label: isZh ? VIDEO_CATEGORY_LABELS[c].zh : VIDEO_CATEGORY_LABELS[c].en,
-            href: `/videos?category=${encodeURIComponent(c)}`
+          heading: isZh ? "用途" : "Purpose",
+          links: (
+            ["launch", "changelog", "tutorial", "brand"] as const satisfies readonly Exclude<
+              VideoPurpose,
+              "any"
+            >[]
+          ).map((p) => ({
+            label: isZh ? VIDEO_PURPOSE_LABELS[p].zh : VIDEO_PURPOSE_LABELS[p].en,
+            href: `/videos?purpose=${p}`
           }))
         },
         {
-          heading: isZh ? "精选大片" : "Featured",
-          links: VIDEO_ITEMS.slice(0, 6).map((vid) => ({
-            label: isZh ? vid.nameZh : vid.name,
-            href: `/videos/${vid.id}`,
-            swatch: [vid.canvas, vid.accent] as const
+          heading: isZh ? "平台" : "Platform",
+          links: (
+            ["bilibili", "douyin", "xiaohongshu", "youtube", "x"] as const satisfies readonly Exclude<
+              VideoPlatform,
+              "any"
+            >[]
+          ).map((p) => ({
+            label: isZh ? VIDEO_PLATFORM_LABELS[p].zh : VIDEO_PLATFORM_LABELS[p].en,
+            href: `/videos?platform=${p}`
           }))
-        },
-        {
-          heading: isZh ? "三模导出" : "Exports",
-          links: [
-            {
-              label: isZh ? "原生 MIT" : "Native MIT",
-              href: VIDEO_ITEMS[0] ? `/videos/${VIDEO_ITEMS[0].id}?tab=source` : "/videos"
-            },
-            {
-              label: "HyperFrames",
-              href: VIDEO_ITEMS[0]
-                ? `/videos/${VIDEO_ITEMS[0].id}?tab=source&format=hyperframes`
-                : "/videos"
-            },
-            {
-              label: "Remotion",
-              href: VIDEO_ITEMS[0]
-                ? `/videos/${VIDEO_ITEMS[0].id}?tab=source&format=remotion`
-                : "/videos"
-            },
-            {
-              label: isZh ? "导演协议" : "Storyboard",
-              href: VIDEO_ITEMS[0] ? `/videos/${VIDEO_ITEMS[0].id}?tab=breakdown` : "/videos"
-            }
-          ]
         }
       ]
     },
@@ -336,7 +328,7 @@ export function getGlobalNavFlyouts(
             { label: isZh ? "匹配风格" : "Styles", href: "/styles" },
             { label: isZh ? "拉取组件" : "Components", href: "/components" },
             { label: isZh ? "安装模板" : "Templates", href: "/templates" },
-            { label: isZh ? "代码视频" : "Videos", href: "/videos" },
+            { label: isZh ? "视频" : "Videos", href: "/videos" },
             { label: isZh ? "计算令牌" : "Tokens", href: "/tools" }
           ]
         },

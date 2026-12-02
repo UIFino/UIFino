@@ -19,6 +19,25 @@ export function EmptyState({ title, actionLabel, onReset }: EmptyStateProps) {
   );
 }
 
+export interface ErrorStateProps {
+  readonly title: string;
+  readonly actionLabel?: string;
+  readonly onRetry?: () => void;
+}
+
+export function ErrorState({ title, actionLabel, onRetry }: ErrorStateProps) {
+  return (
+    <div role="alert" className="px-6 py-16 text-center">
+      <div className="text-[15px] font-semibold text-ink">{title}</div>
+      {actionLabel && onRetry ? (
+        <Button variant="hairline" size="md" onClick={onRetry} className="mt-3.5">
+          {actionLabel}
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
 export function LoadingGridSkeleton({ count = 4 }: { readonly count?: number }) {
   return (
     <div className="lined-grid-4">

@@ -12,23 +12,11 @@ import {
   resolveTemplateSkin
 } from "@/core/template-delivery";
 import { resolveWorkbenchTokens } from "@/core/tokens";
-import {
-  buildVideoProjectFiles,
-  parseMotionParamsParam,
-  parseSlotOverridesParam,
-  resolveVideoSkin
-} from "@/core/video-delivery";
-import {
-  isVideoAspectRatio,
-  isVideoExportFormat,
-  type VideoExportFormat
-} from "@/core/video-engine";
 import { CATALOG_ITEMS, findCatalogBrandById } from "@/registry/catalog";
 import { COMPONENT_CATEGORIES, getAllComponentsFlat } from "@/registry/components";
 import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
 import { findUiStyleBySlug, STYLE_ITEMS } from "@/registry/styles";
 import { findTemplateById, TEMPLATE_ITEMS } from "@/registry/templates";
-import { findVideoById, VIDEO_ITEMS } from "@/registry/videos";
 
 export type AiRuleFormatId = "claude-skill" | "cursor-mdc" | "agents-md" | "design-md";
 
@@ -76,10 +64,10 @@ description: Enforce high-craft UI engineering using UIFino DESIGN.md tokens, co
 - [ ] Every async view handles Empty State, Loading Skeleton, Error State, and long-text \`truncate\` / \`min-w-0\`.
 - [ ] Reduced-motion safe: include \`motion-reduce:transition-none\` for custom animations.
 
-## 4. Code Video Cinema v2.0 Anti-PPT Guardrails
-- [ ] Read \`STORYBOARD.md\` and \`MOTION.md\` first; drive every 3D camera pose, directional motion blur, and spring strictly from \`(frame, fps)\` via Cinema Engine v2.0 (\`expoOut\`, \`power4Out\`, \`evaluateCameraRig\`, \`evaluateWhipPan\`) — NEVER use CSS \`transition\`, \`@keyframes\`, \`setInterval\`, or \`Math.random()\`.
-- [ ] Connect beats continuously (zoom-through, whip-pan blur, match-cut morph) with real product screenshots (\`ProductFrame3D\`) + 3-layer \`FilmGrade\` — NEVER assemble isolated flat PPT slides or hand-coded wireframe mock rectangles.
-- [ ] Bind all colors to \`--vid-*\` tokens, use \`--vid-accent-text\` (never raw \`--vid-accent\`) for text on neutral surfaces, and enforce >= 4.5:1 AA contrast across \`16:9\`, \`9:16\`, and \`1:1\`.
+## 4. Code Video Guardrails (HyperFrames)
+- [ ] Never write a video from scratch: call \`search_videos\` / \`get_video\` first and copy the closest reference (its \`SPEC.md\` beats, \`PROMPT.md\` and project source), then replace only the copy, brand color and product screenshots.
+- [ ] No fake browser chrome (traffic-light dots, address bars), no numbered or stage labels on screen, one radius scale (0 / 8 / 16 / 24 px), at most two font families, and one accent color under 10% of the frame.
+- [ ] Drive every animation from a paused GSAP timeline (no CSS \`transition\`, \`@keyframes\`, \`setInterval\` or \`Math.random()\`) with long-tail easings such as \`expo.out\`; one main motion per shot, the rest stays still.
 `
     },
     {
@@ -103,7 +91,7 @@ alwaysApply: true
 - **No Isolated Colors**: Bind Tailwind classes or CSS to theme tokens (\`var(--ui-canvas)\`, \`var(--ui-surface)\`, \`var(--ui-border)\`).
 - **Tabular Metrics**: Add \`tabular-nums\` to prices, KPIs, latency numbers, and table counters.
 - **Edge States Required**: Always implement empty, loading, error, and narrow-screen responsive stacking.
-- **Cinema Code Video Discipline**: When generating or editing code videos (\`scaffold_video\`), follow \`STORYBOARD.md\` + \`MOTION.md\`, use Cinema Engine v2.0 (\`expoOut\` / \`evaluateCameraRig\` / \`evaluateWhipPan\`) + \`ProductFrame3D\` real screenshots + 3-layer \`FilmGrade\`, zero CSS transitions/keyframes, zero flat PPT cuts, and native \`16:9 / 9:16 / 1:1\` reflow.
+- **Code Video Discipline**: When making a product video, pull a reference with \`search_videos\` / \`get_video\` instead of writing from scratch; follow its \`SPEC.md\`, no fake browser frames, no on-screen labels, one radius scale, deterministic GSAP timelines.
 `
     },
     {
@@ -120,7 +108,7 @@ alwaysApply: true
 - **Registry & MCP**: Use \`npx shadcn@latest add <site>/r/<item>.json\` or UIFino MCP tools instead of writing generic boilerplate from scratch.
 - **Typography & Contrast**: Enforce >= 4.5:1 contrast for body copy, negative tracking on large headings, and \`tabular-nums\` on numbers.
 - **Forbidden Patterns**: No rainbow headline gradients, no decorative neon box-shadows, no unstyled overflow on narrow screens.
-- **Cinema Code Videos**: Follow \`STORYBOARD.md\` and \`MOTION.md\`; drive every 3D camera move and directional blur deterministically from \`(frame, fps)\` bound to \`--vid-*\` tokens (\`--vid-accent-text\` for text) across \`16:9\`, \`9:16\`, and \`1:1\`.
+- **Code Videos**: Start from a reference returned by \`search_videos\` / \`get_video\` and keep its beats; no fake browser frames, no on-screen labels, one radius scale, deterministic GSAP timelines.
 `
     },
     {
@@ -192,30 +180,11 @@ export function buildShadcnRegistryIndex() {
     };
   });
 
-  const videos: ShadcnRegistryIndexItem[] = VIDEO_ITEMS.map((v) => {
-    const resolvedSkin = resolveVideoSkin(v, ALL_WORKBENCH_SKINS);
-    const vidFiles = buildVideoProjectFiles({ video: v, skin: resolvedSkin, format: "native" });
-    return {
-      name: `vid-${v.id}`,
-      type: "registry:block",
-      title: v.name,
-      description: v.descEn,
-      files: Object.keys(vidFiles)
-        .sort((a, b) => a.localeCompare(b))
-        .map((filePath) => ({
-          path: filePath,
-          type: filePath.endsWith(".tsx")
-            ? ("registry:component" as const)
-            : ("registry:file" as const)
-        }))
-    };
-  });
-
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "uifino",
     homepage: SITE_ORIGIN,
-    items: [...styles, ...components, ...templates, ...videos]
+    items: [...styles, ...components, ...templates]
   };
 }
 
@@ -224,12 +193,7 @@ export interface ShadcnRegistryItemOptions {
   readonly radius?: number;
   readonly density?: string;
   readonly mode?: string;
-  readonly format?: string;
-  readonly aspect?: string;
-  readonly locale?: string;
-  readonly slots?: string;
-  readonly params?: string;
-  readonly expectedKind?: "style" | "brand" | "component" | "template" | "video";
+  readonly expectedKind?: "style" | "brand" | "component" | "template";
   readonly expectedCategory?: string;
 }
 
@@ -409,67 +373,6 @@ export function buildShadcnRegistryItem(
               : ("registry:file" as const),
           target: filePath,
           content: tplFiles[filePath] ?? ""
-        }))
-      };
-    }
-  }
-
-  // 5. Code Video item: vid-<id> or <id>
-  if (!expectedKind || expectedKind === "video") {
-    const vidId = clean.startsWith("vid-") ? clean.slice(4) : clean;
-    const matchedVid = findVideoById(vidId);
-    if (matchedVid) {
-      const format: VideoExportFormat = isVideoExportFormat(options.format)
-        ? options.format
-        : "native";
-      const mode =
-        options.mode === "light" || options.mode === "dark" ? options.mode : matchedVid.defaultMode;
-      const aspect = isVideoAspectRatio(options.aspect)
-        ? options.aspect
-        : matchedVid.defaultAspect;
-      const locale = options.locale === "en" ? "en" : "zh";
-      const resolvedSkin = resolveVideoSkin(matchedVid, ALL_WORKBENCH_SKINS, options.skinId);
-      const slotOverrides = parseSlotOverridesParam(matchedVid, options.slots);
-      const motionParams = parseMotionParamsParam(matchedVid, options.params);
-      const vidFiles = buildVideoProjectFiles({
-        video: matchedVid,
-        skin: resolvedSkin,
-        mode,
-        format,
-        aspect,
-        locale,
-        slotOverrides,
-        motionParams
-      });
-      const sortedPaths = Object.keys(vidFiles).sort((a, b) => a.localeCompare(b));
-      const deps =
-        format === "remotion"
-          ? Array.from(new Set(["remotion", "@remotion/cli", ...matchedVid.dependencies]))
-          : format === "hyperframes"
-            ? []
-            : [...matchedVid.dependencies];
-
-      return {
-        $schema: "https://ui.shadcn.com/schema/registry-item.json",
-        name: `vid-${matchedVid.id}`,
-        type: "registry:block",
-        title:
-          format === "remotion"
-            ? `${matchedVid.name} (Remotion · ${resolvedSkin.name})`
-            : format === "hyperframes"
-              ? `${matchedVid.name} (HyperFrames Apache-2.0 · ${resolvedSkin.name})`
-              : resolvedSkin.isDefault
-                ? matchedVid.name
-                : `${matchedVid.name} (${resolvedSkin.name})`,
-        description: matchedVid.descEn,
-        dependencies: deps,
-        files: sortedPaths.map((filePath) => ({
-          path: filePath,
-          type: filePath.endsWith(".tsx")
-            ? ("registry:component" as const)
-            : ("registry:file" as const),
-          target: filePath,
-          content: vidFiles[filePath] ?? ""
         }))
       };
     }

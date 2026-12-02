@@ -46,8 +46,8 @@ export function buildLlmsTxt(index: SeoContentIndex): string {
     "",
     "## Connect AI agents",
     "",
-    `- [MCP server](${MCP_ENDPOINT_URL}): Streamable HTTP MCP endpoint, no API key. Tools: search_catalog, match_ui_style, get_component_code, scaffold_template, scaffold_video, compute_surface_tokens.`,
-    `- [shadcn registry](${SITE_ORIGIN}${SHADCN_REGISTRY_INDEX_PATH}): registry index; install any component, template or video with \`npx shadcn@latest add ${SITE_ORIGIN}/r/<name>.json\`.`
+    `- [MCP server](${MCP_ENDPOINT_URL}): Streamable HTTP MCP endpoint, no API key. Tools: search_catalog, match_ui_style, get_component_code, scaffold_template, search_videos, get_video, compute_surface_tokens.`,
+    `- [shadcn registry](${SITE_ORIGIN}${SHADCN_REGISTRY_INDEX_PATH}): registry index; install any component or template with \`npx shadcn@latest add ${SITE_ORIGIN}/r/<name>.json\`.`
   ];
 
   const mcpChannel = index.channels.find((channel) => channel.id === "mcp");

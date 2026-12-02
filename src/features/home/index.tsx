@@ -21,9 +21,6 @@ export function HomeFeatureView() {
         <div className="wireframe-spacer-inner" />
       </div>
       <HomeVideosShowcase />
-      <div className="wireframe-spacer">
-        <div className="wireframe-spacer-inner" />
-      </div>
       <HomeCategoryGrid />
       <div className="wireframe-spacer">
         <div className="wireframe-spacer-inner" />

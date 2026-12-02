@@ -25,17 +25,6 @@ import {
 import { compileStyleCssVariables, compileStyleDesignMd } from "@/core/styles";
 import { getTemplateFiles, resolveTemplateSkin } from "@/core/template-delivery";
 import { type RadiusStop, resolveWorkbenchTokens } from "@/core/tokens";
-import {
-  parseMotionParamsParam,
-  parseSlotOverridesParam,
-  serializeMotionParamsParam,
-  serializeSlotOverridesParam
-} from "@/core/video-delivery";
-import {
-  isVideoAspectRatio,
-  isVideoExportFormat,
-  type VideoExportFormat
-} from "@/core/video-engine";
 import { CATALOG_ITEMS, findCatalogBrandById } from "@/registry/catalog";
 import {
   COMPONENT_CATEGORIES,
@@ -45,7 +34,14 @@ import {
 import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
 import { findUiStyleBySlug, STYLE_ITEMS } from "@/registry/styles";
 import { findTemplateById, getTemplateDetailBundle, TEMPLATE_ITEMS } from "@/registry/templates";
-import { findVideoById, getVideoDetailBundle, VIDEO_ITEMS } from "@/registry/videos";
+import {
+  isVideoLayer,
+  isVideoPlatform,
+  isVideoPurpose,
+  matchesVideoFilter,
+  VIDEO_CARD_ITEMS
+} from "@/registry/videos";
+import { findVideoById, VIDEO_ITEMS } from "@/registry/videos/library";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -161,62 +157,48 @@ const MCP_TOOLS = [
     }
   },
   {
-    name: "scaffold_video",
+    name: "search_videos",
     description:
-      "Search UIFino Cinema Studio v2.0 masterpiece films & motion/camera primitives, or fetch complete 3-mode open-source projects (Native MIT, HyperFrames Apache-2.0, or Remotion) with STORYBOARD.md, MOTION.md, tunable motion params, and copy slots.",
+      "Search the UIFino video reference library (films, shots, motions written in HyperFrames). Returns id, layer, title, summary, duration, rendered video URL, and what each entry is good and not good for. Fetch the full entry with get_video.",
     inputSchema: {
       type: "object",
       properties: {
-        id: {
+        query: { type: "string", description: "Optional keyword search across id, title, summary and tags" },
+        layer: { type: "string", enum: ["all", "film", "shot", "motion"], default: "all" },
+        purpose: {
           type: "string",
-          description: "Optional cinema film or motion primitive id (e.g. aperture-cinema-launch)"
-        },
-        assetKind: {
-          type: "string",
-          enum: ["all", "film", "primitive"],
-          default: "all",
-          description: "Filter by masterpiece cinema film vs reusable motion/camera primitive"
-        },
-        category: {
-          type: "string",
-          enum: ["all", "film", "camera", "transition", "kinetic", "stage"],
+          enum: ["all", "launch", "feature", "changelog", "tutorial", "brand", "social-ad"],
           default: "all"
         },
-        query: {
+        platform: {
           type: "string",
-          description: "Optional keyword search across video name, tags, beats, and summary"
-        },
-        format: {
-          type: "string",
-          enum: ["native", "hyperframes", "remotion"],
-          default: "native"
-        },
-        skin: {
-          type: "string",
-          description: "Optional catalog brand or UI style skin id (all 94+ skins supported with AA contrast guard)"
-        },
-        mode: {
-          type: "string",
-          enum: ["dark", "light"]
-        },
-        aspect: {
-          type: "string",
-          enum: ["16:9", "9:16", "1:1"]
-        },
-        locale: {
-          type: "string",
-          enum: ["zh", "en"],
-          default: "zh"
-        },
-        slots: {
-          type: "object",
-          description: "Optional key-value map of text slot overrides injected live into config.ts & STORYBOARD.md"
-        },
-        params: {
-          type: "object",
-          description: "Optional key-value map of numeric cinema motion parameters (e.g. tiltDeg, zoomScale, blurStrength)"
+          enum: [
+            "all",
+            "bilibili",
+            "douyin",
+            "xiaohongshu",
+            "wechat-channels",
+            "youtube",
+            "x",
+            "linkedin",
+            "producthunt",
+            "website"
+          ],
+          default: "all"
         }
       }
+    }
+  },
+  {
+    name: "get_video",
+    description:
+      "Fetch one video reference by id: all metadata (beats, params, uses), SPEC.md, PROMPT.md (copy-it and learn-the-technique prompts), the URL of every source file and the project zip. Copy its beats and parameters instead of inventing a video from scratch.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        id: { type: "string", description: "Entry id from search_videos (e.g. motion-whip-pan)" }
+      },
+      required: ["id"]
     }
   },
   {
@@ -570,129 +552,60 @@ function executeTool(name: string, args: ToolArgs): unknown {
       };
     }
 
-    case "scaffold_video": {
-      const id = asString(args.id).trim();
-      const rawFormat = asString(args.format).trim();
-      const format: VideoExportFormat = isVideoExportFormat(rawFormat) ? rawFormat : "native";
-      const requestedSkin = asString(args.skin).trim() || undefined;
-      const modeArg = asString(args.mode).trim();
-      const aspectArg = asString(args.aspect).trim();
-
-      if (id) {
-        const video = findVideoById(id);
-        if (!video) {
-          return {
-            error: `Unknown video "${id}". Available: ${VIDEO_ITEMS.map((v) => v.id).join(", ")}`
-          };
-        }
-        const mode = modeArg === "light" || modeArg === "dark" ? modeArg : video.defaultMode;
-        const aspect = isVideoAspectRatio(aspectArg) ? aspectArg : video.defaultAspect;
-        const locale = asString(args.locale).trim() === "en" ? "en" : "zh";
-        const slotOverrides =
-          typeof args.slots === "object" && args.slots !== null
-            ? parseSlotOverridesParam(video, JSON.stringify(args.slots))
-            : {};
-        const motionParams =
-          typeof args.params === "object" && args.params !== null
-            ? parseMotionParamsParam(video, JSON.stringify(args.params))
-            : {};
-
-        const bundle = getVideoDetailBundle(video, {
-          skinId: requestedSkin,
-          mode,
-          format,
-          aspect,
-          locale,
-          slotOverrides,
-          motionParams
-        });
-
-        const qs = new URLSearchParams();
-        if (format !== "native") qs.set("format", format);
-        if (!bundle.activeSkin.isDefault) qs.set("skin", bundle.activeSkin.id);
-        if (mode !== video.defaultMode) qs.set("mode", mode);
-        if (aspect !== video.defaultAspect) qs.set("aspect", aspect);
-        if (locale === "en") qs.set("locale", "en");
-        const encodedSlots = serializeSlotOverridesParam(video, slotOverrides);
-        if (encodedSlots) qs.set("slots", encodedSlots);
-        const encodedParams = serializeMotionParamsParam(video, motionParams);
-        if (encodedParams) qs.set("params", encodedParams);
-        const querySuffix = qs.toString() ? `?${qs.toString()}` : "";
-
-        const { filesSource: _fs, CompositionComponent: _cc, ...videoMeta } = video;
-        void _fs;
-        void _cc;
-        return {
-          video: videoMeta,
-          assetKind: video.assetKind,
-          format,
-          mode,
-          aspect,
-          activeSkin: {
-            id: bundle.activeSkin.id,
-            name: bundle.activeSkin.name,
-            isDefault: bundle.activeSkin.isDefault,
-            contrastVerifiedAA: true
-          },
-          compatibleSkinIds: bundle.compatibleSkins.map((s) => s.id),
-          scenes: video.scenes,
-          textSlots: video.textSlots,
-          motionParams: video.motionParams ?? [],
-          directoryTree: bundle.directoryTree,
-          cssVariables: bundle.cssVariables,
-          storyboardMd: bundle.storyboardMd,
-          motionMd: bundle.motionMd,
-          aiPrompt: bundle.aiPrompt,
-          files: bundle.files,
-          registryUrl: `/r/vid-${video.id}.json${querySuffix}`,
-          shadcnCli: `npx shadcn@latest add ${SITE_ORIGIN}/r/vid-${video.id}.json${querySuffix}`,
-          downloadZipPath: `/api/videos/${video.id}/download${querySuffix}`
-        };
-      }
-
-      const assetKind = asString(args.assetKind, "all").toLowerCase();
-      const category = asString(args.category, "all").toLowerCase();
-      const q = asString(args.query).trim().toLowerCase();
-      const matched = VIDEO_ITEMS.filter((v) => {
-        const kindOk = assetKind === "all" || !assetKind || v.assetKind === assetKind;
-        const catOk = category === "all" || !category || v.category === category;
-        const qOk =
-          !q ||
-          [
-            v.id,
-            v.name,
-            v.nameZh,
-            v.assetKind,
-            v.category,
-            v.skinId,
-            v.descEn,
-            v.descZh,
-            ...v.scenes.map((s) => `${s.labelZh} ${s.labelEn}`)
-          ]
-            .join(" ")
-            .toLowerCase()
-            .includes(q);
-        return kindOk && catOk && qOk;
-      });
-
+    case "search_videos": {
+      const layer = asString(args.layer, "all").trim();
+      const purpose = asString(args.purpose, "all").trim();
+      const platform = asString(args.platform, "all").trim();
+      const matched = VIDEO_CARD_ITEMS.filter((card) =>
+        matchesVideoFilter(card, {
+          layer: isVideoLayer(layer) ? layer : null,
+          purpose: isVideoPurpose(purpose) ? purpose : null,
+          platform: isVideoPlatform(platform) ? platform : null,
+          query: asString(args.query)
+        })
+      );
       return {
         total: matched.length,
-        items: matched.map((v) => ({
-          id: v.id,
-          assetKind: v.assetKind,
-          name: v.name,
-          nameZh: v.nameZh,
-          category: v.category,
-          fps: v.fps,
-          totalFrames: v.totalFrames,
-          supportedAspects: v.supportedAspects,
-          supportsUserMedia: Boolean(v.supportsUserMedia),
-          skinId: v.skinId,
-          compatibleSkinIds: v.compatibleSkinIds,
-          registryUrl: `/r/vid-${v.id}.json`,
-          shadcnCli: `npx shadcn@latest add ${SITE_ORIGIN}/r/vid-${v.id}.json`,
-          downloadZipPath: `/api/videos/${v.id}/download`
-        }))
+        items: matched.flatMap((card) => {
+          const v = findVideoById(card.id);
+          if (!v) return [];
+          return [
+            {
+              id: v.id,
+              layer: v.layer,
+              title: v.title,
+              summary: v.summary,
+              durationSeconds: v.canvas.duration,
+              videoUrl: `${SITE_ORIGIN}${v.media.video}`,
+              fit: v.fit,
+              notFit: v.notFit
+            }
+          ];
+        })
+      };
+    }
+
+    case "get_video": {
+      const id = asString(args.id).trim();
+      const video = findVideoById(id);
+      if (!video) {
+        return {
+          error: `Unknown video "${id}". Available: ${VIDEO_ITEMS.map((v) => v.id).join(", ")}`
+        };
+      }
+      const { spec, prompt, media, files, ...meta } = video;
+      return {
+        video: meta,
+        spec,
+        prompt,
+        videoUrl: `${SITE_ORIGIN}${media.video}`,
+        posterUrl: `${SITE_ORIGIN}${media.poster}`,
+        sourceFiles: files.map((f) => ({
+          path: f.path,
+          size: f.size,
+          url: `${SITE_ORIGIN}${media.source}/${f.path}`
+        })),
+        zipUrl: `${SITE_ORIGIN}${media.zip}`
       };
     }
 

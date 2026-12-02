@@ -13,7 +13,7 @@ import { COMPONENT_CATEGORIES } from "../components";
 import { findUiStyleBySlug, STYLE_ITEMS } from "../styles";
 import { TEMPLATE_ITEMS } from "../templates";
 import { TOOL_STUDIOS } from "../tools";
-import { VIDEO_ITEMS } from "../videos";
+import { VIDEO_CARD_ITEMS } from "../videos";
 import { SEO_CHANNELS, SEO_HOME_COPY } from "./copy";
 
 export { SEO_CHANNELS, SEO_HOME_COPY } from "./copy";
@@ -86,16 +86,13 @@ function buildIndex(): SeoContentIndex {
     keywords: [tpl.stack, "website template", tpl.category]
   }));
 
-  const videos: SeoAssetEntry[] = VIDEO_ITEMS.map((video) => ({
+  const videos: SeoAssetEntry[] = VIDEO_CARD_ITEMS.map((video) => ({
     id: video.id,
-    nameZh: video.nameZh,
-    nameEn: video.name,
-    summaryZh: video.descZh,
-    summaryEn: video.descEn,
-    coverZh: video.covers.dark,
-    coverEn: video.covers.enDark ?? video.covers.dark,
-    ...optional("accent", hexOrUndefined(video.accent)),
-    keywords: ["product launch video", "Remotion", video.category]
+    nameZh: video.title.zh,
+    nameEn: video.title.en,
+    summaryZh: video.summary.zh,
+    summaryEn: video.summary.en,
+    keywords: ["product video reference", "HyperFrames", video.layer, ...video.tags]
   }));
 
   const studios: SeoAssetEntry[] = TOOL_STUDIOS.map((studio) => ({

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { PageJsonLd } from "@/components/seo/json-ld";
 import { HomeFeatureView } from "@/features/home";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -15,6 +16,7 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
 
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
+  setRequestLocale(locale);
 
   return (
     <>

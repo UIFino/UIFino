@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { PageJsonLd } from "@/components/seo/json-ld";
 import { VideoDetailView } from "@/features/videos/video-detail";
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: DetailPageProps): Promise<Met
 
 export default async function VideoDetailPage({ params }: DetailPageProps) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const video = findVideoById(slug);
   if (!video) {
     notFound();

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { PageJsonLd } from "@/components/seo/json-ld";
 import { TemplateDetailView } from "@/features/templates/template-detail";
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: DetailPageProps): Promise<Met
 
 export default async function TemplateDetailPage({ params }: DetailPageProps) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const template = findTemplateById(slug);
   if (!template) {
     notFound();

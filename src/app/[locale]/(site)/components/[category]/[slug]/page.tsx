@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { LoadingGridSkeleton } from "@/components/patterns/state-views";
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: WorkbenchPageProps): Promise<
 
 export default async function ComponentWorkbenchPage({ params }: WorkbenchPageProps) {
   const { locale, category: categoryId, slug } = await params;
+  setRequestLocale(locale);
   const found = findComponentAsset(categoryId, slug);
   if (!found) {
     notFound();

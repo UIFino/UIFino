@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageBanner } from "@/components/patterns/page-banner";
 import { PageJsonLd } from "@/components/seo/json-ld";
 import { ToolsOverviewView } from "@/features/tools/tools-overview";
@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: ChannelPageProps): Promise<Me
 
 export default async function ToolsIndexPage({ params }: ChannelPageProps) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("tools");
   const tCommon = await getTranslations("common");
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { PageBanner } from "@/components/patterns/page-banner";
 import { PageJsonLd } from "@/components/seo/json-ld";
@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 
 export default async function ComponentsCategoryPage({ params }: CategoryPageProps) {
   const { locale, category: categoryId } = await params;
+  setRequestLocale(locale);
   const category = findComponentCategoryById(categoryId);
   if (!category) {
     notFound();

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { VideoFramelessPreview } from "@/features/videos/video-preview";
 import { NOINDEX_METADATA } from "@/lib/seo/metadata";
@@ -15,9 +16,10 @@ export function generateStaticParams() {
 export default async function VideoFramelessPreviewPage({
   params
 }: {
-  readonly params: Promise<{ slug: string }>;
+  readonly params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
   const video = findVideoById(slug);
   if (!video) {
     notFound();

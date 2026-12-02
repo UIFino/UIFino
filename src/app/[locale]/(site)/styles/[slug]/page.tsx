@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { LoadingGridSkeleton } from "@/components/patterns/state-views";
 import { PageJsonLd } from "@/components/seo/json-ld";
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: DetailPageProps): Promise<Met
 
 export default async function StyleDetailPage({ params }: DetailPageProps) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const item = findUiStyleBySlug(slug);
   if (!item) {
     notFound();

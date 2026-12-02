@@ -9,7 +9,8 @@
  *   node scripts/blocks/remote.mjs ref <url> <slug>     screenshot a reference site, copied to .tmp/refs/<slug>/
  *   node scripts/blocks/remote.mjs exec "<command>"     sync + any command in the mac copy
  *
- * The working tree is snapshotted through a private index file, so the shared git index is untouched.
+ * Sync sends HEAD plus this module's uncommitted paths (MODULE_PATHS) through a private index file,
+ * so neither the shared git index nor other sessions' unfinished files are involved.
  * The mac copy is ~/remote-work/UIFino-blocks, separate from other sessions' ~/remote-work/UIFino.
  */
 import fs from "node:fs";
@@ -37,12 +38,35 @@ function ssh(command, { capture = false } = {}) {
   return result;
 }
 
+/**
+ * Uncommitted work that belongs to the component module. Everything else is taken from HEAD,
+ * so another session's half-written files can't break the shared preview server.
+ */
+const MODULE_PATHS = [
+  "src/registry/blocks",
+  "src/components/ui",
+  "src/features/blocks",
+  "src/features/library",
+  "src/app/view",
+  "src/app/r/themes",
+  "src/app/[locale]/(site)/components",
+  "src/core/tokens",
+  "src/styles/blocks.css",
+  "src/lib/utils.ts",
+  "public/r/blocks",
+  "scripts/blocks",
+  "components.json",
+  "package.json",
+  "pnpm-lock.yaml"
+];
+
 function snapshotCommit() {
   const gitDir = git(["rev-parse", "--absolute-git-dir"]);
   const index = path.join(gitDir, `uifino-blocks-sync-index-${process.pid}`);
-  fs.copyFileSync(path.join(gitDir, "index"), index);
   try {
-    git(["add", "-A", "--", "."], { GIT_INDEX_FILE: index });
+    git(["read-tree", "HEAD"], { GIT_INDEX_FILE: index });
+    const present = MODULE_PATHS.filter((p) => fs.existsSync(path.join(ROOT, p)));
+    git(["add", "-A", "--", ...present], { GIT_INDEX_FILE: index });
     const tree = git(["write-tree"], { GIT_INDEX_FILE: index });
     return git(["commit-tree", tree, "-p", "HEAD", "-m", "blocks sync"]);
   } finally {

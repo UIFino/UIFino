@@ -76,6 +76,7 @@ export function BlockStage({ name, example, lang, skin, mode, radius, density, v
       }
     }
     window.addEventListener("message", onMessage);
+    frameRef.current?.contentWindow?.postMessage({ type: "uifino:ping" }, window.location.origin);
     return () => window.removeEventListener("message", onMessage);
     // css and mode are re-sent by the effect above; listening must not restart on every change.
     // eslint-disable-next-line react-hooks/exhaustive-deps

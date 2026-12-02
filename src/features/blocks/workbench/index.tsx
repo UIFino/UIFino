@@ -154,6 +154,8 @@ export function BlockWorkbench({ meta, category, examples, tree }: BlockWorkbenc
           onDensityChange={theme.setDensity}
           onSkinChange={theme.setSkin}
           onReset={theme.reset}
+          showToc={false}
+          showDensityPadding={false}
         />
       </div>
     </div>

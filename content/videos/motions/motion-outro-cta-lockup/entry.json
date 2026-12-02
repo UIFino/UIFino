@@ -1,0 +1,244 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-outro-cta-lockup",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "结尾行动卡",
+    "en": "Outro CTA Lockup"
+  },
+  "summary": {
+    "zh": "结尾卡按品牌名、行动语、按钮和网址的顺序在 1.45 秒内落定，之后整张卡完全静止 2.55 秒；适合任何片子的收尾。",
+    "en": "An end card that lands brand, action line, button and address in order within 1.45 s, then stays completely still for 2.55 s; a closer for any film."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "片子最后一张结尾卡",
+      "只要观众做一件事：点一个按钮或记住一个网址",
+      "中英文文案都能用"
+    ],
+    "en": [
+      "The final end card of a film",
+      "The viewer should do exactly one thing: press one button or remember one address",
+      "Works for Chinese and English copy"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要两个以上行动入口的结尾",
+      "需要放二维码、社交账号列表的结尾"
+    ],
+    "en": [
+      "Endings that need two or more actions",
+      "Endings that need a QR code or a list of social accounts"
+    ]
+  },
+  "tags": [
+    "end-card",
+    "cta",
+    "outro",
+    "lockup",
+    "mask",
+    "minimal",
+    "dark"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "lockup",
+      "start": 0.1,
+      "duration": 1.35,
+      "purpose": {
+        "zh": "依次落定",
+        "en": "Land in order"
+      },
+      "visual": {
+        "zh": "品牌名、行动语、分隔线、按钮、网址每隔 0.2 秒入场一个，各 0.55 秒，expo.out；文字从遮罩下沿升起，按钮从左向右展开，分隔线从左向右拉开",
+        "en": "Brand, action line, rule, button and address enter 0.2 s apart, 0.55 s each, expo.out; text rises from a mask, the button wipes open left to right, the rule draws left to right"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "UIFino · 给 AI 照抄的设计参考 · 开始使用 · uifino.com",
+        "en": "UIFino · Design references your AI can copy · Get started · uifino.com"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 1.45,
+      "duration": 2.55,
+      "purpose": {
+        "zh": "留给观众记住",
+        "en": "Time to remember"
+      },
+      "visual": {
+        "zh": "整张卡完全静止，没有缩放、漂移、呼吸，按钮不脉冲",
+        "en": "The card is fully still: no scale, drift, breathing or button pulse"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "brand",
+      "label": {
+        "zh": "品牌名",
+        "en": "Brand name"
+      },
+      "default": "UIFino",
+      "role": "content"
+    },
+    {
+      "id": "tagline",
+      "label": {
+        "zh": "行动语",
+        "en": "Action line"
+      },
+      "default": "给 AI 照抄的设计参考",
+      "role": "content"
+    },
+    {
+      "id": "button",
+      "label": {
+        "zh": "按钮文字",
+        "en": "Button label"
+      },
+      "default": "开始使用",
+      "role": "content"
+    },
+    {
+      "id": "url",
+      "label": {
+        "zh": "网址",
+        "en": "Web address"
+      },
+      "default": "uifino.com",
+      "role": "content"
+    },
+    {
+      "id": "accent",
+      "label": {
+        "zh": "强调色（按钮）",
+        "en": "Accent color (button)"
+      },
+      "default": "#F2B544",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#0E0E10",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "品牌名和网址字色",
+        "en": "Brand and address text color"
+      },
+      "default": "#F4F4F2",
+      "role": "look"
+    },
+    {
+      "id": "muted",
+      "label": {
+        "zh": "次要字色",
+        "en": "Secondary text color"
+      },
+      "default": "#8A8A8E",
+      "role": "look"
+    },
+    {
+      "id": "rule",
+      "label": {
+        "zh": "分隔线色",
+        "en": "Rule color"
+      },
+      "default": "#3A3A40",
+      "role": "look"
+    },
+    {
+      "id": "step",
+      "label": {
+        "zh": "元素间隔",
+        "en": "Gap between elements"
+      },
+      "default": 0.2,
+      "min": 0.12,
+      "max": 0.28,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "riseDuration",
+      "label": {
+        "zh": "每个元素入场时长",
+        "en": "Entrance duration per element"
+      },
+      "default": 0.55,
+      "min": 0.4,
+      "max": 0.7,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "riseEase",
+      "label": {
+        "zh": "入场缓动",
+        "en": "Entrance ease"
+      },
+      "default": "expo.out",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "brand",
+    "tagline",
+    "button",
+    "url",
+    "accent",
+    "bg",
+    "ink",
+    "muted",
+    "rule",
+    "step",
+    "riseDuration",
+    "riseEase"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "cta-lockup",
+      "title": "CTA Lockup",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Schibsted Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 2,
+  "license": "Apache-2.0"
+}

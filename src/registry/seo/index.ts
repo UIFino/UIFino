@@ -96,7 +96,10 @@ function buildIndex(): SeoContentIndex {
     summaryZh: video.summary.zh,
     summaryEn: video.summary.en,
     markdownPath: buildAiMarkdownPath("videos", video.id),
-    keywords: ["product video reference", "HyperFrames", video.layer, ...video.tags]
+    keywords: video.breakdown
+      ? ["product video breakdown", "launch film analysis", video.breakdown.brand, ...video.tags]
+      : ["product video reference", "HyperFrames", video.layer, ...video.tags],
+    ...(video.breakdown ? { schemaType: "TechArticle" as const } : {})
   }));
 
   const studios: SeoAssetEntry[] = TOOL_STUDIOS.map((studio) => ({

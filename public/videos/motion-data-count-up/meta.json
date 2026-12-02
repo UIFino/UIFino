@@ -1,0 +1,37 @@
+{
+  "id": "motion-data-count-up",
+  "publishedAt": "2026-12-02T14:25:31.411Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 112922,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 3.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 47706,
+    "at": 2.6
+  },
+  "beats": [
+    {
+      "id": "count",
+      "file": "beats/count.jpg",
+      "bytes": 29503,
+      "at": 0.75
+    },
+    {
+      "id": "unit",
+      "file": "beats/unit.jpg",
+      "bytes": 48522,
+      "at": 1.95
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 47712,
+      "at": 2.95
+    }
+  ]
+}

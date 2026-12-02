@@ -52,5 +52,15 @@
     "timing": "Timing",
     "look": "Look",
     "content": "Content"
-  }
+  },
+  "watchOriginal": "Watch the original",
+  "colUses": "Our entries",
+  "techniques": "Techniques",
+  "colTechnique": "Technique",
+  "rhythm": "Rhythm",
+  "cutOnBeat": "Cuts on the beat",
+  "lessons": "What to take from it",
+  "writeYourOwn": "Write your own with this structure",
+  "promptLabel": "Prompt",
+  "breakdownLicense": "The analysis text is CC BY 4.0. The film belongs to its owner."
 }

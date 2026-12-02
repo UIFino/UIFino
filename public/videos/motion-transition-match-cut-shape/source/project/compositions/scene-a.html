@@ -1,0 +1,63 @@
+<!-- 来源：HyperFrames match-cut、cut-the-curve（只取技法），Apache-2.0，已修改 -->
+<template id="scene-a-template">
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--groundA, #E8E6E1);
+      overflow: hidden;
+    }
+    #a-line {
+      position: absolute;
+      left: 160px;
+      width: 1600px;
+      height: 2px;
+      background: var(--lineColor, #6E6C66);
+    }
+    #a-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--dotColorA, #2F5BFF);
+      will-change: transform;
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"dotSize","type":"number","label":"Dot diameter (same in both scenes)","default":160,"min":80,"max":280,"step":4,"unit":"px"},
+      {"id":"dotY","type":"number","label":"Dot center y (same in both scenes)","default":440,"min":300,"max":640,"step":4,"unit":"px"},
+      {"id":"startX","type":"number","label":"Dot start x (same in both scenes)","default":200,"min":120,"max":600,"step":4,"unit":"px"},
+      {"id":"restX","type":"number","label":"Dot resting x after the cut (same in both scenes)","default":960,"min":760,"max":1400,"step":4,"unit":"px"},
+      {"id":"moveStart","type":"number","label":"Dot starts moving (s, same in both scenes)","default":0.4,"min":0.2,"max":0.6,"step":0.0333,"unit":"s"},
+      {"id":"settleDuration","type":"number","label":"Settling move length, expo.out (s, same in both scenes)","default":0.8,"min":0.5,"max":1.2,"step":0.05,"unit":"s"},
+      {"id":"groundA","type":"color","label":"Scene A background","default":"#E8E6E1"},
+      {"id":"dotColorA","type":"color","label":"Scene A dot color","default":"#2F5BFF"},
+      {"id":"lineColor","type":"color","label":"Scene A line color","default":"#6E6C66"}
+    ]' data-composition-id="scene-a" data-width="1920" data-height="1080" data-duration="0.9">
+    <div id="a-line"></div>
+    <div id="a-dot"></div>
+  </div>
+  <script>
+    (function () {
+      var CUT = 0.9;
+      var D = { dotSize: 160, dotY: 440, startX: 200, restX: 960, moveStart: 0.4, settleDuration: 0.8 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function num(k) { return typeof v[k] === "number" ? v[k] : D[k]; }
+      var moveDuration = CUT - num("moveStart");
+      var K = 10 * Math.LN2 / (1 - Math.pow(2, -10));
+      var total = num("restX") - num("startX");
+      var dA = total / (1 + 4 * num("settleDuration") / (K * moveDuration));
+      var r = num("dotSize") / 2;
+      var dot = document.querySelector("#a-dot");
+      dot.style.width = num("dotSize") + "px";
+      dot.style.height = num("dotSize") + "px";
+      dot.style.left = (num("startX") - r) + "px";
+      dot.style.top = (num("dotY") - r) + "px";
+      var line = document.querySelector("#a-line");
+      line.style.top = (num("dotY") - 1) + "px";
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(dot, { x: 0 }, { x: dA, duration: moveDuration, ease: "power4.in" }, num("moveStart"));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-a"] = tl;
+    })();
+  </script>
+</template>

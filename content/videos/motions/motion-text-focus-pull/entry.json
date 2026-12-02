@@ -1,0 +1,299 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-focus-pull",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "对焦浮现",
+    "en": "Focus Pull Reveal"
+  },
+  "summary": {
+    "zh": "一句话从失焦的虚影里收束成清晰的字，模糊、缩放、字距错开 0.1 秒一起收束，清晰后静止，再快速虚化退场；适合片头主张和章节句。",
+    "en": "A line resolves out of a defocused ghost: blur, scale and tracking converge 0.1 s apart, hold dead still, then blur out fast; for an opening claim or a chapter line."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "片头或章节里的一句主张",
+      "需要安静、精致、像镜头对上焦的标题",
+      "中英文单行文案都能用（中文 7 到 12 字，英文 3 到 5 词）"
+    ],
+    "en": [
+      "A single claim at the start of a film or chapter",
+      "A quiet, refined title that feels like a lens snapping into focus",
+      "Single-line copy in Chinese or English (7 to 12 characters, or 3 to 5 words)"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "长句或多行标题",
+      "标题要和其他元素同时运动的场景"
+    ],
+    "en": [
+      "Long or multi-line headlines",
+      "Scenes where the title must keep moving with other elements"
+    ]
+  },
+  "tags": [
+    "title",
+    "text-reveal",
+    "focus-pull",
+    "blur",
+    "tracking",
+    "headline",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 3.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "focus",
+      "start": 0,
+      "duration": 1.4,
+      "purpose": {
+        "zh": "对焦收束",
+        "en": "Pull into focus"
+      },
+      "visual": {
+        "zh": "整行从 24px 模糊、1.06 倍、字距 0.08em 的虚影收束成清晰的字；三样起点依次错开 0.1 秒，各 0.9 秒 power3.out",
+        "en": "The whole line resolves from a 24 px blur, 1.06x scale and 0.08em tracking; the three start 0.1 s apart, 0.9 s each, power3.out"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "细节，决定质感",
+        "en": "Details make it real"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 1.4,
+      "duration": 1.55,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "完全静止，不缩放、不漂移、不呼吸，只有一个词是强调色",
+        "en": "Fully still: no scale, drift or breathing; one accent word"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "exit",
+      "start": 2.95,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "快速退场",
+        "en": "Quick exit"
+      },
+      "visual": {
+        "zh": "整行虚化到 14px 并淡出，power3.in，0.4 秒（入场的 44%）",
+        "en": "The line blurs to 14 px and fades, power3.in, 0.4 s (44% of the entrance)"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "clear",
+      "start": 3.35,
+      "duration": 0.15,
+      "purpose": {
+        "zh": "空画面收尾",
+        "en": "Empty tail"
+      },
+      "visual": {
+        "zh": "只剩底色",
+        "en": "Background only"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "blurFrom",
+      "label": {
+        "zh": "起始模糊",
+        "en": "Start blur"
+      },
+      "default": 24,
+      "min": 8,
+      "max": 40,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "scaleFrom",
+      "label": {
+        "zh": "起始缩放",
+        "en": "Start scale"
+      },
+      "default": 1.06,
+      "min": 1,
+      "max": 1.2,
+      "role": "motion"
+    },
+    {
+      "id": "trackingFrom",
+      "label": {
+        "zh": "起始字距",
+        "en": "Start letter spacing"
+      },
+      "default": 0.08,
+      "min": 0,
+      "max": 0.2,
+      "unit": "em",
+      "role": "motion"
+    },
+    {
+      "id": "startAt",
+      "label": {
+        "zh": "对焦开始秒数",
+        "en": "Focus start"
+      },
+      "default": 0.3,
+      "min": 0,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "offset",
+      "label": {
+        "zh": "三样之间的错开",
+        "en": "Lag between the three"
+      },
+      "default": 0.1,
+      "min": 0,
+      "max": 0.3,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "focusDuration",
+      "label": {
+        "zh": "收束时长",
+        "en": "Focus duration"
+      },
+      "default": 0.9,
+      "min": 0.6,
+      "max": 1.4,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "focusEase",
+      "label": {
+        "zh": "收束缓动",
+        "en": "Focus ease"
+      },
+      "default": "power3.out",
+      "role": "motion"
+    },
+    {
+      "id": "exitStart",
+      "label": {
+        "zh": "退场开始秒数",
+        "en": "Exit start"
+      },
+      "default": 2.95,
+      "min": 2,
+      "max": 3.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "exitDuration",
+      "label": {
+        "zh": "退场时长",
+        "en": "Exit duration"
+      },
+      "default": 0.4,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "exitBlur",
+      "label": {
+        "zh": "退场模糊",
+        "en": "Exit blur"
+      },
+      "default": 14,
+      "min": 4,
+      "max": 30,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "exitEase",
+      "label": {
+        "zh": "退场缓动",
+        "en": "Exit ease"
+      },
+      "default": "power3.in",
+      "role": "motion"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "default": 120,
+      "min": 64,
+      "max": 160,
+      "unit": "px",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "headline",
+    "accentWord",
+    "accentColor",
+    "bg",
+    "ink",
+    "fontSize",
+    "blurFrom",
+    "scaleFrom",
+    "trackingFrom",
+    "startAt",
+    "offset",
+    "focusDuration",
+    "focusEase",
+    "exitStart",
+    "exitDuration",
+    "exitBlur",
+    "exitEase"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "focus-blur-resolve",
+      "title": "Focus Blur Resolve",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Serif SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Instrument Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 1.6,
+  "license": "Apache-2.0"
+}

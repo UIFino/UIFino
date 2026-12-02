@@ -1,0 +1,388 @@
+{
+  "$schema": "../../breakdown.schema.json",
+  "id": "breakdown-linear-for-agents-2025",
+  "layer": "breakdown",
+  "status": "published",
+  "title": {
+    "zh": "Linear for Agents（2025-05）宣传片拆解",
+    "en": "Linear for Agents (2025-05) Launch Film Breakdown"
+  },
+  "summary": {
+    "zh": "这支片先用 Codegen 的分派、状态变化和 PR 证明能交办任务，再用一次 @Devin 展示如何协作，最后只换字卡的最后一个词来扩大适用场景。",
+    "en": "The film proves delegation with a Codegen assignment, status changes and a pull request, shows collaboration with one @Devin mention, then broadens the use cases by changing only the last word of a title."
+  },
+  "source": {
+    "brand": "Linear",
+    "title": "Introducing Linear For Agents",
+    "url": "https://www.youtube.com/watch?v=sbwOQV5zY34",
+    "platform": "youtube",
+    "published": "2025-05-21",
+    "duration": 32.66,
+    "aspect": "16:9",
+    "views": "24,350（2026-12-02）"
+  },
+  "structure": "interface",
+  "purposes": [
+    "launch",
+    "feature"
+  ],
+  "platforms": [
+    "youtube"
+  ],
+  "beats": [
+    {
+      "id": "name-the-product",
+      "start": 0,
+      "duration": 1.5,
+      "purpose": {
+        "zh": "先让观众记住产品名。",
+        "en": "Put the product name first."
+      },
+      "visual": {
+        "zh": "近黑底上，居中的白色产品名从模糊变清晰，约 0.6 秒起静止。",
+        "en": "A centered white product name sharpens against a near-black background and holds from about 0.6 s."
+      },
+      "camera": "固定居中；变化发生在字形的模糊和轮廓上。 / Fixed center framing; the change is in the text blur and contours.",
+      "transition": "标题消失，短暂回到暗底，再进任务列表。 / The title disappears, leaving a brief dark frame before the backlog enters.",
+      "copy": {
+        "zh": "面向智能体的 Linear",
+        "en": "Linear for Agents"
+      },
+      "uses": [
+        "motion-text-focus-pull"
+      ]
+    },
+    {
+      "id": "open-assignment-menu",
+      "start": 1.5,
+      "duration": 3.6,
+      "purpose": {
+        "zh": "告诉观众：从现有任务列表就能分派给智能体。",
+        "en": "Show that agents can be assigned work from the existing backlog."
+      },
+      "visual": {
+        "zh": "深色工程待办列表入画；选中 6 项后展开分派菜单，Codegen 与其他智能体同列。",
+        "en": "A dark engineering backlog enters; an assignment menu opens for six selected issues, with Codegen listed alongside other agents."
+      },
+      "camera": "列表入场时纵向位移，表头很快固定；菜单打开后停住供阅读。 / The rows move vertically on entry, the header quickly anchors, and the open menu holds for reading.",
+      "transition": "菜单淡走，原列表重新显露。 / The menu fades away to reveal the same backlog again.",
+      "copy": {
+        "zh": "工程待办；6 个任务；分派给……；Codegen 应用",
+        "en": "Engineering backlog; 6 issues; Assign to...; Codegen App"
+      }
+    },
+    {
+      "id": "show-assignment-on-rows",
+      "start": 5.1,
+      "duration": 3.1,
+      "purpose": {
+        "zh": "显示分派已经反映到列表，并从多条任务里挑一条跟进。",
+        "en": "Show that the assignment appears on the backlog, then pick one issue to follow."
+      },
+      "visual": {
+        "zh": "列表右侧多行出现智能体图标；约 7.5 秒，两遍处理输入的任务行短暂变亮。",
+        "en": "Agent icons appear on the right of multiple rows; around 7.5 s, the two-pass input issue briefly brightens."
+      },
+      "camera": "列表先停住，后略放大并偏移。 / Hold on the backlog, then slightly enlarge and shift the view.",
+      "transition": "亮行恢复后，列表运动并退暗，切进任务活动。 / The highlight drops; the list moves and darkens before the activity view enters.",
+      "copy": {
+        "zh": "工程待办；在提交 API 前实现两遍输入处理",
+        "en": "Engineering backlog; Implement two-pass input handling before API submission"
+      }
+    },
+    {
+      "id": "show-agent-pickup",
+      "start": 8.2,
+      "duration": 3.5,
+      "purpose": {
+        "zh": "用活动记录证明智能体接单、改状态并开始反馈。",
+        "en": "Use the activity log to show the agent picking up the issue, changing its status and reporting back."
+      },
+      "visual": {
+        "zh": "任务活动先列出分派给 Codegen，再出现进行中状态、简短接单回复和逐步写出的处理说明。",
+        "en": "The activity log shows assignment to Codegen, then an in-progress status, a short acknowledgement and a longer update that types in."
+      },
+      "camera": "活动视图落位后基本固定，让新日志和新文字自己入画。 / The activity view settles and stays mostly fixed while new rows and text enter.",
+      "transition": "活动列向上移并略放大，把取景移向下方新记录。 / The activity column slides up and grows slightly, reframing the new entries below.",
+      "copy": {
+        "zh": "Codegen 将状态从待处理改为进行中；嘿！我来处理。；查看我的工作",
+        "en": "Codegen moved from ToDo to In Progress; Hey! I'm on it.; View my work"
+      }
+    },
+    {
+      "id": "show-pr-in-review",
+      "start": 11.7,
+      "duration": 3.1,
+      "purpose": {
+        "zh": "用可审查的产物收束第一个例子。",
+        "en": "Close the first example with a reviewable artifact."
+      },
+      "visual": {
+        "zh": "Codegen 的更新上移，下面依次露出 PR 记录、进入审查的状态变化和同名 PR 卡片。",
+        "en": "Codegen's update moves up, revealing a pull request entry, a move to review and a pull request card with the same title."
+      },
+      "camera": "活动列上移、文字略放大后停住；背景文字压暗，PR 卡片留在下方。 / The activity column moves up and the text grows slightly, then holds; surrounding text dims as the pull request card sits below.",
+      "transition": "结果视图退暗，接到 Agents 目录。 / The result view darkens before the Agents directory appears.",
+      "copy": {
+        "zh": "将输入处理拆成 2 步；Codegen 将状态从进行中改为审查中；审查中",
+        "en": "Split input handling into 2 steps; Codegen moved from In Progress to In Review; In review"
+      },
+      "uses": [
+        "shot-ui-focus-pull"
+      ]
+    },
+    {
+      "id": "browse-and-enable-agents",
+      "start": 14.8,
+      "duration": 2.7,
+      "purpose": {
+        "zh": "展示不同智能体可以在目录里启用，并为 Devin 的出场做铺垫。",
+        "en": "Show that different agents can be enabled in a directory and set up Devin's appearance."
+      },
+      "visual": {
+        "zh": "Agents 目录先出现已启用的 Codegen；列表滚到 Devin，Devin 行随后显示已启用。",
+        "en": "The Agents directory first shows Codegen enabled; the list scrolls to Devin, whose row then shows Enabled."
+      },
+      "camera": "窗口保持同一取景，列表内容快速向上滚动，在 Devin 附近停住。 / The framing stays put while the list scrolls quickly upward and stops around Devin.",
+      "transition": "画面短暂接近黑底，再换到另一条任务。 / The image briefly goes near-black before a new issue appears.",
+      "copy": {
+        "zh": "智能体；Codegen；Devin；已启用",
+        "en": "Agents; Codegen; Devin; Enabled"
+      }
+    },
+    {
+      "id": "mention-devin-in-context",
+      "start": 17.5,
+      "duration": 1.4,
+      "purpose": {
+        "zh": "展示第二种入口：直接在任务评论里请智能体帮忙。",
+        "en": "Show the second entry point: asking an agent for help in an issue comment."
+      },
+      "visual": {
+        "zh": "出现 PR 设置问题的详情；评论输入框键入 @d，出现 Devin App 候选，随后输入提问。",
+        "en": "A PR settings issue appears; typing @d in the comment composer brings up Devin App, then the request is typed."
+      },
+      "camera": "任务标题与评论输入区同框，输入时构图基本不动。 / The issue title and comment composer share one mostly static frame during typing.",
+      "transition": "内容快速向上重构图，标题让位给评论与回复。 / A fast upward reframe makes room for the comment and reply.",
+      "copy": {
+        "zh": "当所有行均可见时，禁用 PR 设置中的展开按钮；Devin 应用；@devin 能帮忙看一下吗？",
+        "en": "Disable expand button in PR settings when all rows are visible; Devin App; @devin can you take a look?"
+      }
+    },
+    {
+      "id": "show-devin-proposal",
+      "start": 18.9,
+      "duration": 5.3,
+      "purpose": {
+        "zh": "让观众看到协作的产出是一份具体建议，而不只是接单。",
+        "en": "Show collaboration producing a concrete recommendation, not just an acknowledgement."
+      },
+      "visual": {
+        "zh": "Devin 的建议逐步填入回复区，先出现方案和置信度，再出现理由与示例代码。没有展示代码已合并。",
+        "en": "Devin's reply fills in progressively, starting with the proposed solution and confidence, then adding the rationale and example code. No merge is shown."
+      },
+      "camera": "评论区上移落位后保持构图，新增文字向下展开。 / The comments settle higher in frame and hold while new text builds down the screen.",
+      "transition": "从回复硬切到近黑底白字。 / Hard cut from the reply to white type on a near-black background.",
+      "copy": {
+        "zh": "@devin 能帮忙看一下吗？；建议方案：当所有行均已可见时，禁用 TeamPullRequestSettings.tsx 中的展开／折叠按钮。置信度：高",
+        "en": "@devin can you take a look?; Proposed Solution: disable the expand/collapse button in TeamPullRequestSettings.tsx when all rows are already visible. Confidence: High"
+      }
+    },
+    {
+      "id": "cycle-use-cases",
+      "start": 24.2,
+      "duration": 2.2,
+      "purpose": {
+        "zh": "不用再加界面镜头，就能点出更多用途。",
+        "en": "Name more use cases without adding more interface footage."
+      },
+      "visual": {
+        "zh": "近黑底上固定「Agents for」，末词向上滚动，依次是 Coding、DevOps、Triage、Planning。",
+        "en": "On a near-black background, ‘Agents for’ stays fixed while the last word rolls upward through Coding, DevOps, Triage and Planning."
+      },
+      "camera": "固定机位，只有最后一个词所在的区域动。 / Fixed framing; only the final word's slot moves.",
+      "transition": "用途词列结束后，切到同风格的「Linear for」。 / The use-case list gives way to ‘Linear for’ in the same visual style.",
+      "copy": {
+        "zh": "用于编程的智能体；用于开发运维的智能体；用于问题分流的智能体；用于规划的智能体",
+        "en": "Agents for Coding; Agents for DevOps; Agents for Triage; Agents for Planning"
+      },
+      "uses": [
+        "motion-text-word-swap"
+      ]
+    },
+    {
+      "id": "repeat-product-name",
+      "start": 26.4,
+      "duration": 2.7,
+      "purpose": {
+        "zh": "从场景列表收回产品名，呼应开场。",
+        "en": "Return from the list of use cases to the product name, echoing the opening."
+      },
+      "visual": {
+        "zh": "先剩「Linear for」，约 26.9 秒「Agents」从下方进入，到 27.0 秒完整标题落定，停到切标。",
+        "en": "‘Linear for’ holds alone; ‘Agents’ enters from below around 26.9 s. The full title holds from 27.0 s until the logo cut."
+      },
+      "camera": "机位固定；前两个词不动，末词向上补齐。 / Fixed framing; the first two words stay put as the final word rises into place.",
+      "transition": "完整产品名直接切成品牌标志和字标。 / The full product name cuts directly to the brand symbol and wordmark.",
+      "copy": {
+        "zh": "面向……的 Linear（未补全）；面向智能体的 Linear",
+        "en": "Linear for; Linear for Agents"
+      }
+    },
+    {
+      "id": "hold-brand-and-fade",
+      "start": 29.1,
+      "duration": 3.56,
+      "purpose": {
+        "zh": "让品牌字标成为最后一个可记住的画面。",
+        "en": "Leave the wordmark as the last recognizable image."
+      },
+      "visual": {
+        "zh": "近黑底上居中摆放 Linear 图形标和字标；静止约 1.8 秒后淡出。片内没有按钮或网址。",
+        "en": "The Linear symbol and wordmark are centered on a near-black background, holding for about 1.8 s before fading out. No button or URL appears in-frame."
+      },
+      "camera": "固定，只有亮度淡下去。 / Fixed framing; only the brightness fades.",
+      "transition": "字标淡到近黑，留到播放器结束。 / The wordmark fades to near-black and stays there until playback ends.",
+      "copy": {
+        "zh": "Linear（品牌名）",
+        "en": "Linear"
+      }
+    }
+  ],
+  "techniques": [
+    {
+      "name": {
+        "zh": "开场标题由虚到实",
+        "en": "Opening title sharpens into focus"
+      },
+      "at": 0.1,
+      "uses": "motion-text-focus-pull"
+    },
+    {
+      "name": {
+        "zh": "菜单停留给人读",
+        "en": "Hold the menu long enough to read"
+      },
+      "at": 3
+    },
+    {
+      "name": {
+        "zh": "在原列表就地显示分派结果",
+        "en": "Show the assignment result in the same backlog"
+      },
+      "at": 5.1
+    },
+    {
+      "name": {
+        "zh": "点亮一行带出细节",
+        "en": "Highlight one row to lead into the detail"
+      },
+      "at": 7.5
+    },
+    {
+      "name": {
+        "zh": "活动记录逐条出现",
+        "en": "Reveal activity entries one at a time"
+      },
+      "at": 8.5
+    },
+    {
+      "name": {
+        "zh": "推近活动区，压暗周围突出结果",
+        "en": "Move in on the activity area and dim the surroundings to foreground the result"
+      },
+      "at": 11.7,
+      "uses": "shot-ui-focus-pull"
+    },
+    {
+      "name": {
+        "zh": "目录快滚再停在目标行",
+        "en": "Scroll the directory fast, then park on the target row"
+      },
+      "at": 15.3
+    },
+    {
+      "name": {
+        "zh": "用 @ 补全引出演示对象",
+        "en": "Introduce the agent through @-mention autocomplete"
+      },
+      "at": 17.8
+    },
+    {
+      "name": {
+        "zh": "先出结论，再逐步展开建议",
+        "en": "Reveal the recommendation first, then expand it progressively"
+      },
+      "at": 19.8
+    },
+    {
+      "name": {
+        "zh": "固定句头，只滚动末词",
+        "en": "Keep the lead-in still and roll only the final word"
+      },
+      "at": 24.6,
+      "uses": "motion-text-word-swap"
+    },
+    {
+      "name": {
+        "zh": "先留半句，再补全产品名",
+        "en": "Hold a partial phrase, then complete the product name"
+      },
+      "at": 26.4
+    },
+    {
+      "name": {
+        "zh": "字标停留再淡出",
+        "en": "Hold the wordmark, then fade it out"
+      },
+      "at": 29.1
+    }
+  ],
+  "rhythm": null,
+  "lessons": {
+    "zh": [
+      "亮相只用 1.5 秒，约 0.6 秒时标题已经落定；让第一张字卡只做报名字这一件事。",
+      "分派列表到 PR 审查约 13.3 秒。先给操作，再沿同一条任务给状态和产物，比插入一张功能宣言更能证明进展。",
+      "@ 提问段约 1.4 秒，建议段约 5.3 秒。像原片一样，把读屏时间留给答复，而不是留给开菜单。",
+      "用 2.2 秒串 4 句三词字卡，固定前 2 个词并只换末词；换句时观众只需要重新读 1 个词。",
+      "完整片名约停 2.1 秒，再给字标约 1.8 秒静止。前者收回产品名，后者留给品牌；原片没有用结尾按钮。"
+    ],
+    "en": [
+      "Spend just 1.5 s on the reveal; the title has settled by about 0.6 s. Give the first card a single job: name the product.",
+      "Allow about 13.3 s from backlog assignment to PR review. Show the action, then the state change and artifact on the same issue instead of inserting a feature claim.",
+      "The @-mention gets about 1.4 s and the proposal about 5.3 s. Budget reading time for the reply, not the menu interaction.",
+      "Fit four three-word cards into 2.2 s by fixing the first two words and swapping only the last; viewers need to reread just one word per change.",
+      "Hold the full product title for about 2.1 s, then the wordmark for about 1.8 s before fading. The title recalls the product and the wordmark leaves the brand; there is no ending button."
+    ]
+  },
+  "fit": {
+    "zh": [
+      "面向熟悉任务列表、评论和审查流程的开发团队。",
+      "可以拿 1 个可审查产物和 1 个相关协作场景来证明价值的功能发布。"
+    ],
+    "en": [
+      "Developer audiences already familiar with backlogs, comments and review workflows.",
+      "Feature launches that can prove value with one reviewable artifact and one related collaboration example."
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要逐步解释所有设置与权限的上手教程。",
+      "照搬后要在小屏上读整段密集代码，或必须在片尾给出明显点击入口的转化广告。"
+    ],
+    "en": [
+      "Onboarding tutorials that must explain every setting and permission step by step.",
+      "Small-screen formats that require dense code to stay legible as-is, or conversion ads needing an explicit on-screen call to action."
+    ]
+  },
+  "tags": [
+    "linear",
+    "ai-agents",
+    "saas",
+    "product-launch",
+    "interface-demo",
+    "kinetic-type"
+  ],
+  "accuracy": "frame-sampled",
+  "license": "CC-BY-4.0"
+}

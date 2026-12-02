@@ -1,0 +1,341 @@
+{
+  "$schema": "../../breakdown.schema.json",
+  "id": "breakdown-arc-call-arc-2024",
+  "layer": "breakdown",
+  "status": "published",
+  "title": {
+    "zh": "Arc：Call Arc 功能宣传片拆解（2024）",
+    "en": "Arc: Call Arc Feature Film Breakdown (2024)"
+  },
+  "summary": {
+    "zh": "先用「拿起手机」交代用法，再连抛三个日常问题，只追踪最后一个从即时回答到详细结果，最后单独给出网址。",
+    "en": "Start with the instruction to pick up the phone, run through three everyday questions, follow only the last one from a quick answer to detailed results, and give the URL its own card."
+  },
+  "source": {
+    "brand": "Arc / The Browser Company",
+    "title": "Call Arc | For questions on the go",
+    "url": "https://www.youtube.com/watch?v=1eiRhBRVt_s",
+    "platform": "youtube",
+    "published": "2024-05-23",
+    "duration": 31.114,
+    "aspect": "16:9",
+    "views": "64,272 (2026-12-02)"
+  },
+  "structure": "interface",
+  "purposes": [
+    "launch",
+    "feature"
+  ],
+  "platforms": [
+    "youtube",
+    "website"
+  ],
+  "beats": [
+    {
+      "id": "cold-open",
+      "start": 0,
+      "duration": 1.376,
+      "purpose": {
+        "zh": "先用快切抓住注意力，不急着报产品名。",
+        "en": "Grab attention with rapid cuts before naming the product."
+      },
+      "visual": {
+        "zh": "开头是多组实拍短镜，构图、明暗和景别连续变换，有偏暗的局部和更亮的画面。",
+        "en": "A run of brief live-action shots alternates framing, brightness and scale, from dark details to a brighter image."
+      },
+      "camera": "多个短镜直接拼接，不是一次连续运镜。 / Several short shots cut together, not one continuous move.",
+      "transition": "1.376 秒硬切到纯蓝字卡。 / Hard cut to the solid-blue title card at 1.376 s.",
+      "copy": {
+        "zh": "未辨认出主文案。",
+        "en": "No main on-screen copy was legible."
+      }
+    },
+    {
+      "id": "pick-up",
+      "start": 1.376,
+      "duration": 1.168,
+      "purpose": {
+        "zh": "用一句动作指令让观众先懂怎么参与。",
+        "en": "Tell the viewer what to do with one physical instruction."
+      },
+      "visual": {
+        "zh": "蓝底白字先显示 PICK UP，约 1.752 秒补出 YOUR PHONE!。首组字留在原位。",
+        "en": "White PICK UP lands on blue; YOUR PHONE! appears at about 1.752 s while the first words stay in place."
+      },
+      "camera": "固定构图，文字分两次直接出现。 / Locked framing; the words appear in two steps.",
+      "transition": "2.544 秒直接切回实拍。 / Cut straight back to live action at 2.544 s.",
+      "copy": {
+        "zh": "拿起 → 拿起你的手机！",
+        "en": "PICK UP → PICK UP YOUR PHONE!"
+      }
+    },
+    {
+      "id": "gesture-in-context",
+      "start": 2.544,
+      "duration": 1.794,
+      "purpose": {
+        "zh": "把文字指令接回真人场景，为开口提问铺路。",
+        "en": "Bring the instruction back into a live-action context before the spoken queries."
+      },
+      "visual": {
+        "zh": "从蓝底回到实拍，经过两个不同取景；片子把这个动作放在真实场景里，而不是先打开设置页。",
+        "en": "Two live-action framings follow the blue card; the gesture is put in a real setting rather than introduced through a settings page."
+      },
+      "camera": "前一镜有明显横向位移，约 3.295 秒换到另一构图。 / The first shot moves sideways; the framing changes on a cut at about 3.295 s.",
+      "transition": "4.338 秒硬切到较暗的第一组提问镜头。 / Hard cut to the darker first query shot at 4.338 s.",
+      "copy": {
+        "zh": "未辨认出主文案。",
+        "en": "No main on-screen copy was legible."
+      }
+    },
+    {
+      "id": "three-questions",
+      "start": 4.338,
+      "duration": 7.174,
+      "purpose": {
+        "zh": "用三种生活需求展示提问范围，再让最后一问承担完整演示。",
+        "en": "Show the range of everyday queries, then make the final one carry the full demo."
+      },
+      "visual": {
+        "zh": "提问文字叠在画面里，随说话陆续补齐：先问两种葱的区别，再问白衬衫去渍，最后问威廉斯堡的素食约会地点。第三问叠在紫粉渐变的通话样式界面上。",
+        "en": "Question text builds over the image as people speak: spring onions versus scallions, removing stains from a white shirt, then a vegan date spot in Williamsburg. The third query sits over a pink-purple call-style screen."
+      },
+      "camera": "前两问取景随动作有小幅横移和转动；第三问基本固定。 / The first two framings shift and rotate slightly with the action; the third is largely fixed.",
+      "transition": "约 7.174、9.343 秒换例，11.512 秒硬切蓝底承诺字卡。 / Examples change at about 7.174 and 9.343 s; a hard cut at 11.512 s brings up the blue promise card.",
+      "copy": {
+        "zh": "小葱和青葱有什么区别？／怎么去掉白衬衫上的污渍？／给我推荐一个威廉斯堡适合约会的纯素餐厅。首问有模糊字，按可辨片段及原片自动字幕补齐。",
+        "en": "what's the difference between spring onions and scallions? / how to get stains out of a white shirt? / give me a vegan date spot in williamsburg. The first query is partly blurred; its wording is cross-checked against the original video's auto-captions."
+      }
+    },
+    {
+      "id": "benefit-cards",
+      "start": 11.512,
+      "duration": 3.795,
+      "purpose": {
+        "zh": "把一连串小问题收束成一句速度承诺。",
+        "en": "Turn the series of small questions into one promise about speed."
+      },
+      "visual": {
+        "zh": "两张同色大字卡分写一句话，中间约 0.96 秒插回实拍；第二张把 QUICKER ANSWERS! 放在下一行。",
+        "en": "Two matching blue cards split one sentence around a roughly 0.96 s live-action insert; the second card puts QUICKER ANSWERS! on its own line."
+      },
+      "camera": "两张字卡都从已经可读的大小开始，缓慢向中心放大，到剪辑点前仍在动。 / Both cards start at a readable size and slowly push toward center, still moving at the cut.",
+      "transition": "12.596 秒插入实拍，13.555 秒回字卡，15.307 秒硬切答案。 / Live action at 12.596 s, back to type at 13.555 s, then a hard cut to the answer at 15.307 s.",
+      "copy": {
+        "zh": "随口一问／现在答得更快了！",
+        "en": "QUICK QUESTIONS / JUST GOT\nQUICKER ANSWERS!"
+      },
+      "uses": [
+        "motion-camera-push-in-headline"
+      ]
+    },
+    {
+      "id": "short-answer",
+      "start": 15.307,
+      "duration": 1.835,
+      "purpose": {
+        "zh": "给最后一问一个具体答案，让上一段的承诺落地。",
+        "en": "Deliver a concrete answer to the last question and make the promise tangible."
+      },
+      "visual": {
+        "zh": "紫粉渐变上弹出浅色大卡，卡内是一段餐厅推荐和网站。",
+        "en": "A large light card appears over a pink-purple gradient with the restaurant recommendation and its website."
+      },
+      "camera": "让卡片出现，文字就位后取景基本不动。 / Bring in the card and hold the framing once the text is in place.",
+      "transition": "17.142 秒硬切到通话界面。 / Hard cut to the call interface at 17.142 s.",
+      "copy": {
+        "zh": "威廉斯堡的 The Butcher's Daughter 是家迷人的纯素餐厅，提供时令菜肴和手工鸡尾酒。／www.thebutchersdaughter.com（餐厅网址）",
+        "en": "The Butcher's Daughter in Williamsburg is a charming vegan spot with seasonal dishes and craft cocktails. / www.thebutchersdaughter.com"
+      }
+    },
+    {
+      "id": "call-controls",
+      "start": 17.142,
+      "duration": 2.294,
+      "purpose": {
+        "zh": "用熟悉的通话构图指明如何结束或继续看详情。",
+        "en": "Use a familiar call layout to show how to end the interaction or read more."
+      },
+      "visual": {
+        "zh": "先见 Arc 通话样式界面和表情元素；约 18.435 秒换构图后，End 和 Read More 可辨，中央图形放大。",
+        "en": "The Arc call-like interface and animated face appear; after a reframe at about 18.435 s, End and Read More are legible and the center graphic grows."
+      },
+      "camera": "先近乎固定，换构图后朝中央缓推。 / Framing is nearly fixed at first, then pushes gently into the center after the reframe.",
+      "transition": "19.436 秒硬切到粉底上的竖屏详情。 / Hard cut to vertical results on a pink field at 19.436 s.",
+      "copy": {
+        "zh": "Arc（品牌名）／结束／查看更多",
+        "en": "Arc / End / Read More"
+      }
+    },
+    {
+      "id": "read-more",
+      "start": 19.436,
+      "duration": 2.461,
+      "purpose": {
+        "zh": "用同一问题证明：短答之后还有可查阅的详情。",
+        "en": "Use the same query to show that more detail is available after the quick answer."
+      },
+      "visual": {
+        "zh": "横屏中央是手机竖屏结果：同一条搜索、照片、餐厅说明和条目列表；随后页面向上滚动，露出更多信息。",
+        "en": "A vertical mobile result sits inside the widescreen frame: the same query, photos, a restaurant summary and a list. The page then scrolls upward to show more."
+      },
+      "camera": "画面从略倾斜的手机界面过渡到较正的近景；随后主要由页面滚动带动。 / The slightly tilted mobile view straightens into a closer frontal view; page scrolling does most of the work after that.",
+      "transition": "21.897 秒切回纯蓝功能落款。 / Cut back to the solid-blue feature card at 21.897 s.",
+      "copy": {
+        "zh": "威廉斯堡适合约会的纯素餐厅／The Butcher's Daughter 是威廉斯堡一家很受欢迎的纯素餐厅。",
+        "en": "vegan date spot in Williamsburg / The Butcher's Daughter is a popular vegan spot in Williamsburg."
+      }
+    },
+    {
+      "id": "feature-lockup",
+      "start": 21.897,
+      "duration": 4.296,
+      "purpose": {
+        "zh": "先让观众记住功能名和它在哪个应用里。",
+        "en": "Give the feature name and the app that contains it their own reading time."
+      },
+      "visual": {
+        "zh": "纯蓝底上，小幅动态画面在上，Call Arc 和 iOS 平台说明在下；文字约停留 3.9 秒，再让出画面。",
+        "en": "On blue, a small moving inset sits above Call Arc and the iOS availability line; the text remains for about 3.9 s before clearing."
+      },
+      "camera": "落款固定，运动留在上方小窗内。 / The lockup stays fixed; the inset carries the motion.",
+      "transition": "约 25.82 秒落款退去，短暂停在蓝底，26.193 秒网址接上。 / The lockup clears at about 25.82 s, leaving a brief blue pause before the URL at 26.193 s.",
+      "copy": {
+        "zh": "Call Arc（功能名）／现已登陆 iOS 版 Arc Search",
+        "en": "Call Arc / NOW IN ARC SEARCH ON iOS"
+      }
+    },
+    {
+      "id": "url-and-smile",
+      "start": 26.193,
+      "duration": 4.921,
+      "purpose": {
+        "zh": "一屏只留一个访问入口，然后用笑脸收尾。",
+        "en": "Dedicate a card to one destination, then end with the smile."
+      },
+      "visual": {
+        "zh": "蓝底居中大网址不动约 1.63 秒；随后同色背景上只剩会动的白色笑脸。",
+        "en": "A large centered URL holds on blue for about 1.63 s, then gives way to a moving white smiley on the same background."
+      },
+      "camera": "取景固定，网址不跟着笑脸同屏运动。 / Locked framing; the URL does not share the shot with the moving face.",
+      "transition": "27.819 秒同底色硬换笑脸，保持到片尾；没有下一段。 / Hard switch to the smiley on the same background at 27.819 s; keep it through the end.",
+      "copy": {
+        "zh": "ARC.NET/CALL-ARC（访问入口；笑脸页无字）",
+        "en": "ARC.NET/CALL-ARC (no text on the smiley card)"
+      }
+    }
+  ],
+  "techniques": [
+    {
+      "name": {
+        "zh": "一秒多的快切开场",
+        "en": "A rapid-cut opening just over a second long"
+      },
+      "at": 0
+    },
+    {
+      "name": {
+        "zh": "指令前半句先出现，再补齐",
+        "en": "Reveal the first half of the instruction, then complete it"
+      },
+      "at": 1.376
+    },
+    {
+      "name": {
+        "zh": "三问连抛，文字跟进",
+        "en": "Three queries in succession with text building alongside"
+      },
+      "at": 4.338
+    },
+    {
+      "name": {
+        "zh": "大字卡用缓推增加分量，不等停稳就切",
+        "en": "Give the headline weight with a slow push, then cut before it settles"
+      },
+      "at": 11.512,
+      "uses": "motion-camera-push-in-headline"
+    },
+    {
+      "name": {
+        "zh": "把一句承诺拆成两张字卡，中间插实拍",
+        "en": "Split one promise across two cards with live action in between"
+      },
+      "at": 12.596
+    },
+    {
+      "name": {
+        "zh": "先单拎可读短答，再给通话控制",
+        "en": "Isolate the readable short answer before showing call controls"
+      },
+      "at": 15.307
+    },
+    {
+      "name": {
+        "zh": "同一问题接到能滚的详情页",
+        "en": "Carry the same question into scrollable results"
+      },
+      "at": 19.436
+    },
+    {
+      "name": {
+        "zh": "先报功能和平台，网址独占下一屏",
+        "en": "Name the feature and platform, then give the URL its own screen"
+      },
+      "at": 21.897
+    },
+    {
+      "name": {
+        "zh": "沿用底色，把网址硬换成表情符号",
+        "en": "Keep the background and hard-switch from URL to expressive icon"
+      },
+      "at": 27.819
+    }
+  ],
+  "rhythm": null,
+  "lessons": {
+    "zh": [
+      "约 1.38 秒快切后，把 4 个英文词的指令拆成两拍：前 2 个词先站住约 0.38 秒，整句再读约 0.79 秒。",
+      "约 7.17 秒抛出 3 个问题，但只追踪第 3 问；用它串起 15.31–21.90 秒的短答、通话控制和详情页。",
+      "把 6 个英文词的利益承诺分两屏，中间插约 0.96 秒实拍。标题从第一帧就读得出来，缓推只负责加重语气。",
+      "片尾把功能名和适用平台留约 3.9 秒，再给单一网址约 1.63 秒，最后约 3.29 秒只留动态表情。"
+    ],
+    "en": [
+      "After about 1.38 s of quick cuts, split a four-word instruction into two beats: let the first two words stand for about 0.38 s, then hold the full line for about 0.79 s.",
+      "Present three questions in about 7.17 s but follow only the third: it connects the short answer, call controls and details from 15.31 to 21.90 s.",
+      "Split a six-word benefit across two screens with about 0.96 s of live action in between. Keep the headline readable from the first frame and use the push only for emphasis.",
+      "Give the feature name and platform about 3.9 s, then hold one URL for about 1.63 s before spending about 3.29 s on the animated face alone."
+    ]
+  },
+  "fit": {
+    "zh": [
+      "一个身体动作或简单输入就能触发、且结果可直接展示的移动端新功能。",
+      "需要在半分钟里先讲用途，再给一个完整证据和唯一访问入口的横屏发布片。"
+    ],
+    "en": [
+      "A new mobile feature triggered by one physical gesture or simple input, with a result that can be shown directly.",
+      "A widescreen launch spot that needs to establish the use case, prove it once and leave one destination in about half a minute."
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要逐步教安装、授权、设置或排错的教程。",
+      "结果必须逐条读完、比较或审核的复杂工作流，不宜照抄快速滚动。"
+    ],
+    "en": [
+      "A tutorial that must teach setup, permissions, configuration or troubleshooting step by step.",
+      "A complex workflow whose results must be read, compared or audited line by line; don't copy the quick scroll."
+    ]
+  },
+  "tags": [
+    "arc",
+    "mobile",
+    "voice-search",
+    "feature-launch",
+    "kinetic-type",
+    "live-action",
+    "ui-demo",
+    "cta"
+  ],
+  "accuracy": "frame-sampled",
+  "license": "CC-BY-4.0"
+}

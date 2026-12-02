@@ -1,0 +1,109 @@
+<!-- 来源：HyperFrames headline-slam（只取「一次到位的重击入场」思路），Apache-2.0，已修改 -->
+<template id="slam-template">
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("assets/fonts/schibsted-grotesk.woff2");
+      font-weight: 400 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #0E0E10);
+      font-family: "Schibsted Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #sl-mask {
+      position: absolute;
+      left: 0;
+      top: 370px;
+      width: 1920px;
+      height: 340px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #sl-line {
+      display: block;
+      white-space: nowrap;
+      font-size: 260px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--ink, #F4F4F2);
+      will-change: transform;
+    }
+    .sl-accent { color: var(--accentColor, #F2B544); }
+    .sl-rule {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      height: 2px;
+      background: var(--lineColor, #26262A);
+    }
+    #sl-rule-top { top: 370px; }
+    #sl-rule-bottom { top: 708px; }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"text","type":"string","label":"Line of copy, 5 to 7 Chinese characters or 2 to 3 short English words (English default: Ship it today)","default":"现在就上线"},
+      {"id":"accentWord","type":"string","label":"Accent part, must be a tail piece of the text (English: today)","default":"上线"},
+      {"id":"accentColor","type":"color","label":"Accent color","default":"#F2B544"},
+      {"id":"bg","type":"color","label":"Background","default":"#0E0E10"},
+      {"id":"ink","type":"color","label":"Text color","default":"#F4F4F2"},
+      {"id":"lineColor","type":"color","label":"Hairline color","default":"#26262A"},
+      {"id":"fontSize","type":"number","label":"Max font size, shrinks to keep the line at 72% of the width","default":260,"min":160,"max":320,"step":4,"unit":"px"},
+      {"id":"enterAt","type":"number","label":"Entrance start","default":0.2,"min":0,"max":1,"step":0.05,"unit":"s"},
+      {"id":"enterDuration","type":"number","label":"Entrance duration","default":0.3,"min":0.25,"max":0.35,"step":0.01,"unit":"s"},
+      {"id":"enterEase","type":"string","label":"Entrance ease, one overshoot of about 3 percent","default":"back.out(0.9)"},
+      {"id":"exitAt","type":"number","label":"Exit start","default":2.75,"min":2,"max":2.85,"step":0.05,"unit":"s"},
+      {"id":"exitDuration","type":"number","label":"Exit duration","default":0.14,"min":0.1,"max":0.2,"step":0.01,"unit":"s"},
+      {"id":"exitEase","type":"string","label":"Exit ease","default":"power3.in"}
+    ]' data-composition-id="slam" data-width="1920" data-height="1080">
+    <div id="sl-mask">
+      <h1 id="sl-line"><span>现在就</span><span class="sl-accent">上线</span></h1>
+    </div>
+    <div class="sl-rule" id="sl-rule-top"></div>
+    <div class="sl-rule" id="sl-rule-bottom"></div>
+  </div>
+  <script>
+    (function () {
+      var D = { text: "现在就上线", accentWord: "上线", fontSize: 260, enterAt: 0.2, enterDuration: 0.3,
+        enterEase: "back.out(0.9)", exitAt: 2.75, exitDuration: 0.14, exitEase: "power3.in" };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var text = String(get("text"));
+      var accent = String(get("accentWord"));
+      var line = document.querySelector("#sl-line");
+      if (text !== D.text || accent !== D.accentWord) {
+        var cut = accent ? text.lastIndexOf(accent) : -1;
+        line.innerHTML = "";
+        var head = cut < 0 ? text : text.slice(0, cut);
+        var tail = cut < 0 ? "" : text.slice(cut);
+        [[head, ""], [tail, "sl-accent"]].forEach(function (p) {
+          if (!p[0]) return;
+          var s = document.createElement("span");
+          if (p[1]) s.className = p[1];
+          s.textContent = p[0];
+          line.appendChild(s);
+        });
+      }
+      var em = 0;
+      Array.from(text).forEach(function (c) {
+        em += c === " " ? 0.25 : /[　-鿿＀-￯]/.test(c) ? 0.98 : 0.56;
+      });
+      line.style.fontSize = Math.min(get("fontSize"), Math.floor(1382 / em)) + "px";
+      var at = get("enterAt");
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(line, { yPercent: 120 }, { yPercent: 0, duration: get("enterDuration"), ease: get("enterEase") }, at);
+      tl.to(line, { yPercent: -120, duration: get("exitDuration"), ease: get("exitEase") }, get("exitAt"));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["slam"] = tl;
+    })();
+  </script>
+</template>

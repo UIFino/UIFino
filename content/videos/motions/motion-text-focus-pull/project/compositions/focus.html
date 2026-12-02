@@ -1,0 +1,99 @@
+<!-- 来源：HyperFrames focus-blur-resolve（只取「模糊收束成清晰字」技法），Apache-2.0，已修改 -->
+<template id="focus-template">
+  <style>
+    @font-face {
+      font-family: "Noto Serif SC";
+      src: url("assets/fonts/noto-serif-sc.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #F6F5F2);
+    }
+    #fp-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 486px;
+      margin-top: -78px;
+      display: flex;
+      justify-content: center;
+      white-space: pre;
+      font-family: "Instrument Sans", "Noto Serif SC", serif;
+      font-size: 120px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink, #121212);
+      transform-origin: 50% 50%;
+    }
+    .fp-char { display: inline-block; }
+    .fp-accent { color: var(--accentColor, #D4412A); }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"headline","type":"string","label":"Headline (English: Details make it real)","default":"细节，决定质感"},
+      {"id":"accentWord","type":"string","label":"Accent substring (English: real)","default":"质感"},
+      {"id":"accentColor","type":"color","label":"Accent color","default":"#D4412A"},
+      {"id":"bg","type":"color","label":"Background","default":"#F6F5F2"},
+      {"id":"ink","type":"color","label":"Text color","default":"#121212"},
+      {"id":"fontSize","type":"number","label":"Font size","default":120,"min":64,"max":160,"step":4,"unit":"px"},
+      {"id":"blurFrom","type":"number","label":"Start blur","default":24,"min":8,"max":40,"step":1,"unit":"px"},
+      {"id":"scaleFrom","type":"number","label":"Start scale","default":1.06,"min":1,"max":1.2,"step":0.01},
+      {"id":"trackingFrom","type":"number","label":"Start letter spacing","default":0.08,"min":0,"max":0.2,"step":0.01,"unit":"em"},
+      {"id":"startAt","type":"number","label":"Focus start","default":0.3,"min":0,"max":1,"step":0.05,"unit":"s"},
+      {"id":"offset","type":"number","label":"Lag between blur, scale and spacing","default":0.1,"min":0,"max":0.3,"step":0.01,"unit":"s"},
+      {"id":"focusDuration","type":"number","label":"Focus duration","default":0.9,"min":0.6,"max":1.4,"step":0.05,"unit":"s"},
+      {"id":"focusEase","type":"string","label":"Focus ease","default":"power3.out"},
+      {"id":"exitStart","type":"number","label":"Exit start","default":2.95,"min":2,"max":3.2,"step":0.05,"unit":"s"},
+      {"id":"exitDuration","type":"number","label":"Exit duration","default":0.4,"min":0.2,"max":0.5,"step":0.05,"unit":"s"},
+      {"id":"exitBlur","type":"number","label":"Exit blur","default":14,"min":4,"max":30,"step":1,"unit":"px"},
+      {"id":"exitEase","type":"string","label":"Exit ease","default":"power3.in"}
+    ]' data-composition-id="focus" data-width="1920" data-height="1080">
+    <h1 id="fp-line"></h1>
+  </div>
+  <script>
+    (function () {
+      var D = { headline: "细节，决定质感", accentWord: "质感", fontSize: 120, blurFrom: 24, scaleFrom: 1.06,
+        trackingFrom: 0.08, startAt: 0.3, offset: 0.1, focusDuration: 0.9, focusEase: "power3.out",
+        exitStart: 2.95, exitDuration: 0.4, exitBlur: 14, exitEase: "power3.in" };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var line = document.querySelector("#fp-line");
+      var fs = Number(get("fontSize"));
+      line.style.fontSize = fs + "px";
+      line.style.marginTop = -(fs * 1.3 / 2) + "px";
+      var text = String(get("headline"));
+      var word = String(get("accentWord"));
+      var from = word ? text.lastIndexOf(word) : -1;
+      var chars = Array.from(text);
+      var cut = from < 0 ? -1 : Array.from(text.slice(0, from)).length;
+      var wordLen = Array.from(word).length;
+      line.textContent = "";
+      var spans = chars.map(function (c, i) {
+        var s = document.createElement("span");
+        s.className = "fp-char" + (cut >= 0 && i >= cut && i < cut + wordLen ? " fp-accent" : "");
+        s.textContent = c;
+        line.appendChild(s);
+        return s;
+      });
+      var tl = gsap.timeline({ paused: true });
+      var t0 = Number(get("startAt")), off = Number(get("offset")), d = Number(get("focusDuration")), ez = get("focusEase");
+      var spread = Number(get("trackingFrom")) * fs;
+      var mid = (chars.length - 1) / 2;
+      tl.fromTo(line, { filter: "blur(" + get("blurFrom") + "px)" }, { filter: "blur(0px)", duration: d, ease: ez }, t0);
+      tl.fromTo(line, { scale: get("scaleFrom") }, { scale: 1, duration: d, ease: ez }, t0 + off);
+      spans.forEach(function (s, i) {
+        tl.fromTo(s, { x: (i - mid) * spread }, { x: 0, duration: d, ease: ez }, t0 + 2 * off);
+      });
+      tl.to(line, { filter: "blur(" + get("exitBlur") + "px)", opacity: 0, duration: get("exitDuration"), ease: get("exitEase") }, get("exitStart"));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["focus"] = tl;
+    })();
+  </script>
+</template>

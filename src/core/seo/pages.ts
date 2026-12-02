@@ -223,7 +223,7 @@ function resolveDetail(
     card: card(kicker, asset.nameEn, asset.summaryEn, asset.accent),
     ...(asset.markdownPath ? { markdownPath: asset.markdownPath } : {}),
     ...(asset.keywords ? { keywords: asset.keywords } : {}),
-    schemaType: channel.detailSchema,
+    schemaType: asset.schemaType ?? channel.detailSchema,
     breadcrumbs: [...parentCrumbs, { name, path }],
     listItems: []
   };

@@ -1,0 +1,332 @@
+{
+  "$schema": "../../breakdown.schema.json",
+  "id": "breakdown-xiaomi-su7-ultra-prototype-2024",
+  "layer": "breakdown",
+  "status": "published",
+  "title": {
+    "zh": "小米 SU7 Ultra Prototype 亮相",
+    "en": "Xiaomi SU7 Ultra Prototype Unveiled"
+  },
+  "summary": {
+    "zh": "先在夜色中用远景和车房细节让观众认出车，再用夜间与日间的行驶画面展示它如何动，最后回车房拉远，再把车型名和品牌标志分开收尾。",
+    "en": "Introduce the car in night exteriors and garage details, show how it moves in night and daylight driving shots, then return to the garage for a pullback and close with separate model and brand cards."
+  },
+  "source": {
+    "brand": "小米汽车 / Xiaomi Auto",
+    "title": "小米SU7 Ultra Prototype亮相",
+    "url": "https://www.bilibili.com/video/BV1NW421R77i",
+    "platform": "bilibili",
+    "published": "2024-07-19",
+    "duration": 63.701,
+    "aspect": "16:9",
+    "views": "508,352（2026-12-02；B 站原片视频信息接口）"
+  },
+  "structure": "montage",
+  "purposes": [
+    "launch",
+    "brand"
+  ],
+  "platforms": [
+    "bilibili"
+  ],
+  "beats": [
+    {
+      "id": "night-establishing",
+      "start": 0,
+      "duration": 4.843,
+      "purpose": {
+        "zh": "先交代夜间环境，再让人发现车。",
+        "en": "Establish the nighttime setting before asking viewers to find the car."
+      },
+      "visual": {
+        "zh": "先见暗路、灯杆和点亮的建筑；约 2.04 秒后，一辆黄色车静置在带立柱与灯光的区域，车只占画面一小块。接下一段前短暂插入暗色近景。",
+        "en": "A dark road, light poles, and a lit building come first. From about 2.04 s a stationary yellow car occupies a small area among pillars and lights. A brief dark close-up precedes the next passage."
+      },
+      "camera": "约 2.2–4.2 秒，车和附近背景一起缓慢放大，车基本留在原处。 / From about 2.2 to 4.2 s, the car and nearby background enlarge together while it stays in roughly the same place in frame.",
+      "transition": "4.843 秒从暗色近景硬切到占画面更大的黄色车身。 / At 4.843 s, hard cut from a dark close-up to a much larger view of the yellow body.",
+      "copy": {
+        "zh": "未见独立字卡；不计平台水印。",
+        "en": "No standalone card observed; platform watermark excluded."
+      },
+      "uses": []
+    },
+    {
+      "id": "partial-reveal",
+      "start": 4.843,
+      "duration": 12.24,
+      "purpose": {
+        "zh": "用行驶片段和局部交替，先让车身特征被记住。",
+        "en": "Make the body recognizable by alternating brief driving views with details."
+      },
+      "visual": {
+        "zh": "黄色车身近景横过画面，随后在约 6–9.7 秒看到暗车房中的车侧和大车轮；9.683 秒切到夜路上的黄色车，12.043 秒插入暗色局部近景，13.723 秒再回夜间行驶。",
+        "en": "A close view of the yellow body sweeps across frame. Around 6–9.7 s the side and a large wheel are visible in a dark garage. At 9.683 s the yellow car is on a night road, at 12.043 s a dark detail interrupts, and at 13.723 s the film returns to night driving."
+      },
+      "camera": "4.9–5.4 秒车身在画面里向左移；6–9 秒沿车侧重新取景，车轮和车身逐渐占据更大区域。 / Around 4.9–5.4 s the body moves left in frame; from 6 to 9 s the framing shifts along the side and gives the wheel and body more room.",
+      "transition": "17.083 秒从夜间行驶硬切回部件近景。 / At 17.083 s, hard cut from night driving back to a component close-up.",
+      "copy": {
+        "zh": "未见独立字卡；车身小字未逐字确认。",
+        "en": "No standalone card observed; small body markings were not fully verified."
+      },
+      "uses": []
+    },
+    {
+      "id": "garage-details",
+      "start": 17.083,
+      "duration": 12.28,
+      "purpose": {
+        "zh": "补足实体细节，并用全车景别交代这些局部属于什么。",
+        "en": "Add tangible details, then show enough of the car to put them in context."
+      },
+      "visual": {
+        "zh": "先给带孔的金属状部件和黄色座椅状近景；20.563 秒切到有顶灯的车房，整车入画。24.043 秒再贴近车轮、轮胎和车身一角，26.123 秒回到车房内更完整的车侧。",
+        "en": "A perforated metallic-looking part and a yellow seat-like detail precede a wider view of the whole car beneath garage lights at 20.563 s. At 24.043 s the framing tightens to a wheel, tire, and body corner, then returns to a fuller garage side view at 26.123 s."
+      },
+      "camera": "局部镜头有横移和靠近感；26.123 秒后的车侧镜头中，背景横移，车身在画面里逐渐变大。 / The details shift sideways and closer; after 26.123 s the background slides laterally as the body grows in frame.",
+      "transition": "29.363 秒从车侧硬切到沿立柱排列的空间中轴取景。 / At 29.363 s, hard cut from the side view to an axial view down a space lined with pillars.",
+      "copy": {
+        "zh": "未见独立字卡；车身标记未逐字确认。",
+        "en": "No standalone card observed; body markings were not fully verified."
+      },
+      "uses": []
+    },
+    {
+      "id": "night-motion",
+      "start": 29.363,
+      "duration": 4,
+      "purpose": {
+        "zh": "把静态外形展示转成动态表现。",
+        "en": "Turn the static form showcase into a demonstration of movement."
+      },
+      "visual": {
+        "zh": "车在中轴构图里逐渐变大；31.363 秒切到夜景，车后方可见一大团烟雾；32.483 秒换到另一夜路角度，黄色车掠过。",
+        "en": "The car grows larger in the axial composition. At 31.363 s, a night view shows a large cloud behind the car; at 32.483 s another night-road angle shows the yellow car sweeping past."
+      },
+      "camera": "29.363 秒后保持车在中间、构图向它收紧；后两个镜头让车横向穿过画面。 / After 29.363 s the framing tightens with the car centered; the next two shots let it travel across the image.",
+      "transition": "33.363 秒由车掠过的暗画面切到白天的路面、草地和护栏。 / At 33.363 s the dark pass gives way to a daylight road, grass, and barriers.",
+      "copy": {
+        "zh": "未见独立字卡。",
+        "en": "No standalone card observed."
+      },
+      "uses": []
+    },
+    {
+      "id": "daylight-running",
+      "start": 33.363,
+      "duration": 6.32,
+      "purpose": {
+        "zh": "换到日光下，让车身和行驶路线同时可读。",
+        "en": "Move into daylight so the body and its path are both readable."
+      },
+      "visual": {
+        "zh": "黄色车在有护栏、草地和树木的铺装路面上行驶。34.403、37.203、38.243 秒切换角度，从有环境的宽景转入更靠近车辆的视角。",
+        "en": "The yellow car runs on paved road framed by barriers, grass, and trees. Viewpoint changes at 34.403, 37.203 and 38.243 s alternate environmental wider views with closer views of the car."
+      },
+      "camera": "有路边近乎固定的视角，也有让车保留在画面中、把路边背景带过的跟拍感。 / Some views are nearly fixed roadside views; others keep the car in view as the roadside moves past, giving a tracking feel.",
+      "transition": "39.683 秒从已经贴近车身、带运动模糊的外景切入暗车内。 / At 39.683 s the close, motion-blurred exterior cuts to the dark cabin.",
+      "copy": {
+        "zh": "未见独立字卡。",
+        "en": "No standalone card observed."
+      },
+      "uses": []
+    },
+    {
+      "id": "cabin-exterior-burst",
+      "start": 39.683,
+      "duration": 4.76,
+      "purpose": {
+        "zh": "用车内外的突然换角度，把动态段推到高点。",
+        "en": "Use abrupt shifts between cabin and exterior to lift the action passage."
+      },
+      "visual": {
+        "zh": "先见昏暗车内的人与手部，40.323 秒切回黄色车身近景，41.323 秒继续车外行驶；43.403 秒后画面甩向亮天空，车不再可读。",
+        "en": "A person and hands are visible in the dark cabin, followed by a yellow body close-up at 40.323 s and exterior driving at 41.323 s. After 43.403 s the view swings to a bright sky and the car is no longer readable."
+      },
+      "camera": "车内画面晃动；回到外景后一度维持车身比例、让背景快速滑过，随后构图迅速偏离车辆。 / The cabin view shakes; in the exterior the body briefly stays a similar size as the background moves quickly, before the framing swings off the car.",
+      "transition": "44.443 秒从亮天空硬切到深色的屏幕状画面；不把前一镜的模糊等同于甩镜转场。 / At 44.443 s, hard cut from bright sky to dark, screen-like imagery; the preceding blur alone does not establish a whip-pan transition.",
+      "copy": {
+        "zh": "未见独立字卡；画面内小字不可可靠转录。",
+        "en": "No standalone card observed; tiny in-scene lettering is not reliably legible."
+      },
+      "uses": []
+    },
+    {
+      "id": "screen-and-last-run",
+      "start": 44.443,
+      "duration": 7.56,
+      "purpose": {
+        "zh": "用异质画面打断连续外景，再让车辆回到路面上。",
+        "en": "Interrupt the exterior driving sequence with a different visual texture, then put the car back on the road."
+      },
+      "visual": {
+        "zh": "暗色、似屏幕的画面中可见车影，不能确认是何种界面。46.643 秒回到黄色车的行驶画面；随后切换车辆正面和更宽的道路视角。",
+        "en": "Car imagery is visible in a dark, screen-like insert; the type of display is unclear. At 46.643 s the yellow car is back in motion, with later views showing the front of the car and a wider stretch of road."
+      },
+      "camera": "屏幕状图像快速变大并偏移；后半段从贴车取景换成更宽的路面构图。 / The screen-like image rapidly enlarges and shifts; the latter part changes from close car framing to wider road compositions.",
+      "transition": "52.003 秒硬切到黑场（角落水印仍在）。 / At 52.003 s, hard cut to black apart from the corner watermark.",
+      "copy": {
+        "zh": "未见独立字卡；屏幕状画面的细字未辨清。",
+        "en": "No standalone card observed; fine text in the screen-like insert was not resolved."
+      },
+      "uses": []
+    },
+    {
+      "id": "garage-pullback",
+      "start": 52.003,
+      "duration": 6.52,
+      "purpose": {
+        "zh": "先用黑场断开行驶段，再把车放回稳定构图，让观众记住外形。",
+        "en": "Break from the run with black and return to a stable composition that lets the car’s shape register."
+      },
+      "visual": {
+        "zh": "约 0.4 秒黑场后短暂出现人像，53.443 秒再黑一下；随后车尾居中，红色横向尾灯和上方排布的车房顶灯逐渐清楚。",
+        "en": "About 0.4 s of black precedes a brief person insert, then black recurs at 53.443 s. The car’s rear appears centered, with a red horizontal taillight and rows of garage ceiling lights becoming clear."
+      },
+      "camera": "约 53.9–58.5 秒，居中的车尾逐渐缩小，露出更多车房；尾灯和车体一起缩小，不是车独自驶远。 / Around 53.9–58.5 s, the centered rear becomes smaller as more of the garage is revealed; taillight and body scale together in the pullback composition.",
+      "transition": "58.523 秒从车房实景直接硬切到黑底型号字卡。 / At 58.523 s, hard cut from the garage to the black model-name card.",
+      "copy": {
+        "zh": "未见独立字卡；不计平台水印。",
+        "en": "No standalone card observed; platform watermark excluded."
+      },
+      "uses": [
+        "motion-camera-pull-back-reveal"
+      ]
+    },
+    {
+      "id": "model-name-card",
+      "start": 58.523,
+      "duration": 3.24,
+      "purpose": {
+        "zh": "把刚看过的整车与准确的车型名对上。",
+        "en": "Attach a precise model name to the car the viewer just saw."
+      },
+      "visual": {
+        "zh": "黑底中央一行型号，块状大字后接手写风格的 Ultra，右上侧有较小的 PROTOTYPE。",
+        "en": "One model line on black: bold block letters, a script Ultra, and smaller PROTOTYPE at the upper right."
+      },
+      "camera": "硬切时字已完整出现；字的位置和大小在此段基本不变。 / The complete line is visible at the cut and stays nearly fixed in size and position.",
+      "transition": "约 61.763 秒起字样淡出，随后背景变亮并承接品牌标志。 / Around 61.763 s the lettering starts to fade, then the background lifts into the brand mark.",
+      "copy": {
+        "zh": "小米 SU7 Ultra 原型车（译文）",
+        "en": "XIAOMI SU7 Ultra PROTOTYPE"
+      },
+      "uses": []
+    },
+    {
+      "id": "brand-mark",
+      "start": 61.763,
+      "duration": 1.938,
+      "purpose": {
+        "zh": "最后单独留下品牌识别，不加转化信息。",
+        "en": "Let the brand sign off alone without a conversion message."
+      },
+      "visual": {
+        "zh": "型号字样退去，暗底中央显出圆角底上的小米 mi 图形标志；没有按钮、网址或行动语。",
+        "en": "The model line recedes and Xiaomi’s mi mark on a rounded tile appears centered against a dark background. There is no button, URL, or call to action."
+      },
+      "camera": "标志在中心显影，有细微光色和位置变化，不算完全静止的两秒停留。 / The mark resolves in the center with subtle changes in light and position rather than a fully static two-second hold.",
+      "transition": "标志保留到视频最后一帧；文件总时长 63.701 秒。 / The mark remains through the last video frame; the file runs to 63.701 s.",
+      "copy": {
+        "zh": "mi（小米品牌图形，无附加文案）",
+        "en": "mi (brand mark; no additional copy)"
+      },
+      "uses": []
+    }
+  ],
+  "techniques": [
+    {
+      "name": {
+        "zh": "先让观众看见场地，再在暗处找到小比例产品",
+        "en": "Establish the setting, then let viewers find the small product in the dark"
+      },
+      "at": 2.043
+    },
+    {
+      "name": {
+        "zh": "部件近景硬切整车，补足局部与整体关系",
+        "en": "Hard cut from component detail to whole car for context"
+      },
+      "at": 20.563
+    },
+    {
+      "name": {
+        "zh": "从夜间行驶直接切到日光下的行驶",
+        "en": "Cut directly from night driving to daylight driving"
+      },
+      "at": 33.363
+    },
+    {
+      "name": {
+        "zh": "车内短插一镜，马上返回外景",
+        "en": "Insert a brief cabin view, then snap back outside"
+      },
+      "at": 39.683
+    },
+    {
+      "name": {
+        "zh": "短黑场把动作段和收尾分开",
+        "en": "Use a brief black frame sequence to separate action from the close"
+      },
+      "at": 52.003
+    },
+    {
+      "name": {
+        "zh": "居中拉远，从车尾露出所在空间",
+        "en": "Pull back from the centered rear to reveal the surrounding space"
+      },
+      "at": 53.923,
+      "uses": "motion-camera-pull-back-reveal"
+    },
+    {
+      "name": {
+        "zh": "硬切到静态型号字卡，再单独给品牌标志",
+        "en": "Hard cut to a static model card, then give the brand mark its own frame"
+      },
+      "at": 58.523
+    }
+  ],
+  "rhythm": null,
+  "lessons": {
+    "zh": [
+      "让产品先小后大：约 2.04 秒已能发现车，4.84 秒才切到更近的黄色车身，不必第一帧给正面大图。",
+      "用一个短插镜改变视角：39.683–40.323 秒车内只有约 0.64 秒，随后马上回到外景。",
+      "结束动作后换节奏：52.003 秒先给约 0.4 秒黑场，随后用约 4.6 秒居中拉远交代车与环境。",
+      "给名字和标志分配不同的时间：型号完整停留约 3.24 秒，之后约 1.94 秒转入并保留品牌标志，不必叠加 CTA。"
+    ],
+    "en": [
+      "Show the product small before showing it large: it is findable around 2.04 s, but the closer yellow body shot does not arrive until 4.84 s.",
+      "Change perspective briefly: the cabin insert from 39.683 to 40.323 s lasts about 0.64 s before returning outside.",
+      "Change pace after the action: give it about 0.4 s of black from 52.003 s, then use roughly 4.6 s of centered pullback to show the product in its setting.",
+      "Give name and logo different windows: hold the complete model line about 3.24 s, then take about 1.94 s to transition to and retain the brand mark without a CTA."
+    ]
+  },
+  "fit": {
+    "zh": [
+      "适合能用外形、材质和真实运动建立辨识度的实体产品或原型亮相。",
+      "适合品牌曝光优先、可从多个景别与环境拍摄的产品。"
+    ],
+    "en": [
+      "Physical product or prototype reveals whose shape, materials, and real movement can establish recognition.",
+      "Brand-first launches with footage across multiple shot sizes and settings."
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "不适合必须逐步讲清操作、规格或测试方法的片子。",
+      "不适合需要片尾直接导向购买、注册或下载的转化广告。"
+    ],
+    "en": [
+      "Films that must explain workflows, specifications, or test methods step by step.",
+      "Conversion ads that need a clear purchase, sign-up, or download action at the end."
+    ]
+  },
+  "tags": [
+    "automotive",
+    "product-launch",
+    "prototype",
+    "montage",
+    "bilibili"
+  ],
+  "accuracy": "frame-sampled",
+  "license": "CC-BY-4.0"
+}

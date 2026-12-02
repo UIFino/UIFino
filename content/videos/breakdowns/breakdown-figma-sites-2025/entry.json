@@ -1,0 +1,379 @@
+{
+  "$schema": "../../breakdown.schema.json",
+  "id": "breakdown-figma-sites-2025",
+  "layer": "breakdown",
+  "status": "published",
+  "title": {
+    "zh": "Figma Sites 发布片拆解（Config 2025）",
+    "en": "Figma Sites launch film breakdown (Config 2025)"
+  },
+  "summary": {
+    "zh": "先给观众看做出来的网站，再拉回编辑器演示怎样搭建、加动效和协作，最后只留下一个动作：发布。",
+    "en": "Open on finished websites, pull back into the editor to show how they are built, animated, and shared, then close on a single action: publish."
+  },
+  "source": {
+    "brand": "Figma",
+    "title": "Config 2025 Figma Sites",
+    "url": "https://vimeo.com/1081993925/b47e7fb135",
+    "platform": "vimeo",
+    "published": "2025-05-06",
+    "duration": 75.36,
+    "aspect": "16:9",
+    "views": "未查到公开播放量 / No public view count found (2026-12-02)"
+  },
+  "structure": "result-first",
+  "purposes": [
+    "launch",
+    "feature"
+  ],
+  "platforms": [
+    "website",
+    "youtube",
+    "bilibili"
+  ],
+  "beats": [
+    {
+      "id": "show-finished-sites",
+      "start": 0,
+      "duration": 5.2,
+      "purpose": {
+        "zh": "先给成品，随后交代成品也在编辑器里。",
+        "en": "Show the finished work first, then place it inside the editor."
+      },
+      "visual": {
+        "zh": "黑色的 Collectiv Gallery 网站先占据画面；取景拉远后，旁边露出编辑器图层和属性栏。后半切到另一张有图文的网页。",
+        "en": "The black Collectiv Gallery site dominates at first. The pullback exposes the editor's layers and properties alongside it. A second editorial-style webpage follows."
+      },
+      "camera": "约 1.6–2.2 秒明显拉远；后半网页内容向上移动。",
+      "transition": "5.20 秒切到纯黑底上的大字。",
+      "copy": {
+        "zh": "Collectiv 画廊；展览与活动；主页；图层",
+        "en": "Collectiv Gallery; Events; Home; Layers"
+      },
+      "uses": [
+        "motion-camera-pull-back-reveal"
+      ]
+    },
+    {
+      "id": "headline-bridge",
+      "start": 5.2,
+      "duration": 1.36,
+      "purpose": {
+        "zh": "用一句带有 sites 双关的短句，把成品亮相接到功能演示。",
+        "en": "Bridge the finished-site hook and the demo with a short pun on sites and sights."
+      },
+      "visual": {
+        "zh": "黑底白字，左对齐的大标题分两行；第一行先出现，第二行随后补全。",
+        "en": "Large, left-aligned white type on black. The first line appears before the second completes the thought."
+      },
+      "camera": "取景固定；两行文字分别上移、减速落定。",
+      "transition": "标题向左退场，6.56 秒硬切到下一张网页。",
+      "copy": {
+        "zh": "把目光投向新事物。",
+        "en": "Set your sites on\nsomething new"
+      },
+      "uses": [
+        "motion-headline-settle"
+      ]
+    },
+    {
+      "id": "responsive-widths",
+      "start": 6.56,
+      "duration": 8.8,
+      "purpose": {
+        "zh": "用同一个页面的重排展示响应式，而不是介绍多个新页面。",
+        "en": "Explain responsiveness by reflowing the same page rather than introducing new pages."
+      },
+      "visual": {
+        "zh": "以 “Browse everything.” 为识别锚点；断点菜单出现，随后桌面、平板和手机三种宽度并列。后面单独摆出窄视口，标题随宽度变化重新换行。",
+        "en": "The 'Browse everything.' heading anchors the sequence. A breakpoint menu appears, then desktop, tablet, and mobile layouts sit side by side. An isolated narrow viewport then shows the heading wrapping as its width changes."
+      },
+      "camera": "先横移扫过页面；菜单弹出时压暗其余画面；再分次向左移并缩小构图，为右侧版本腾出位置。",
+      "transition": "15.36 秒从黑底窄视口硬切至绿底三列站点。",
+      "copy": {
+        "zh": "浏览全部。；桌面端 1280；平板端 800；手机端 375",
+        "en": "Browse everything.; Desktop 1280; Tablet 800; Mobile 375"
+      },
+      "uses": [
+        "shot-ui-focus-pull"
+      ]
+    },
+    {
+      "id": "assemble-with-blocks",
+      "start": 15.36,
+      "duration": 7.36,
+      "purpose": {
+        "zh": "说明可以用现成区块起步，再在多个宽度上看到内容改写后的结果。",
+        "en": "Show how a prebuilt block can be a starting point, then show the customized content across widths."
+      },
+      "visual": {
+        "zh": "Sabi 的三列站点版式旁切出 Blocks 面板和分类。回到三列后，默认标题被替换为同一句站点文案，三个宽度各自换行。",
+        "en": "The Sabi site appears at three widths before the Blocks panel and its categories come forward. Back in the three-up view, the placeholder headline becomes the same custom line, wrapped differently at each width."
+      },
+      "camera": "切近左侧区块面板，再回到三列全貌；尾部沿水平方向加速左移。",
+      "transition": "三列从画面左侧扫出，22.72 秒切进黑底的新案例。",
+      "copy": {
+        "zh": "Sabi；区块；资源库；页面；导航；首屏区块；功能区块；嵌入项；一句抓住注意力的醒目标题。；发现不完美的和谐",
+        "en": "Sabi; Blocks; Libraries; Pages; Navigation; Heroes; Features; Embeds; A bold headline that grabs attention.; Discover imperfect harmony"
+      }
+    },
+    {
+      "id": "presets-and-preview",
+      "start": 22.72,
+      "duration": 12.4,
+      "purpose": {
+        "zh": "把效果和可调参数拍在一起，再给观众看网页里实际的滚动表现。",
+        "en": "Pair each effect with its controls, then show how the page behaves when scrolled."
+      },
+      "visual": {
+        "zh": "样例画面和深色参数卡配对，Marquee、Reveal、Scroll parallax 依次横向展开。随后进入带浏览器预览工具条的网页，酒红色图文页面向上滚动。",
+        "en": "Example visuals pair with dark settings cards in a lateral sequence: Marquee, Reveal, and Scroll parallax. A browser-like preview follows, with a burgundy page scrolling upward."
+      },
+      "camera": "横移串起参数卡；约 29.52 秒转入预览，预览顶栏留在上方、内容纵向滚动。",
+      "transition": "35.12 秒硬切，由深色预览换到白底 Frame & Form 网站。",
+      "copy": {
+        "zh": "跑马灯；方向；速度；无限循环；显现；不透明度；缩放；滚动视差；我们的工作室欢迎意料之外的事。",
+        "en": "Marquee; Direction; Speed; Infinite; Reveal; Opacity; Scale; Scroll parallax; Our studio is open for the unexpected."
+      }
+    },
+    {
+      "id": "prompt-code-clock",
+      "start": 35.12,
+      "duration": 14.64,
+      "purpose": {
+        "zh": "用一个独立的小任务说明从文字指令到自定义交互，再回到同一站点验证结果。",
+        "en": "Use one small task to show the path from a text prompt to a custom interaction, then return to the same site to show its result."
+      },
+      "visual": {
+        "zh": "先露出白底的 Frame & Form 网页；37.76 秒切到深色输入界面，依次出现时钟提示词、回应、组件预览及代码；48.08 秒回到 Frame & Form 网页，可见时钟图形。",
+        "en": "The white Frame & Form page comes first. At 37.76 seconds, a dark input interface takes over: clock prompt, response, component preview, and source code. The Frame & Form page returns at 48.08 seconds with a clock graphic."
+      },
+      "camera": "从网页切到居中的输入区，随后构图下移到生成结果，切近代码；返回时横移带回网站。",
+      "transition": "49.76 秒切到偏紫色的舞蹈站点示例。",
+      "copy": {
+        "zh": "Frame & Form；你想做什么？；描述你的想法；创建一个带 1 像素边框、显示当地时间的指针时钟。；我会更新组件，让它显示一个指针时钟。我会添加可自定义的尺寸、边框颜色和指针颜色属性。；时钟",
+        "en": "Frame & Form; What do you want to make?; Describe your idea; Create an analog clock with a 1px border that tells the local time.; I'm going to update the component to display an analog clock. I'll add customizable properties for size, borderColor, and handColor.; Clock"
+      }
+    },
+    {
+      "id": "design-to-code",
+      "start": 49.76,
+      "duration": 4.88,
+      "purpose": {
+        "zh": "从第二个案例出发，补出从现成设计生成代码的入口。",
+        "en": "Use a second example to show the entry point for generating code from a design."
+      },
+      "visual": {
+        "zh": "舞蹈站点里先出现横向滚动的公告和网页素材；随后深色操作控件浮在紫底上，出现 “Create code from design”。",
+        "en": "A dance site shows a lateral announcement strip and page assets. Dark floating controls then appear on purple with the label 'Create code from design.'"
+      },
+      "camera": "网页内容纵向掠过并收出画面，取景回到中央的浮层控件。",
+      "transition": "沿用紫底，操作控件退场，画面交给带名字的协作光标。",
+      "copy": {
+        "zh": "大师课预告：客座编舞工作坊，本周六；从设计生成代码",
+        "en": "Masterclass Alert: Guest Choreographer Workshop This Saturday; Create code from design"
+      }
+    },
+    {
+      "id": "collaboration-cursors",
+      "start": 54.64,
+      "duration": 6.32,
+      "purpose": {
+        "zh": "不用讲协作菜单，直接让观众看见另一个人和反馈。",
+        "en": "Show another person and their feedback instead of explaining collaboration menus."
+      },
+      "visual": {
+        "zh": "紫色空场上有带姓名的协作光标；Robin 附近出现 “Looks good!”。",
+        "en": "Named collaboration cursors move against an otherwise sparse purple field. 'Looks good!' appears next to Robin."
+      },
+      "camera": "取景以稳定为主，由光标和短反馈在画面里移动。",
+      "transition": "同一紫底上，60.96 秒网站界面从下方入画。",
+      "copy": {
+        "zh": "Eric；Robin；看起来不错！",
+        "en": "Eric; Robin; Looks good!"
+      }
+    },
+    {
+      "id": "finished-sites-proof",
+      "start": 60.96,
+      "duration": 7.84,
+      "purpose": {
+        "zh": "再看成品的视觉表现，把前面的工具演示落回网站结果。",
+        "en": "Return to finished work so the preceding tool demos land on visible website outcomes."
+      },
+      "visual": {
+        "zh": "舞蹈站点从编辑画布变成近乎铺满画面的成品，随后异色网页层叠覆盖；其中一层出现 “Brand Guidelines”。",
+        "en": "The dance site grows from an editor canvas into a near full-frame result. Different-colored web views then stack over it, one showing 'Brand Guidelines.'"
+      },
+      "camera": "先上移让网站入画，约 62.72 秒推近至舞蹈站点铺满；后段由网页层自身移动。",
+      "transition": "层叠网页在末尾缩退、变暗，68.80 秒切到黑底行动字卡。",
+      "copy": {
+        "zh": "主页；动起来；今天；品牌指南",
+        "en": "Home; Move; Today; Brand Guidelines"
+      },
+      "uses": [
+        "motion-transition-zoom-through"
+      ]
+    },
+    {
+      "id": "publish-and-mark",
+      "start": 68.8,
+      "duration": 6.56,
+      "purpose": {
+        "zh": "用一个发布动作收口，再让品牌符号单独结束。",
+        "en": "Close on one action, publish, then let the brand mark finish on its own."
+      },
+      "visual": {
+        "zh": "黑底白字依次出现 “Push publish” 和 “with Figma Sites”。约 71.76 秒字卡退场，接居中的彩色 Figma 图标；最后约 1.4 秒只保留图标。",
+        "en": "White text on black introduces 'Push publish' and then 'with Figma Sites.' The card starts to exit around 71.76 seconds, giving way to a centered multicolor Figma mark that stays on its own for roughly the last 1.4 seconds."
+      },
+      "camera": "固定取景；两行字分次上移，随后由居中的图标动画接棒。",
+      "transition": "行动字卡后换成图标，图标落定并保持到片尾。",
+      "copy": {
+        "zh": "用 Figma Sites，按下发布。",
+        "en": "Push publish\nwith Figma Sites"
+      },
+      "uses": [
+        "motion-headline-settle"
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "name": {
+        "zh": "从网页拉远，露出编辑器",
+        "en": "Pull back from the site to reveal the editor"
+      },
+      "at": 1.6,
+      "uses": "motion-camera-pull-back-reveal"
+    },
+    {
+      "name": {
+        "zh": "两行标题分次上移落定",
+        "en": "Two headline lines rise and settle in sequence"
+      },
+      "at": 5.2,
+      "uses": "motion-headline-settle"
+    },
+    {
+      "name": {
+        "zh": "压暗周边，突出断点菜单",
+        "en": "Dim the surroundings to isolate a breakpoint menu"
+      },
+      "at": 7.44,
+      "uses": "shot-ui-focus-pull"
+    },
+    {
+      "name": {
+        "zh": "同题并排，用换行说明响应式",
+        "en": "Line up the same headline to show responsive wrapping"
+      },
+      "at": 10.64
+    },
+    {
+      "name": {
+        "zh": "打开区块面板，再回到改写后的页面",
+        "en": "Show the Blocks panel, then return to the customized site"
+      },
+      "at": 17.04
+    },
+    {
+      "name": {
+        "zh": "把效果样片和参数卡配对横排",
+        "en": "Pair each effect preview with its settings card"
+      },
+      "at": 25
+    },
+    {
+      "name": {
+        "zh": "固定预览栏，让网页内容滚动",
+        "en": "Anchor the preview toolbar while the page scrolls"
+      },
+      "at": 30
+    },
+    {
+      "name": {
+        "zh": "单条提示词到代码，再回同一个网站",
+        "en": "One prompt to code, then back to the same site"
+      },
+      "at": 37.76
+    },
+    {
+      "name": {
+        "zh": "网站退场，把生成代码的入口单拎出来",
+        "en": "Clear the page to isolate the code-generation entry point"
+      },
+      "at": 52.12
+    },
+    {
+      "name": {
+        "zh": "用具名光标和短反馈说明协作",
+        "en": "Use named cursors and a short reply to show collaboration"
+      },
+      "at": 54.64
+    },
+    {
+      "name": {
+        "zh": "把画布中的网站推到满屏",
+        "en": "Push the site from the canvas to fill the frame"
+      },
+      "at": 62.72,
+      "uses": "motion-transition-zoom-through"
+    },
+    {
+      "name": {
+        "zh": "行动字卡分行落定，再用标志收尾",
+        "en": "Settle the action line by line, then finish on the mark"
+      },
+      "at": 68.8,
+      "uses": "motion-headline-settle"
+    }
+  ],
+  "rhythm": null,
+  "lessons": {
+    "zh": [
+      "给成品约 1.6 秒独占注意力，再拉远露编辑器；观众先知道要做成什么。",
+      "把桥接字卡压到 6 个英文词、约 1.36 秒；让两行依次落定，不插一屏功能清单。",
+      "一次展示 3 种宽度（1280、800、375），保持同一句标题，让换行承担响应式说明。",
+      "用 1 条提示词、1 个时钟，约 10 秒走完输入、生成和回到网页；复杂能力也只证明一个结果。",
+      "片尾约 6.6 秒只处理一次发布动作和标志，其中约 1.4 秒留给稳定的品牌符号。"
+    ],
+    "en": [
+      "Give the finished site about 1.6 seconds of undivided attention before pulling back to reveal the editor, so the viewer understands the goal first.",
+      "Keep the bridge to six English words and about 1.36 seconds; settle the two lines in sequence instead of inserting a feature list.",
+      "Show three widths at once (1280, 800, 375) and keep the headline constant so the reflow does the explaining.",
+      "Use one prompt and one clock; take roughly ten seconds to go from input to generation to the website, proving a single outcome.",
+      "Keep the final 6.6 seconds to one publish action and a mark, with about 1.4 seconds on the settled mark."
+    ]
+  },
+  "fit": {
+    "zh": [
+      "有可展示成品的设计器、编辑器或搭建工具发布片",
+      "能用同一份素材串起操作和结果的功能介绍"
+    ],
+    "en": [
+      "Launch films for visual editors, design tools, or builders with demonstrable finished work",
+      "Feature films that can follow the same artifact from action to outcome"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "必须逐步讲清按钮和参数的教程",
+      "主要用于竖屏观看、无法重新排版三列界面的内容"
+    ],
+    "en": [
+      "Tutorials that need to explain each control and parameter step by step",
+      "Portrait-first videos where the three-up UI cannot be recomposed"
+    ]
+  },
+  "tags": [
+    "launch-film",
+    "website-builder",
+    "result-first",
+    "responsive-layout",
+    "ui-demo",
+    "code-generation"
+  ],
+  "accuracy": "frame-sampled",
+  "license": "CC-BY-4.0"
+}

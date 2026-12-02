@@ -1,0 +1,388 @@
+{
+  "$schema": "../../breakdown.schema.json",
+  "id": "breakdown-kimi-code-3d-web-2026",
+  "layer": "breakdown",
+  "status": "published",
+  "title": {
+    "zh": "如何用 Kimi Code 做个 3D 网页？",
+    "en": "How Do You Build a 3D Website with Kimi Code?"
+  },
+  "summary": {
+    "zh": "先用同一个陶艺网页的前后对比让观众看懂升级，再沿着一句想法、第一版、视觉参考和滚动演示，把结果拆成可跟做的步骤。",
+    "en": "An early before-and-after for the same ceramics site makes the upgrade legible; a one-line idea, a first build, a visual reference, and a scroll demo then show how to get there."
+  },
+  "source": {
+    "brand": "Kimi",
+    "title": "如何用 Kimi Code 做个 3D 网页？",
+    "url": "https://www.bilibili.com/video/BV1aEW96AEEk",
+    "platform": "bilibili",
+    "published": "2026-11-12",
+    "duration": 205.705,
+    "aspect": "16:9",
+    "views": "37,948（2026-12-02，B 站播放页接口快照）"
+  },
+  "structure": "tutorial",
+  "purposes": [
+    "tutorial",
+    "feature"
+  ],
+  "platforms": [
+    "bilibili",
+    "website"
+  ],
+  "beats": [
+    {
+      "id": "cold-open",
+      "start": 0,
+      "duration": 7.33,
+      "purpose": {
+        "zh": "交代工具与教程主题。",
+        "en": "Name the tool and set up the tutorial."
+      },
+      "visual": {
+        "zh": "暖色实拍出镜画面与标题叠排，约 3.27 秒切到带 Kimi Code 和 Quick Guide 字样的构图。",
+        "en": "A title is layered over warm live-action footage; at about 3.27 seconds the framing changes to a composition with Kimi Code and Quick Guide."
+      },
+      "camera": "固定机位为主，切换构图；无连续推镜。 / Mostly locked-off shots with a change of framing, not a continuous push-in.",
+      "transition": "切到浅色底的网页与讲解者并排画面。 / Cut to a light layout with the website beside the presenter.",
+      "copy": {
+        "zh": "Kimi Code 快速指南",
+        "en": "Kimi Code\nQuick Guide"
+      }
+    },
+    {
+      "id": "show-the-upgrade",
+      "start": 7.33,
+      "duration": 13.64,
+      "purpose": {
+        "zh": "先看前后差别，再交代两条升级路径。",
+        "en": "Show the difference before naming the two ways to make the upgrade."
+      },
+      "visual": {
+        "zh": "左侧陶艺网页随演示换内容，右侧保留讲解者；约 13 秒出现「从这样变成这样」，随后用浅底双行字卡概括路径。",
+        "en": "The ceramics site changes on the left while the presenter stays on the right. A before-and-after subtitle appears around 13 seconds, then a two-line card summarizes the method."
+      },
+      "camera": "讲解窗基本固定；动感来自网页滚动与版面换位。 / The presenter window stays mostly fixed; motion comes from page scrolling and layout changes.",
+      "transition": "约 20.97 秒开始快速换画，进入更多示例。 / A rapid change of imagery at about 20.97 seconds leads into more examples.",
+      "copy": {
+        "zh": "从这样变成这样\n用 AI 升级 Prompt\n增加 3D 元素",
+        "en": "From this to this\nUse AI to upgrade the prompt\nAdd 3D elements"
+      }
+    },
+    {
+      "id": "show-range",
+      "start": 20.97,
+      "duration": 19.33,
+      "purpose": {
+        "zh": "用不同样例说明 3D 能力不只适用于一个网页。",
+        "en": "Show that the 3D capability extends beyond the one website."
+      },
+      "visual": {
+        "zh": "短样例连续换画，后半可辨认赛车 HUD、立体建模和第一人称游戏演示。",
+        "en": "Short examples follow one another; the latter half includes a racing HUD, 3D modeling, and a first-person game demo."
+      },
+      "camera": "示例内视角快速变化，和剪辑切换叠加。 / Fast viewpoint changes within the demos combine with edits between them.",
+      "transition": "40.30 秒硬切回暖色出镜镜头。 / Hard cut back to the warm presenter shot at 40.30 seconds.",
+      "copy": {
+        "zh": "实现更多创意和想法\n赛车名次（界面字样译文）",
+        "en": "Bring more creative ideas to life\nRACE POSITION (on-screen UI)"
+      }
+    },
+    {
+      "id": "scope-the-project",
+      "start": 40.3,
+      "duration": 15.47,
+      "purpose": {
+        "zh": "把演示收束到一间陶艺工作室，并交代哪些人能借用这套做法。",
+        "en": "Narrow the demo to one ceramics studio and identify who can reuse the approach."
+      },
+      "visual": {
+        "zh": "讲解者介绍陶艺网站案例。约 48 秒换成浅色底，左边保留讲解窗口，右边列出产品官网和个人网站两种用途。",
+        "en": "The presenter introduces the ceramics example. Around 48 seconds a light layout keeps the presenter on the left and lists product and personal websites on the right."
+      },
+      "camera": "全幅讲解转为左侧窗口，右侧留给字卡。 / The full-frame presenter gives way to a left-side window, freeing the right side for text.",
+      "transition": "清掉人像与列表，同色系章节卡入场。 / The portrait and list clear for a chapter card in the same light palette.",
+      "copy": {
+        "zh": "为自己的产品制作官网\n打造有新意的个人网站",
+        "en": "Build an official site for your product\nCreate a distinctive personal website"
+      }
+    },
+    {
+      "id": "install-kimi-code",
+      "start": 55.77,
+      "duration": 22.2,
+      "purpose": {
+        "zh": "交代跟做所需的产品入口。",
+        "en": "Show viewers where to get the tool before following along."
+      },
+      "visual": {
+        "zh": "浅底「01 / 第一部分」卡后回到出镜讲解，再展示 Kimi Code 的产品界面和官网入口。",
+        "en": "The light Part 1 card gives way to the presenter, then to the Kimi Code interface and the website entry point."
+      },
+      "camera": "讲解为固定镜头，应用或网页作为窗口展示。 / A fixed presenter shot alternates with framed application and browser views.",
+      "transition": "切到第二张同款章节卡。 / Cut to the second chapter card in the same design.",
+      "copy": {
+        "zh": "01 / 第一部分\n安装 Kimi Code",
+        "en": "01 / Part One\nInstall Kimi Code"
+      }
+    },
+    {
+      "id": "build-the-prompt",
+      "start": 77.97,
+      "duration": 36.96,
+      "purpose": {
+        "zh": "把一句模糊需求变成可用于生成网页的提示词。",
+        "en": "Turn a rough one-line request into a usable website-generation prompt."
+      },
+      "visual": {
+        "zh": "章节卡接出镜讲解，再切到输入框。一句陶瓷网站想法打完并停留，随后补上有关 3D、风格与交互的要求，最后展示扩写的回复。",
+        "en": "A chapter card leads to the presenter and then the input field. The one-line ceramics idea holds on screen before requirements for 3D, style, and interaction are added and the expanded response appears."
+      },
+      "camera": "切到大尺寸工作区；约 96.80 秒周围压暗，输入框缩小并下移，字仍清楚。追加要求时恢复到更大的亮底构图。 / Cut to a large workspace. At about 96.80 seconds its surroundings dim while the readable input box scales down and moves lower. The brighter, larger view returns for the added requirements.",
+      "transition": "硬切进浅底的应用窗口，进入执行阶段。 / Hard cut to the application window on a light background for the build step.",
+      "copy": {
+        "zh": "02 / 第二部分\n从简单的想法开始\n帮我做一个有艺术感的 3D 陶瓷网站，展示陶器从泥土到成品的制作过程。",
+        "en": "02 / Part Two\nStart with a simple idea\nHelp me make an artistic 3D ceramics website that shows how pottery goes from clay to finished piece."
+      },
+      "uses": [
+        "shot-ui-focus-pull"
+      ]
+    },
+    {
+      "id": "show-first-build",
+      "start": 114.93,
+      "duration": 22,
+      "purpose": {
+        "zh": "让观众看到提示词生成了什么，而不只看到提交动作。",
+        "en": "Show what the prompt produced, not just the act of submitting it."
+      },
+      "visual": {
+        "zh": "应用窗口里的长提示词之后出现第一版网页；预览在「大地之泥」「轮上成型」等内容间推进，页面中的 3D 造型也变了。",
+        "en": "The long prompt in the application is followed by a first browser build. The preview moves between sections including Raw Earth and Wheel Throwing as the 3D form changes."
+      },
+      "camera": "从应用窗口换到浏览器预览；外层构图较稳，变化发生在网页里面。 / The app gives way to a browser preview; the outer framing is fairly stable while the site itself changes.",
+      "transition": "回到浅底，进入「提供视觉参考」章节卡。 / Return to the light background for the visual-reference chapter card.",
+      "copy": {
+        "zh": "大地之泥\n轮上成型",
+        "en": "Raw Earth\nWheel Throwing"
+      }
+    },
+    {
+      "id": "add-visual-reference",
+      "start": 136.93,
+      "duration": 28.74,
+      "purpose": {
+        "zh": "演示怎样用视觉参考和具体反馈推动第二轮迭代。",
+        "en": "Show how a visual reference and specific feedback drive a second iteration."
+      },
+      "visual": {
+        "zh": "章节卡后出镜讲解，插入含 KILN 字样的参考画面，然后切回 Kimi Code；后续指令把滚动设为六阶段主时间线，并要求器物与灯光等随同一进度变化。",
+        "en": "The chapter card leads to the presenter, a reference image labeled KILN, and then Kimi Code. The next prompt requests a six-stage scroll timeline with the object and lighting changing on the same progress variable."
+      },
+      "camera": "讲解、参考画面、工作区靠切换画面衔接；后段让应用与讲解窗口同屏。 / Cuts connect the presenter, reference, and workspace; the app and presenter later share the frame.",
+      "transition": "切到迭代后的浏览器预览。 / Cut to the iterated site in the browser.",
+      "copy": {
+        "zh": "03 / 第三部分\n提供视觉参考\n窑（参考画面字样译文）",
+        "en": "03 / Part Three\nProvide a visual reference\nKILN (on-screen reference)"
+      }
+    },
+    {
+      "id": "show-scroll-proof",
+      "start": 165.67,
+      "duration": 14.93,
+      "purpose": {
+        "zh": "用真实滚动验证迭代后的交互和视觉变化。",
+        "en": "Use actual scrolling to demonstrate the iterated interaction and visual changes."
+      },
+      "visual": {
+        "zh": "「泥与火」网页预览从浅底开场推进到暗色工序，再回到浅色；陶器造型、页内背景和测温读数随演示发生变化。",
+        "en": "The browser preview of the ceramics site goes from a light opening through darker process stages and back to light. The vessel, background, and temperature reading change during the demo."
+      },
+      "camera": "浏览器外框相对稳定，像镜头在动的部分主要来自网页内部滚动和视角变化。 / The browser frame stays relatively stable; most apparent camera motion comes from scrolling and view changes within the site.",
+      "transition": "切出网页，回到第四张浅底章节卡。 / Cut away from the site to the fourth light chapter card.",
+      "copy": {
+        "zh": "泥与火\n成形的艺术（英文题字译文）\n一只陶器的六道工序",
+        "en": "Clay and Fire\nTHE ART OF BECOMING (on-screen title)\nSix steps in making a piece of pottery"
+      }
+    },
+    {
+      "id": "extend-with-modeling",
+      "start": 180.6,
+      "duration": 14.97,
+      "purpose": {
+        "zh": "把第三方建模工具作为可选的进阶路线。",
+        "en": "Offer a third-party modeling tool as an optional next step."
+      },
+      "visual": {
+        "zh": "第四张问题式章节卡后回到讲解者，字幕提到 Blender MCP；浅底示例把 3D 器物与工作画面分窗呈现。",
+        "en": "The fourth, question-form chapter card returns to the presenter. A subtitle mentions Blender MCP, and a light layout shows 3D objects beside work views."
+      },
+      "camera": "固定出镜接分窗演示；变化集中在示例窗口内。 / The fixed presenter shot leads to a multi-window demo, with changes concentrated inside those windows.",
+      "transition": "硬切回讲解者全幅画面。 / Hard cut back to the full-frame presenter.",
+      "copy": {
+        "zh": "04 / 第四部分\n还能更美一点吗？\nBlender MCP",
+        "en": "04 / Part Four\nCan it look even better?\nBlender MCP"
+      }
+    },
+    {
+      "id": "close",
+      "start": 195.57,
+      "duration": 10.135,
+      "purpose": {
+        "zh": "用讲解者收束，再留一个品牌落点。",
+        "en": "Let the presenter wrap up, then end on the brand."
+      },
+      "visual": {
+        "zh": "先回暖色出镜画面，203.60 秒换浅底品牌尾卡，中央字标变化后停在 Kimi。",
+        "en": "The warm presenter shot returns. At 203.60 seconds it cuts to a light end card whose centered mark changes and settles on Kimi."
+      },
+      "camera": "出镜镜头基本固定；尾卡只动中央字标，不移动镜头。 / The presenter shot stays mostly fixed; only the mark moves on the end card.",
+      "transition": "尾卡停留后结束，无下一段。 / The video ends on the held card, with no following shot.",
+      "copy": {
+        "zh": "Kimi（尾卡品牌名）",
+        "en": "Kimi"
+      }
+    }
+  ],
+  "techniques": [
+    {
+      "name": {
+        "zh": "把片名叠在实拍上",
+        "en": "Layer the title over live action"
+      },
+      "at": 3.27
+    },
+    {
+      "name": {
+        "zh": "讲解者和结果并排",
+        "en": "Put the presenter beside the result"
+      },
+      "at": 7.33
+    },
+    {
+      "name": {
+        "zh": "两行字卡交代做法",
+        "en": "Summarize the method in two lines"
+      },
+      "at": 16
+    },
+    {
+      "name": {
+        "zh": "短样例快速连切",
+        "en": "Quick-cut a run of small demos"
+      },
+      "at": 31.73
+    },
+    {
+      "name": {
+        "zh": "讲解缩成一窗，给文字让位",
+        "en": "Give the text room beside a smaller presenter window"
+      },
+      "at": 48
+    },
+    {
+      "name": {
+        "zh": "用同款编号卡分章",
+        "en": "Reuse numbered cards for chapter breaks"
+      },
+      "at": 55.77
+    },
+    {
+      "name": {
+        "zh": "大字展示一句输入，再补条件",
+        "en": "Show the one-line input large, then add constraints"
+      },
+      "at": 89.5
+    },
+    {
+      "name": {
+        "zh": "压暗周围，只保留输入框醒目",
+        "en": "Dim the surroundings to isolate the input box"
+      },
+      "at": 96.8,
+      "uses": "shot-ui-focus-pull"
+    },
+    {
+      "name": {
+        "zh": "亮出可浏览的第一版",
+        "en": "Reveal a browsable first draft"
+      },
+      "at": 122.5
+    },
+    {
+      "name": {
+        "zh": "先给参考，再切回修改界面",
+        "en": "Show the reference before returning to the edit"
+      },
+      "at": 152.4
+    },
+    {
+      "name": {
+        "zh": "用滚动串起造型、色调和读数",
+        "en": "Use scroll to connect form, color, and readouts"
+      },
+      "at": 165.67
+    },
+    {
+      "name": {
+        "zh": "同屏展示建模和产物",
+        "en": "Put the modeling work and its output on one screen"
+      },
+      "at": 187.07
+    },
+    {
+      "name": {
+        "zh": "切到干净底板，让品牌字标落定",
+        "en": "Cut to a clean background and settle the brand mark"
+      },
+      "at": 203.6
+    }
+  ],
+  "rhythm": null,
+  "lessons": {
+    "zh": [
+      "不到 8 秒就把陶艺网页摆到讲解者旁边；到约 16 秒，再用 2 行字概括升级方法。先让观众看到差别，再给做法。",
+      "4 张编号章节卡各留约 1.8–2.6 秒，只交代当前一步；讲解和操作放回下一镜。",
+      "约 89.50 秒先给一句需求，约 96.80 秒压暗周边，约 103 秒才补充条件。让观众一次读一层信息。",
+      "约 15 秒的滚动展示（165.67–180.60 秒）同时露出造型、背景和温度读数的变化，让迭代结果可以直接对着画面看。",
+      "品牌尾卡约 2.1 秒，含字标变化；别把整段算成静止 CTA。短片版可以另留可读的单一行动语。"
+    ],
+    "en": [
+      "Put the ceramics site next to the presenter in under 8 seconds, then summarize the upgrade in two lines around second 16. Show the difference before giving the method.",
+      "The four numbered chapter cards take about 1.8–2.6 seconds each and name only the current step; explanation and actions wait for the next shot.",
+      "Show a one-line request around 89.50 seconds, dim its surroundings at 96.80, and wait until around 103 to add constraints. Give viewers one layer of information at a time.",
+      "The roughly 15-second scroll demo at 165.67–180.60 shows changes in form, background, and temperature readout together, making the revision easy to inspect.",
+      "The brand end card lasts about 2.1 seconds including the mark change; this is not a 2.1-second static CTA. A short adaptation can reserve a separate, readable call to action."
+    ]
+  },
+  "fit": {
+    "zh": [
+      "有明确前后差别、可跟做步骤的工具演示。",
+      "能通过录屏验证关键交互的创作工具或 3D 网站。"
+    ],
+    "en": [
+      "Tool demos with an evident before-and-after and steps viewers can follow.",
+      "Creative tools or 3D sites whose key interaction can be verified in a screen recording."
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "只有 15–30 秒且必须保留明确 CTA 的投放片，不宜照抄安装和完整迭代。",
+      "结果差异难以直接看见，或需要解释性能指标的产品，不宜只靠样例蒙太奇。"
+    ],
+    "en": [
+      "A 15–30 second ad that needs a clear CTA should not copy the setup and full iteration sequence.",
+      "Products whose difference is difficult to see or whose value depends on performance metrics should not rely on example montages alone."
+    ]
+  },
+  "tags": [
+    "kimi-code",
+    "3d-web",
+    "ceramics",
+    "before-after",
+    "screen-recording",
+    "scroll-demo"
+  ],
+  "accuracy": "frame-sampled",
+  "license": "CC-BY-4.0"
+}

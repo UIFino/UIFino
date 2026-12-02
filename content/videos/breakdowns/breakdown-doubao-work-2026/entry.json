@@ -1,0 +1,260 @@
+{
+  "$schema": "../../breakdown.schema.json",
+  "id": "breakdown-doubao-work-2026",
+  "layer": "breakdown",
+  "status": "published",
+  "title": {
+    "zh": "AI 新时代，我们用豆包工作｜宣传片拆解",
+    "en": "In the New AI Era, We Work with Doubao | Promo Breakdown"
+  },
+  "summary": {
+    "zh": "用品牌亮相和收尾夹住四个工作场景，每段给观众一个任务或成果，把约 15 秒用来讲工作价值，而不是演示操作步骤。",
+    "en": "Two brand beats frame four work scenes, each with a task or deliverable, so the roughly 15-second spot sells the value of the work rather than walking through the controls."
+  },
+  "source": {
+    "brand": "豆包",
+    "title": "AI 新时代，我们用豆包工作",
+    "url": "https://www.bilibili.com/video/BV1ymyDzEEyZ",
+    "platform": "bilibili",
+    "published": "2026-11-23",
+    "duration": 15.018,
+    "aspect": "16:9",
+    "views": "458,866（2026-12-02）"
+  },
+  "structure": "montage",
+  "purposes": [
+    "brand",
+    "social-ad"
+  ],
+  "platforms": [
+    "bilibili"
+  ],
+  "beats": [
+    {
+      "id": "brand-open",
+      "start": 0,
+      "duration": 2.375,
+      "purpose": {
+        "zh": "第一屏就说出品牌和工作主题。",
+        "en": "Name the brand and the work theme on the first screen."
+      },
+      "visual": {
+        "zh": "浅色背景，居中排大字和人物头像；放大时头像更突出。",
+        "en": "Large centered type and a portrait sit on a light background; the portrait becomes more prominent as the composition enlarges."
+      },
+      "camera": "先短暂停住；约 0.83 秒起快速放大，末端横向加速左移。 / Brief hold, then a fast enlargement from about 0.83 s and an accelerating move to the left near the end.",
+      "transition": "约 2.125 秒开始明显向左甩出，2.375 秒硬切到偏暖的工作场景。 / A clear leftward whip from about 2.125 s leads into a hard cut to a warmer work scene at 2.375 s.",
+      "copy": {
+        "zh": "AI 新时代，我们用\n豆包工作",
+        "en": "In the new AI era, we\nwork with Doubao"
+      },
+      "uses": [
+        "motion-whip-pan"
+      ]
+    },
+    {
+      "id": "document-result",
+      "start": 2.375,
+      "duration": 2.625,
+      "purpose": {
+        "zh": "先给出一项容易理解的工作结果：文档写好了。",
+        "en": "Start with an immediately recognizable outcome: the document is written."
+      },
+      "visual": {
+        "zh": "偏暖的工作场景里有人物，大字叠在画面上；可辨出的关键词是「文档」和「写好了」。",
+        "en": "A person appears in a warm-toned work scene under large overlaid type. The legible phrases are “document” and “written.”"
+      },
+      "camera": "入场后继续横向移动，画面内容多向左掠过，缩放不明显。 / Lateral movement continues after the cut; most scene detail travels left with little overall scaling.",
+      "transition": "末尾画面短暂变糊，5.000 秒硬切到冷色的汇报场景。 / The image briefly blurs before a hard cut to a cooler presentation scene at 5.000 s.",
+      "copy": {
+        "zh": "文档\n写好了",
+        "en": "Document\nWritten"
+      },
+      "uses": []
+    },
+    {
+      "id": "presentation-result",
+      "start": 5,
+      "duration": 1.958,
+      "purpose": {
+        "zh": "用一页有具体主题的汇报页交代第二种成果。",
+        "en": "Make the second deliverable concrete with a presentation slide on a specific subject."
+      },
+      "visual": {
+        "zh": "偏冷暗的场景中有人物，画面偏左中部可见汇报页题名与小一号的副题。",
+        "en": "People appear in a cool, dark scene, with a presentation heading and a smaller subtitle left of center."
+      },
+      "camera": "画面缓慢推近并略向右移，题名从偏左往画面中间靠。 / A gentle push-in shifts the composition slightly right, bringing the heading closer to center.",
+      "transition": "6.958 秒硬切到下一处更亮的双人画面。 / Hard cut at 6.958 s to a brighter two-person shot.",
+      "copy": {
+        "zh": "生物制药试产进展汇报\n工艺优化与规模化验证",
+        "en": "Biopharmaceutical Pilot Production Progress Report\nProcess Optimization and Scale-Up Validation"
+      },
+      "uses": []
+    },
+    {
+      "id": "order-result",
+      "start": 6.958,
+      "duration": 2.917,
+      "purpose": {
+        "zh": "把应用范围从文档和汇报扩展到订单安排。",
+        "en": "Extend the use cases beyond documents and presentations to order scheduling."
+      },
+      "visual": {
+        "zh": "亮一些的画面里有两个人物，叠有「今日订单」及「排好了」。",
+        "en": "Two people appear in a brighter shot with the overlaid phrases “today’s orders” and “scheduled.”"
+      },
+      "camera": "向右横移并略推近，人物与文字在画面中的位置持续变化。 / The view tracks right and pushes in slightly, continually shifting the people and type within the frame.",
+      "transition": "约 9.792–9.917 秒，画面变化从右往左扫过；以 9.875 秒开始可辨出下一段标题为分段点。 / From about 9.792 to 9.917 s, the visible change sweeps from right to left. The next heading starts to become legible at the 9.875 s beat boundary.",
+      "copy": {
+        "zh": "今日订单\n排好了",
+        "en": "Today’s orders\nScheduled"
+      },
+      "uses": []
+    },
+    {
+      "id": "marketing-result",
+      "start": 9.875,
+      "duration": 1.792,
+      "purpose": {
+        "zh": "把场景切到营销视频，用又一种产出结束成果串烧。",
+        "en": "End the montage with a different kind of output: a marketing video."
+      },
+      "visual": {
+        "zh": "偏暗画面中人物往左侧移动，右边出现大字「营销视频」，下方有一行状态字。",
+        "en": "Figures move toward the left of a darker shot while large type on the right reads “marketing video,” with a status line below."
+      },
+      "camera": "画面略拉远，右侧大字随画面运动，后几帧贴近右边缘。 / The view pulls back slightly; the large type travels with the image and nears the right edge in the final frames.",
+      "transition": "11.667 秒硬切，暗色场景一下回到浅色品牌画面。 / A hard cut at 11.667 s jumps from the darker scene back to the light brand composition.",
+      "copy": {
+        "zh": "营销视频\n定了",
+        "en": "Marketing video\nDecided"
+      },
+      "uses": []
+    },
+    {
+      "id": "brand-close",
+      "start": 11.667,
+      "duration": 3.351,
+      "purpose": {
+        "zh": "重复开场口号，让观众带走品牌名。",
+        "en": "Repeat the opening line so the audience leaves with the brand name."
+      },
+      "visual": {
+        "zh": "浅色背景和居中头像回归；头像由小变大，再收回到上方，下面落定品牌文案。",
+        "en": "The light background and centered portrait return. The portrait grows, then shrinks into the top position as the brand line settles below it."
+      },
+      "camera": "先放大头像，约 13.3 秒反向收小；约 14.2 秒后画面近似静止。 / The portrait first enlarges, reverses into a scale-down around 13.3 s, and the composition is nearly still from about 14.2 s.",
+      "transition": "在品牌卡上结束，不再切镜头。 / End on the brand card without a further cut.",
+      "copy": {
+        "zh": "AI 新时代，我们用\n豆包工作",
+        "en": "In the new AI era, we\nwork with Doubao"
+      },
+      "uses": []
+    }
+  ],
+  "techniques": [
+    {
+      "name": {
+        "zh": "开场大字与头像快速放大",
+        "en": "Quick enlargement of the opening type and portrait"
+      },
+      "at": 0.833
+    },
+    {
+      "name": {
+        "zh": "横向加速甩出后硬切",
+        "en": "Accelerating sideways whip into a hard cut"
+      },
+      "at": 2.125,
+      "uses": "motion-whip-pan"
+    },
+    {
+      "name": {
+        "zh": "拿大字标出任务和完成状态",
+        "en": "Large overlaid type names the task and its outcome"
+      },
+      "at": 2.583
+    },
+    {
+      "name": {
+        "zh": "用具体汇报标题给成果落地",
+        "en": "A specific presentation heading makes the deliverable concrete"
+      },
+      "at": 5
+    },
+    {
+      "name": {
+        "zh": "边横移边推近双人场景",
+        "en": "Sideways tracking and a push-in on a two-person scene"
+      },
+      "at": 6.958
+    },
+    {
+      "name": {
+        "zh": "画面从右往左扫到下一场景",
+        "en": "A right-to-left sweep into the next scene"
+      },
+      "at": 9.792
+    },
+    {
+      "name": {
+        "zh": "从暗场硬切回浅色品牌底",
+        "en": "A hard cut from the dark scene back to the light brand background"
+      },
+      "at": 11.667
+    },
+    {
+      "name": {
+        "zh": "头像收小，口号落定",
+        "en": "The portrait scales down and the brand line settles"
+      },
+      "at": 13.5
+    }
+  ],
+  "rhythm": null,
+  "lessons": {
+    "zh": [
+      "第一帧就交代品牌与主题；2.375 秒切到第一个用途，不把亮相做成独立长片头。",
+      "中间四个成果共 9.292 秒，每个约 1.8–2.9 秒。每场只安排一个观众能复述的任务或产出。",
+      "把「是什么」和「做完了」分开写：订单段可辨的「今日订单／排好了」是 4 字加 3 字。需要更具体时，用真实产出标题替代泛泛的功能名。",
+      "甩出可以只占约四分之一秒：2.125 秒开始明显加速，2.375 秒已经到新场景；不要把每次切场都做成同一个效果。",
+      "3.351 秒收尾里同时有头像动画和品牌停留；约 14.2 秒后近似静止，实际留给稳定口号的时间约 0.8 秒。"
+    ],
+    "en": [
+      "Put the brand and theme in the first frame and cut to the first use case at 2.375 s instead of giving the intro its own long sequence.",
+      "The four deliverables take 9.292 s in total, or roughly 1.8–2.9 s each. Give each scene one task or result the viewer can repeat.",
+      "Separate what the task is from whether it is done: the order beat uses four Chinese characters for “today’s orders” and three for “scheduled.” Substitute a real output title when more specificity is needed.",
+      "A whip can take just a quarter of a second: noticeable acceleration starts at 2.125 s and the new scene arrives at 2.375 s. Do not reuse the same effect for every cut.",
+      "The 3.351-second close contains both portrait motion and a brand hold. It is nearly still only after about 14.2 s, leaving roughly 0.8 s with the line settled."
+    ]
+  },
+  "fit": {
+    "zh": [
+      "约 15 秒的品牌短片；有数个容易用一句话说清的产品用途。",
+      "办公或创作工具的场景广告：观众只需先记住它能交付什么。"
+    ],
+    "en": [
+      "A roughly 15-second brand spot for a product with several one-line use cases.",
+      "A scenario-led ad for a workplace or creative tool where viewers first need to remember the deliverables."
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要看清按钮、点击顺序、处理前后或可核验数据的教程和功能验证。",
+      "必须让观众完整阅读网址、条款或具体行动指令的投放。"
+    ],
+    "en": [
+      "Tutorials or feature proofs that need legible controls, click sequences, before-and-after views, or verifiable data.",
+      "Placements that require viewers to read a full URL, terms, or a specific call to action."
+    ]
+  },
+  "tags": [
+    "ai",
+    "workplace",
+    "brand-spot",
+    "use-case-montage"
+  ],
+  "accuracy": "frame-sampled",
+  "license": "CC-BY-4.0"
+}

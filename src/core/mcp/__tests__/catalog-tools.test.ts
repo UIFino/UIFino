@@ -108,9 +108,11 @@ describe("asset shelf", () => {
       }
 
       if (card.registryName === undefined) {
-        // videos are references with a ZIP, not shadcn items
+        // videos are references, not shadcn items: a ZIP, or for breakdowns a link to the original
         expect(card.kind, card.ref).toBe("video");
-        expect(delivery?.install.zipUrl, card.ref).toBeTruthy();
+        if (card.facets.layer !== "breakdown") {
+          expect(delivery?.install.zipUrl, card.ref).toBeTruthy();
+        }
         continue;
       }
       const registryItem = card.registryName.startsWith("blocks/")

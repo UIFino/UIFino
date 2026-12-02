@@ -1,0 +1,43 @@
+{
+  "id": "motion-text-focus-pull",
+  "publishedAt": "2026-12-02T14:22:34.598Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 84096,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 3.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 35564,
+    "at": 1.6
+  },
+  "beats": [
+    {
+      "id": "focus",
+      "file": "beats/focus.jpg",
+      "bytes": 24639,
+      "at": 0.7
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 35562,
+      "at": 2.175
+    },
+    {
+      "id": "exit",
+      "file": "beats/exit.jpg",
+      "bytes": 27537,
+      "at": 3.15
+    },
+    {
+      "id": "clear",
+      "file": "beats/clear.jpg",
+      "bytes": 12463,
+      "at": 3.425
+    }
+  ]
+}

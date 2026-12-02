@@ -69,6 +69,8 @@ export interface SeoAssetEntry {
   /** Raw Markdown twin path (served under `/md/`), when the asset has one. */
   readonly markdownPath?: string;
   readonly keywords?: readonly string[];
+  /** Structured-data type for this asset when it differs from the channel's detail type. */
+  readonly schemaType?: SeoSchemaType;
 }
 
 export interface SeoComponentCategoryEntry extends SeoAssetEntry {

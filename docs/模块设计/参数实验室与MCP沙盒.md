@@ -5,7 +5,7 @@
 - **所属里程碑**：[M7](../roadmap.md#里程碑总览)
 - **前端设计规范**：[前端设计](../前端设计.md)
 - **当前状态**：已完成
-- **最近更新时间**：2026-11-28
+- **最近更新时间**：2026-12-02
 
 ## 1. 职责与边界
 - **负责**：
@@ -30,6 +30,7 @@
 - 在 `/api/mcp` 提供真实可被编辑器直接连接的 MCP Streamable HTTP 端点。
 
 ## 7. 改动历史
+- 2026-12-02：「接入到AI」云端地址由解析不到的 `https://mcp.uifino.dev/mcp` 改为 `https://uifino.com/api/mcp`（取自 `core/site`），`/api/mcp` 返回的 shadcn 安装命令同步改为 `uifino.com`；工具总览与 `/tools/[studio]` 白名单改读 `registry/tools/studios.ts`；两个频道页及五个工作室接入独立标题描述与结构化数据（见 [搜索与AI曝光](./搜索与AI曝光.md)）。
 - 2026-11-28：落地第 5 工作室「交互动效（`/tools/motion`）」并全面升级背景遮罩、三档阴影与圆角卡尺、OKLCH 色阶与组件体检、Utopia 流体字阶；落地「接入到 AI」四环体系（真实 `/api/mcp` JSON-RPC 端点、`/r/registry.json` 与 `/r/[name]` 兼容注册表、`scripts/uifino-cli.mjs`、Skill/Rules 护栏包与透明检索沙盒）。
 - 2026-11-27：新增 `/tools` 四大工作室总览页、「配色对比（`/tools/colors`）」与「字号排版（`/tools/typography`）」两个新工作室及同心圆角换算；接入到AI 频道扩充 `Cline` 配置、`#cli` 命令行速查与 `#prompts` 复刻提示词库。
 - 2026-11-27：创建模块设计文档，定义双参数实验室与 MCP 检索沙盒结构。

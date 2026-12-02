@@ -1,15 +1,30 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { PageBanner } from "@/components/patterns/page-banner";
 import { LoadingGridSkeleton } from "@/components/patterns/state-views";
+import { PageJsonLd } from "@/components/seo/json-ld";
 import { McpFeatureView } from "@/features/mcp";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { getSeoPage } from "@/registry/seo";
 
-export default async function McpPage() {
+interface ChannelPageProps {
+  readonly params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: ChannelPageProps): Promise<Metadata> {
+  const { locale } = await params;
+  return buildPageMetadata(getSeoPage(locale, ["mcp"]));
+}
+
+export default async function McpPage({ params }: ChannelPageProps) {
+  const { locale } = await params;
   const t = await getTranslations("mcp");
   const tCommon = await getTranslations("common");
 
   return (
     <div>
+      <PageJsonLd page={getSeoPage(locale, ["mcp"])} />
       <PageBanner
         breadcrumbs={[{ label: "Home", href: "/" }, { label: tCommon("navMcp") }]}
         title={t("bannerTitle")}

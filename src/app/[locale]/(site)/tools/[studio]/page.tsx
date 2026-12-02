@@ -1,27 +1,35 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { PageBanner } from "@/components/patterns/page-banner";
 import { LoadingGridSkeleton } from "@/components/patterns/state-views";
+import { PageJsonLd } from "@/components/seo/json-ld";
 import { BackgroundStudioView } from "@/features/tools/background-studio";
 import { ColorsStudioView } from "@/features/tools/colors-studio";
 import { MotionStudioView } from "@/features/tools/motion-studio";
 import { ShadowStudioView } from "@/features/tools/shadow-studio";
 import { TypographyStudioView } from "@/features/tools/typography-studio";
-
-const VALID_STUDIOS = ["background", "shadow", "colors", "typography", "motion"] as const;
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { getSeoPage } from "@/registry/seo";
+import { isToolStudioId, TOOL_STUDIO_IDS } from "@/registry/tools";
 
 export function generateStaticParams() {
-  return VALID_STUDIOS.map((studio) => ({ studio }));
+  return TOOL_STUDIO_IDS.map((studio) => ({ studio }));
 }
 
-export default async function ToolsStudioPage({
-  params
-}: {
-  readonly params: Promise<{ studio: string }>;
-}) {
-  const { studio } = await params;
-  if (!VALID_STUDIOS.includes(studio as (typeof VALID_STUDIOS)[number])) {
+interface StudioPageProps {
+  readonly params: Promise<{ locale: string; studio: string }>;
+}
+
+export async function generateMetadata({ params }: StudioPageProps): Promise<Metadata> {
+  const { locale, studio } = await params;
+  return buildPageMetadata(getSeoPage(locale, ["tools", studio]));
+}
+
+export default async function ToolsStudioPage({ params }: StudioPageProps) {
+  const { locale, studio } = await params;
+  if (!isToolStudioId(studio)) {
     notFound();
   }
 
@@ -30,6 +38,7 @@ export default async function ToolsStudioPage({
 
   return (
     <div>
+      <PageJsonLd page={getSeoPage(locale, ["tools", studio])} />
       <PageBanner
         breadcrumbs={[
           { label: "Home", href: "/" },

@@ -19,6 +19,28 @@ export const BRAND_MATRIX_CELLS: readonly MatrixCell[] = [
   { row: 2, col: 2, tone: "primary" }
 ];
 
+/**
+ * Dark-theme token values as plain hex, mirroring `docs/前端设计.md`. Only for
+ * raster renderers (`next/og`) that cannot resolve CSS variables; UI code keeps
+ * using the CSS variables.
+ */
+export const STATIC_DARK_HEX = {
+  canvas: "#161618",
+  surface: "#1D1D20",
+  hairline: "#29292E",
+  primary: "#ECECEE",
+  body: "#B8B8BF",
+  subtle: "#82828B",
+  gray100: "#26262A",
+  accent: "#CEFF00"
+} as const;
+
+export const STATIC_TONE_HEX: Readonly<Record<MatrixTone, string>> = {
+  primary: STATIC_DARK_HEX.primary,
+  muted: STATIC_DARK_HEX.gray100,
+  accent: STATIC_DARK_HEX.accent
+};
+
 const CSS_TONE_MAP: Record<MatrixTone, string> = {
   primary: "var(--text-primary)",
   muted: "var(--gray-200)",

@@ -1,0 +1,177 @@
+import { compileBrandDesignMd } from "@/core/design-md";
+import {
+  resolveSeoPage,
+  type SeoAssetEntry,
+  type SeoComponentCategoryEntry,
+  type SeoContentIndex,
+  type SeoMarkdownDocument,
+  type SeoPageDescriptor
+} from "@/core/seo";
+import { compileStyleDesignMd } from "@/core/styles";
+import { CATALOG_ITEMS, findCatalogBrandById } from "../catalog";
+import { COMPONENT_CATEGORIES } from "../components";
+import { findUiStyleBySlug, STYLE_ITEMS } from "../styles";
+import { TEMPLATE_ITEMS } from "../templates";
+import { TOOL_STUDIOS } from "../tools";
+import { VIDEO_ITEMS } from "../videos";
+import { SEO_CHANNELS, SEO_HOME_COPY } from "./copy";
+
+export { SEO_CHANNELS, SEO_HOME_COPY } from "./copy";
+
+/** Channels that expose raw Markdown twins under `/md/{channel}/{id}.md`. */
+export const MARKDOWN_CHANNELS = ["catalog", "styles"] as const;
+export type MarkdownChannel = (typeof MARKDOWN_CHANNELS)[number];
+
+export function buildMarkdownPath(channel: MarkdownChannel, id: string): string {
+  return `/md/${channel}/${id}.md`;
+}
+
+/** Social cards can only paint plain hex colors; anything else falls back to the site accent. */
+function hexOrUndefined(color: string): string | undefined {
+  return /^#[0-9a-f]{3,8}$/i.test(color.trim()) ? color.trim() : undefined;
+}
+
+function optional<K extends string, V>(key: K, value: V | undefined): Partial<Record<K, V>> {
+  return value === undefined ? {} : ({ [key]: value } as Record<K, V>);
+}
+
+function buildIndex(): SeoContentIndex {
+  const catalog: SeoAssetEntry[] = CATALOG_ITEMS.map((brand) => ({
+    id: brand.id,
+    nameZh: brand.name,
+    nameEn: brand.name,
+    summaryZh: brand.summaryZh,
+    summaryEn: brand.summaryEn,
+    ...optional("accent", hexOrUndefined(brand.dark.accent)),
+    markdownPath: buildMarkdownPath("catalog", brand.id),
+    keywords: [brand.name, "design system", "DESIGN.md", brand.category, ...brand.tags]
+  }));
+
+  const styles: SeoAssetEntry[] = STYLE_ITEMS.map((style) => ({
+    id: style.slug,
+    nameZh: style.nameZh,
+    nameEn: style.name,
+    summaryZh: style.summaryZh,
+    summaryEn: style.summaryEn,
+    ...optional("accent", hexOrUndefined(style.dark.accent)),
+    markdownPath: buildMarkdownPath("styles", style.slug),
+    keywords: [style.name, "UI style", "DESIGN.md", ...style.tags]
+  }));
+
+  const components: SeoComponentCategoryEntry[] = COMPONENT_CATEGORIES.map((category) => ({
+    id: category.id,
+    nameZh: category.nameZh,
+    nameEn: category.name,
+    summaryZh: category.descZh,
+    summaryEn: category.descEn,
+    items: category.items.map((item) => ({
+      id: item.id,
+      nameZh: item.nameZh ?? item.name,
+      nameEn: item.name,
+      summaryZh: item.descZh,
+      summaryEn: item.descEn,
+      keywords: [category.name, "React", "Tailwind CSS", ...item.tags]
+    }))
+  }));
+
+  const templates: SeoAssetEntry[] = TEMPLATE_ITEMS.map((tpl) => ({
+    id: tpl.id,
+    nameZh: tpl.nameZh,
+    nameEn: tpl.name,
+    summaryZh: tpl.descZh,
+    summaryEn: tpl.descEn,
+    ...optional("coverZh", tpl.covers?.dark),
+    ...optional("coverEn", tpl.covers?.enDark ?? tpl.covers?.dark),
+    ...optional("accent", hexOrUndefined(tpl.accent)),
+    keywords: [tpl.stack, "website template", tpl.category]
+  }));
+
+  const videos: SeoAssetEntry[] = VIDEO_ITEMS.map((video) => ({
+    id: video.id,
+    nameZh: video.nameZh,
+    nameEn: video.name,
+    summaryZh: video.descZh,
+    summaryEn: video.descEn,
+    coverZh: video.covers.dark,
+    coverEn: video.covers.enDark ?? video.covers.dark,
+    ...optional("accent", hexOrUndefined(video.accent)),
+    keywords: ["product launch video", "Remotion", video.category]
+  }));
+
+  const studios: SeoAssetEntry[] = TOOL_STUDIOS.map((studio) => ({
+    id: studio.id,
+    nameZh: studio.nameZh,
+    nameEn: studio.nameEn,
+    summaryZh: studio.descZh,
+    summaryEn: studio.descEn,
+    titleZh: studio.seoTitleZh,
+    titleEn: studio.seoTitleEn,
+    keywords: [studio.seoTitleEn, studio.tag]
+  }));
+
+  return {
+    home: SEO_HOME_COPY,
+    channels: SEO_CHANNELS,
+    catalog,
+    styles,
+    components,
+    templates,
+    videos,
+    studios
+  };
+}
+
+let cachedIndex: SeoContentIndex | undefined;
+
+/** Flattened view of every public page's SEO data, built once per server instance. */
+export function getSeoContentIndex(): SeoContentIndex {
+  cachedIndex ??= buildIndex();
+  return cachedIndex;
+}
+
+/** SEO descriptor of the page at `/{locale}/{...segments}`. */
+export function getSeoPage(
+  locale: string,
+  segments: readonly string[]
+): SeoPageDescriptor | undefined {
+  return resolveSeoPage(getSeoContentIndex(), locale, segments);
+}
+
+export function isMarkdownChannel(value: string): value is MarkdownChannel {
+  return (MARKDOWN_CHANNELS as readonly string[]).includes(value);
+}
+
+/** Raw DESIGN.md twin of one catalog brand or UI style. */
+export function findSeoMarkdownDocument(
+  channel: MarkdownChannel,
+  id: string
+): SeoMarkdownDocument | undefined {
+  if (channel === "catalog") {
+    const brand = findCatalogBrandById(id);
+    return brand
+      ? {
+          title: `${brand.name} DESIGN.md`,
+          pagePath: `/catalog/${brand.id}`,
+          markdownPath: buildMarkdownPath("catalog", brand.id),
+          markdown: compileBrandDesignMd(brand)
+        }
+      : undefined;
+  }
+
+  const style = findUiStyleBySlug(id);
+  return style
+    ? {
+        title: `${style.name} UI Style DESIGN.md`,
+        pagePath: `/styles/${style.slug}`,
+        markdownPath: buildMarkdownPath("styles", style.slug),
+        markdown: compileStyleDesignMd(style)
+      }
+    : undefined;
+}
+
+/** Every Markdown twin, in channel order, for llms-full.txt. */
+export function getAllSeoMarkdownDocuments(): readonly SeoMarkdownDocument[] {
+  const brands = CATALOG_ITEMS.map((brand) => findSeoMarkdownDocument("catalog", brand.id));
+  const styles = STYLE_ITEMS.map((style) => findSeoMarkdownDocument("styles", style.slug));
+  return [...brands, ...styles].filter((doc): doc is SeoMarkdownDocument => doc !== undefined);
+}

@@ -1,18 +1,27 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { PageBanner } from "@/components/patterns/page-banner";
+import { PageJsonLd } from "@/components/seo/json-ld";
 import { LibraryCategoryView } from "@/features/library/category";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { COMPONENT_CATEGORIES, findComponentCategoryById } from "@/registry/components";
+import { getSeoPage } from "@/registry/seo";
 
 export function generateStaticParams() {
   return COMPONENT_CATEGORIES.map((cat) => ({ category: cat.id }));
 }
 
-export default async function ComponentsCategoryPage({
-  params
-}: {
+interface CategoryPageProps {
   readonly params: Promise<{ locale: string; category: string }>;
-}) {
+}
+
+export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
+  const { locale, category } = await params;
+  return buildPageMetadata(getSeoPage(locale, ["components", category]));
+}
+
+export default async function ComponentsCategoryPage({ params }: CategoryPageProps) {
   const { locale, category: categoryId } = await params;
   const category = findComponentCategoryById(categoryId);
   if (!category) {
@@ -24,6 +33,7 @@ export default async function ComponentsCategoryPage({
 
   return (
     <div>
+      <PageJsonLd page={getSeoPage(locale, ["components", category.id])} />
       <PageBanner
         breadcrumbs={[
           { label: "Home", href: "/" },

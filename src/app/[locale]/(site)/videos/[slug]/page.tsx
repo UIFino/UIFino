@@ -1,26 +1,38 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { PageJsonLd } from "@/components/seo/json-ld";
 import { VideoDetailView } from "@/features/videos/video-detail";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { getSeoPage } from "@/registry/seo";
 import { findVideoById, VIDEO_ITEMS } from "@/registry/videos";
 
 export function generateStaticParams() {
   return VIDEO_ITEMS.map((vid) => ({ slug: vid.id }));
 }
 
-export default async function VideoDetailPage({
-  params
-}: {
-  readonly params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
+interface DetailPageProps {
+  readonly params: Promise<{ locale: string; slug: string }>;
+}
+
+export async function generateMetadata({ params }: DetailPageProps): Promise<Metadata> {
+  const { locale, slug } = await params;
+  return buildPageMetadata(getSeoPage(locale, ["videos", slug]));
+}
+
+export default async function VideoDetailPage({ params }: DetailPageProps) {
+  const { locale, slug } = await params;
   const video = findVideoById(slug);
   if (!video) {
     notFound();
   }
 
   return (
-    <Suspense fallback={null}>
-      <VideoDetailView videoId={video.id} />
-    </Suspense>
+    <>
+      <PageJsonLd page={getSeoPage(locale, ["videos", video.id])} />
+      <Suspense fallback={null}>
+        <VideoDetailView videoId={video.id} />
+      </Suspense>
+    </>
   );
 }

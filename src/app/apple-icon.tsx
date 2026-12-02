@@ -1,5 +1,9 @@
 import { ImageResponse } from "next/og";
-import { BRAND_MATRIX_CELLS, type MatrixTone } from "@/components/shell/brand-mark";
+import {
+  BRAND_MATRIX_CELLS,
+  STATIC_DARK_HEX,
+  STATIC_TONE_HEX
+} from "@/components/shell/brand-mark";
 
 export const size = {
   width: 180,
@@ -7,12 +11,6 @@ export const size = {
 };
 
 export const contentType = "image/png";
-
-const STATIC_TONE_HEX: Record<MatrixTone, string> = {
-  primary: "#ececee",
-  muted: "#26262a",
-  accent: "#ceff00"
-};
 
 /** Generates a 180x180 crisp pixel Apple Touch Icon matching src/app/icon.svg. */
 export default function AppleIcon() {
@@ -28,7 +26,7 @@ export default function AppleIcon() {
           padding: 12,
           width: "100%",
           height: "100%",
-          backgroundColor: "#161618"
+          backgroundColor: STATIC_DARK_HEX.canvas
         }}
       >
         {rows.map((rowIdx) => (

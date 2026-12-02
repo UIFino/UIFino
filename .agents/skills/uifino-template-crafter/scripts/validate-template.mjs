@@ -69,11 +69,16 @@ if (fs.existsSync(metaFile)) {
     errors.push(`meta.ts must declare at least 3 compatibleSkinIds (found ${compatIds.length})`);
   }
 
-  // Check references count >= 2
-  const refMatch = mSrc.match(/references\s*:\s*\[([^\]]*)\]/);
-  const refs = refMatch ? [...refMatch[1].matchAll(/["']([^"']+)["']/g)] : [];
-  if (refs.length < 2) {
-    errors.push(`meta.ts must record at least 2 studied real reference sites in references[]`);
+  // Check references includes at least 1 real live benchmark URL (v3.0 Pixel-Replication Dead Rule)
+  const refMatch = mSrc.match(/references\s*:\s*\[([\s\S]*?)\]/);
+  const refs = refMatch ? [...refMatch[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1]) : [];
+  if (refs.length < 1) {
+    errors.push(`meta.ts must record the live benchmark URL in references[]`);
+  }
+  if (!refs.some((r) => /https?:\/\//i.test(r))) {
+    errors.push(
+      `meta.ts references[] must include the real benchmark website/template URL (https://...) per v3.0 Pixel-Level Replication rule`
+    );
   }
 
   // Verify covers files exist on disk
@@ -126,6 +131,9 @@ if (fs.existsSync(designMdFile)) {
   }
   if (!dTxt.includes("--tpl-")) {
     errors.push(`project/DESIGN.md must document the unified --tpl-* semantic token contract`);
+  }
+  if (!/https?:\/\//i.test(dTxt)) {
+    errors.push(`project/DESIGN.md must document the live 1:1 replication benchmark URL (https://...) and measured visual specs`);
   }
 }
 
@@ -208,8 +216,34 @@ const COPY_FORBIDDEN_PATTERNS = [
 
 const CODE_FORBIDDEN_PATTERNS = [
   { re: /from\s+["']@\//, msg: 'forbidden "@/" path alias inside project/ (use clean relative imports)' },
-  { re: /var\(--(?:obs|stp)-/, msg: "legacy private CSS variable prefix (--obs-* / --stp-*); use unified --tpl-*" }
+  { re: /var\(--(?:obs|stp)-/, msg: "legacy private CSS variable prefix (--obs-* / --stp-*); use unified --tpl-*" },
+  { re: /(?:^|[\s"'`])dark:[a-z0-9-[\]]+/i, msg: 'forbidden Tailwind "dark:" utility class inside project/ (use [data-tpl-mode="dark"] / [data-theme="dark"] --tpl-* vars in tokens.css instead of OS prefers-color-scheme)' }
 ];
+
+const definedTplVars = new Set([
+  "--tpl-canvas",
+  "--tpl-surface",
+  "--tpl-elevated",
+  "--tpl-border",
+  "--tpl-ink",
+  "--tpl-muted",
+  "--tpl-accent",
+  "--tpl-accent-fg",
+  "--tpl-accent-soft",
+  "--tpl-ok",
+  "--tpl-warn",
+  "--tpl-danger",
+  "--tpl-radius",
+  "--tpl-font-display",
+  "--tpl-font-body",
+  "--tpl-font-mono"
+]);
+if (fs.existsSync(tokensCssFile)) {
+  const tokensTxt = fs.readFileSync(tokensCssFile, "utf8");
+  for (const m of tokensTxt.matchAll(/(--tpl-[a-z0-9-]+)\s*:/gi)) {
+    definedTplVars.add(m[1]);
+  }
+}
 
 let usesAccentAsText = false;
 
@@ -226,7 +260,17 @@ function scanProjectTree(dir) {
       if (isSourceCode && /text-\[var\(--tpl-accent\)\]/.test(txt)) {
         usesAccentAsText = true;
       }
+      if (isSourceCode) {
+        const missingVars = new Set();
+        for (const m of txt.matchAll(/var\((--tpl-[a-z0-9-]+)(?:\s*,|\s*\))/gi)) {
+          if (!definedTplVars.has(m[1])) missingVars.add(m[1]);
+        }
+        for (const mv of missingVars) {
+          errors.push(`${rel} references undefined CSS variable "${mv}" not declared in project/src/styles/tokens.css`);
+        }
+      }
       for (const rule of CODE_FORBIDDEN_PATTERNS) {
+        if (!isSourceCode && rule.msg.includes('Tailwind "dark:"')) continue;
         if (rule.re.test(txt)) {
           errors.push(`${rel} contains ${rule.msg}`);
         }
@@ -310,7 +354,9 @@ function parseTokensCssModeBlocks(css) {
     results.push({
       mode: modeLabel,
       canvas: getHex("--tpl-canvas"),
+      surface: getHex("--tpl-surface"),
       ink: getHex("--tpl-ink"),
+      muted: getHex("--tpl-muted"),
       accent: getHex("--tpl-accent"),
       accentFg: getHex("--tpl-accent-fg")
     });
@@ -326,6 +372,14 @@ if (fs.existsSync(tokensCssFile)) {
       if (inkRatio !== null && inkRatio < 4.5) {
         errors.push(
           `tokens.css (${blk.mode}) --tpl-ink (${blk.ink}) on --tpl-canvas (${blk.canvas}) contrast is ${inkRatio.toFixed(2)}:1 (< 4.5:1 AA)`
+        );
+      }
+    }
+    if (blk.muted && blk.surface) {
+      const mutedRatio = contrastRatio(blk.muted, blk.surface);
+      if (mutedRatio !== null && mutedRatio < 4.5) {
+        errors.push(
+          `tokens.css (${blk.mode}) --tpl-muted (${blk.muted}) on --tpl-surface (${blk.surface}) contrast is ${mutedRatio.toFixed(2)}:1 (< 4.5:1 AA)`
         );
       }
     }

@@ -10,15 +10,15 @@ const dryRun = process.argv.includes("--dry-run");
 const tplRoot = path.resolve("src", "registry", "templates");
 
 const PINNED_ORDER = [
-  "obsidian-saas-kit",
+  "kestrel-agent-marketing",
   "parchment-agent-desk",
-  "tiered-pricing-page",
-  "passkey-auth-page",
   "ledger-telemetry-admin",
   "monochrome-docs-hub",
   "swiss-studio-portfolio",
   "minimal-tech-weekly",
   "devtools-launch-page",
+  "tiered-pricing-page",
+  "passkey-auth-page",
   "observability-console-page",
   "release-changelog-page",
   "workspace-settings-page"

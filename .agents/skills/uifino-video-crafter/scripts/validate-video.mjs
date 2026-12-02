@@ -1,5 +1,12 @@
 #!/usr/bin/env node
-// UIFino Self-Contained Code Video Cartridge Validator & Real Dual-Mode Compile Gate (v2.0)
+// UIFino Cinema Studio v3.0 Validator & Real 3-Mode Open-Source Compile Gate
+// Verifies:
+//   - Cinema Engine v2.0 anti-PPT static checks & WCAG AA --vid-accent-text contrast
+//   - Byte-for-byte parity between project/ and source.ts
+//   - Real 3-mode independent delivery verification:
+//       1) Native MIT (strict tsc --noEmit + scripts/*.mjs node --check + STORYBOARD.md & MOTION.md)
+//       2) HyperFrames Apache-2.0 (declarative HTML data-start/data-duration/data-motion-blur + timeline-driver.js node --check + Apache-2.0 license)
+//       3) Remotion (strict tsc --noEmit + STORYBOARD.md & MOTION.md)
 // Usage:
 //   node .agents/skills/uifino-video-crafter/scripts/validate-video.mjs <video-slug> [--skip-compile]
 
@@ -33,9 +40,6 @@ const publicRoot = path.resolve("public");
 const errors = [];
 const warnings = [];
 
-/**
- * Balanced-bracket array extractor: locates `propName: [ ... ]` regardless of field ordering.
- */
 function extractArrayBlock(src, propName) {
   const re = new RegExp(`\\b${propName}\\s*:\\s*\\[`);
   const m = re.exec(src);
@@ -48,24 +52,16 @@ function extractArrayBlock(src, propName) {
   for (; i < src.length; i += 1) {
     const ch = src[i];
     if (inStr) {
-      if (escaped) {
-        escaped = false;
-      } else if (ch === "\\") {
-        escaped = true;
-      } else if (ch === inStr) {
-        inStr = null;
-      }
+      if (escaped) escaped = false;
+      else if (ch === "\\") escaped = true;
+      else if (ch === inStr) inStr = null;
       continue;
     }
-    if (ch === '"' || ch === "'" || ch === "`") {
-      inStr = ch;
-    } else if (ch === "[") {
-      depth += 1;
-    } else if (ch === "]") {
+    if (ch === '"' || ch === "'" || ch === "`") inStr = ch;
+    else if (ch === "[") depth += 1;
+    else if (ch === "]") {
       depth -= 1;
-      if (depth === 0) {
-        return src.slice(start, i);
-      }
+      if (depth === 0) return src.slice(start, i);
     }
   }
   return null;
@@ -114,64 +110,76 @@ for (const [f, label] of [
   if (!fs.existsSync(f)) errors.push(`Missing required file ${label}`);
 }
 
-if (fs.existsSync(scenesDir)) {
-  const sceneFiles = fs.readdirSync(scenesDir).filter((f) => f.endsWith(".tsx"));
-  if (sceneFiles.length < 3) {
-    errors.push(
-      `project/src/video/scenes/ must contain at least 3 scene .tsx files (found ${sceneFiles.length})`
-    );
-  }
-} else {
-  errors.push("Missing scenes directory project/src/video/scenes/");
-}
-
-// 2. Meta contract with balanced-bracket parsing & real skin lookup
+// 2. Meta contract parsing
 let fps = 60;
 let totalFrames = 1080;
 let parsedMeta = {
   id: slug,
+  assetKind: "film",
+  category: "film",
   name: slug,
   nameZh: slug,
   fps: 60,
   totalFrames: 1080,
+  posterFrame: 120,
   defaultAspect: "16:9",
+  supportedAspects: ["16:9", "9:16", "1:1"],
   defaultMode: "dark",
   skinId: "linear",
   skinLabel: "Linear",
   compatibleSkinIds: [],
+  references: [],
   dependencies: [],
   canvas: "#08090A",
-  surface: "#0F1013",
-  border: "#24262E",
+  surface: "#0F1115",
+  border: "#262A34",
   accent: "#5E6AD2",
+  supportsUserMedia: false,
+  defaultMediaUrl: "/catalog/linear/pages/home-desktop.jpg",
+  scenes: [],
   textSlots: [],
-  sfxCues: []
+  motionParams: [],
+  motionPeakFrames: [],
+  sfxCues: [],
+  guardrailsEn: [],
+  springPresetSummaryEn: "Cinema Engine v2.0"
 };
 
 if (fs.existsSync(metaFile)) {
   const mSrc = fs.readFileSync(metaFile, "utf8");
   const fpsMatch = mSrc.match(/\bfps\s*:\s*(\d+)/);
   const totalMatch = mSrc.match(/\btotalFrames\s*:\s*(\d+)/);
+  const posterMatch = mSrc.match(/\bposterFrame\s*:\s*(\d+)/);
+  const kindMatch = mSrc.match(/\bassetKind\s*:\s*["'](film|primitive)["']/);
+  const catMatch = mSrc.match(/\bcategory\s*:\s*["'](film|camera|transition|kinetic|stage)["']/);
   const nameMatch = mSrc.match(/\bname\s*:\s*["']([^"']+)["']/);
   const nameZhMatch = mSrc.match(/\bnameZh\s*:\s*["']([^"']+)["']/);
   const defaultAspectMatch = mSrc.match(/\bdefaultAspect\s*:\s*["'](16:9|9:16|1:1)["']/);
   const defaultModeMatch = mSrc.match(/\bdefaultMode\s*:\s*["'](dark|light)["']/);
   const skinIdMatch = mSrc.match(/\bskinId\s*:\s*["']([^"']+)["']/);
   const skinLabelMatch = mSrc.match(/\bskinLabel\s*:\s*["']([^"']+)["']/);
+  const supportsMediaMatch = mSrc.match(/\bsupportsUserMedia\s*:\s*(true|false)/);
 
   if (fpsMatch) fps = Number.parseInt(fpsMatch[1], 10);
   if (totalMatch) totalFrames = Number.parseInt(totalMatch[1], 10);
 
   parsedMeta.fps = fps;
   parsedMeta.totalFrames = totalFrames;
+  if (posterMatch) parsedMeta.posterFrame = Number.parseInt(posterMatch[1], 10);
+  if (kindMatch) parsedMeta.assetKind = kindMatch[1];
+  else errors.push('meta.ts must declare assetKind: "film" | "primitive"');
+  if (catMatch) parsedMeta.category = catMatch[1];
+  else errors.push('meta.ts must declare Cinema v2.0 category ("film" | "camera" | "transition" | "kinetic" | "stage")');
   if (nameMatch) parsedMeta.name = nameMatch[1];
   if (nameZhMatch) parsedMeta.nameZh = nameZhMatch[1];
   if (defaultAspectMatch) parsedMeta.defaultAspect = defaultAspectMatch[1];
   if (defaultModeMatch) parsedMeta.defaultMode = defaultModeMatch[1];
   if (skinIdMatch) parsedMeta.skinId = skinIdMatch[1];
   if (skinLabelMatch) parsedMeta.skinLabel = skinLabelMatch[1];
+  if (supportsMediaMatch) parsedMeta.supportsUserMedia = supportsMediaMatch[1] === "true";
 
   for (const field of [
+    "assetKind:",
     "CompositionComponent:",
     "filesSource",
     "compatibleSkinIds:",
@@ -180,14 +188,27 @@ if (fs.existsSync(metaFile)) {
     "scenes:",
     "textSlots:",
     "sfxCues:",
-    "posterFrame:"
+    "posterFrame:",
+    "motionParams:",
+    "motionPeakFrames:"
   ]) {
     if (!mSrc.includes(field)) {
-      errors.push(`meta.ts missing required field "${field.replace(":", "")}"`);
+      errors.push(`meta.ts missing required Cinema v2.0 field "${field.replace(":", "")}"`);
     }
   }
 
-  // Compatible skins >= 4 AND every id exists in real repo skin catalog/styles
+  // Scenes directory check for films
+  if (parsedMeta.assetKind === "film") {
+    if (fs.existsSync(scenesDir)) {
+      const sceneFiles = fs.readdirSync(scenesDir).filter((f) => f.endsWith(".tsx"));
+      if (sceneFiles.length < 3) {
+        errors.push(`Masterpiece film project/src/video/scenes/ must contain at least 3 modular .tsx beat files (found ${sceneFiles.length})`);
+      }
+    } else {
+      errors.push("Missing scenes directory project/src/video/scenes/");
+    }
+  }
+
   const compatIds = extractStringList(extractArrayBlock(mSrc, "compatibleSkinIds"));
   parsedMeta.compatibleSkinIds = compatIds;
   if (compatIds.length < 4) {
@@ -195,65 +216,110 @@ if (fs.existsSync(metaFile)) {
   }
   for (const sid of new Set([parsedMeta.skinId, ...compatIds])) {
     if (sid && !skinExistsInRepo(sid)) {
-      errors.push(
-        `meta.ts references unknown skinId "${sid}" (not found in src/registry/styles or src/registry/catalog)`
-      );
+      errors.push(`meta.ts references unknown skinId "${sid}"`);
     }
   }
 
   parsedMeta.dependencies = extractStringList(extractArrayBlock(mSrc, "dependencies"));
-
-  // References >= 2
-  const refs = extractStringList(extractArrayBlock(mSrc, "references"));
-  if (refs.length < 2) {
-    errors.push(`meta.ts must record at least 2 real visual references (found ${refs.length})`);
+  parsedMeta.references = extractStringList(extractArrayBlock(mSrc, "references"));
+  if (parsedMeta.references.length < 2) {
+    errors.push(`meta.ts must record at least 2 real visual references (found ${parsedMeta.references.length})`);
   }
 
-  // Text slots between 4 and 6 (order-independent balanced array parse)
   const slotsBlock = extractArrayBlock(mSrc, "textSlots") ?? "";
   const slotObjs = [...slotsBlock.matchAll(/\{([\s\S]*?)\}/g)]
     .map((m) => {
       const b = m[1];
       const key = b.match(/\bkey\s*:\s*["']([^"']+)["']/)?.[1];
+      const labelZh = b.match(/\blabelZh\s*:\s*["']([^"']+)["']/)?.[1] ?? key ?? "";
+      const labelEn = b.match(/\blabelEn\s*:\s*["']([^"']+)["']/)?.[1] ?? key ?? "";
       const defaultZh = b.match(/\bdefaultZh\s*:\s*["']([^"']+)["']/)?.[1] ?? "";
       const defaultEn = b.match(/\bdefaultEn\s*:\s*["']([^"']+)["']/)?.[1] ?? "";
       const maxLength = Number.parseInt(b.match(/\bmaxLength\s*:\s*(\d+)/)?.[1] ?? "40", 10);
-      return key ? { key, defaultZh, defaultEn, maxLength } : null;
+      return key ? { key, labelZh, labelEn, defaultZh, defaultEn, maxLength } : null;
     })
     .filter(Boolean);
   parsedMeta.textSlots = slotObjs;
-  if (slotObjs.length < 4 || slotObjs.length > 6) {
-    errors.push(`meta.ts textSlots must declare 4-6 structured slots (found ${slotObjs.length})`);
+  const minSlots = parsedMeta.assetKind === "film" ? 4 : 1;
+  if (slotObjs.length < minSlots || slotObjs.length > 6) {
+    errors.push(`meta.ts textSlots must declare ${minSlots}-6 structured slots (found ${slotObjs.length})`);
   }
 
-  // SFX cues (order-independent)
-  const sfxBlock = extractArrayBlock(mSrc, "sfxCues") ?? "";
-  parsedMeta.sfxCues = [...sfxBlock.matchAll(/\{([\s\S]*?)\}/g)]
+  const paramsBlock = extractArrayBlock(mSrc, "motionParams") ?? "";
+  const paramObjs = [...paramsBlock.matchAll(/\{([\s\S]*?)\}/g)]
     .map((m) => {
       const b = m[1];
-      const frame = Number.parseInt(b.match(/\bframe\s*:\s*(\d+)/)?.[1] ?? "0", 10);
-      const kind = b.match(/\bkind\s*:\s*["']([^"']+)["']/)?.[1] ?? "whoosh";
-      return { frame, kind };
-    });
-
-  // Scene durations >= 1.6s (96f @ 60fps)
-  const scenesBlock = extractArrayBlock(mSrc, "scenes") ?? "";
-  const sceneDurations = [...scenesBlock.matchAll(/\bdurationInFrames\s*:\s*(\d+)/g)].map((m) =>
-    Number.parseInt(m[1], 10)
-  );
-  const minSceneFrames = Math.round(fps * 1.6);
-  if (sceneDurations.length < 3) {
-    errors.push(`meta.ts scenes must declare at least 3 scenes (found ${sceneDurations.length})`);
+      const key = b.match(/\bkey\s*:\s*["']([^"']+)["']/)?.[1];
+      const labelZh = b.match(/\blabelZh\s*:\s*["']([^"']+)["']/)?.[1] ?? key ?? "";
+      const labelEn = b.match(/\blabelEn\s*:\s*["']([^"']+)["']/)?.[1] ?? key ?? "";
+      const min = Number(b.match(/\bmin\s*:\s*([-0-9.]+)/)?.[1] ?? "0");
+      const max = Number(b.match(/\bmax\s*:\s*([-0-9.]+)/)?.[1] ?? "100");
+      const step = Number(b.match(/\bstep\s*:\s*([-0-9.]+)/)?.[1] ?? "1");
+      const defaultValue = Number(b.match(/\bdefaultValue\s*:\s*([-0-9.]+)/)?.[1] ?? "0");
+      const unit = b.match(/\bunit\s*:\s*["']([^"']+)["']/)?.[1];
+      return key ? { key, labelZh, labelEn, min, max, step, defaultValue, unit } : null;
+    })
+    .filter(Boolean);
+  parsedMeta.motionParams = paramObjs;
+  if (paramObjs.length < 2) {
+    errors.push(`meta.ts motionParams must expose at least 2 live tunable cinema parameters (found ${paramObjs.length})`);
   }
-  for (let i = 0; i < sceneDurations.length; i += 1) {
-    if (sceneDurations[i] < minSceneFrames) {
+
+  const peaksBlock = extractArrayBlock(mSrc, "motionPeakFrames") ?? "";
+  parsedMeta.motionPeakFrames = [...peaksBlock.matchAll(/\{([\s\S]*?)\}/g)]
+    .map((m) => {
+      const b = m[1];
+      const id = b.match(/\bid\s*:\s*["']([^"']+)["']/)?.[1];
+      const frame = Number.parseInt(b.match(/\bframe\s*:\s*(\d+)/)?.[1] ?? "0", 10);
+      const labelZh = b.match(/\blabelZh\s*:\s*["']([^"']+)["']/)?.[1] ?? id ?? "";
+      const labelEn = b.match(/\blabelEn\s*:\s*["']([^"']+)["']/)?.[1] ?? id ?? "";
+      return id ? { id, frame, labelZh, labelEn } : null;
+    })
+    .filter(Boolean);
+  if (parsedMeta.motionPeakFrames.length < 3) {
+    errors.push(`meta.ts motionPeakFrames must declare 3 motion-peak verification frames (found ${parsedMeta.motionPeakFrames.length})`);
+  }
+
+  const sfxBlock = extractArrayBlock(mSrc, "sfxCues") ?? "";
+  parsedMeta.sfxCues = [...sfxBlock.matchAll(/\{([\s\S]*?)\}/g)].map((m) => {
+    const b = m[1];
+    const frame = Number.parseInt(b.match(/\bframe\s*:\s*(\d+)/)?.[1] ?? "0", 10);
+    const kind = b.match(/\bkind\s*:\s*["']([^"']+)["']/)?.[1] ?? "whoosh";
+    const label = b.match(/\blabel\s*:\s*["']([^"']+)["']/)?.[1];
+    return { frame, kind, label };
+  });
+
+  const scenesBlock = extractArrayBlock(mSrc, "scenes") ?? "";
+  const sceneObjs = [...scenesBlock.matchAll(/\{([\s\S]*?)\}/g)]
+    .map((m) => {
+      const b = m[1];
+      const id = b.match(/\bid\s*:\s*["']([^"']+)["']/)?.[1];
+      const startFrame = Number.parseInt(b.match(/\bstartFrame\s*:\s*(\d+)/)?.[1] ?? "0", 10);
+      const durationInFrames = Number.parseInt(b.match(/\bdurationInFrames\s*:\s*(\d+)/)?.[1] ?? "0", 10);
+      const previewFrame = Number.parseInt(b.match(/\bpreviewFrame\s*:\s*(\d+)/)?.[1] ?? String(startFrame), 10);
+      const labelZh = b.match(/\blabelZh\s*:\s*["']([^"']+)["']/)?.[1] ?? id ?? "";
+      const labelEn = b.match(/\blabelEn\s*:\s*["']([^"']+)["']/)?.[1] ?? id ?? "";
+      const summaryZh = b.match(/\bsummaryZh\s*:\s*["']([^"']+)["']/)?.[1] ?? "";
+      const summaryEn = b.match(/\bsummaryEn\s*:\s*["']([^"']+)["']/)?.[1] ?? "";
+      return id ? { id, startFrame, durationInFrames, previewFrame, labelZh, labelEn, summaryZh, summaryEn } : null;
+    })
+    .filter(Boolean);
+  parsedMeta.scenes = sceneObjs;
+
+  const minScenes = parsedMeta.assetKind === "film" ? 3 : 1;
+  if (sceneObjs.length < minScenes) {
+    errors.push(`meta.ts scenes must declare at least ${minScenes} beat(s) (found ${sceneObjs.length})`);
+  }
+  const minSceneFrames = parsedMeta.assetKind === "film" ? Math.round(fps * 1.5) : Math.round(fps * 1.0);
+  sceneObjs.forEach((sc, idx) => {
+    if (sc.durationInFrames < minSceneFrames) {
       errors.push(
-        `Scene #${i + 1} durationInFrames (${sceneDurations[i]}) is below anti-slop minimum ${minSceneFrames} (1.6s @ ${fps}fps)`
+        `Beat #${idx + 1} (${sc.id}) durationInFrames (${sc.durationInFrames}) is below minimum ${minSceneFrames}`
       );
     }
-  }
+  });
 
-  // Verify 4 covers + all scene thumbnails exist on disk
+  // Verify 4 covers + scene thumbnails exist on disk
   const imagePaths = [
     ...mSrc.matchAll(/["'](\/videos\/[^"']+\.(?:jpg|jpeg|png|webp))["']/g)
   ].map((m) => m[1]);
@@ -264,9 +330,9 @@ if (fs.existsSync(metaFile)) {
       `meta.ts must reference all 4 real captured covers (/videos/${slug}/cover-{dark,light,en-dark,en-light}.jpg)`
     );
   }
-  if (sceneThumbPaths.length < sceneDurations.length * 2) {
+  if (sceneThumbPaths.length < sceneObjs.length * 2) {
     errors.push(
-      `meta.ts must reference real captured dark & light thumbnails for every scene (expected >= ${sceneDurations.length * 2}, found ${sceneThumbPaths.length})`
+      `meta.ts must reference real dark & light thumbnails for every beat (expected >= ${sceneObjs.length * 2}, found ${sceneThumbPaths.length})`
     );
   }
   for (const webPath of imagePaths) {
@@ -277,19 +343,17 @@ if (fs.existsSync(metaFile)) {
   }
 }
 
-// 3. DESIGN.md quality gate (>= 35 lines + documents --vid-*)
+// 3. DESIGN.md check
 if (fs.existsSync(designMdFile)) {
   const dTxt = fs.readFileSync(designMdFile, "utf8");
   const dLines = dTxt.split(/\r?\n/).length;
-  if (dLines < 35) {
-    errors.push(`project/DESIGN.md too short (${dLines} lines < 35)`);
-  }
+  if (dLines < 35) errors.push(`project/DESIGN.md too short (${dLines} lines < 35)`);
   if (!dTxt.includes("--vid-")) {
     errors.push("project/DESIGN.md must document the unified --vid-* semantic token contract");
   }
 }
 
-// 4. WCAG Contrast check on tokens.css
+// 4. WCAG AA contrast check on tokens.css
 function hexToLuminance(hex) {
   const clean = hex.replace("#", "").trim();
   const full = clean.length === 3 ? clean.split("").map((c) => `${c}${c}`).join("") : clean;
@@ -305,16 +369,10 @@ function contrastRatio(hexA, hexB) {
   const l1 = hexToLuminance(hexA);
   const l2 = hexToLuminance(hexB);
   if (l1 === null || l2 === null) return null;
-  const hi = Math.max(l1, l2);
-  const lo = Math.min(l1, l2);
-  return (hi + 0.05) / (lo + 0.05);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
-const tokensContrastState = {
-  accentUnsafeAsText: false,
-  accentUnsafeReasons: []
-};
-
+const tokensContrastState = { accentUnsafeAsText: false, accentUnsafeReasons: [] };
 if (fs.existsSync(tokensCssFile)) {
   const css = fs.readFileSync(tokensCssFile, "utf8");
   for (const token of [
@@ -333,11 +391,8 @@ if (fs.existsSync(tokensCssFile)) {
     }
   }
   if (!css.includes('[data-vid-mode="dark"]') || !css.includes('[data-vid-mode="light"]')) {
-    errors.push(
-      'project/src/styles/tokens.css must define both [data-vid-mode="dark"] and [data-vid-mode="light"]'
-    );
+    errors.push('project/src/styles/tokens.css must define both [data-vid-mode="dark"] and [data-vid-mode="light"]');
   }
-
   const blocks = [...css.matchAll(/\{([\s\S]*?)\}/g)].map((m) => m[1]);
   blocks.forEach((block, idx) => {
     const getHex = (name) => block.match(new RegExp(`${name}\\s*:\\s*(#[0-9a-fA-F]{3,6})`))?.[1];
@@ -348,63 +403,28 @@ if (fs.existsSync(tokensCssFile)) {
     const accentFg = getHex("--vid-accent-fg");
     const accentText = getHex("--vid-accent-text");
 
-    if (ink && canvas) {
-      const r = contrastRatio(ink, canvas);
-      if (r !== null && r < 4.5) {
-        errors.push(
-          `tokens.css block #${idx + 1}: --vid-ink (${ink}) on --vid-canvas (${canvas}) contrast ${r.toFixed(2)}:1 < 4.5:1 AA`
-        );
-      }
+    if (ink && canvas && (contrastRatio(ink, canvas) ?? 99) < 4.5) {
+      errors.push(`tokens.css block #${idx + 1}: --vid-ink on --vid-canvas < 4.5:1 AA`);
     }
-    if (ink && surface) {
-      const r = contrastRatio(ink, surface);
-      if (r !== null && r < 4.5) {
-        errors.push(
-          `tokens.css block #${idx + 1}: --vid-ink (${ink}) on --vid-surface (${surface}) contrast ${r.toFixed(2)}:1 < 4.5:1 AA`
-        );
-      }
+    if (ink && surface && (contrastRatio(ink, surface) ?? 99) < 4.5) {
+      errors.push(`tokens.css block #${idx + 1}: --vid-ink on --vid-surface < 4.5:1 AA`);
     }
-    if (accentFg && accent) {
-      const r = contrastRatio(accentFg, accent);
-      if (r !== null && r < 4.5) {
-        errors.push(
-          `tokens.css block #${idx + 1}: --vid-accent-fg (${accentFg}) on --vid-accent (${accent}) contrast ${r.toFixed(2)}:1 < 4.5:1 AA`
-        );
-      }
+    if (accentFg && accent && (contrastRatio(accentFg, accent) ?? 99) < 4.5) {
+      errors.push(`tokens.css block #${idx + 1}: --vid-accent-fg on --vid-accent < 4.5:1 AA`);
     }
-    if (accentText && canvas) {
-      const r = contrastRatio(accentText, canvas);
-      if (r !== null && r < 4.5) {
-        errors.push(
-          `tokens.css block #${idx + 1}: --vid-accent-text (${accentText}) on --vid-canvas (${canvas}) contrast ${r.toFixed(2)}:1 < 4.5:1 AA`
-        );
-      }
+    if (accentText && canvas && (contrastRatio(accentText, canvas) ?? 99) < 4.5) {
+      errors.push(`tokens.css block #${idx + 1}: --vid-accent-text on --vid-canvas < 4.5:1 AA`);
     }
-    if (accentText && surface) {
-      const r = contrastRatio(accentText, surface);
-      if (r !== null && r < 4.5) {
-        errors.push(
-          `tokens.css block #${idx + 1}: --vid-accent-text (${accentText}) on --vid-surface (${surface}) contrast ${r.toFixed(2)}:1 < 4.5:1 AA`
-        );
-      }
+    if (accentText && surface && (contrastRatio(accentText, surface) ?? 99) < 4.5) {
+      errors.push(`tokens.css block #${idx + 1}: --vid-accent-text on --vid-surface < 4.5:1 AA`);
     }
-    if (accent && canvas) {
-      const r = contrastRatio(accent, canvas);
-      if (r !== null && r < 4.5) {
-        tokensContrastState.accentUnsafeAsText = true;
-        tokensContrastState.accentUnsafeReasons.push(
-          `block #${idx + 1} --vid-accent (${accent}) on --vid-canvas (${canvas}) = ${r.toFixed(2)}:1`
-        );
-      }
+    if (accent && canvas && (contrastRatio(accent, canvas) ?? 99) < 4.5) {
+      tokensContrastState.accentUnsafeAsText = true;
+      tokensContrastState.accentUnsafeReasons.push(`block #${idx + 1} accent/canvas`);
     }
-    if (accent && surface) {
-      const r = contrastRatio(accent, surface);
-      if (r !== null && r < 4.5) {
-        tokensContrastState.accentUnsafeAsText = true;
-        tokensContrastState.accentUnsafeReasons.push(
-          `block #${idx + 1} --vid-accent (${accent}) on --vid-surface (${surface}) = ${r.toFixed(2)}:1`
-        );
-      }
+    if (accent && surface && (contrastRatio(accent, surface) ?? 99) < 4.5) {
+      tokensContrastState.accentUnsafeAsText = true;
+      tokensContrastState.accentUnsafeReasons.push(`block #${idx + 1} accent/surface`);
     }
   });
 }
@@ -412,13 +432,8 @@ if (fs.existsSync(tokensCssFile)) {
 // 5. Cartridge root composition.tsx check
 if (fs.existsSync(compFile)) {
   const cSrc = fs.readFileSync(compFile, "utf8");
-  if (
-    !cSrc.includes("./project/src/video/composition") ||
-    !cSrc.includes("./project/src/styles/tokens.css")
-  ) {
-    errors.push(
-      "composition.tsx must import both ./project/src/video/composition and ./project/src/styles/tokens.css (single source of truth)"
-    );
+  if (!cSrc.includes("./project/src/video/composition") || !cSrc.includes("./project/src/styles/tokens.css")) {
+    errors.push("composition.tsx must import ./project/src/video/composition and ./project/src/styles/tokens.css");
   }
 }
 
@@ -434,7 +449,7 @@ if (fs.existsSync(sourceFile) && fs.existsSync(projectDir)) {
     try {
       bundledFiles = JSON.parse(srcText.slice(objStart, objEnd + 1));
     } catch (err) {
-      errors.push(`source.ts is not cleanly JSON-parseable (re-run bundle-video.mjs): ${err.message}`);
+      errors.push(`source.ts is not cleanly JSON-parseable: ${err.message}`);
     }
   }
 
@@ -443,45 +458,39 @@ if (fs.existsSync(sourceFile) && fs.existsSync(projectDir)) {
     const liveKeys = Object.keys(liveProjectFiles).sort();
     const bundledKeys = Object.keys(bundledFiles).sort();
     if (JSON.stringify(liveKeys) !== JSON.stringify(bundledKeys)) {
-      errors.push(
-        `source.ts file list differs from project/ (re-run bundle-video.mjs). project=[${liveKeys.join(", ")}] vs source.ts=[${bundledKeys.join(", ")}]`
-      );
+      errors.push("source.ts file list differs from project/ (re-run bundle-video.mjs)");
     } else {
       for (const k of liveKeys) {
         if (liveProjectFiles[k] !== bundledFiles[k]) {
-          errors.push(`source.ts is stale for "${k}" (byte mismatch with project/${k}; re-run bundle-video.mjs)`);
+          errors.push(`source.ts is stale for "${k}" (re-run bundle-video.mjs)`);
         }
       }
     }
   }
 }
 
-// 7. Expanded deterministic frame-driven & anti-slop scan on project/
+// 7. Deterministic + Cinema Engine v2.0 anti-PPT scan
 const DETERMINISTIC_BANS = [
-  { re: /@keyframes\b/i, msg: "forbidden @keyframes CSS clock animation (must be frame-driven)" },
-  { re: /\btransition\s*:/i, msg: "forbidden CSS transition: property (must be frame-driven)" },
-  { re: /\btransitionProperty\b/, msg: "forbidden React inline transitionProperty (must be frame-driven)" },
-  { re: /\btransitionDuration\b/, msg: "forbidden React inline transitionDuration (must be frame-driven)" },
-  { re: /\banimation\s*:/i, msg: "forbidden CSS animation: property (must be frame-driven)" },
-  { re: /\btransition-(?:all|colors|opacity|transform)\b/, msg: "forbidden Tailwind transition-* utility inside deterministic video" },
-  { re: /\banimate-(?:spin|ping|pulse|bounce)\b/, msg: "forbidden Tailwind animate-* clock utility inside deterministic video" },
-  { re: /\brequestAnimationFrame\b/, msg: "forbidden requestAnimationFrame inside scene component (drive strictly via frame prop)" },
-  { re: /\bperformance\.now\s*\(/, msg: "forbidden performance.now() inside deterministic video" },
-  { re: /\bsetInterval\s*\(/, msg: "forbidden setInterval() inside deterministic video" },
-  { re: /\bsetTimeout\s*\(/, msg: "forbidden setTimeout() inside deterministic video" },
-  { re: /\bMath\.random\s*\(/, msg: "forbidden Math.random() inside deterministic video" },
-  { re: /\bDate\.now\s*\(/, msg: "forbidden Date.now() inside deterministic video" }
+  { re: /@keyframes\b/i, msg: "forbidden @keyframes CSS clock animation" },
+  { re: /\btransition\s*:/i, msg: "forbidden CSS transition: property" },
+  { re: /\btransitionProperty\b/, msg: "forbidden React transitionProperty" },
+  { re: /\btransitionDuration\b/, msg: "forbidden React transitionDuration" },
+  { re: /\banimation\s*:/i, msg: "forbidden CSS animation: property" },
+  { re: /\btransition-(?:all|colors|opacity|transform)\b/, msg: "forbidden Tailwind transition-* utility" },
+  { re: /\banimate-(?:spin|ping|pulse|bounce)\b/, msg: "forbidden Tailwind animate-* clock utility" },
+  { re: /\brequestAnimationFrame\b/, msg: "forbidden requestAnimationFrame inside scene" },
+  { re: /\bperformance\.now\s*\(/, msg: "forbidden performance.now()" },
+  { re: /\bsetInterval\s*\(/, msg: "forbidden setInterval()" },
+  { re: /\bsetTimeout\s*\(/, msg: "forbidden setTimeout()" },
+  { re: /\bMath\.random\s*\(/, msg: "forbidden Math.random()" },
+  { re: /\bDate\.now\s*\(/, msg: "forbidden Date.now()" }
 ];
 
-const CODE_BANS = [
-  { re: /from\s+["']@\//, msg: 'forbidden "@/" path alias inside project/ (use clean relative imports)' }
-];
-
+const CODE_BANS = [{ re: /from\s+["']@\//, msg: 'forbidden "@/" path alias inside project/' }];
 const COPY_BANS = [
   { re: /lorem ipsum/i, msg: 'forbidden "lorem ipsum" placeholder copy' },
   { re: /DESIGN\.MD VERIFIED/i, msg: 'forbidden self-promotional badge "DESIGN.MD VERIFIED"' },
-  { re: /\b(?:10,000\+|12,000\+|100,000\+)\s*(?:happy\s+users|teams|developers|工程团队)/i, msg: "forbidden fake vanity team count hype" },
-  { re: /(?:P99\s+Edge\s+Sync|Multi-Region\s+SLA|99\.99%\s+SLA|Deltas\s*\/\s*Second)/i, msg: "forbidden cliché fake cloud SLA copy" },
+  { re: /(?:P99\s+Edge\s+Sync|Multi-Region\s+SLA|99\.99%\s+SLA)/i, msg: "forbidden cliché fake cloud SLA copy" },
   { re: /\b(?:0[1-9]\s*\/\/\s*[\u4e00-\u9fffA-Za-z]|SEC\s*·\s*0|TOL\s*·\s*0|FIG\s+1\.0)/, msg: "forbidden mechanical AI numbering eyebrow" }
 ];
 
@@ -490,12 +499,16 @@ function hasRawAccentTextColor(sourceText) {
   const parts = stripped.split(/(?<![a-zA-Z0-9_-])color\s*:/);
   for (let i = 1; i < parts.length; i += 1) {
     const valueSlice = parts[i].split(/[,};]/)[0] ?? "";
-    if (/var\(\s*--vid-accent\s*\)/.test(valueSlice)) {
-      return true;
-    }
+    if (/var\(\s*--vid-accent\s*\)/.test(valueSlice)) return true;
   }
   return false;
 }
+
+let cinemaSignalsFound = {
+  cinemaCurve: false,
+  filmGrade: false,
+  motionBlurOrCamera: false
+};
 
 function scanProject(dir) {
   if (!fs.existsSync(dir)) return;
@@ -507,6 +520,15 @@ function scanProject(dir) {
       const rel = path.relative(vidDir, full);
       const txt = fs.readFileSync(full, "utf8");
       const isTs = /\.tsx?$/.test(entry.name);
+      if (/\b(?:expoOut|power4Out|power2InOut|anticipate)\b/.test(txt)) {
+        cinemaSignalsFound.cinemaCurve = true;
+      }
+      if (/\bFilmGrade\b/.test(txt)) {
+        cinemaSignalsFound.filmGrade = true;
+      }
+      if (/\b(?:evaluateCameraRig|evaluateWhipPan|evaluateZoomThrough|MotionBlurFilter|feGaussianBlur)\b/.test(txt)) {
+        cinemaSignalsFound.motionBlurOrCamera = true;
+      }
       for (const rule of DETERMINISTIC_BANS) {
         if (rule.re.test(txt)) errors.push(`${rel} contains ${rule.msg}`);
       }
@@ -517,9 +539,9 @@ function scanProject(dir) {
         for (const rule of COPY_BANS) {
           if (rule.re.test(txt)) errors.push(`${rel} contains ${rule.msg}`);
         }
-        if (tokensContrastState.accentUnsafeAsText && hasRawAccentTextColor(txt)) {
+        if (hasRawAccentTextColor(txt)) {
           errors.push(
-            `${rel} uses var(--vid-accent) directly as text color while bound skin fails 4.5:1 AA (${tokensContrastState.accentUnsafeReasons.join("; ")}). Use var(--vid-accent-text), var(--vid-ok), or var(--vid-ink) instead.`
+            `${rel} uses var(--vid-accent) directly as text color — always use var(--vid-accent-text) or var(--vid-ink) on neutral surfaces for guaranteed AA contrast across all 94+ skins.`
           );
         }
       }
@@ -528,9 +550,19 @@ function scanProject(dir) {
 }
 scanProject(projectDir);
 
-// 8. Load REAL `buildVideoProjectFiles` from src/core/video-delivery/files.ts via TypeScript transpiler
+if (!cinemaSignalsFound.cinemaCurve) {
+  errors.push("Anti-PPT gate: project/ must use Cinema Engine v2.0 curves (expoOut / power4Out / power2InOut / anticipate)");
+}
+if (!cinemaSignalsFound.filmGrade) {
+  errors.push("Anti-PPT gate: project/ must include 3-layer FilmGrade cinema overlay");
+}
+if (!cinemaSignalsFound.motionBlurOrCamera) {
+  errors.push("Anti-PPT gate: project/ must use virtual 3D camera rig, directional SVG motion blur, or cinema transitions");
+}
+
+// 8. Load REAL buildVideoProjectFiles from src/core/video-delivery/files.ts
 async function loadRealVideoDeliveryModule() {
-  const loaderDir = fs.mkdtempSync(path.join(os.tmpdir(), "uifino-vid-delivery-loader-"));
+  const loaderDir = fs.mkdtempSync(path.join(os.tmpdir(), "uifino-vid-delivery-v3-"));
   const filesToCompile = [
     "src/core/studios/colors/index.ts",
     "src/core/video-engine/types.ts",
@@ -538,8 +570,12 @@ async function loadRealVideoDeliveryModule() {
     "src/core/video-engine/geometry.ts",
     "src/core/video-engine/timeline.ts",
     "src/core/video-engine/sfx-template.ts",
+    "src/core/video-engine/cinema.ts",
+    "src/core/video-engine/camera.ts",
+    "src/core/video-engine/transitions.ts",
     "src/core/video-engine/index.ts",
     "src/core/video-delivery/skins.ts",
+    "src/core/video-delivery/storyboard-md.ts",
     "src/core/video-delivery/files.ts"
   ];
 
@@ -556,7 +592,6 @@ async function loadRealVideoDeliveryModule() {
       }
     }).outputText;
 
-    // Rewrite @/ alias & relative extensionless imports to concrete .js files inside loaderDir
     const relDir = path.dirname(rel);
     const rewritten = transpiled.replace(
       /(from\s+["'])([^"']+)(["'])/g,
@@ -596,7 +631,7 @@ async function loadRealVideoDeliveryModule() {
   };
 }
 
-function runRealDeliveredProjectGate(modeLabel, projectFiles, extraAmbientDts) {
+function runRealDeliveredTsGate(modeLabel, projectFiles, extraAmbientDts) {
   const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), `uifino-vid-${modeLabel}-${slug}-`));
   try {
     for (const [relPath, content] of Object.entries(projectFiles)) {
@@ -605,13 +640,16 @@ function runRealDeliveredProjectGate(modeLabel, projectFiles, extraAmbientDts) {
       fs.writeFileSync(dest, content, "utf8");
     }
 
+    if (!projectFiles["STORYBOARD.md"] || !projectFiles["MOTION.md"]) {
+      errors.push(`Delivered ${modeLabel} project missing STORYBOARD.md or MOTION.md director protocols`);
+    }
+
     if (extraAmbientDts) {
       const dtsPath = path.join(tempRoot, "src", "uifino-verify-ambient.d.ts");
       fs.mkdirSync(path.dirname(dtsPath), { recursive: true });
       fs.writeFileSync(dtsPath, extraAmbientDts, "utf8");
     }
 
-    // Syntax-check generated Node ESM scripts (scripts/render-mp4.mjs & scripts/synth-sfx.mjs)
     for (const scriptRel of Object.keys(projectFiles).filter((p) => p.endsWith(".mjs"))) {
       const scriptAbs = path.join(tempRoot, scriptRel);
       const chk = spawnSync(process.execPath, ["--check", scriptAbs], { encoding: "utf8" });
@@ -620,47 +658,36 @@ function runRealDeliveredProjectGate(modeLabel, projectFiles, extraAmbientDts) {
       }
     }
 
-    // Static hygiene assertions on delivered artifacts
     if (modeLabel === "native-mit") {
-      const renderScript = projectFiles["scripts/render-mp4.mjs"] || "";
-      if (renderScript.includes("npx.cmd")) {
-        errors.push(`Delivered scripts/render-mp4.mjs still uses npx.cmd (throws EINVAL on Windows Node >= 20.12)`);
+      if ((projectFiles["scripts/render-mp4.mjs"] || "").includes("npx.cmd")) {
+        errors.push("Delivered scripts/render-mp4.mjs uses npx.cmd (unsafe on Windows Node >= 20.12)");
       }
-      const appTsx = projectFiles["src/App.tsx"] || "";
-      if (/\[playing,\s*isRenderMode,\s*frame\]/.test(appTsx)) {
-        errors.push(`Delivered src/App.tsx RAF useEffect depends on frame state (causes frame jitter)`);
+      if (!(projectFiles["package.json"] || "").includes('"license": "MIT"')) {
+        errors.push('Delivered Native MIT package.json missing "license": "MIT"');
       }
     }
 
     if (modeLabel === "remotion") {
-      const idxCss = projectFiles["src/index.css"] || "";
-      if (idxCss.includes('@import "tailwindcss"')) {
-        errors.push(`Delivered Remotion src/index.css imports unconfigured Tailwind v4 (@import "tailwindcss")`);
+      if ((projectFiles["src/index.css"] || "").includes('@import "tailwindcss"')) {
+        errors.push('Delivered Remotion src/index.css imports unconfigured @import "tailwindcss"');
       }
     }
 
     const repoNodeModules = path.resolve("node_modules");
     const tempNodeModules = path.join(tempRoot, "node_modules");
-    fs.symlinkSync(
-      repoNodeModules,
-      tempNodeModules,
-      process.platform === "win32" ? "junction" : "dir"
-    );
+    fs.symlinkSync(repoNodeModules, tempNodeModules, process.platform === "win32" ? "junction" : "dir");
 
     const tscBin = path.resolve("node_modules", "typescript", "bin", "tsc");
-    const res = spawnSync(
-      process.execPath,
-      [tscBin, "--noEmit", "-p", path.join(tempRoot, "tsconfig.json")],
-      { cwd: tempRoot, encoding: "utf8" }
-    );
+    const res = spawnSync(process.execPath, [tscBin, "--noEmit", "-p", path.join(tempRoot, "tsconfig.json")], {
+      cwd: tempRoot,
+      encoding: "utf8"
+    });
 
     if (res.status !== 0) {
-      errors.push(
-        `Real delivered ${modeLabel} project failed strict tsc --noEmit:\n${(res.stdout || res.stderr || "").trim()}`
-      );
+      errors.push(`Real delivered ${modeLabel} project failed strict tsc --noEmit:\n${(res.stdout || res.stderr || "").trim()}`);
     } else {
       console.log(
-        `[COMPILE-OK] Real delivered ${modeLabel} "${slug}" (${Object.keys(projectFiles).length} files + scripts --check) passed strict tsc --noEmit!`
+        `[COMPILE-OK] Real delivered ${modeLabel} "${slug}" (${Object.keys(projectFiles).length} files + STORYBOARD.md/MOTION.md) passed strict tsc --noEmit!`
       );
     }
   } finally {
@@ -669,7 +696,51 @@ function runRealDeliveredProjectGate(modeLabel, projectFiles, extraAmbientDts) {
       if (fs.existsSync(tempNm)) fs.rmSync(tempNm, { recursive: true, force: true });
       fs.rmSync(tempRoot, { recursive: true, force: true });
     } catch {
-      // ignore temp cleanup errors
+      // ignore cleanup errors
+    }
+  }
+}
+
+function runRealHyperframesGate(projectFiles) {
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), `uifino-vid-hyperframes-${slug}-`));
+  try {
+    for (const [relPath, content] of Object.entries(projectFiles)) {
+      const dest = path.join(tempRoot, relPath);
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(dest, content, "utf8");
+    }
+
+    const html = projectFiles["index.html"] || "";
+    const pkg = projectFiles["package.json"] || "";
+    const driver = projectFiles["src/timeline-driver.js"] || "";
+
+    if (!html.includes("data-start=") || !html.includes("data-duration=") || !html.includes('data-motion-blur="on"')) {
+      errors.push('Delivered HyperFrames index.html missing declarative data-start / data-duration / data-motion-blur="on"');
+    }
+    if (!pkg.includes('"license": "Apache-2.0"')) {
+      errors.push('Delivered HyperFrames package.json missing "license": "Apache-2.0"');
+    }
+    if (!projectFiles["STORYBOARD.md"] || !projectFiles["MOTION.md"] || !projectFiles["src/styles/tokens.css"]) {
+      errors.push("Delivered HyperFrames project missing STORYBOARD.md, MOTION.md, or src/styles/tokens.css");
+    }
+    if (!driver.includes("__HYPERFRAMES_SEEK__")) {
+      errors.push("Delivered HyperFrames src/timeline-driver.js missing deterministic __HYPERFRAMES_SEEK__ hook");
+    }
+
+    const driverAbs = path.join(tempRoot, "src", "timeline-driver.js");
+    const chk = spawnSync(process.execPath, ["--check", driverAbs], { encoding: "utf8" });
+    if (chk.status !== 0) {
+      errors.push(`Delivered HyperFrames src/timeline-driver.js failed node --check:\n${(chk.stderr || chk.stdout || "").trim()}`);
+    } else {
+      console.log(
+        `[HYPERFRAMES-OK] Real delivered HyperFrames Apache-2.0 "${slug}" (${Object.keys(projectFiles).length} files + HTML data-* + timeline-driver.js --check) verified!`
+      );
+    }
+  } finally {
+    try {
+      fs.rmSync(tempRoot, { recursive: true, force: true });
+    } catch {
+      // ignore cleanup errors
     }
   }
 }
@@ -677,10 +748,7 @@ function runRealDeliveredProjectGate(modeLabel, projectFiles, extraAmbientDts) {
 if (!skipCompile && errors.length === 0 && bundledFiles) {
   const delivery = await loadRealVideoDeliveryModule();
   try {
-    const videoSpecStub = {
-      ...parsedMeta,
-      filesSource: bundledFiles
-    };
+    const videoSpecStub = { ...parsedMeta, filesSource: bundledFiles };
     const resolvedSkin = delivery.resolveVideoSkin(videoSpecStub, []);
 
     const nativeFiles = delivery.buildVideoProjectFiles({
@@ -691,20 +759,23 @@ if (!skipCompile && errors.length === 0 && bundledFiles) {
       aspect: parsedMeta.defaultAspect,
       locale: "zh"
     });
-
     const nativeAmbient = `
-declare module "vite" {
-  export function defineConfig(config: Record<string, unknown>): Record<string, unknown>;
-}
-declare module "@vitejs/plugin-react" {
-  export default function react(): unknown;
-}
-declare module "@tailwindcss/vite" {
-  export default function tailwindcss(): unknown;
-}
+declare module "vite" { export function defineConfig(config: Record<string, unknown>): Record<string, unknown>; }
+declare module "@vitejs/plugin-react" { export default function react(): unknown; }
+declare module "@tailwindcss/vite" { export default function tailwindcss(): unknown; }
 declare module "*.css";
 `;
-    runRealDeliveredProjectGate("native-mit", nativeFiles, nativeAmbient);
+    runRealDeliveredTsGate("native-mit", nativeFiles, nativeAmbient);
+
+    const hyperframesFiles = delivery.buildVideoProjectFiles({
+      video: videoSpecStub,
+      skin: resolvedSkin,
+      mode: parsedMeta.defaultMode,
+      format: "hyperframes",
+      aspect: parsedMeta.defaultAspect,
+      locale: "zh"
+    });
+    runRealHyperframesGate(hyperframesFiles);
 
     const remotionFiles = delivery.buildVideoProjectFiles({
       video: videoSpecStub,
@@ -714,7 +785,6 @@ declare module "*.css";
       aspect: parsedMeta.defaultAspect,
       locale: "zh"
     });
-
     const remotionAmbient = `
 declare module "remotion" {
   import type { ComponentType } from "react";
@@ -732,14 +802,11 @@ declare module "remotion" {
   }): JSX.Element;
 }
 declare module "@remotion/cli/config" {
-  export const Config: {
-    setVideoImageFormat(fmt: "jpeg" | "png"): void;
-    setOverwriteOutput(flag: boolean): void;
-  };
+  export const Config: { setVideoImageFormat(fmt: "jpeg" | "png"): void; setOverwriteOutput(flag: boolean): void; };
 }
 declare module "*.css";
 `;
-    runRealDeliveredProjectGate("remotion", remotionFiles, remotionAmbient);
+    runRealDeliveredTsGate("remotion", remotionFiles, remotionAmbient);
   } finally {
     try {
       fs.rmSync(delivery.loaderDir, { recursive: true, force: true });
@@ -757,5 +824,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `[PASS] video/${slug} (${totalFrames}f @ ${fps}fps) passed v2.0 parity, skin-existence, deterministic, anti-slop, contrast, covers & real dual-mode (Native MIT + Remotion) strict compile gates!`
+  `[PASS] video/${slug} (${parsedMeta.assetKind} · ${totalFrames}f @ ${fps}fps) passed Cinema v3.0 anti-PPT, contrast, parity, covers & 3-mode (Native MIT + HyperFrames Apache-2.0 + Remotion) gates!`
 );

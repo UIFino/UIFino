@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ChevronDown,
@@ -12,13 +12,17 @@ import {
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { parseAsString, useQueryState } from "nuqs";
+import { toast } from "sonner";
 import { DualSwatch } from "@/components/primitives/dual-swatch";
 import { SearchInput } from "@/components/primitives/input";
 import { SegmentedControl } from "@/components/primitives/segmented";
 import type { ThemeMode } from "@/core/tokens";
 import {
+  parseMotionParamsParam,
   parseSlotOverridesParam,
+  resolveVideoMotionParams,
   resolveVideoSlotValues,
+  serializeMotionParamsParam,
   serializeSlotOverridesParam
 } from "@/core/video-delivery";
 import {
@@ -26,6 +30,7 @@ import {
   clampFrame,
   findActiveScene,
   isVideoAspectRatio,
+  isVideoExportFormat,
   type VideoAspectRatio,
   type VideoExportFormat
 } from "@/core/video-engine";
@@ -43,6 +48,7 @@ import {
   type VideoCategoryFilter,
   type VideoTemplateSpec
 } from "@/registry/videos";
+import { REAL_PRODUCT_MEDIA_PRESETS, resolveProductMediaUrl } from "@/registry/videos/_cinema";
 import { VideoBreakdownSections } from "./breakdown-sections";
 import { VideoRightInspector } from "./right-inspector";
 import { VideoSourceCodeView } from "./source-code-view";
@@ -66,6 +72,8 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
   const [frameParam] = useQueryState("frame", parseAsString);
   const [autoplayParam] = useQueryState("autoplay", parseAsString);
   const [slotsParam, setSlotsParam] = useQueryState("slots", parseAsString);
+  const [paramsParam, setParamsParam] = useQueryState("params", parseAsString);
+  const [mediaParam, setMediaParam] = useQueryState("media", parseAsString);
 
   const [origin, setOrigin] = useState("https://uifino.dev");
   useEffect(() => {
@@ -81,7 +89,7 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
     : video.defaultAspect;
   const mode: ThemeMode =
     modeParam === "light" || modeParam === "dark" ? modeParam : video.defaultMode;
-  const format: VideoExportFormat = formatParam === "remotion" ? "remotion" : "native";
+  const format: VideoExportFormat = isVideoExportFormat(formatParam) ? formatParam : "native";
   const isFocusStage = focusParam === "1";
 
   // Deterministic initial frame: honor ?frame=N (paused), else start at posterFrame playing smoothly
@@ -103,13 +111,19 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
       setFrame(video.posterFrame);
       setPlaying(autoplayParam !== "0");
     }
-  }, [video.id, video.posterFrame, video.totalFrames, hasLockedUrlFrame, parsedUrlFrame, autoplayParam]);
+  }, [
+    video.id,
+    video.posterFrame,
+    video.totalFrames,
+    hasLockedUrlFrame,
+    parsedUrlFrame,
+    autoplayParam
+  ]);
 
   // Slot overrides synced cleanly with URL `slots` query param
   const [slotOverrides, setSlotOverrides] = useState<Record<string, string>>(() =>
     parseSlotOverridesParam(video, slotsParam)
   );
-
   useEffect(() => {
     setSlotOverrides(parseSlotOverridesParam(video, slotsParam));
   }, [video, slotsParam]);
@@ -118,8 +132,79 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
     () => resolveVideoSlotValues(video, isZh, slotOverrides),
     [video, isZh, slotOverrides]
   );
-
   const hasCustomSlots = Object.keys(slotOverrides).length > 0;
+
+  // Live numeric motion parameter overrides synced with URL `params` query param
+  const [motionOverrides, setMotionOverrides] = useState<Record<string, number>>(() =>
+    parseMotionParamsParam(video, paramsParam)
+  );
+  useEffect(() => {
+    setMotionOverrides(parseMotionParamsParam(video, paramsParam));
+  }, [video, paramsParam]);
+
+  const resolvedMotionParams = useMemo(
+    () => resolveVideoMotionParams(video, motionOverrides),
+    [video, motionOverrides]
+  );
+  const hasCustomParams = Object.keys(motionOverrides).length > 0;
+
+  // Real product screenshot upload (local blob URL cleaned up safely) + preset switcher
+  const [uploadedMediaUrl, setUploadedMediaUrl] = useState<string | null>(null);
+  const uploadedUrlRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (uploadedUrlRef.current) {
+        URL.revokeObjectURL(uploadedUrlRef.current);
+        uploadedUrlRef.current = null;
+      }
+    };
+  }, []);
+
+  const activeMediaPresetId = useMemo(() => {
+    const clean = (mediaParam ?? "").trim().toLowerCase();
+    if (REAL_PRODUCT_MEDIA_PRESETS.some((p) => p.id === clean)) {
+      return clean;
+    }
+    return "linear";
+  }, [mediaParam]);
+
+  const effectiveMediaUrl = useMemo(() => {
+    if (uploadedMediaUrl) return uploadedMediaUrl;
+    if (mediaParam) return resolveProductMediaUrl(mediaParam, video.defaultMediaUrl);
+    return video.defaultMediaUrl;
+  }, [uploadedMediaUrl, mediaParam, video.defaultMediaUrl]);
+
+  const handleUploadMediaFile = (file: File) => {
+    if (uploadedUrlRef.current) {
+      URL.revokeObjectURL(uploadedUrlRef.current);
+    }
+    const nextUrl = URL.createObjectURL(file);
+    uploadedUrlRef.current = nextUrl;
+    setUploadedMediaUrl(nextUrl);
+    void setMediaParam(null);
+    toast.success(
+      isZh ? `已替换真实产品截图：${file.name}` : `Loaded product screenshot: ${file.name}`
+    );
+  };
+
+  const handleSelectMediaPreset = (presetId: string) => {
+    if (uploadedUrlRef.current) {
+      URL.revokeObjectURL(uploadedUrlRef.current);
+      uploadedUrlRef.current = null;
+    }
+    setUploadedMediaUrl(null);
+    void setMediaParam(presetId === "linear" ? null : presetId);
+  };
+
+  const handleResetMedia = () => {
+    if (uploadedUrlRef.current) {
+      URL.revokeObjectURL(uploadedUrlRef.current);
+      uploadedUrlRef.current = null;
+    }
+    setUploadedMediaUrl(null);
+    void setMediaParam(null);
+  };
 
   const bundle = useMemo(
     () =>
@@ -129,9 +214,11 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
         format,
         aspect,
         slotOverrides,
+        motionParams: motionOverrides,
+        mediaUrl: effectiveMediaUrl,
         locale: isZh ? "zh" : "en"
       }),
-    [video, skinParam, mode, format, aspect, slotOverrides, isZh]
+    [video, skinParam, mode, format, aspect, slotOverrides, motionOverrides, effectiveMediaUrl, isZh]
   );
 
   const activeSkin = bundle.activeSkin;
@@ -164,7 +251,7 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
   const prevVid = VIDEO_ITEMS[(currentIdx - 1 + VIDEO_ITEMS.length) % VIDEO_ITEMS.length] ?? video;
   const nextVid = VIDEO_ITEMS[(currentIdx + 1) % VIDEO_ITEMS.length] ?? video;
 
-  // Build shared query string for download / shadcn / fullscreen links (with aspect & locale parity)
+  // Build shared query string for download / shadcn / fullscreen links
   const deliveryParams = new URLSearchParams();
   if (format !== "native") deliveryParams.set("format", format);
   if (!activeSkin.isDefault) deliveryParams.set("skin", activeSkin.id);
@@ -173,6 +260,8 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
   if (!isZh) deliveryParams.set("locale", "en");
   const serializedSlots = serializeSlotOverridesParam(video, slotOverrides);
   if (serializedSlots) deliveryParams.set("slots", serializedSlots);
+  const serializedParams = serializeMotionParamsParam(video, motionOverrides);
+  if (serializedParams) deliveryParams.set("params", serializedParams);
   const deliveryQuery = deliveryParams.toString() ? `?${deliveryParams.toString()}` : "";
 
   const downloadHref = `/api/videos/${video.id}/download${deliveryQuery}`;
@@ -183,6 +272,10 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
   previewParams.set("mode", mode);
   previewParams.set("aspect", aspect);
   if (serializedSlots) previewParams.set("slots", serializedSlots);
+  if (serializedParams) previewParams.set("params", serializedParams);
+  if (!uploadedMediaUrl && activeMediaPresetId !== "linear") {
+    previewParams.set("media", activeMediaPresetId);
+  }
   const isolatedHref = `/preview/videos/${video.id}?${previewParams.toString()}`;
 
   const handleChangeSlot = (key: string, value: string) => {
@@ -200,13 +293,25 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
     void setSlotsParam(null);
   };
 
+  const handleChangeMotionParam = (key: string, value: number) => {
+    const next = { ...motionOverrides, [key]: value };
+    setMotionOverrides(next);
+    const encoded = serializeMotionParamsParam(video, next);
+    void setParamsParam(encoded || null);
+  };
+
+  const handleResetMotionParams = () => {
+    setMotionOverrides({});
+    void setParamsParam(null);
+  };
+
   const handleSelectSkin = (nextSkinId: string) => {
     void setSkinParam(nextSkinId === video.skinId ? null : nextSkinId);
   };
 
   const handlePickSceneFrame = (targetFrame: number) => {
     setFrame(clampFrame(targetFrame, video.totalFrames));
-    setPlaying(true);
+    setPlaying(false);
     void setTabParam(null);
   };
 
@@ -252,14 +357,14 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
               <SearchInput
                 value={railSearch}
                 onChange={(e) => setRailSearch(e.target.value)}
-                placeholder={isZh ? "搜视频 / 品类…" : "Filter videos…"}
+                placeholder={isZh ? "搜大片 / 动作原语…" : "Filter videos…"}
                 wrapperClassName="h-7 px-2"
                 className="text-[11.5px]"
               />
 
               {categoryOptions.length > 2 ? (
                 <select
-                  aria-label={isZh ? "按视频品类筛选" : "Filter by category"}
+                  aria-label={isZh ? "按分类筛选" : "Filter by category"}
                   value={railCategory}
                   onChange={(e) => setRailCategory(e.target.value as VideoCategoryFilter)}
                   className="border-hairline bg-surface text-ink h-7 w-full cursor-pointer border px-2 text-[11px]"
@@ -275,7 +380,7 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
 
             {groupedVideos.length === 0 ? (
               <div className="text-muted px-3 py-4 text-center text-[11.5px]">
-                <div>{isZh ? "没有匹配视频" : "No matches"}</div>
+                <div>{isZh ? "没有匹配资产" : "No matches"}</div>
                 <button
                   type="button"
                   onClick={() => {
@@ -490,6 +595,8 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
                   isZh={isZh}
                   skin={activeSkin}
                   slots={resolvedSlots}
+                  params={resolvedMotionParams}
+                  userMediaUrl={effectiveMediaUrl}
                   onFrameChange={setFrame}
                   onPlayingChange={setPlaying}
                 />
@@ -523,6 +630,10 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
                 isZh={isZh}
                 slotValues={resolvedSlots}
                 hasCustomSlots={hasCustomSlots}
+                motionParamValues={resolvedMotionParams}
+                hasCustomParams={hasCustomParams}
+                activeMediaId={activeMediaPresetId}
+                hasUploadedMedia={Boolean(uploadedMediaUrl)}
                 isolatedHref={isolatedHref}
                 downloadHref={downloadHref}
                 shadcnCommand={shadcnCommand}
@@ -531,11 +642,16 @@ export function VideoDetailView({ videoId }: { readonly videoId: string }) {
                 }
                 onChangeSlot={handleChangeSlot}
                 onResetSlots={handleResetSlots}
+                onChangeMotionParam={handleChangeMotionParam}
+                onResetMotionParams={handleResetMotionParams}
+                onSelectMediaPreset={handleSelectMediaPreset}
+                onUploadMediaFile={handleUploadMediaFile}
+                onResetMedia={handleResetMedia}
                 onSelectSkin={handleSelectSkin}
                 onCopyAiPrompt={() =>
                   void copy(
                     bundle.aiPrompt,
-                    isZh ? "已复制 AI 导演施工指令" : "Copied AI Director prompt"
+                    isZh ? "已复制电影导演施工指令" : "Copied Cinema Director prompt"
                   )
                 }
               />

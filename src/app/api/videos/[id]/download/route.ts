@@ -2,11 +2,16 @@ import { NextResponse } from "next/server";
 import type { ThemeMode } from "@/core/tokens";
 import {
   buildVideoProjectFiles,
+  parseMotionParamsParam,
   parseSlotOverridesParam,
   resolveVideoSkin
 } from "@/core/video-delivery";
 import { buildVideoZipArchive } from "@/core/video-delivery/zip";
-import { isVideoAspectRatio, type VideoExportFormat } from "@/core/video-engine";
+import {
+  isVideoAspectRatio,
+  isVideoExportFormat,
+  type VideoExportFormat
+} from "@/core/video-engine";
 import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
 import { findVideoById } from "@/registry/videos";
 
@@ -21,14 +26,14 @@ export async function GET(
 
   if (!video) {
     return NextResponse.json(
-      { error: `Video template "${id}" not found.` },
+      { error: `Video asset "${id}" not found.` },
       { status: 404 }
     );
   }
 
   const { searchParams } = new URL(request.url);
   const formatParam = searchParams.get("format")?.trim();
-  const format: VideoExportFormat = formatParam === "remotion" ? "remotion" : "native";
+  const format: VideoExportFormat = isVideoExportFormat(formatParam) ? formatParam : "native";
   const requestedSkin = searchParams.get("skin")?.trim() || undefined;
   const modeParam = searchParams.get("mode")?.trim();
   const mode: ThemeMode =
@@ -37,6 +42,7 @@ export async function GET(
   const aspect = isVideoAspectRatio(aspectParam) ? aspectParam : video.defaultAspect;
   const locale = searchParams.get("locale")?.trim() === "en" ? "en" : "zh";
   const slotOverrides = parseSlotOverridesParam(video, searchParams.get("slots"));
+  const motionParams = parseMotionParamsParam(video, searchParams.get("params"));
 
   const resolvedSkin = resolveVideoSkin(video, ALL_WORKBENCH_SKINS, requestedSkin);
   const files = buildVideoProjectFiles({
@@ -46,11 +52,12 @@ export async function GET(
     format,
     aspect,
     slotOverrides,
+    motionParams,
     locale
   });
 
   const parts = [video.id];
-  if (format === "remotion") parts.push("remotion");
+  if (format !== "native") parts.push(format);
   if (!resolvedSkin.isDefault) parts.push(resolvedSkin.id);
   const archiveName = parts.join("-");
   const archive = buildVideoZipArchive(archiveName, files);

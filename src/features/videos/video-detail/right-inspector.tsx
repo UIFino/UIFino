@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
   CheckCircle2,
   Copy,
   Download,
   ExternalLink,
+  ImagePlus,
   Package,
   RotateCcw,
+  Sliders,
   Sparkles,
   Terminal
 } from "lucide-react";
@@ -31,6 +33,7 @@ import {
   VIDEO_CATEGORY_LABELS,
   type VideoTemplateSpec
 } from "@/registry/videos";
+import { REAL_PRODUCT_MEDIA_PRESETS } from "@/registry/videos/_cinema";
 
 export interface VideoRightInspectorProps {
   readonly video: VideoTemplateSpec;
@@ -40,12 +43,21 @@ export interface VideoRightInspectorProps {
   readonly isZh: boolean;
   readonly slotValues: Readonly<Record<string, string>>;
   readonly hasCustomSlots: boolean;
+  readonly motionParamValues: Readonly<Record<string, number>>;
+  readonly hasCustomParams: boolean;
+  readonly activeMediaId: string;
+  readonly hasUploadedMedia: boolean;
   readonly isolatedHref: string;
   readonly downloadHref: string;
   readonly shadcnCommand: string;
   readonly onChangeFormat: (next: VideoExportFormat) => void;
   readonly onChangeSlot: (key: string, value: string) => void;
   readonly onResetSlots: () => void;
+  readonly onChangeMotionParam: (key: string, value: number) => void;
+  readonly onResetMotionParams: () => void;
+  readonly onSelectMediaPreset: (presetId: string) => void;
+  readonly onUploadMediaFile: (file: File) => void;
+  readonly onResetMedia: () => void;
   readonly onSelectSkin: (skinId: string) => void;
   readonly onCopyAiPrompt: () => void;
 }
@@ -58,17 +70,27 @@ export function VideoRightInspector({
   isZh,
   slotValues,
   hasCustomSlots,
+  motionParamValues,
+  hasCustomParams,
+  activeMediaId,
+  hasUploadedMedia,
   isolatedHref,
   downloadHref,
   shadcnCommand,
   onChangeFormat,
   onChangeSlot,
   onResetSlots,
+  onChangeMotionParam,
+  onResetMotionParams,
+  onSelectMediaPreset,
+  onUploadMediaFile,
+  onResetMedia,
   onSelectSkin,
   onCopyAiPrompt
 }: VideoRightInspectorProps) {
   const t = useTranslations("videos");
   const { copy } = useClipboard();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [paletteMode, setPaletteMode] = useState<ThemeMode>(stageMode);
   const [skinQuery, setSkinQuery] = useState("");
@@ -107,9 +129,29 @@ export function VideoRightInspector({
       .slice(0, 12);
   }, [skinQuery]);
 
+  const zipTag =
+    format === "hyperframes"
+      ? "Apache-2.0 .zip"
+      : format === "remotion"
+        ? "Remotion .zip"
+        : "MIT .zip";
+
+  const licenseBadge =
+    format === "hyperframes"
+      ? isZh
+        ? "Apache-2.0 免费商用"
+        : "Apache-2.0 Commercial"
+      : format === "remotion"
+        ? isZh
+          ? "Remotion (4人+需授权)"
+          : "Remotion (4+ License)"
+        : isZh
+          ? "MIT 免费商用"
+          : "MIT Commercial";
+
   return (
     <aside className="border-hairline bg-surface/40 min-w-0 overflow-x-hidden border-t xl:sticky xl:top-[calc(var(--header-h)+44px)] xl:h-[calc(100dvh-var(--header-h)-44px)] xl:overflow-y-auto xl:border-t-0 xl:border-l">
-      {/* Region 1: Identity, Format Toggle & Primary Delivery Actions */}
+      {/* Region 1: Identity, 3-Mode Open-Source Export Toggle & Primary Actions */}
       <div className="border-hairline grid min-w-0 gap-3 border-b p-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -130,18 +172,23 @@ export function VideoRightInspector({
           </div>
         </div>
 
-        {/* Native MIT vs Remotion Format Switcher */}
-        <div className="flex items-center justify-between gap-2">
-          <span className="eyebrow-mono">{isZh ? "工程格式" : "EXPORT FORMAT"}</span>
+        {/* 3-Mode Open-Source Commercializable Switcher: Native MIT / HyperFrames / Remotion */}
+        <div className="grid gap-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="eyebrow-mono">{isZh ? "三模导出" : "3-MODE EXPORT"}</span>
+            <span className="text-accent-text font-mono text-[10px]">{licenseBadge}</span>
+          </div>
           <SegmentedControl
-            ariaLabel={isZh ? "工程格式切换" : "Export format"}
+            ariaLabel={isZh ? "开源工程格式切换" : "Export format"}
             options={[
               { value: "native" as VideoExportFormat, label: t("formatNative") },
+              { value: "hyperframes" as VideoExportFormat, label: t("formatHyperframes") },
               { value: "remotion" as VideoExportFormat, label: t("formatRemotion") }
             ]}
             value={format}
             onChange={onChangeFormat}
-            itemClassName="h-[26px] px-2.5 text-[11px]"
+            className="w-full"
+            itemClassName="h-[26px] flex-1 px-1.5 text-[10.5px]"
           />
         </div>
 
@@ -151,9 +198,7 @@ export function VideoRightInspector({
               <Download className="h-3.5 w-3.5" />
               <span>{t("downloadProjectZip")}</span>
             </span>
-            <span className="font-mono text-[11px] opacity-80">
-              {format === "native" ? "MIT .zip" : "Remotion .zip"}
-            </span>
+            <span className="font-mono text-[11px] opacity-80">{zipTag}</span>
           </Button>
         </a>
 
@@ -211,7 +256,125 @@ export function VideoRightInspector({
         </button>
       </div>
 
-      {/* Region 2: Lightweight Copy Quick-Fill Slots (Live Sync) */}
+      {/* Region 2: Real Product Screenshot Uploader & Preset Switcher */}
+      {video.supportsUserMedia ? (
+        <div className="border-hairline grid gap-2.5 border-b p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="eyebrow-mono inline-flex items-center gap-1.5">
+              <ImagePlus className="text-accent-text h-3 w-3" />
+              <span>{t("productMediaTitle")}</span>
+            </span>
+            {hasUploadedMedia || activeMediaId !== "linear" ? (
+              <button
+                type="button"
+                onClick={onResetMedia}
+                className="text-accent-text inline-flex cursor-pointer items-center gap-1 font-mono text-[10.5px] hover:underline"
+              >
+                <RotateCcw className="h-3 w-3" />
+                <span>{t("resetSlots")}</span>
+              </button>
+            ) : null}
+          </div>
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            className="hidden"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) {
+                onUploadMediaFile(file);
+                e.target.value = "";
+              }
+            }}
+          />
+
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="border-hairline bg-canvas text-ink hover:border-accent-border hover:text-accent-text flex h-8 w-full cursor-pointer items-center justify-center gap-1.5 border border-dashed px-2.5 text-[11.5px] font-medium transition-colors"
+          >
+            <ImagePlus className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">
+              {hasUploadedMedia ? t("replaceUploadedMedia") : t("uploadProductMedia")}
+            </span>
+          </button>
+
+          <div className="grid grid-cols-5 gap-1">
+            {REAL_PRODUCT_MEDIA_PRESETS.map((preset) => {
+              const isSelected = !hasUploadedMedia && activeMediaId === preset.id;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => onSelectMediaPreset(preset.id)}
+                  className={cn(
+                    "flex h-6 cursor-pointer items-center justify-center border px-1 font-mono text-[10px] transition-colors",
+                    isSelected
+                      ? "border-accent-border bg-accent-soft text-accent-text font-semibold"
+                      : "border-hairline bg-canvas text-muted hover:text-ink"
+                  )}
+                >
+                  <span className="truncate">{isZh ? preset.labelZh : preset.labelEn}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Region 3: Live Motion Feel Sliders */}
+      {video.motionParams && video.motionParams.length > 0 ? (
+        <div className="border-hairline grid gap-2.5 border-b p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="eyebrow-mono inline-flex items-center gap-1.5">
+              <Sliders className="text-accent-text h-3 w-3" />
+              <span>{t("motionParamsTitle")}</span>
+            </span>
+            {hasCustomParams ? (
+              <button
+                type="button"
+                onClick={onResetMotionParams}
+                className="text-accent-text inline-flex cursor-pointer items-center gap-1 font-mono text-[10.5px] hover:underline"
+              >
+                <RotateCcw className="h-3 w-3" />
+                <span>{t("resetSlots")}</span>
+              </button>
+            ) : null}
+          </div>
+
+          <div className="grid gap-2.5">
+            {video.motionParams.map((spec) => {
+              const val = motionParamValues[spec.key] ?? spec.defaultValue;
+              return (
+                <label key={spec.key} className="grid gap-1">
+                  <span className="flex items-center justify-between text-[11px]">
+                    <span className="text-muted font-medium">
+                      {isZh ? spec.labelZh : spec.labelEn}
+                    </span>
+                    <span className="text-ink font-mono text-[10.5px] tabular-nums">
+                      {val}
+                      {spec.unit ?? ""}
+                    </span>
+                  </span>
+                  <input
+                    type="range"
+                    min={spec.min}
+                    max={spec.max}
+                    step={spec.step}
+                    value={val}
+                    onChange={(e) => onChangeMotionParam(spec.key, Number(e.target.value))}
+                    className="accent-[var(--accent-text)] h-1.5 w-full cursor-pointer"
+                  />
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Region 4: Lightweight Copy Quick-Fill Slots (Live Sync) */}
       <div className="border-hairline grid gap-2.5 border-b p-4">
         <div className="flex items-center justify-between gap-2">
           <span className="eyebrow-mono">{t("quickSlotsTitle")}</span>
@@ -253,7 +416,7 @@ export function VideoRightInspector({
         </div>
       </div>
 
-      {/* Region 3: Compatible Skins + Full 94-Skin Search + 7-Swatch Contrast Ribbon */}
+      {/* Region 5: Compatible Skins + Full Skin Search + 7-Swatch Contrast Ribbon */}
       <div className="border-hairline grid gap-3 border-b p-4">
         <div className="flex items-center justify-between gap-2">
           <span className="eyebrow-mono">{t("compatibleSkinsTitle")}</span>
@@ -295,7 +458,6 @@ export function VideoRightInspector({
           })}
         </div>
 
-        {/* Search across all catalog brands & UI styles dynamically */}
         <SearchInput
           value={skinQuery}
           onChange={(e) => setSkinQuery(e.target.value)}
@@ -320,7 +482,7 @@ export function VideoRightInspector({
                     "flex h-6 cursor-pointer items-center gap-1.5 border px-1.5 text-left text-[11px] transition-colors",
                     active
                       ? "border-accent-border bg-accent-soft text-accent-text font-semibold"
-                      : "border-transparent text-muted hover:border-hairline hover:bg-surface-hover hover:text-ink"
+                      : "text-muted hover:border-hairline hover:bg-surface-hover hover:text-ink border-transparent"
                   )}
                 >
                   <DualSwatch swatch={[cand.dark.canvas, cand.dark.accent]} />
@@ -336,7 +498,7 @@ export function VideoRightInspector({
         <div className="flex items-center justify-between gap-2 pt-1">
           <span className="inline-flex items-center gap-1.5">
             <span className="eyebrow-mono">--VID-* TOKENS</span>
-            <span className="text-emerald-400 inline-flex items-center gap-0.5 font-mono text-[10px] tabular-nums">
+            <span className="inline-flex items-center gap-0.5 font-mono text-[10px] text-emerald-400 tabular-nums">
               <CheckCircle2 className="h-3 w-3" />
               AA {activeAudit.inkOnCanvas.toFixed(1)}:1
             </span>
@@ -378,7 +540,7 @@ export function VideoRightInspector({
         </div>
       </div>
 
-      {/* Region 4: Fit Guidance, Dependencies & References */}
+      {/* Region 6: Fit Guidance, Dependencies & References */}
       <div className="grid gap-3 p-4">
         <div className="grid gap-1.5 text-[11.5px]">
           <div className="flex items-baseline gap-2">
@@ -398,7 +560,7 @@ export function VideoRightInspector({
         <div className="border-hairline grid gap-1.5 border-t pt-2.5">
           <div className="text-muted flex items-center gap-1.5 font-mono text-[10.5px]">
             <Package className="h-3 w-3" />
-            <span>{isZh ? "外部依赖与版权说明" : "Dependencies & License"}</span>
+            <span>{isZh ? "开源协议与依赖" : "License & Dependencies"}</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {video.dependencies.map((dep) => (
@@ -407,14 +569,14 @@ export function VideoRightInspector({
               </Badge>
             ))}
             <Badge variant="accent" className="font-mono text-[10.5px]">
-              {format === "native" ? "MIT Free Commercial" : "Remotion Compatible"}
+              {licenseBadge}
             </Badge>
           </div>
         </div>
 
         {video.references.length > 0 ? (
           <div className="border-hairline grid gap-1.5 border-t pt-2.5">
-            <div className="eyebrow-mono">{isZh ? "镜头语言参考" : "VISUAL REFERENCES"}</div>
+            <div className="eyebrow-mono">{isZh ? "电影镜头参考" : "CINEMA REFERENCES"}</div>
             <div className="flex flex-wrap gap-1.5">
               {video.references.map((refName) => (
                 <Badge key={refName} className="font-mono text-[10.5px]">

@@ -1,5 +1,155 @@
 {
   "generatedBy": "vindex.mjs",
-  "count": 0,
-  "entries": []
+  "count": 4,
+  "entries": [
+    {
+      "id": "film-launch-30s-interface",
+      "layer": "film",
+      "status": "review",
+      "title": {
+        "zh": "界面演示型 30 秒发布片",
+        "en": "30-Second Interface-Led Launch Film"
+      },
+      "summary": {
+        "zh": "先亮成品，再推近一个任务、点击后甩镜到执行过程，用结果卡收束，最后点击翻页到结尾卡；30 秒、120 BPM，适合有清晰界面的产品首发。",
+        "en": "Show the finished board, push into one task, click and whip to the run, land on the result card, then click through to the end card; 30 seconds at 120 BPM, for a product whose interface does the talking."
+      },
+      "purposes": [
+        "launch"
+      ],
+      "platforms": [
+        "x",
+        "youtube",
+        "producthunt",
+        "website",
+        "bilibili"
+      ],
+      "tags": [
+        "interface-led",
+        "launch",
+        "focus-pull",
+        "whip-pan",
+        "click-cut",
+        "end-card",
+        "product-ui",
+        "120bpm"
+      ],
+      "canvas": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "duration": 30
+      },
+      "uses": [
+        "motion-headline-settle",
+        "shot-ui-focus-pull",
+        "motion-whip-pan"
+      ]
+    },
+    {
+      "id": "motion-headline-settle",
+      "layer": "motion",
+      "status": "review",
+      "title": {
+        "zh": "标题逐词升起落定",
+        "en": "Headline Settle"
+      },
+      "summary": {
+        "zh": "一句标题逐词从遮罩里升起，长尾减速落定后完全静止，只染一个强调词；适合任何片子的开场主张。",
+        "en": "A headline rises word by word out of a mask, settles on a long ease-out, then stays dead still with one accent word; an opener for any film."
+      },
+      "purposes": [
+        "any"
+      ],
+      "platforms": [
+        "any"
+      ],
+      "tags": [
+        "title",
+        "text-reveal",
+        "mask",
+        "per-word",
+        "headline",
+        "minimal"
+      ],
+      "canvas": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "duration": 3
+      },
+      "uses": []
+    },
+    {
+      "id": "motion-whip-pan",
+      "layer": "motion",
+      "status": "published",
+      "title": {
+        "zh": "甩镜转场",
+        "en": "Whip Pan"
+      },
+      "summary": {
+        "zh": "一个镜头在紧挨的两个画面上整幅平移：前段加速、后段减速，速度在中间衔接，运动模糊连续，没有硬切。适合在两个界面画面之间做干脆的切换。",
+        "en": "One camera sweeps a full frame across two views sitting edge to edge: accelerate, then decelerate with matched speed and continuous motion blur, no hard cut. For a clean move between two product views."
+      },
+      "purposes": [
+        "any"
+      ],
+      "platforms": [
+        "any"
+      ],
+      "tags": [
+        "transition",
+        "whip-pan",
+        "motion-blur",
+        "velocity-match",
+        "camera-move"
+      ],
+      "canvas": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "duration": 2.5
+      },
+      "uses": [],
+      "poster": "/videos/motion-whip-pan/poster.jpg",
+      "preview": "/videos/motion-whip-pan/preview.mp4"
+    },
+    {
+      "id": "shot-ui-focus-pull",
+      "layer": "shot",
+      "status": "published",
+      "title": {
+        "zh": "界面推近聚焦",
+        "en": "UI focus pull"
+      },
+      "summary": {
+        "zh": "先给观众看整屏产品界面，再推近到一个控件，周围加白纱虚化，视线被带到要讲的操作上。",
+        "en": "Show the full product screen, then push in on one control while the rest washes out and blurs, so the eye lands on the action being explained."
+      },
+      "purposes": [
+        "launch",
+        "feature"
+      ],
+      "platforms": [
+        "any"
+      ],
+      "tags": [
+        "camera",
+        "zoom",
+        "focus",
+        "product-ui",
+        "light-ui"
+      ],
+      "canvas": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "duration": 5
+      },
+      "uses": [],
+      "poster": "/videos/shot-ui-focus-pull/poster.jpg",
+      "preview": "/videos/shot-ui-focus-pull/preview.mp4"
+    }
+  ]
 }

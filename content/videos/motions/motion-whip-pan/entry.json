@@ -1,0 +1,252 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-whip-pan",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "甩镜转场",
+    "en": "Whip Pan"
+  },
+  "summary": {
+    "zh": "一个镜头在紧挨的两个画面上整幅平移：前段加速、后段减速，速度在中间衔接，运动模糊连续，没有硬切。适合在两个界面画面之间做干脆的切换。",
+    "en": "One camera sweeps a full frame across two views sitting edge to edge: accelerate, then decelerate with matched speed and continuous motion blur, no hard cut. For a clean move between two product views."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "两个产品界面之间的快切",
+      "发布片里从一个功能跳到下一个功能",
+      "想要冲劲但不想用闪白、缩放的转场"
+    ],
+    "en": [
+      "Fast cut between two product views",
+      "Jumping from one feature to the next in a launch film",
+      "When you want energy without flashes or zoom-throughs"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "慢节奏、抒情的叙事",
+      "全片每个接缝都用同一种转场",
+      "两个画面是同一界面的前后状态，更适合原地聚焦"
+    ],
+    "en": [
+      "Slow, lyrical storytelling",
+      "Using it at every seam of a film",
+      "Before and after states of the same screen, where a focus pull fits better"
+    ]
+  },
+  "tags": [
+    "transition",
+    "whip-pan",
+    "motion-blur",
+    "velocity-match",
+    "camera-move"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 2.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "hold-a",
+      "start": 0,
+      "duration": 0.8,
+      "purpose": {
+        "zh": "让观众先看清画面 A",
+        "en": "Let the viewer read frame A"
+      },
+      "visual": {
+        "zh": "Kestrel 首页全出血，完全静止",
+        "en": "Kestrel home, full bleed, completely still"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "accelerate",
+      "start": 0.8,
+      "duration": 0.36,
+      "purpose": {
+        "zh": "镜头在横带上加速，把 A 带出",
+        "en": "Camera accelerates along the strip, carrying A out"
+      },
+      "visual": {
+        "zh": "A 与 B 紧挨成一条横带，整体向左走约 1126px，带运动模糊",
+        "en": "A and B sit edge to edge as one strip, moving left about 1126px with motion blur"
+      },
+      "camera": "horizontal whip",
+      "transition": "power4.in, 0.36s, no hard cut"
+    },
+    {
+      "id": "decelerate",
+      "start": 1.16,
+      "duration": 0.44,
+      "purpose": {
+        "zh": "以相同速度接上，减速让 B 落定",
+        "en": "Picks up at the same speed and decelerates so B settles"
+      },
+      "visual": {
+        "zh": "横带再走约 794px，B 滑入并停稳，模糊随速度消失",
+        "en": "The strip travels another 794px; B slides in and stops, blur fading with speed"
+      },
+      "camera": "horizontal whip",
+      "transition": "expo.out, 0.44s, continuous with the previous beat"
+    },
+    {
+      "id": "hold-b",
+      "start": 1.6,
+      "duration": 0.9,
+      "purpose": {
+        "zh": "B 清晰停稳，给观众读的时间",
+        "en": "B rests sharp so it can be read"
+      },
+      "visual": {
+        "zh": "Kestrel 三张功能卡，完全静止",
+        "en": "Kestrel three feature cards, completely still"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "moveStart",
+      "label": {
+        "zh": "甩动开始时间",
+        "en": "Whip start"
+      },
+      "default": 0.8,
+      "min": 0.2,
+      "max": 1.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "moveDuration",
+      "label": {
+        "zh": "甩动总时长",
+        "en": "Whip total duration"
+      },
+      "default": 0.8,
+      "min": 0.6,
+      "max": 0.9,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "accelShare",
+      "label": {
+        "zh": "加速段占比",
+        "en": "Accelerating share of the move"
+      },
+      "default": 0.45,
+      "min": 0.3,
+      "max": 0.6,
+      "role": "motion"
+    },
+    {
+      "id": "aWidth",
+      "label": {
+        "zh": "画面 A 在窗格里的宽度",
+        "en": "A image width in its pane"
+      },
+      "default": 2560,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "aLeft",
+      "label": {
+        "zh": "画面 A 左偏移",
+        "en": "A image left offset"
+      },
+      "default": -320,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "aTop",
+      "label": {
+        "zh": "画面 A 上偏移",
+        "en": "A image top offset"
+      },
+      "default": -160,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "bWidth",
+      "label": {
+        "zh": "画面 B 在窗格里的宽度",
+        "en": "B image width in its pane"
+      },
+      "default": 1920,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "bLeft",
+      "label": {
+        "zh": "画面 B 左偏移",
+        "en": "B image left offset"
+      },
+      "default": 0,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "bTop",
+      "label": {
+        "zh": "画面 B 上偏移",
+        "en": "B image top offset"
+      },
+      "default": -100,
+      "unit": "px",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "imageA",
+    "imageB",
+    "direction",
+    "moveStart",
+    "moveDuration",
+    "accelShare",
+    "aWidth",
+    "aLeft",
+    "aTop",
+    "bWidth",
+    "bLeft",
+    "bTop"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "cut-the-curve",
+      "title": "Cut the Curve",
+      "url": "https://hyperframes.heygen.com/catalog/components/cut-the-curve",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "asset",
+      "name": "kestrel-home-dark-en.jpg",
+      "license": "Apache-2.0"
+    },
+    {
+      "kind": "asset",
+      "name": "crop-kestrel-features-dark-en.jpg",
+      "license": "Apache-2.0"
+    }
+  ],
+  "poster": 1.7,
+  "license": "Apache-2.0"
+}

@@ -280,7 +280,13 @@ async function dismissBlockingOverlays(cdp, isLoginPage = false) {
           r.width <= 240 &&
           r.height <= 96 &&
           r.top >= vh0 * 0.6;
-        const lbl = `${el.getAttribute("aria-label") || ""} ${el.getAttribute("title") || ""} ${el.innerText || ""}`
+        const lbl = (
+          (el.getAttribute("aria-label") || "") +
+          " " +
+          (el.getAttribute("title") || "") +
+          " " +
+          (el.innerText || "")
+        )
           .slice(0, 80)
           .toLowerCase();
         const isChatOrAssistant =

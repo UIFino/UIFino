@@ -6,12 +6,13 @@ import { textRules } from './text.mjs';
 import { chromeRules } from './chrome.mjs';
 import { colorRules } from './color.mjs';
 import { motionRules } from './motion.mjs';
+import { commentRules } from './comments.mjs';
 import { contentRules } from './content.mjs';
 
 export function lintLook(projectDir, canvas) {
   const ctx = buildContext(projectDir, canvas);
   const R = makeReporter(ctx);
-  for (const rules of [shapeRules, textRules, chromeRules, colorRules, motionRules, contentRules]) rules(ctx, R);
+  for (const rules of [shapeRules, textRules, chromeRules, colorRules, motionRules, contentRules, commentRules]) rules(ctx, R);
   const findings = R.findings;
   findings.sort((a, b) => (a.severity === b.severity ? 0 : a.severity === 'fail' ? -1 : 1) || a.file.localeCompare(b.file) || a.line - b.line);
   return { findings: mergeDuplicates(findings), waivers: R.waivers, files: ctx.files.map((f) => f.rel) };

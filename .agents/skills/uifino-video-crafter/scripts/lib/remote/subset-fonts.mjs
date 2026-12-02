@@ -1,5 +1,5 @@
 // Runs ON THE MAC (shipped over ssh by vgate / vpublish). Usage: node subset-fonts.mjs <projectDir>
-// Builds subset woff2 files of the two bundled variable fonts, containing only the characters
+// Builds subset woff2 files of the curated variable fonts (toolchain/fonts/<slug>/font.ttf + OFL.txt), containing only the characters
 // the project can show, and keeps the weight axis. Skips work when the character set is unchanged.
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -8,10 +8,7 @@ import { fileURLToPath } from 'node:url';
 import subsetFont from 'subset-font';
 
 const TC = dirname(fileURLToPath(import.meta.url));
-const FONTS = [
-  { woff2: 'noto-sans-sc.woff2', ttf: 'noto-sans-sc.ttf', ofl: 'OFL-noto-sans-sc.txt', name: 'Noto Sans SC' },
-  { woff2: 'inter.woff2', ttf: 'inter.ttf', ofl: 'OFL-inter.txt', name: 'Inter' },
-];
+const FONT_DIR = join(TC, 'fonts');
 const PUNCT = '，。、；：？！“”‘’（）《》【】—…·「」『』〈〉～－％＋×÷°·•';
 const project = process.argv[2];
 
@@ -31,7 +28,12 @@ const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
 
 const files = walk(project);
 const sources = files.map((f) => readFileSync(f, 'utf8'));
-const wanted = FONTS.filter((f) => sources.some((s) => s.includes(`assets/fonts/${f.woff2}`)));
+const slugs = new Set();
+for (const src of sources) for (const m of src.matchAll(/assets\/fonts\/([a-z0-9-]+)\.woff2/g)) slugs.add(m[1]);
+const available = readdirSync(FONT_DIR).filter((n) => existsSync(join(FONT_DIR, n, 'font.ttf')));
+const unknown = [...slugs].filter((x) => !available.includes(x));
+if (unknown.length) { console.error('unknown local font(s): ' + unknown.join(', ') + '. Available: ' + available.join(', ')); process.exit(2); }
+const wanted = [...slugs].sort().map((x) => ({ woff2: x + '.woff2', slug: x }));
 if (!wanted.length) { console.log(JSON.stringify({ skipped: 'no local font references' })); process.exit(0); }
 
 let text = '';
@@ -51,17 +53,18 @@ const chars = [...new Set([...text])].filter((c) => c.trim() !== '' || c === ' '
 const outDir = join(project, 'assets', 'fonts');
 mkdirSync(outDir, { recursive: true });
 const hashFile = join(outDir, '.subset-hash');
-const hash = createHash('sha256').update('v1|' + wanted.map((f) => f.woff2).join(',') + '|' + chars).digest('hex').slice(0, 16);
+const hash = createHash('sha256').update('v2|' + wanted.map((f) => f.woff2).join(',') + '|' + chars).digest('hex').slice(0, 16);
 if (existsSync(hashFile) && readFileSync(hashFile, 'utf8').trim() === hash && wanted.every((f) => existsSync(join(outDir, f.woff2))) && existsSync(join(outDir, 'OFL.txt'))) {
   console.log(JSON.stringify({ skipped: 'character set unchanged', chars: [...chars].length, hash }));
   process.exit(0);
 }
 const sizes = {};
 for (const f of wanted) {
-  const buf = await subsetFont(readFileSync(join(TC, 'fonts', f.ttf)), chars, { targetFormat: 'woff2' });
+  const buf = await subsetFont(readFileSync(join(FONT_DIR, f.slug, 'font.ttf')), chars, { targetFormat: 'woff2' });
   writeFileSync(join(outDir, f.woff2), buf);
   sizes[f.woff2] = buf.length;
 }
-writeFileSync(join(outDir, 'OFL.txt'), wanted.map((f) => `=== ${f.name} (SIL Open Font License 1.1) ===\n\n${readFileSync(join(TC, 'fonts', f.ofl), 'utf8')}`).join('\n\n'));
+const licenses = wanted.map((f) => '=== ' + f.slug + ' (SIL Open Font License 1.1) ===\n\n' + readFileSync(join(FONT_DIR, f.slug, 'OFL.txt'), 'utf8'));
+writeFileSync(join(outDir, 'OFL.txt'), licenses.join('\n\n'));
 writeFileSync(hashFile, hash + '\n');
 console.log(JSON.stringify({ generated: sizes, chars: [...chars].length, hash }));

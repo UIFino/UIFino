@@ -72,7 +72,7 @@ export const specMd = (slug, layer) => `# SPEC：${slug}
 
 ## LOOK
 - 色值（中性色最多 5 个，强调色 1 个）：
-- 字体（最多 2 个族；用本地 @font-face，见 SKILL.md 第 3 节第 6 条：assets/fonts/noto-sans-sc.woff2、inter.woff2）：
+- 字体（最多 2 个族；用本地 @font-face，见 SKILL.md 第 3 节第 6 条：assets/fonts/noto-sans-sc.woff2、ibm-plex-sans.woff2；可选 noto-serif-sc、hanken-grotesk、instrument-sans、schibsted-grotesk）：
 - 字号（最多 4 档，最小 28px，竖屏 32px）：
 - 圆角（只用 0 / 8 / 16 / 24 和圆形，最多 3 档）：
 - 阴影（两档）：
@@ -181,9 +181,9 @@ export function introHtml({ width, height, duration }) {
         font-weight: 100 900;
       }
       @font-face {
-        font-family: "Inter";
-        src: url("assets/fonts/inter.woff2");
-        font-weight: 100 900;
+        font-family: "IBM Plex Sans";
+        src: url("assets/fonts/ibm-plex-sans.woff2");
+        font-weight: 100 700;
       }
       [data-composition-id="intro"] {
         position: relative;
@@ -191,7 +191,7 @@ export function introHtml({ width, height, duration }) {
         height: ${height}px;
         background: #0e0f11;
         overflow: hidden;
-        font-family: "Inter", "Noto Sans SC", sans-serif;
+        font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
       }
       [data-composition-id="intro"] #intro-title {
         position: absolute;

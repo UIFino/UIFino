@@ -106,6 +106,7 @@ export function textRules(ctx, R) {
   const declared = new Set(ctx.fontFaces.map((f) => (f.decls['font-family'] || '').replace(/["']/g, '').trim().toLowerCase()));
   for (const [name, where] of families) {
     if (BUNDLED.has(name) && !declared.has(name)) R.add('W30', 'warn', `bundled font "${name}" is used without a local @font-face; the compile step fetches it over the network. Switch to the local convention (@font-face with assets/fonts/${name === 'inter' ? 'inter' : name.replace(/ /g, '-')}.woff2)`, where);
+    if (name === 'inter') R.add('W31', 'warn', 'Inter is a generated-design default; pick a curated local font instead (noto-sans-sc, noto-serif-sc, ibm-plex-sans, hanken-grotesk, instrument-sans, schibsted-grotesk)', where);
   }
   if (sizes.size > 4) R.add('W22', 'warn', `${sizes.size} font-size tiers (${[...sizes.keys()].sort((a, b) => a - b).join(', ')}px); the manual allows 4`, { file: ctx.files[0]?.rel, line: 1 });
   if (weights.size > 3) R.add('W23', 'warn', `${weights.size} font weights (${[...weights].join(', ')}); max 3`, { file: ctx.files[0]?.rel, line: 1 });

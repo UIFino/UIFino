@@ -20,22 +20,22 @@ export const plainSpec: CatalogBrandSpec = {
     "b2b"
   ],
   shortTagsZh: [
-    "桌面网站",
-    "效率办公",
+    "纯白画布",
     "深松绿调",
-    "极速工单"
+    "工单工作台",
+    "全圆胶囊"
   ],
   shortTagsEn: [
-    "Website",
-    "Productivity",
+    "Crisp White",
     "Forest Green",
-    "Support UI"
+    "Support Workspace",
+    "Pill CTAs"
   ],
   goodForZh: [
     "技术客服",
     "工单协作",
-    "B2B 工具",
-    "Agent 工作台"
+    "研发支持",
+    "协作工作台"
   ],
   goodForEn: [
     "B2B Support",
@@ -117,12 +117,14 @@ export const plainSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER swap Plain's #193227 forest green for generic #3B82F6 blue or purple AI mesh gradients.",
     "NEVER apply neon outer glows to product cards—keep soft neutral drop shadows on pure white.",
-    "NEVER center-align the hero; preserve the asymmetric left-copy / right-layered-UI split."
+    "NEVER center-align the hero; preserve the asymmetric left-copy / right-layered-UI split.",
+    "NEVER replace the warm oxblood #28060E and #F7F5F3 stone alternation with uniform dark SaaS gray."
   ],
   antiAiRulesZh: [
     "严禁把深松绿（#193227）替换成俗套 SaaS 蓝或紫色 AI 发光渐变。",
     "严禁给产品界面卡片加荧光外发光，只保留纯净白底上的柔和弥散投影。",
-    "首屏严禁对称居中堆砌，需保持左文右叠层工作台的非对称视觉张力。"
+    "首屏严禁对称居中堆砌，需保持左文右叠层工作台的非对称视觉张力。",
+    "严禁丢掉暖酒红（#28060E）与暖石浅灰（#F7F5F3）交替叙事板块，防止整站沦为单调白底模板。"
   ],
   scraped: plainScrapedData
 };

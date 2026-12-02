@@ -151,3 +151,29 @@ pnpm typecheck
 - **P1 质量瑕疵（强烈建议修复）**：逐条定位与建议
 - **P2 优化建议（不阻塞放行）**：可选打磨项
 - **工作流与门禁脚本反哺建议**（如有）
+
+---
+
+## 五、存量高清批量升级快车道（并发采集 + 精简门禁提速规范）
+
+对**已在架存量站**执行 2x 视网膜高清升级（换高清图，非从零新建站点）时，执行以下高吞吐提速规范，严禁把批量换图做成单站反复手写定制脚本的慢工：
+
+1. **4 路并发一键采集（`batch-harvest.mjs`）**：
+   ```bash
+   node .agents/skills/uifino-catalog-harvester/scripts/batch-harvest.mjs --concurrency 4 --sync-bbox --clean-probe <id1> <id2> ... <id12>
+   ```
+   - 自动为每个 worker 分配隔离调试端口并发抓图，复用首页已加载实例免二次加载；
+   - `--from-spec` 模式按 `scraped.ts` 既有 `sections/*.jpg` 文件名原地覆盖切片（杜绝旧版孤儿文件），`--sync-bbox` 自动回写变化后的切片 `bbox`；
+   - 遇 Turnstile / CAPTCHA（退出码 `4`）自动跳过并确保原磁盘资产零改动，严禁绕过；
+   - **单站精修上限**：严禁为一个站点手写多个临时探针/修图脚本反复打磨。通用脚本批量抓完后，仅对 `validate-brand` 报错、纯白断层或明显破图的个别页面做最多 1 次定向补拍；若官网本身强动态/强拦截导致反复返工，直接如实汇报总控裁决。
+2. **近期合规站走“纯换图”快车道**：
+   - 已有合格文案、规则、双模色板与解剖描述的站点，仅更新 2x 高清截图与发生变化的尺寸/坐标，不重写整份 `scraped.ts` / `index.ts` 文案。
+3. **批量单浏览器真机校验 + 单次全仓检查**：
+   - 单批建议 **10～12 站**；使用多站单浏览器模式一次跑完真机实拍与空洞扫描：
+     ```bash
+     node .agents/skills/uifino-catalog-harvester/scripts/capture-catalog.mjs <id1> <id2> ... --base http://localhost:3000
+     ```
+   - 整批只跑 **1 次** `pnpm typecheck` 与合并定向 `eslint`。
+4. **高清升级批次门禁聚焦高价值检查面**：
+   - 分辨率、`4:4:4` 采样、孤儿文件、暗色 `logoSvg`、对比度、纯白空洞均由 `validate-brand.mjs` + `capture-catalog.mjs` 自动拦截；
+   - 门禁人工读图优先聚焦 **封面 `cover.jpg`、桌面首页 `home-desktop.jpg`、`01-header / 02-hero` 切片、以及真机 `01-list-card-dark.png` & `03-detail-stage.png`**，子页仅抽查或针对脚本 `[WARN]` 定向核查，严禁对无告警的手机子页逐屏做大量 1:1 裁图消耗时间。

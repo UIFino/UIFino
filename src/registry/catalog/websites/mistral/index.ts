@@ -20,15 +20,15 @@ export const mistralSpec: CatalogBrandSpec = {
     "orange"
   ],
   shortTagsZh: [
-    "桌面网站",
-    "人工智能",
-    "暖米像素",
+    "暖米网格",
+    "像素火焰",
+    "直角构图",
     "开源模型"
   ],
   shortTagsEn: [
-    "Website",
-    "AI & LLM",
-    "Warm Pixel",
+    "Warm Ivory Grid",
+    "Pixel Flame",
+    "Sharp Rects",
     "Open Models"
   ],
   goodForZh: [
@@ -90,7 +90,7 @@ export const mistralSpec: CatalogBrandSpec = {
     ink: "#151524",
     muted: "#585866",
     accent: "#FF5229",
-    accentFg: "#FFFFFF"
+    accentFg: "#151524"
   },
   dark: {
     canvas: "#151524",
@@ -105,24 +105,26 @@ export const mistralSpec: CatalogBrandSpec = {
   rules: [
     "Build layouts on a warm cream #FBFBF8 canvas divided by crisp 1px #E4E3DE hairline cells and zero-radius architectural blocks.",
     "Use Mistral's signature stepped sunset-pixel spectrum (#FF8204 amber -> #FF5229 vermilion -> #E51300 red) as geometric edge accents and pixel sprites—never blurry gradients.",
-    "Keep the 49px top bar flush and razor-sharp with a solid #07070B rectangular Start building button on the far right edge.",
+    "Keep the 60px top bar flush and razor-sharp with a solid #07070B rectangular Start building button on the far right edge.",
     "Place enterprise customer logos inside equal-width 1px bordered grid cells directly under the hero headline."
   ],
   rulesZh: [
     "以 #FBFBF8 暖米白画布搭配 1px #E4E3DE 瑞士网格细线，坚持直角几何分区与零模糊渐变原则。",
     "将标志性火焰像素阶梯色（#FF8204 → #FF5229 → #E51300）用于像素徽标、边缘积木块与微精灵点缀，绝不做成模糊光晕。",
-    "49px 紧凑顶栏右侧以纯黑直角 Start building 按钮无缝贴合网线，强化欧洲工业平面设计感。",
+    "60px 紧凑顶栏右侧以纯黑直角 Start building 按钮无缝贴合网线，强化欧洲工业平面设计感。",
     "客户徽标墙采用等宽 1px 网格方格排布，紧贴首屏像素阶梯色带之下形成干净的水平视觉分割。"
   ],
   antiAiRulesEn: [
     "NEVER soften Mistral's stepped pixel orange blocks into blurry CSS radial glows.",
     "NEVER round off the architectural grid cells into bubbly 24px cards.",
-    "NEVER swap the warm #FBFBF8 ivory canvas for cold #FFFFFF or dark purple AI clichés."
+    "NEVER swap the warm #FBFBF8 ivory canvas for cold #FFFFFF or dark purple AI clichés.",
+    "NEVER drop the crisp 1px #E4E3DE editorial hairlines that separate model benchmarks and news rows."
   ],
   antiAiRulesZh: [
     "严禁把 Mistral 的阶梯像素橙红积木模糊化为渐变光斑。",
     "严禁把瑞士方格网改成大圆角气泡卡片。",
-    "严禁将 #FBFBF8 暖米白底板替换成冷纯白或暗紫科技模板。"
+    "严禁将 #FBFBF8 暖米白底板替换成冷纯白或暗紫科技模板。",
+    "严禁去掉贯穿首页与列表的 1px #E4E3DE 瑞士网格细线，否则会丧失工程刊物骨相。"
   ],
   scraped: mistralScrapedData
 };

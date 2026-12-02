@@ -14,10 +14,15 @@ import {
 import { resolveWorkbenchTokens } from "@/core/tokens";
 import {
   buildVideoProjectFiles,
+  parseMotionParamsParam,
   parseSlotOverridesParam,
   resolveVideoSkin
 } from "@/core/video-delivery";
-import { isVideoAspectRatio, type VideoExportFormat } from "@/core/video-engine";
+import {
+  isVideoAspectRatio,
+  isVideoExportFormat,
+  type VideoExportFormat
+} from "@/core/video-engine";
 import { CATALOG_ITEMS, findCatalogBrandById } from "@/registry/catalog";
 import { COMPONENT_CATEGORIES, getAllComponentsFlat } from "@/registry/components";
 import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
@@ -71,10 +76,10 @@ description: Enforce high-craft UI engineering using UIFino DESIGN.md tokens, co
 - [ ] Every async view handles Empty State, Loading Skeleton, Error State, and long-text \`truncate\` / \`min-w-0\`.
 - [ ] Reduced-motion safe: include \`motion-reduce:transition-none\` for custom animations.
 
-## 4. Code Video Anti-Slop Guardrails
-- [ ] Pure deterministic frame math only (\`spring()\` / \`interpolate()\` from \`(frame, fps)\`); NEVER use CSS \`transition\`, \`@keyframes\`, \`setInterval\`, or \`Math.random()\`.
-- [ ] Hold every information scene for >= 1.6s (>= 96 frames @ 60fps) with one unified spring curve and >= 6% safe margin across \`16:9\`, \`9:16\`, and \`1:1\` native reflows.
-- [ ] Bind all colors to \`--vid-*\` tokens and enforce >= 4.5:1 contrast across all switched skins.
+## 4. Code Video Cinema v2.0 Anti-PPT Guardrails
+- [ ] Read \`STORYBOARD.md\` and \`MOTION.md\` first; drive every 3D camera pose, directional motion blur, and spring strictly from \`(frame, fps)\` via Cinema Engine v2.0 (\`expoOut\`, \`power4Out\`, \`evaluateCameraRig\`, \`evaluateWhipPan\`) — NEVER use CSS \`transition\`, \`@keyframes\`, \`setInterval\`, or \`Math.random()\`.
+- [ ] Connect beats continuously (zoom-through, whip-pan blur, match-cut morph) with real product screenshots (\`ProductFrame3D\`) + 3-layer \`FilmGrade\` — NEVER assemble isolated flat PPT slides or hand-coded wireframe mock rectangles.
+- [ ] Bind all colors to \`--vid-*\` tokens, use \`--vid-accent-text\` (never raw \`--vid-accent\`) for text on neutral surfaces, and enforce >= 4.5:1 AA contrast across \`16:9\`, \`9:16\`, and \`1:1\`.
 `
     },
     {
@@ -98,7 +103,7 @@ alwaysApply: true
 - **No Isolated Colors**: Bind Tailwind classes or CSS to theme tokens (\`var(--ui-canvas)\`, \`var(--ui-surface)\`, \`var(--ui-border)\`).
 - **Tabular Metrics**: Add \`tabular-nums\` to prices, KPIs, latency numbers, and table counters.
 - **Edge States Required**: Always implement empty, loading, error, and narrow-screen responsive stacking.
-- **Code Video Discipline**: When generating or editing code videos (\`scaffold_video\`), use pure deterministic \`(frame, fps)\` math with zero CSS transitions/keyframes, >= 1.6s per scene, >= 6% safe margin, and native \`16:9 / 9:16 / 1:1\` reflow.
+- **Cinema Code Video Discipline**: When generating or editing code videos (\`scaffold_video\`), follow \`STORYBOARD.md\` + \`MOTION.md\`, use Cinema Engine v2.0 (\`expoOut\` / \`evaluateCameraRig\` / \`evaluateWhipPan\`) + \`ProductFrame3D\` real screenshots + 3-layer \`FilmGrade\`, zero CSS transitions/keyframes, zero flat PPT cuts, and native \`16:9 / 9:16 / 1:1\` reflow.
 `
     },
     {
@@ -115,7 +120,7 @@ alwaysApply: true
 - **Registry & MCP**: Use \`npx shadcn@latest add <site>/r/<item>.json\` or UIFino MCP tools instead of writing generic boilerplate from scratch.
 - **Typography & Contrast**: Enforce >= 4.5:1 contrast for body copy, negative tracking on large headings, and \`tabular-nums\` on numbers.
 - **Forbidden Patterns**: No rainbow headline gradients, no decorative neon box-shadows, no unstyled overflow on narrow screens.
-- **Code Videos**: Drive every animation frame deterministically from \`(frame, fps)\` bound to \`--vid-*\` tokens; keep scenes >= 1.6s with >= 6% safe margins across \`16:9\`, \`9:16\`, and \`1:1\`.
+- **Cinema Code Videos**: Follow \`STORYBOARD.md\` and \`MOTION.md\`; drive every 3D camera move and directional blur deterministically from \`(frame, fps)\` bound to \`--vid-*\` tokens (\`--vid-accent-text\` for text) across \`16:9\`, \`9:16\`, and \`1:1\`.
 `
     },
     {
@@ -223,6 +228,7 @@ export interface ShadcnRegistryItemOptions {
   readonly aspect?: string;
   readonly locale?: string;
   readonly slots?: string;
+  readonly params?: string;
   readonly expectedKind?: "style" | "brand" | "component" | "template" | "video";
   readonly expectedCategory?: string;
 }
@@ -413,7 +419,9 @@ export function buildShadcnRegistryItem(
     const vidId = clean.startsWith("vid-") ? clean.slice(4) : clean;
     const matchedVid = findVideoById(vidId);
     if (matchedVid) {
-      const format: VideoExportFormat = options.format === "remotion" ? "remotion" : "native";
+      const format: VideoExportFormat = isVideoExportFormat(options.format)
+        ? options.format
+        : "native";
       const mode =
         options.mode === "light" || options.mode === "dark" ? options.mode : matchedVid.defaultMode;
       const aspect = isVideoAspectRatio(options.aspect)
@@ -422,6 +430,7 @@ export function buildShadcnRegistryItem(
       const locale = options.locale === "en" ? "en" : "zh";
       const resolvedSkin = resolveVideoSkin(matchedVid, ALL_WORKBENCH_SKINS, options.skinId);
       const slotOverrides = parseSlotOverridesParam(matchedVid, options.slots);
+      const motionParams = parseMotionParamsParam(matchedVid, options.params);
       const vidFiles = buildVideoProjectFiles({
         video: matchedVid,
         skin: resolvedSkin,
@@ -429,13 +438,16 @@ export function buildShadcnRegistryItem(
         format,
         aspect,
         locale,
-        slotOverrides
+        slotOverrides,
+        motionParams
       });
       const sortedPaths = Object.keys(vidFiles).sort((a, b) => a.localeCompare(b));
       const deps =
         format === "remotion"
           ? Array.from(new Set(["remotion", "@remotion/cli", ...matchedVid.dependencies]))
-          : [...matchedVid.dependencies];
+          : format === "hyperframes"
+            ? []
+            : [...matchedVid.dependencies];
 
       return {
         $schema: "https://ui.shadcn.com/schema/registry-item.json",
@@ -444,9 +456,11 @@ export function buildShadcnRegistryItem(
         title:
           format === "remotion"
             ? `${matchedVid.name} (Remotion · ${resolvedSkin.name})`
-            : resolvedSkin.isDefault
-              ? matchedVid.name
-              : `${matchedVid.name} (${resolvedSkin.name})`,
+            : format === "hyperframes"
+              ? `${matchedVid.name} (HyperFrames Apache-2.0 · ${resolvedSkin.name})`
+              : resolvedSkin.isDefault
+                ? matchedVid.name
+                : `${matchedVid.name} (${resolvedSkin.name})`,
         description: matchedVid.descEn,
         dependencies: deps,
         files: sortedPaths.map((filePath) => ({

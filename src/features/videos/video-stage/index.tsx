@@ -18,6 +18,8 @@ export interface VideoLiveStageProps {
   readonly isZh: boolean;
   readonly skin: ResolvedVideoSkin;
   readonly slots: Readonly<Record<string, string>>;
+  readonly params?: Readonly<Record<string, number>>;
+  readonly userMediaUrl?: string;
   readonly captureRef?: RefObject<HTMLDivElement | null>;
   readonly className?: string;
 }
@@ -34,6 +36,8 @@ export function VideoLiveStage({
   isZh,
   skin,
   slots,
+  params,
+  userMediaUrl,
   captureRef,
   className
 }: VideoLiveStageProps) {
@@ -107,6 +111,8 @@ export function VideoLiveStage({
             mode={mode}
             isZh={isZh}
             slots={slots}
+            params={params}
+            userMediaUrl={userMediaUrl}
           />
         </div>
       </div>

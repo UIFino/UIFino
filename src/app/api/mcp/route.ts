@@ -26,10 +26,16 @@ import { compileStyleCssVariables, compileStyleDesignMd } from "@/core/styles";
 import { getTemplateFiles, resolveTemplateSkin } from "@/core/template-delivery";
 import { type RadiusStop, resolveWorkbenchTokens } from "@/core/tokens";
 import {
+  parseMotionParamsParam,
   parseSlotOverridesParam,
+  serializeMotionParamsParam,
   serializeSlotOverridesParam
 } from "@/core/video-delivery";
-import { isVideoAspectRatio, type VideoExportFormat } from "@/core/video-engine";
+import {
+  isVideoAspectRatio,
+  isVideoExportFormat,
+  type VideoExportFormat
+} from "@/core/video-engine";
 import { CATALOG_ITEMS, findCatalogBrandById } from "@/registry/catalog";
 import {
   COMPONENT_CATEGORIES,
@@ -141,7 +147,7 @@ const MCP_TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        id: { type: "string", description: "Optional template id (e.g. obsidian-saas-kit)" },
+        id: { type: "string", description: "Optional template id (e.g. kestrel-agent-marketing)" },
         skin: {
           type: "string",
           description: "Optional compatible catalog brand or UI style skin id to apply to tokens.css & DESIGN.md"
@@ -157,26 +163,32 @@ const MCP_TOOLS = [
   {
     name: "scaffold_video",
     description:
-      "Search pure-code 60fps launch/changelog/CLI/spotlight/typography/metrics video templates or fetch complete dual-mode (Native MIT or Remotion) source files, storyboard scenes, copy slots, and AI director prompt.",
+      "Search UIFino Cinema Studio v2.0 masterpiece films & motion/camera primitives, or fetch complete 3-mode open-source projects (Native MIT, HyperFrames Apache-2.0, or Remotion) with STORYBOARD.md, MOTION.md, tunable motion params, and copy slots.",
     inputSchema: {
       type: "object",
       properties: {
         id: {
           type: "string",
-          description: "Optional video template id (e.g. kestrel-launch-film)"
+          description: "Optional cinema film or motion primitive id (e.g. aperture-cinema-launch)"
+        },
+        assetKind: {
+          type: "string",
+          enum: ["all", "film", "primitive"],
+          default: "all",
+          description: "Filter by masterpiece cinema film vs reusable motion/camera primitive"
         },
         category: {
           type: "string",
-          enum: ["all", "launch", "changelog", "cli", "spotlight", "typography", "metrics"],
+          enum: ["all", "film", "camera", "transition", "kinetic", "stage"],
           default: "all"
         },
         query: {
           type: "string",
-          description: "Optional keyword search across video name, tags, scenes, and summary"
+          description: "Optional keyword search across video name, tags, beats, and summary"
         },
         format: {
           type: "string",
-          enum: ["native", "remotion"],
+          enum: ["native", "hyperframes", "remotion"],
           default: "native"
         },
         skin: {
@@ -198,7 +210,11 @@ const MCP_TOOLS = [
         },
         slots: {
           type: "object",
-          description: "Optional key-value map of text slot overrides injected live into config.ts"
+          description: "Optional key-value map of text slot overrides injected live into config.ts & STORYBOARD.md"
+        },
+        params: {
+          type: "object",
+          description: "Optional key-value map of numeric cinema motion parameters (e.g. tiltDeg, zoomScale, blurStrength)"
         }
       }
     }
@@ -556,7 +572,8 @@ function executeTool(name: string, args: ToolArgs): unknown {
 
     case "scaffold_video": {
       const id = asString(args.id).trim();
-      const format: VideoExportFormat = asString(args.format) === "remotion" ? "remotion" : "native";
+      const rawFormat = asString(args.format).trim();
+      const format: VideoExportFormat = isVideoExportFormat(rawFormat) ? rawFormat : "native";
       const requestedSkin = asString(args.skin).trim() || undefined;
       const modeArg = asString(args.mode).trim();
       const aspectArg = asString(args.aspect).trim();
@@ -575,6 +592,10 @@ function executeTool(name: string, args: ToolArgs): unknown {
           typeof args.slots === "object" && args.slots !== null
             ? parseSlotOverridesParam(video, JSON.stringify(args.slots))
             : {};
+        const motionParams =
+          typeof args.params === "object" && args.params !== null
+            ? parseMotionParamsParam(video, JSON.stringify(args.params))
+            : {};
 
         const bundle = getVideoDetailBundle(video, {
           skinId: requestedSkin,
@@ -582,7 +603,8 @@ function executeTool(name: string, args: ToolArgs): unknown {
           format,
           aspect,
           locale,
-          slotOverrides
+          slotOverrides,
+          motionParams
         });
 
         const qs = new URLSearchParams();
@@ -593,6 +615,8 @@ function executeTool(name: string, args: ToolArgs): unknown {
         if (locale === "en") qs.set("locale", "en");
         const encodedSlots = serializeSlotOverridesParam(video, slotOverrides);
         if (encodedSlots) qs.set("slots", encodedSlots);
+        const encodedParams = serializeMotionParamsParam(video, motionParams);
+        if (encodedParams) qs.set("params", encodedParams);
         const querySuffix = qs.toString() ? `?${qs.toString()}` : "";
 
         const { filesSource: _fs, CompositionComponent: _cc, ...videoMeta } = video;
@@ -600,6 +624,7 @@ function executeTool(name: string, args: ToolArgs): unknown {
         void _cc;
         return {
           video: videoMeta,
+          assetKind: video.assetKind,
           format,
           mode,
           aspect,
@@ -612,8 +637,11 @@ function executeTool(name: string, args: ToolArgs): unknown {
           compatibleSkinIds: bundle.compatibleSkins.map((s) => s.id),
           scenes: video.scenes,
           textSlots: video.textSlots,
+          motionParams: video.motionParams ?? [],
           directoryTree: bundle.directoryTree,
           cssVariables: bundle.cssVariables,
+          storyboardMd: bundle.storyboardMd,
+          motionMd: bundle.motionMd,
           aiPrompt: bundle.aiPrompt,
           files: bundle.files,
           registryUrl: `/r/vid-${video.id}.json${querySuffix}`,
@@ -622,9 +650,11 @@ function executeTool(name: string, args: ToolArgs): unknown {
         };
       }
 
+      const assetKind = asString(args.assetKind, "all").toLowerCase();
       const category = asString(args.category, "all").toLowerCase();
       const q = asString(args.query).trim().toLowerCase();
       const matched = VIDEO_ITEMS.filter((v) => {
+        const kindOk = assetKind === "all" || !assetKind || v.assetKind === assetKind;
         const catOk = category === "all" || !category || v.category === category;
         const qOk =
           !q ||
@@ -632,6 +662,7 @@ function executeTool(name: string, args: ToolArgs): unknown {
             v.id,
             v.name,
             v.nameZh,
+            v.assetKind,
             v.category,
             v.skinId,
             v.descEn,
@@ -641,19 +672,21 @@ function executeTool(name: string, args: ToolArgs): unknown {
             .join(" ")
             .toLowerCase()
             .includes(q);
-        return catOk && qOk;
+        return kindOk && catOk && qOk;
       });
 
       return {
         total: matched.length,
         items: matched.map((v) => ({
           id: v.id,
+          assetKind: v.assetKind,
           name: v.name,
           nameZh: v.nameZh,
           category: v.category,
           fps: v.fps,
           totalFrames: v.totalFrames,
           supportedAspects: v.supportedAspects,
+          supportsUserMedia: Boolean(v.supportsUserMedia),
           skinId: v.skinId,
           compatibleSkinIds: v.compatibleSkinIds,
           registryUrl: `/r/vid-${v.id}.json`,

@@ -6,6 +6,7 @@ import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
 import { SegmentedControl } from "@/components/primitives/segmented";
 import { useClipboard } from "@/hooks/use-clipboard";
+import { TEMPLATE_ITEMS } from "@/registry/templates";
 
 type CliFlavor = "uifino" | "shadcn";
 
@@ -40,6 +41,8 @@ export function McpCliAndPromptsSection() {
     }
   }, []);
 
+  const primaryTplId = TEMPLATE_ITEMS[0]?.id ?? "kestrel-agent-marketing";
+
   const cliList =
     flavor === "shadcn"
       ? [
@@ -59,9 +62,9 @@ export function McpCliAndPromptsSection() {
             descEn: "Install Linear DESIGN.md & dual-mode CSS variables"
           },
           {
-            cmd: `npx shadcn@latest add ${origin}/r/tpl-obsidian-saas-kit.json`,
-            descZh: "拉取整站工程令牌与路由结构指南",
-            descEn: "Install Obsidian SaaS starter tokens & blueprint"
+            cmd: `npx shadcn@latest add ${origin}/r/tpl-${primaryTplId}.json`,
+            descZh: "拉取整站工程源码、样式令牌与 AI 护栏规范",
+            descEn: "Install complete multi-file starter template & DESIGN.md"
           }
         ]
       : [
@@ -81,7 +84,7 @@ export function McpCliAndPromptsSection() {
             descEn: "Install component + Demo.tsx + tokens.css"
           },
           {
-            cmd: `node scripts/uifino-cli.mjs create obsidian-saas-kit --url ${origin}`,
+            cmd: `node scripts/uifino-cli.mjs create ${primaryTplId} --url ${origin}`,
             descZh: "从本地或自建站点一键拉取多文件整站工程（含 .mcp.json）",
             descEn: "Scaffold complete multi-file starter project + .mcp.json locally"
           }

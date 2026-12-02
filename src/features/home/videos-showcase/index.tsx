@@ -24,7 +24,7 @@ export function HomeVideosShowcase() {
           <div className="flex flex-wrap items-center gap-3">
             <h2 className="heading-section">{t("homeVideosTitle")}</h2>
             <Badge variant="accent">
-              {VIDEO_ITEMS.length} {isZh ? "视频" : "Videos"} · MIT + Remotion
+              {VIDEO_ITEMS.length} {isZh ? "资产" : "Assets"} · MIT · HyperFrames · Remotion
             </Badge>
           </div>
           <Link href="/videos">

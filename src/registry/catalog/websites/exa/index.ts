@@ -20,15 +20,15 @@ export const exaSpec: CatalogBrandSpec = {
     "benchmarks"
   ],
   shortTagsZh: [
-    "桌面网站",
-    "人工智能",
-    "衬线钴蓝",
+    "科研白底",
+    "人文衬线",
+    "钴蓝数据",
     "搜索接口"
   ],
   shortTagsEn: [
-    "Website",
-    "AI & LLM",
-    "Serif Cobalt",
+    "Research Paper",
+    "Editorial Serif",
+    "Cobalt Data",
     "Search API"
   ],
   goodForZh: [
@@ -98,7 +98,7 @@ export const exaSpec: CatalogBrandSpec = {
     border: "#383836",
     ink: "#FFFFFF",
     muted: "#A8A6A0",
-    accent: "#3B6BFF",
+    accent: "#2957F0",
     accentFg: "#FFFFFF"
   },
   rules: [
@@ -116,12 +116,14 @@ export const exaSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER drown the white research canvas in saturated gradients; #0137E1 cobalt only shines when surrounded by #FFFFFF and #FAF9F7.",
     "NEVER use rounded bubbly buttons; 4px crisp corners preserve technical paper precision.",
-    "NEVER omit concrete numeric benchmark percentages next to visual bars."
+    "NEVER omit concrete numeric benchmark percentages next to visual bars.",
+    "NEVER replace editorial serif display headings with generic rounded geometric sans."
   ],
   antiAiRulesZh: [
     "严禁在纯白学术画布上铺设大面积彩底渐变，#0137E1 钴蓝只有在白底与 #FAF9F7 暖灰中才足够锐利。",
     "严禁使用大圆角胶囊主钮，4px 锐角纯黑按钮是学术工程风的关键锚点。",
-    "严禁绘制无具体百分比数字标注的装饰性柱状图。"
+    "严禁绘制无具体百分比数字标注的装饰性柱状图。",
+    "严禁把人文衬线大标题替换成千篇一律的圆润几何无衬线体。"
   ],
   scraped: exaScrapedData
 };

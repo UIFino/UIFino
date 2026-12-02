@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const cosmosScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-01",
   containerMaxWidth: "1200px",
   pages: [
     {
@@ -15,105 +15,75 @@ export const cosmosScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
-          layoutEn: "3-Zone Header",
-          noteZh: "实测高度 92px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 92px top navigation bar with brand mark, primary links, and CTA.",
+          nameZh: "透明画廊对称顶栏",
+          nameEn: "Transparent Gallery Navbar",
+          layoutZh: "左链中标右钮",
+          layoutEn: "Symmetric Header",
+          noteZh: "实测高度 80px，左侧八点花环徽标与三项静谧导航（Explore / Sequence / Shop），中央置 COSMOS 字标，右侧配纯黑全胶囊 Sign up。",
+          noteEn: "80px height pairing the 8-dot rosette and 3 quiet links left, COSMOS wordmark center, and black Sign up pill right.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.71
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 13.33
-            }
+            desktop: { topPct: 0, heightPct: 2.13 },
+            mobile: { topPct: 0, heightPct: 2.4 }
           }
         },
         {
           index: "02",
-          nameZh: "核心首屏与视觉焦点",
-          nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
+          nameZh: "微倾散落图卡与胶囊搜索首屏",
+          nameEn: "Floating Orbit Hero & Pill Search",
+          layoutZh: "漂浮图加胶囊",
+          layoutEn: "Orbit + Pill",
+          noteZh: "纯白画布中央以 72px 紧字距标题配全圆角色轮搜索框与纯黑主钮，四周漂浮微倾斜灵感摄影小卡。",
+          noteEn: "Centers 72px Cosmos Oracle type, color-wheel pill search, and black CTA orbited by tilted inspiration tiles.",
           bounds: {
-            desktop: {
-              topPct: 2.71,
-              heightPct: 25.71
-            },
-            mobile: {
-              topPct: 13.33,
-              heightPct: 21.05
-            }
+            desktop: { topPct: 2.13, heightPct: 24.87 },
+            mobile: { topPct: 2.4, heightPct: 24.6 }
           }
         },
         {
           index: "03",
-          nameZh: "核心能力展示与交互卡片",
-          nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
+          nameZh: "暖灰画廊功能卡与先锋时尚品牌列",
+          nameEn: "Warm Gallery Cards & Fashion Roster",
+          layoutZh: "暖灰卡加字列",
+          layoutEn: "Cards + Type List",
+          noteZh: "在无边框 #F5F4F2 暖灰圆角卡中展示按色检索与 AI 过滤，下方以超大粗体名录罗列 Courrèges、6397、Repetto 等品牌。",
+          noteEn: "Frameless #F5F4F2 cards showcasing color search and AI filters above a monumental fashion brand roster.",
           bounds: {
-            desktop: {
-              topPct: 28.42,
-              heightPct: 29.99
-            },
-            mobile: {
-              topPct: 34.38,
-              heightPct: 24.57
-            }
+            desktop: { topPct: 27, heightPct: 40 },
+            mobile: { topPct: 27, heightPct: 43 }
           }
         },
         {
           index: "04",
-          nameZh: "深度架构、生态集成与客户验证",
-          nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
+          nameZh: "策展人收藏集与全球创意机构背书",
+          nameEn: "Curator Clusters & Creative Logos",
+          layoutZh: "策展卡加标带",
+          layoutEn: "Curators + Logos",
+          noteZh: "展示真实策展人头像与三联灵感卡（Follow 胶囊），下方陈列 Nike、Aēsop、Apple、Spotify 极淡单色徽标。",
+          noteEn: "Highlights real curator moodboard clusters with Follow pills above subtle Nike, Aēsop, Apple, and Spotify marks.",
           bounds: {
-            desktop: {
-              topPct: 58.41,
-              heightPct: 25.71
-            },
-            mobile: {
-              topPct: 58.95,
-              heightPct: 21.05
-            }
+            desktop: { topPct: 67, heightPct: 19 },
+            mobile: { topPct: 70, heightPct: 14 }
           }
         },
         {
           index: "05",
-          nameZh: "底部转化收口与多列目录页脚",
-          nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
+          nameZh: "极简发现宣言与单行留白页脚",
+          nameEn: "Minimalist Closing CTA & Quiet Footer",
+          layoutZh: "宣言加极简脚",
+          layoutEn: "Closing + Footer",
+          noteZh: "以 Discover what's next 大字与纯黑胶囊收束，底部贴边单行排布版权与 Connect / More 轻量链接。",
+          noteEn: "Closes with oversized Discover what's next copy, black pill CTA, and a quiet single-baseline footer.",
           bounds: {
-            desktop: {
-              topPct: 84.12,
-              heightPct: 15.88
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 86, heightPct: 14 },
+            mobile: { topPct: 84, heightPct: 16 }
           }
         }
       ]
     },
     {
       id: "pricing",
-      titleZh: "定价方案",
-      titleEn: "Pricing",
+      titleZh: "灵感探索",
+      titleEn: "Explore",
       path: "/explore",
       url: "https://www.cosmos.so/explore",
       desktopImg: "/catalog/cosmos/pages/pricing-desktop.jpg",
@@ -121,67 +91,49 @@ export const cosmosScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 92px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 92px global header consistent across subpages.",
+          nameZh: "内嵌胶囊搜索的画廊顶栏",
+          nameEn: "Search-Embedded Gallery Navbar",
+          layoutZh: "左链中搜右钮",
+          layoutEn: "Nav + Pill Search",
+          noteZh: "实测高度 80px，子页顶栏中央直接嵌入全圆角视觉搜索胶囊与色轮按钮。",
+          noteEn: "80px height embedding the full-pill visual & color-wheel search bar directly in the center.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 3.68
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 13.33
-            }
+            desktop: { topPct: 0, heightPct: 1.99 },
+            mobile: { topPct: 0, heightPct: 1.44 }
           }
         },
         {
           index: "02",
-          nameZh: "定价方案主体内容区",
-          nameEn: "Pricing Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /explore 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /explore.",
+          nameZh: "五列高密度策展瀑布与主题聚类",
+          nameEn: "5-Column Curated Masonry & Clusters",
+          layoutZh: "五列摄影画墙",
+          layoutEn: "5-Col Photo Grid",
+          noteZh: "大圆角无边框实拍卡片按工业设计、建筑光影、时装廓形与平面排版规整铺展，零多余社交计数器干扰。",
+          noteEn: "Borderless rounded photography tiles spanning industrial design, architecture, fashion, and graphic print.",
           bounds: {
-            desktop: {
-              topPct: 3.68,
-              heightPct: 76.32
-            },
-            mobile: {
-              topPct: 13.33,
-              heightPct: 66.67
-            }
+            desktop: { topPct: 1.99, heightPct: 88.01 },
+            mobile: { topPct: 1.44, heightPct: 85.56 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "注册收口与极简贴边页脚",
+          nameEn: "Signup Prompt & Baseline Footer",
+          layoutZh: "引导加单行脚",
+          layoutEn: "Prompt + Footer",
+          noteZh: "底部回归纯白留白与单行版权链接收口。",
+          noteEn: "Returns to calm gallery whitespace and a single-row copyright footer.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 90, heightPct: 10 },
+            mobile: { topPct: 87, heightPct: 13 }
           }
         }
       ]
     },
     {
       id: "changelog",
-      titleZh: "更新动态",
-      titleEn: "Changelog",
+      titleZh: "文化周刊",
+      titleEn: "Sequence",
       path: "/sequence",
       url: "https://www.cosmos.so/sequence",
       desktopImg: "/catalog/cosmos/pages/changelog-desktop.jpg",
@@ -189,127 +141,54 @@ export const cosmosScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 92px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 92px global header consistent across subpages.",
+          nameZh: "透明画廊对称顶栏",
+          nameEn: "Transparent Gallery Navbar",
+          layoutZh: "左链中标右钮",
+          layoutEn: "Symmetric Header",
+          noteZh: "实测高度 80px，突出 Sequence 文化杂志频道激活态。",
+          noteEn: "80px height highlighting the active Sequence editorial tab.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 3.68
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 13.33
-            }
+            desktop: { topPct: 0, heightPct: 1.94 },
+            mobile: { topPct: 0, heightPct: 1.97 }
           }
         },
         {
           index: "02",
-          nameZh: "更新动态主体内容区",
-          nameEn: "Changelog Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /sequence 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /sequence.",
+          nameZh: "SEQUENCE* 杂志刊头与本周焦点",
+          nameEn: "SEQUENCE* Masthead & Weekly Feature",
+          layoutZh: "刊头加焦点卡",
+          layoutEn: "Masthead + Lead",
+          noteZh: "巨型 SEQUENCE* 刊头配几何裁切肖像拼贴，下方以鼠尾草绿大卡呈现 Naomi Sharon 专访与器物美学。",
+          noteEn: "Monumental SEQUENCE* masthead beside geometric portrait crops, above a sage-green Naomi Sharon feature card.",
           bounds: {
-            desktop: {
-              topPct: 3.68,
-              heightPct: 76.32
-            },
-            mobile: {
-              topPct: 13.33,
-              heightPct: 66.67
-            }
+            desktop: { topPct: 1.94, heightPct: 31.06 },
+            mobile: { topPct: 1.97, heightPct: 33.03 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "深度人物访谈、审美研究与器物志",
+          nameEn: "Interviews, Aesthetic Studies & Objects",
+          layoutZh: "双栏访谈四列",
+          layoutEn: "2-Col + 4-Col Zine",
+          noteZh: "分设双栏人物专访（Tal Silberstein / Marcus Milione）、三叠卡审美研究与四列 Object Love 单品特写。",
+          noteEn: " Editorial shelves alternating 2-column creator interviews, 3-up stacked studies, and 4-column Object Love cards.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
-          }
-        }
-      ]
-    },
-    {
-      id: "docs",
-      titleZh: "产品特性",
-      titleEn: "Product",
-      path: "/careers",
-      url: "https://www.cosmos.so/careers",
-      desktopImg: "/catalog/cosmos/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/cosmos/pages/docs-mobile.jpg",
-      anatomy: [
-        {
-          index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 92px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 92px global header consistent across subpages.",
-          bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 5.94
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 13.77
-            }
+            desktop: { topPct: 33, heightPct: 53 },
+            mobile: { topPct: 35, heightPct: 49 }
           }
         },
         {
-          index: "02",
-          nameZh: "产品特性主体内容区",
-          nameEn: "Product Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /careers 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /careers.",
+          index: "04",
+          nameZh: "400 万读者订阅号召与单行页脚",
+          nameEn: "4M Readers Subscribe CTA & Footer",
+          layoutZh: "订阅加单行脚",
+          layoutEn: "Subscribe + Footer",
+          noteZh: "居中展示 Sequence is read by 4 million creatives every week 与纯黑胶囊按钮，底部单行极简收束。",
+          noteEn: "Centers the 4-million-readers callout and black Get the app pill above the quiet baseline footer.",
           bounds: {
-            desktop: {
-              topPct: 5.94,
-              heightPct: 74.06
-            },
-            mobile: {
-              topPct: 13.77,
-              heightPct: 66.23
-            }
-          }
-        },
-        {
-          index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
-          bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 86, heightPct: 14 },
+            mobile: { topPct: 84, heightPct: 16 }
           }
         }
       ]
@@ -320,45 +199,45 @@ export const cosmosScrapedData: CatalogScrapedData = {
       id: "cosmos-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 92px (y: 0px)",
+      bbox: "1440 × 80px (y: 0px)",
       img: "/catalog/cosmos/sections/01-header.jpg",
-      nameZh: "通栏顶栏导航",
-      nameEn: "Top Navigation Header",
-      noteZh: "实测高度 92px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 92px top bar organizing logo mark, navigation links, and primary CTA."
+      nameZh: "八点花环透明对称顶栏",
+      nameEn: "Rosette Symmetric Gallery Header",
+      noteZh: "实测高度 80px，左置八圆点花环与三枚轻链接，居中置全大写 COSMOS 字标，右置纯黑胶囊 Sign up。",
+      noteEn: "Measured 80px transparent header balancing the 8-dot rosette left, COSMOS wordmark center, and black pill right."
     },
     {
       id: "cosmos-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 92px)",
+      bbox: "1440 × 840px (y: 80px)",
       img: "/catalog/cosmos/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "漂浮藏品阵列与色轮胶囊搜索首屏",
+      nameEn: "Floating Artifacts Hero & Pill Search",
+      noteZh: "微倾斜散落的灯具与建筑摄影环绕 72px 紧字距标题，中央悬浮带彩虹色轮的纯白搜索胶囊。",
+      noteEn: "Tilted photography tiles orbit a 72px headline, color-wheel pill search bar, and stark #0B0B0B CTA."
     },
     {
       id: "cosmos-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 1031px)",
+      bbox: "1440 × 820px (y: 1020px)",
       img: "/catalog/cosmos/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "暖灰画廊特性卡（按色探索与隐藏 AI）",
+      nameEn: "Warm-Stone Feature Cards (Color & AI Filter)",
+      noteZh: "三张无边框 #F5F4F2 16px 圆角卡片平静展示 #C36B9C 色值搜图、灵感聚类与一键隐藏 AI 图像开关。",
+      noteEn: "Borderless #F5F4F2 16px cards demonstrating hex color search, moodboard organization, and Hide AI toggle."
     },
     {
       id: "cosmos-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 2062px)",
+      bbox: "1440 × 820px (y: 2320px)",
       img: "/catalog/cosmos/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "策展人三联收藏卡与全球创意团队背书",
+      nameEn: "Curator Moodboard Cards & Studio Logos",
+      noteZh: "五张圆角策展人收藏卡（含 Follow 胶囊）整排铺开，下方衔接 Nike、Aēsop、Apple、Pentagram、LOEWE 单色徽标。",
+      noteEn: "Five rounded curator moodboard cards with Follow pills above monochrome Nike, Aēsop, Apple, and LOEWE marks."
     },
     {
       id: "cosmos-sec-05",
@@ -366,21 +245,21 @@ export const cosmosScrapedData: CatalogScrapedData = {
       selector: "<section>",
       bbox: "1440 × 840px (/pricing y: 80px)",
       img: "/catalog/cosmos/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "Explore 五列美术馆级灵感瀑布墙",
+      nameEn: "Explore 5-Column Gallery Masonry",
+      noteZh: "高密度圆角摄影卡片零边框排布于纯白底面，让每件家具、建筑与出版物摄影自己说话。",
+      noteEn: "Frameless rounded photography grid on pure #FFFFFF letting industrial design and editorial art breathe."
     },
     {
       id: "cosmos-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 438px (y: 3245px)",
+      bbox: "1440 × 480px (y: 3271px)",
       img: "/catalog/cosmos/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "极简大字收尾与贴边单行页脚",
+      nameEn: "Oversized Closing Headline & Baseline Footer",
+      noteZh: "72px Discover what's next 标题配纯黑胶囊按钮，底边仅留单行 COSMOS © 2026 与轻量社媒链接。",
+      noteEn: "72px Discover what's next callout above a whisper-quiet single-baseline copyright and social strip."
     }
   ],
   measuredColors: [

@@ -30,6 +30,7 @@ import { spawn } from "node:child_process";
 function parseArgs(argv) {
   const out = {
     id: "",
+    ids: [],
     auditWall: false,
     base: "http://localhost:3000",
     outDir: ""
@@ -39,14 +40,15 @@ function parseArgs(argv) {
     if (a === "--audit-wall") out.auditWall = true;
     else if (a === "--base") out.base = argv[++i];
     else if (a === "--out") out.outDir = argv[++i];
-    else if (!out.id && !a.startsWith("-")) out.id = a;
+    else if (!a.startsWith("-")) out.ids.push(a);
   }
+  out.id = out.ids[0] || "";
   if (!out.outDir) {
     out.outDir = out.auditWall
       ? path.resolve(".tmp", "catalog-review", "_wall")
-      : out.id
+      : out.ids.length === 1
         ? path.resolve(".tmp", "catalog-review", out.id)
-        : "";
+        : path.resolve(".tmp", "catalog-review");
   }
   return out;
 }
@@ -157,6 +159,7 @@ function buildInPageCoverAuditExpr(targetSlug = "") {
   const targetSlug = ${JSON.stringify(targetSlug)};
   const cards = Array.from(document.querySelectorAll('a[href*="/catalog/"]'));
   const issues = [];
+  const seenSlugs = new Set();
   let checked = 0;
   for (const a of cards) {
     const href = a.getAttribute('href') || '';
@@ -164,6 +167,8 @@ function buildInPageCoverAuditExpr(targetSlug = "") {
     if (targetSlug && slug !== targetSlug) continue;
     const img = a.querySelector('img[alt*="hero cover"]');
     if (!img) continue;
+    if (seenSlugs.has(slug)) continue;
+    seenSlugs.add(slug);
     checked += 1;
     if (!img.complete || img.naturalWidth === 0 || img.naturalHeight === 0) {
       issues.push(slug + ': broken/404 cover image (' + (img.getAttribute('src') || '') + ')');
@@ -232,21 +237,53 @@ try {
   await cdp.send("Page.enable");
   await cdp.send("Runtime.enable");
 
-  async function waitPageReady() {
+  async function waitPageReady(expectedUrl = "") {
+    let expectedPathSearch = "";
+    if (expectedUrl) {
+      try {
+        const u = new URL(expectedUrl);
+        expectedPathSearch = `${u.pathname}${u.search}`;
+      } catch {
+        // ignore
+      }
+    }
     for (let i = 0; i < 40; i += 1) {
       const st = await cdp.send("Runtime.evaluate", {
-        expression: `document.readyState === "complete" && document.styleSheets.length > 0 && document.querySelectorAll("header, main, a").length > 3`,
+        expression: `(() => {
+          const want = ${JSON.stringify(expectedPathSearch)};
+          const cur = location.pathname + location.search;
+          const urlOk = !want || cur === want || cur.startsWith(want);
+          return urlOk && document.readyState === "complete" && document.styleSheets.length > 0 && document.querySelectorAll("header, main, a").length > 3;
+        })()`,
         returnByValue: true
       });
       if (st?.result?.value === true) break;
-      await sleep(250);
+      await sleep(200);
     }
     await cdp.send("Runtime.evaluate", {
-      expression: "document.fonts ? document.fonts.ready.then(() => true) : true",
+      expression: `(async () => {
+        if (document.fonts) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
+        const imgs = Array.from(document.querySelectorAll('img[alt*="hero cover"], main img'));
+        for (const img of imgs) {
+          if (img.getAttribute("loading") === "lazy") img.setAttribute("loading", "eager");
+        }
+        const waitAll = Promise.all(imgs.map((img) => {
+          if (!img.src) return Promise.resolve();
+          if (img.complete && img.naturalWidth > 0) return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+          return new Promise((res) => {
+            const done = () => res();
+            img.addEventListener("load", done, { once: true });
+            img.addEventListener("error", done, { once: true });
+            setTimeout(done, 3500);
+          });
+        }));
+        await Promise.race([waitAll, new Promise(r => setTimeout(r, 4000))]);
+        return true;
+      })()`,
       awaitPromise: true,
       returnByValue: true
     });
-    await sleep(500);
+    await sleep(300);
   }
 
   if (args.auditWall) {
@@ -318,147 +355,159 @@ try {
     }
     console.log(`[PASS] All ${result.checked} website cards on /zh/catalog are 3:4 full-bleed with zero broken images & zero letterboxing!`);
   } else {
-    const shots = [
-      {
-        file: "01-list-card-dark.png",
-        url: `${baseUrl}/zh/catalog?q=${encodeURIComponent(args.id)}&mode=dark`,
-        w: 1440,
-        h: 960,
-        auditCard: true
-      },
-      {
-        file: "02-list-card-light.png",
-        url: `${baseUrl}/zh/catalog?q=${encodeURIComponent(args.id)}&mode=light`,
-        w: 1440,
-        h: 960,
-        auditCard: false
-      },
-      {
-        file: "03-detail-stage.png",
-        url: `${baseUrl}/zh/catalog/${args.id}`,
-        w: 1440,
-        h: 960,
-        openDrawer: true
-      },
-      {
-        file: "04-detail-en.png",
-        url: `${baseUrl}/en/catalog/${args.id}`,
-        w: 1440,
-        h: 960,
-        openDrawer: false
-      }
-    ];
-
-    const gateErrors = [];
-    for (const shot of shots) {
-      await cdp.send("Emulation.setDeviceMetricsOverride", {
-        width: shot.w,
-        height: shot.h,
-        deviceScaleFactor: 1,
-        mobile: false
-      });
-      await cdp.send("Page.navigate", { url: shot.url });
-      await waitPageReady();
-
-      if (shot.openDrawer) {
-        await cdp.send("Runtime.evaluate", {
-          expression: `(() => {
-            const btn = document.querySelector('button[aria-label]');
-            if (btn && btn.parentElement?.className?.includes('right-3')) btn.click();
-          })()`,
-          returnByValue: true
-        });
-        await sleep(350);
-      }
-
-      if (shot.auditCard) {
-        const audit = await cdp.send("Runtime.evaluate", {
-          expression: buildInPageCoverAuditExpr(args.id),
-          returnByValue: true
-        });
-        const val = audit?.result?.value;
-        if (!val || val.checked === 0) {
-          gateErrors.push(`Card for "${args.id}" not found on /zh/catalog?q=${args.id} (is it synced in src/registry/catalog/index.ts?)`);
-        } else if (val.issues.length > 0) {
-          gateErrors.push(...val.issues);
+    const allGateErrors = [];
+    for (const brandId of args.ids) {
+      const brandOutDir = args.ids.length === 1 ? args.outDir : path.join(args.outDir, brandId);
+      fs.mkdirSync(brandOutDir, { recursive: true });
+      const shots = [
+        {
+          file: "01-list-card-dark.png",
+          url: `${baseUrl}/zh/catalog?q=${encodeURIComponent(brandId)}&mode=dark`,
+          w: 1440,
+          h: 960,
+          auditCard: true
+        },
+        {
+          file: "02-list-card-light.png",
+          url: `${baseUrl}/zh/catalog?q=${encodeURIComponent(brandId)}&mode=light`,
+          w: 1440,
+          h: 960,
+          auditCard: false
+        },
+        {
+          file: "03-detail-stage.png",
+          url: `${baseUrl}/zh/catalog/${brandId}`,
+          w: 1440,
+          h: 960,
+          openDrawer: true
+        },
+        {
+          file: "04-detail-en.png",
+          url: `${baseUrl}/en/catalog/${brandId}`,
+          w: 1440,
+          h: 960,
+          openDrawer: false
         }
+      ];
+
+      const gateErrors = [];
+      for (const shot of shots) {
+        await cdp.send("Emulation.setDeviceMetricsOverride", {
+          width: shot.w,
+          height: shot.h,
+          deviceScaleFactor: 1,
+          mobile: false
+        });
+        await cdp.send("Page.navigate", { url: shot.url });
+        await waitPageReady(shot.url);
+
+        if (shot.openDrawer) {
+          await cdp.send("Runtime.evaluate", {
+            expression: `(() => {
+              const btn = document.querySelector('button[aria-label]');
+              if (btn && btn.parentElement?.className?.includes('right-3')) btn.click();
+            })()`,
+            returnByValue: true
+          });
+          await sleep(350);
+        }
+
+        if (shot.auditCard) {
+          const audit = await cdp.send("Runtime.evaluate", {
+            expression: buildInPageCoverAuditExpr(brandId),
+            returnByValue: true
+          });
+          const val = audit?.result?.value;
+          if (!val || val.checked === 0) {
+            gateErrors.push(
+              `[${brandId}] Card not found on /zh/catalog?q=${brandId} (is it synced in src/registry/catalog/index.ts?)`
+            );
+          } else if (val.issues.length > 0) {
+            gateErrors.push(...val.issues.map((x) => `[${brandId}] ${x}`));
+          }
+        }
+
+        const { data } = await cdp.send("Page.captureScreenshot", { format: "png" });
+        const targetPath = path.join(brandOutDir, shot.file);
+        fs.writeFileSync(targetPath, Buffer.from(data, "base64"));
+        console.log(`[CAPTURED] ${targetPath}`);
       }
 
-      const { data } = await cdp.send("Page.captureScreenshot", { format: "png" });
-      const targetPath = path.join(args.outDir, shot.file);
-      fs.writeFileSync(targetPath, Buffer.from(data, "base64"));
-      console.log(`[CAPTURED] ${targetPath}`);
-    }
-
-    // Scan all full-page screenshots in public/catalog/<id>/pages/*.jpg for >= 650px CSS continuous blank voids
-    // Uses chunked 4000px strip canvas so ultra-tall 2x Retina images (>32,767px) are scanned all the way to the bottom!
-    const pagesDir = path.resolve("public", "catalog", args.id, "pages");
-    if (fs.existsSync(pagesDir)) {
-      const pageFiles = fs.readdirSync(pagesDir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f));
-      for (const pf of pageFiles) {
-        const b64 = fs.readFileSync(path.join(pagesDir, pf)).toString("base64");
-        const voidScan = await cdp.send("Runtime.evaluate", {
-          awaitPromise: true,
-          returnByValue: true,
-          expression: `(async () => {
-            const img = new Image();
-            img.src = "data:image/jpeg;base64,${b64}";
-            await img.decode();
-            const dpr = img.width >= 2000 || (img.width >= 680 && img.width <= 860) ? 2 : 1;
-            const sliceH = 60 * dpr;
-            const stripCap = Math.floor(4000 / sliceH) * sliceH;
-            const c = document.createElement("canvas");
-            c.width = img.width;
-            c.height = Math.min(img.height, stripCap);
-            const ctx = c.getContext("2d", { willReadFrequently: true });
-            let curRun = 0;
-            let maxRun = 0;
-            let maxStart = 0;
-            let runStart = 0;
-            for (let sy = 0; sy < img.height; sy += stripCap) {
-              const sh = Math.min(stripCap, img.height - sy);
-              if (c.height !== sh) c.height = sh;
-              ctx.clearRect(0, 0, c.width, sh);
-              ctx.drawImage(img, 0, sy, img.width, sh, 0, 0, img.width, sh);
-              for (let ly = 0; ly + sliceH <= sh; ly += sliceH) {
-                const d = ctx.getImageData(0, ly, c.width, sliceH).data;
-                const r0 = d[0], g0 = d[1], b0 = d[2];
-                let diff = 0, n = 0;
-                for (let i = 0; i < d.length; i += 48) {
-                  diff += Math.abs(d[i] - r0) + Math.abs(d[i + 1] - g0) + Math.abs(d[i + 2] - b0);
-                  n += 1;
-                }
-                if (diff / Math.max(1, n) < 1.2) {
-                  if (curRun === 0) runStart = sy + ly;
-                  curRun += sliceH;
-                  if (curRun > maxRun) { maxRun = curRun; maxStart = runStart; }
-                } else {
-                  curRun = 0;
+      // Scan all full-page screenshots in public/catalog/<id>/pages/*.jpg for >= 650px CSS continuous blank voids
+      const pagesDir = path.resolve("public", "catalog", brandId, "pages");
+      if (fs.existsSync(pagesDir)) {
+        const pageFiles = fs.readdirSync(pagesDir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f));
+        for (const pf of pageFiles) {
+          const b64 = fs.readFileSync(path.join(pagesDir, pf)).toString("base64");
+          const voidScan = await cdp.send("Runtime.evaluate", {
+            awaitPromise: true,
+            returnByValue: true,
+            expression: `(async () => {
+              const img = new Image();
+              img.src = "data:image/jpeg;base64,${b64}";
+              await img.decode();
+              const dpr = img.width >= 2000 || (img.width >= 680 && img.width <= 860) ? 2 : 1;
+              const sliceH = 60 * dpr;
+              const stripCap = Math.floor(4000 / sliceH) * sliceH;
+              const c = document.createElement("canvas");
+              c.width = img.width;
+              c.height = Math.min(img.height, stripCap);
+              const ctx = c.getContext("2d", { willReadFrequently: true });
+              let curRun = 0;
+              let maxRun = 0;
+              let maxStart = 0;
+              let runStart = 0;
+              for (let sy = 0; sy < img.height; sy += stripCap) {
+                const sh = Math.min(stripCap, img.height - sy);
+                if (c.height !== sh) c.height = sh;
+                ctx.clearRect(0, 0, c.width, sh);
+                ctx.drawImage(img, 0, sy, img.width, sh, 0, 0, img.width, sh);
+                for (let ly = 0; ly + sliceH <= sh; ly += sliceH) {
+                  const d = ctx.getImageData(0, ly, c.width, sliceH).data;
+                  const r0 = d[0], g0 = d[1], b0 = d[2];
+                  let diff = 0, n = 0;
+                  for (let i = 0; i < d.length; i += 48) {
+                    diff += Math.abs(d[i] - r0) + Math.abs(d[i + 1] - g0) + Math.abs(d[i + 2] - b0);
+                    n += 1;
+                  }
+                  if (diff / Math.max(1, n) < 1.2) {
+                    if (curRun === 0) runStart = sy + ly;
+                    curRun += sliceH;
+                    if (curRun > maxRun) { maxRun = curRun; maxStart = runStart; }
+                  } else {
+                    curRun = 0;
+                  }
                 }
               }
-            }
-            return { w: img.width, h: img.height, dpr, maxRunCss: Math.round(maxRun / dpr), maxStartCss: Math.round(maxStart / dpr) };
-          })()`
-        });
-        const vr = voidScan?.result?.value;
-        if (vr && vr.maxRunCss >= 650) {
-          gateErrors.push(
-            `pages/${pf} (${vr.w}x${vr.h} @${vr.dpr}x) has a ${vr.maxRunCss}px CSS continuous blank solid void starting at y=${vr.maxStartCss}px CSS (unhydrated or empty spacer >= 650px CSS!)`
-          );
-        } else if (vr && vr.maxRunCss >= 450) {
-          console.warn(
-            `[WARN] pages/${pf} (${vr.w}x${vr.h} @${vr.dpr}x) has a ${vr.maxRunCss}px CSS continuous solid band at y=${vr.maxStartCss}px CSS — visually verify it is intentional padding`
-          );
+              return { w: img.width, h: img.height, dpr, maxRunCss: Math.round(maxRun / dpr), maxStartCss: Math.round(maxStart / dpr) };
+            })()`
+          });
+          const vr = voidScan?.result?.value;
+          if (vr && vr.maxRunCss >= 650) {
+            gateErrors.push(
+              `[${brandId}] pages/${pf} (${vr.w}x${vr.h} @${vr.dpr}x) has a ${vr.maxRunCss}px CSS continuous blank solid void starting at y=${vr.maxStartCss}px CSS (unhydrated or empty spacer >= 650px CSS!)`
+            );
+          } else if (vr && vr.maxRunCss >= 450) {
+            console.warn(
+              `[WARN] [${brandId}] pages/${pf} (${vr.w}x${vr.h} @${vr.dpr}x) has a ${vr.maxRunCss}px CSS continuous solid band at y=${vr.maxStartCss}px CSS — visually verify it is intentional padding`
+            );
+          }
         }
+      }
+
+      if (gateErrors.length === 0) {
+        console.log(`[PASS] Live UI visual verification passed for "${brandId}"! (${brandOutDir})`);
+      } else {
+        allGateErrors.push(...gateErrors);
       }
     }
 
     cdp.close();
-    if (gateErrors.length > 0) {
-      for (const e of gateErrors) console.error(`[FAIL] ${e}`);
+    if (allGateErrors.length > 0) {
+      for (const e of allGateErrors) console.error(`[FAIL] ${e}`);
       process.exit(1);
     }
-    console.log(`[PASS] Live UI visual verification passed for "${args.id}"! Inspect all 4 screenshots in ${args.outDir}.`);
+    console.log(`[PASS] Live UI batch verification passed for ${args.ids.length} brand(s): ${args.ids.join(", ")}`);
   }
 } finally {
   child.kill();

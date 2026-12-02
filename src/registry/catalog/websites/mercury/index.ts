@@ -20,16 +20,16 @@ export const mercurySpec: CatalogBrandSpec = {
     "cinematic"
   ],
   shortTagsZh: [
-    "桌面网站",
-    "金融支付",
     "深墨钴蓝",
-    "电影景深"
+    "电影景深",
+    "玻璃胶囊",
+    "数字银行"
   ],
   shortTagsEn: [
-    "Website",
-    "Fintech",
     "Obsidian Cobalt",
-    "Cinematic Hero"
+    "Cinematic Hero",
+    "Glass Pill",
+    "Digital Banking"
   ],
   goodForZh: [
     "数字银行",
@@ -57,8 +57,8 @@ export const mercurySpec: CatalogBrandSpec = {
   summaryEn: "Deep obsidian-indigo canvas (#171721 at 93.5%) paired with a cinematic alpine valley hero, refined 49px/480 Arcadia Display typography, and cobalt-blue pill CTAs (#5266EB) defining calm modern startup banking.",
   openFontAlt: "Plus Jakarta Sans + Inter + JetBrains Mono",
   fonts: {
-    display: "arcadiaDisplay",
-    body: "arcadia",
+    display: "Arcadia Display",
+    body: "Arcadia",
     mono: "JetBrains Mono",
     tracking: "0em",
     serif: false
@@ -117,12 +117,14 @@ export const mercurySpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER flood dark banking screens with neon cyan or glowing cyberpunk purple outlines.",
     "NEVER use pure #000000 pitch black when Mercury's signature depth comes from #171721 cool indigo-charcoal.",
-    "NEVER replace the pill email-plus-CTA hero bar with cluttered multi-field signup forms above the fold."
+    "NEVER replace the pill email-plus-CTA hero bar with cluttered multi-field signup forms above the fold.",
+    "NEVER swap subtle 1px #2F2F42 hairline card dividers for thick 2px bright white SaaS outlines."
   ],
   antiAiRulesZh: [
     "严禁在暗黑金融界面里滥用赛博霓虹青或发光紫边，Mercury 的克制来自深靛灰与纯正钴蓝。",
     "严禁使用死黑 #000000，必须保留 #171721 与 #1E1E2A 的微蓝黑曜层次。",
-    "严禁在首屏堆砌冗长表单字段，只保留单行半透明邮箱胶囊 + 钴蓝 Open account 按钮。"
+    "严禁在首屏堆砌冗长表单字段，只保留单行半透明邮箱胶囊 + 钴蓝 Open account 按钮。",
+    "严禁用粗重亮白边框分割金融数据卡，保持 1px 低饱和度微蓝深灰细线克制过渡。"
   ],
   scraped: mercuryScrapedData
 };

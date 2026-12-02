@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const mistralScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-02",
   containerMaxWidth: "1024px",
   pages: [
     {
@@ -17,18 +17,18 @@ export const mistralScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏导航",
           nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
-          layoutEn: "3-Zone Header",
-          noteZh: "实测高度 52px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 52px top navigation bar with brand mark, primary links, and CTA.",
+          layoutZh: "暖米白顶栏",
+          layoutEn: "Cream Header",
+          noteZh: "实测高度 60px，左置橙红 M 像素徽标、导航链接与直角黑底行动按钮。",
+          noteEn: "Measured 60px header with pixel-orange emblem, navigation links, and crisp dark CTA.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.53
+              heightPct: 0.93
             },
             mobile: {
               topPct: 0,
-              heightPct: 2.6
+              heightPct: 0.82
             }
           }
         },
@@ -36,18 +36,18 @@ export const mistralScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "核心首屏与视觉焦点",
           nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
+          layoutZh: "大标像素视觉",
+          layoutEn: "Editorial Hero",
+          noteZh: "暖米底板配左对齐主标题与阶梯像素火焰视觉焦点，奠定瑞士网格基调。",
+          noteEn: "Establishes brand hierarchy with left-aligned display copy and pixel-flame artwork.",
           bounds: {
             desktop: {
-              topPct: 1.53,
-              heightPct: 26.08
+              topPct: 0.93,
+              heightPct: 26.07
             },
             mobile: {
-              topPct: 2.6,
-              heightPct: 24.6
+              topPct: 0.82,
+              heightPct: 25.18
             }
           }
         },
@@ -55,18 +55,18 @@ export const mistralScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "核心能力展示与交互卡片",
           nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
+          layoutZh: "方格能力区",
+          layoutEn: "Swiss Grid Spec",
+          noteZh: "通过 1px #E4E3DE 细线方格有序排布模型能力、Le Chat 与 API 特性模块。",
+          noteEn: "Breaks down model families, Le Chat, and API tools in sharp 1px #E4E3DE grids.",
           bounds: {
             desktop: {
-              topPct: 27.61,
-              heightPct: 30.43
+              topPct: 27,
+              heightPct: 33
             },
             mobile: {
-              topPct: 27.2,
-              heightPct: 28.71
+              topPct: 26,
+              heightPct: 32
             }
           }
         },
@@ -74,18 +74,18 @@ export const mistralScrapedData: CatalogScrapedData = {
           index: "04",
           nameZh: "深度架构、生态集成与客户验证",
           nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
+          layoutZh: "企业案例证言",
+          layoutEn: "Proof Showcase",
+          noteZh: "结合企业合作徽标、部署灵活性与开源基准数据巩固模型可信度。",
+          noteEn: "Combines enterprise deployment proof, benchmark highlights, and ecosystem links.",
           bounds: {
             desktop: {
-              topPct: 58.04,
-              heightPct: 26.08
+              topPct: 60,
+              heightPct: 30.27
             },
             mobile: {
-              topPct: 55.91,
-              heightPct: 24.6
+              topPct: 58,
+              heightPct: 30
             }
           }
         },
@@ -93,18 +93,18 @@ export const mistralScrapedData: CatalogScrapedData = {
           index: "05",
           nameZh: "底部转化收口与多列目录页脚",
           nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
+          layoutZh: "三列像素页脚",
+          layoutEn: "Pixel Sitemap",
+          noteZh: "以简洁三列站点地图与橙色渐变夕阳像素猫插画横幅收束整页。",
+          noteEn: "Closes cleanly with a 3-column sitemap and signature pixel sunset banner.",
           bounds: {
             desktop: {
-              topPct: 84.12,
-              heightPct: 15.88
+              topPct: 90.27,
+              heightPct: 9.73
             },
             mobile: {
-              topPct: 80.51,
-              heightPct: 19.49
+              topPct: 88,
+              heightPct: 12
             }
           }
         }
@@ -123,18 +123,18 @@ export const mistralScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏导航",
           nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 52px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 52px global header consistent across subpages.",
+          layoutZh: "暖米白顶栏",
+          layoutEn: "Global Header",
+          noteZh: "实测高度 60px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 60px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.08
+              heightPct: 1.05
             },
             mobile: {
               topPct: 0,
-              heightPct: 2.6
+              heightPct: 0.65
             }
           }
         },
@@ -142,18 +142,18 @@ export const mistralScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "定价方案主体内容区",
           nameEn: "Pricing Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /pricing 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
+          layoutZh: "四档订阅比对",
+          layoutEn: "Vibe Plan Matrix",
+          noteZh: "聚焦 Mistral Vibe 四档个人及团队订阅（Free / Pro $14.99 / Team $24.99 / Enterprise），下方配全功能勾选对照矩阵与折叠问答。",
+          noteEn: "Showcases Mistral Vibe 4-tier subscriptions (Free, Pro $14.99, Team $24.99, Enterprise) above a full capability checkmark matrix and FAQ.",
           bounds: {
             desktop: {
-              topPct: 2.08,
-              heightPct: 77.92
+              topPct: 1.05,
+              heightPct: 88.45
             },
             mobile: {
-              topPct: 2.6,
-              heightPct: 77.9
+              topPct: 0.65,
+              heightPct: 88.35
             }
           }
         },
@@ -161,18 +161,18 @@ export const mistralScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "底部导航与品牌页脚",
           nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
+          layoutZh: "三列像素页脚",
+          layoutEn: "Sitemap Footer",
           noteZh: "延续首页统一页脚架构与次级导航。",
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 80,
-              heightPct: 20
+              topPct: 89.5,
+              heightPct: 10.5
             },
             mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
+              topPct: 89,
+              heightPct: 11
             }
           }
         }
@@ -191,18 +191,18 @@ export const mistralScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏导航",
           nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 52px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 52px global header consistent across subpages.",
+          layoutZh: "暖米白顶栏",
+          layoutEn: "Global Header",
+          noteZh: "实测高度 60px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 60px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.08
+              heightPct: 1.83
             },
             mobile: {
               topPct: 0,
-              heightPct: 2.6
+              heightPct: 0.86
             }
           }
         },
@@ -210,18 +210,18 @@ export const mistralScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "技术博客主体内容区",
           nameEn: "Blog Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /news 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /news.",
+          layoutZh: "方格研究刊物",
+          layoutEn: "News Feed Grid",
+          noteZh: "分类标签筛选与像素插画研究文章卡片三列规整排布，承接分页切换。",
+          noteEn: "Structured 3-column news grid pairing category filters and pixel-art research essays.",
           bounds: {
             desktop: {
-              topPct: 2.08,
-              heightPct: 77.92
+              topPct: 1.83,
+              heightPct: 79.82
             },
             mobile: {
-              topPct: 2.6,
-              heightPct: 77.9
+              topPct: 0.86,
+              heightPct: 86.14
             }
           }
         },
@@ -229,18 +229,18 @@ export const mistralScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "底部导航与品牌页脚",
           nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
+          layoutZh: "三列像素页脚",
+          layoutEn: "Sitemap Footer",
           noteZh: "延续首页统一页脚架构与次级导航。",
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 80,
-              heightPct: 20
+              topPct: 81.65,
+              heightPct: 18.35
             },
             mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
+              topPct: 87,
+              heightPct: 13
             }
           }
         }
@@ -259,18 +259,18 @@ export const mistralScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏导航",
           nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 52px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 52px global header consistent across subpages.",
+          layoutZh: "暖米白顶栏",
+          layoutEn: "Global Header",
+          noteZh: "实测高度 60px，跨页面保持一致导航结构与操作入口。",
+          noteEn: "Measured 60px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.08
+              heightPct: 0.47
             },
             mobile: {
               topPct: 0,
-              heightPct: 2.6
+              heightPct: 0.62
             }
           }
         },
@@ -278,18 +278,18 @@ export const mistralScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "客户案例主体内容区",
           nameEn: "Customers Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /customers 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /customers.",
+          layoutZh: "行业案例网格",
+          layoutEn: "Customer Stories",
+          noteZh: "以彩色品牌徽标卡片与行业筛选条展示 ASML、AXA、BMW、Airbus 等标杆合作案例。",
+          noteEn: "Bold brand-tinted customer case grid showcasing ASML, AXA, Airbus, and BMW deployments.",
           bounds: {
             desktop: {
-              topPct: 2.08,
-              heightPct: 77.92
+              topPct: 0.47,
+              heightPct: 91.53
             },
             mobile: {
-              topPct: 2.6,
-              heightPct: 77.9
+              topPct: 0.62,
+              heightPct: 83.15
             }
           }
         },
@@ -297,18 +297,18 @@ export const mistralScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "底部导航与品牌页脚",
           nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
+          layoutZh: "三列像素页脚",
+          layoutEn: "Sitemap Footer",
           noteZh: "延续首页统一页脚架构与次级导航。",
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
             desktop: {
-              topPct: 80,
-              heightPct: 20
+              topPct: 92,
+              heightPct: 8
             },
             mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
+              topPct: 83.77,
+              heightPct: 16.23
             }
           }
         }
@@ -320,45 +320,45 @@ export const mistralScrapedData: CatalogScrapedData = {
       id: "mistral-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 52px (y: 0px)",
+      bbox: "1440 × 60px (y: 0px)",
       img: "/catalog/mistral/sections/01-header.jpg",
       nameZh: "通栏顶栏导航",
       nameEn: "Top Navigation Header",
-      noteZh: "实测高度 49px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 49px top bar organizing logo mark, navigation links, and primary CTA."
+      noteZh: "实测高度 60px，暖米底配标志性橙红像素标、五项主导航与黑底行动钮。",
+      noteEn: "Measured 60px top bar pairing the pixel-orange M mark with clean links and black CTA."
     },
     {
       id: "mistral-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 49px)",
+      bbox: "1440 × 840px (y: 60px)",
       img: "/catalog/mistral/sections/02-hero.jpg",
       nameZh: "首屏标题与产品舞台",
       nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      noteZh: "高对比黑字标题搭配暖砂阶梯像素图形，确立轻量克制的工程化视觉调性。",
+      noteEn: "Establishes brand identity above the fold with sharp headlines and stepped pixel visuals."
     },
     {
       id: "mistral-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 1757px)",
+      bbox: "1440 × 780px (y: 1250px)",
       img: "/catalog/mistral/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "主权控制十二业务标签网",
+      nameEn: "Sovereign AI 12-Tag Matrix",
+      noteZh: "暖米底配斜交网线连接 12 枚带像素图标的业务与数据权属标签，完整展现核心诉求。",
+      noteEn: "Fine diagonal hairline mesh linking all 12 sovereign AI ownership tags with crisp pixel icons."
     },
     {
       id: "mistral-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 3513px)",
+      bbox: "1440 × 840px (y: 2138px)",
       img: "/catalog/mistral/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "开源模型、Forge 定制与生态模块",
+      nameEn: "Frontier Models & Forge Showcase",
+      noteZh: "左侧四段章节标签引导右列图文格，清晰完整呈现大标题与像素徽章板，无首行文字裁切。",
+      noteEn: "Left sticky navigation paired with pixel-art feature modules cleanly aligned from the headline down."
     },
     {
       id: "mistral-sec-05",
@@ -368,19 +368,19 @@ export const mistralScrapedData: CatalogScrapedData = {
       img: "/catalog/mistral/sections/05-pricing-tiers.jpg",
       nameZh: "方案对比与子页结构",
       nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      noteZh: "直角表格与高反差数字清晰展示 Mistral Vibe 四档订阅对比矩阵。",
+      noteEn: "Sharp architectural pricing cards detailing Free, Pro, Team, and Enterprise subscriptions."
     },
     {
       id: "mistral-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 611px (y: 5407px)",
+      bbox: "1440 × 820px (y: 5604px)",
       img: "/catalog/mistral/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "多列目录与像素日落黑猫页脚",
+      nameEn: "Sitemap Footer & Pixel Cat Sunset",
+      noteZh: "三列目录完整衔接底部黑色 M 像素标志、橘红渐变夕阳横幅与像素黑猫彩蛋。",
+      noteEn: "3-column sitemap footer concluding with the bold pixel M mark, sunset horizon strip, and pixel cat."
     }
   ],
   measuredColors: [
@@ -483,8 +483,8 @@ export const mistralScrapedData: CatalogScrapedData = {
       radius: "0px",
       border: "none",
       shadow: "none",
-      extra: "height: 49px · bg: #07070B · ink: #FBFBF8",
-      cssSnippet: "height: 49px; padding: 0 20px; border-radius: 0px; background: #07070B; color: #FBFBF8;"
+      extra: "height: 60px · bg: #07070B · ink: #FBFBF8",
+      cssSnippet: "height: 60px; padding: 0 20px; border-radius: 0px; background: #07070B; color: #FBFBF8;"
     },
     {
       targetZh: "1px 细线徽标与内容格",
@@ -496,13 +496,13 @@ export const mistralScrapedData: CatalogScrapedData = {
       cssSnippet: "border-radius: 0px; background: #FBFBF8; border: 1px solid #E4E3DE;"
     },
     {
-      targetZh: "紧凑 49px 网格顶栏",
-      targetEn: "49px Swiss Grid Navbar",
+      targetZh: "紧凑 60px 网格顶栏",
+      targetEn: "60px Swiss Grid Navbar",
       radius: "0px",
       border: "1px solid #E4E3DE",
       shadow: "none",
-      extra: "height: 49px · bg: #FBFBF8",
-      cssSnippet: "height: 49px; background: #FBFBF8; border-bottom: 1px solid #E4E3DE;"
+      extra: "height: 60px · bg: #FBFBF8",
+      cssSnippet: "height: 60px; background: #FBFBF8; border-bottom: 1px solid #E4E3DE;"
     }
   ],
   hoverDiffs: [

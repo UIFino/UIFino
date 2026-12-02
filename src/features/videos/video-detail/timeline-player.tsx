@@ -38,6 +38,8 @@ export interface VideoTimelinePlayerProps {
   readonly isZh: boolean;
   readonly skin: ResolvedVideoSkin;
   readonly slots: Readonly<Record<string, string>>;
+  readonly params?: Readonly<Record<string, number>>;
+  readonly userMediaUrl?: string;
   readonly onFrameChange: (nextFrame: number) => void;
   readonly onPlayingChange: (nextPlaying: boolean) => void;
 }
@@ -51,6 +53,8 @@ export function VideoTimelinePlayer({
   isZh,
   skin,
   slots,
+  params,
+  userMediaUrl,
   onFrameChange,
   onPlayingChange
 }: VideoTimelinePlayerProps) {
@@ -143,6 +147,8 @@ export function VideoTimelinePlayer({
           isZh={isZh}
           skin={skin}
           slots={slots}
+          params={params}
+          userMediaUrl={userMediaUrl}
           captureRef={captureRef}
         />
       </div>

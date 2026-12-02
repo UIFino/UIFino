@@ -1,20 +1,24 @@
 #!/usr/bin/env node
 /**
- * UIFino v2 Zero-Dependency Headless Visual & DOM Gate Capturer for Components
+ * UIFino v3 Zero-Dependency Headless Visual & Master-Comparison Capturer for Components
  *
  * Launches a single headless Edge/Chrome instance via CDP (Node built-in WebSocket)
- * and captures 8 crisp screenshots covering every blind spot PLUS live DOM audits:
- *   01-dark-desktop.png         Default dark 3-column workbench
- *   02-light-desktop.png        Light mode workbench
- *   03-mobile-390.png           Mobile 390px viewport frame (checks zero horizontal overflow)
- *   04-skin-editorial-r16.png   Editorial light skin + 16px max radius + spacious density
- *   05-skin-sharp-compact.png   Hairline dark skin + 0px sharp radius + compact density
- *   06-state-or-compact.png     Block loading/empty/error state view OR section/motion compact view
- *   07-en-bilingual.png         English route (/en/...) + automated Hanzi leak check in stage DOM
- *   08-category-gallery.png     Category 16:10 gallery wall (/zh/components/<cat>)
+ * and captures 10 crisp screenshots covering BOTH 1440px full-bleed master-comparison
+ * previews AND multi-skin workbench stress tests, plus automated DOM health audits:
+ *
+ *   00-master-frameless-light.png  Full-width 1440px full-height chromeless LIGHT shot (for 1:1 master diff)
+ *   00-master-frameless-dark.png   Full-width 1440px full-height chromeless DARK shot
+ *   01-dark-desktop.png            3-column workbench dark mode
+ *   02-light-desktop.png           3-column workbench light mode
+ *   03-mobile-390.png              Mobile 390px viewport frame (zero horizontal overflow check)
+ *   04-skin-editorial-r16.png      Editorial light skin + 16px max radius + spacious density
+ *   05-skin-sharp-compact.png      Hairline dark skin + 0px sharp radius + compact density
+ *   06-state-or-compact.png        Block loading/empty/error state view OR section/motion compact view
+ *   07-en-bilingual.png            English route (/en/...) + automated Hanzi leak check in stage DOM
+ *   08-category-gallery.png        Category gallery wall (/zh/components/<cat>)
  *
  * Usage:
- *   node .agents/skills/uifino-component-crafter/scripts/capture-component.mjs <slug> [--base http://localhost:3000] [--out .tmp/component-review/<slug>]
+ *   node .agents/skills/uifino-component-crafter/scripts/capture-component.mjs <slug> [--base http://localhost:3000] [--skin vercel] [--out .tmp/component-review/<slug>]
  */
 
 import fs from "node:fs";
@@ -26,11 +30,13 @@ function parseArgs(argv) {
   const out = {
     slug: "",
     base: "http://localhost:3000",
+    skin: "",
     outDir: ""
   };
   for (let i = 2; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === "--base") out.base = argv[++i];
+    else if (a === "--skin") out.skin = argv[++i];
     else if (a === "--out") out.outDir = argv[++i];
     else if (!out.slug && !a.startsWith("-")) out.slug = a;
   }
@@ -49,7 +55,17 @@ function locateComponent(slug) {
       if (!cat.isDirectory()) continue;
       const candidate = path.join(gDir, cat.name, slug);
       if (fs.existsSync(candidate)) {
-        return { group, category: cat.name, dir: candidate };
+        const metaPath = path.join(candidate, "meta.ts");
+        let defaultSkin = "vercel";
+        let defaultMode = "light";
+        if (fs.existsSync(metaPath)) {
+          const mSrc = fs.readFileSync(metaPath, "utf8");
+          const skinMatch = mSrc.match(/defaultSkin\s*:\s*["']([^"']+)["']/);
+          const modeMatch = mSrc.match(/defaultStageMode\s*:\s*["'](light|dark)["']/);
+          if (skinMatch) defaultSkin = skinMatch[1];
+          if (modeMatch) defaultMode = modeMatch[1];
+        }
+        return { group, category: cat.name, dir: candidate, defaultSkin, defaultMode };
       }
     }
   }
@@ -123,7 +139,7 @@ async function createCdpClient(wsUrl) {
 
 const args = parseArgs(process.argv);
 if (!args.slug) {
-  console.error("Usage: node capture-component.mjs <slug> [--base http://localhost:3000] [--out <dir>]");
+  console.error("Usage: node capture-component.mjs <slug> [--base http://localhost:3000] [--skin vercel] [--out <dir>]");
   process.exit(1);
 }
 
@@ -140,6 +156,8 @@ if (!browser) {
 }
 
 const baseUrl = args.base.replace(/\/$/, "");
+const primarySkin = args.skin || loc.defaultSkin || "vercel";
+const zhPreview = `${baseUrl}/zh/preview/components/${loc.category}/${args.slug}`;
 const zhDetail = `${baseUrl}/zh/components/${loc.category}/${args.slug}`;
 const enDetail = `${baseUrl}/en/components/${loc.category}/${args.slug}`;
 const zhGallery = `${baseUrl}/zh/components/${loc.category}`;
@@ -210,22 +228,40 @@ try {
 
   const shots = [
     {
-      file: "01-dark-desktop.png",
-      url: `${zhDetail}?mode=dark&skin=linear&radius=8&density=default`,
+      file: "00-master-frameless-light.png",
+      url: `${zhPreview}?mode=light&skin=${encodeURIComponent(primarySkin)}&radius=8&density=default`,
       w: 1440,
       h: 960,
+      fullHeight: true,
+      checkOverflow: true,
+      isFrameless: true
+    },
+    {
+      file: "00-master-frameless-dark.png",
+      url: `${zhPreview}?mode=dark&skin=${encodeURIComponent(primarySkin)}&radius=8&density=default`,
+      w: 1440,
+      h: 960,
+      fullHeight: true,
+      checkOverflow: true,
+      isFrameless: true
+    },
+    {
+      file: "01-dark-desktop.png",
+      url: `${zhDetail}?mode=dark&skin=${encodeURIComponent(primarySkin)}&radius=8&density=default`,
+      w: 1440,
+      h: 980,
       checkOverflow: true
     },
     {
       file: "02-light-desktop.png",
-      url: `${zhDetail}?mode=light&skin=linear&radius=8&density=default`,
+      url: `${zhDetail}?mode=light&skin=${encodeURIComponent(primarySkin)}&radius=8&density=default`,
       w: 1440,
-      h: 960,
+      h: 980,
       checkOverflow: true
     },
     {
       file: "03-mobile-390.png",
-      url: `${zhDetail}?mode=dark&vp=mobile&skin=linear&radius=8&density=default`,
+      url: `${zhDetail}?mode=${loc.defaultMode}&vp=mobile&skin=${encodeURIComponent(primarySkin)}&radius=8&density=default`,
       w: 1440,
       h: 980,
       checkOverflow: true
@@ -241,24 +277,24 @@ try {
       file: "05-skin-sharp-compact.png",
       url: `${zhDetail}?mode=dark&skin=hairline-grid&radius=0&density=compact`,
       w: 1440,
-      h: 960,
+      h: 980,
       checkOverflow: true
     },
     {
       file: "06-state-or-compact.png",
       url:
         loc.group === "blocks"
-          ? `${zhDetail}?mode=dark&variant=state&skin=linear&radius=8`
-          : `${zhDetail}?mode=dark&variant=compact&skin=linear&radius=8`,
+          ? `${zhDetail}?mode=${loc.defaultMode}&variant=state&skin=${encodeURIComponent(primarySkin)}&radius=8`
+          : `${zhDetail}?mode=${loc.defaultMode}&variant=compact&skin=${encodeURIComponent(primarySkin)}&radius=8`,
       w: 1440,
       h: 960,
       checkOverflow: true
     },
     {
       file: "07-en-bilingual.png",
-      url: `${enDetail}?mode=dark&skin=linear&radius=8&density=default`,
+      url: `${enDetail}?mode=${loc.defaultMode}&skin=${encodeURIComponent(primarySkin)}&radius=8&density=default`,
       w: 1440,
-      h: 960,
+      h: 980,
       checkOverflow: true,
       checkNoHanzi: true
     },
@@ -266,7 +302,7 @@ try {
       file: "08-category-gallery.png",
       url: zhGallery,
       w: 1440,
-      h: 960,
+      h: 980,
       checkOverflow: false
     }
   ];
@@ -283,7 +319,13 @@ try {
 
     for (let i = 0; i < 45; i += 1) {
       const state = await cdp.send("Runtime.evaluate", {
-        expression: `document.readyState === "complete" && document.styleSheets.length > 0 && document.querySelectorAll("main, section").length > 0`,
+        expression: `(() => {
+          if (document.readyState !== "complete") return false;
+          if (document.styleSheets.length === 0) return false;
+          if (document.querySelectorAll("main, section").length === 0) return false;
+          const imgs = Array.from(document.images);
+          return imgs.every((img) => img.complete && img.naturalWidth > 0);
+        })()`,
         returnByValue: true
       });
       if (state?.result?.value === true) break;
@@ -297,10 +339,17 @@ try {
     });
     await sleep(650);
 
-    // Run live DOM health audit inside preview stage
+    // Strip Next.js dev indicator overlay on frameless master shots
+    if (shot.isFrameless) {
+      await cdp.send("Runtime.evaluate", {
+        expression: `document.querySelectorAll("nextjs-portal").forEach((el) => el.remove()); true;`,
+        returnByValue: true
+      });
+    }
+
     const auditRes = await cdp.send("Runtime.evaluate", {
       expression: `(() => {
-        const stage = document.querySelector("#wb-stage .preview-viewport-box") || document.querySelector("#wb-stage");
+        const stage = ${shot.isFrameless ? `document.querySelector("section") || document.body` : `document.querySelector("#wb-stage .preview-viewport-box") || document.querySelector("#wb-stage")`};
         const imgs = Array.from((stage || document).querySelectorAll("img"));
         const brokenImgs = imgs.filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src);
         let overflowPx = 0;
@@ -309,7 +358,8 @@ try {
         }
         const stageText = stage ? (stage.innerText || "") : "";
         const hanziMatches = stageText.match(/[\\u4e00-\\u9fff]+/g) || [];
-        return { hasStage: Boolean(stage), overflowPx, brokenImgs, hanziSample: hanziMatches.slice(0, 6) };
+        const fullH = Math.min(2600, Math.max(820, Math.ceil(document.documentElement.scrollHeight)));
+        return { hasStage: Boolean(stage), overflowPx, brokenImgs, hanziSample: hanziMatches.slice(0, 6), fullH };
       })()`,
       returnByValue: true
     });
@@ -320,12 +370,21 @@ try {
         runtimeFailures.push(`[${shot.file}] Broken images: ${audit.brokenImgs.join(", ")}`);
       }
       if (shot.checkOverflow && audit.hasStage && audit.overflowPx > 3) {
-        runtimeFailures.push(`[${shot.file}] Horizontal overflow in #wb-stage (+${audit.overflowPx}px)`);
+        runtimeFailures.push(`[${shot.file}] Horizontal overflow (+${audit.overflowPx}px)`);
       }
       if (shot.checkNoHanzi && audit.hanziSample?.length) {
         runtimeFailures.push(
           `[${shot.file}] Chinese characters leaked into English stage DOM: ${audit.hanziSample.join(", ")}`
         );
+      }
+      if (shot.fullHeight && audit.fullH) {
+        await cdp.send("Emulation.setDeviceMetricsOverride", {
+          width: shot.w,
+          height: audit.fullH,
+          deviceScaleFactor: 1,
+          mobile: false
+        });
+        await sleep(250);
       }
     }
 
@@ -343,7 +402,7 @@ try {
     process.exitCode = 1;
   } else {
     console.log(
-      `[PASS] Captured ${shots.length} screenshots in ${args.outDir} with zero JS errors, zero overflow, and zero EN Hanzi leaks.`
+      `[PASS] Captured ${shots.length} screenshots (incl. 1440px frameless master light+dark) in ${args.outDir} with zero JS errors, zero overflow, and zero EN Hanzi leaks.`
     );
   }
 } finally {

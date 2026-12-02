@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const framerScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-02",
   containerMaxWidth: "1200px",
   pages: [
     {
@@ -15,97 +15,67 @@ export const framerScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
-          layoutEn: "3-Zone Header",
-          noteZh: "实测高度 64px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 64px top navigation bar with brand mark, primary links, and CTA.",
+          nameZh: "52px 纯黑极简通栏顶栏",
+          nameEn: "52px Pitch-Black Top Header",
+          layoutZh: "左标中链右钮",
+          layoutEn: "3-Zone Dark Nav",
+          noteZh: "实测高 52px，#000000 纯黑底承载 Framer 几何徽标、五项下拉菜单与右置 8px 纯白 Sign up 主钮。",
+          noteEn: "52px pitch-black bar pairing the Framer emblem, 5 links, and sharp 8px white Sign up CTA.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 1.88
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.21
-            }
+            desktop: { topPct: 0, heightPct: 0.43 },
+            mobile: { topPct: 0, heightPct: 0.5 }
           }
         },
         {
           index: "02",
-          nameZh: "核心首屏与视觉焦点",
-          nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
+          nameZh: "电光蓝发光画布首屏与 8 家标杆客户",
+          nameEn: "Electric-Blue Canvas Hero & Logo Strip",
+          layoutZh: "电蓝舞台加标",
+          layoutEn: "Canvas + Logos",
+          noteZh: "54px 紧字距大标配合 8px 纯白按钮下方嵌入电光蓝 #0099FF 框线 AI 画布舞台，并紧接 Dribbble、Perplexity、Ramp 等八标。",
+          noteEn: "54px tight headline above an electric-blue framed AI design agent workbench and 8 enterprise customer logos.",
           bounds: {
-            desktop: {
-              topPct: 1.88,
-              heightPct: 25.97
-            },
-            mobile: {
-              topPct: 3.21,
-              heightPct: 24.41
-            }
+            desktop: { topPct: 0.43, heightPct: 9.57 },
+            mobile: { topPct: 0.5, heightPct: 9.5 }
           }
         },
         {
           index: "03",
-          nameZh: "核心能力展示与交互卡片",
-          nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
+          nameZh: "Design/CMS/Code/MCP 四重 Agent 工作流",
+          nameEn: "Design, CMS, Code & MCP Agent Stage",
+          layoutZh: "四重代理流",
+          layoutEn: "4-Stage Agents",
+          noteZh: "依次展开大型编辑器视窗与 Build your website together with agents 四组深度暗黑交互演示卡与 MCP 终端。",
+          noteEn: "Full-width interactive editor preview flowing into 4 deep dark agent workflow cards including Claude/MCP sync.",
           bounds: {
-            desktop: {
-              topPct: 27.85,
-              heightPct: 30.3
-            },
-            mobile: {
-              topPct: 27.62,
-              heightPct: 28.48
-            }
+            desktop: { topPct: 10.0, heightPct: 40.0 },
+            mobile: { topPct: 10.0, heightPct: 40.0 }
           }
         },
         {
           index: "04",
-          nameZh: "深度架构、生态集成与客户验证",
-          nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
+          nameZh: "Core Web Vitals 能力 Bento 与案例墙",
+          nameEn: "Platform Bento Grid & Customer Showcases",
+          layoutZh: "指标格加案例",
+          layoutEn: "Bento + Showcase",
+          noteZh: "6 格暗黑精细指标矩阵（Performance 1.1s / CMS / SEO / 99.99% Uptime）下接高饱和 Shipped with Framer 案例瀑布与市场入口。",
+          noteEn: "6-cell platform metrics Bento above colorful Shipped with Framer gallery, Miro/Perplexity stories, and Template Marketplace.",
           bounds: {
-            desktop: {
-              topPct: 58.15,
-              heightPct: 25.97
-            },
-            mobile: {
-              topPct: 56.1,
-              heightPct: 24.41
-            }
+            desktop: { topPct: 50.0, heightPct: 41.0 },
+            mobile: { topPct: 50.0, heightPct: 41.0 }
           }
         },
         {
           index: "05",
-          nameZh: "底部转化收口与多列目录页脚",
-          nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
+          nameZh: "AI 提示词输入框与六列全站暗黑页脚",
+          nameEn: "AI Prompt CTA & 6-Column Obsidian Footer",
+          layoutZh: "输入加六列脚",
+          layoutEn: "Prompt + 6-Col",
+          noteZh: "Your next idea starts here 交互输入框直接承接六列完整站点地图与绿色 All services online 状态锚点。",
+          noteEn: "Interactive prompt CTA box directly above a dense 6-column obsidian sitemap footer.",
           bounds: {
-            desktop: {
-              topPct: 84.12,
-              heightPct: 15.88
-            },
-            mobile: {
-              topPct: 80.51,
-              heightPct: 19.49
-            }
+            desktop: { topPct: 91.0, heightPct: 9.0 },
+            mobile: { topPct: 91.0, heightPct: 9.0 }
           }
         }
       ]
@@ -121,66 +91,48 @@ export const framerScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 64px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 64px global header consistent across subpages.",
+          nameZh: "纯黑全球通栏导航",
+          nameEn: "Global Pitch-Black Navbar",
+          layoutZh: "复用暗黑顶栏",
+          layoutEn: "Shared Dark Nav",
+          noteZh: "实测高 52px，保持一致暗黑工具栏结构。",
+          noteEn: "52px global dark navbar consistent across subpages.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.56
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.21
-            }
+            desktop: { topPct: 0, heightPct: 0.64 },
+            mobile: { topPct: 0, heightPct: 0.6 }
           }
         },
         {
           index: "02",
-          nameZh: "定价方案主体内容区",
-          nameEn: "Pricing Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /pricing 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
+          nameZh: "四档网格套餐卡、全量能力对照明细与 FAQ",
+          nameEn: "4-Tier Plan Cards, Comparison Matrix & FAQ",
+          layoutZh: "四档加对照明",
+          layoutEn: "4-Col + Matrix",
+          noteZh: "Free / Basic / Pro / Enterprise 四档等高卡以唯一 #0099FF 蓝钮高亮 Pro，下方排布精细矩阵与折叠 FAQ。",
+          noteEn: "Four #111111 pricing cards highlighting Pro with electric blue above a grouped spec matrix and FAQ.",
           bounds: {
-            desktop: {
-              topPct: 2.56,
-              heightPct: 77.44
-            },
-            mobile: {
-              topPct: 3.21,
-              heightPct: 77.29
-            }
+            desktop: { topPct: 0.64, heightPct: 89.36 },
+            mobile: { topPct: 0.55, heightPct: 89.25 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "六列纯黑全站目录页脚",
+          nameEn: "6-Column Obsidian Sitemap Footer",
+          layoutZh: "六列暗黑页脚",
+          layoutEn: "6-Col Dark Footer",
+          noteZh: "延续首页统一六列页脚与 All services online 状态标识。",
+          noteEn: "Closes with the 6-column obsidian footer and system status badge.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 90.0, heightPct: 10.0 },
+            mobile: { topPct: 89.8, heightPct: 10.2 }
           }
         }
       ]
     },
     {
       id: "changelog",
-      titleZh: "技术博客",
+      titleZh: "官方博客",
       titleEn: "Blog",
       path: "/blog",
       url: "https://www.framer.com/blog",
@@ -189,127 +141,91 @@ export const framerScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 64px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 64px global header consistent across subpages.",
+          nameZh: "纯黑全球通栏导航",
+          nameEn: "Global Pitch-Black Navbar",
+          layoutZh: "复用暗黑顶栏",
+          layoutEn: "Shared Dark Nav",
+          noteZh: "实测高 52px，顶栏保持极简暗黑排版。",
+          noteEn: "52px dark header across editorial routes.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.56
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.21
-            }
+            desktop: { topPct: 0, heightPct: 0.45 },
+            mobile: { topPct: 0, heightPct: 0.6 }
           }
         },
         {
           index: "02",
-          nameZh: "技术博客主体内容区",
-          nameEn: "Blog Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /blog 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /blog.",
+          nameZh: "点阵头条大卡、双列文章目录与客户案例",
+          nameEn: "Headline Lead, Article Directory & Case Grid",
+          layoutZh: "头条加双栏表",
+          layoutEn: "Lead + Index Rows",
+          noteZh: "首区以点阵光球文章卡配四行精选推荐，下方用极细横线高密罗列工程与设计长文，衔接 Updates 与 Customer stories。",
+          noteEn: "Luminous dot-matrix featured post beside 4 highlights above hairline-ruled article index rows and customer stories.",
           bounds: {
-            desktop: {
-              topPct: 2.56,
-              heightPct: 77.44
-            },
-            mobile: {
-              topPct: 3.21,
-              heightPct: 77.29
-            }
+            desktop: { topPct: 0.45, heightPct: 88.55 },
+            mobile: { topPct: 0.6, heightPct: 88.4 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "AI 提示词收口台与六列暗黑页脚",
+          nameEn: "AI Prompt CTA & 6-Column Dark Footer",
+          layoutZh: "输入加六列脚",
+          layoutEn: "Prompt + 6-Col",
+          noteZh: "底部统一收束在交互提示框与六列全站目录。",
+          noteEn: "Concludes with the Your next idea prompt box and 6-column dark footer.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 89.0, heightPct: 11.0 },
+            mobile: { topPct: 89.0, heightPct: 11.0 }
           }
         }
       ]
     },
     {
       id: "docs",
-      titleZh: "产品特性",
-      titleEn: "Product",
-      path: "/careers",
-      url: "https://www.framer.com/careers",
+      titleZh: "模板市场",
+      titleEn: "Templates",
+      path: "/marketplace/templates/",
+      url: "https://www.framer.com/marketplace/templates/",
       desktopImg: "/catalog/framer/pages/docs-desktop.jpg",
       mobileImg: "/catalog/framer/pages/docs-mobile.jpg",
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 64px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 64px global header consistent across subpages.",
+          nameZh: "模板市场专用搜索顶栏与类目索引",
+          nameEn: "Marketplace Search Header & Category Matrix",
+          layoutZh: "搜栏加类目",
+          layoutEn: "Search + Taxonomy",
+          noteZh: "实测高 52px，顶栏内置 Search Templates 输入框，清晰承接下方模板分类区。",
+          noteEn: "52px marketplace header with Search Templates field above the taxonomy strip.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.56
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.21
-            }
+            desktop: { topPct: 0, heightPct: 0.45 },
+            mobile: { topPct: 0, heightPct: 0.9 }
           }
         },
         {
           index: "02",
-          nameZh: "产品特性主体内容区",
-          nameEn: "Product Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /careers 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /careers.",
+          nameZh: "四列高清建站模板缩略图与价格瀑布墙",
+          nameEn: "4-Column Template Thumbnail Showcase Grid",
+          layoutZh: "四列作品墙",
+          layoutEn: "4-Col Showcase",
+          noteZh: "纯黑底面上四列紧凑陈列 16:10 高保真网站模板封图、Agent 兼容小标与作者定价标签。",
+          noteEn: "4-column dark gallery of 16:10 website templates paired with creator attributions and pricing badges.",
           bounds: {
-            desktop: {
-              topPct: 2.56,
-              heightPct: 77.44
-            },
-            mobile: {
-              topPct: 3.21,
-              heightPct: 77.29
-            }
+            desktop: { topPct: 0.45, heightPct: 94.55 },
+            mobile: { topPct: 0.9, heightPct: 93.1 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "模板列表底部延续与加载收束",
+          nameEn: "Template Directory Continuation",
+          layoutZh: "网格收束区",
+          layoutEn: "Grid Continuation",
+          noteZh: "保持一致卡片栅格密度，避免突兀断点。",
+          noteEn: "Concludes with aligned 4-column template cards.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 95.0, heightPct: 5.0 },
+            mobile: { topPct: 94.0, heightPct: 6.0 }
           }
         }
       ]
@@ -320,67 +236,67 @@ export const framerScrapedData: CatalogScrapedData = {
       id: "framer-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 64px (y: 0px)",
+      bbox: "1440 × 52px (y: 0px)",
       img: "/catalog/framer/sections/01-header.jpg",
-      nameZh: "通栏顶栏导航",
-      nameEn: "Top Navigation Header",
-      noteZh: "实测高度 64px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 64px top bar organizing logo mark, navigation links, and primary CTA."
+      nameZh: "52px 纯黑极简导航与 8px 纯白按钮",
+      nameEn: "52px Pitch-Black Navbar & 8px White Pill CTA",
+      noteZh: "#000000 纯黑底与页面完美融为一体，左置几何 Framer 标志，右侧 Log in 配锐利 8px 白底黑字 Sign up。",
+      noteEn: "Seamless 52px pitch-black bar pairing geometric mark, 5 links, and crisp white 8px Sign up CTA."
     },
     {
       id: "framer-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 64px)",
+      bbox: "1440 × 840px (y: 52px)",
       img: "/catalog/framer/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "54px 紧凑主标、电光蓝框 AI 画布与 8 客户墙",
+      nameEn: "54px Tight Headline, Electric-Blue Agent Canvas",
+      noteZh: "居中高亮电光蓝 #0099FF 发光边框的实时设计 Agent 对话与画布预览，底部两行展示 Dribbble、Perplexity、Ramp。",
+      noteEn: "Glowing #0099FF AI design canvas workbench anchored under 54px GT Walsheim headlines and 8 partner logos."
     },
     {
       id: "framer-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 648px (y: 252px)",
+      bbox: "1440 × 840px (y: 6150px)",
       img: "/catalog/framer/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "六宫格全栈能力矩阵（Web Vitals / CMS / 99.99%）",
+      nameEn: "6-Cell Full-Platform Bento (Performance & CMS)",
+      noteZh: "#111111 暗炭网格精细内嵌 Core Web Vitals 实时绿标仪表、CMS 结构树、分支协同及 99.99% 运行时指标。",
+      noteEn: "Dark Bento matrix highlighting Core Web Vitals (1.1s LCP), CMS collections, branch collaboration, and 99.99% uptime."
     },
     {
       id: "framer-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 396px (y: 504px)",
+      bbox: "1440 × 840px (y: 7600px)",
       img: "/catalog/framer/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "Shipped with Framer 高饱和标杆官网案例画廊",
+      nameEn: "Shipped with Framer Interactive Showcase Gallery",
+      noteZh: "全纯黑舞台唯一释放大面积摄影与编辑色彩的画廊区，以圆角卡片叠放顶级团队构建的真实官网成品。",
+      noteEn: "Curated gallery bringing editorial photography and color into the dark stage to prove real production polish."
     },
     {
       id: "framer-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 840px (/pricing y: 80px)",
+      bbox: "1440 × 840px (/pricing y: 52px)",
       img: "/catalog/framer/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "四列暗黑订阅梯度卡与唯一电光蓝高亮按钮",
+      nameEn: "4-Column Dark Pricing Cards & Blue Pro CTA",
+      noteZh: "Free / Basic / Pro / Enterprise 四列采用极细 1px 暗灰边界，全图仅 Pro 卡使用高饱和电光蓝主按钮。",
+      noteEn: "4 hairline-bordered #111111 pricing columns elevating Pro exclusively with the vivid blue primary CTA."
     },
     {
       id: "framer-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 580px (y: 320px)",
+      bbox: "1440 × 680px (y: 11531px)",
       img: "/catalog/framer/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "六列全站目录与绿点服务状态底栏",
+      nameEn: "6-Column Obsidian Sitemap & Status Footer",
+      noteZh: "密集却井然有序的六列产品与方案目录，底端搭配语言切换胶囊、社交图标与 All services online 绿点。",
+      noteEn: "Dense 6-column directory anchored by language selector, social links, and an All services online status badge."
     }
   ],
   measuredColors: [

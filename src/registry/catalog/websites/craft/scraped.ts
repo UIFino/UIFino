@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const craftScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-01",
   containerMaxWidth: "1200px",
   pages: [
     {
@@ -15,97 +15,67 @@ export const craftScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
-          layoutEn: "3-Zone Header",
-          noteZh: "实测高度 52px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 52px top navigation bar with brand mark, primary links, and CTA.",
+          nameZh: "促活横幅与悬浮纯白胶囊顶栏",
+          nameEn: "Promo Strip & Floating Pill Navbar",
+          layoutZh: "悬浮胶囊顶栏",
+          layoutEn: "Floating Pill Nav",
+          noteZh: "实测总高 136px，顶部黑金细条衔接晴空画框内悬浮的 52px 纯白全胶囊导航（CRAFT 字标、六项菜单与纯黑 Try Craft Free）。",
+          noteEn: "136px top band pairing the promo bar with a 52px pure-white floating pill navbar and ink-black CTA.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 1.53
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 2.6
-            }
+            desktop: { topPct: 0, heightPct: 1.24 },
+            mobile: { topPct: 0, heightPct: 0.72 }
           }
         },
         {
           index: "02",
-          nameZh: "核心首屏与视觉焦点",
-          nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
+          nameZh: "晴空剪纸拼贴舞台与衬线首屏",
+          nameEn: "Pastel Sky Paper Collage Hero",
+          layoutZh: "剪纸窗加衬线",
+          layoutEn: "Paper Hero Stage",
+          noteZh: "在 24px 圆角的 #B8CAF5 蓝天撕纸云朵画框中居中排布 66px Newsreader 衬线标题与 Joe's Space 彩色文档应用实景窗。",
+          noteEn: "Frames a 66px serif headline and colorful Joe's Space app window inside a 24px torn-paper sky collage.",
           bounds: {
-            desktop: {
-              topPct: 1.53,
-              heightPct: 26.08
-            },
-            mobile: {
-              topPct: 2.6,
-              heightPct: 24.6
-            }
+            desktop: { topPct: 1.24, heightPct: 14.76 },
+            mobile: { topPct: 0.72, heightPct: 14.28 }
           }
         },
         {
           index: "03",
-          nameZh: "核心能力展示与交互卡片",
-          nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
+          nameZh: "创作者肖像带与粉彩手账模块栈",
+          nameEn: "Creator Portraits & Pastel Module Cards",
+          layoutZh: "肖像带加色卡",
+          layoutEn: "Portraits + Cards",
+          noteZh: "先以五位真实创作者暖彩人像建立温度，再依次展开矢车菊蓝写作卡、薄荷绿 MCP/API 连接卡与暖鹅黄日程规划卡。",
+          noteEn: "Pairs a 5-creator portrait row with cornflower Write, mint Imagine MCP/API, and butter-yellow Plan cards.",
           bounds: {
-            desktop: {
-              topPct: 27.61,
-              heightPct: 30.43
-            },
-            mobile: {
-              topPct: 27.2,
-              heightPct: 28.7
-            }
+            desktop: { topPct: 16.0, heightPct: 48.0 },
+            mobile: { topPct: 15.0, heightPct: 47.5 }
           }
         },
         {
           index: "04",
-          nameZh: "深度架构、生态集成与客户验证",
-          nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
+          nameZh: "空间分类、个性封面墙与双栏定价",
+          nameEn: "Spaces, Custom Covers & Inline Pricing",
+          layoutZh: "三卡加双定价",
+          layoutEn: "Spaces + Pricing",
+          noteZh: "展示 Spaces / Folders / Collections 三列组织方式与多彩手绘文档封面横滑带，衔接 Free 与 Craft Plus 双栏价格卡。",
+          noteEn: "Showcases 3-column organization, custom notebook cover carousel, and inline Free vs Plus pricing cards.",
           bounds: {
-            desktop: {
-              topPct: 58.04,
-              heightPct: 26.08
-            },
-            mobile: {
-              topPct: 55.9,
-              heightPct: 24.6
-            }
+            desktop: { topPct: 64.0, heightPct: 28.0 },
+            mobile: { topPct: 62.5, heightPct: 28.0 }
           }
         },
         {
           index: "05",
-          nameZh: "底部转化收口与多列目录页脚",
-          nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
+          nameZh: "水彩薄荷转化横幅与纯黑五列页脚",
+          nameEn: "Watercolor CTA Banner & Ink Footer",
+          layoutZh: "薄荷条加黑脚",
+          layoutEn: "Mint CTA + Footer",
+          noteZh: "以柔和薄荷绿 Let's get started 圆角横幅过渡至高对比深墨黑五列站点地图页脚。",
+          noteEn: "Transitions from a soft mint Let's get started card into a high-contrast ink-black 5-column sitemap footer.",
           bounds: {
-            desktop: {
-              topPct: 84.12,
-              heightPct: 15.88
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 92.0, heightPct: 8.0 },
+            mobile: { topPct: 90.5, heightPct: 9.5 }
           }
         }
       ]
@@ -121,66 +91,48 @@ export const craftScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 52px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 52px global header consistent across subpages.",
+          nameZh: "悬浮纯白胶囊顶栏",
+          nameEn: "Floating Pill Global Header",
+          layoutZh: "悬浮胶囊顶栏",
+          layoutEn: "Floating Pill Nav",
+          noteZh: "实测高度 106px，跨子页延续暖奶油底上的纯白胶囊导航与纯黑转化按钮。",
+          noteEn: "106px header maintaining the floating white pill navigation bar on warm cream paper.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.08
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 2.6
-            }
+            desktop: { topPct: 0, heightPct: 1.35 },
+            mobile: { topPct: 0, heightPct: 0.95 }
           }
         },
         {
           index: "02",
-          nameZh: "定价方案主体内容区",
-          nameEn: "Pricing Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /pricing 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
+          nameZh: "个人与团队方案阶梯及权益对照表",
+          nameEn: "Tier Cards & Full Feature Matrix",
+          layoutZh: "套餐卡对照表",
+          layoutEn: "Tiers + Matrix",
+          noteZh: "以暖奶油与深墨黑高对比卡片区分免费版、Plus 与家庭团队方案，下方配详尽的跨设备同步、AI 与空间配额对照表及 FAQ。",
+          noteEn: "Contrasts warm-cream and ink-black plan cards above a full sync, AI, and workspace comparison table and FAQ.",
           bounds: {
-            desktop: {
-              topPct: 2.08,
-              heightPct: 77.92
-            },
-            mobile: {
-              topPct: 2.6,
-              heightPct: 77.9
-            }
+            desktop: { topPct: 1.35, heightPct: 88.65 },
+            mobile: { topPct: 0.95, heightPct: 87.55 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "深墨黑五列目录页脚",
+          nameEn: "Ink-Black 5-Column Footer",
+          layoutZh: "深黑五列页脚",
+          layoutEn: "5-Col Dark Footer",
+          noteZh: "统一以纯黑圆角大块承载全平台下载入口（Mac / iPad / iPhone / Windows / Vision Pro）与版权声明。",
+          noteEn: "Closes with the signature ink-black rounded footer listing Mac, iPad, iPhone, Windows, and Vision Pro apps.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 90.0, heightPct: 10.0 },
+            mobile: { topPct: 88.5, heightPct: 11.5 }
           }
         }
       ]
     },
     {
       id: "changelog",
-      titleZh: "技术博客",
+      titleZh: "官方博客",
       titleEn: "Blog",
       path: "/blog",
       url: "https://www.craft.do/blog",
@@ -189,127 +141,41 @@ export const craftScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 52px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 52px global header consistent across subpages.",
+          nameZh: "悬浮纯白胶囊顶栏",
+          nameEn: "Floating Pill Global Header",
+          layoutZh: "悬浮胶囊顶栏",
+          layoutEn: "Floating Pill Nav",
+          noteZh: "实测高度 106px，博客频道保持清爽暖白留白与一致的胶囊导航。",
+          noteEn: "106px header preserving generous warm-paper breathing room above the blog masthead.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.08
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 2.6
-            }
+            desktop: { topPct: 0, heightPct: 1.38 },
+            mobile: { topPct: 0, heightPct: 1.35 }
           }
         },
         {
           index: "02",
-          nameZh: "技术博客主体内容区",
-          nameEn: "Blog Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /blog 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /blog.",
+          nameZh: "双栏分类导览与三列插画文章墙",
+          nameEn: "Category Index & 3-Column Illustrated Grid",
+          layoutZh: "导览加三列墙",
+          layoutEn: "Index + 3-Col Grid",
+          noteZh: "顶部以大号衬线字体排布六大专栏入口与 What's New 横幅，下方以三列圆角缩略图卡片陈列 Craft Agents、visionOS 与工程故事。",
+          noteEn: "Large serif topic links and What's New banner above a 3-column grid of illustrated engineering and release stories.",
           bounds: {
-            desktop: {
-              topPct: 2.08,
-              heightPct: 77.92
-            },
-            mobile: {
-              topPct: 2.6,
-              heightPct: 77.9
-            }
+            desktop: { topPct: 1.38, heightPct: 89.62 },
+            mobile: { topPct: 1.35, heightPct: 87.65 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "深墨黑五列目录页脚",
+          nameEn: "Ink-Black 5-Column Footer",
+          layoutZh: "深黑五列页脚",
+          layoutEn: "5-Col Dark Footer",
+          noteZh: "底部以深墨黑圆角容器规整收束五列导航与社媒图标。",
+          noteEn: "Wraps up with the dark ink-black 5-column navigation and social footer.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
-          }
-        }
-      ]
-    },
-    {
-      id: "docs",
-      titleZh: "产品特性",
-      titleEn: "Product",
-      path: "/careers",
-      url: "https://www.craft.do/careers",
-      desktopImg: "/catalog/craft/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/craft/pages/docs-mobile.jpg",
-      anatomy: [
-        {
-          index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 52px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 52px global header consistent across subpages.",
-          bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 6.93
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 2.6
-            }
-          }
-        },
-        {
-          index: "02",
-          nameZh: "产品特性主体内容区",
-          nameEn: "Product Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /careers 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /careers.",
-          bounds: {
-            desktop: {
-              topPct: 6.93,
-              heightPct: 73.07
-            },
-            mobile: {
-              topPct: 2.6,
-              heightPct: 77.9
-            }
-          }
-        },
-        {
-          index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
-          bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 91.0, heightPct: 9.0 },
+            mobile: { topPct: 89.0, heightPct: 11.0 }
           }
         }
       ]
@@ -320,67 +186,67 @@ export const craftScrapedData: CatalogScrapedData = {
       id: "craft-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 52px (y: 72px)",
+      bbox: "1440 × 136px (y: 0px)",
       img: "/catalog/craft/sections/01-header.jpg",
-      nameZh: "通栏顶栏导航",
-      nameEn: "Top Navigation Header",
-      noteZh: "实测高度 52px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 52px top bar organizing logo mark, navigation links, and primary CTA."
+      nameZh: "黑金促活条与纯白全胶囊悬浮顶栏",
+      nameEn: "Promo Bar & Floating White Pill Navbar",
+      noteZh: "实测 136px 顶部带完整收纳晴空画框内悬浮的 52px 纯白胶囊导航栏、几何粗体 CRAFT 字标与纯黑主按钮。",
+      noteEn: "136px top band framing the 52px floating white pill navbar, geometric CRAFT logotype, and black CTA pill."
     },
     {
       id: "craft-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 124px)",
+      bbox: "1440 × 840px (y: 136px)",
       img: "/catalog/craft/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "蓝天撕纸拼贴舞台与彩色手账桌面窗",
+      nameEn: "Torn-Paper Sky Collage & App Window Hero",
+      noteZh: "66px 优雅衬线标题配半透明柔雾胶囊按钮，下方嵌入层叠撕纸云朵与色彩明快的 Joe's Space 原生应用界面。",
+      noteEn: "66px serif display type and frosted CTA above layered torn-paper clouds and the colorful Joe's Space macOS window."
     },
     {
       id: "craft-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 3089px)",
+      bbox: "1440 × 840px (y: 1510px)",
       img: "/catalog/craft/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "真实创作者暖彩人像与手写衬线注脚",
+      nameEn: "Creator Portrait Cards & Italic Captions",
+      noteZh: "完整框入 How people use Craft 标题与五张饱和手绘背景创作者人像卡，下方配斜体衬线使用场景说明。",
+      noteEn: "Frames How people use Craft above five saturated creator portrait cards paired with editorial italic serif notes."
     },
     {
       id: "craft-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 6178px)",
+      bbox: "1440 × 840px (y: 2410px)",
       img: "/catalog/craft/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "矢车菊蓝写作大卡与多级文档卡片叠层",
+      nameEn: "Cornflower Write Card & Nested Doc Stack",
+      noteZh: "24px 圆角粉蓝容器完整呈现左侧 Todo 与 My Sourdough Bread 暖杏叠窗，右侧排布 From first thought to final form 主标题与四大能力图标。",
+      noteEn: "24px pastel-blue card framing nested Todo and My Sourdough Bread windows beside the Write headline and 4 feature icons."
     },
     {
       id: "craft-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 840px (/pricing y: 80px)",
+      bbox: "1440 × 840px (/pricing y: 136px)",
       img: "/catalog/craft/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "暖奶油底高对比套餐梯度卡",
+      nameEn: "Warm-Paper High-Contrast Pricing Tiers",
+      noteZh: "在 #FCF9F7 纸感底色上以纯白与纯墨黑双色卡片拉开免费与 Plus 订阅层级，圆角与胶囊按钮保持手账级亲和感。",
+      noteEn: "Pairs crisp white and deep ink-black plan cards on #FCF9F7 cream paper with friendly full-pill CTAs."
     },
     {
       id: "craft-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 563px (y: 10453px)",
+      bbox: "1440 × 620px (y: 10384px)",
       img: "/catalog/craft/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "深墨黑大圆角五列全平台页脚",
+      nameEn: "Ink-Black Rounded 5-Column Footer",
+      noteZh: "内缩圆角深黑容器清晰罗列 Product、Community、Support、Company 与全苹果生态/Windows 下载链接。",
+      noteEn: "Inset rounded #030302 footer organizing 5 sitemap columns across iOS, macOS, Windows, and visionOS."
     }
   ],
   measuredColors: [
@@ -494,13 +360,22 @@ export const craftScrapedData: CatalogScrapedData = {
       cssSnippet: "height: 52px; padding: 0 12px 0 20px; border-radius: 9999px; background: rgba(255,255,255,0.92); box-shadow: 0 6px 24px rgba(3,3,2,0.08);"
     },
     {
-      targetZh: "24px 大圆角剪纸首屏舞台",
-      targetEn: "24px Collage Hero Stage",
+      targetZh: "24px 大圆角剪纸首屏与粉彩模块大卡",
+      targetEn: "24px Collage Hero & Pastel Showcase Card",
       radius: "24px",
       border: "none",
       shadow: "0 16px 48px rgba(3,3,2,0.08)",
-      extra: "bg: #B8CAF5 pastel collage",
+      extra: "bg: #B8CAF5 / #9BD8A9 / #FDE99B",
       cssSnippet: "border-radius: 24px; overflow: hidden; box-shadow: 0 16px 48px rgba(3,3,2,0.08);"
+    },
+    {
+      targetZh: "16px 内部纯白应用子卡片与日程块",
+      targetEn: "16px Nested White Workspace Card",
+      radius: "16px",
+      border: "1px solid rgba(3,3,2,0.06)",
+      shadow: "0 4px 14px rgba(3,3,2,0.04)",
+      extra: "bg: #FFFFFF · crisp inner panel",
+      cssSnippet: "border-radius: 16px; background: #FFFFFF; border: 1px solid rgba(3,3,2,0.06); box-shadow: 0 4px 14px rgba(3,3,2,0.04);"
     }
   ],
   hoverDiffs: [

@@ -20,22 +20,22 @@ export const framerSpec: CatalogBrandSpec = {
     "pitch-black"
   ],
   shortTagsZh: [
-    "桌面网站",
-    "内容社区",
-    "纯黑电蓝",
-    "设计画布"
+    "纯黑画布",
+    "电光蓝焦",
+    "设计工具",
+    "锐角白钮"
   ],
   shortTagsEn: [
-    "Website",
-    "Content & Community",
     "Pitch Black",
-    "Electric Blue"
+    "Electric Blue",
+    "Canvas Stage",
+    "Sharp White CTA"
   ],
   goodForZh: [
     "建站工具",
     "设计社区",
     "交互作品集",
-    "AI 设计工作台"
+    "智能画布"
   ],
   goodForEn: [
     "Site Builders",
@@ -89,7 +89,7 @@ export const framerSpec: CatalogBrandSpec = {
     border: "#E0E0E0",
     ink: "#050505",
     muted: "#666666",
-    accent: "#0099FF",
+    accent: "#0070E0",
     accentFg: "#FFFFFF"
   },
   dark: {
@@ -100,7 +100,7 @@ export const framerSpec: CatalogBrandSpec = {
     ink: "#FFFFFF",
     muted: "#999999",
     accent: "#0099FF",
-    accentFg: "#FFFFFF"
+    accentFg: "#000000"
   },
   rules: [
     "Build on true #000000 pitch-black backgrounds with #111111 and #171717 matte dark card elevations.",
@@ -117,12 +117,14 @@ export const framerSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER muddy Framer's #000000 obsidian stage with washed-out dark slate grays.",
     "NEVER scatter #0099FF electric blue across every text link and card border—concentrate it inside interactive canvas focus states.",
-    "NEVER soften the sharp 8px white CTA buttons into bubbly pastel pills."
+    "NEVER soften the sharp 8px white CTA buttons into bubbly pastel pills.",
+    "NEVER loosen the tight -2.16px headline tracking into airy editorial spacing."
   ],
   antiAiRulesZh: [
     "严禁把 Framer 标志性的绝对纯黑（#000000）冲淡成发灰的蓝黑面板。",
     "严禁把电光蓝（#0099FF）铺满所有普通链接和静态边框，必须聚焦在交互画布焦点上。",
-    "严禁将纯白 8px 利落主钮改成圆滚滚的彩色渐变胶囊。"
+    "严禁将纯白 8px 利落主钮改成圆滚滚的彩色渐变胶囊。",
+    "严禁放松标题 -2.16px 紧字距，保持工具感高精度排版密度。"
   ],
   scraped: framerScrapedData
 };

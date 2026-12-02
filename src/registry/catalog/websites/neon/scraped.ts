@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const neonScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-02",
   containerMaxWidth: "1280px",
   pages: [
     {
@@ -17,18 +17,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "纯黑通栏顶栏",
           nameEn: "Pure-Black Top Navbar",
-          layoutZh: "左绿标中下拉右双胶囊",
-          layoutEn: "3-Zone Pill Header",
+          layoutZh: "纯黑双胶囊",
+          layoutEn: "Pill Header",
           noteZh: "高度 64px，纯黑底板配翡翠绿 NEON 几何标、5 项导航、Discord/GitHub 23.4k 星标与描边/纯白双胶囊按钮。",
           noteEn: "64px pure-black bar pairing the #34D59A NEON mark, 5 nav triggers, community counters, and outlined/white pill CTAs.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.52
+              heightPct: 0.58
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.71
+              heightPct: 0.58
             }
           }
         },
@@ -36,18 +36,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "荧光光柱首屏与全栈能力矩阵",
           nameEn: "Emerald Light-Bar Hero & Platform Grid",
-          layoutZh: "左对齐标题 + 5 栏微缩面板",
-          layoutEn: "Left Hero + 5-Col Modules",
-          noteZh: "垂直像素光柱幕布配 56px Inter 紧凑标题与纯白 Get started 胶囊，下方用超大 01 编号展开 Postgres、Auth、Compute、Storage 与 AI Gateway。",
-          noteEn: "Vertical emerald-spectrum light curtain framing a 56px Inter headline and white pill CTA, transitioning into a 5-column backend module showcase.",
+          layoutZh: "像素光幕首屏",
+          layoutEn: "Light-Bar Hero",
+          noteZh: "垂直像素光柱幕布配 56px Inter 紧凑标题与纯白 Get started 胶囊，下方用超大 01 编号展开全栈核心模块。",
+          noteEn: "Vertical emerald-spectrum light curtain framing a 56px Inter headline and white pill CTA above 01 Postgres modules.",
           bounds: {
             desktop: {
-              topPct: 1.52,
-              heightPct: 13.57
+              topPct: 0.58,
+              heightPct: 14.51
             },
             mobile: {
-              topPct: 3.71,
-              heightPct: 10.51
+              topPct: 0.58,
+              heightPct: 13.64
             }
           }
         },
@@ -55,18 +55,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "编码代理分支与规模阶梯章节",
           nameEn: "Agent Branching & Scale Tiers (02–03)",
-          layoutZh: "超大索引号 + 左列表右终端",
-          layoutEn: "Index Numerals + Split UI",
-          noteZh: "以暗灰巨型序号 02/03 与红三角眉标引导，结合竖向泳道图与深绿底高亮标题展示从初创团队、Agent 平台到财富 500 强的演进。",
-          noteEn: "Oversized dark numerals (02/03) and crisp monospace eyebrows anchor branching swimlanes and Startup-to-Fortune-500 proof bands.",
+          layoutZh: "编号分栏终端",
+          layoutEn: "Indexed Chapters",
+          noteZh: "以暗灰巨型序号 02/03 引导，结合竖向泳道图与分支认证终端展现从初创到企业级的演进。",
+          noteEn: "Oversized dark numerals (02/03) anchor database branching swimlanes and terminal workflows.",
           bounds: {
             desktop: {
               topPct: 15.09,
-              heightPct: 35.76
+              heightPct: 40.53
             },
             mobile: {
               topPct: 14.22,
-              heightPct: 27.75
+              heightPct: 35.78
             }
           }
         },
@@ -74,18 +74,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "04",
           nameZh: "薄荷浅底 Lakebase 架构白皮书区",
           nameEn: "Mint-Paper Lakebase Architecture Band",
-          layoutZh: "全宽 #E4F1EB 反色架构图",
-          layoutEn: "Inverted Mint Spec Band",
-          noteZh: "全页最醒目的明暗反转带（#E4F1EB 淡薄荷纸底 + 纯黑墨字 + 绿荧光笔划词），左侧目录切换右侧交互式 Compute/Pageserver/Safekeeper 拓扑图。",
-          noteEn: "Signature light-inversion chapter (#E4F1EB mint paper, #000000 ink, green highlighter spans) housing an interactive Lakebase storage/compute schematic.",
+          layoutZh: "薄荷反色架构",
+          layoutEn: "Mint Spec Band",
+          noteZh: "全页最醒目的明暗反转带（#E4F1EB 淡薄荷纸底 + 纯黑墨字 + 绿荧光笔划词），展现 Lakebase 计算与存储分离图。",
+          noteEn: "Signature light-inversion chapter (#E4F1EB mint paper) housing the Lakebase compute/storage schematic.",
           bounds: {
             desktop: {
-              topPct: 50.85,
-              heightPct: 22.1
+              topPct: 55.62,
+              heightPct: 24.48
             },
             mobile: {
-              topPct: 41.97,
-              heightPct: 20.55
+              topPct: 50,
+              heightPct: 24
             }
           }
         },
@@ -93,18 +93,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "05",
           nameZh: "按量计费阶梯与底部转化横幅",
           nameEn: "Usage-Based Economics & Final CTA",
-          layoutZh: "计费拆解 + 居中收口",
-          layoutEn: "Pricing Split + Closing CTA",
+          layoutZh: "按量计费收口",
+          layoutEn: "Usage & CTA",
           noteZh: "回归纯黑画布阐述按活跃 CU 计费与自动缩容至零，末尾以简洁双按钮收口。",
-          noteEn: "Returns to #000000 to illustrate scale-to-zero CU economics before closing with a high-contrast dual CTA banner.",
+          noteEn: "Returns to #000000 to illustrate scale-to-zero CU economics before closing with a dual CTA banner.",
           bounds: {
             desktop: {
-              topPct: 72.95,
-              heightPct: 14.19
+              topPct: 80.1,
+              heightPct: 16
             },
             mobile: {
-              topPct: 62.52,
-              heightPct: 17.48
+              topPct: 74,
+              heightPct: 18
             }
           }
         },
@@ -112,18 +112,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "06",
           nameZh: "Databricks 归属声明与四列合规页脚",
           nameEn: "Databricks Attribution & 4-Col Footer",
-          layoutZh: "左品牌 + 4 列 + 状态底栏",
-          layoutEn: "Brand + 4 Cols + Status",
-          noteZh: "左上标注 Databricks 生态归属，右侧四列涵盖 Company、Resources、Community 与 SOC2/HIPAA/ISO 合规列表，左下附绿点运行状态。",
-          noteEn: "Left Databricks attribution beside 4 directory columns (Company, Resources, Community, Compliance) and a bottom operational status strip.",
+          layoutZh: "四列合规页脚",
+          layoutEn: "4-Col Footer",
+          noteZh: "左上标注 Databricks 生态归属，右侧四列涵盖 Company、Resources、Community 与合规列表，左下附绿点运行状态。",
+          noteEn: "Left Databricks attribution beside 4 directory columns and a bottom operational status strip.",
           bounds: {
             desktop: {
-              topPct: 87.14,
-              heightPct: 12.86
+              topPct: 96.1,
+              heightPct: 3.9
             },
             mobile: {
-              topPct: 80,
-              heightPct: 20
+              topPct: 92,
+              heightPct: 8
             }
           }
         }
@@ -142,18 +142,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏",
           nameEn: "Top Navbar",
-          layoutZh: "左绿标中下拉右双胶囊",
-          layoutEn: "3-Zone Pill Header",
+          layoutZh: "纯黑双胶囊",
+          layoutEn: "Pill Header",
           noteZh: "高度 64px，保持与首页一致的纯黑顶栏与白色主胶囊入口。",
           noteEn: "64px pure-black header shared across landing and pricing routes.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2
+              heightPct: 0.74
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.71
+              heightPct: 0.63
             }
           }
         },
@@ -161,18 +161,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "三档按量套餐与负载下拉估算卡",
           nameEn: "3-Tier Usage Cards & Load Estimator",
-          layoutZh: "居中标题 + 3 列细线格",
-          layoutEn: "Centered Head + 3-Col Grid",
-          noteZh: "Free / Launch / Scale 三列零圆角 1px 细线并置，中列 Launch 标以 #34D59A 翠绿眉标与纯白主胶囊，内置交互式负载月费估算器。",
-          noteEn: "Sharp 1px hairline 3-column grid for Free, Launch (highlighted with #34D59A label & white pill CTA), and Scale with inline spend estimators.",
+          layoutZh: "三列细线定价",
+          layoutEn: "3-Col Spec Grid",
+          noteZh: "Free / Launch / Scale 三列零圆角 1px 细线并置，中列标以 #34D59A 翠绿眉标与纯白主胶囊，内置交互式负载月费估算器。",
+          noteEn: "Sharp 1px hairline 3-column grid for Free, Launch, and Scale with inline workload estimators.",
           bounds: {
             desktop: {
-              topPct: 2,
-              heightPct: 45.42
+              topPct: 0.74,
+              heightPct: 46.68
             },
             mobile: {
-              topPct: 3.71,
-              heightPct: 47.03
+              topPct: 0.63,
+              heightPct: 49.37
             }
           }
         },
@@ -180,18 +180,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "全档默认内置能力与计费问答",
           nameEn: "Included Defaults & Billing FAQ",
-          layoutZh: "特性格 + 折叠问答 + AI 入口",
-          layoutEn: "Feature Grid + FAQ + AI",
+          layoutZh: "特性与问答",
+          layoutEn: "Specs + FAQ",
           noteZh: "列出所有方案自带的 Lakebase Postgres、分支与对象存储配额，衔接折叠 FAQ 与定价 AI 助手横幅。",
-          noteEn: "Summarizes features included on every plan followed by an accordion FAQ and pricing assistant prompt.",
+          noteEn: "Summarizes features included on every plan followed by an accordion FAQ.",
           bounds: {
             desktop: {
               topPct: 47.42,
-              heightPct: 35.7
+              heightPct: 47.6
             },
             mobile: {
-              topPct: 50.74,
-              heightPct: 29.26
+              topPct: 50,
+              heightPct: 42
             }
           }
         },
@@ -199,18 +199,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "04",
           nameZh: "四列合规页脚",
           nameEn: "4-Column Compliance Footer",
-          layoutZh: "左品牌 + 4 列 + 状态底栏",
-          layoutEn: "Brand + 4 Cols + Status",
+          layoutZh: "四列合规页脚",
+          layoutEn: "4-Col Footer",
           noteZh: "统一纯黑四列目录与底部法务状态条。",
           noteEn: "Standard pure-black 4-column sitemap and operational status bar.",
           bounds: {
             desktop: {
-              topPct: 83.12,
-              heightPct: 16.88
+              topPct: 95.02,
+              heightPct: 4.98
             },
             mobile: {
-              topPct: 80,
-              heightPct: 20
+              topPct: 92,
+              heightPct: 8
             }
           }
         }
@@ -229,18 +229,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "文档通栏顶栏",
           nameEn: "Docs Top Navbar",
-          layoutZh: "左标中搜索右操作",
-          layoutEn: "Docs Bar + Search",
+          layoutZh: "文档搜索顶栏",
+          layoutEn: "Docs Header",
           noteZh: "高度 64px，集成文档频道导航、快捷键搜索与控制台直达按钮。",
           noteEn: "64px documentation header integrating search trigger and console entry.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.35
+              heightPct: 1.96
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.71
+              heightPct: 1.12
             }
           }
         },
@@ -248,18 +248,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "侧栏目录与框架快速上手卡片",
           nameEn: "Sidebar Tree & Quickstart Cards",
-          layoutZh: "左侧树 + 主区指南卡",
-          layoutEn: "Sidebar + Guide Grid",
-          noteZh: "左侧多级文档树配主区高对比纯黑框架接入卡片与 AI Agent / MCP 集成入口。",
-          noteEn: "Multi-level left navigation tree flanking high-contrast dark quickstart cards for Postgres, frameworks, and MCP.",
+          layoutZh: "树目录指南格",
+          layoutEn: "Sidebar + Guides",
+          noteZh: "文档中心主动从官网纯黑营销底切换为纯粹白底浅色阅读皮肤（Dark Marketing -> Light Docs），左侧多级文档树配高对比框架接入卡与 MCP 入口。",
+          noteEn: "Intentionally switches from Neon's pure-black marketing skin to a crisp pure-white reading theme pairing a left sidebar tree with framework quickstart cards.",
           bounds: {
             desktop: {
-              topPct: 2.35,
-              heightPct: 77.8
+              topPct: 1.96,
+              heightPct: 84.87
             },
             mobile: {
-              topPct: 3.71,
-              heightPct: 76.29
+              topPct: 1.12,
+              heightPct: 86.88
             }
           }
         },
@@ -267,18 +267,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "四列合规页脚",
           nameEn: "4-Column Compliance Footer",
-          layoutZh: "左品牌 + 4 列 + 状态底栏",
-          layoutEn: "Brand + 4 Cols + Status",
+          layoutZh: "四列合规页脚",
+          layoutEn: "4-Col Footer",
           noteZh: "延续官网标准四列目录与状态底栏。",
           noteEn: "Consistent 4-column footer and status line.",
           bounds: {
             desktop: {
-              topPct: 80.15,
-              heightPct: 19.85
+              topPct: 86.83,
+              heightPct: 13.17
             },
             mobile: {
-              topPct: 80,
-              heightPct: 20
+              topPct: 88,
+              heightPct: 12
             }
           }
         }
@@ -297,18 +297,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "文档通栏顶栏",
           nameEn: "Docs Top Navbar",
-          layoutZh: "左标中搜索右操作",
+          layoutZh: "文档搜索顶栏",
           layoutEn: "Docs Header",
           noteZh: "高度 64px，与文档中心共用顶部导航。",
           noteEn: "64px header shared with the Neon Docs hub.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2
+              heightPct: 0.7
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.71
+              heightPct: 0.54
             }
           }
         },
@@ -316,18 +316,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "按日期纵排的平台演进与 Postgres 更新流",
           nameEn: "Chronological Release & Postgres Stream",
-          layoutZh: "左日期轴 + 右长文与代码块",
-          layoutEn: "Date Rail + Release Feed",
-          noteZh: "按发布时间倒序展示 Postgres 19、AI Gateway 与数据库运维升级，图文与终端命令清晰分段。",
-          noteEn: "Reverse-chronological engineering changelog pairing sticky dates with structured Postgres 19 and AI Gateway release notes.",
+          layoutZh: "日期发布日志",
+          layoutEn: "Release Stream",
+          noteZh: "延续 /docs 纯白浅色文档皮肤以便长文代码阅读，按发布时间倒序展示 AI Gateway 与 Postgres 19 升级动态。",
+          noteEn: "Shares the crisp white /docs reading theme for long-form code readability, presenting reverse-chronological AI Gateway and Postgres 19 updates.",
           bounds: {
             desktop: {
-              topPct: 2,
-              heightPct: 81.12
+              topPct: 0.7,
+              heightPct: 94.6
             },
             mobile: {
-              topPct: 3.71,
-              heightPct: 76.29
+              topPct: 0.54,
+              heightPct: 91.46
             }
           }
         },
@@ -335,18 +335,18 @@ export const neonScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "四列合规页脚",
           nameEn: "4-Column Compliance Footer",
-          layoutZh: "左品牌 + 4 列 + 状态底栏",
-          layoutEn: "Brand + 4 Cols + Status",
+          layoutZh: "四列合规页脚",
+          layoutEn: "4-Col Footer",
           noteZh: "与全站一致的四列合规目录页脚。",
           noteEn: "Consistent 4-column compliance footer.",
           bounds: {
             desktop: {
-              topPct: 83.12,
-              heightPct: 16.88
+              topPct: 95.3,
+              heightPct: 4.7
             },
             mobile: {
-              topPct: 80,
-              heightPct: 20
+              topPct: 92,
+              heightPct: 8
             }
           }
         }
@@ -360,10 +360,10 @@ export const neonScrapedData: CatalogScrapedData = {
       nameZh: "纯黑顶栏与双胶囊行动组",
       nameEn: "Pure-Black Header & Dual Pill CTAs",
       selector: "<header>",
-      bbox: "1440 × 64px (y: 36px)",
+      bbox: "1440 × 64px (y: 0px)",
       img: "/catalog/neon/sections/01-header.jpg",
       noteZh: "实测高度 64px，#000000 底板配 #34D59A 翡翠绿几何 N 标、Discord/GitHub 数值以及全圆角描边 Log in / 纯白 Sign up 胶囊。",
-      noteEn: "Measured 64px #000000 navbar pairing the #34D59A geometric mark, live GitHub stars, outlined Log in, and solid white Sign up pill."
+      noteEn: "Measured 64px #000000 navbar pairing the #34D59A geometric mark, community stars, outlined Log in, and white Sign up pill."
     },
     {
       id: "neon-sec-02",
@@ -371,10 +371,10 @@ export const neonScrapedData: CatalogScrapedData = {
       nameZh: "竖向像素光幕与 Lakebase 首屏",
       nameEn: "Vertical Pixel-Light Hero & Dual Pills",
       selector: "<section>",
-      bbox: "1440 × 760px (y: 100px)",
+      bbox: "1440 × 840px (y: 64px)",
       img: "/catalog/neon/sections/02-hero.jpg",
       noteZh: "翠绿与暖白竖向像素光柱自顶垂落，衬托左对齐 56px Inter 负字距大标题（-0.04em）与 44px 高黑白双胶囊按钮。",
-      noteEn: "Emerald-and-white vertical pixel light curtain above a tight 56px Inter (-0.04em) headline and 44px-tall black/white pill CTAs."
+      noteEn: "Emerald-and-white vertical pixel light curtain above a tight 56px Inter headline and black/white pill CTAs."
     },
     {
       id: "neon-sec-03",
@@ -393,7 +393,7 @@ export const neonScrapedData: CatalogScrapedData = {
       nameZh: "薄荷纸反色 Lakebase 架构解析带",
       nameEn: "Mint-Paper Inverted Lakebase Schematic",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 6139px)",
+      bbox: "1440 × 820px (y: 6140px)",
       img: "/catalog/neon/sections/04-section.jpg",
       noteZh: "全宽切换至 #E4F1EB 淡薄荷纸底板，纯黑宣言中用绿色荧光底标注关键词，下方展开交互式计算存储分离架构图。",
       noteEn: "Full-bleed #E4F1EB mint-paper inversion with green-highlighted manifesto keywords above an interactive compute/storage diagram."
@@ -404,7 +404,7 @@ export const neonScrapedData: CatalogScrapedData = {
       nameZh: "零圆角细线三档按量定价矩阵",
       nameEn: "Sharp Hairline 3-Tier Usage Pricing",
       selector: "<section>",
-      bbox: "1440 × 840px (/pricing y: 110px)",
+      bbox: "1440 × 840px (/pricing y: 420px)",
       img: "/catalog/neon/sections/05-pricing-tiers.jpg",
       noteZh: "纯黑底板上以 1px 暗灰直线分隔 Free / Launch / Scale 三列，内置下拉负载估算器与绿点规格清单。",
       noteEn: "Pure-black 1px hairline 3-column pricing table with inline workload spend selectors and emerald-bulleted specs."

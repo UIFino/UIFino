@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const ghostScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-02",
   containerMaxWidth: "1400px",
   pages: [
     {
@@ -15,97 +15,67 @@ export const ghostScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
+          nameZh: "极简纯白通栏导航",
+          nameEn: "Clean White Top Navbar",
+          layoutZh: "左标中链右钮",
           layoutEn: "3-Zone Header",
-          noteZh: "实测高度 94px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 94px top navigation bar with brand mark, primary links, and CTA.",
+          noteZh: "实测高 84px，左置轮廓感 Ghost 图标与四项主菜单，右置 Sign in 与 6px 圆角纯黑主按钮。",
+          noteEn: "84px white navbar pairing the Ghost circle mark, 4 menu links, and 6px obsidian Get Started CTA.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 2.76
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 13.33
-            }
+            desktop: { topPct: 0, heightPct: 0.56 },
+            mobile: { topPct: 0, heightPct: 0.85 }
           }
         },
         {
           index: "02",
-          nameZh: "核心首屏与视觉焦点",
-          nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
+          nameZh: "96px 粗体标题、明黄胶囊与暗黑后台",
+          nameEn: "96px Display Hero, Yellow Pill & Dashboard",
+          layoutZh: "大标配暗台",
+          layoutEn: "Type + Dark UI",
+          noteZh: "明黄 #FEC137 版本胶囊上方落位 96px/700 紧字距大标，正下方切入高饱和粉紫曲线与营收数字的深黑后台界面。",
+          noteEn: "Monumental 96px/700 typography crowned by a #FEC137 release pill above the obsidian creator analytics dashboard.",
           bounds: {
-            desktop: {
-              topPct: 2.76,
-              heightPct: 25.69
-            },
-            mobile: {
-              topPct: 13.33,
-              heightPct: 21.05
-            }
+            desktop: { topPct: 0.56, heightPct: 10.44 },
+            mobile: { topPct: 0.85, heightPct: 10.15 }
           }
         },
         {
           index: "03",
-          nameZh: "核心能力展示与交互卡片",
-          nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
+          nameZh: "深蓝出版主题墙、长文编辑器与会员转换",
+          nameEn: "Theme Collage, Editor Canvas & Subscriptions",
+          layoutZh: "拼贴加编辑器",
+          layoutEn: "Collage + Editor",
+          noteZh: "深空海军蓝多列主题作品拼贴转接白底富文本长文编辑器，再以亮粉紫互动卡片突出订阅转化与数据所有权。",
+          noteEn: "Rich editorial theme gallery flowing into a distraction-free newsletter composer, magenta subscribe card, and member list.",
           bounds: {
-            desktop: {
-              topPct: 28.45,
-              heightPct: 29.98
-            },
-            mobile: {
-              topPct: 34.38,
-              heightPct: 24.56
-            }
+            desktop: { topPct: 11.0, heightPct: 58.0 },
+            mobile: { topPct: 11.0, heightPct: 59.0 }
           }
         },
         {
           index: "04",
-          nameZh: "深度架构、生态集成与客户验证",
-          nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
+          nameZh: "亿元营收大字与三大独立媒体人实景矩阵",
+          nameEn: "$100M+ Revenue & Creator Showcase Grid",
+          layoutZh: "亿元加作者墙",
+          layoutEn: "Revenue + Stories",
+          noteZh: "深黑幕布陈列 $100,000,000+ 创作者收益大字，紧接 Publishers / Creators / Businesses 三组四列实拍媒体卡片与开源帖子列表。",
+          noteEn: "High-contrast #15171A band showcasing $100M+ publisher revenue across 3x4 real-world editorial showcase grids.",
           bounds: {
-            desktop: {
-              topPct: 58.43,
-              heightPct: 25.69
-            },
-            mobile: {
-              topPct: 58.94,
-              heightPct: 21.05
-            }
+            desktop: { topPct: 69.0, heightPct: 23.5 },
+            mobile: { topPct: 70.0, heightPct: 22.0 }
           }
         },
         {
           index: "05",
-          nameZh: "底部转化收口与多列目录页脚",
-          nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
+          nameZh: "酸柠绿号召横幅与五列公益开源页脚",
+          nameEn: "Lime Green CTA Band & 5-Column Footer",
+          layoutZh: "荧光加五列脚",
+          layoutEn: "Lime CTA + Footer",
+          noteZh: "以高饱和 #D1FF19 荧光按钮展示每周 28,339 份新刊启动量，底部暗黑五列目录配非营利与开源低碳徽章。",
+          noteEn: "Vibrant lime-green Start publishing CTA highlighting 28,339 weekly publications above a 5-column non-profit footer.",
           bounds: {
-            desktop: {
-              topPct: 84.12,
-              heightPct: 15.88
-            },
-            mobile: {
-              topPct: 79.99,
-              heightPct: 20.01
-            }
+            desktop: { topPct: 92.5, heightPct: 7.5 },
+            mobile: { topPct: 92.0, heightPct: 8.0 }
           }
         }
       ]
@@ -121,59 +91,41 @@ export const ghostScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 94px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 94px global header consistent across subpages.",
+          nameZh: "通栏白底导航栏",
+          nameEn: "Global White Navigation Header",
+          layoutZh: "复用全站顶栏",
+          layoutEn: "Shared Global Nav",
+          noteZh: "实测高 84px，保持跨子页一致的纯白与纯黑按钮对比。",
+          noteEn: "84px global navbar preserving consistent black-on-white action contrast.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 3.76
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 13.33
-            }
+            desktop: { topPct: 0, heightPct: 1.36 },
+            mobile: { topPct: 0, heightPct: 1.15 }
           }
         },
         {
           index: "02",
-          nameZh: "定价方案主体内容区",
-          nameEn: "Pricing Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /pricing 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /pricing.",
+          nameZh: "千人级滑动受众计价器、四档卡与全量清单",
+          nameEn: "Audience Slider, 4 Plan Cards & Spec Matrix",
+          layoutZh: "滑块加四档表",
+          layoutEn: "Slider + Plan Grid",
+          noteZh: "品红滑块按订阅者人数动态计算 Starter/Publisher/Business/Custom 四档月费，下方详列零抽佣、SSL 与自助对照表。",
+          noteEn: "Interactive magenta audience slider driving 4 plan cards above an exhaustive zero-transaction-fee spec matrix.",
           bounds: {
-            desktop: {
-              topPct: 3.76,
-              heightPct: 76.24
-            },
-            mobile: {
-              topPct: 13.33,
-              heightPct: 66.67
-            }
+            desktop: { topPct: 1.36, heightPct: 86.64 },
+            mobile: { topPct: 1.15, heightPct: 87.85 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "品红转化横幅与暗黑五列页脚",
+          nameEn: "Magenta CTA Band & 5-Column Dark Footer",
+          layoutZh: "品红加五列脚",
+          layoutEn: "Pink CTA + Footer",
+          noteZh: "定价页专用 #FF2D78 亮品红 CTA 按钮配深炭黑五列目录页脚。",
+          noteEn: "Closes with a bright magenta Start publishing CTA above the 5-column dark sitemap footer.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 88.0, heightPct: 12.0 },
+            mobile: { topPct: 89.0, heightPct: 11.0 }
           }
         }
       ]
@@ -189,67 +141,49 @@ export const ghostScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 94px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 94px global header consistent across subpages.",
+          nameZh: "通栏白底导航栏",
+          nameEn: "Global White Navigation Header",
+          layoutZh: "复用全站顶栏",
+          layoutEn: "Shared Global Nav",
+          noteZh: "实测高 84px，保持清爽白底导航。",
+          noteEn: "84px crisp white navigation bar.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 3.32
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 13.33
-            }
+            desktop: { topPct: 0, heightPct: 3.84 },
+            mobile: { topPct: 0, heightPct: 1.9 }
           }
         },
         {
           index: "02",
-          nameZh: "更新日志主体内容区",
-          nameEn: "Changelog Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /changelog 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /changelog.",
+          nameZh: "极简订阅条、彩色标签胶囊与缩略图更新流",
+          nameEn: "Compact Subscribe Bar & Illustrated Release Feed",
+          layoutZh: "订阅条加图文",
+          layoutEn: "Subscribe + Feed",
+          noteZh: "居中邮箱订阅条下方陈列 10 条带彩色 NEW/IMPROVED 胶囊标签与圆角微缩界面卡片的版本更新条目。",
+          noteEn: "Centered inline email bar above 10 concise release entries with miniature UI previews and green/blue status tags.",
           bounds: {
-            desktop: {
-              topPct: 3.32,
-              heightPct: 77.62
-            },
-            mobile: {
-              topPct: 13.33,
-              heightPct: 66.67
-            }
+            desktop: { topPct: 3.84, heightPct: 88.16 },
+            mobile: { topPct: 1.9, heightPct: 88.1 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "极简单行版权页脚",
+          nameEn: "Minimal Single-Row Copyright Footer",
+          layoutZh: "细线单行底栏",
+          layoutEn: "Clean Single Row",
+          noteZh: "以细分割线配品牌徽标、Help Center/Support 链接轻量收尾。",
+          noteEn: "Concludes cleanly with a single hairline divider and minimal support links.",
           bounds: {
-            desktop: {
-              topPct: 80.94,
-              heightPct: 19.06
-            },
-            mobile: {
-              topPct: 80,
-              heightPct: 20
-            }
+            desktop: { topPct: 92.0, heightPct: 8.0 },
+            mobile: { topPct: 90.0, heightPct: 10.0 }
           }
         }
       ]
     },
     {
       id: "docs",
-      titleZh: "产品特性",
-      titleEn: "Product",
+      titleZh: "创作者案例",
+      titleEn: "Creators",
       path: "/creators",
       url: "https://ghost.org/creators",
       desktopImg: "/catalog/ghost/pages/docs-desktop.jpg",
@@ -257,59 +191,41 @@ export const ghostScrapedData: CatalogScrapedData = {
       anatomy: [
         {
           index: "01",
-          nameZh: "通栏顶栏导航",
-          nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
-          noteZh: "实测高度 94px，跨页面保持一致导航结构与操作入口。",
-          noteEn: "Measured 94px global header consistent across subpages.",
+          nameZh: "通栏白底导航栏",
+          nameEn: "Global White Navigation Header",
+          layoutZh: "复用全站顶栏",
+          layoutEn: "Shared Global Nav",
+          noteZh: "实测高 84px，顶栏保持极简留白。",
+          noteEn: "84px global header maintaining generous whitespace.",
           bounds: {
-            desktop: {
-              topPct: 0,
-              heightPct: 3.76
-            },
-            mobile: {
-              topPct: 0,
-              heightPct: 3.47
-            }
+            desktop: { topPct: 0, heightPct: 0.9 },
+            mobile: { topPct: 0, heightPct: 1.2 }
           }
         },
         {
           index: "02",
-          nameZh: "产品特性主体内容区",
-          nameEn: "Product Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
-          noteZh: "完整承接 /creators 页面的核心信息密度、层级节奏与交互组件。",
-          noteEn: "Delivers the core structured layout and interactive modules of /creators.",
+          nameZh: "柠檬黄生态示意图、彩色功能便签格与案例墙",
+          nameEn: "Creator Workflow Diagram, Bento Grid & Directory",
+          layoutZh: "黄底图加彩格",
+          layoutEn: "Diagram + Bento",
+          noteZh: "顶部左文右人物摄影后进入饱满明黄创作者闭环插画，随后以紫、黄、青各色色块拆解编辑器与 0% 抽佣，并陈列 12 位独立创作者网站。",
+          noteEn: "Bright yellow audience-ownership flow diagram above vibrant bento blocks and a 12-creator publication directory.",
           bounds: {
-            desktop: {
-              topPct: 3.76,
-              heightPct: 76.24
-            },
-            mobile: {
-              topPct: 3.47,
-              heightPct: 77.03
-            }
+            desktop: { topPct: 0.9, heightPct: 89.1 },
+            mobile: { topPct: 1.2, heightPct: 88.8 }
           }
         },
         {
           index: "03",
-          nameZh: "底部导航与品牌页脚",
-          nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
-          noteZh: "延续首页统一页脚架构与次级导航。",
-          noteEn: "Consistent closing footer matching the home route.",
+          nameZh: "荧光绿号召与五列深色页脚",
+          nameEn: "Lime CTA & 5-Column Dark Footer",
+          layoutZh: "荧光加五列脚",
+          layoutEn: "Lime CTA + Footer",
+          noteZh: "顶部酸柠按钮与五列页脚同首页呼应。",
+          noteEn: "Echoes the home page closing lime CTA and 5-column dark footer.",
           bounds: {
-            desktop: {
-              topPct: 80,
-              heightPct: 20
-            },
-            mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
-            }
+            desktop: { topPct: 90.0, heightPct: 10.0 },
+            mobile: { topPct: 90.0, heightPct: 10.0 }
           }
         }
       ]
@@ -320,67 +236,67 @@ export const ghostScrapedData: CatalogScrapedData = {
       id: "ghost-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 94px (y: 0px)",
+      bbox: "1440 × 84px (y: 0px)",
       img: "/catalog/ghost/sections/01-header.jpg",
-      nameZh: "通栏顶栏导航",
-      nameEn: "Top Navigation Header",
-      noteZh: "实测高度 94px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 94px top bar organizing logo mark, navigation links, and primary CTA."
+      nameZh: "84px 轮廓徽标与 6px 纯黑顶栏",
+      nameEn: "84px Clean Navbar & Sharp Obsidian CTA",
+      noteZh: "左置标志性双环轮廓徽标与四项菜单，右侧 6px 小圆角纯黑按钮干净利落，留白极度克制。",
+      noteEn: "84px pure white navbar pairing the Ghost circle emblem with a crisp 6px black CTA."
     },
     {
       id: "ghost-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 806px (y: 94px)",
+      bbox: "1440 × 840px (y: 84px)",
       img: "/catalog/ghost/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "96px 出版标题、明黄徽章与暗黑创作者台",
+      nameEn: "96px Headline, Amber Pill & Dark Analytics Stage",
+      noteZh: "#FEC137 明黄版本胶囊下方炸裂排布 96px/700 超大标题，正中嵌入深黑创作者会员增长与粉紫曲线后台画面。",
+      noteEn: "Bold 96px/700 Inter display typography anchored by a #FEC137 pill directly above the obsidian Ghost analytics dashboard."
     },
     {
       id: "ghost-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 648px (y: 252px)",
+      bbox: "1440 × 840px (y: 1420px)",
       img: "/catalog/ghost/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "深海蓝主题定制面板与自由排版预览窗",
+      nameEn: "Midnight Navy Site Design Customizer Stage",
+      noteZh: "高反差深蓝板块内嵌可实时换色与换字体的 Site design 设置窗及 The Headliner 出版样刊实时渲染面。",
+      noteEn: "Deep navy showcase framing a split theme customizer inspector alongside a live The Headliner editorial mockup."
     },
     {
       id: "ghost-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 396px (y: 504px)",
+      bbox: "1440 × 840px (y: 10850px)",
       img: "/catalog/ghost/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "$100M+ 收益大字与独立出版商实景矩阵",
+      nameEn: "$100M+ Publisher Revenue & 4-Col Media Cards",
+      noteZh: "全宽 #15171A 深黑带中排布媒体人真容大卡（404 Media / Tangle / Platformer / The Lever）与右上角荧光绿 Learn more 按钮。",
+      noteEn: "Obsidian showcase highlighting independent media brands (404 Media, Tangle, Platformer, The Lever) accented by crisp lime CTAs."
     },
     {
       id: "ghost-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 840px (/pricing y: 80px)",
+      bbox: "1440 × 840px (/pricing y: 84px)",
       img: "/catalog/ghost/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "品红受众滑块计价器与四列出版套餐卡",
+      nameEn: "Magenta Audience Slider & 4-Tier Plan Cards",
+      noteZh: "顶部内置按千人订阅规模滑动调价的品红范围条，下方四列高留白硬朗阴影白卡罗列 Starter 至 Custom 全档价目。",
+      noteEn: "Interactive magenta subscriber-count slider driving 4 shadowed pricing cards from $15 Starter to Custom."
     },
     {
       id: "ghost-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 580px (y: 320px)",
+      bbox: "1440 × 780px (y: 14243px)",
       img: "/catalog/ghost/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "28,339 新刊号召与非营利开源五列页脚",
+      nameEn: "28,339 Weekly Launch CTA & Non-Profit Footer",
+      noteZh: "酸柠绿按钮承接本周新创出版物计数，底部深炭黑五列站点地图与 Non-Profit / Open Source / Carbon Neutral 三章并排收官。",
+      noteEn: "Electric lime launch button over a 5-column dark sitemap footer certified with Non-Profit, Open Source, and Carbon Neutral seals."
     }
   ],
   measuredColors: [

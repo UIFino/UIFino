@@ -15,7 +15,8 @@ function parseRegistryOptions(urlString: string): ShadcnRegistryItemOptions {
   const aspect = searchParams.get("aspect")?.trim() || undefined;
   const locale = searchParams.get("locale")?.trim() || undefined;
   const slots = searchParams.get("slots")?.trim() || undefined;
-  return { skinId, radius, density, mode, format, aspect, locale, slots };
+  const params = searchParams.get("params")?.trim() || undefined;
+  return { skinId, radius, density, mode, format, aspect, locale, slots, params };
 }
 
 export async function GET(

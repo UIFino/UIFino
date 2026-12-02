@@ -20,38 +20,42 @@ export const daylightComputerSpec: CatalogBrandSpec = {
     "Paper Tone"
   ],
   shortTagsZh: [
-    "日光纸张暖米画布",
-    "深苔森林摄影首屏",
-    "ABC Arizona 人文衬线",
-    "暖琥珀 #FF9D00 主钮"
+    "暖纸米白",
+    "日光苔绿",
+    "人文衬线",
+    "琥珀主钮"
   ],
   shortTagsEn: [
-    "Sunlit Paper Cream",
-    "Organic Moss Hero",
-    "Arizona Flare Serif",
-    "Warm Amber #FF9D00 CTA"
+    "Paper Cream",
+    "Organic Moss",
+    "Arizona Serif",
+    "Amber CTA"
   ],
   goodForZh: [
-    "专注健康、电子纸硬件与人文科技消费品官网",
-    "反焦虑、自然光叙事的生活方式与阅读工具",
-    "追求印刷纸感与有机温度的精品消费电子品牌"
+    "护眼硬件",
+    "人文科技",
+    "专注阅读",
+    "精品电子"
   ],
   goodForEn: [
-    "Calm-tech hardware, e-paper tablets, and mindful consumer devices",
-    "Warm human-centered wellness, reading, and focus tools",
-    "Editorial physical product launches rejecting cold sci-fi tropes"
+    "Calm-Tech Hardware",
+    "E-Paper Tablets",
+    "Mindful Reading",
+    "Organic Devices"
   ],
   notForZh: [
-    "赛博霓虹暗黑电竞装备或高频交易后台",
-    "追求极致高密度参数表的硬核云基础设施"
+    "霓虹电竞",
+    "暗黑终端",
+    "高密报表"
   ],
   notForEn: [
-    "Neon esports gear or high-frequency trading consoles",
-    "Dense cloud infrastructure or DevOps telemetry suites"
+    "Neon Esports",
+    "Dark Consoles",
+    "Dense Telemetry"
   ],
-  summaryZh: "Daylight Computer 官网以自然苔藓日光摄影承载 DC-1 暖纸屏幕，搭配 24.7% 暖纸米白画布 (#FAF5F2) 与 65.5% 深苔暗绿 (#18190F) 形成柔和有机对比，选用极细人文衬线体 `ABC Arizona Flare` (60px / 300 / -4.2px) 并仅以日光琥珀橙 (#FF9D00) 点亮订购主钮。",
-  summaryEn: "Daylight Computer pairs sunlit moss-and-hardware photography with a tactile #FAF5F2 warm paper canvas (24.7%) and deep forest-olive ink (#18190F, 65.5%), setting headlines in light-weight `ABC Arizona Flare` serif (60px / 300 / -4.2px) and punctuating actions with sunlit amber (#FF9D00).",
-  openFontAlt: "Instrument Serif / DM Sans",
+  summaryZh: "Daylight Computer 官网以自然苔藓日光摄影承载 DC-1 暖纸屏幕，搭配 24.7% 暖纸米白画布 (#FAF5F2) 与 65.5% 深苔暗绿 (#18190F) 形成柔和有机对比，选用极细人文衬线体 ABC Arizona Flare (60px / 300 / -4.2px) 并仅以日光琥珀橙 (#FF9D00) 点亮订购主钮。",
+  summaryEn: "Daylight Computer pairs sunlit moss-and-hardware photography with a tactile #FAF5F2 warm paper canvas (24.7%) and deep forest-olive ink (#18190F, 65.5%), setting headlines in light-weight ABC Arizona Flare serif (60px / 300 / -4.2px) and punctuating actions with sunlit amber (#FF9D00).",
+  openFontAlt: "Instrument Serif + DM Sans + IBM Plex Mono",
   fonts: {
     display: "Instrument Serif",
     body: "DM Sans",
@@ -103,12 +107,14 @@ export const daylightComputerSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "Never use cold blue/cyan tech glows or dark sci-fi metallic renders—daylight warmth and organic shadow are the entire brand identity.",
     "Avoid heavy bold sans-serif headings that destroy the gentle literary cadence of the 300-weight serif display type.",
-    "Do not stack multiple saturated accent colors; stick strictly to moss olive (#18190F), paper cream (#FAF5F2), and amber (#FF9D00)."
+    "Do not stack multiple saturated accent colors; stick strictly to moss olive (#18190F), paper cream (#FAF5F2), and amber (#FF9D00).",
+    "Never place harsh pure-white #FFFFFF cards over #FAF5F2 paper surfaces without warm tonal harmony."
   ],
   antiAiRulesZh: [
     "禁止加入冰冷科技蓝发光效果或暗黑金属渲染图，自然日光与纸张温度才是品牌灵魂。",
     "不要将轻盈优雅的 300 字重衬线标题替换为笨重的粗体无衬线体。",
-    "严格控制色板在深苔绿 (#18190F)、暖纸米白 (#FAF5F2) 与日光琥珀 (#FF9D00) 之间，避免多余跳色。"
+    "严格控制色板在深苔绿 (#18190F)、暖纸米白 (#FAF5F2) 与日光琥珀 (#FF9D00) 之间，避免多余跳色。",
+    "严禁在暖米纸画布上突兀堆砌冷白亮边卡片，始终维持日光漫反射般的柔和对比。"
   ],
   scraped: daylightComputerScrapedData
 };

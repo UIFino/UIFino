@@ -7,7 +7,9 @@ import { parseAsString, useQueryState } from "nuqs";
 import type { ThemeMode } from "@/core/tokens";
 import {
   buildScopedVideoSkinCss,
+  parseMotionParamsParam,
   parseSlotOverridesParam,
+  resolveVideoMotionParams,
   resolveVideoSkin,
   resolveVideoSlotValues
 } from "@/core/video-delivery";
@@ -22,6 +24,7 @@ import {
 import { useClipboard } from "@/hooks/use-clipboard";
 import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
 import { findVideoById, VIDEO_ITEMS } from "@/registry/videos";
+import { resolveProductMediaUrl } from "@/registry/videos/_cinema";
 import { VideoLiveStage } from "../video-stage";
 
 /**
@@ -40,6 +43,8 @@ export function VideoFramelessPreview({ slug }: { readonly slug: string }) {
   const [modeParam] = useQueryState("mode", parseAsString.withDefault(""));
   const [skinParam] = useQueryState("skin", parseAsString.withDefault(""));
   const [slotsParam] = useQueryState("slots", parseAsString.withDefault(""));
+  const [paramsParam] = useQueryState("params", parseAsString.withDefault(""));
+  const [mediaParam] = useQueryState("media", parseAsString.withDefault(""));
 
   const [viewport, setViewport] = useState<{ readonly w: number; readonly h: number }>({
     w: 1440,
@@ -69,6 +74,11 @@ export function VideoFramelessPreview({ slug }: { readonly slug: string }) {
   const skin = resolveVideoSkin(video, ALL_WORKBENCH_SKINS, skinParam || undefined);
   const overrides = parseSlotOverridesParam(video, slotsParam);
   const slots = resolveVideoSlotValues(video, isZh, overrides);
+  const paramOverrides = parseMotionParamsParam(video, paramsParam);
+  const resolvedParams = resolveVideoMotionParams(video, paramOverrides);
+  const userMediaUrl = mediaParam
+    ? resolveProductMediaUrl(mediaParam, video.defaultMediaUrl)
+    : video.defaultMediaUrl;
   const geom = getVideoGeometry(aspect);
   const scopedCss = buildScopedVideoSkinCss(scopeId, skin, mode);
   const Composition = video.CompositionComponent;
@@ -123,6 +133,8 @@ export function VideoFramelessPreview({ slug }: { readonly slug: string }) {
             mode={mode}
             isZh={isZh}
             slots={slots}
+            params={resolvedParams}
+            userMediaUrl={userMediaUrl}
           />
         </div>
       </div>
@@ -145,6 +157,8 @@ export function VideoIsolatedPreview({ slug }: { readonly slug: string }) {
   const [frameParam] = useQueryState("frame", parseAsString.withDefault(""));
   const [autoplayParam] = useQueryState("autoplay", parseAsString.withDefault("1"));
   const [slotsParam] = useQueryState("slots", parseAsString.withDefault(""));
+  const [paramsParam] = useQueryState("params", parseAsString.withDefault(""));
+  const [mediaParam] = useQueryState("media", parseAsString.withDefault(""));
 
   const aspect: VideoAspectRatio = isVideoAspectRatio(aspectParam)
     ? aspectParam
@@ -162,6 +176,14 @@ export function VideoIsolatedPreview({ slug }: { readonly slug: string }) {
   const slots = useMemo(
     () => resolveVideoSlotValues(video, isZh, overrides),
     [video, isZh, overrides]
+  );
+  const motionParams = useMemo(
+    () => resolveVideoMotionParams(video, parseMotionParamsParam(video, paramsParam)),
+    [video, paramsParam]
+  );
+  const userMediaUrl = useMemo(
+    () => (mediaParam ? resolveProductMediaUrl(mediaParam, video.defaultMediaUrl) : video.defaultMediaUrl),
+    [mediaParam, video.defaultMediaUrl]
   );
 
   const initialFrame = frameParam
@@ -284,6 +306,8 @@ export function VideoIsolatedPreview({ slug }: { readonly slug: string }) {
           isZh={isZh}
           skin={skin}
           slots={slots}
+          params={motionParams}
+          userMediaUrl={userMediaUrl}
         />
       </div>
 

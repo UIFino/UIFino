@@ -100,7 +100,7 @@ export const craftSpec: CatalogBrandSpec = {
     ink: "#FCF9F7",
     muted: "#A3A29D",
     accent: "#3B9EFF",
-    accentFg: "#FFFFFF"
+    accentFg: "#030302"
   },
   rules: [
     "Float a compact white 9999px pill navigation bar directly over a 24px-rounded torn-paper sky-blue collage hero canvas on a warm #FCF9F7 backdrop.",
@@ -117,12 +117,14 @@ export const craftSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER replace Craft's warm #FCF9F7 paper cream and tactile collage art with sterile dark-mode SaaS grids.",
     "NEVER use sharp 0px corners; generous 16px–24px card radii and pill controls define the Apple-native softness.",
-    "NEVER heavy-bold the editorial serif headings."
+    "NEVER heavy-bold the editorial serif headings.",
+    "NEVER drown document previews in neon drop shadows; rely on soft warm-paper elevation and pastel tint cards."
   ],
   antiAiRulesZh: [
     "严禁用冰冷暗黑 SaaS 网格取代 Craft 温润的 #FCF9F7 奶油纸感与拼贴手工温度。",
     "严禁采用 0px 尖锐直角，16px–24px 大圆角卡片与胶囊按钮是苹果原生柔和手感的关键。",
-    "严禁把 400 常规人文衬线标题加粗成厚重黑体。"
+    "严禁把 400 常规人文衬线标题加粗成厚重黑体。",
+    "严禁给手账文档窗口叠加刺眼霓虹阴影，层次仅靠柔和纸感投影与粉彩内卡界定。"
   ],
   scraped: craftScrapedData
 };

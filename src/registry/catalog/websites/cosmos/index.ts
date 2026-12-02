@@ -9,7 +9,7 @@ export const cosmosSpec: CatalogBrandSpec = {
   kind: "website",
   defaultTheme: "light",
   coverImg: "/catalog/cosmos/cover.jpg",
-  logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"12\" cy=\"5.5\" r=\"2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"18.5\" r=\"2\" fill=\"currentColor\"/><circle cx=\"5.5\" cy=\"12\" r=\"2\" fill=\"currentColor\"/><circle cx=\"18.5\" cy=\"12\" r=\"2\" fill=\"currentColor\"/><circle cx=\"7.4\" cy=\"7.4\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"16.6\" cy=\"7.4\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"7.4\" cy=\"16.6\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"16.6\" cy=\"16.6\" r=\"1.6\" fill=\"currentColor\"/></svg>",
+  logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm0 13a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM5.5 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm13 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM7.4 5.8a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Zm9.2 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2ZM7.4 15a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Zm9.2 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Z\" fill=\"currentColor\"/></svg>",
   platformLabel: "Web · Visual Inspiration & Curation",
   category: "Content & Community",
   tags: [
@@ -117,12 +117,14 @@ export const cosmosSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER add colorful SaaS gradients or decorative blobs behind Cosmos's gallery photography.",
     "NEVER put heavy dark borders around #F5F4F2 feature cards—soft tonal separation keeps the curation tranquil.",
-    "NEVER crowd the 92px transparent header with dropdown mega-menus; keep 3 quiet links left, wordmark center, 2 pills right."
+    "NEVER crowd the 92px transparent header with dropdown mega-menus; keep 3 quiet links left, wordmark center, 2 pills right.",
+    "NEVER box curated art and fashion tiles inside rigid multi-button toolbars; keep imagery edge-to-edge and quiet."
   ],
   antiAiRulesZh: [
     "严禁在纯白画廊背景上叠加花哨科技渐变或装饰色块，以免干扰视觉作品本身。",
     "严禁给 #F5F4F2 暖灰特性卡片加粗描边，用极轻色阶差保持静谧感。",
-    "92px 透明顶栏严禁堆砌复杂下拉菜单，维持左三轻链、居中字标、右二胶囊的极简对称。"
+    "92px 透明顶栏严禁堆砌复杂下拉菜单，维持左三轻链、居中字标、右二胶囊的极简对称。",
+    "严禁在艺术与摄影藏品周围包裹繁杂按钮工具条，让图像以无干扰姿态呈现。"
   ],
   scraped: cosmosScrapedData
 };

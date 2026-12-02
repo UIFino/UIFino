@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const posthogScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-02",
   containerMaxWidth: "979px",
   pages: [
     {
@@ -17,18 +17,18 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "复古桌面悬浮顶栏",
           nameEn: "Retro Desktop Floating Menu Bar",
-          layoutZh: "左四色刺猬标与 6 项菜单右琥珀行动钮与搜索",
-          layoutEn: "Floating OS Menu Bar",
+          layoutZh: "复古系统栏",
+          layoutEn: "Retro OS Topbar",
           noteZh: "高度 56px，悬浮在青草虚化壁纸与圆角窗口之上，暖灰绿玻璃底配 6 项紧凑菜单与高饱和琥珀金 Get started – free 实体边按钮。",
           noteEn: "56px floating sage-tinted OS menu bar over blurred meadow wallpaper with 6 compact menu links, amber 3D-bordered CTA, and utility icons.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.33
+              heightPct: 0.88
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.25
+              heightPct: 0.66
             }
           }
         },
@@ -36,18 +36,18 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "上下文层首屏、品红标签窗与双栏客户墙",
           nameEn: "Context-Layer Hero, Magenta Tabs & Dual Logo Wall",
-          layoutZh: "桌面图标夹抱主窗 + 荧光蓝标 + 3 标签交互盒 + 客户双栏",
-          layoutEn: "OS Window Hero + Tabbed Demo + Logos",
+          layoutZh: "桌面窗与标签",
+          layoutEn: "OS Hero + Tabs",
           noteZh: "左右两侧分布 Home/MCP/Docs/Changelog 等桌面图标；主窗内以 36px/800 RoundHog 标题配浅蓝荧光块、右置免费安装白卡（#CD8407 实体钮），下接亮品红（#B62AD9）标签交互窗与 Colorful / Sleek 趣味双栏客户墙。",
           noteEn: "Flanked by retro desktop shortcut icons, pairing a 36px/800 RoundHog headline and sky-blue highlight with a floating setup card, a vivid #B62AD9 tabbed Q&A window, and humorous Colorful vs. Sleek logo cards.",
           bounds: {
             desktop: {
-              topPct: 1.33,
-              heightPct: 22.29
+              topPct: 0.88,
+              heightPct: 22.74
             },
             mobile: {
-              topPct: 3.25,
-              heightPct: 19.26
+              topPct: 0.66,
+              heightPct: 21.85
             }
           }
         },
@@ -55,8 +55,8 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "实时信号采集与 AI 遥测箱线图",
           nameEn: "Live Event Stream & AI Telemetry Box Plots",
-          layoutZh: "深色示例应用 + 实时事件表 + 箱线图卡片",
-          layoutEn: "App Mockup + Event Stream + AI Chart",
+          layoutZh: "事件表箱线图",
+          layoutEn: "Live Feed + Plots",
           noteZh: "通过深黑 Fetch 示例界面与白底 Live events 实时表同屏联动，下方叠放带四色分布须线的 AI analytics 延迟/Token 成本箱线图，直观证明数据采集与分析密度。",
           noteEn: "Combines a dark interactive Fetch demo app with a live event ingestion table and a crisp multi-metric AI latency/token/cost box-plot card.",
           bounds: {
@@ -74,8 +74,8 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "04",
           nameZh: "自动诊断队列与 Self-Driving PR 工作流",
           nameEn: "Autonomous Issue Triage & Self-Driving PR Flow",
-          layoutZh: "优先级诊断卡 + 仿 GitHub PR 合并窗",
-          layoutEn: "Triage List + Automated PR Window",
+          layoutZh: "自动PR流",
+          layoutEn: "Triage + Auto PR",
           noteZh: "展示按受影响用户数排序的自动问题诊断卡片（P3/fix/feat 标签），并顺承至 PostHog 自动提交代码修复的 Pull Request 审阅面板（+4 -1 绿红差异块）。",
           noteEn: "Shows prioritized automated issue diagnostics followed by an authentic GitHub-style automated PR review card (+4/-1 diff indicator) for self-driving bug fixes.",
           bounds: {
@@ -93,8 +93,8 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "05",
           nameZh: "全栈产品矩阵与工程师透明证言",
           nameEn: "Full Product Suite & Engineer Proof",
-          layoutZh: "暖纸卡片网格 + 开发者证言",
-          layoutEn: "Warm-Paper Bento + Testimonials",
+          layoutZh: "暖纸网格证言",
+          layoutEn: "Bento + Proof",
           noteZh: "串联分析、回放、特性开关、A/B 实验、问卷与数仓全系产品卡片，保持一贯的直白口语化工程文案与高信息密度。",
           noteEn: "Walks through the unified analytics, replay, flags, experiments, surveys, and warehouse suite with PostHog's signature candid developer copy.",
           bounds: {
@@ -110,12 +110,12 @@ export const posthogScrapedData: CatalogScrapedData = {
         },
         {
           index: "06",
-          nameZh: "PostHog 3000 复古软件盒与访问计数器收尾",
+          nameZh: "PostHog 3000 复古软件盒与转化收尾",
           nameEn: "PostHog 3000 Retro Box CTA & Hit Counter Footer",
-          layoutZh: "3D 软件光盘盒 + 区域选择 + 复古计数器",
-          layoutEn: "Retro Box CTA + Hit Counter",
-          noteZh: "以 90 年代 PostHog 3000 光盘盒视觉配合 US/EU 区域切换、$0 FREE 划价行动按钮、经典机械数字访问计数器与幽默 Cookie 提示弹窗收口。",
-          noteEn: "Closes with the nostalgic PostHog 3000 CD-ROM software box, US/EU region toggle, $0 FREE amber CTA, retro odometer hit counter, and self-aware cookie banner.",
+          layoutZh: "光盘盒页脚",
+          layoutEn: "CD Box CTA Foot",
+          noteZh: "以 90 年代 PostHog 3000 光盘盒视觉配合 US/EU 区域切换、$0 FREE 划价行动按钮与经典机械数字访问计数器收口。",
+          noteEn: "Closes with the nostalgic PostHog 3000 CD-ROM software box, US/EU region toggle, $0 FREE amber CTA, and retro odometer hit counter.",
           bounds: {
             desktop: {
               topPct: 87.14,
@@ -142,18 +142,18 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "复古桌面悬浮顶栏",
           nameEn: "Retro Desktop Menu Bar",
-          layoutZh: "通栏悬浮 OS 顶栏",
-          layoutEn: "Floating OS Menu Bar",
+          layoutZh: "复古系统栏",
+          layoutEn: "Retro OS Topbar",
           noteZh: "高度 56px，保持全站统一的桌面系统菜单条。",
           noteEn: "56px floating desktop menu bar shared across routes.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.75
+              heightPct: 0.93
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.25
+              heightPct: 0.63
             }
           }
         },
@@ -161,18 +161,18 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "97% 免费宣言与每月免费额度条",
           nameEn: "97% Free Hero & Monthly Allowance Strip",
-          layoutZh: "左大字宣言右软件光盘盒 + 6 项免费额度",
-          layoutEn: "Split Retro Box Hero + Free Tier Strip",
+          layoutZh: "软件盒首屏",
+          layoutEn: "97% Free Box Hero",
           noteZh: "点阵米白主卡展示 97% of companies use PostHog for free.（绿色荧光高亮）与 PostHog 3000 实体盒图，下方横排 1M Flags / 100K Errors / 1500 Surveys 等每月永久免费额度。",
           noteEn: "Dot-grid warm-ivory card pairing the '97% free' headline and PostHog 3000 box art above a horizontal monthly free-allowance breakdown.",
           bounds: {
             desktop: {
-              topPct: 1.75,
-              heightPct: 20.87
+              topPct: 0.93,
+              heightPct: 21.69
             },
             mobile: {
-              topPct: 3.25,
-              heightPct: 19.71
+              topPct: 0.63,
+              heightPct: 22.33
             }
           }
         },
@@ -180,8 +180,8 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "按量阶梯计费矩阵与平台增值包",
           nameEn: "Usage-Based Pricing Matrix & Platform Add-Ons",
-          layoutZh: "分产品单价表 + 交互估算器 + 批量折扣",
-          layoutEn: "Per-Product Calculator & Discounts",
+          layoutZh: "阶梯估算矩阵",
+          layoutEn: "Usage Calculator",
           noteZh: "透明列出各产品超出免费额度的阶梯单价、用量估算滑块以及企业合规/大客户折扣说明。",
           noteEn: "Transparently details per-product usage tiers, interactive calculators, platform add-ons, and volume discounts.",
           bounds: {
@@ -199,8 +199,8 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "04",
           nameZh: "计费常见问题与收尾区",
           nameEn: "Pricing FAQ & Window Footer",
-          layoutZh: "双栏问答 + 桌面窗口底部",
-          layoutEn: "FAQ + OS Window Base",
+          layoutZh: "问答窗口底",
+          layoutEn: "FAQ + Window Base",
           noteZh: "解答预算上限（Billing limits）与按量计费常见疑问并收束桌面窗口。",
           noteEn: "Answers billing-limit and usage questions at the bottom of the OS window.",
           bounds: {
@@ -229,18 +229,18 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "复古桌面悬浮顶栏",
           nameEn: "Retro Desktop Menu Bar",
-          layoutZh: "通栏悬浮 OS 顶栏",
-          layoutEn: "Floating OS Menu Bar",
+          layoutZh: "复古系统栏",
+          layoutEn: "Retro OS Topbar",
           noteZh: "高度 56px，复用全局悬浮 OS 菜单条。",
           noteEn: "56px global OS menu bar.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 3.06
+              heightPct: 4.93
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.25
+              heightPct: 5.41
             }
           }
         },
@@ -248,18 +248,18 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "按月归档的工程发布日志流",
           nameEn: "Monthly Engineering Changelog Stream",
-          layoutZh: "月份过滤 + 紧凑图文卡片流",
-          layoutEn: "Month-Grouped Release Cards",
+          layoutZh: "按月日志流",
+          layoutEn: "Monthly Release",
           noteZh: "在复古 OS 窗口内以月份标题与高密度产品卡片展示 C/C++ SDK、移动端大版本与离线评估等高频更新。",
           noteEn: "Displays high-velocity releases (C/C++ SDK, Mobile SDKs, offline evals) grouped by month inside the warm-paper OS window.",
           bounds: {
             desktop: {
-              topPct: 3.06,
-              heightPct: 76.94
+              topPct: 4.93,
+              heightPct: 75.07
             },
             mobile: {
-              topPct: 3.25,
-              heightPct: 76.75
+              topPct: 5.41,
+              heightPct: 74.59
             }
           }
         },
@@ -267,7 +267,7 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "窗口底部导航与状态收口",
           nameEn: "OS Window Bottom Edge",
-          layoutZh: "窗口底栏 + 快捷入口",
+          layoutZh: "窗口底收口",
           layoutEn: "Window Footer",
           noteZh: "简洁收口桌面窗口并提供周边文档与社区跳转。",
           noteEn: "Clean OS window footer with quick navigation.",
@@ -297,18 +297,18 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "复古桌面悬浮顶栏",
           nameEn: "Retro Desktop Menu Bar",
-          layoutZh: "通栏悬浮 OS 顶栏",
-          layoutEn: "Floating OS Menu Bar",
+          layoutZh: "复古系统栏",
+          layoutEn: "Retro OS Topbar",
           noteZh: "高度 56px，保持全站桌面系统框架一致。",
           noteEn: "56px consistent desktop menu bar.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 5.6
+              heightPct: 5.33
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.25
+              heightPct: 3.05
             }
           }
         },
@@ -316,18 +316,18 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "PostHog Docs 产品模块索引与快速集成",
           nameEn: "PostHog Docs Product Index & Quickstarts",
-          layoutZh: "左侧目录树 + 主区产品卡片列表",
-          layoutEn: "Sidebar Tree + Product Docs List",
+          layoutZh: "文档产品目录",
+          layoutEn: "Docs Index Grid",
           noteZh: "在浅米纸窗口内以紧凑条目组织 Self-driving、AI Observability、Data Stack、Session Replay、Feature Flags 与 Error Tracking 全部文档入口。",
           noteEn: "Organizes Self-driving, AI Observability, Data Stack, Session Replay, Product Analytics, Feature Flags, and Error Tracking docs inside the paper-toned window.",
           bounds: {
             desktop: {
-              topPct: 5.6,
-              heightPct: 74.4
+              topPct: 5.33,
+              heightPct: 74.67
             },
             mobile: {
-              topPct: 3.25,
-              heightPct: 76.75
+              topPct: 3.05,
+              heightPct: 76.95
             }
           }
         },
@@ -335,8 +335,8 @@ export const posthogScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "文档窗口底部收口",
           nameEn: "Docs Window Footer",
-          layoutZh: "社区问答 + 窗口收尾",
-          layoutEn: "Community Links + Footer",
+          layoutZh: "社区与窗口底",
+          layoutEn: "Community Footer",
           noteZh: "衔接社区问答与 GitHub 开源贡献入口。",
           noteEn: "Connects to community Q&A and open-source GitHub links.",
           bounds: {
@@ -371,7 +371,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       nameZh: "OS 桌面图标、荧光高亮首屏与品红交互标签",
       nameEn: "OS Icons, Highlighted Hero & Magenta Tabs",
       selector: "<section>",
-      bbox: "1440 × 840px (y: 72px)",
+      bbox: "1440 × 840px (y: 56px)",
       img: "/catalog/posthog/sections/02-hero.jpg",
       noteZh: "左右桌面快捷图标环绕 #D3DAC6 鼠尾草窗口；36px/800 RoundHog 主标题以蓝色荧光块突出 context layer，配合白底浮动安装卡与亮品红（#B62AD9）Ask PostHog anything 交互面板。",
       noteEn: "Desktop icons frame the #D3DAC6 sage window; 36px/800 RoundHog headline with blue highlight pairs with a floating setup card and #B62AD9 tabbed AI query panel."
@@ -382,7 +382,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       nameZh: "实时事件流与 AI 遥测箱线图模块",
       nameEn: "Live Event Stream & AI Analytics Box Plots",
       selector: "<section>",
-      bbox: "1440 × 860px (y: 1657px)",
+      bbox: "1440 × 860px (y: 1591px)",
       img: "/catalog/posthog/sections/03-section.jpg",
       noteZh: "暗黑 Fetch 示例应用与暖白 Live events 表格错落叠加，左下嵌高精四色 AI analytics 延迟与 Token 成本箱线图，打破常规 SaaS 静态配图套路。",
       noteEn: "Overlapping dark Fetch demo app, warm-white live events stream, and precision multi-color AI latency/token box-plot chart."
@@ -393,7 +393,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       nameZh: "问题自动诊断列表与 Self-Driving PR 审阅窗",
       nameEn: "Automated Triage & Self-Driving PR Card",
       selector: "<section>",
-      bbox: "1440 × 860px (y: 3712px)",
+      bbox: "1440 × 860px (y: 3400px)",
       img: "/catalog/posthog/sections/04-section.jpg",
       noteZh: "白纸圆角工单卡用等宽代码标签（fix(docs) / feat(billing)）标注优先级与受影响人数，并直连仿 GitHub Open 状态的自动 PR 面板。",
       noteEn: "Warm-paper issue cards tagged with Source Code Pro badges leading directly into an authentic GitHub-style automated PR review card."
@@ -404,7 +404,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       nameZh: "PostHog 3000 复古软件盒与免费额度宣言",
       nameEn: "PostHog 3000 Retro Box & Free Tier Hero",
       selector: "<section>",
-      bbox: "1440 × 860px (/pricing y: 72px)",
+      bbox: "1440 × 860px (/pricing y: 64px)",
       img: "/catalog/posthog/sections/05-pricing-tiers.jpg",
       noteZh: "点阵米白主卡把 97% 免费宣言与 90 年代光盘软件包装盒同框呈现，下方水平罗列 1M Flags、100K Errors、1500 Surveys 等永久免费额度。",
       noteEn: "Dot-grid ivory card pairing the '97% free' claim with 1990s PostHog 3000 CD-ROM box art and a horizontal monthly free-allowance bar."
@@ -412,13 +412,13 @@ export const posthogScrapedData: CatalogScrapedData = {
     {
       id: "posthog-sec-06",
       index: "06",
-      nameZh: "复古光盘转化盒、访问计数器与合规提示",
-      nameEn: "Retro CD Box CTA, Hit Counter & Cookie Banner",
+      nameZh: "复古光盘转化盒与区域选择卡",
+      nameEn: "Retro CD Box CTA & Region Switcher",
       selector: "<footer>",
-      bbox: "1440 × 640px (y: 5988px)",
+      bbox: "1440 × 720px (y: 5624px)",
       img: "/catalog/posthog/sections/06-footer.jpg",
-      noteZh: "窗口底部以 PostHog 3000 盒装购买彩蛋、$0 FREE 划价琥珀大按钮、16361023 机械计数器与幽默欧盟合规提示卡完成品牌性格闭环。",
-      noteEn: "Playful footer featuring the PostHog 3000 box checkout gag, $0 FREE amber CTA, mechanical hit counter, and witty cookie banner."
+      noteZh: "窗口底部以 PostHog 3000 盒装购买彩蛋、US/EU 区域切换与 $0 FREE 划价琥珀大按钮完成品牌性格闭环。",
+      noteEn: "Playful footer featuring the PostHog 3000 box checkout gag, US/EU region switcher, and $0 FREE amber CTA."
     }
   ],
   measuredColors: [

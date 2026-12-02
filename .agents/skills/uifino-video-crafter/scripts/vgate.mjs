@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// vgate <entryDir> [--no-render]: schema + look locally, then lint / check / snapshot /
+// vgate <entryDir> [--no-render] [--at=1.0,1.15]: schema + look locally, then lint / check / snapshot /
 // draft render on the cicd mac. Results land in <entryDir>/.gate/.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, copyFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,27 +8,36 @@ import { checkEntry } from './lib/entry.mjs';
 import { runLook } from './vlook.mjs';
 import { pushDir, pullDir, sshRun, ENV_HEADER, REMOTE_ROOT } from './lib/remote.mjs';
 import { fontStepScript } from './lib/fonts.mjs';
+import { impeccableStep, impeccableFindings } from './lib/impeccable.mjs';
 import { collectHfFindings, stage, buildMarkdown } from './lib/gate-report.mjs';
 
 const now = () => Date.now() / 1000;
 
-function remoteScript(id, render) {
+function remoteScript(id, render, at) {
   const W = `${REMOTE_ROOT}/work/${id}`;
+  // --at t1,t2,...: extra stills at exact seconds, for checking seams and motion peaks
+  // that the evenly spaced review sheet can miss.
+  const atStep = at
+    ? `mkdir -p ../out/sheets/at && hyperframes snapshot --at ${at} > ../out/raw/snapshot-at.txt 2>&1
+da=$(ls -t .hyperframes/artifacts/snapshots 2>/dev/null | head -1)
+if [ -n "$da" ]; then cp .hyperframes/artifacts/snapshots/$da/*.png ../out/sheets/at/ 2>/dev/null; fi
+`
+    : '';
   return `${ENV_HEADER}
 cd ${W}/project || exit 90
 rm -rf .hyperframes ../out && mkdir -p ../out/raw
 ${fontStepScript('../out/raw/fontstep.json')}st() { # st <name> <cmd...>: run one stage, record seconds and exit code
   n=$1; shift; s=$(date +%s)
-  "$@" > ../out/raw/$n.json 2> ../out/raw/$n.err; c=$?
+  "$@" > ../out/raw/$n.json 2> ../out/raw/$n.err < /dev/null; c=$?
   echo "$c $(( $(date +%s) - s ))" > ../out/raw/$n.stat
 }
-st lint hyperframes lint --json
+${impeccableStep}st lint hyperframes lint --json
 st check hyperframes check --json
 s=$(date +%s)
 hyperframes snapshot --review > ../out/raw/snapshot.txt 2>&1; echo "$? $(( $(date +%s) - s ))" > ../out/raw/snapshot.stat
 d=$(ls -t .hyperframes/artifacts/snapshots 2>/dev/null | head -1)
 if [ -n "$d" ]; then mkdir -p ../out/sheets && cp .hyperframes/artifacts/snapshots/$d/*.jpg .hyperframes/artifacts/snapshots/$d/*.png ../out/sheets/ 2>/dev/null; fi
-${render ? `s=$(date +%s)
+${atStep}${render ? `s=$(date +%s)
 hyperframes render --quality draft --output ../out/draft.mp4 > ../out/raw/render.txt 2>&1; echo "$? $(( $(date +%s) - s ))" > ../out/raw/render.stat` : 'echo skipped > ../out/raw/render.stat'}
 echo done
 `;
@@ -40,7 +49,7 @@ const readStat = (dir, name) => {
 const readJsonSafe = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; } };
 const tail = (f, n = 12) => { try { return readFileSync(f, 'utf8').trim().split('\n').slice(-n).join('\n'); } catch { return ''; } };
 
-export async function gate(dir, { render = true } = {}) {
+export async function gate(dir, { render = true, at = "" } = {}) {
   const t0 = now();
   const id = entryId(dir);
   const gateDir = join(dir, '.gate');
@@ -68,7 +77,7 @@ export async function gate(dir, { render = true } = {}) {
     const W = `${REMOTE_ROOT}/work/${id}`;
     t = now();
     await pushDir(dir, W, ['.gate', 'node_modules', '.hyperframes', 'renders']);
-    const r = await sshRun(remoteScript(id, render));
+    const r = await sshRun(remoteScript(id, render, at));
     if (r.code !== 0 || !/done/.test(r.out)) throw new Error(`remote script failed (${r.code}): ${r.err.trim() || r.out.trim()}`);
     await pullDir(`${W}/out`, gateDir);
     const xfer = now() - t;
@@ -76,6 +85,16 @@ export async function gate(dir, { render = true } = {}) {
     const fontStep = readJsonSafe(join(raw, 'fontstep.json'));
     if (fontStep?.hash) await pullDir(`${W}/project/assets/fonts`, join(dir, 'project', 'assets', 'fonts'));
     stages.push(stage('fonts', { seconds: 0, skipped: !fontStep?.hash, notes: [fontStep?.generated ? `subset fonts written to project/assets/fonts: ${Object.entries(fontStep.generated).map(([k, v]) => `${k} ${(v / 1024).toFixed(0)} KB`).join(', ')} (${fontStep.chars} characters)` : fontStep?.skipped ?? 'no font step output'] }));
+    const is = readStat(raw, 'impeccable');
+    const imp = readJsonSafe(join(raw, 'impeccable.json'));
+    const impMissing = existsSync(join(raw, 'impeccable.stat')) && readFileSync(join(raw, 'impeccable.stat'), 'utf8').startsWith('missing');
+    stages.push(stage('impeccable', {
+      skipped: impMissing,
+      findings: imp ? impeccableFindings(imp) : [],
+      extraErrors: impMissing || imp ? [] : [`impeccable detector produced no JSON (exit ${is.code}): ${tail(join(raw, 'impeccable.err'))}`],
+      seconds: is.seconds,
+      notes: impMissing ? ['detector not installed on the mac (toolchain/impeccable); stage skipped'] : [],
+    }));
     const lint = readJsonSafe(join(raw, 'lint.json'));
     const ls = readStat(raw, 'lint');
     stages.push(stage('hf-lint', {
@@ -135,7 +154,10 @@ if (isMain(import.meta.url)) {
   try {
     const { pos, flags } = parseArgs(process.argv.slice(2));
     const dir = resolveEntryDir(pos[0]);
-    const report = await gate(dir, { render: !flags.has('no-render') });
+    // --at=1.0,1.15,1.3 also snapshots those exact seconds into .gate/sheets/at/
+    const atFlag = [...flags].find((x) => x.startsWith('at='));
+    const at = atFlag ? atFlag.slice(3).replace(/[^0-9.,]/g, '') : '';
+    const report = await gate(dir, { render: !flags.has('no-render'), at });
     for (const s of report.stages) {
       console.log(`${s.status.toUpperCase().padEnd(7)} ${s.name.padEnd(9)} ${String(s.errors.length).padStart(3)} error(s) ${String(s.warnings.length).padStart(3)} warning(s)  ${s.seconds}s`);
       for (const e of s.errors) console.log(`        ERROR [${e.code}] ${e.message}${e.where ? ` (${e.where})` : ''}`);

@@ -30,6 +30,31 @@ export function SectionBlock({
   );
 }
 
+/** Common camera / transition words, shown in Chinese on the zh page; anything else is shown as written. */
+const CINEMA_TERMS_ZH: Readonly<Record<string, string>> = {
+  static: "固定",
+  none: "无",
+  cut: "硬切",
+  "hard cut": "硬切",
+  "match cut": "匹配剪辑",
+  "horizontal whip": "横向甩镜",
+  whip: "甩镜",
+  "push in": "推近",
+  "pull out": "拉远",
+  pan: "摇镜",
+  dolly: "推轨",
+  zoom: "变焦",
+  dissolve: "叠化",
+  fade: "淡入淡出",
+  wipe: "划像"
+};
+
+function localizeTerm(value: string | undefined, isZh: boolean): string {
+  if (!value) return "—";
+  if (!isZh) return value;
+  return CINEMA_TERMS_ZH[value.trim().toLowerCase()] ?? value;
+}
+
 const th = "border-b border-hairline px-3 py-2 text-left text-[11.5px] font-semibold whitespace-nowrap text-muted";
 const td = "border-b border-hairline px-3 py-2.5 align-top text-[12.5px] leading-[1.55] text-ink";
 
@@ -59,8 +84,8 @@ export async function BeatsTable({
               </td>
               <td className={td}>{pick(b.purpose, isZh)}</td>
               <td className={td}>{pick(b.visual, isZh)}</td>
-              <td className={`${td} text-muted`}>{b.camera ?? "—"}</td>
-              <td className={`${td} text-muted`}>{b.transition ?? "—"}</td>
+              <td className={`${td} text-muted`}>{localizeTerm(b.camera, isZh)}</td>
+              <td className={`${td} text-muted`}>{localizeTerm(b.transition, isZh)}</td>
               <td className={td}>{b.copy ? pick(b.copy, isZh) : "—"}</td>
             </tr>
           ))}

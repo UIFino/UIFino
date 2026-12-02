@@ -1,6 +1,7 @@
 // Builds content/videos/index.json (all entries) and src/registry/videos/library.generated.ts
 // (published entries only, with SPEC.md / PROMPT.md text and public asset paths) from the entry folders.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
+import { readText } from './text.mjs';
 import { join } from 'node:path';
 import { listEntryDirs, readJson, writeJson, INDEX_FILE, LIBRARY_FILE, CARDS_FILE, PUBLIC_VIDEOS_DIR, entryId } from './paths.mjs';
 
@@ -32,7 +33,7 @@ export function buildIndex() {
   return { generatedBy: 'vindex.mjs', count: entries.length, entries };
 }
 
-const readText = (file) => (existsSync(file) ? readFileSync(file, 'utf8').replace(/^﻿/, '').replace(/\r\n/g, '\n') : '');
+const readDoc = (file) => (existsSync(file) ? readText(file).replace(/^﻿/, '') : '');
 
 /** One library record per published entry that has its public files. */
 export function buildLibrary() {
@@ -55,8 +56,8 @@ export function buildLibrary() {
         const m = (meta.beats ?? []).find((x) => x.id === b.id);
         return { ...b, frame: m ? `${base}/${m.file}` : `${base}/beats/${b.id}.jpg` };
       }),
-      spec: readText(join(dir, 'SPEC.md')),
-      prompt: readText(join(dir, 'PROMPT.md')),
+      spec: readDoc(join(dir, 'SPEC.md')),
+      prompt: readDoc(join(dir, 'PROMPT.md')),
       media: {
         video: `${base}/preview.mp4`,
         poster: `${base}/poster.jpg`,

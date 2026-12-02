@@ -112,6 +112,43 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "feature-bento",
+      "type": "registry:block",
+      "title": "Feature bento with live product tiles",
+      "description": "A left-aligned heading above a two-over-three grid of hairline tiles. Each tile is a small working piece of an analytics product (retention chart, plain-language query, funnel, alert rules, saved cohorts) with its title and one line underneath.",
+      "categories": [
+        "bento"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "progress",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/bento/feature-bento/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/feature-bento/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/bento/feature-bento/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/feature-bento/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/bento/feature-bento/feature-bento.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/feature-bento/feature-bento.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "command-palette",
       "type": "registry:block",
       "title": "Command palette",
@@ -164,6 +201,81 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "rolling-number",
+      "type": "registry:block",
+      "title": "Rolling number",
+      "description": "A number whose digits roll like an odometer when the value changes, formatted with Intl for any locale or currency, with reduced-motion and screen reader support.",
+      "categories": [
+        "counters"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/counters/rolling-number/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/rolling-number/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/counters/rolling-number/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/rolling-number/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/counters/rolling-number/examples/regions.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/rolling-number/examples/regions.tsx"
+        },
+        {
+          "path": "src/registry/blocks/counters/rolling-number/rolling-number.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/rolling-number/rolling-number.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hero-live-metrics",
+      "type": "registry:block",
+      "title": "Hero with live metrics",
+      "description": "Centered hero for an infrastructure product. Below the headline a wide panel carries four headline numbers that tick up once on view, and a per-region latency table.",
+      "categories": [
+        "hero"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/hero/hero-live-metrics/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/hero-live-metrics/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/hero/hero-live-metrics/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-live-metrics/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/hero/hero-live-metrics/hero-live-metrics.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-live-metrics/hero-live-metrics.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "hero-product-panel",
       "type": "registry:block",
       "title": "Hero with deployment panel",
@@ -194,6 +306,78 @@
           "path": "src/registry/blocks/hero/hero-product-panel/hero-product-panel.tsx",
           "type": "registry:component",
           "target": "components/blocks/hero-product-panel/hero-product-panel.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hero-tilted-panels",
+      "type": "registry:block",
+      "title": "Hero with tilted layered panels",
+      "description": "Left-aligned hero with two product panels in perspective: a ticket inbox behind and an AI reply draft in front, fading out at the right and bottom edges. Flat and stacked on narrow containers.",
+      "categories": [
+        "hero"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/hero/hero-tilted-panels/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/hero-tilted-panels/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/hero/hero-tilted-panels/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-tilted-panels/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/hero/hero-tilted-panels/hero-tilted-panels.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-tilted-panels/hero-tilted-panels.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pricing-tiers",
+      "type": "registry:block",
+      "title": "Pricing tiers with billing switch",
+      "description": "Four plan cards for an email API: monthly or annual switch with computed annual prices, a ringed highlighted plan, volume and overage lines, and a feature list that differs per plan.",
+      "categories": [
+        "pricing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "separator",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/pricing/pricing-tiers/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/pricing-tiers/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/pricing/pricing-tiers/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pricing-tiers/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/pricing/pricing-tiers/pricing-tiers.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pricing-tiers/pricing-tiers.tsx"
         }
       ]
     },

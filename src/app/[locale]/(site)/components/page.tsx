@@ -4,8 +4,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageBanner } from "@/components/patterns/page-banner";
 import { LoadingGridSkeleton } from "@/components/patterns/state-views";
 import { PageJsonLd } from "@/components/seo/json-ld";
-import { LibraryOverviewView } from "@/features/library/overview";
+import { BlocksOverview } from "@/features/blocks";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { listBlockCategoryGroups } from "@/registry/blocks";
 import { getSeoPage } from "@/registry/seo";
 
 interface ChannelPageProps {
@@ -32,7 +33,7 @@ export default async function ComponentsIndexPage({ params }: ChannelPageProps) 
         description={t("bannerDesc")}
       />
       <Suspense fallback={<LoadingGridSkeleton count={8} />}>
-        <LibraryOverviewView />
+        <BlocksOverview groups={listBlockCategoryGroups()} />
       </Suspense>
     </div>
   );

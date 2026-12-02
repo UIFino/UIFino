@@ -5,6 +5,7 @@
  *   node scripts/blocks/remote.mjs sync                 push the working tree (incl. untracked) to the mac copy
  *   node scripts/blocks/remote.mjs dev                  sync, install if package.json changed, ensure `next dev` on :3100
  *   node scripts/blocks/remote.mjs shoot <name...>      dev + screenshots on the mac, pngs copied to .tmp/blocks/
+ *   node scripts/blocks/remote.mjs covers [name...]     gallery covers on the mac, copied to public/blocks/covers/
  *   node scripts/blocks/remote.mjs check [name...]      sync + build-registry, lint, typecheck on the mac
  *   node scripts/blocks/remote.mjs ref <url> <slug>     screenshot a reference site, copied to .tmp/refs/<slug>/
  *   node scripts/blocks/remote.mjs exec "<command>"     sync + any command in the mac copy
@@ -54,8 +55,10 @@ const MODULE_PATHS = [
   "src/styles/blocks.css",
   "src/lib/utils.ts",
   "public/r/blocks",
+  "public/blocks",
   "scripts/blocks",
   "components.json",
+  "next.config.ts",
   "package.json",
   "pnpm-lock.yaml"
 ];
@@ -132,6 +135,14 @@ switch (command) {
     ssh(`node scripts/blocks/shoot.mjs ${quote(rest)} --base http://localhost:${PORT}`);
     for (const name of names) pullDir(`.tmp/blocks/${name}`, `.tmp/blocks/${name}`);
     console.log(`screenshots: ${names.map((n) => path.join(ROOT, ".tmp/blocks", n)).join(", ")}`);
+    break;
+  }
+  case "covers": {
+    sync();
+    ssh("node scripts/blocks/build-registry.mjs");
+    ensureDev();
+    ssh(`node scripts/blocks/covers.mjs ${quote(rest)} --base http://localhost:${PORT}`);
+    pullDir("public/blocks/covers", "public/blocks/covers");
     break;
   }
   case "check":

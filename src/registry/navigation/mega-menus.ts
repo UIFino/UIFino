@@ -6,9 +6,7 @@ import {
   CATALOG_ITEMS,
   getActiveCatalogCategories
 } from "@/registry/catalog";
-import { BLOCK_CATEGORIES } from "@/registry/components/blocks";
-import { MOTION_CATEGORIES } from "@/registry/components/motion";
-import { SECTION_CATEGORIES } from "@/registry/components/sections";
+import { BLOCK_KIND_LABELS, type BlockKind, listBlockCategoryGroups } from "@/registry/blocks";
 import {
   STYLE_GROUP_LABELS,
   STYLE_ITEMS,
@@ -146,27 +144,17 @@ export function getGlobalNavFlyouts(
         ]
       },
       columns: [
-        {
-          heading: isZh ? "官网区块" : "Sections",
-          links: SECTION_CATEGORIES.map((cat) => ({
-            label: isZh ? cat.nameZh : cat.name,
-            href: `/components/${cat.id}`
+        ...(Object.keys(BLOCK_KIND_LABELS) as BlockKind[])
+          .map((kind) => ({
+            heading: isZh ? BLOCK_KIND_LABELS[kind].zh : BLOCK_KIND_LABELS[kind].en,
+            links: listBlockCategoryGroups()
+              .filter((group) => group.category.kind === kind)
+              .map(({ category }) => ({
+                label: isZh ? category.title.zh : category.title.en,
+                href: `/components/${category.id}`
+              }))
           }))
-        },
-        {
-          heading: isZh ? "功能模块" : "Blocks",
-          links: BLOCK_CATEGORIES.map((cat) => ({
-            label: isZh ? cat.nameZh : cat.name,
-            href: `/components/${cat.id}`
-          }))
-        },
-        {
-          heading: isZh ? "交互动效" : "Motion",
-          links: MOTION_CATEGORIES.map((cat) => ({
-            label: isZh ? cat.nameZh : cat.name,
-            href: `/components/${cat.id}`
-          }))
-        }
+          .filter((column) => column.links.length > 0)
       ]
     },
 

@@ -2,8 +2,13 @@
 import type { BlockEntry } from "./types";
 import { meta as agentThreadMeta } from "./ai-chat/agent-thread/meta";
 import { meta as passkeySignInMeta } from "./auth/passkey-sign-in/meta";
+import { meta as featureBentoMeta } from "./bento/feature-bento/meta";
 import { meta as commandPaletteMeta } from "./command/command-palette/meta";
+import { meta as rollingNumberMeta } from "./counters/rolling-number/meta";
+import { meta as heroLiveMetricsMeta } from "./hero/hero-live-metrics/meta";
 import { meta as heroProductPanelMeta } from "./hero/hero-product-panel/meta";
+import { meta as heroTiltedPanelsMeta } from "./hero/hero-tilted-panels/meta";
+import { meta as pricingTiersMeta } from "./pricing/pricing-tiers/meta";
 import { meta as kpiStripMeta } from "./stats/kpi-strip/meta";
 import { meta as serviceDirectoryMeta } from "./tables/service-directory/meta";
 
@@ -27,6 +32,12 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
     }
   },
   {
+    meta: featureBentoMeta,
+    examples: {
+      "default": () => import("./bento/feature-bento/examples/default")
+    }
+  },
+  {
     meta: commandPaletteMeta,
     examples: {
       "default": () => import("./command/command-palette/examples/default"),
@@ -36,9 +47,34 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
     }
   },
   {
+    meta: rollingNumberMeta,
+    examples: {
+      "default": () => import("./counters/rolling-number/examples/default"),
+      "regions": () => import("./counters/rolling-number/examples/regions")
+    }
+  },
+  {
+    meta: heroLiveMetricsMeta,
+    examples: {
+      "default": () => import("./hero/hero-live-metrics/examples/default")
+    }
+  },
+  {
     meta: heroProductPanelMeta,
     examples: {
       "default": () => import("./hero/hero-product-panel/examples/default")
+    }
+  },
+  {
+    meta: heroTiltedPanelsMeta,
+    examples: {
+      "default": () => import("./hero/hero-tilted-panels/examples/default")
+    }
+  },
+  {
+    meta: pricingTiersMeta,
+    examples: {
+      "default": () => import("./pricing/pricing-tiers/examples/default")
     }
   },
   {

@@ -25,6 +25,10 @@ export interface WorkbenchParamsPanelProps {
   readonly onDensityChange: (d: DensityMode) => void;
   readonly onSkinChange: (skinId: string) => void;
   readonly onReset: () => void;
+  /** The in-page table of contents only matches the legacy workbench's sections. */
+  readonly showToc?: boolean;
+  /** Legacy tokens have a fixed card padding per density; shadcn blocks scale all spacing instead. */
+  readonly showDensityPadding?: boolean;
 }
 
 const VIEWPORT_ZH: Record<ViewportSize, string> = {
@@ -49,7 +53,9 @@ export function WorkbenchParamsPanel({
   onRadiusChange,
   onDensityChange,
   onSkinChange,
-  onReset
+  onReset,
+  showToc = true,
+  showDensityPadding = true
 }: WorkbenchParamsPanelProps) {
   const t = useTranslations("library");
   const locale = useLocale();
@@ -82,9 +88,7 @@ export function WorkbenchParamsPanel({
           b.id.toLowerCase().includes(normalizedBrandQuery)
       );
     }
-    return expandBrands
-      ? brandChoices
-      : brandChoices.filter((b, idx) => idx < 6 || b.id === skin);
+    return expandBrands ? brandChoices : brandChoices.filter((b, idx) => idx < 6 || b.id === skin);
   }, [brandChoices, normalizedBrandQuery, expandBrands, skin]);
 
   const tocItems = isZh
@@ -105,7 +109,7 @@ export function WorkbenchParamsPanel({
 
   return (
     <aside className="border-hairline bg-canvas order-2 grid content-start gap-[22px] border-t px-4 py-[18px] lg:sticky lg:top-[var(--header-h)] lg:order-3 lg:h-[calc(100dvh-var(--header-h))] lg:overflow-y-auto lg:border-t-0 lg:border-l">
-      <div className="border-hairline grid gap-3.5 border-b pb-[18px]">
+      <div className={cn("border-hairline grid gap-3.5", showToc && "border-b pb-[18px]")}>
         <div className="flex items-center justify-between">
           <span className="eyebrow-mono text-accent-text">{t("wbParamsTitle")}</span>
           <button
@@ -149,7 +153,8 @@ export function WorkbenchParamsPanel({
           <div className="mb-1.5 flex justify-between text-xs">
             <span className="text-muted">{t("wbDensity")}</span>
             <span className="font-mono-ui text-ink">
-              {isZh ? DENSITY_ZH[tokens.density] : tokens.density} · {tokens.padCard}
+              {isZh ? DENSITY_ZH[tokens.density] : tokens.density}
+              {showDensityPadding ? ` · ${tokens.padCard}` : null}
             </span>
           </div>
           <SegmentedControl
@@ -255,31 +260,31 @@ export function WorkbenchParamsPanel({
         </div>
       </div>
 
-      <div>
-        <div className="eyebrow-mono mb-2.5">{t("wbTocTitle")}</div>
-        <nav className="grid gap-0.5">
-          {tocItems.map(([href, label], idx) => (
-            <a
-              key={href}
-              href={href}
-              className={cn(
-                "block border-l py-[5px] pl-3 text-[12.5px] transition-colors",
-                idx === 0
-                  ? "border-l-accent-text text-ink"
-                  : "border-l-hairline text-muted hover:border-l-accent-text hover:text-ink"
-              )}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-      </div>
+      {showToc ? (
+        <div>
+          <div className="eyebrow-mono mb-2.5">{t("wbTocTitle")}</div>
+          <nav className="grid gap-0.5">
+            {tocItems.map(([href, label], idx) => (
+              <a
+                key={href}
+                href={href}
+                className={cn(
+                  "block border-l py-[5px] pl-3 text-[12.5px] transition-colors",
+                  idx === 0
+                    ? "border-l-accent-text text-ink"
+                    : "border-l-hairline text-muted hover:border-l-accent-text hover:text-ink"
+                )}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      ) : null}
 
       {relatedTemplates.length > 0 ? (
         <div className="border-hairline grid gap-2 border-t pt-4">
-          <div className="eyebrow-mono">
-            {isZh ? "包含此积木的模板" : "USED IN TEMPLATES"}
-          </div>
+          <div className="eyebrow-mono">{isZh ? "包含此积木的模板" : "USED IN TEMPLATES"}</div>
           <div className="grid gap-1.5">
             {relatedTemplates.map((tpl) => (
               <Link

@@ -1,0 +1,36 @@
+<template id="proof-template">
+  <style>
+    @font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk.woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #f3f2ef); font-family: "Hanken Grotesk", sans-serif; color: var(--color-ink, #0a0a0b); }
+    #pf-window { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #fff; clip-path: inset(0px 0px 0px 0px round 0px 0px 0px 0px); }
+    #pf-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #pf-still { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+    #pf-line1, #pf-line2 { position: absolute; left: 160px; font-size: 64px; font-weight: 700; letter-spacing: -0.02em; line-height: 77px; white-space: nowrap; }
+    #pf-line1 { top: 463px; }
+    #pf-line2 { top: 540px; color: var(--color-accent, #0f8f4a); }
+  </style>
+  <div id="root" data-composition-id="proof" data-width="1920" data-height="1080"
+       data-composition-variables='[
+         {"id":"proof-line-1","type":"string","label":"Proof line, first row","default":"Nothing ships"},
+         {"id":"proof-line-2","type":"string","label":"Proof line, second row","default":"without your yes."}
+       ]'>
+    <p id="pf-line1" data-var-text="proof-line-1">Nothing ships</p>
+    <p id="pf-line2" data-var-text="proof-line-2">without your yes.</p>
+    <div id="pf-window" data-product-ui data-layout-allow-overflow>
+      <div id="pf-cam"><img id="pf-still" src="assets/approval-signoff-light-end.png" alt="" /></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const P = { startCam: { s: 2.2, x: -184, y: -868 }, endCam: { s: 2, x: 360, y: -790 }, shrinkAt: 0.3, shrinkSec: 1.0, textAt: 0.8, windowLeft: 960 };
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#pf-cam", { transformOrigin: "0 0", scale: P.startCam.s, x: P.startCam.x, y: P.startCam.y }, 0);
+      tl.to("#pf-cam", { scale: P.endCam.s, x: P.endCam.x, y: P.endCam.y, duration: P.shrinkSec, ease: "power2.inOut" }, P.shrinkAt);
+      tl.to("#pf-window", { clipPath: "inset(0px 0px 0px " + P.windowLeft + "px round 24px 0px 0px 24px)", duration: P.shrinkSec, ease: "power2.inOut" }, P.shrinkAt);
+      tl.fromTo("#pf-line1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, P.textAt);
+      tl.fromTo("#pf-line2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, P.textAt + 0.1);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["proof"] = tl;
+    })();
+  </script>
+</template>

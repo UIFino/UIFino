@@ -1,0 +1,43 @@
+<template id="steps-template">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #fff; }
+    #st-rig { position: absolute; inset: 0; }
+    #st-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #st-video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #st-cursor { position: absolute; left: 0; top: 0; width: 48px; height: 66px; }
+  </style>
+  <div id="root" data-composition-id="steps" data-width="1920" data-height="1080">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="st-hblur" x="-10%" y="0%" width="120%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur id="st-hblur-sd" stdDeviation="0.01 0" /></filter>
+    </svg>
+    <div id="st-rig">
+      <div id="st-cam" data-product-ui data-layout-allow-overflow>
+        <video id="st-video" class="clip" src="assets/studio-steps-light.mp4" muted playsinline data-start="0" data-duration="7" data-media-start="0"></video>
+      </div>
+      <svg id="st-cursor" viewBox="0 0 24 33" aria-hidden="true"><path d="M2 1 L2 26 L8.5 20.5 L13 31 L17 29 L12.5 19 L21 19 Z" fill="#0a0a0b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" /></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const P = {"cam":{"s":2,"x":-96,"y":-780},"enter":[2304,-246],"firstMoveAt":0.5,"moveGap":0.5,"clicks":[[1.21,938,746],[3.63,1226,746],[6.01,672,746]],"whipIn":674,"whipInSec":0.5,"whipAt":6.6,"whipOut":1246,"whipSec":0.4,"whipBlur":40};
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#st-cam", { transformOrigin: "0 0", scale: P.cam.s, x: P.cam.x, y: P.cam.y }, 0);
+      tl.set("#st-cursor", { x: P.enter[0] - 4, y: P.enter[1] - 2, transformOrigin: "4px 2px" }, 0);
+      P.clicks.forEach((c, i) => {
+        const t0 = i === 0 ? P.firstMoveAt : P.clicks[i - 1][0] + P.moveGap;
+        tl.to("#st-cursor", { x: c[1] - 4, y: c[2] - 2, duration: c[0] - t0, ease: "power2.inOut" }, t0);
+        tl.to("#st-cursor", { scale: 0.86, duration: 0.1, ease: "power3.in" }, c[0]);
+        tl.to("#st-cursor", { scale: 1, duration: 0.15, ease: "expo.out" }, c[0] + 0.1);
+      });
+      tl.set("#st-rig", { filter: "url(#st-hblur)" }, 0);
+      tl.fromTo("#st-rig", { x: P.whipIn }, { x: 0, duration: P.whipInSec, ease: "expo.out" }, 0);
+      tl.fromTo("#st-hblur-sd", { attr: { stdDeviation: P.whipBlur + " 0" } }, { attr: { stdDeviation: "0.01 0" }, duration: P.whipInSec, ease: "expo.out" }, 0);
+      tl.set("#st-rig", { filter: "none" }, P.whipInSec + 0.05);
+      tl.set("#st-rig", { filter: "url(#st-hblur)" }, P.whipAt);
+      tl.to("#st-rig", { x: -P.whipOut, duration: P.whipSec, ease: "power3.in", immediateRender: false }, P.whipAt);
+      tl.fromTo("#st-hblur-sd", { attr: { stdDeviation: "0.01 0" } }, { attr: { stdDeviation: P.whipBlur + " 0" }, duration: P.whipSec, ease: "power3.in", immediateRender: false }, P.whipAt);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["steps"] = tl;
+    })();
+  </script>
+</template>

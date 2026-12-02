@@ -1,0 +1,40 @@
+<template id="endcard-template">
+  <style>
+    @font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk.woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Hanken Grotesk", sans-serif; }
+    #ec-wrap { position: absolute; inset: 0; background: var(--color-ink, #0a0a0b); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; clip-path: circle(0px at 1666px 544px); }
+    #ec-lockup { display: flex; align-items: center; gap: 28px; }
+    #ec-mark { width: 120px; height: 120px; display: block; }
+    #ec-brand { font-size: 120px; font-weight: 700; letter-spacing: -0.02em; line-height: 144px; white-space: nowrap; }
+    #ec-brand .ec-l { display: inline-block; }
+    #ec-url { margin-top: 36px; font-size: 64px; font-weight: 500; letter-spacing: -0.02em; line-height: 77px; color: var(--color-accent, #0f8f4a); white-space: nowrap; }
+    #ec-cta { margin-top: 64px; height: 92px; padding: 0 48px; border-radius: 999px; background: #fff; color: var(--color-ink, #0a0a0b); font-size: 36px; font-weight: 600; line-height: 92px; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080"
+       data-composition-variables='[
+         {"id":"url","type":"string","label":"URL","default":"kestrel.dev"},
+         {"id":"cta","type":"string","label":"End-card action","default":"Start your free trial"}
+       ]'>
+    <div id="ec-wrap" data-endcard>
+      <div id="ec-lockup">
+        <svg id="ec-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13.5L11.5 3.5L13.5 10.5L20 10.5L12.5 20.5L10.5 13.5H4Z" fill="#fff" /></svg>
+        <h2 id="ec-brand"><span class="ec-l">K</span><span class="ec-l">e</span><span class="ec-l">s</span><span class="ec-l">t</span><span class="ec-l">r</span><span class="ec-l">e</span><span class="ec-l">l</span></h2>
+      </div>
+      <p id="ec-url" data-var-text="url">kestrel.dev</p>
+      <p id="ec-cta" data-var-text="cta">Start your free trial</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const P = { irisSec: 0.5, irisAt: 1666, irisAtY: 544, markAt: 0.7, brandAt: 1.0, urlAt: 1.7, ctaAt: 2.0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ec-wrap", { clipPath: "circle(0px at " + P.irisAt + "px " + P.irisAtY + "px)" }, { clipPath: "circle(2300px at " + P.irisAt + "px " + P.irisAtY + "px)", duration: P.irisSec, ease: "power3.in" }, 0);
+      tl.fromTo("#ec-mark", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "expo.out" }, P.markAt);
+      tl.fromTo(".ec-l", { opacity: 0.3, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "expo.out", stagger: 0.08 }, P.brandAt);
+      tl.fromTo("#ec-url", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, P.urlAt);
+      tl.fromTo("#ec-cta", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, P.ctaAt);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>

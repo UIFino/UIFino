@@ -1,0 +1,40 @@
+<template id="approval-template">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #fff; }
+    #ap-rig { position: absolute; inset: 0; }
+    #ap-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #ap-video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #ap-cursor { position: absolute; left: 0; top: 0; width: 48px; height: 66px; }
+  </style>
+  <div id="root" data-composition-id="approval" data-width="1920" data-height="1080">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="ap-hblur" x="-10%" y="0%" width="120%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur id="ap-hblur-sd" stdDeviation="0.01 0" /></filter>
+    </svg>
+    <div id="ap-rig">
+      <div id="ap-cam" data-product-ui data-layout-allow-overflow>
+        <video id="ap-video" class="clip" src="assets/approval-signoff-light.mp4" muted playsinline data-start="0" data-duration="4" data-media-start="0.31"></video>
+      </div>
+      <svg id="ap-cursor" viewBox="0 0 24 33" aria-hidden="true"><path d="M2 1 L2 26 L8.5 20.5 L13 31 L17 29 L12.5 19 L21 19 Z" fill="#0a0a0b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" /></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const P = {"cam":{"s":2.2,"x":-184,"y":-868},"enter":[2456,-281],"firstMoveAt":0.4,"moveGap":0.5,"clicks":[[1,1253,599]],"whipIn":674,"whipInSec":0.5,"whipBlur":40};
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#ap-cam", { transformOrigin: "0 0", scale: P.cam.s, x: P.cam.x, y: P.cam.y }, 0);
+      tl.set("#ap-cursor", { x: P.enter[0] - 4, y: P.enter[1] - 2, transformOrigin: "4px 2px" }, 0);
+      P.clicks.forEach((c, i) => {
+        const t0 = i === 0 ? P.firstMoveAt : P.clicks[i - 1][0] + P.moveGap;
+        tl.to("#ap-cursor", { x: c[1] - 4, y: c[2] - 2, duration: c[0] - t0, ease: "power2.inOut" }, t0);
+        tl.to("#ap-cursor", { scale: 0.86, duration: 0.1, ease: "power3.in" }, c[0]);
+        tl.to("#ap-cursor", { scale: 1, duration: 0.15, ease: "expo.out" }, c[0] + 0.1);
+      });
+      tl.set("#ap-rig", { filter: "url(#ap-hblur)" }, 0);
+      tl.fromTo("#ap-rig", { x: P.whipIn }, { x: 0, duration: P.whipInSec, ease: "expo.out" }, 0);
+      tl.fromTo("#ap-hblur-sd", { attr: { stdDeviation: P.whipBlur + " 0" } }, { attr: { stdDeviation: "0.01 0" }, duration: P.whipInSec, ease: "expo.out" }, 0);
+      tl.set("#ap-rig", { filter: "none" }, P.whipInSec + 0.05);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["approval"] = tl;
+    })();
+  </script>
+</template>

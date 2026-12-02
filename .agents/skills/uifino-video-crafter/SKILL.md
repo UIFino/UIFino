@@ -137,3 +137,7 @@ description: >-
 10. **变量放错地方**：`data-composition-variables` 要声明在读它的那个场景的根元素上，或者由宿主用 `data-variable-values` 传进去；只声明在 `index.html` 根上，子场景读不到，改了也不生效。改完变量，临时换一个值跑一次 `--no-render --at=` 确认画面真的变了。脚本读到的是 `data-composition-variables` 里声明的 default，会盖过脚本里自己写的默认值，所以测试时改声明处，测完改回来。
 11. **截图对、成片不对**：门禁里的 PNG 是浏览器截图，`draft.mp4` 是逐帧渲染出来的，两者可能不一样（缓推标题那条，截图里网格铺满，成片底部 87px 断掉）。铺满画面的背景、比画布大的缩放层，要从 `draft.mp4` 里抽帧验收；没在成片上看到效果的修法，不要写进 SPEC、PROMPT 或修改记录。
 12. **渐变出色带**：大面积、明暗差很小的渐变（例如暗绿底上一圈 #1F2B24 到 #0F1712 的径向光），压成 H.264 后会分成一圈圈色带，截图里看不出来，成片里很明显；字幕或标题背后的一团柔光本身也像生成的。背景用纯色；确实要渐变，就拉开明暗差，并在 `draft.mp4` 的帧上看过。
+13. **回调在跳帧时不执行**：门禁截帧和渲染都是直接跳到某一秒，写在 `onUpdate`、`call` 里改样式的做法会漏掉。属性一律直接 tween（例如直接 tween `fontVariationSettings` 字符串）；同一属性后面的 tween 加 `immediateRender: false`，否则第 0 帧会显示后面的值。缓动按 GSAP 的定义算：power1 到 power4 分别是二次到五次曲线。
+14. **量字宽要等字体**：版式要按字宽排时，先 `document.fonts.load(...)`，在它的回调里量一次、建时间线、注册；不要在时间线回调里量 DOM（门禁报 `gsap_callback_dom_measurement`）。字号在 CSS 里写 px，门禁按字面读，写 em 会报错；标题标签直接写字号，别吃浏览器默认的 2em。
+15. **运动模糊要在成片上确认**：`data-motion-blur="on"` 写在 index.html 的根上，甩镜那条成片里有拖影；但第二批有两条加了没看到效果。加完到 `draft.mp4` 最快的那一帧确认真有拖影，没有就用 SVG `feGaussianBlur` 按速度补（见 `motion-list-scroll-settle`）。
+16. **可预期的警告**：stone、paper 这类暖灰底必然触发 impeccable 的 cream-palette；变淡但留在画面上的句子、任务书定死的短停留会触发 `line_unread`；入场动效第一帧为空会触发 `first_frame_empty`。写进 SPEC「已知取舍」就行，不用为了消警告改设计。

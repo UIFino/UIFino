@@ -123,7 +123,8 @@ export const noticeMd = (slug) => `# NOTICE：${slug}
 动画使用 GSAP，遵循 GSAP 自己的免费许可（https://gsap.com/standard-license/）。
 `;
 
-export function indexHtml({ width, height, fps, duration }) {
+/** `ground` / `ink` come from the brief's palette when vbrief scaffolds (plan.json), dark defaults otherwise. */
+export function indexHtml({ width, height, fps, duration, ground = '#0e0f11', ink = '#f4f4f2' }) {
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -132,8 +133,8 @@ export function indexHtml({ width, height, fps, duration }) {
     <script src="assets/vendor/gsap.min.js"></script>
     <style>
       :root {
-        --ground: #0e0f11;
-        --ink: #f4f4f2;
+        --ground: ${ground};
+        --ink: ${ink};
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: ${width}px; height: ${height}px; overflow: hidden; background: var(--ground); }
@@ -172,12 +173,12 @@ export function indexHtml({ width, height, fps, duration }) {
 `;
 }
 
-export function introHtml({ width, height, duration }) {
+export function introHtml({ width, height, duration, ground = '#0e0f11', ink = '#f4f4f2' }) {
   const d = Math.max(0.6, Math.min(1.2, duration / 3));
   return `<template id="intro-template">
   <div data-composition-id="intro" data-width="${width}" data-height="${height}" data-duration="${duration}">
-    <h1 id="intro-title">Title</h1>
-    <p id="intro-sub">把草稿变成成片</p>
+    <h1 id="intro-title">占位标题：换成本条的场景</h1>
+    <p id="intro-sub">这个场景只是能过门禁的起点，写手用自己的场景文件替换它</p>
     <style>
       @font-face {
         font-family: "Noto Sans SC";
@@ -193,7 +194,7 @@ export function introHtml({ width, height, duration }) {
         position: relative;
         width: ${width}px;
         height: ${height}px;
-        background: #0e0f11;
+        background: ${ground};
         overflow: hidden;
         font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
       }
@@ -201,7 +202,7 @@ export function introHtml({ width, height, duration }) {
         position: absolute;
         left: 160px;
         top: 440px;
-        color: #f4f4f2;
+        color: ${ink};
         font-size: 120px;
         font-weight: 600;
         letter-spacing: -0.02em;
@@ -210,7 +211,7 @@ export function introHtml({ width, height, duration }) {
         position: absolute;
         left: 160px;
         top: 600px;
-        color: #f4f4f2;
+        color: ${ink};
         font-size: 64px;
         font-weight: 400;
       }

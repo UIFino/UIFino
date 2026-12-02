@@ -6,8 +6,11 @@ import { join } from 'node:path';
 import { LAYERS, layerDir, parseArgs, isMain, writeJson, SCRIPTS_DIR, REPO_ROOT } from './lib/paths.mjs';
 import * as T from './lib/templates.mjs';
 
-/** `duration` (seconds) comes from the plan row when vbrief scaffolds; the layer default otherwise. */
-export function scaffold(layer, slug, { duration } = {}) {
+/**
+ * `duration` (seconds) and `palette` ({ bg, ink, ... } from plan.json) come from the plan row when vbrief
+ * scaffolds; the layer default and a dark ground otherwise.
+ */
+export function scaffold(layer, slug, { duration, palette } = {}) {
   if (!LAYERS.includes(layer)) throw new Error(`layer must be one of ${LAYERS.join(', ')}`);
   if (!/^(film|shot|motion)-[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error('slug must be kebab-case');
   if (!slug.startsWith(`${layer}-`)) throw new Error(`slug must start with "${layer}-"`);
@@ -21,8 +24,9 @@ export function scaffold(layer, slug, { duration } = {}) {
   writeFileSync(join(dir, 'SPEC.md'), T.specMd(slug, layer));
   writeFileSync(join(dir, 'PROMPT.md'), T.promptMd(slug));
   writeFileSync(join(dir, 'NOTICE.md'), T.noticeMd(slug));
-  writeFileSync(join(p, 'index.html'), T.indexHtml(canvas));
-  writeFileSync(join(p, 'compositions', 'intro.html'), T.introHtml(canvas));
+  const colors = palette ? { ground: palette.bg, ink: palette.ink } : {};
+  writeFileSync(join(p, 'index.html'), T.indexHtml({ ...canvas, ...colors }));
+  writeFileSync(join(p, 'compositions', 'intro.html'), T.introHtml({ ...canvas, ...colors }));
   writeFileSync(join(p, 'hyperframes.json'), T.hyperframesJson);
   // pinned gsap@3.14.2 build, the same file every render uses
   copyFileSync(join(SCRIPTS_DIR, 'lib', 'gsap.min.js'), join(p, 'assets', 'vendor', 'gsap.min.js'));

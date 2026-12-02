@@ -39,7 +39,7 @@ export function writeBriefs({ wave, ids }) {
   const done = [];
   for (const row of rows) {
     const dir = join(layerDir(row.layer), row.id);
-    if (!existsSync(dir)) scaffold(row.layer, row.id, { duration: row.duration });
+    if (!existsSync(dir)) scaffold(row.layer, row.id, { duration: row.duration, palette: plan.palettes[row.palette] });
     writeFileSync(join(dir, 'BRIEF.md'), briefMarkdown(row, plan.palettes));
     done.push(dir);
   }

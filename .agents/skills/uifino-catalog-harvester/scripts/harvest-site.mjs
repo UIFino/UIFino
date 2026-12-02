@@ -248,10 +248,16 @@ async function dismissBlockingOverlays(cdp, isLoginPage = false) {
           [class*="cookie-consent" i],
           [aria-label*="cookie" i][role="dialog"],
           #intercom-container,
+          #intercom-frame,
+          .intercom-lightweight-app,
           .crisp-client,
           #hubspot-messages-iframe-container,
           iframe[title*="chat" i],
-          [class*="chat-widget" i] {
+          iframe[title*="intercom" i],
+          iframe[src*="intercom" i],
+          [class*="chat-widget" i],
+          [id*="chat-widget" i],
+          [id*="chat-launcher" i] {
             display: none !important;
             visibility: hidden !important;
             opacity: 0 !important;
@@ -259,6 +265,33 @@ async function dismissBlockingOverlays(cdp, isLoginPage = false) {
           }
         \`;
         document.head.appendChild(st);
+      }
+      // Hide floating bottom-right chat / AI assistant launchers even on cover captures
+      const vw0 = window.innerWidth;
+      const vh0 = window.innerHeight;
+      for (const el of Array.from(document.querySelectorAll("button, a, iframe, div, aside"))) {
+        const cs = getComputedStyle(el);
+        if (cs.position !== "fixed") continue;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        const isBottomRightLauncher =
+          r.right >= vw0 - 64 &&
+          r.bottom >= vh0 - 64 &&
+          r.width <= 240 &&
+          r.height <= 96 &&
+          r.top >= vh0 * 0.6;
+        const lbl = `${el.getAttribute("aria-label") || ""} ${el.getAttribute("title") || ""} ${el.innerText || ""}`
+          .slice(0, 80)
+          .toLowerCase();
+        const isChatOrAssistant =
+          lbl.includes("ask assistant") ||
+          lbl.includes("open chat") ||
+          lbl.includes("support chat") ||
+          lbl.includes("intercom") ||
+          (isBottomRightLauncher && (r.width <= 84 || lbl.includes("chat") || lbl.includes("assistant") || lbl.includes("help")));
+        if (isChatOrAssistant) {
+          el.style.setProperty("display", "none", "important");
+        }
       }
       const dialogs = Array.from(
         document.querySelectorAll('[role="dialog"], [aria-modal="true"], [class*="modal" i], [class*="popup" i]')
@@ -396,9 +429,10 @@ async function normalizeForFullPageCapture(cdp) {
 
         if (isTopNav && cs.position === "fixed") {
           el.style.setProperty("position", "absolute", "important");
-          el.style.setProperty("top", "0px", "important");
+          el.style.setProperty("top", Math.max(0, Math.round(r.top)) + "px", "important");
           el.style.setProperty("left", "0px", "important");
           el.style.setProperty("right", "0px", "important");
+          el.style.setProperty("z-index", "9999", "important");
           continue;
         }
 

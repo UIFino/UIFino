@@ -147,7 +147,8 @@ describe("tool answers stay inside the context budget", () => {
       const card = firstOf(kind);
       const outcome = await callTool(AI_TOOL_NAMES.get, { ref: card.ref });
       expect(outcome.text).toContain("## Files");
-      expect(outcome.text).toContain("npx shadcn@latest add");
+      // templates install through shadcn; videos are references delivered as a ZIP
+      expect(outcome.text).toContain(kind === "template" ? "npx shadcn@latest add" : "ZIP: ");
       expect(outcome.text).toContain(AI_TOOL_NAMES.files);
       expect(outcome.text).not.toMatch(/^### .+\.tsx$/m);
     }

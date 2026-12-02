@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const planetscaleScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-02",
   containerMaxWidth: "1080px",
   pages: [
     {
@@ -17,18 +17,18 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "亮黄公告横条与等宽锐角导航栏",
           nameEn: "Yellow Announcement Strip & Sharp Navbar",
-          layoutZh: "双层通栏锐角顶栏",
-          layoutEn: "2-Tier Sharp Header",
-          noteZh: "组合高度 96px，顶部 #FBCA00 亮黄条配纯黑 Learn more，下方纯等宽字体导航以竖线分隔，右侧并列 0px 直角橙框 View sandbox 与 #F35815 橙底主钮。",
-          noteEn: "96px combined chrome: #FBCA00 announcement banner over a monospace pipe-divided nav bar anchored by 0px-radius orange-outlined and #F35815 solid CTAs.",
+          layoutZh: "双层顶栏",
+          layoutEn: "2-Tier Header",
+          noteZh: "组合高度 104px，顶部 #FBCA00 亮黄条配纯黑 Learn more，下方纯等宽字体导航以竖线分隔，右侧并列 0px 直角橙框 View sandbox 与 #F35815 橙底主钮。",
+          noteEn: "104px combined chrome: #FBCA00 announcement banner over a monospace pipe-divided nav bar anchored by 0px-radius orange-outlined and #F35815 solid CTAs.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.29
+              heightPct: 1.31
             },
             mobile: {
               topPct: 0,
-              heightPct: 4
+              heightPct: 0.71
             }
           }
         },
@@ -36,18 +36,18 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "纯等宽技术宣言与 5 列客户徽标网格",
           nameEn: "Monospace Technical Manifesto & 5-Col Logo Table",
-          layoutZh: "单栏长文 + 1px 网格表",
-          layoutEn: "Prose + Hairline Grid",
+          layoutZh: "宣言与徽标格",
+          layoutEn: "Prose + Logo Grid",
           noteZh: "全站摒弃巨型营销字号，以左侧橙色竖标领衔 16px 等宽宣言与 #0B6EC5 经典蓝超链，紧接 1px #414141 严格对齐的 5 列企业徽标方格。",
           noteEn: "Rejects giant marketing headlines in favor of an orange-ticked 16px monospace manifesto, #0B6EC5 hyperlinks, and a 5-column 1px-bordered customer logo table.",
           bounds: {
             desktop: {
-              topPct: 2.29,
-              heightPct: 21.55
+              topPct: 1.31,
+              heightPct: 22.53
             },
             mobile: {
-              topPct: 4,
-              heightPct: 22.89
+              topPct: 0.71,
+              heightPct: 26.18
             }
           }
         },
@@ -55,8 +55,8 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "三引擎锐角切换卡与 ASCII 架构图",
           nameEn: "Vitess / Neki / Postgres Tabs & ASCII Diagram",
-          layoutZh: "3 等分直角签 + 字符图",
-          layoutEn: "3-Tab Sharp + ASCII",
+          layoutZh: "切换卡字符图",
+          layoutEn: "Tabs + ASCII Art",
           noteZh: "Vitess、Neki 与 Postgres 三等分 0px 直角标签栏（激活态纯黑 #111111 反白），内置真实等宽字符绘制的 VTGate 分片架构图。",
           noteEn: "Sharp 3-way engine switcher (solid #111111 active tab) framing technical prose and a genuine ASCII box-drawing architecture schematic.",
           bounds: {
@@ -74,8 +74,8 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "04",
           nameZh: "可靠性、成本对比与裸金属性能实证",
           nameEn: "Reliability, Cost & Metal Benchmarks",
-          layoutZh: "Markdown 式技术白皮书",
-          layoutEn: "Whitepaper Prose Flow",
+          layoutZh: "白皮书清单",
+          layoutEn: "Whitepaper Prose",
           noteZh: "以星号列表、左竖线客户引文与点阵水平分割线铺陈在线 Schema 变更与 PlanetScale Metal 成本对比，纯正工程师文档风格。",
           noteEn: "Markdown-inspired asterisk bullets, left-bordered founder quotes, and dotted dividers detailing zero-downtime schema changes and Metal cost wins.",
           bounds: {
@@ -93,8 +93,8 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "05",
           nameZh: "ASCII 虚线框五列站点地图页脚",
           nameEn: "ASCII Dashed-Box 5-Column Footer",
-          layoutZh: "字符虚线框 5 列目录",
-          layoutEn: "ASCII Grid 5-Col Footer",
+          layoutZh: "虚线五列页脚",
+          layoutEn: "ASCII 5-Col Footer",
           noteZh: "极具辨识度的 1px 虚线字符框划出 Company、Product、Resources、Courses 与 Open source 五列，底部直排版权与纯文本社媒链接。",
           noteEn: "Signature dashed ASCII-grid box framing 5 underlined directory columns above pipe-delimited legal and social links.",
           bounds: {
@@ -123,18 +123,18 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "亮黄公告条与等宽导航栏",
           nameEn: "Announcement Strip & Sharp Navbar",
-          layoutZh: "双层通栏锐角顶栏",
-          layoutEn: "2-Tier Sharp Header",
-          noteZh: "高度 96px，沿用首页零圆角工业顶栏与国际橙主行动钮。",
-          noteEn: "Consistent 96px 0px-radius header with bright yellow ribbon and #F35815 primary CTA.",
+          layoutZh: "双层顶栏",
+          layoutEn: "2-Tier Header",
+          noteZh: "高度 104px，沿用首页零圆角工业顶栏与国际橙主行动钮。",
+          noteEn: "Consistent 104px 0px-radius header with bright yellow ribbon and #F35815 primary CTA.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 3
+              heightPct: 1.85
             },
             mobile: {
               topPct: 0,
-              heightPct: 4
+              heightPct: 0.95
             }
           }
         },
@@ -142,18 +142,18 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "SQL 可查价目提示与双栏引擎配置器",
           nameEn: "SQL Pricing Callout & Engine Configurator",
-          layoutZh: "蓝框提示 + 左选右释",
-          layoutEn: "Callout + 2-Col Picker",
+          layoutZh: "双栏配置器",
+          layoutEn: "Callout + Picker",
           noteZh: "顶部蓝线细框直接提供 pricing.md 与 SQL 查价连接，下方左侧选择云区与 Vitess/Neki/Postgres 引擎，右侧同步展示架构说明。",
           noteEn: "Hairline blue callout exposing pricing.md and direct SQL querying above a sharp 2-column region and database engine selector.",
           bounds: {
             desktop: {
-              topPct: 3,
-              heightPct: 35.3
+              topPct: 1.85,
+              heightPct: 36.45
             },
             mobile: {
-              topPct: 4,
-              heightPct: 34.91
+              topPct: 0.95,
+              heightPct: 37.96
             }
           }
         },
@@ -161,8 +161,8 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "数据库专家支持与基础套餐细表",
           nameEn: "Database Expertise & Base Plan Matrix",
-          layoutZh: "纯等宽规格对照表",
-          layoutEn: "Monospace Spec Table",
+          layoutZh: "等宽规格表",
+          layoutEn: "Spec Matrix Table",
           noteZh: "以无圆角 1px 细线表格明确列示集群规格、存储 IOPS、备份保留期与企业托管选项。",
           noteEn: "Sharp 1px-ruled specification tables laying out cluster sizing, NVMe IOPS, backups, and managed enterprise tiers.",
           bounds: {
@@ -180,7 +180,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "04",
           nameZh: "ASCII 虚线框五列页脚",
           nameEn: "ASCII Dashed-Box Footer",
-          layoutZh: "字符虚线框 5 列",
+          layoutZh: "虚线五列页脚",
           layoutEn: "ASCII 5-Col Footer",
           noteZh: "统一回归标志性 ASCII 虚线框五列全站目录。",
           noteEn: "Standard 5-column dashed ASCII directory footer.",
@@ -210,18 +210,18 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "亮黄公告条与等宽导航栏",
           nameEn: "Announcement Strip & Sharp Navbar",
-          layoutZh: "双层通栏锐角顶栏",
-          layoutEn: "2-Tier Sharp Header",
-          noteZh: "高度 96px，与主站保持完全一致的粗犷主义等宽导航 chrome。",
-          noteEn: "96px 2-tier sharp monospace header matching the core marketing shell.",
+          layoutZh: "双层顶栏",
+          layoutEn: "2-Tier Header",
+          noteZh: "高度 104px，与主站保持完全一致的粗犷主义等宽导航 chrome。",
+          noteEn: "104px 2-tier sharp monospace header matching the core marketing shell.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 7.2
+              heightPct: 1.37
             },
             mobile: {
               topPct: 0,
-              heightPct: 4
+              heightPct: 0.91
             }
           }
         },
@@ -229,18 +229,18 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "纯等宽发布日志时间列表",
           nameEn: "Monospace Release Notes Feed",
-          layoutZh: "单栏纯文本日期流",
-          layoutEn: "Single-Col Dated Log",
+          layoutZh: "日期时间流",
+          layoutEn: "Dated Release Log",
           noteZh: "零多余装饰卡片，以日期前缀与等宽技术摘要直出数据库内核与平台变更记录。",
           noteEn: "Zero-fluff chronological release stream rendered in crisp monospace prose with blue inline links.",
           bounds: {
             desktop: {
-              topPct: 7.2,
-              heightPct: 72.8
+              topPct: 1.37,
+              heightPct: 78.63
             },
             mobile: {
-              topPct: 4,
-              heightPct: 76
+              topPct: 0.91,
+              heightPct: 79.09
             }
           }
         },
@@ -248,7 +248,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "ASCII 虚线框五列页脚",
           nameEn: "ASCII Dashed-Box Footer",
-          layoutZh: "字符虚线框 5 列",
+          layoutZh: "虚线五列页脚",
           layoutEn: "ASCII 5-Col Footer",
           noteZh: "以标志性字符虚线表收束整页。",
           noteEn: "Closes with the signature dashed ASCII directory table.",
@@ -278,18 +278,18 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "文档双层导航顶栏",
           nameEn: "Docs 2-Tier Topbar",
-          layoutZh: "品牌 + 引擎标签 + 搜索",
-          layoutEn: "Docs Top Chrome",
+          layoutZh: "文档双层顶栏",
+          layoutEn: "Docs 2-Tier Header",
           noteZh: "高度 96px，整合文档全局搜索框、产品引擎切换签与控制台跳转入口。",
           noteEn: "96px documentation header combining global search, engine navigation tabs, and dashboard actions.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 5.21
+              heightPct: 4.57
             },
             mobile: {
               topPct: 0,
-              heightPct: 4
+              heightPct: 3.78
             }
           }
         },
@@ -297,18 +297,18 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "三栏 Vitess / Postgres 文档工作区",
           nameEn: "3-Column Vitess & Postgres Docs Hub",
-          layoutZh: "左树 + 正文卡 + 右大纲",
-          layoutEn: "Sidebar + Body + ToC",
+          layoutZh: "三栏文档区",
+          layoutEn: "3-Col Docs Hub",
           noteZh: "左侧常驻分组目录树，中央呈现 Vitess、Neki 与 Postgres 入门卡片，右侧固定 On this page 锚点导航。",
           noteEn: "Persistent left directory tree, central engine quickstart cards, and sticky right On This Page outline.",
           bounds: {
             desktop: {
-              topPct: 5.21,
-              heightPct: 74.79
+              topPct: 4.57,
+              heightPct: 75.43
             },
             mobile: {
-              topPct: 4,
-              heightPct: 76
+              topPct: 3.78,
+              heightPct: 76.22
             }
           }
         },
@@ -316,8 +316,8 @@ export const planetscaleScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "精简文档底部栏",
           nameEn: "Compact Docs Footer",
-          layoutZh: "单行版权与社区链接",
-          layoutEn: "Compact Footer Strip",
+          layoutZh: "紧凑文档底栏",
+          layoutEn: "Compact Docs Foot",
           noteZh: "保持极低视觉干扰的紧凑版权与社区链接条。",
           noteEn: "Compact utility footer keeping focus on technical reference content.",
           bounds: {
@@ -363,7 +363,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       nameZh: "三引擎直角切换签与 ASCII 架构图",
       nameEn: "Sharp 3-Engine Tabs & ASCII Schematic",
       selector: "<section>",
-      bbox: "1440 × 780px (y: 2025px)",
+      bbox: "1440 × 800px (y: 2402px)",
       img: "/catalog/planetscale/sections/03-section.jpg",
       noteZh: "0px 圆角三等分切换栏（Vitess / Neki / Postgres）以纯黑 #111111 标识当前选中态，下方展示等宽字符绘制的 VTGate 拓扑图。",
       noteEn: "Zero-radius 3-way tab bar with solid #111111 active state leading into a real ASCII VTGate architecture diagram."
@@ -374,7 +374,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       nameZh: "白皮书式架构清单与客户引文",
       nameEn: "Whitepaper Checklist & Founder Quote",
       selector: "<section>",
-      bbox: "1440 × 780px (y: 4456px)",
+      bbox: "1440 × 800px (y: 4224px)",
       img: "/catalog/planetscale/sections/04-section.jpg",
       noteZh: "用星号列表、经典 #0B6EC5 蓝字超链、左竖线引用块与整行等宽点线分割章节，阅读节奏酷似 RFC 技术文档。",
       noteEn: "RFC-like technical reading flow using asterisk bullets, #0B6EC5 links, left-ruled founder quotes, and dotted section dividers."
@@ -385,7 +385,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       nameZh: "SQL 可查价目框与双栏配置器",
       nameEn: "SQL Pricing Callout & Engine Selector",
       selector: "<section>",
-      bbox: "1440 × 820px (/pricing y: 32px)",
+      bbox: "1440 × 860px (/pricing y: 120px)",
       img: "/catalog/planetscale/sections/05-pricing-tiers.jpg",
       noteZh: "面向开发者与 AI Agent 直接开放 pricing.md 与 SQL 查价，左右双栏采用纯 1px 直角细框与原生复选控件。",
       noteEn: "Agent-friendly SQL pricing notice above a sharp 1px-bordered region and database engine configurator."
@@ -396,7 +396,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       nameZh: "ASCII 虚线表五列页脚",
       nameEn: "ASCII Dashed-Table 5-Col Footer",
       selector: "<footer>",
-      bbox: "1440 × 384px (y: 7669px)",
+      bbox: "1440 × 384px (y: 7464px)",
       img: "/catalog/planetscale/sections/06-footer.jpg",
       noteZh: "整块页脚以等宽虚线框划分五列带下划线目录与底部版权行，将终端美学贯彻到底部最后一像素。",
       noteEn: "Full-width dashed ASCII grid enclosing 5 underlined sitemap columns and pipe-separated legal links."

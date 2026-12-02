@@ -245,6 +245,16 @@ function buildLegacyAliasLines(prefixes: readonly string[], mode: ThemeMode): st
   return `\n${lines.join("\n")}`;
 }
 
+function extractExtraTokensAndKeyframes(existingTokensCss?: string): string {
+  if (!existingTokensCss) return "";
+  const extraParts: string[] = [];
+  const keyframesRegex = /@keyframes\s+[^{]+\{(?:[^{}]|\{[^{}]*\})*\}/g;
+  for (const m of existingTokensCss.matchAll(keyframesRegex)) {
+    extraParts.push(m[0].trim());
+  }
+  return extraParts.length > 0 ? `\n\n${extraParts.join("\n\n")}` : "";
+}
+
 export function compileTemplateTokensCss(
   template: StarterTemplateSpec,
   skin: ResolvedTemplateSkin,
@@ -255,6 +265,7 @@ export function compileTemplateTokensCss(
   const lightLines = buildThemeVarLines(skin.light, "light", skin);
   const legacyDark = buildLegacyAliasLines(legacyPrefixes, "dark");
   const legacyLight = buildLegacyAliasLines(legacyPrefixes, "light");
+  const extraKeyframes = extractExtraTokensAndKeyframes(existingTokensCss);
   const defaultMode = template.defaultMode ?? "dark";
 
   const darkSelectors =
@@ -274,7 +285,7 @@ ${darkLines}${legacyDark}
 
 ${lightSelectors} {
 ${lightLines}${legacyLight}
-}
+}${extraKeyframes}
 `;
 }
 

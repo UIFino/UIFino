@@ -35,7 +35,7 @@ export const brexSpec: CatalogBrandSpec = {
     "全球商旅卡",
     "企业级财资",
     "多币种对账",
-    "B2B 金融平台"
+    "企业金融"
   ],
   goodForEn: [
     "Global Cards",
@@ -117,12 +117,14 @@ export const brexSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER muddy #FF3D00 vermilion orange into soft pastel peach or orange-pink gradients.",
     "NEVER add heavy drop shadows to the 5-column #F3F3F7 product cards—flat tonal contrast keeps the grid executive-clean.",
-    "NEVER break the tight 1.0 line-height (72px/72px) on Brex hero headlines."
+    "NEVER break the tight 1.0 line-height (72px/72px) on Brex hero headlines.",
+    "NEVER replace studio corporate card photography and real spend widgets with generic cartoon coin illustrations."
   ],
   antiAiRulesZh: [
     "严禁把纯正朱砂橙（#FF3D00）柔化成粉橙渐变或低饱和马卡龙色。",
     "严禁给 #F3F3F7 五列产品卡片堆加重阴影，依赖纯净色阶对比保持商务利落感。",
-    "首屏大标题必须保持 1.0 紧行高（72px / 72px）与 -1.44px 紧字距，切忌松散。"
+    "首屏大标题必须保持 1.0 紧行高（72px / 72px）与 -1.44px 紧字距，切忌松散。",
+    "严禁用廉价卡通金币插画替代高质感实体金属商务卡与真实费控组件。"
   ],
   scraped: brexScrapedData
 };

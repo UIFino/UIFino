@@ -20,22 +20,22 @@ export const lemonSqueezySpec: CatalogBrandSpec = {
     "digital-products"
   ],
   shortTagsZh: [
-    "桌面网站",
-    "金融支付",
-    "电光深紫",
-    "柠檬明黄"
+    "电光紫调",
+    "柠檬公告",
+    "彩虹细线",
+    "号序问答"
   ],
   shortTagsEn: [
-    "Website",
-    "Fintech",
     "Electric Violet",
-    "Lemon Amber"
+    "Lemon Banner",
+    "Spectrum Line",
+    "Numbered FAQ"
   ],
   goodForZh: [
     "数字商品",
-    "独立开发者收款",
+    "独立收款",
     "税务托管",
-    "创作者订阅"
+    "订阅结算"
   ],
   goodForEn: [
     "Digital Goods",
@@ -117,12 +117,14 @@ export const lemonSqueezySpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER blur #5423E7 into dark-mode neon purple glows—Lemon Squeezy uses flat, confident solid color blocking.",
     "NEVER use heavy 800 bold uppercase headings; keep friendly 400-weight sentence-case geometry.",
-    "NEVER remove the high-contrast numbered index (01, 02, 03...) on light FAQ accordion rows."
+    "NEVER remove the high-contrast numbered index (01, 02, 03...) on light FAQ accordion rows.",
+    "NEVER strip the top amber announcement banner or rounded white header CTA pill that anchor hierarchy."
   ],
   antiAiRulesZh: [
     "严禁把平涂高饱和电光紫（#5423E7）做成暗黑发光雾气渐变。",
     "严禁改成全大写超粗黑体，保留友好圆润的 400 常规字重与句首大写。",
-    "严禁在白底问答列表去掉淡紫等宽序号（01 / 02 / 03）与右侧极简加号。"
+    "严禁在白底问答列表去掉淡紫等宽序号（01 / 02 / 03）与右侧极简加号。",
+    "严禁删掉顶部柠檬黄公告横幅或右上角纯白全圆角起步胶囊按钮。"
   ],
   scraped: lemonSqueezyScrapedData
 };

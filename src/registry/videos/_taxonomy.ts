@@ -1,38 +1,47 @@
 import type { ComponentType } from "react";
 import type { ThemeMode } from "@/core/tokens";
-import type { SfxCue, VideoAspectRatio, VideoSceneTiming } from "@/core/video-engine";
+import type {
+  SfxCue,
+  VideoAspectRatio,
+  VideoMotionParamSpec,
+  VideoSceneTiming
+} from "@/core/video-engine";
 
-export type VideoCategory =
-  | "launch"
-  | "changelog"
-  | "cli"
-  | "spotlight"
-  | "typography"
-  | "metrics";
+export type VideoAssetKind = "film" | "primitive";
+export type VideoAssetKindFilter = "all" | VideoAssetKind;
+
+export type VideoCategory = "film" | "camera" | "transition" | "kinetic" | "stage";
 
 export type VideoCategoryFilter = "all" | VideoCategory;
 export type VideoAspectFilter = "all" | VideoAspectRatio;
 
 export const VIDEO_CATEGORIES_ORDER: readonly VideoCategory[] = [
-  "launch",
-  "changelog",
-  "cli",
-  "spotlight",
-  "typography",
-  "metrics"
+  "film",
+  "camera",
+  "transition",
+  "kinetic",
+  "stage"
 ];
 
 export const VIDEO_CATEGORY_LABELS: Record<
   VideoCategoryFilter,
   { readonly zh: string; readonly en: string }
 > = {
-  all: { zh: "全部视频", en: "All" },
-  launch: { zh: "新品发布", en: "Launch" },
-  changelog: { zh: "更新日志", en: "Changelog" },
-  cli: { zh: "终端实战", en: "Terminal" },
-  spotlight: { zh: "交互特写", en: "Spotlight" },
-  typography: { zh: "节奏字效", en: "Typography" },
-  metrics: { zh: "数据战报", en: "Metrics" }
+  all: { zh: "全部资产", en: "All" },
+  film: { zh: "标杆大片", en: "Cinema Films" },
+  camera: { zh: "摄像机运镜", en: "Camera" },
+  transition: { zh: "镜头转场", en: "Transitions" },
+  kinetic: { zh: "电影字效", en: "Kinetic Type" },
+  stage: { zh: "产品舞台", en: "Stage & Grade" }
+};
+
+export const VIDEO_ASSET_KIND_LABELS: Record<
+  VideoAssetKindFilter,
+  { readonly zh: string; readonly en: string }
+> = {
+  all: { zh: "全部", en: "All" },
+  film: { zh: "标杆大片", en: "Cinema Films" },
+  primitive: { zh: "动作原语", en: "Motion Primitives" }
 };
 
 export interface VideoCoverSet {
@@ -51,6 +60,13 @@ export interface VideoTextSlotSpec {
   readonly maxLength: number;
 }
 
+export interface VideoMotionPeakSpec {
+  readonly id: string;
+  readonly frame: number;
+  readonly labelZh: string;
+  readonly labelEn: string;
+}
+
 export interface VideoSceneSpec extends VideoSceneTiming {
   readonly id: string;
   readonly startFrame: number;
@@ -62,6 +78,14 @@ export interface VideoSceneSpec extends VideoSceneTiming {
   readonly summaryEn: string;
   readonly motionNoteZh?: string;
   readonly motionNoteEn?: string;
+  readonly shotScaleZh?: string;
+  readonly shotScaleEn?: string;
+  readonly cameraPathZh?: string;
+  readonly cameraPathEn?: string;
+  readonly transitionZh?: string;
+  readonly transitionEn?: string;
+  readonly primitiveRef?: string;
+  readonly pauseSec?: number;
   readonly thumbDark?: string;
   readonly thumbLight?: string;
 }
@@ -75,10 +99,13 @@ export interface VideoCompositionProps {
   readonly mode: ThemeMode;
   readonly isZh: boolean;
   readonly slots: Readonly<Record<string, string>>;
+  readonly params?: Readonly<Record<string, number>>;
+  readonly userMediaUrl?: string;
 }
 
 export interface VideoTemplateSpec {
   readonly id: string;
+  readonly assetKind: VideoAssetKind;
   readonly category: VideoCategory;
   readonly name: string;
   readonly nameZh: string;
@@ -100,6 +127,10 @@ export interface VideoTemplateSpec {
   readonly canvas: string;
   readonly surface: string;
   readonly border: string;
+  readonly supportsUserMedia?: boolean;
+  readonly defaultMediaUrl?: string;
+  readonly motionParams?: readonly VideoMotionParamSpec[];
+  readonly motionPeakFrames?: readonly VideoMotionPeakSpec[];
   readonly covers: VideoCoverSet;
   readonly scenes: readonly VideoSceneSpec[];
   readonly textSlots: readonly VideoTextSlotSpec[];

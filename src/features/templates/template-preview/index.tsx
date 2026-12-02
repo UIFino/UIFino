@@ -42,7 +42,7 @@ export function TemplatePurePreview({ slug }: { readonly slug: string }) {
 
   return (
     <div
-      className="min-h-screen w-full overflow-x-hidden"
+      className="min-h-screen w-full overflow-x-clip"
       style={{
         backgroundColor:
           mode === "light" ? fallbackBundle.activeSkin.light.canvas : fallbackBundle.activeSkin.dark.canvas

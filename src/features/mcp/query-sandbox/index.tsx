@@ -52,7 +52,9 @@ export function McpQuerySandbox() {
     () => publishedComponents[0]?.id ?? "hero-telemetry-counter"
   );
   const [componentRadius, setComponentRadius] = useState("8");
-  const [templateId, setTemplateId] = useState("obsidian-saas-kit");
+  const [templateId, setTemplateId] = useState(
+    () => TEMPLATE_ITEMS[0]?.id ?? "kestrel-agent-marketing"
+  );
   const [tokenStudio, setTokenStudio] = useState("colors");
   const [seedHex, setSeedHex] = useState("#5E6AD2");
 

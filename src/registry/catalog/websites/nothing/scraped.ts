@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const nothingScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-02",
   containerMaxWidth: "1200px",
   pages: [
     {
@@ -17,18 +17,18 @@ export const nothingScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏导航",
           nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
-          layoutEn: "3-Zone Header",
-          noteZh: "实测高度 95px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 95px top navigation bar with brand mark, primary links, and CTA.",
+          layoutZh: "点阵三段顶栏",
+          layoutEn: "Dot Header",
+          noteZh: "实测高度 95px，#FFC700 醒目公告条与 Ndot 点阵风悬浮白框导航条清晰排列核心产品线。",
+          noteEn: "Measured 95px top bar combining an amber announcement bar with the monochrome floating menu pill.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.97
+              heightPct: 0.9
             },
             mobile: {
               topPct: 0,
-              heightPct: 11.26
+              heightPct: 0.85
             }
           }
         },
@@ -36,18 +36,18 @@ export const nothingScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "核心首屏与视觉焦点",
           nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
+          layoutZh: "微距黑底首屏",
+          layoutEn: "Hardware Hero",
+          noteZh: "以超近距离工业美学透明耳机/硬件棚拍配合左下锐利编辑衬线大标题与矩形白钮确立全站节奏。",
+          noteEn: "Macro transparent-hardware studio photography anchored by crisp serif headlines and sharp rectangular buttons.",
           bounds: {
             desktop: {
-              topPct: 2.97,
-              heightPct: 25.31
+              topPct: 0.9,
+              heightPct: 16.1
             },
             mobile: {
-              topPct: 11.26,
-              heightPct: 21.71
+              topPct: 0.85,
+              heightPct: 16.15
             }
           }
         },
@@ -55,18 +55,18 @@ export const nothingScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "核心能力展示与交互卡片",
           nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
+          layoutZh: "冷灰货架网格",
+          layoutEn: "Product Shelf",
+          noteZh: "Shop by category 四列纯灰方块（#EAEAEA）规整陈列音频与手机品类并交替纯黑硬照段。",
+          noteEn: "Neutral #EAEAEA product shelves showcasing audio, phones, and watches between #000000 campaign bands.",
           bounds: {
             desktop: {
-              topPct: 28.28,
-              heightPct: 29.53
+              topPct: 17,
+              heightPct: 40
             },
             mobile: {
-              topPct: 32.97,
-              heightPct: 25.33
+              topPct: 17,
+              heightPct: 38
             }
           }
         },
@@ -74,18 +74,18 @@ export const nothingScrapedData: CatalogScrapedData = {
           index: "04",
           nameZh: "深度架构、生态集成与客户验证",
           nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
+          layoutZh: "联名声学段",
+          layoutEn: "Brand Stories",
+          noteZh: "交替穿插联名故事摄影、CMF Speaker 系列双栏阵列与为什么选择官网信任保障条。",
+          noteEn: "Alternates editorial artist photography, dual CMF Speaker showcases, and warranty trust icons.",
           bounds: {
             desktop: {
-              topPct: 57.81,
-              heightPct: 25.31
+              topPct: 57,
+              heightPct: 33.08
             },
             mobile: {
-              topPct: 58.3,
-              heightPct: 21.71
+              topPct: 55,
+              heightPct: 31
             }
           }
         },
@@ -93,18 +93,18 @@ export const nothingScrapedData: CatalogScrapedData = {
           index: "05",
           nameZh: "底部转化收口与多列目录页脚",
           nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
+          layoutZh: "点阵黑页脚",
+          layoutEn: "Dark Footer",
+          noteZh: "黑底白框电子报订阅模块直接下接居中大字号链接索引与站点地区选择条。",
+          noteEn: "Subscribes via a crisp dark input block above oversized uppercase footer links and store switcher.",
           bounds: {
             desktop: {
-              topPct: 83.12,
-              heightPct: 16.88
+              topPct: 90.08,
+              heightPct: 9.92
             },
             mobile: {
-              topPct: 80.01,
-              heightPct: 19.99
+              topPct: 86,
+              heightPct: 14
             }
           }
         }
@@ -116,67 +116,67 @@ export const nothingScrapedData: CatalogScrapedData = {
       id: "nothing-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 95px (y: 0px)",
+      bbox: "1440 × 99px (y: 0px)",
       img: "/catalog/nothing/sections/01-header.jpg",
       nameZh: "通栏顶栏导航",
       nameEn: "Top Navigation Header",
-      noteZh: "实测高度 95px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 95px top bar organizing logo mark, navigation links, and primary CTA."
+      noteZh: "实测高度 95px，警示黄横幅下挂精简矩形白底导航条。",
+      noteEn: "Measured 95px top bar pairing the announcement ribbon and floating dot-matrix menu."
     },
     {
       id: "nothing-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 800px (y: 95px)",
+      bbox: "1440 × 979px (y: 95px)",
       img: "/catalog/nothing/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "透明耳机首屏与微距工业舞台",
+      nameEn: "Hero Headline & Hardware Stage",
+      noteZh: "透明声学结构特写搭配左侧 NType82 衬线标题与 SHOP NOW 矩形钮。",
+      noteEn: "Macro studio photography of transparent Headphone (1) paired with sharp editorial typography."
     },
     {
       id: "nothing-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 720px (y: 896px)",
+      bbox: "1440 × 760px (y: 896px)",
       img: "/catalog/nothing/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "冷灰四列硬件货架与品类直达",
+      nameEn: "Shop by Category Industrial Shelf",
+      noteZh: "4 个平铺 #EAEAEA 冷灰正方形瓷砖零投影直接托起高频产品俯拍图。",
+      noteEn: "Flat #EAEAEA square retail tiles presenting core hardware categories without SaaS shadows."
     },
     {
       id: "nothing-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 720px (y: 1664px)",
+      bbox: "1440 × 760px (y: 1800px)",
       img: "/catalog/nothing/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "纯黑 Ear (note) 金属侧键特写区",
+      nameEn: "Black-Canvas Macro Detail Band",
+      noteZh: "高反差纯黑背景下聚焦 TALK 实体按键与精细铝合金倒角，制造视觉节奏切换。",
+      noteEn: "Sharp #000000 editorial contrast spotlighting machined Talk button hardware details."
     },
     {
       id: "nothing-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 720px (/home y: 2176px)",
+      bbox: "1440 × 860px (y: 2999px)",
       img: "/catalog/nothing/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "非对称硬件组合陈列画廊",
+      nameEn: "Asymmetric Hardware Showcase",
+      noteZh: "打破单调等宽排列，使用高低错落的灰色画框突出旗舰头戴、手机与真无线产品。",
+      noteEn: "Asymmetric #EAEAEA gallery grid contrasting flagship audio and phone silhouettes."
     },
     {
       id: "nothing-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 540px (y: 2660px)",
+      bbox: "1440 × 1050px (y: 9538px)",
       img: "/catalog/nothing/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "点阵邮件订阅与黑底目录页脚",
+      nameEn: "Newsletter & Dark Brand Footer",
+      noteZh: "黑底黄钮邮件订阅块无缝衔接居中大字号链接列表与地区切换菜单。",
+      noteEn: "Black canvas pairing the amber newsletter CTA with bold stacked footer links."
     }
   ],
   measuredColors: [

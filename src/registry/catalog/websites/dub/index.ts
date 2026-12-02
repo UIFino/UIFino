@@ -34,8 +34,8 @@ export const dubSpec: CatalogBrandSpec = {
   goodForZh: [
     "短链统计",
     "联盟分销",
-    "SaaS 数据看板",
-    "极简白底工具"
+    "数据看板",
+    "白底工具"
   ],
   goodForEn: [
     "Short-Link Tools",
@@ -44,9 +44,9 @@ export const dubSpec: CatalogBrandSpec = {
     "Minimalist Web Apps"
   ],
   notForZh: [
-    "重视觉摄影",
+    "重度摄影",
     "荧光暗黑",
-    "艺术长文杂志"
+    "艺术杂志"
   ],
   notForEn: [
     "Editorial Photo Sites",
@@ -117,12 +117,14 @@ export const dubSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER drown Dub's crisp monochrome white aesthetic in heavy blue or purple page gradients.",
     "NEVER replace 1px #E5E5E5 structural borders with thick 2px borders or heavy dark drop shadows.",
-    "NEVER swap Geist Mono tabular figures on click/revenue counters for proportional fonts."
+    "NEVER swap Geist Mono tabular figures on click/revenue counters for proportional fonts.",
+    "NEVER use oversized pill buttons where compact 8px #171717 action rectangles anchor the grid."
   ],
   antiAiRulesZh: [
     "严禁给极简白底叠加大面积蓝紫饱和渐变背景，只保留产品演示框外沿的极淡弥散光晕。",
     "严禁把 1px #E5E5E5 细边框替换成粗黑边框或浓重黑投影。",
-    "点击量与归因金额计数器必须使用等宽字体（Geist Mono），切勿改回比例字体导致数字抖动。"
+    "点击量与归因金额计数器必须使用等宽字体（Geist Mono），切勿改回比例字体导致数字抖动。",
+    "严禁用浮夸全胶囊大按钮替代克制的 8px 圆角 #171717 炭黑操作钮。"
   ],
   scraped: dubScrapedData
 };

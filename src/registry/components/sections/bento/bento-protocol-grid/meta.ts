@@ -4,107 +4,85 @@ import { filesSource as bentoProtocolGridFiles } from "./source";
 
 export const bentoProtocolGridMeta: ComponentAssetMeta = {
   id: "bento-protocol-grid",
-  name: "Product Capabilities Bento Grid",
-  nameZh: "精密产品特性便当格",
-  subcat: "Asymmetric",
+  name: "Governance & Orchestration 2x2 Bento",
+  nameZh: "治理与编排四宫格便当格",
+  subcat: "Architectural 2x2",
   layout: "bento-grid",
   archetype: "bento-grid",
-  tags: ["bento", "features", "grid", "interactive", "collaboration", "saas"],
+  tags: ["bento", "governance", "rbac", "orbital", "guardrails", "light-first", "double-bezel"],
   descEn:
-    "Asymmetric 5-tile 12-column product bento featuring an interactive review queue switcher, live guardrail toggles, keyboard workflow preview, visual token diff, and release archive.",
+    "Architectural 2x2 cross-hair bento featuring a double-bezel audit stream with right/bottom fade masks, 4-5-4 hatched-tile studio portrait access matrix, concentric orbital rings with tilted cards, and auto-cycling pastel guardrail engine.",
   descZh:
-    "不对称 12 列五宫格产品特性矩阵，内嵌可切换阶段的评审流转队列、实时规范开关、快捷键预览、变量差异对比与版本归档，全面响应 17 项动态皮肤与圆角密度令牌。",
+    "2×2 建筑共线四宫格治理与编排矩阵，完整集成双层嵌套槽审计动态流（右/底渐隐融底）、4-5-4 斜纹底格影棚人像权限矩阵、同心圆轨道 3D 悬浮斜卡编排，以及支持自动轮播与点击切换的柔和彩色护栏引擎。",
+  defaultStageMode: "light",
+  defaultSkin: "vercel",
   references: [
     {
-      name: "Vercel Recently Shipped Bento",
-      url: "https://vercel.com",
-      noteZh: "借鉴极简 1px 细框、克制留白节奏与不对称跨列微缩产品界面构图",
-      noteEn: "Inspired by 1px hairline compartments, restrained copy, and asymmetric embedded product previews"
-    },
-    {
-      name: "Linear Product System",
-      url: "https://linear.app",
-      noteZh: "借鉴真实研发协作编号、增删行数统计与静谧高密度任务流视觉层次",
-      noteEn: "Inspired by issue codes, diff counts, and calm high-density collaboration queue hierarchy"
-    },
-    {
-      name: "Raycast Shortcuts Stage",
-      url: "https://raycast.com",
-      noteZh: "借鉴精致物理键帽排版与紧凑操作说明回显",
-      noteEn: "Inspired by tactile keycap grouping and concise shortcut feedback"
+      name: "Agenforce Governance & Orchestration Bento",
+      url: "https://agenforce-marketing-template.vercel.app/",
+      noteZh:
+        "1:1 像素级复刻 2×2 共线细框留白节奏、双层嵌套槽审计活动流、4-5-4 斜纹空位配影棚人像矩阵、同心圆径向渐隐轨道叠卡，以及彩色微图标胶囊联动双层槽护栏卡。",
+      noteEn:
+        "1:1 pixel recreation of the 2x2 hairline cross-grid, double-bezel faded audit tray, 4-5-4 hatched studio portrait matrix, radial-masked concentric orbital cards, and pastel guardrail pill switcher."
     }
   ],
   contract: [
-    "Bind all colors, radii, stage/card padding, grid gaps, shadows, and highlights strictly to --ui-* CSS variables with zero dark boolean props.",
-    "Apply overflow-hidden on every bento cell so 16px rounded corners never suffer inner corner bleed.",
-    "Collapse the 12-column asymmetric bento cleanly to a single column below @md via Tailwind @container queries with zero horizontal scroll.",
-    "Preserve tabular-nums on diff counters, coverage percentages, and release dates, with keyboard-accessible tabs and role=switch controls."
+    "Default to architectural pure light presentation (defaultStageMode: 'light', defaultSkin: 'vercel') while seamlessly adapting all 17 --ui-* semantic tokens across dark Obsidian and editorial themes.",
+    "Derive all double-bezel tray, tile, and inner card corner radii proportionally from --ui-radius-card so 16px editorial pill modes never distort rectangular panels into ovals.",
+    "Collapse the 2x2 hairline grid cleanly to a single column below @2xl via Tailwind @container queries with zero horizontal overflow at 390px.",
+    "Pause auto-cycling guardrail pills on hover and disable automatic cycling and hover transforms under prefers-reduced-motion; gracefully fall back to member initials if portrait images are unavailable."
   ],
   contractZh: [
-    "颜色、圆角、内边距、栅格间距、阴影与顶光全部绑定 --ui-* 语义变量，彻底移除手动暗黑布尔开关。",
-    "所有便当格与内嵌预览框统一启用 overflow-hidden，确保 16px 大圆角下无尖角穿模。",
-    "通过 @container 容器查询在窄屏自动收拢为单列垂直堆叠，390px 手机画布零横向溢出。",
-    "增删行数、规则覆盖率与版本日期统一开启等宽数字，页签与开关均具备语义角色与清晰焦点环。"
+    "默认以纯白建筑极简浅色皮肤亮相，同时全面响应 17 项 --ui-* 语义变量，在深色黑曜石与人文衬线大圆角皮肤下同样自然融底。",
+    "所有双层嵌套槽、斜纹人像瓷砖与内嵌预览卡均按 --ui-radius-card 比例计算同心圆角，彻底杜绝 16px 大圆角皮肤下的椭圆畸变。",
+    "基于 @container 容器查询在 @2xl 以下平滑收拢为单列堆叠，390px 窄屏画布与五列中排瓷砖零横向溢出。",
+    "护栏胶囊支持悬停暂停轮播并遵循减弱动态偏好；成员头像加载异常或未传图时自动优雅回退为姓名首字徽章。"
   ],
   DemoComponent: BentoProtocolGridDemo,
   filesSource: bentoProtocolGridFiles,
   dependencies: ["lucide-react"],
   propsSpec: [
     {
-      name: "title",
-      type: "string",
+      name: "auditEntries",
+      type: "readonly BentoAuditEntry[]",
       defaultValue: "required",
-      descEn: "Section headline displayed above the 5-tile bento grid.",
-      descZh: "五宫格便当矩阵顶部展示的主标题。"
+      descEn: "Activity rows displayed inside the top-left double-bezel audit stream with colored icon badges and semantic status pills.",
+      descZh: "左上格双层嵌套槽中展示的审计操作日志数组（含彩色图标、语义状态胶囊与摘要）。"
     },
     {
-      name: "stages",
-      type: "readonly BentoReviewStage[]",
+      name: "accessMembers",
+      type: "readonly BentoAccessMember[]",
       defaultValue: "required",
-      descEn: "Interactive workflow stages rendered inside the primary 7-column queue tile.",
-      descZh: "主大格评审队列的可切换阶段与条目数据数组。"
+      descEn: "Six team member profiles rendered inside the 4-5-4 hatched-tile role matrix with studio portrait URLs and initials fallback.",
+      descZh: "右上格 4-5-4 斜纹瓷砖矩阵中的 6 位团队成员数据（支持高清头像与首字兜底）。"
     },
     {
-      name: "rules",
-      type: "readonly BentoGuardrailRule[]",
+      name: "orbitalCards",
+      type: "readonly [BentoOrbitalCard, BentoOrbitalCard]",
       defaultValue: "required",
-      descEn: "Toggleable workspace quality rules with live coverage progress readout.",
-      descZh: "右侧规范校验格的可开关规则列表与覆盖率计算源。"
+      descEn: "Two overlapping 3D-tilted workflow cards floating over the concentric radial orbital rings.",
+      descZh: "左下格同心圆轨道右侧叠放的两张 3D 微倾悬浮流程卡片内容。"
     },
     {
-      name: "shortcuts",
-      type: "readonly BentoShortcutItem[]",
+      name: "guardrails",
+      type: "readonly BentoGuardrailPreset[]",
       defaultValue: "required",
-      descEn: "Selectable keyboard shortcut presets with keycap sequences.",
-      descZh: "快捷键工作流格的可点选键帽组合与动作说明。"
+      descEn: "Interactive pastel guardrail pills that auto-cycle and drive the bottom-right double-bezel rule preview card.",
+      descZh: "右下格可自动轮播与点击切换的五枚柔和彩色护栏胶囊及联动规则卡片数据。"
     },
     {
-      name: "diffLines",
-      type: "readonly BentoDiffLine[]",
-      defaultValue: "required",
-      descEn: "Structured context/add/remove lines for the visual token diff card.",
-      descZh: "版本变量对比格的结构化增删代码行数据。"
-    },
-    {
-      name: "archives",
-      type: "readonly BentoArchiveEntry[]",
-      defaultValue: "required",
-      descEn: "Versioned release archive rows rendered in the fifth bento cell.",
-      descZh: "版本归档格展示的历史发布记录列表。"
-    },
-    {
-      name: "onRuleToggle",
-      type: "(ruleId: string, enabled: boolean) => void",
+      name: "onGuardrailChange",
+      type: "(presetId: string) => void",
       defaultValue: "undefined",
-      descEn: "Callback fired whenever a user toggles a guardrail rule switch.",
-      descZh: "切换任意规范校验开关时触发的回调函数。"
+      descEn: "Callback fired when a user clicks one of the pastel guardrail pills.",
+      descZh: "用户点击切换任一彩色护栏胶囊时触发的回调函数。"
     },
     {
       name: "compact",
       type: "boolean",
       defaultValue: "false",
-      descEn: "Compact 4-cell composition tailored for 16:10 gallery cards.",
-      descZh: "紧凑四格精简构图模式，适配二级画廊 16:10 缩略图卡片。"
+      descEn: "Miniature 2x2 architectural preview preserving all four visual sculptures for 16:10 gallery cards.",
+      descZh: "适配二级画廊 16:10 展框的微缩四宫格构图，完整保留四象限标志性视觉。"
     }
   ]
 };

@@ -14,8 +14,8 @@ export const mintlifySpec: CatalogBrandSpec = {
   platformLabel: "Web · AI-Native Docs Platform",
   category: "DevTools",
   tags: ["devtools", "light", "serif", "docs", "emerald"],
-  shortTagsZh: ["桌面网站", "开发工具", "纯白暖米", "出版文档"],
-  shortTagsEn: ["Website", "DevTools", "Ivory Light", "Editorial Docs"],
+  shortTagsZh: ["纯白暖米", "刃口衬线", "翡翠流线", "三栏文档"],
+  shortTagsEn: ["Ivory Light", "Flared Serif", "Emerald Wave", "3-Pane Docs"],
   goodForZh: ["技术文档", "知识平台", "接口门户", "浅色产品"],
   goodForEn: ["Tech Docs", "Knowledge Hubs", "API Portals", "Light SaaS"],
   notForZh: ["暗黑电竞", "重彩海报", "金融看板"],
@@ -44,7 +44,7 @@ export const mintlifySpec: CatalogBrandSpec = {
     border: "#F1F0EE",
     ink: "#08090A",
     muted: "#485450",
-    accent: "#0C8C5E",
+    accent: "#0A7B52",
     accentFg: "#FFFFFF"
   },
   dark: {

@@ -2,160 +2,166 @@
 
 import {
   BentoProtocolGrid,
-  type BentoArchiveEntry,
-  type BentoDiffLine,
-  type BentoGuardrailRule,
-  type BentoReviewStage,
-  type BentoShortcutItem
+  type BentoAccessMember,
+  type BentoAuditEntry,
+  type BentoGuardrailPreset
 } from "./component";
 
-const STAGES: readonly BentoReviewStage[] = [
+const AUDIT_ENTRIES: readonly BentoAuditEntry[] = [
   {
-    id: "review",
-    label: "Review Queue",
-    items: [
-      {
-        id: "r1",
-        code: "DES-418",
-        title: "Billing drawer concentric radii",
-        owner: "Maya Lin",
-        ownerInitials: "ML",
-        statusLabel: "In Review",
-        diffAdded: 48,
-        diffRemoved: 12,
-        note: "Updated concentric radii and mobile table scroll padding."
-      },
-      {
-        id: "r2",
-        code: "ENG-926",
-        title: "Dialog & menu focus rings",
-        owner: "Daniel Park",
-        ownerInitials: "DP",
-        statusLabel: "Ready",
-        diffAdded: 31,
-        diffRemoved: 9,
-        note: "Verified 4.5:1 ring contrast on both paper and dark themes."
-      },
-      {
-        id: "r3",
-        code: "DOC-204",
-        title: "Dual-mode token migration",
-        owner: "Claire Zhou",
-        ownerInitials: "CZ",
-        statusLabel: "Approved",
-        diffAdded: 64,
-        diffRemoved: 18,
-        note: "Includes automated codemod examples for workspace themes."
-      },
-      {
-        id: "r4",
-        code: "PRF-310",
-        title: "Zero-flash theme repaint",
-        owner: "Evan Brooks",
-        ownerInitials: "EB",
-        statusLabel: "In Review",
-        diffAdded: 22,
-        diffRemoved: 15,
-        note: "Removed border flicker when toggling light and dark modes."
-      }
-    ]
+    id: "a1",
+    label: "Release Dispatch",
+    statusKind: "duration",
+    statusText: "15s",
+    summary: "Changelog digest sent to 240 workspace subscribers",
+    iconTone: "blue"
   },
   {
-    id: "checks",
-    label: "Auto Checks",
-    items: [
-      {
-        id: "c1",
-        code: "CHK-112",
-        title: "WCAG AA text & badge contrast sweep",
-        owner: "Design Bot",
-        ownerInitials: "DB",
-        statusLabel: "Passed",
-        diffAdded: 14,
-        diffRemoved: 0,
-        note: "All 42 surface combinations verified above 4.8:1 contrast."
-      },
-      {
-        id: "c2",
-        code: "CHK-119",
-        title: "Zero-overflow 390px narrow-screen audit",
-        owner: "Layout CI",
-        ownerInitials: "LC",
-        statusLabel: "Passed",
-        diffAdded: 8,
-        diffRemoved: 4,
-        note: "Container query stacks cleanly across all five bento cells."
-      }
-    ]
+    id: "a2",
+    label: "Peer Review",
+    statusKind: "failed",
+    statusText: "FAILED",
+    summary: "Missing contrast verification on billing modal diff",
+    iconTone: "rose"
   },
   {
-    id: "release",
-    label: "Staged",
-    items: [
-      {
-        id: "s1",
-        code: "REL-308",
-        title: "Workspace v3.8 design-review release",
-        owner: "Hannah Wu",
-        ownerInitials: "HW",
-        statusLabel: "Scheduled",
-        diffAdded: 192,
-        diffRemoved: 61,
-        note: "Changelog drafted and synced to team release calendar."
-      }
-    ]
+    id: "a3",
+    label: "Spec Drafting",
+    statusKind: "processing",
+    statusText: "PROCESSING",
+    summary: "Compiled launch brief from Q4 product roadmap notes",
+    iconTone: "amber"
+  },
+  {
+    id: "a4",
+    label: "Admin Sign-off",
+    statusKind: "processing",
+    statusText: "PROCESSING",
+    summary: "Pending final approval for enterprise SSO policy update",
+    iconTone: "ink"
+  },
+  {
+    id: "a5",
+    label: "Weekly Digest",
+    statusKind: "verified",
+    statusText: "VERIFIED",
+    summary: "Archived 14 completed reviews into version v4.2 ledger",
+    iconTone: "violet"
   }
 ];
 
-const RULES: readonly BentoGuardrailRule[] = [
-  { id: "contrast", label: "AA Contrast Verification", detail: "Body text >= 4.5:1 in light & dark", defaultEnabled: true },
-  { id: "radii", label: "Concentric Corner Sync", detail: "Inner radius tracks outer card tokens", defaultEnabled: true },
-  { id: "i18n", label: "Bilingual Length Guard", detail: "Prevents narrow-screen button wrapping", defaultEnabled: true },
-  { id: "motion", label: "Reduced-Motion Fallback", detail: "Honors system accessibility settings", defaultEnabled: false }
+const ACCESS_MEMBERS: readonly BentoAccessMember[] = [
+  {
+    id: "m1",
+    name: "Maya Lin",
+    role: "Workspace Owner",
+    initials: "ML",
+    avatarUrl: "/components/bento-protocol-grid/avatar-1.jpg"
+  },
+  {
+    id: "m2",
+    name: "Daniel Park",
+    role: "Release Approver",
+    initials: "DP",
+    avatarUrl: "/components/bento-protocol-grid/avatar-2.jpg"
+  },
+  {
+    id: "m3",
+    name: "Claire Zhou",
+    role: "Design Lead",
+    initials: "CZ",
+    avatarUrl: "/components/bento-protocol-grid/avatar-3.jpg"
+  },
+  {
+    id: "m4",
+    name: "Evan Brooks",
+    role: "Policy Reviewer",
+    initials: "EB",
+    avatarUrl: "/components/bento-protocol-grid/avatar-4.jpg"
+  },
+  {
+    id: "m5",
+    name: "Hannah Wu",
+    role: "Security Auditor",
+    initials: "HW",
+    avatarUrl: "/components/bento-protocol-grid/avatar-5.jpg"
+  },
+  {
+    id: "m6",
+    name: "Noah Patel",
+    role: "Operations Lead",
+    initials: "NP",
+    avatarUrl: "/components/bento-protocol-grid/avatar-6.jpg"
+  }
 ];
 
-const SHORTCUTS: readonly BentoShortcutItem[] = [
-  { id: "cmdk", keys: ["⌘", "K"], label: "Jump to review", description: "Open quick switcher across active specs and PRs." },
-  { id: "approve", keys: ["G", "A"], label: "Approve spec", description: "Sign off current design diff and advance queue." },
-  { id: "diff", keys: ["⇧", "D"], label: "Toggle side-by-side", description: "Compare light and dark surfaces in split view." }
-];
-
-const DIFF_LINES: readonly BentoDiffLine[] = [
-  { id: "d1", kind: "context", content: "surface.card.border: var(--ui-border)" },
-  { id: "d2", kind: "remove", content: "surface.card.radius: 4px" },
-  { id: "d3", kind: "add", content: "surface.card.radius: var(--ui-radius-card)" },
-  { id: "d4", kind: "add", content: "surface.card.shadow: var(--ui-shadow-card)" }
-];
-
-const ARCHIVES: readonly BentoArchiveEntry[] = [
-  { id: "a1", version: "v3.8", title: "Review Queues", dateLabel: "Nov 28", countLabel: "14 items" },
-  { id: "a2", version: "v3.7", title: "Token Diffing", dateLabel: "Nov 14", countLabel: "11 items" },
-  { id: "a3", version: "v3.6", title: "Quick Actions", dateLabel: "Oct 30", countLabel: "9 items" }
+const GUARDRAILS: readonly BentoGuardrailPreset[] = [
+  {
+    id: "brand",
+    label: "Brand & Style",
+    tone: "blue",
+    guidelineTitle: "Voice & Terminology",
+    ruleBody:
+      "Enforce approved product naming and concise sentence cadence across every customer-facing draft.",
+    integrations: ["Notion", "Figma", "Slack"]
+  },
+  {
+    id: "compliance",
+    label: "Compliance & Policy",
+    tone: "emerald",
+    guidelineTitle: "Policy Verification",
+    ruleBody:
+      "Check customer data redaction and regional retention disclosures before external publication.",
+    integrations: ["Linear", "GitHub", "Jira"]
+  },
+  {
+    id: "safety",
+    label: "Content Safety Filters",
+    tone: "indigo",
+    guidelineTitle: "Automated Screening",
+    ruleBody:
+      "Flag unverified claims, broken links, or missing disclaimers prior to reviewer assignment.",
+    integrations: ["Slack", "Linear", "Notion"]
+  },
+  {
+    id: "approval",
+    label: "Approval Triggers",
+    tone: "neutral",
+    guidelineTitle: "Escalation Routing",
+    ruleBody:
+      "Route billing, security, and public changelog updates to designated domain owners automatically.",
+    integrations: ["GitHub", "Slack", "Linear"]
+  },
+  {
+    id: "quality",
+    label: "Output Quality Checks",
+    tone: "violet",
+    guidelineTitle: "Tone Guidelines",
+    ruleBody:
+      "Automatically trigger approvals based on predefined criteria, ensuring timely review and compliance.",
+    integrations: ["Figma", "Linear", "Slack"]
+  }
 ];
 
 export function BentoProtocolGridDemo() {
   return (
     <BentoProtocolGrid
-      eyebrow="Product Collaboration System"
-      title="Everything your design & engineering review loop needs"
-      subtitle="Keep specs, visual diffs, automated quality checks, and release archives moving in one calm workspace."
-      queueTitle="Review Flow"
-      queueDescription="Route design feedback and code diffs into one prioritized queue."
-      stages={STAGES}
-      guardrailsTitle="Live Spec Guardrails"
-      guardrailsDescription="Toggle workspace quality gates that run automatically on every update."
-      rules={RULES}
-      shortcutsTitle="Keyboard First"
-      shortcutsDescription="Navigate queues and trigger sign-offs without leaving home row."
-      shortcuts={SHORTCUTS}
-      diffTitle="Visual Token Diff"
-      diffDescription="Inspect exact surface, radius, and contrast deltas before merging."
-      diffBranch="main ← feat/card-surface"
-      diffSummary="+2 -1"
-      diffLines={DIFF_LINES}
-      archiveTitle="Release Archive"
-      archiveDescription="Every approved iteration is versioned and ready for changelog export."
-      archives={ARCHIVES}
+      auditTitle="Audit Trail"
+      auditDescription="Tracks every workflow run with full input-output visibility and timestamps."
+      auditPanelTitle="Recent Activity"
+      auditEntries={AUDIT_ENTRIES}
+      accessTitle="Role-Based Access"
+      accessDescription="Controls who can launch, review, or approve workspace workflows by role."
+      accessMembers={ACCESS_MEMBERS}
+      orchestrationTitle="Multi-Flow Orchestration"
+      orchestrationDescription="Coordinate specialized playbooks across tools using shared context and gates."
+      orbitalCards={[
+        { id: "c1", title: "Release Planner", subtitle: "Sync launch milestones across teams" },
+        { id: "c2", title: "Ready-made playbooks", subtitle: "Verified review & publish templates" }
+      ]}
+      guardrailTitle="Guardrail Engine"
+      guardrailDescription="Applies brand, tone, and policy checks before any update goes live."
+      guardrails={GUARDRAILS}
     />
   );
 }

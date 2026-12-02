@@ -117,12 +117,14 @@ export const cursorSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER revert Cursor's warm #F7F7F4 stone surface to cold #FFFFFF or generic dark-mode purple gradients.",
     "NEVER inflate headline weights to 800/900 bold; the calm 400-weight editorial poise is essential.",
-    "NEVER clutter the 52px top bar with badges or multi-row mega banners."
+    "NEVER clutter the 52px top bar with badges or multi-row mega banners.",
+    "NEVER swap authentic multi-pane IDE diffs and CLI traces for abstract 3D robot mascots."
   ],
   antiAiRulesZh: [
     "严禁把 Cursor 标志性的 #F7F7F4 暖石画布改回冰冷纯白或暗黑紫光渐变。",
     "严禁把标题加粗到 800 豪放黑体，400 字重的从容克制才是核心气质。",
-    "严禁在 52px 极简顶栏中塞入冗余营销彩条或多余图标。"
+    "严禁在 52px 极简顶栏中塞入冗余营销彩条或多余图标。",
+    "严禁用抽象卡通机器人插画替代真实的多窗代码差异对比与终端推理界面。"
   ],
   scraped: cursorScrapedData
 };

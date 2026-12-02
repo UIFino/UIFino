@@ -18,6 +18,8 @@ export interface ResolvedVideoDetailBundle {
   readonly directoryTree: string;
   readonly cssVariables: string;
   readonly designMd: string;
+  readonly storyboardMd: string;
+  readonly motionMd: string;
   readonly aiPrompt: string;
 }
 
@@ -29,6 +31,8 @@ export function getVideoDetailBundle(
     readonly format?: VideoExportFormat;
     readonly aspect?: VideoAspectRatio;
     readonly slotOverrides?: Readonly<Record<string, string>>;
+    readonly motionParams?: Readonly<Record<string, number>>;
+    readonly mediaUrl?: string;
     readonly locale?: "zh" | "en";
   } = {}
 ): ResolvedVideoDetailBundle {
@@ -45,12 +49,16 @@ export function getVideoDetailBundle(
     format,
     aspect,
     slotOverrides: options.slotOverrides,
+    motionParams: options.motionParams,
+    mediaUrl: options.mediaUrl,
     locale: options.locale ?? "zh"
   });
 
   const directoryTree = formatVideoDirectoryTree(video.id, files);
   const cssVariables = files["src/styles/tokens.css"]?.trim() ?? "";
   const designMd = files["DESIGN.md"]?.trim() ?? "";
+  const storyboardMd = files["STORYBOARD.md"]?.trim() ?? "";
+  const motionMd = files["MOTION.md"]?.trim() ?? "";
   const aiPrompt = compileVideoAiDirectorPrompt({
     video,
     skin: activeSkin,
@@ -59,6 +67,7 @@ export function getVideoDetailBundle(
     aspect,
     locale: options.locale ?? "zh",
     slotOverrides: options.slotOverrides,
+    motionParams: options.motionParams,
     files
   });
 
@@ -69,6 +78,8 @@ export function getVideoDetailBundle(
     directoryTree,
     cssVariables,
     designMd,
+    storyboardMd,
+    motionMd,
     aiPrompt
   };
 }

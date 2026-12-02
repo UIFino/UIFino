@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 /**
- * UIFino 05-视频模板 Progress Updater (Category + Track Rollup Only)
- * Note: Intentionally does NOT touch docs/资产扩充/README.md to prevent parallel track conflicts.
+ * UIFino 05-视频模板 Progress Updater (v3.0 Cinema Studio Dual-Table Ledger)
+ * Updates docs/资产扩充/05-视频模板/_总览.md cleanly across both tables:
+ *   1) Primitives table (8 motion & camera primitives)
+ *   2) Masterpiece Films table (flagship cinema films)
+ * Intentionally NEVER touches docs/资产扩充/README.md to prevent parallel track conflicts.
  *
  * Usage:
- *   node .agents/skills/uifino-video-crafter/scripts/update-progress.mjs --id kestrel-launch-film --status 进行中
- *   node .agents/skills/uifino-video-crafter/scripts/update-progress.mjs --id kestrel-launch-film --status 已完成
+ *   node .agents/skills/uifino-video-crafter/scripts/update-progress.mjs --id aperture-cinema-launch --status 进行中
+ *   node .agents/skills/uifino-video-crafter/scripts/update-progress.mjs --id aperture-cinema-launch --status 已完成
  *   node .agents/skills/uifino-video-crafter/scripts/update-progress.mjs --reconcile
  */
 
@@ -13,38 +16,6 @@ import fs from "node:fs";
 import path from "node:path";
 
 const VALID_STATUSES = new Set(["已完成", "进行中", "待生产"]);
-const CATEGORIES = [
-  {
-    file: "新品发布.md",
-    title: "**新品发布**（`launch` · 15～30 秒产品大片）",
-    flagship: "`kestrel-launch-film`"
-  },
-  {
-    file: "更新日志.md",
-    title: "**更新日志**（`changelog` · 10～15 秒发版快报）",
-    flagship: "`meridian-v3-changelog`"
-  },
-  {
-    file: "终端实战.md",
-    title: "**终端实战**（`cli` · 12～20 秒命令与代码高亮）",
-    flagship: "`anvil-cli-workflow`"
-  },
-  {
-    file: "交互特写.md",
-    title: "**交互特写**（`spotlight` · 10～18 秒光标点击推镜）",
-    flagship: "`atelier-command-spotlight`"
-  },
-  {
-    file: "节奏字效.md",
-    title: "**节奏字效**（`typography` · 8～15 秒卡点宣言）",
-    flagship: "`monolith-kinetic-manifesto`"
-  },
-  {
-    file: "数据战报.md",
-    title: "**数据战报**（`metrics` · 10～15 秒里程碑趋势）",
-    flagship: "`solstice-annual-metrics`"
-  }
-];
 
 function parseArgs(argv) {
   const out = { reconcile: false };
@@ -80,129 +51,92 @@ if (!args.reconcile && (!args.id || !VALID_STATUSES.has(args.status))) {
   process.exit(1);
 }
 
-const trackDir = path.resolve("docs", "资产扩充", "05-视频模板");
-const today = new Date().toISOString().slice(0, 10);
-
-let matched = false;
-const rollups = [];
-
-for (const cat of CATEGORIES) {
-  const fp = path.join(trackDir, cat.file);
-  const lines = fs.readFileSync(fp, "utf8").split(/\r?\n/);
-  let touched = false;
-
-  const updated = lines.map((line) => {
-    if (!line.startsWith("| `")) return line;
-    const cols = line
-      .split("|")
-      .slice(1, -1)
-      .map((c) => c.trim());
-    const idMatch = cols[0]?.match(/^`([a-z0-9-]+)`$/);
-    if (!idMatch) return line;
-    const id = idMatch[1];
-
-    // Table columns: | 标识 | 品类 | 视频名称 | 默认皮肤 | 时长 | 状态 | 更新日期 | 分镜脚本... |
-    const stIdx = 5;
-    const dtIdx = 6;
-
-    if (args.reconcile) {
-      if (isVideoCrafted(id) && cols[stIdx] !== "已完成") {
-        cols[stIdx] = "已完成";
-        cols[dtIdx] = today;
-        touched = true;
-      }
-    } else if (id === args.id) {
-      matched = true;
-      touched = true;
-      if (args.status === "已完成" && !isVideoCrafted(id)) {
-        console.error(
-          `[FAIL] Cannot mark "${id}" as 已完成: composition.tsx / source.ts / project/DESIGN.md / 4 real covers missing!`
-        );
-        process.exit(1);
-      }
-      cols[stIdx] = args.status;
-      cols[dtIdx] = args.status === "已完成" || args.status === "进行中" ? today : "-";
-    }
-
-    return `| ${cols.join(" | ")} |`;
-  });
-
-  let total = 0;
-  let done = 0;
-  let wip = 0;
-  let todo = 0;
-
-  for (const l of updated) {
-    if (!l.startsWith("| `")) continue;
-    const cols = l
-      .split("|")
-      .slice(1, -1)
-      .map((c) => c.trim());
-    if (!/^`[a-z0-9-]+`$/.test(cols[0] || "")) continue;
-    total += 1;
-    const st = cols[5];
-    if (st === "已完成") done += 1;
-    else if (st === "进行中") wip += 1;
-    else todo += 1;
-  }
-
-  const content = updated
-    .map((l) => {
-      if (l.startsWith("- **分类进度**：")) {
-        return `- **分类进度**：已完成 \`${done}\` / \`${total}\` ｜ 进行中 \`${wip}\` ｜ 待生产 \`${todo}\``;
-      }
-      if (touched && l.startsWith("- **最近更新**：")) {
-        return `- **最近更新**：${today}`;
-      }
-      return l;
-    })
-    .join("\n");
-
-  fs.writeFileSync(fp, content.endsWith("\n") ? content : `${content}\n`, "utf8");
-  rollups.push({ ...cat, total, done, wip, todo });
-}
-
-if (!args.reconcile && !matched) {
-  console.error(`[FAIL] Video "${args.id}" not found in docs/资产扩充/05-视频模板/`);
+const ledgerPath = path.resolve("docs", "资产扩充", "05-视频模板", "_总览.md");
+if (!fs.existsSync(ledgerPath)) {
+  console.error(`[FAIL] Missing ledger file ${ledgerPath}`);
   process.exit(1);
 }
 
-const g = rollups.reduce(
-  (a, c) => ({
-    total: a.total + c.total,
-    done: a.done + c.done,
-    wip: a.wip + c.wip,
-    todo: a.todo + c.todo
-  }),
-  { total: 0, done: 0, wip: 0, todo: 0 }
-);
+const today = new Date().toISOString().slice(0, 10);
+const lines = fs.readFileSync(ledgerPath, "utf8").split(/\r?\n/);
 
-const rows = rollups
-  .map(
-    (c) =>
-      `| ${c.title} | [${c.file}](./${c.file}) | ${c.done} | ${c.wip} | ${c.todo} | ${c.total} | ${c.flagship} |`
-  )
-  .join("\n");
+let section = "none";
+let matched = false;
+let primDone = 0;
+let primTotal = 0;
+let filmDone = 0;
+let filmTotal = 0;
 
-fs.writeFileSync(
-  path.join(trackDir, "_总览.md"),
-  `# 05 代码视频扩充总览
+const updatedRows = lines.map((line) => {
+  if (line.startsWith("## 一、")) {
+    section = "primitives";
+    return line;
+  }
+  if (line.startsWith("## 二、")) {
+    section = "films";
+    return line;
+  }
 
-- **当前总进度**：已完成 \`${g.done}\` / \`${g.total}\` ｜ 进行中 \`${g.wip}\` ｜ 待生产 \`${g.todo}\`
-- **最近更新**：${today}
-- **上级大盘**：[全站资产批量扩充总览](../README.md)
-- **模块设计**：[代码视频工坊](../../模块设计/代码视频工坊.md)
-- **配套执行 Skill**：[uifino-video-crafter](../../../.agents/skills/uifino-video-crafter/SKILL.md)
+  if (!line.startsWith("| `")) return line;
+  const cols = line
+    .split("|")
+    .slice(1, -1)
+    .map((c) => c.trim());
+  const idMatch = cols[0]?.match(/^`([a-z0-9-]+)`$/);
+  if (!idMatch) return line;
+  const id = idMatch[1];
 
-## 分品类进度索引（一品类一文档）
+  // Both tables have 7 columns: | 标识 | 分类/风格 | 名称 | 时长 | 核心说明 | 状态 | 更新日期 |
+  const stIdx = 5;
+  const dtIdx = 6;
 
-| 视频品类 | 追踪文档 | 已完成 | 进行中 | 待生产 | 合计 | 首期黄金样板 |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-${rows}
-`,
-  "utf8"
-);
+  if (args.reconcile) {
+    if (isVideoCrafted(id) && cols[stIdx] !== "已完成") {
+      cols[stIdx] = "已完成";
+      cols[dtIdx] = today;
+    }
+  } else if (id === args.id) {
+    matched = true;
+    if (args.status === "已完成" && !isVideoCrafted(id)) {
+      console.error(
+        `[FAIL] Cannot mark "${id}" as 已完成: composition.tsx / source.ts / project/DESIGN.md / 4 real covers missing!`
+      );
+      process.exit(1);
+    }
+    cols[stIdx] = args.status;
+    cols[dtIdx] = args.status === "已完成" || args.status === "进行中" ? today : "-";
+  }
 
+  if (section === "primitives") {
+    primTotal += 1;
+    if (cols[stIdx] === "已完成") primDone += 1;
+  } else if (section === "films") {
+    filmTotal += 1;
+    if (cols[stIdx] === "已完成") filmDone += 1;
+  }
+
+  return `| ${cols.join(" | ")} |`;
+});
+
+if (!args.reconcile && !matched) {
+  console.error(`[FAIL] Video asset "${args.id}" not found in ${ledgerPath}`);
+  process.exit(1);
+}
+
+const finalLines = updatedRows.map((line) => {
+  if (line.includes("**动作与运镜原语（Primitives）**：")) {
+    return `  - **动作与运镜原语（Primitives）**：已完成 \`${primDone}\` / \`${primTotal}\`${primDone === primTotal ? "（首批王牌原语已全部落盘）" : "（首批 8 大王牌原语精雕中）"}`;
+  }
+  if (line.includes("**电影级标杆分镜大片（Masterpiece Films）**：")) {
+    return `  - **电影级标杆分镜大片（Masterpiece Films）**：已完成 \`${filmDone}\` / \`${filmTotal}\`${filmDone === filmTotal ? "（首条镇馆大片已通过门禁验收）" : "（首条镇馆大片精雕中，待用户亲眼验收质感后再规划下一批）"}`;
+  }
+  if (line.startsWith("- **最近更新**：")) {
+    return `- **最近更新**：${today}`;
+  }
+  return line;
+});
+
+fs.writeFileSync(ledgerPath, `${finalLines.join("\n").replace(/\n+$/, "")}\n`, "utf8");
 console.log(
-  `[progress] Rolled up 05-视频模板: 已完成 ${g.done}/${g.total} | 进行中 ${g.wip} | 待生产 ${g.todo}`
+  `[progress] Updated 05-视频模板/_总览.md: Primitives ${primDone}/${primTotal} | Masterpiece Films ${filmDone}/${filmTotal}`
 );

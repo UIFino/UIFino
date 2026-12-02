@@ -20,38 +20,42 @@ export const flightySpec: CatalogBrandSpec = {
     "Travel"
   ],
   shortTagsZh: [
-    "纯净白昼与航电夜幕双段",
-    "Apple Design Award 风格",
-    "实时通知浮卡矩阵",
-    "机场等宽代码"
+    "白昼航电",
+    "深空雷达",
+    "悬浮通知",
+    "等宽码表"
   ],
   shortTagsEn: [
-    "Day-to-Night Cockpit Split",
-    "Apple Design Award Craft",
-    "Live Alert Cards",
-    "Aviation Telemetry"
+    "Day-Night Split",
+    "Cockpit Radar",
+    "Live Alerts",
+    "Mono Telemetry"
   ],
   goodForZh: [
-    "旗舰级 iOS / 移动端消费应用的官网展示页",
-    "实时追踪、交通出行与高信任工具型产品",
-    "需要用真实设备通知流讲清核心价值的落地页"
+    "出行工具",
+    "原生应用",
+    "实时追踪",
+    "消费硬件"
   ],
   goodForEn: [
-    "Flagship iOS & mobile utility product launches",
-    "Real-time tracking, travel, and telemetry tools",
-    "Hero showcases built around live notification streams"
+    "Travel Apps",
+    "iOS Showcases",
+    "Live Trackers",
+    "Mobile Utilities"
   ],
   notForZh: [
-    "纯文字长文博客或古典杂志型出版站点",
-    "极度低对比度的莫兰迪粉彩品牌"
+    "杂志长文",
+    "柔粉画廊",
+    "古风出版"
   ],
   notForEn: [
-    "Long-form literary journals or print-inspired editorial blogs",
-    "Low-contrast pastel lifestyle portfolios"
+    "Literary Blogs",
+    "Pastel Galleries",
+    "Classic Print"
   ],
   summaryZh: "Flighty 官网采用先白后黑的戏剧化双段叙事：首屏在纯白画布 (#FFFFFF) 上以 65px 极粗紧凑无衬线标题配居中手持 iPhone 与悬浮航班通知流，随后平滑切入 #05010D 深空雷达夜幕段，以高对比信号色 (#032AFF / #C91A1A / #FFCA28) 精准传达航电级实时性。",
   summaryEn: "Flighty stages a dramatic day-to-night narrative: a pure white (#FFFFFF) hero anchors a bold 65px tight-tracked headline and a hand-held iPhone ringed by live flight alerts, then transitions smoothly into a #05010D cockpit-dark showcase accented by signal cobalt (#032AFF) and status alerts.",
-  openFontAlt: "Inter / JetBrains Mono",
+  openFontAlt: "Inter + JetBrains Mono",
   fonts: {
     display: "Inter",
     body: "Inter",
@@ -103,12 +107,14 @@ export const flightySpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "Do not replace real iOS notification mockups with generic abstract icons or floating purple spheres.",
     "Avoid washing out the #05010D dark feature sections into muddy mid-gray backgrounds.",
-    "Never crowd the hero with multiple competing CTA buttons; keep one floating segmented dock and one header 'Get the app' link."
+    "Never crowd the hero with multiple competing CTA buttons; keep one floating segmented dock and one header 'Get the app' link.",
+    "Never use proportional fonts for IATA airport codes (SFO, JFK) or gate countdowns; maintain tabular monospace clarity."
   ],
   antiAiRulesZh: [
     "禁止用抽象 3D 球体或通用图标替代真实细腻的 iOS 通知卡片与真机画面。",
     "不要把 #05010D 深空展示段弱化成浑浊中灰，必须保持高对比度夜视质感。",
-    "避免在首屏堆砌多个同级按钮，仅保留悬浮分段交互胶囊与右上角轻量下载入口。"
+    "避免在首屏堆砌多个同级按钮，仅保留悬浮分段交互胶囊与右上角轻量下载入口。",
+    "严禁在机场三字码与延误倒计时上放弃等宽对齐排版。"
   ],
   scraped: flightyScrapedData
 };

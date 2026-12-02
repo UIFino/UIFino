@@ -51,6 +51,7 @@ function buildTree(paths: readonly string[]): TreeEntry {
 function resolveLang(filePath: string): SupportedCodeLang {
   if (filePath.endsWith(".css")) return "css";
   if (filePath.endsWith(".json")) return "json";
+  if (filePath.endsWith(".html")) return "vue";
   if (filePath.endsWith(".md") || filePath === "LICENSE") return "markdown";
   if (filePath.endsWith(".sh") || filePath.endsWith(".bash")) return "bash";
   return "tsx";
@@ -214,7 +215,11 @@ export function VideoSourceCodeView({
           headerRight={
             <div className="flex items-center gap-2">
               <Badge variant="accent" className="hidden font-mono text-[10px] sm:inline-flex">
-                {format === "native" ? "Native MIT" : "Remotion"}
+                {format === "hyperframes"
+                  ? "HyperFrames Apache-2.0"
+                  : format === "remotion"
+                    ? "Remotion"
+                    : "Native MIT"}
               </Badge>
               <Badge className="hidden font-mono text-[10px] md:inline-flex">
                 {activeSkinLabel}

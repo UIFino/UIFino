@@ -9,7 +9,7 @@ export const hashnodeSpec: CatalogBrandSpec = {
   kind: "website",
   defaultTheme: "light",
   coverImg: "/catalog/hashnode/cover.jpg",
-  logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.1 2.8a2.7 2.7 0 0 1 3.8 0l7.3 7.3a2.7 2.7 0 0 1 0 3.8l-7.3 7.3a2.7 2.7 0 0 1-3.8 0l-7.3-7.3a2.7 2.7 0 0 1 0-3.8l7.3-7.3Zm1.9 6.1a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z\" fill=\"#0F172A\"/></svg>",
+  logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.1 2.8a2.7 2.7 0 0 1 3.8 0l7.3 7.3a2.7 2.7 0 0 1 0 3.8l-7.3 7.3a2.7 2.7 0 0 1-3.8 0l-7.3-7.3a2.7 2.7 0 0 1 0-3.8l7.3-7.3Zm1.9 6.1a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z\" fill=\"currentColor\"/></svg>",
   platformLabel: "Developer Blogging & AI-Cited Publishing",
   category: "Content & Community",
   tags: [
@@ -20,38 +20,42 @@ export const hashnodeSpec: CatalogBrandSpec = {
     "Community"
   ],
   shortTagsZh: [
-    "冰蓝柔和渐变首屏卡",
-    "88px 紧密粗体大标",
-    "左侧纤细图标工具轨",
-    "嵌入式 Markdown 编辑器"
+    "冰蓝柔光屏",
+    "紧距双色标",
+    "左侧图标轨",
+    "实时编辑器"
   ],
   shortTagsEn: [
-    "Ice-Blue Soft Hero Frame",
-    "88px Tight Bold Headline",
+    "Ice-Blue Frame",
+    "Tight Bold Hero",
     "Slim Icon Rail",
-    "Embedded Editor UI"
+    "Live Editor UI"
   ],
   goodForZh: [
-    "开发者技术博客、文档发布与知识库平台",
-    "强调内容写作体验与 AI 搜索可引用性的 SaaS 产品",
-    "以真实编辑器与引用浮卡为核心视觉的出版工具"
+    "技术博客",
+    "文档平台",
+    "写作工具",
+    "开发社区"
   ],
   goodForEn: [
-    "Developer blogging, engineering docs, and technical publishing platforms",
-    "Writing tools emphasizing clean reading hierarchy & AI citation",
-    "Editor-first SaaS landing pages built around live document previews"
+    "Developer Blogs",
+    "Doc Platforms",
+    "Writing Tools",
+    "Tech Communities"
   ],
   notForZh: [
-    "重暗黑硬件工业风或高密度实时交易大盘",
-    "纯视觉画廊型极少文字作品站"
+    "重黑工业风",
+    "交易大盘",
+    "纯图画廊"
   ],
   notForEn: [
-    "Industrial dark hardware portals or high-frequency trading dashboards",
-    "Purely image-led wordless art portfolios"
+    "Dark Industrial",
+    "Trading Terminals",
+    "Wordless Galleries"
   ],
   summaryZh: "Hashnode 官网以左侧纤细图标工具栏配大圆角浅冰蓝柔光画布 (#E6EEFF -> #FFFFFF) 构成首屏舞台，88px 极紧字距 (-3.96px) 的深墨黑与冷灰双色大标居于核心，下方实景呈现 Rich/Markdown 编辑器与悬浮 AI 引用卡片，兼具技术理性与轻松可读性。",
   summaryEn: "Hashnode frames its landing hero inside a rounded soft ice-blue wash beside a slim vertical icon rail, anchoring an 88px ultra-tight (-3.96px) two-tone Inter headline above a live Rich/Markdown editor mockup flanked by floating Google, ChatGPT, and Perplexity citation cards.",
-  openFontAlt: "Inter / JetBrains Mono",
+  openFontAlt: "Inter + JetBrains Mono",
   fonts: {
     display: "Inter",
     body: "Inter",
@@ -86,7 +90,7 @@ export const hashnodeSpec: CatalogBrandSpec = {
     border: "#293548",
     ink: "#F8FAFC",
     muted: "#94A3B8",
-    accent: "#3B82F6",
+    accent: "#2563EB",
     accentFg: "#FFFFFF"
   },
   rules: [
@@ -104,12 +108,14 @@ export const hashnodeSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "Do not use saturated electric-purple neon glows—keep the hero wash whisper-soft sky/ice blue over pure white.",
     "Avoid fake abstract squiggles; show real readable developer prose ('SQLite in production') inside the hero preview.",
-    "Keep the floating formatting toolbar compact and monochrome (#18181B), never rainbow-colored."
+    "Keep the floating formatting toolbar compact and monochrome (#18181B), never rainbow-colored.",
+    "NEVER crowd the narrow 48px left icon rail with wide text labels or bright promo badges."
   ],
   antiAiRulesZh: [
     "禁止使用高饱和电光紫霓虹光晕，首屏背景保持轻盈透气的天空冰蓝过渡。",
     "不要用抽象几何线团占位，首屏预览应展示真实可读的开发者技术文章与引用片段。",
-    "编辑器悬浮工具栏保持紧凑炭黑单色，不堆叠多余彩色装饰图标。"
+    "编辑器悬浮工具栏保持紧凑炭黑单色，不堆叠多余彩色装饰图标。",
+    "严禁把左侧 48px 纤细图标导航轨加宽塞满文字标签。"
   ],
   scraped: hashnodeScrapedData
 };

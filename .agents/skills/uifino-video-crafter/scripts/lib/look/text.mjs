@@ -13,7 +13,8 @@ const ANNOT = [
   /(舞台|图层|镜头\s*\d|节拍|占位|调试|施工|示意)/,
 ];
 const NUMBERED = [
-  /^\s*0?\d{1,2}\s*[—–\-·.:|/]\s*\S+/,
+  // "01. Feature", "1 — Intro"; a digit right after the separator is a value such as 0.8 or 2.5x
+  /^\s*0?\d{1,2}\s*[—–\-·.:|/]\s*(?!\d)\S+/,
   /^\s*0\d\s*$/,
   /^\s*\d{1,2}\s*\/\s*\d{1,2}\s*$/,
   /^\s*(step|phase|chapter|part|feature|scene|第)\s*0?\d+/i,

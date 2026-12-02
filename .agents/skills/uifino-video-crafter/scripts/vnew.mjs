@@ -6,13 +6,14 @@ import { join } from 'node:path';
 import { LAYERS, layerDir, parseArgs, isMain, writeJson, SCRIPTS_DIR, REPO_ROOT } from './lib/paths.mjs';
 import * as T from './lib/templates.mjs';
 
-export function scaffold(layer, slug) {
+/** `duration` (seconds) comes from the plan row when vbrief scaffolds; the layer default otherwise. */
+export function scaffold(layer, slug, { duration } = {}) {
   if (!LAYERS.includes(layer)) throw new Error(`layer must be one of ${LAYERS.join(', ')}`);
   if (!/^(film|shot|motion)-[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error('slug must be kebab-case');
   if (!slug.startsWith(`${layer}-`)) throw new Error(`slug must start with "${layer}-"`);
   const dir = join(layerDir(layer), slug);
   if (existsSync(dir)) throw new Error(`${dir} already exists`);
-  const canvas = { width: 1920, height: 1080, fps: 30, duration: T.DEFAULTS[layer].duration };
+  const canvas = { width: 1920, height: 1080, fps: 30, duration: duration > 0 ? duration : T.DEFAULTS[layer].duration };
   const p = join(dir, 'project');
   for (const d of [p, join(p, 'compositions'), join(p, 'assets', 'vendor'), join(p, 'assets', 'fonts')]) mkdirSync(d, { recursive: true });
   writeJson(join(dir, 'entry.json'), T.entryJson({ layer, slug, ...canvas }));
@@ -23,7 +24,7 @@ export function scaffold(layer, slug) {
   writeFileSync(join(p, 'index.html'), T.indexHtml(canvas));
   writeFileSync(join(p, 'compositions', 'intro.html'), T.introHtml(canvas));
   writeFileSync(join(p, 'hyperframes.json'), T.hyperframesJson);
-  // pinned gsap@3.14.2 build, copied from the mac toolchain (same file the renders use)
+  // pinned gsap@3.14.2 build, the same file every render uses
   copyFileSync(join(SCRIPTS_DIR, 'lib', 'gsap.min.js'), join(p, 'assets', 'vendor', 'gsap.min.js'));
   writeFileSync(join(p, 'assets', 'fonts', '.gitkeep'), '');
   return dir;

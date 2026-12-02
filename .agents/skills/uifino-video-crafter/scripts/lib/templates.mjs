@@ -85,9 +85,13 @@ export const specMd = (slug, layer) => `# SPEC：${slug}
 | --- | --- | --- | --- | --- | --- |
 | main | 0 - | | | | |
 ${layer === 'film' ? '\n## 节奏\n- BPM：\n- 剪辑点落在第几拍：\n' : ''}
+## 参数接线
+> entry.json 里每个 param 一行：变量名、默认值、范围、声明在哪个场景根上、改它画面哪里变。没做成变量的，写明改哪个文件的哪个常量。
+
 ## 禁用项
 
 ## 已知取舍
+> 门禁的警告不修就写在这里，一条一句理由（例如入场动效的 first_frame_empty）。
 `;
 
 export const promptMd = (slug) => `# PROMPT：${slug}

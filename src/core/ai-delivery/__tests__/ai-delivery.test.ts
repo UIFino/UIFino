@@ -44,7 +44,7 @@ describe("core/ai-delivery component registry", () => {
     ).toBeNull();
 
     expect(
-      buildShadcnRegistryItem("tpl-obsidian-saas-kit.json", {
+      buildShadcnRegistryItem("tpl-kestrel-agent-marketing.json", {
         expectedKind: "component",
         expectedCategory: "pricing"
       })

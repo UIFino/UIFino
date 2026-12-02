@@ -437,7 +437,10 @@ export function TemplateLiveSandbox({
         data-tpl-skin-scope={scopeId}
         data-tpl-mode={mode}
         className="@container min-h-[420px] w-full transition-colors duration-200"
-        style={{ backgroundColor: c.canvas, color: c.ink }}
+        style={{
+          backgroundColor: `var(--tpl-canvas, ${c.canvas})`,
+          color: `var(--tpl-ink, ${c.ink})`
+        }}
       >
         {scopedSkinCss ? <style dangerouslySetInnerHTML={{ __html: scopedSkinCss }} /> : null}
         <CustomSandbox

@@ -83,7 +83,10 @@ function parseTemplateMeta(slug) {
     ? [...compatMatch[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1])
     : [];
   const primarySkin = skinIdMatch ? skinIdMatch[1] : "linear";
-  const altSkin = compatibleSkinIds.find((id) => id !== primarySkin) ?? "clean-saas";
+  const preferredAlt = compatibleSkinIds.find(
+    (id) => id !== primarySkin && (id === "linear" || id === "stripe" || id === "claude")
+  );
+  const altSkin = preferredAlt ?? compatibleSkinIds.find((id) => id !== primarySkin) ?? "clean-saas";
 
   // Extract routePages paths
   const routePagesBlock = src.match(/routePages\s*:\s*\[([\s\S]*?)\]\s*,?\s*\n\s*includedBlocks/);
@@ -175,6 +178,10 @@ const child = spawn(
   [
     "--headless=new",
     "--disable-gpu",
+    "--disable-extensions",
+    "--disable-component-extensions-with-background-pages",
+    "--disable-default-apps",
+    "--disable-sync",
     "--no-first-run",
     "--no-default-browser-check",
     `--remote-debugging-port=${debugPort}`,
@@ -442,6 +449,67 @@ try {
       console.log(
         `[REVIEW] ${outPath} (overflow=${health.overflowPx}px, brokenImgs=${health.brokenImgs.length}${shot.checkEnOnly ? `, enCjk=${health.cjkCount}` : ""})`
       );
+    }
+
+    // 3. v3.0 Full-Page Band-by-Band Pixel Parity Captures (pure 1440x900 canvas from top to footer)
+    const bandUrls = [
+      { prefix: "11-band-en", url: `${baseUrl}/en/template-preview/${args.slug}?mode=${meta.defaultMode}`, fullFile: "12-fullpage-en.png", checkEnOnly: true },
+      { prefix: "11-band-zh", url: `${baseUrl}/zh/template-preview/${args.slug}?mode=${meta.defaultMode}`, fullFile: "12-fullpage-zh.png", checkEnOnly: false }
+    ];
+    for (const bandSet of bandUrls) {
+      activeLabel = bandSet.prefix;
+      const health = await navigateAndReady(bandSet.url, { width: 1440, height: 900, hideScrollbars: false });
+      const metrics = await cdp.send("Runtime.evaluate", {
+        expression: `(() => ({
+          scrollHeight: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight),
+          viewportHeight: window.innerHeight
+        }))()`,
+        returnByValue: true
+      });
+      const totalH = metrics?.result?.value?.scrollHeight || 900;
+      const step = 800;
+      const maxBands = 14;
+      let bandIdx = 1;
+      for (let y = 0; y < totalH && bandIdx <= maxBands; y += step) {
+        const clampedY = Math.min(y, Math.max(0, totalH - 900));
+        await cdp.send("Runtime.evaluate", {
+          expression: `window.scrollTo(0, ${clampedY}); true;`,
+          returnByValue: true
+        });
+        await sleep(500);
+        const { data } = await cdp.send("Page.captureScreenshot", { format: "png" });
+        const fileName = `${bandSet.prefix}-${String(bandIdx).padStart(2, "0")}.png`;
+        const outPath = path.join(reviewDir, fileName);
+        fs.writeFileSync(outPath, Buffer.from(data, "base64"));
+        console.log(`[BAND] ${outPath} (y=${clampedY}/${totalH})`);
+        bandIdx += 1;
+        if (clampedY >= totalH - 900) break;
+      }
+
+      // Full-page overview after every whileInView animation has settled
+      await cdp.send("Runtime.evaluate", { expression: "window.scrollTo(0, 0); true;", returnByValue: true });
+      await sleep(300);
+      if (totalH <= 14000) {
+        const { data: fullData } = await cdp.send("Page.captureScreenshot", {
+          format: "png",
+          captureBeyondViewport: true
+        });
+        const fullOut = path.join(reviewDir, bandSet.fullFile);
+        fs.writeFileSync(fullOut, Buffer.from(fullData, "base64"));
+        console.log(`[FULLPAGE] ${fullOut} (height=${totalH}px)`);
+      }
+
+      if (health.brokenImgs.length > 0) {
+        auditFindings.push(`[${bandSet.prefix}] Broken images: ${health.brokenImgs.join(", ")}`);
+      }
+      if (health.overflowPx > 2) {
+        auditFindings.push(`[${bandSet.prefix}] Horizontal overflow: +${health.overflowPx}px`);
+      }
+      if (bandSet.checkEnOnly && health.cjkCount > 0) {
+        auditFindings.push(
+          `[${bandSet.prefix}] English full-page leaked ${health.cjkCount} CJK sequence(s): ${health.cjkSample.join(", ")}`
+        );
+      }
     }
 
     const reportPath = path.join(reviewDir, "audit-report.json");

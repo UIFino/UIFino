@@ -72,9 +72,15 @@ if (kind === "starter") {
     react: "^19.0.0",
     "react-dom": "^19.0.0"
   };
+  const PINNED_VERSIONS = {
+    "lucide-react": "^0.511.0",
+    motion: "^14.14.0",
+    clsx: "^2.1.1",
+    "tailwind-merge": "^3.3.0"
+  };
   for (const dep of extraDeps) {
     if (!(dep in depMap)) {
-      depMap[dep] = dep === "lucide-react" ? "^0.475.0" : "latest";
+      depMap[dep] = PINNED_VERSIONS[dep] ?? "latest";
     }
   }
   const sortedDeps = Object.fromEntries(

@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 
-export type PasskeySignInStatus = "ready" | "verifying" | "empty" | "error" | "sent";
+export type PasskeySignInStatus = "ready" | "verifying" | "no-passkey" | "error" | "sent";
 
 export interface PasskeySignInLabels {
   readonly passkey: string;
@@ -32,6 +32,7 @@ export interface PasskeySignInLabels {
 
 export interface PasskeySignInProps {
   readonly icon: LucideIcon;
+  readonly brand: string;
   readonly title: string;
   readonly description: string;
   readonly labels: PasskeySignInLabels;
@@ -47,6 +48,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function PasskeySignIn({
   icon: Icon,
+  brand,
   title,
   description,
   labels,
@@ -62,7 +64,7 @@ export function PasskeySignIn({
   const [invalid, setInvalid] = useState(false);
 
   const verifying = status === "verifying";
-  const hasPasskey = status !== "empty";
+  const hasPasskey = status !== "no-passkey";
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -101,20 +103,21 @@ export function PasskeySignIn({
   return (
     <Card className={cn("@container w-full max-w-sm", className)}>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-xl">
-          <Icon className="size-5 shrink-0" aria-hidden="true" />
-          <span className="truncate">{title}</span>
-        </CardTitle>
+        <div className="flex items-center gap-2 text-sm font-medium">
+          <Icon className="size-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">{brand}</span>
+        </div>
+        <CardTitle className="truncate text-xl">{title}</CardTitle>
         <CardDescription className="text-pretty">{hasPasskey ? description : labels.emptyDescription}</CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup className="gap-5">
           {status === "error" && (
-            <div role="alert" className="flex gap-3 text-sm text-destructive">
-              <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <div role="alert" className="flex gap-3 text-sm">
+              <CircleAlert className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
               <div className="flex min-w-0 flex-col gap-1">
-                <p className="font-medium">{labels.errorTitle}</p>
-                <p className="text-pretty text-destructive/90">{labels.errorDescription}</p>
+                <p className="font-medium text-destructive">{labels.errorTitle}</p>
+                <p className="text-pretty text-muted-foreground">{labels.errorDescription}</p>
               </div>
             </div>
           )}
@@ -123,7 +126,6 @@ export function PasskeySignIn({
             <Button
               size="lg"
               className="w-full"
-              variant={status === "error" ? "outline" : "default"}
               disabled={verifying}
               aria-busy={verifying}
               onClick={onPasskey}
@@ -148,7 +150,6 @@ export function PasskeySignIn({
                 autoComplete="username webauthn"
                 placeholder={labels.emailPlaceholder}
                 value={email}
-                disabled={verifying}
                 aria-invalid={invalid}
                 onChange={(event) => {
                   setEmail(event.target.value);

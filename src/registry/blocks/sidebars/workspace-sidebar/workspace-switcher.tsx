@@ -29,7 +29,7 @@ export function WorkspaceSwitcher({ workspaces, labels }: WorkspaceSwitcherProps
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <SidebarMenuButton size="lg" tooltip={active.name} className="data-[state=open]:bg-sidebar-accent">
+            <SidebarMenuButton size="lg" tooltip={active.name} className="data-[state=open]:bg-sidebar-accent group-data-[collapsible=icon]:p-0!">
               <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary font-heading text-base text-primary-foreground">
                 {active.name.charAt(0)}
               </span>

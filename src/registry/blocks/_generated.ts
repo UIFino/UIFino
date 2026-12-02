@@ -27,7 +27,8 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
       "default": () => import("./ai-chat/agent-thread/examples/default"),
       "empty": () => import("./ai-chat/agent-thread/examples/empty"),
       "error": () => import("./ai-chat/agent-thread/examples/error"),
-      "loading": () => import("./ai-chat/agent-thread/examples/loading")
+      "loading": () => import("./ai-chat/agent-thread/examples/loading"),
+      "working": () => import("./ai-chat/agent-thread/examples/working")
     }
   },
   {
@@ -36,7 +37,8 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
       "default": () => import("./auth/passkey-sign-in/examples/default"),
       "empty": () => import("./auth/passkey-sign-in/examples/empty"),
       "error": () => import("./auth/passkey-sign-in/examples/error"),
-      "loading": () => import("./auth/passkey-sign-in/examples/loading")
+      "loading": () => import("./auth/passkey-sign-in/examples/loading"),
+      "sent": () => import("./auth/passkey-sign-in/examples/sent")
     }
   },
   {
@@ -58,7 +60,8 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
     meta: rollingNumberMeta,
     examples: {
       "default": () => import("./counters/rolling-number/examples/default"),
-      "regions": () => import("./counters/rolling-number/examples/regions")
+      "regions": () => import("./counters/rolling-number/examples/regions"),
+      "stat": () => import("./counters/rolling-number/examples/stat")
     }
   },
   {
@@ -87,6 +90,8 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
     meta: siteFooterMeta,
     examples: {
       "default": () => import("./footers/site-footer/examples/default"),
+      "failed": () => import("./footers/site-footer/examples/failed"),
+      "invalid": () => import("./footers/site-footer/examples/invalid"),
       "subscribed": () => import("./footers/site-footer/examples/subscribed")
     }
   },
@@ -108,7 +113,8 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
   {
     meta: heroProductPanelMeta,
     examples: {
-      "default": () => import("./hero/hero-product-panel/examples/default")
+      "default": () => import("./hero/hero-product-panel/examples/default"),
+      "building": () => import("./hero/hero-product-panel/examples/building")
     }
   },
   {
@@ -127,7 +133,8 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
   {
     meta: pricingTiersMeta,
     examples: {
-      "default": () => import("./pricing/pricing-tiers/examples/default")
+      "default": () => import("./pricing/pricing-tiers/examples/default"),
+      "monthly": () => import("./pricing/pricing-tiers/examples/monthly")
     }
   },
   {
@@ -141,7 +148,8 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
     meta: workspaceSidebarMeta,
     examples: {
       "default": () => import("./sidebars/workspace-sidebar/examples/default"),
-      "collapsed": () => import("./sidebars/workspace-sidebar/examples/collapsed")
+      "collapsed": () => import("./sidebars/workspace-sidebar/examples/collapsed"),
+      "mobile-drawer": () => import("./sidebars/workspace-sidebar/examples/mobile-drawer")
     }
   },
   {
@@ -159,7 +167,8 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
       "default": () => import("./tables/service-directory/examples/default"),
       "empty": () => import("./tables/service-directory/examples/empty"),
       "error": () => import("./tables/service-directory/examples/error"),
-      "loading": () => import("./tables/service-directory/examples/loading")
+      "loading": () => import("./tables/service-directory/examples/loading"),
+      "selected": () => import("./tables/service-directory/examples/selected")
     }
   }
 ];

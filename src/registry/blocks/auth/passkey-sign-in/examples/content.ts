@@ -3,6 +3,7 @@ import type { PasskeySignInLabels } from "../passkey-sign-in";
 
 interface SignInContent {
   readonly icon: typeof Waves;
+  readonly brand: string;
   readonly title: string;
   readonly description: string;
   readonly email: string;
@@ -12,8 +13,9 @@ interface SignInContent {
 export const content: Record<"en" | "zh", SignInContent> = {
   en: {
     icon: Waves,
-    title: "Sign in to Tidewell",
-    description: "Use the passkey saved on this device, or get a link by email.",
+    brand: "Tidewell",
+    title: "Sign in",
+    description: "Use your device's passkey, or we'll email you a link.",
     email: "mara@brightlane.io",
     labels: {
       passkey: "Sign in with passkey",
@@ -36,8 +38,9 @@ export const content: Record<"en" | "zh", SignInContent> = {
   },
   zh: {
     icon: Waves,
-    title: "登录潮井",
-    description: "使用这台设备上保存的通行密钥，或通过邮件获取登录链接。",
+    brand: "潮井",
+    title: "登录",
+    description: "使用这台设备的通行密钥，或让我们把登录链接发到你的邮箱。",
     email: "mara@brightlane.io",
     labels: {
       passkey: "使用通行密钥登录",

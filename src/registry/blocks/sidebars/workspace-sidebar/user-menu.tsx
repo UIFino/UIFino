@@ -26,15 +26,15 @@ export function UserMenu({ user, labels }: UserMenuProps) {
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <SidebarMenuButton size="lg" tooltip={user.name} className="data-[state=open]:bg-sidebar-accent">
-              <Avatar size="sm" className="size-8">
-                <AvatarFallback className="border bg-background text-xs text-foreground">{user.initials}</AvatarFallback>
+            <SidebarMenuButton size="lg" tooltip={user.name} className="data-[state=open]:bg-sidebar-accent group-data-[collapsible=icon]:p-0!">
+              <Avatar>
+                <AvatarFallback className="bg-muted text-xs text-foreground ring-1 ring-sidebar-border ring-inset">{user.initials}</AvatarFallback>
               </Avatar>
-              <span className="grid min-w-0 flex-1 leading-tight">
+              <span className="grid min-w-0 flex-1 leading-tight group-data-[collapsible=icon]:hidden">
                 <span className="truncate font-medium">{user.name}</span>
                 <span className="truncate text-xs text-sidebar-foreground/70">{user.email}</span>
               </span>
-              <ChevronsUpDown className="ml-auto text-sidebar-foreground/60" />
+              <ChevronsUpDown className="ml-auto text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="min-w-56" side={isMobile ? "top" : "right"} align="end" sideOffset={8}>

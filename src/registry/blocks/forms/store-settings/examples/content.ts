@@ -67,6 +67,7 @@ export const content: Record<"en" | "zh", Content> = {
       { value: "7", label: "Made to order, about a week", description: "Fired and glazed after the order comes in." }
     ],
     labels: {
+      title: "Settings",
       storeTitle: "Store details",
       storeDescription: "Shown on receipts and in emails to your customers.",
       name: "Store name",
@@ -92,8 +93,8 @@ export const content: Record<"en" | "zh", Content> = {
       discard: "Discard",
       save: "Save changes",
       saving: "Saving",
-      saveFailedTitle: "Your changes were not saved",
-      saveFailedDescription: "Fix the highlighted fields and try again."
+      saveFailedTitle: (count) => `Not saved, ${count} ${count === 1 ? "field needs" : "fields need"} fixing.`,
+      saveFailedDescription: "Check the highlighted fields."
     }
   },
   zh: {
@@ -149,6 +150,7 @@ export const content: Record<"en" | "zh", Content> = {
       { value: "7", label: "接单定制，约一周", description: "下单后再上釉烧制。" }
     ],
     labels: {
+      title: "设置",
       storeTitle: "店铺资料",
       storeDescription: "会显示在订单凭证和发给顾客的邮件里。",
       name: "店铺名称",
@@ -174,8 +176,8 @@ export const content: Record<"en" | "zh", Content> = {
       discard: "放弃改动",
       save: "保存",
       saving: "保存中",
-      saveFailedTitle: "改动没有保存成功",
-      saveFailedDescription: "请先修改标红的项目，再重新保存。"
+      saveFailedTitle: (count) => `没有保存，${count} 项需要修改。`,
+      saveFailedDescription: "请检查标红的项目。"
     }
   }
 };

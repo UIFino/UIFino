@@ -15,6 +15,7 @@ import {
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 
 export interface CommandPaletteItem {
@@ -33,7 +34,8 @@ export interface CommandPaletteGroup {
 
 export interface CommandPaletteLabels {
   readonly placeholder: string;
-  readonly empty: string;
+  readonly empty: (query: string) => string;
+  readonly emptyAction: string;
   readonly open: string;
   readonly actions: string;
   readonly error: string;
@@ -44,10 +46,12 @@ export interface CommandPaletteProps {
   readonly groups: readonly CommandPaletteGroup[];
   readonly labels: CommandPaletteLabels;
   readonly context: string;
+  readonly modKey?: string;
   readonly status?: "ready" | "loading" | "error";
   readonly defaultQuery?: string;
   readonly onSelect?: (id: string) => void;
   readonly onRetry?: () => void;
+  readonly onEmptyAction?: (query: string) => void;
   readonly className?: string;
 }
 
@@ -57,10 +61,12 @@ export function CommandPalette({
   groups,
   labels,
   context,
+  modKey = "⌘",
   status = "ready",
   defaultQuery = "",
   onSelect,
   onRetry,
+  onEmptyAction,
   className
 }: CommandPaletteProps) {
   const [query, setQuery] = useState(defaultQuery);
@@ -70,20 +76,25 @@ export function CommandPalette({
       loop
       className={cn("@container h-auto w-full max-w-xl rounded-xl border shadow-lg", className)}
     >
-      <CommandInput
-        placeholder={labels.placeholder}
-        value={query}
-        onValueChange={setQuery}
-        disabled={status !== "ready"}
-        className="h-12"
-      />
-      <CommandList className="max-h-80">
+      <div className="relative">
+        <CommandInput
+          placeholder={labels.placeholder}
+          value={query}
+          onValueChange={setQuery}
+          disabled={status !== "ready"}
+          className="h-12"
+        />
+        {status === "loading" && (
+          <Spinner className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground" />
+        )}
+      </div>
+      <CommandList className="max-h-96">
         {status === "loading" ? (
           <div aria-busy="true" className="flex flex-col gap-1 p-2">
             {LOADING_ROW_WIDTHS.map((width, index) => (
               <div key={index} className="flex items-center gap-2 px-2 py-2">
-                <Skeleton className="size-4 rounded-sm" />
-                <Skeleton className={cn("h-3.5", width)} />
+                <Skeleton className="size-4 rounded-sm bg-muted-foreground/15" />
+                <Skeleton className={cn("h-3.5 bg-muted-foreground/15", width)} />
               </div>
             ))}
           </div>
@@ -97,8 +108,11 @@ export function CommandPalette({
           </div>
         ) : (
           <>
-            <CommandEmpty className="px-6 py-10 text-center text-sm text-muted-foreground">
-              {labels.empty}
+            <CommandEmpty className="flex flex-col items-center gap-3 px-6 py-10 text-center text-sm text-muted-foreground">
+              <p className="max-w-xs break-words">{labels.empty(query)}</p>
+              <Button variant="outline" size="sm" onClick={() => onEmptyAction?.(query)}>
+                {labels.emptyAction}
+              </Button>
             </CommandEmpty>
             {groups.map((group, index) => (
               <Fragment key={group.heading}>
@@ -107,8 +121,8 @@ export function CommandPalette({
                   {group.items.map((item) => (
                     <CommandItem
                       key={item.id}
-                      value={item.label}
-                      keywords={item.keywords ? [...item.keywords] : undefined}
+                      value={item.id}
+                      keywords={[item.label, ...(item.keywords ?? [])]}
                       onSelect={() => onSelect?.(item.id)}
                       className="gap-3 py-2"
                     >
@@ -145,7 +159,7 @@ export function CommandPalette({
           <span className="flex items-center gap-1.5">
             {labels.actions}
             <KbdGroup>
-              <Kbd>⌘</Kbd>
+              <Kbd>{modKey}</Kbd>
               <Kbd>K</Kbd>
             </KbdGroup>
           </span>

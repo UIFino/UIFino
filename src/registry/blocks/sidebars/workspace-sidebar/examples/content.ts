@@ -93,8 +93,8 @@ export const content: Record<"en" | "zh", Copy> = {
       profile: "Profile",
       settings: "Settings",
       signOut: "Sign out",
-      expand: "Expand",
-      collapse: "Collapse"
+      untitled: "Untitled",
+      noResults: "No pages found"
     }
   },
   zh: {
@@ -121,7 +121,7 @@ export const content: Record<"en" | "zh", Copy> = {
               { id: "harbor-packaging", title: "包装刀版图" }
             ]
           },
-          { id: "alder-finch", title: "桤木与雀 包装设计" },
+          { id: "alder-finch", title: "柏木与雀 包装设计" },
           { id: "linden-dental", title: "椴树牙科官网" }
         ]
       },
@@ -179,8 +179,8 @@ export const content: Record<"en" | "zh", Copy> = {
       profile: "个人资料",
       settings: "设置",
       signOut: "退出登录",
-      expand: "展开",
-      collapse: "收起"
+      untitled: "无标题",
+      noResults: "没有找到页面"
     }
   }
 };

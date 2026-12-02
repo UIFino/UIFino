@@ -1,3 +1,5 @@
+"use client";
+
 import { HeroProductPanel } from "../hero-product-panel";
 import { content } from "./content";
 

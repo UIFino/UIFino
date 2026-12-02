@@ -1,9 +1,9 @@
 "use client";
 
 import { TestimonialWall } from "../testimonial-wall";
-import { content } from "./content";
+import { storyContent } from "./content";
 
 export default function Example({ lang = "en" }: { lang?: "en" | "zh" }) {
-  const { featuredTitle, featured } = content[lang];
-  return <TestimonialWall title={featuredTitle} featured={featured} />;
+  const { title, featured } = storyContent[lang];
+  return <TestimonialWall title={title} featured={featured} />;
 }

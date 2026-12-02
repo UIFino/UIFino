@@ -14,11 +14,17 @@ type RollingNumberProps = {
   duration?: number;
   stagger?: number;
   className?: string;
+  announce?: boolean;
 };
 
 type Cell = { kind: "digit"; key: string; digit: number; order: number } | { kind: "text"; key: string; text: string };
 
-function buildCells(parts: Intl.NumberFormatPart[]): Cell[] {
+function readDigit(char: string, localDigits: readonly string[]) {
+  const index = localDigits.indexOf(char);
+  return index === -1 ? Number(char) || 0 : index;
+}
+
+function buildCells(parts: Intl.NumberFormatPart[], localDigits: readonly string[]): Cell[] {
   const decimalAt = parts.findIndex((part) => part.type === "decimal");
   const integerEnd = decimalAt === -1 ? parts.length : decimalAt;
   const cells: Cell[] = [];
@@ -28,11 +34,11 @@ function buildCells(parts: Intl.NumberFormatPart[]): Cell[] {
     if (part.type === "integer") {
       for (const char of part.value) {
         integerDigitsLeft -= 1;
-        cells.push({ kind: "digit", key: `i${integerDigitsLeft}`, digit: Number(char), order: integerDigitsLeft });
+        cells.push({ kind: "digit", key: `i${integerDigitsLeft}`, digit: readDigit(char, localDigits), order: integerDigitsLeft });
       }
     } else if (part.type === "fraction") {
       for (const char of part.value) {
-        cells.push({ kind: "digit", key: `f${fractionIndex}`, digit: Number(char), order: fractionIndex });
+        cells.push({ kind: "digit", key: `f${fractionIndex}`, digit: readDigit(char, localDigits), order: fractionIndex });
         fractionIndex += 1;
       }
     } else {
@@ -42,15 +48,37 @@ function buildCells(parts: Intl.NumberFormatPart[]): Cell[] {
   return cells;
 }
 
-function RollingNumber({ value, locale = "en-US", format, duration = 0.6, stagger = 0.04, className }: RollingNumberProps) {
+function RollingNumber({
+  value,
+  locale = "en-US",
+  format,
+  duration = 0.6,
+  stagger = 0.04,
+  className,
+  announce = true
+}: RollingNumberProps) {
   const reduceMotion = useReducedMotion();
-  const formatter = useMemo(() => new Intl.NumberFormat(locale, format), [locale, format]);
+  const formatKey = JSON.stringify(format ?? null);
+  const formatter = useMemo(
+    () => new Intl.NumberFormat(locale, (JSON.parse(formatKey) as Intl.NumberFormatOptions | null) ?? undefined),
+    [locale, formatKey]
+  );
+  const localDigits = useMemo(() => {
+    const digitFormatter = new Intl.NumberFormat(locale, {
+      numberingSystem: formatter.resolvedOptions().numberingSystem,
+      useGrouping: false
+    });
+    return DIGITS.map((digit) => digitFormatter.format(digit));
+  }, [locale, formatter]);
   const label = formatter.format(value);
-  const cells = useMemo(() => buildCells(formatter.formatToParts(value)), [formatter, value]);
+  const cells = useMemo(
+    () => buildCells(formatter.formatToParts(value), localDigits),
+    [formatter, localDigits, value]
+  );
 
   return (
     <span className={cn("inline-flex items-baseline tabular-nums leading-none", className)}>
-      <span className="sr-only" aria-live="polite" aria-atomic="true">
+      <span className="sr-only" aria-live={announce ? "polite" : "off"} aria-atomic="true">
         {label}
       </span>
       <span aria-hidden="true" className="inline-flex items-baseline">
@@ -73,7 +101,7 @@ function RollingNumber({ value, locale = "en-US", format, duration = 0.6, stagge
               >
                 {DIGITS.map((digit) => (
                   <span key={digit} className="block h-[1em] text-center leading-none">
-                    {digit}
+                    {localDigits[digit]}
                   </span>
                 ))}
               </motion.span>

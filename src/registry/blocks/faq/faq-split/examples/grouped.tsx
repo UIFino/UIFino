@@ -14,6 +14,7 @@ export default function Example({ lang = "en" }: { lang?: "en" | "zh" }) {
       title={title}
       description={description}
       contact={contact}
+      defaultOpen="wires"
       groups={[
         { id: "safety", label: groupLabels.safety, entries: pick(["insurance", "approval", "closure"]) },
         { id: "payments", label: groupLabels.payments, entries: pick(["wires", "international", "ach"]) },

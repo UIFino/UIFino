@@ -79,9 +79,51 @@ function legibleOn(background: string, preferred: string, alternatives: readonly
   return [preferred, ...alternatives].reduce((best, fg) => (ratio(fg) > ratio(best) ? fg : best));
 }
 
+/**
+ * Dark skins tend to put elevated fills and control borders a shade off the card, so selected
+ * rows, skeletons, unchecked radios and switch tracks disappear. Those colours are lifted toward
+ * the ink until they clear these ratios against the card and the page: fills only in dark mode,
+ * control borders in both (some light skins draw an off switch the same grey as the page). Muted
+ * text is lifted the same way until it reads on the elevated fill (tabs, badges and key caps put
+ * it there).
+ */
+const MIN_DARK_FILL_CONTRAST = 1.25;
+const MIN_CONTROL_CONTRAST: Record<ThemeMode, number> = { light: 1.45, dark: 1.6 };
+const LIFT_STEPS = 20;
+
+function hexChannels(hex: string): readonly [number, number, number] | undefined {
+  const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m?.[1]) return undefined;
+  const digits = m[1].length === 3 ? [...m[1]].map((c) => c + c).join("") : m[1];
+  return [0, 2, 4].map((offset) => parseInt(digits.slice(offset, offset + 2), 16)) as unknown as readonly [number, number, number];
+}
+
+function mixHex(from: string, to: string, amount: number): string {
+  const a = hexChannels(from);
+  const b = hexChannels(to);
+  if (!a || !b) return from;
+  return `#${a.map((v, i) => Math.round(v + ((b[i] ?? v) - v) * amount).toString(16).padStart(2, "0")).join("")}`;
+}
+
+function liftAgainst(color: string, background: string, toward: string, minRatio: number): string {
+  for (let step = 0; step <= LIFT_STEPS; step += 1) {
+    const candidate = mixHex(color, toward, step / LIFT_STEPS);
+    if ((contrastRatio(background, candidate) ?? minRatio) >= minRatio) return candidate;
+  }
+  return color;
+}
+
 /** Popovers sit on surface so hover rows and key caps (accent / muted = elevated) stay visible on them. */
 function paletteToShadcn(p: ThemePalette, mode: ThemeMode): ShadcnVarMap {
   const onAccent = legibleOn(p.accent, p.accentFg, [p.ink, p.canvas, "#FFFFFF", "#000000"]);
+  const elevated = mode === "dark" ? liftAgainst(p.elevated, p.surface, p.ink, MIN_DARK_FILL_CONTRAST) : p.elevated;
+  const control = liftAgainst(
+    liftAgainst(p.border, p.surface, p.ink, MIN_CONTROL_CONTRAST[mode]),
+    p.canvas,
+    p.ink,
+    MIN_CONTROL_CONTRAST[mode]
+  );
+  const mutedText = liftAgainst(p.muted, elevated, p.ink, MIN_TEXT_CONTRAST);
   return {
     background: p.canvas,
     foreground: p.ink,
@@ -91,15 +133,15 @@ function paletteToShadcn(p: ThemePalette, mode: ThemeMode): ShadcnVarMap {
     "popover-foreground": p.ink,
     primary: p.accent,
     "primary-foreground": onAccent,
-    secondary: p.elevated,
+    secondary: elevated,
     "secondary-foreground": p.ink,
-    muted: p.elevated,
-    "muted-foreground": p.muted,
-    accent: p.elevated,
+    muted: elevated,
+    "muted-foreground": mutedText,
+    accent: elevated,
     "accent-foreground": p.ink,
     destructive: DESTRUCTIVE[mode],
     border: p.border,
-    input: p.border,
+    input: control,
     ring: p.accent,
     "chart-1": p.accent,
     "chart-2": CHART_HUES[mode][0],
@@ -110,7 +152,7 @@ function paletteToShadcn(p: ThemePalette, mode: ThemeMode): ShadcnVarMap {
     "sidebar-foreground": p.ink,
     "sidebar-primary": p.accent,
     "sidebar-primary-foreground": onAccent,
-    "sidebar-accent": p.elevated,
+    "sidebar-accent": elevated,
     "sidebar-accent-foreground": p.ink,
     "sidebar-border": p.border,
     "sidebar-ring": p.accent

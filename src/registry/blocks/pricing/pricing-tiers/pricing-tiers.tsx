@@ -14,9 +14,11 @@ export interface PricingTier {
   readonly id: string;
   readonly name: string;
   readonly monthlyPrice: number | null;
+  readonly annualMonthlyPrice?: number;
   readonly customPrice?: string;
   readonly volume: string;
-  readonly overage?: string;
+  readonly volumeNote?: string;
+  readonly hint?: string;
   readonly features: readonly string[];
   readonly cta: string;
   readonly highlighted?: boolean;
@@ -29,15 +31,12 @@ export interface PricingTiersProps {
   readonly tiers: readonly PricingTier[];
   readonly monthlyLabel: string;
   readonly annualLabel: string;
-  readonly annualDiscount: number;
+  readonly discountBadge: string;
+  readonly defaultBilling?: PricingBilling;
   readonly perMonth: string;
   readonly billedAnnually: string;
   readonly billedMonthly: string;
   readonly onSelect?: (tierId: string, billing: PricingBilling) => void;
-}
-
-export function annualMonthlyPrice(monthlyPrice: number, discount: number): number {
-  return Math.round(monthlyPrice * (1 - discount) * 100) / 100;
 }
 
 function formatPrice(value: number): string {
@@ -50,13 +49,14 @@ export function PricingTiers({
   tiers,
   monthlyLabel,
   annualLabel,
-  annualDiscount,
+  discountBadge,
+  defaultBilling = "annual",
   perMonth,
   billedAnnually,
   billedMonthly,
   onSelect
 }: PricingTiersProps) {
-  const [billing, setBilling] = useState<PricingBilling>("annual");
+  const [billing, setBilling] = useState<PricingBilling>(defaultBilling);
 
   return (
     <section className="@container bg-background text-foreground">
@@ -74,7 +74,7 @@ export function PricingTiers({
             <TabsTrigger value="annual" className="px-4">
               {annualLabel}
               <Badge variant="secondary" className="bg-chart-2/15 text-foreground">
-                -{Math.round(annualDiscount * 100)}%
+                {discountBadge}
               </Badge>
             </TabsTrigger>
           </TabsList>
@@ -83,13 +83,13 @@ export function PricingTiers({
         <div className="grid w-full gap-4 @3xl:grid-cols-2 @6xl:grid-cols-4">
           {tiers.map((tier) => {
             const monthly = tier.monthlyPrice;
-            const shown =
-              monthly === null ? null : billing === "annual" ? annualMonthlyPrice(monthly, annualDiscount) : monthly;
+            const annual = tier.annualMonthlyPrice ?? monthly;
+            const shown = monthly === null ? null : billing === "annual" ? annual : monthly;
             const hint =
-              monthly === null || monthly === 0
-                ? null
+              annual === null || monthly === 0
+                ? tier.hint
                 : billing === "annual"
-                  ? billedAnnually.replace("{total}", formatPrice(Math.round(annualMonthlyPrice(monthly, annualDiscount) * 12 * 100) / 100))
+                  ? billedAnnually.replace("{total}", formatPrice(annual * 12))
                   : billedMonthly;
 
             return (
@@ -129,14 +129,14 @@ export function PricingTiers({
 
                 <div className="flex flex-col gap-1">
                   <p className="text-sm font-medium">{tier.volume}</p>
-                  {tier.overage ? <p className="text-muted-foreground text-sm">{tier.overage}</p> : null}
+                  {tier.volumeNote ? <p className="text-muted-foreground text-pretty text-sm">{tier.volumeNote}</p> : null}
                 </div>
 
                 <ul className="flex flex-col gap-3 text-sm">
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2.5">
                       <Check className="text-chart-2 mt-0.5 size-4 shrink-0" />
-                      <span className="text-muted-foreground min-w-0 break-words">{feature}</span>
+                      <span className="text-muted-foreground min-w-0 text-pretty break-words">{feature}</span>
                     </li>
                   ))}
                 </ul>

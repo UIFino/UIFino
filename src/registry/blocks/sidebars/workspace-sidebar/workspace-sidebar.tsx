@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState, type CSSProperties } from "react";
 import { Plus, Search, Star } from "lucide-react";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -21,12 +21,16 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarRail,
-  SidebarTrigger
+  SidebarTrigger,
+  useSidebar
 } from "@/components/ui/sidebar";
-import { PageTree } from "./page-tree";
+import { ACTIVE_ROW, PageGlyph, PageTree } from "./page-tree";
+import { SearchDialog } from "./search-dialog";
 import type { DocumentBody, PageNode, Workspace, WorkspaceSidebarLabels, WorkspaceUser } from "./types";
 import { UserMenu } from "./user-menu";
 import { WorkspaceSwitcher } from "./workspace-switcher";
+
+const SIDEBAR_STYLE = { "--sidebar-width": "calc(var(--spacing) * 68)" } as CSSProperties;
 
 export type { DocumentBody, PageIcon, PageNode, Workspace, WorkspaceSidebarLabels, WorkspaceUser } from "./types";
 
@@ -39,6 +43,16 @@ export interface WorkspaceSidebarProps {
   readonly labels: WorkspaceSidebarLabels;
   readonly activeId: string;
   readonly defaultOpen?: boolean;
+  readonly defaultOpenMobile?: boolean;
+  readonly onCreatePage?: (page: PageNode) => void;
+}
+
+function OpenMobileOnMount({ enabled }: { readonly enabled: boolean }) {
+  const { setOpenMobile } = useSidebar();
+  useEffect(() => {
+    if (enabled) setOpenMobile(true);
+  }, [enabled, setOpenMobile]);
+  return null;
 }
 
 function findTrail(pages: readonly PageNode[], id: string): readonly PageNode[] {
@@ -56,15 +70,27 @@ function findPage(pages: readonly PageNode[], id: string): PageNode | undefined 
 
 export function WorkspaceSidebar({
   workspaces,
-  pages,
+  pages: initialPages,
   favoriteIds,
   user,
   document,
   labels,
   activeId: initialActiveId,
-  defaultOpen = true
+  defaultOpen = true,
+  defaultOpenMobile = false,
+  onCreatePage
 }: WorkspaceSidebarProps) {
+  const [pages, setPages] = useState(initialPages);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [activeId, setActiveId] = useState(initialActiveId);
+
+  function createPage() {
+    const page: PageNode = { id: `untitled-${pages.length}`, title: labels.untitled };
+    setPages((prev) => [...prev, page]);
+    setActiveId(page.id);
+    onCreatePage?.(page);
+  }
+
   const trail = findTrail(pages, activeId);
   const current = trail.at(-1);
   const favorites = favoriteIds.flatMap((id) => {
@@ -76,13 +102,15 @@ export function WorkspaceSidebar({
   );
 
   return (
-    <SidebarProvider defaultOpen={defaultOpen} className="@container">
+    <SidebarProvider defaultOpen={defaultOpen} className="@container" style={SIDEBAR_STYLE}>
+      <OpenMobileOnMount enabled={defaultOpenMobile} />
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} pages={pages} labels={labels} onSelect={setActiveId} />
       <Sidebar collapsible="icon">
         <SidebarHeader>
           <WorkspaceSwitcher workspaces={workspaces} labels={labels} />
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip={labels.search} className="text-sidebar-foreground/70">
+              <SidebarMenuButton tooltip={labels.search} className="text-sidebar-foreground/70" onClick={() => setSearchOpen(true)}>
                 <Search />
                 <span className="flex-1">{labels.search}</span>
                 <Kbd className="bg-background text-foreground">⌘K</Kbd>
@@ -92,16 +120,19 @@ export function WorkspaceSidebar({
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-            <SidebarGroupLabel>{labels.favorites}</SidebarGroupLabel>
+            <SidebarGroupLabel className="gap-1.5">
+              <Star className="size-3" />
+              {labels.favorites}
+            </SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {favorites.map((page) => (
                   <SidebarMenuItem key={page.id}>
                     <SidebarMenuButton
                       asChild
-                      size="sm"
                       tooltip={page.title}
                       isActive={page.id === activeId}
+                      className={ACTIVE_ROW}
                     >
                       <a
                         href="#"
@@ -110,8 +141,8 @@ export function WorkspaceSidebar({
                           setActiveId(page.id);
                         }}
                       >
-                        <Star />
-                        <span>{page.title}</span>
+                        <PageGlyph icon={page.icon} />
+                        <span title={page.title}>{page.title}</span>
                       </a>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -121,7 +152,7 @@ export function WorkspaceSidebar({
           </SidebarGroup>
           <SidebarGroup>
             <SidebarGroupLabel>{labels.pages}</SidebarGroupLabel>
-            <SidebarGroupAction title={labels.newPage}>
+            <SidebarGroupAction title={labels.newPage} onClick={createPage}>
               <Plus />
               <span className="sr-only">{labels.newPage}</span>
             </SidebarGroupAction>

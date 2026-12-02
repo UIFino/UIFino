@@ -45,14 +45,18 @@ function viewUrl(base, name, params) {
 
 /** Fonts and palettes come from the skin or the user's project; a block can only use tokens (lint enforces it). */
 const IGNORED_RULES = new Set(["overused-font", "cream-palette", "ai-color-palette"]);
-const IMPECCABLE_DIR = process.env.IMPECCABLE_DIR ?? path.join(process.env.HOME ?? "", "remote-work/uifino-tools");
+const IMPECCABLE_DIR = process.env.IMPECCABLE_DIR ?? path.join(ROOT, ".tmp/tools");
+const IMPECCABLE_CLI = path.join(IMPECCABLE_DIR, "node_modules/impeccable/cli/bin/cli.js");
 
-/** impeccable's detector (59 anti-pattern rules) against a live URL; [] means clean. */
+/**
+ * impeccable's detector (59 anti-pattern rules) against a live URL; [] means clean. Runs the
+ * installed CLI with node directly, since spawning npx without a shell fails on Windows.
+ * Install once: npm install --prefix .tmp/tools impeccable
+ */
 function runImpeccable(url, viewport) {
-  const local = fs.existsSync(path.join(IMPECCABLE_DIR, "node_modules/impeccable"));
-  const args = local ? ["impeccable", "detect", "--json", "--viewport", viewport, url] : ["-y", "impeccable@latest", "detect", "--json", "--viewport", viewport, url];
+  if (!fs.existsSync(IMPECCABLE_CLI)) return [{ error: `impeccable not installed: npm install --prefix ${path.relative(ROOT, IMPECCABLE_DIR)} impeccable` }];
   try {
-    const out = execFileSync("npx", args, { cwd: local ? IMPECCABLE_DIR : ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 180_000 });
+    const out = execFileSync(process.execPath, [IMPECCABLE_CLI, "detect", "--json", "--viewport", viewport, url], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 180_000 });
     return JSON.parse(out);
   } catch (error) {
     try {

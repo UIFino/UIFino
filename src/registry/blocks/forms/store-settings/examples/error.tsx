@@ -12,7 +12,7 @@ export default function Example({ lang = "en" }: { lang?: "en" | "zh" }) {
         currencies={c.currencies}
         processingOptions={c.processingOptions}
         labels={c.labels}
-        draft={c.draft}
+        defaultDraft={c.draft}
         status="error"
       />
     </div>

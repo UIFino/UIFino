@@ -1,0 +1,43 @@
+{
+  "id": "motion-text-question-stack",
+  "publishedAt": "2026-12-02T17:16:26.511Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 137152,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 47695,
+    "at": 4
+  },
+  "beats": [
+    {
+      "id": "first",
+      "file": "beats/first.jpg",
+      "bytes": 26612,
+      "at": 0.7
+    },
+    {
+      "id": "second",
+      "file": "beats/second.jpg",
+      "bytes": 34059,
+      "at": 1.8
+    },
+    {
+      "id": "third",
+      "file": "beats/third.jpg",
+      "bytes": 47626,
+      "at": 2.425
+    },
+    {
+      "id": "rest",
+      "file": "beats/rest.jpg",
+      "bytes": 47698,
+      "at": 3.825
+    }
+  ]
+}

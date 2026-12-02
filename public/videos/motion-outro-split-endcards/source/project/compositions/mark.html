@@ -1,0 +1,50 @@
+<!-- 来源：HyperFrames logo-brand-close（只取「字标居中、落定后一动不动」的技法），Apache-2.0，已修改 -->
+<template id="mark-template">
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("assets/fonts/schibsted-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg, #0E0E10);
+      font-family: "Schibsted Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #mark-text {
+      text-align: center;
+      white-space: nowrap;
+      font-size: 120px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 150px;
+      color: var(--ink, #F4F4F2);
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"brand","type":"string","label":"Brand wordmark","default":"UIFino"},
+      {"id":"bg","type":"color","label":"Background","default":"#0E0E10"},
+      {"id":"ink","type":"color","label":"Text color","default":"#F4F4F2"}
+    ]' data-composition-id="mark" data-width="1920" data-height="1080">
+    <div data-endcard>
+      <p id="mark-text" data-var-text="brand">UIFino</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.set("#mark-text", { opacity: 1 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["mark"] = tl;
+    })();
+  </script>
+</template>

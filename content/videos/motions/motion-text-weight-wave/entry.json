@@ -1,0 +1,348 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-weight-wave",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "字重波",
+    "en": "Weight Wave"
+  },
+  "summary": {
+    "zh": "一句标题从最细开始，一道约 3 个字宽的加粗波从左扫到右，波过之后字落回常规粗细，最后只留强调词最粗；只动字重，不动大小和位置，适合片头主张和章节句。",
+    "en": "A line starts at its thinnest; a bold wave about three characters wide sweeps left to right, each character settles at regular weight, and only the accent word ends heaviest. Weight only, no size or position change; for an opening claim or a chapter line."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "片头或章节里的一句主张",
+      "想让一句话读出重点，又不想用颜色或放大",
+      "中英文单行文案都能用（中文 7 到 12 字，英文 3 到 5 词）"
+    ],
+    "en": [
+      "A single claim at the start of a film or chapter",
+      "Pointing at the key word without color or scale",
+      "Single-line copy in Chinese or English (7 to 12 characters, or 3 to 5 words)"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "长句或多行标题",
+      "没有可变字体的场景（需要字重轴连续可调）"
+    ],
+    "en": [
+      "Long or multi-line headlines",
+      "Setups without a variable font (the weight axis must be continuous)"
+    ]
+  },
+  "tags": [
+    "title",
+    "text-reveal",
+    "variable-font",
+    "font-weight",
+    "kinetic-type",
+    "headline",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "thin",
+      "start": 0,
+      "duration": 0.3,
+      "purpose": {
+        "zh": "起点",
+        "en": "Starting state"
+      },
+      "visual": {
+        "zh": "整句最细（wght 200），强调词是强调色",
+        "en": "The whole line at wght 200; the accent word in the accent color"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "每个细节，都有分量",
+        "en": "Every detail carries weight"
+      }
+    },
+    {
+      "id": "wave",
+      "start": 0.3,
+      "duration": 1.2,
+      "purpose": {
+        "zh": "字重波扫过全句",
+        "en": "Weight wave sweeps the line"
+      },
+      "visual": {
+        "zh": "波宽约 3 个字，每字先 0.13 秒涨到 800，再 0.2 秒落回 400，sine.inOut，字与字错开 0.109 秒；字格固定宽，位置不动",
+        "en": "About three characters wide; each rises to 800 in 0.13 s and falls to 400 in 0.2 s, sine.inOut, 0.109 s apart; fixed-width cells keep positions still"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "accent",
+      "start": 1.8,
+      "duration": 0.6,
+      "purpose": {
+        "zh": "只留强调词最粗",
+        "en": "Only the accent word stays heaviest"
+      },
+      "visual": {
+        "zh": "「分量」一起从 400 涨到 800，0.6 秒，power3.out，其余字不动",
+        "en": "The accent word rises from 400 to 800 in 0.6 s, power3.out; everything else stays"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "hold",
+      "start": 2.4,
+      "duration": 1.6,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "完全静止，不呼吸、不漂移",
+        "en": "Fully still: no breathing or drift"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "headline",
+      "label": {
+        "zh": "文案",
+        "en": "Headline"
+      },
+      "default": "每个细节，都有分量",
+      "role": "content"
+    },
+    {
+      "id": "accentWord",
+      "label": {
+        "zh": "强调词",
+        "en": "Accent word"
+      },
+      "default": "分量",
+      "role": "content"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "强调色",
+        "en": "Accent color"
+      },
+      "default": "#D4412A",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#F6F5F2",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "字色",
+        "en": "Text color"
+      },
+      "default": "#121212",
+      "role": "look"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "字号上限",
+        "en": "Max font size"
+      },
+      "default": 160,
+      "min": 64,
+      "max": 200,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "weightFrom",
+      "label": {
+        "zh": "起始字重",
+        "en": "Start weight"
+      },
+      "default": 200,
+      "min": 100,
+      "max": 400,
+      "role": "motion"
+    },
+    {
+      "id": "weightPeak",
+      "label": {
+        "zh": "波峰字重",
+        "en": "Wave peak weight"
+      },
+      "default": 800,
+      "min": 500,
+      "max": 900,
+      "role": "motion"
+    },
+    {
+      "id": "weightRest",
+      "label": {
+        "zh": "常规字重",
+        "en": "Resting weight"
+      },
+      "default": 400,
+      "min": 300,
+      "max": 600,
+      "role": "motion"
+    },
+    {
+      "id": "weightAccent",
+      "label": {
+        "zh": "强调词最终字重",
+        "en": "Accent final weight"
+      },
+      "default": 800,
+      "min": 600,
+      "max": 900,
+      "role": "motion"
+    },
+    {
+      "id": "startAt",
+      "label": {
+        "zh": "波开始秒数",
+        "en": "Wave start"
+      },
+      "default": 0.3,
+      "min": 0,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "sweepDuration",
+      "label": {
+        "zh": "波扫过全句的时长",
+        "en": "Sweep duration"
+      },
+      "default": 1.2,
+      "min": 0.6,
+      "max": 2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "waveWidth",
+      "label": {
+        "zh": "波宽（字数）",
+        "en": "Wave width (characters)"
+      },
+      "default": 3,
+      "min": 1.5,
+      "max": 5,
+      "role": "motion"
+    },
+    {
+      "id": "waveEase",
+      "label": {
+        "zh": "波缓动",
+        "en": "Wave ease"
+      },
+      "default": "sine.inOut",
+      "role": "motion"
+    },
+    {
+      "id": "accentStart",
+      "label": {
+        "zh": "强调开始秒数",
+        "en": "Accent start"
+      },
+      "default": 1.8,
+      "min": 1.5,
+      "max": 3,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "accentDuration",
+      "label": {
+        "zh": "强调时长",
+        "en": "Accent duration"
+      },
+      "default": 0.6,
+      "min": 0.3,
+      "max": 1,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "accentEase",
+      "label": {
+        "zh": "强调缓动",
+        "en": "Accent ease"
+      },
+      "default": "power3.out",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "headline",
+    "accentWord",
+    "accentColor",
+    "bg",
+    "ink",
+    "fontSize",
+    "weightFrom",
+    "weightPeak",
+    "weightRest",
+    "weightAccent",
+    "startAt",
+    "sweepDuration",
+    "waveWidth",
+    "waveEase",
+    "accentStart",
+    "accentDuration",
+    "accentEase"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "variable-axis-type",
+      "title": "Variable Axis Type",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "caption-weight-shift",
+      "title": "Weight Shift",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Hanken Grotesk",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 3,
+  "license": "Apache-2.0"
+}

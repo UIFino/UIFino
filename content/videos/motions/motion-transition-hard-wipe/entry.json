@@ -1,0 +1,246 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-transition-hard-wipe",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "硬边擦除",
+    "en": "Hard-Edge Wipe"
+  },
+  "summary": {
+    "zh": "一条强调色竖边从右往左扫过画面，边走过的地方露出下一幕，两幕各自静止；适合两句话之间干脆地换场。",
+    "en": "A hard accent-colored edge sweeps right to left and reveals the next scene behind it, while both scenes stay still; for a clean change between two lines."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "前后两句话是对比关系（旧做法与新做法）",
+      "需要一个干脆、不花哨的换场",
+      "两幕版式相同，只换文案和底色",
+      "默认 4.5 秒：第一句停 1.5 秒、擦除 0.6 秒、第二句停 2.4 秒；想读得更久就把时长和 wipeStart 一起往后加"
+    ],
+    "en": [
+      "Two lines that contrast (old way versus new way)",
+      "A clean, unfussy scene change",
+      "Two scenes with the same layout, only copy and ground color change",
+      "Defaults to 4.5 s: first line holds 1.5 s, wipe 0.6 s, second line holds 2.4 s; for slower reading raise the duration and wipeStart together"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要斜向、弧形或带光效的擦除",
+      "两幕要在换场时各自移动",
+      "整片只有这一个换场、没有后续内容"
+    ],
+    "en": [
+      "Diagonal, curved or glowing wipes",
+      "Scenes that must move during the change",
+      "A film whose only content is this one change"
+    ]
+  },
+  "tags": [
+    "transition",
+    "wipe",
+    "hard-edge",
+    "accent",
+    "minimal",
+    "contrast"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "hold-a",
+      "start": 0,
+      "duration": 1.5,
+      "purpose": {
+        "zh": "让观众读到第一句",
+        "en": "Let the viewer read the first line"
+      },
+      "visual": {
+        "zh": "浅底深字，完全静止，边在画外右侧",
+        "en": "Dark text on a light ground, fully still, the edge waits off-canvas right"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "手动拼每一帧",
+        "en": "Stitch every frame by hand"
+      }
+    },
+    {
+      "id": "wipe",
+      "start": 1.5,
+      "duration": 0.6,
+      "purpose": {
+        "zh": "干脆地换到第二句",
+        "en": "Switch to the second line cleanly"
+      },
+      "visual": {
+        "zh": "12px 强调色硬边从 x=1920 扫到 x=-12，power3.inOut，边右侧露出深底浅字，两幕不动",
+        "en": "A 12 px accent edge sweeps from x=1920 to x=-12 with power3.inOut, dark ground revealed to its right, both scenes still"
+      },
+      "camera": "static",
+      "transition": "hard-wipe"
+    },
+    {
+      "id": "hold-b",
+      "start": 2.1,
+      "duration": 2.4,
+      "purpose": {
+        "zh": "让观众读到第二句",
+        "en": "Let the viewer read the second line"
+      },
+      "visual": {
+        "zh": "深底浅字整屏，完全静止",
+        "en": "Light text on a dark ground, full frame, fully still"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "照着好参考做",
+        "en": "Build from a good reference"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "edgeWidth",
+      "label": {
+        "zh": "边宽",
+        "en": "Edge width"
+      },
+      "default": 12,
+      "min": 4,
+      "max": 48,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "wipeStart",
+      "label": {
+        "zh": "扫过开始时间",
+        "en": "Wipe start"
+      },
+      "default": 1.5,
+      "min": 0,
+      "max": 2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "wipeDuration",
+      "label": {
+        "zh": "扫过时长",
+        "en": "Wipe duration"
+      },
+      "default": 0.6,
+      "min": 0.3,
+      "max": 1.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "wipeEase",
+      "label": {
+        "zh": "扫过缓动",
+        "en": "Wipe ease"
+      },
+      "default": "power3.inOut",
+      "role": "motion"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "第一幕底色（第二幕字色）",
+        "en": "First scene ground (second scene text)"
+      },
+      "default": "#E8E6E1",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "第一幕字色（第二幕底色）",
+        "en": "First scene text (second scene ground)"
+      },
+      "default": "#1C1C1A",
+      "role": "look"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "边的颜色",
+        "en": "Edge color"
+      },
+      "default": "#2F5BFF",
+      "role": "look"
+    },
+    {
+      "id": "copyA",
+      "label": {
+        "zh": "第一句",
+        "en": "First line"
+      },
+      "default": "手动拼每一帧",
+      "role": "content"
+    },
+    {
+      "id": "copyB",
+      "label": {
+        "zh": "第二句",
+        "en": "Second line"
+      },
+      "default": "照着好参考做",
+      "role": "content"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "copyA",
+    "copyB",
+    "bg",
+    "ink",
+    "accentColor",
+    "edgeWidth",
+    "wipeStart",
+    "wipeDuration",
+    "wipeEase"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "directional-wipe",
+      "title": "Directional Wipe",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "before-after-wipe",
+      "title": "Before After Wipe",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Hanken Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 4,
+  "license": "Apache-2.0"
+}

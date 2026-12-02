@@ -1,0 +1,280 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-transition-waveform-to-text",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "声波变文字",
+    "en": "Waveform to Text"
+  },
+  "summary": {
+    "zh": "一条声波线收拢成三条横线，三行文字从横线的位置和宽度里逐行显出；适合把录音、语音、会议接到文字纪要的转场。",
+    "en": "A waveform collapses into three flat lines, and three text lines open out of those exact lines one after another; a bridge from audio or meetings to written notes."
+  },
+  "purposes": [
+    "feature",
+    "launch",
+    "tutorial"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "语音、录音、会议转文字的功能介绍",
+      "需要用「形状连续」把两种内容接起来的转场",
+      "三行以内的要点清单入场"
+    ],
+    "en": [
+      "Features that turn voice, recordings or meetings into text",
+      "A transition that joins two kinds of content through one continuous shape",
+      "Entrance of a list of three short points"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "超过三行或每行很长的文字",
+      "需要逐字打出的字幕",
+      "声波本身是主角、需要彩色均衡器的音乐片"
+    ],
+    "en": [
+      "More than three lines or very long lines",
+      "Captions that must be typed letter by letter",
+      "Music pieces where a colourful equalizer is the subject"
+    ]
+  },
+  "tags": [
+    "transition",
+    "waveform",
+    "svg",
+    "shape-continuity",
+    "text-reveal",
+    "clip-path",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "wave",
+      "start": 0,
+      "duration": 1.2,
+      "purpose": {
+        "zh": "让观众看到声音",
+        "en": "Show the sound"
+      },
+      "visual": {
+        "zh": "一条 4px 声波线横贯画面，固定种子，振幅平滑起伏",
+        "en": "A single 4px waveform across the frame, seeded, with smoothly changing amplitude"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "collapse",
+      "start": 1.2,
+      "duration": 0.8,
+      "purpose": {
+        "zh": "声波变成文字行的位置",
+        "en": "The wave becomes the position of text lines"
+      },
+      "visual": {
+        "zh": "振幅拉平，一条线分成三条，收到三行文字的位置和宽度，power2.inOut 0.8 秒",
+        "en": "Amplitude flattens, one line splits into three and shrinks to the position and width of three text rows, power2.inOut 0.8 s"
+      },
+      "camera": "static",
+      "transition": "shape morph"
+    },
+    {
+      "id": "reveal",
+      "start": 2,
+      "duration": 0.9,
+      "purpose": {
+        "zh": "线变成字",
+        "en": "Lines become words"
+      },
+      "visual": {
+        "zh": "三行文字依次从横线的位置展开，间隔 0.15 秒，每行 0.6 秒 power3.out，整行显出",
+        "en": "Three text rows open out of their lines 0.15 s apart, 0.6 s power3.out each, whole line at once"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "确认发布日期 / 补齐落地页文案 / 周三前出片",
+        "en": "Confirm the launch date / Finish the landing copy / Ship the film by Wednesday"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 2.9,
+      "duration": 1.6,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "三行文字完全静止",
+        "en": "Three text rows stay completely still"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "collapseStart",
+      "label": {
+        "zh": "收拢开始",
+        "en": "Collapse start"
+      },
+      "default": 1.2,
+      "min": 0.8,
+      "max": 2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "collapseDuration",
+      "label": {
+        "zh": "收拢时长",
+        "en": "Collapse duration"
+      },
+      "default": 0.8,
+      "min": 0.5,
+      "max": 1.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "collapseEase",
+      "label": {
+        "zh": "收拢缓动",
+        "en": "Collapse ease"
+      },
+      "default": "power2.inOut",
+      "role": "motion"
+    },
+    {
+      "id": "rowStagger",
+      "label": {
+        "zh": "行间隔",
+        "en": "Delay between rows"
+      },
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "revealDuration",
+      "label": {
+        "zh": "每行展开时长",
+        "en": "Row reveal duration"
+      },
+      "default": 0.6,
+      "min": 0.3,
+      "max": 0.9,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "revealEase",
+      "label": {
+        "zh": "展开缓动",
+        "en": "Row reveal ease"
+      },
+      "default": "power3.out",
+      "role": "motion"
+    },
+    {
+      "id": "waveAmp",
+      "label": {
+        "zh": "声波峰值振幅",
+        "en": "Wave peak amplitude"
+      },
+      "default": 240,
+      "min": 80,
+      "max": 320,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "strokeWidth",
+      "label": {
+        "zh": "线宽",
+        "en": "Line width"
+      },
+      "default": 4,
+      "min": 2,
+      "max": 8,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "字号",
+        "en": "Text size"
+      },
+      "default": 80,
+      "min": 48,
+      "max": 96,
+      "unit": "px",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "line1",
+    "line2",
+    "line3",
+    "accentColor",
+    "bg",
+    "ink",
+    "rule",
+    "fontSize",
+    "strokeWidth",
+    "waveAmp",
+    "collapseStart",
+    "collapseDuration",
+    "collapseEase",
+    "rowStagger",
+    "revealDuration",
+    "revealEase"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "svg-line-draw-loader",
+      "title": "SVG Line Draw Loader",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "morph-swap",
+      "title": "Morph Swap",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "inspiration",
+      "title": "Notion AI Meeting Notes: waveform into transcript"
+    }
+  ],
+  "poster": 2.2,
+  "license": "Apache-2.0"
+}

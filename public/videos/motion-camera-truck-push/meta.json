@@ -1,0 +1,31 @@
+{
+  "id": "motion-camera-truck-push",
+  "publishedAt": "2026-12-02T17:19:20.875Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 353839,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 65925,
+    "at": 3.6
+  },
+  "beats": [
+    {
+      "id": "move",
+      "file": "beats/move.jpg",
+      "bytes": 75149,
+      "at": 1.6
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 65920,
+      "at": 3.85
+    }
+  ]
+}

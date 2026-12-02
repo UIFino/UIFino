@@ -1,0 +1,370 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-list-scroll-settle",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "快滚停在目标行",
+    "en": "List Scroll Settle"
+  },
+  "summary": {
+    "zh": "一列词先加速、再长尾减速向上滚动，不回弹地停在画面中线的目标词上，停稳后目标词变亮、其余压暗；适合「从一堆选项里选中一个」的转折。",
+    "en": "A column of words accelerates then decelerates on a long tail, lands on the target word at the vertical center without bounce, then the target lights up while the rest dim; for picking one option out of many."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "从一组类型、功能或选项里选出一个的转折",
+      "需要干净、克制、像发布片的文字动效",
+      "中英文词表都能用，6 个词左右循环"
+    ],
+    "en": [
+      "A turn where one option is picked from a set of types or features",
+      "A clean, restrained, launch-film style text move",
+      "Works for Chinese and English word lists of about 6 words in a loop"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要同时展示很多信息的画面",
+      "词表很长、每个词都要读清的场景"
+    ],
+    "en": [
+      "Scenes that must show a lot of information at once",
+      "Long lists where every word has to be read"
+    ]
+  },
+  "tags": [
+    "list",
+    "scroll",
+    "slot",
+    "ticker",
+    "text",
+    "motion-blur",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "hold",
+      "start": 0,
+      "duration": 0.2,
+      "purpose": {
+        "zh": "给出起点",
+        "en": "Show the start"
+      },
+      "visual": {
+        "zh": "列静止，中线是「功能更新」",
+        "en": "Column still, center word is Feature update"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "speed-up",
+      "start": 0.2,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "加速",
+        "en": "Speed up"
+      },
+      "visual": {
+        "zh": "整列向上 960px（8 行），power2.in，末速 4800px/秒，竖直模糊 0 → 10px",
+        "en": "Column moves up 960 px (8 rows), power2.in, end speed 4800 px/s, vertical blur 0 to 10 px"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "settle",
+      "start": 0.6,
+      "duration": 1.2,
+      "purpose": {
+        "zh": "长尾减速并停住",
+        "en": "Long-tail deceleration to a stop"
+      },
+      "visual": {
+        "zh": "再向上 840px（7 行），expo.out，停在中线「发布片」，不回弹",
+        "en": "Another 840 px (7 rows), expo.out, stops on Launch film at the center, no bounce"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "发布片",
+        "en": "Launch film"
+      }
+    },
+    {
+      "id": "lit",
+      "start": 1.8,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "停稳后点亮目标",
+        "en": "Light the target after it stops"
+      },
+      "visual": {
+        "zh": "停 0.2 秒，目标词 55% → 100% 并染强调色，其余 55% → 22%，0.3 秒",
+        "en": "Wait 0.2 s, target 55% to 100% and accent color, others 55% to 22%, 0.3 s"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "rest",
+      "start": 2.3,
+      "duration": 1.7,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "完全静止",
+        "en": "Fully still"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "words",
+      "label": {
+        "zh": "词表（| 分隔）",
+        "en": "Words (separated by |)"
+      },
+      "default": "教程|品牌片|功能更新|口播|广告|发布片",
+      "role": "content"
+    },
+    {
+      "id": "target",
+      "label": {
+        "zh": "停在哪个词",
+        "en": "Landing word"
+      },
+      "default": "发布片",
+      "role": "content"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "目标词强调色",
+        "en": "Accent of the landed word"
+      },
+      "default": "#F2B544",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#0E0E10",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "字色",
+        "en": "Text color"
+      },
+      "default": "#F4F4F2",
+      "role": "look"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "default": 80,
+      "min": 48,
+      "max": 96,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "startDelay",
+      "label": {
+        "zh": "开滚时间",
+        "en": "Scroll start"
+      },
+      "default": 0.2,
+      "min": 0,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "accelRows",
+      "label": {
+        "zh": "加速段行数",
+        "en": "Rows while accelerating"
+      },
+      "default": 8,
+      "min": 4,
+      "max": 12,
+      "role": "motion"
+    },
+    {
+      "id": "accelDuration",
+      "label": {
+        "zh": "加速时长",
+        "en": "Acceleration duration"
+      },
+      "default": 0.4,
+      "min": 0.3,
+      "max": 0.6,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "accelEase",
+      "label": {
+        "zh": "加速缓动",
+        "en": "Acceleration ease"
+      },
+      "default": "power2.in",
+      "role": "motion"
+    },
+    {
+      "id": "settleRows",
+      "label": {
+        "zh": "减速段行数",
+        "en": "Rows while settling"
+      },
+      "default": 7,
+      "min": 4,
+      "max": 12,
+      "role": "motion"
+    },
+    {
+      "id": "settleDuration",
+      "label": {
+        "zh": "减速时长",
+        "en": "Settle duration"
+      },
+      "default": 1.2,
+      "min": 0.9,
+      "max": 1.6,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "settleEase",
+      "label": {
+        "zh": "减速缓动",
+        "en": "Settle ease"
+      },
+      "default": "expo.out",
+      "role": "motion"
+    },
+    {
+      "id": "litDelay",
+      "label": {
+        "zh": "停稳后到点亮的间隔",
+        "en": "Wait before lighting"
+      },
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "litDuration",
+      "label": {
+        "zh": "点亮时长",
+        "en": "Light-up duration"
+      },
+      "default": 0.3,
+      "min": 0.15,
+      "max": 0.5,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "blurPeak",
+      "label": {
+        "zh": "最快时的竖直模糊",
+        "en": "Vertical blur at top speed"
+      },
+      "default": 10,
+      "min": 0,
+      "max": 30,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "dimOpacity",
+      "label": {
+        "zh": "其余词压暗后的不透明度",
+        "en": "Opacity of the other words after landing"
+      },
+      "default": 0.22,
+      "min": 0.1,
+      "max": 0.4,
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "words",
+    "target",
+    "accentColor",
+    "bg",
+    "ink",
+    "fontSize",
+    "startDelay",
+    "accelRows",
+    "accelDuration",
+    "accelEase",
+    "settleRows",
+    "settleDuration",
+    "settleEase",
+    "litDelay",
+    "litDuration",
+    "blurPeak",
+    "dimOpacity"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "scroll-feed",
+      "title": "Scroll Feed",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "ticker-takeover",
+      "title": "Ticker Takeover",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "inspiration",
+      "title": "Linear 目录快滚"
+    }
+  ],
+  "poster": 3,
+  "license": "Apache-2.0"
+}

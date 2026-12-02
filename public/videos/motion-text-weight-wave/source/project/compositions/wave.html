@@ -1,0 +1,139 @@
+<!-- 来源：HyperFrames variable-axis-type、caption-weight-shift（只取字重轴动效技法），Apache-2.0，已修改 -->
+<template id="wave-template">
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("assets/fonts/hanken-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #F6F5F2);
+    }
+    #ww-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 486px;
+      margin-top: -104px;
+      display: flex;
+      justify-content: center;
+      white-space: pre;
+      font-family: "Hanken Grotesk", "Noto Sans SC", sans-serif;
+      font-size: 160px;
+      line-height: 1.3;
+      font-weight: 400;
+      color: var(--ink, #121212);
+    }
+    .ww-cell {
+      display: inline-block;
+      text-align: center;
+      white-space: pre;
+    }
+    .ww-accent { color: var(--accentColor, #D4412A); }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"headline","type":"string","label":"Headline (English: Every detail carries weight)","default":"每个细节，都有分量"},
+      {"id":"accentWord","type":"string","label":"Accent substring (English: weight)","default":"分量"},
+      {"id":"accentColor","type":"color","label":"Accent color","default":"#D4412A"},
+      {"id":"bg","type":"color","label":"Background","default":"#F6F5F2"},
+      {"id":"ink","type":"color","label":"Text color","default":"#121212"},
+      {"id":"fontSize","type":"number","label":"Font size (shrinks to fit 1536 px)","default":160,"min":64,"max":200,"step":4,"unit":"px"},
+      {"id":"weightFrom","type":"number","label":"Start weight","default":200,"min":100,"max":400,"step":50},
+      {"id":"weightPeak","type":"number","label":"Wave peak weight","default":800,"min":500,"max":900,"step":50},
+      {"id":"weightRest","type":"number","label":"Resting weight","default":400,"min":300,"max":600,"step":50},
+      {"id":"weightAccent","type":"number","label":"Accent word final weight","default":800,"min":600,"max":900,"step":50},
+      {"id":"startAt","type":"number","label":"Wave start","default":0.3,"min":0,"max":1,"step":0.05,"unit":"s"},
+      {"id":"sweepDuration","type":"number","label":"Sweep across the whole line","default":1.2,"min":0.6,"max":2,"step":0.1,"unit":"s"},
+      {"id":"waveWidth","type":"number","label":"Wave width in characters","default":3,"min":1.5,"max":5,"step":0.5},
+      {"id":"waveEase","type":"string","label":"Wave ease","default":"sine.inOut"},
+      {"id":"accentStart","type":"number","label":"Accent start","default":1.8,"min":1.5,"max":3,"step":0.05,"unit":"s"},
+      {"id":"accentDuration","type":"number","label":"Accent duration","default":0.6,"min":0.3,"max":1,"step":0.05,"unit":"s"},
+      {"id":"accentEase","type":"string","label":"Accent ease","default":"power3.out"}
+    ]' data-composition-id="wave" data-width="1920" data-height="1080">
+    <h1 id="ww-line"></h1>
+  </div>
+  <script>
+    (function () {
+      var D = { headline: "每个细节，都有分量", accentWord: "分量", fontSize: 160, weightFrom: 200, weightPeak: 800,
+        weightRest: 400, weightAccent: 800, startAt: 0.3, sweepDuration: 1.2, waveWidth: 3, waveEase: "sine.inOut",
+        accentStart: 1.8, accentDuration: 0.6, accentEase: "power3.out" };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var MAX_WIDTH = 1536;
+      var CJK = /[⺀-鿿＀-￯　-〿]/;
+      var line = document.querySelector("#ww-line");
+      var fs = Number(get("fontSize"));
+      var wFrom = Number(get("weightFrom")), wPeak = Number(get("weightPeak")), wRest = Number(get("weightRest"));
+      var wAccent = Number(get("weightAccent"));
+      var text = String(get("headline"));
+      var word = String(get("accentWord"));
+      var chars = Array.from(text);
+      var n = chars.length;
+      var from = word ? text.lastIndexOf(word) : -1;
+      var cut = from < 0 ? -1 : Array.from(text.slice(0, from)).length;
+      var wordLen = Array.from(word).length;
+      function setW(el, w) { el.style.fontVariationSettings = '"wght" ' + w; }
+      line.style.fontSize = fs + "px";
+      line.style.marginTop = -(fs * 1.3 / 2) + "px";
+      line.textContent = "";
+      var cells = chars.map(function (c, i) {
+        var s = document.createElement("span");
+        var isAccent = cut >= 0 && i >= cut && i < cut + wordLen;
+        s.className = "ww-cell" + (isAccent ? " ww-accent" : "");
+        s.textContent = c;
+        s.dataset.accent = isAccent ? "1" : "";
+        setW(s, wFrom);
+        line.appendChild(s);
+        return s;
+      });
+      function layout() {
+        var size = fs;
+        for (var pass = 0; pass < 2; pass++) {
+          line.style.fontSize = size + "px";
+          var total = 0;
+          cells.forEach(function (s, i) {
+            if (CJK.test(chars[i])) { s.style.width = size + "px"; total += size; return; }
+            var keep = s.style.fontVariationSettings;
+            s.style.width = "auto";
+            setW(s, s.dataset.accent ? wAccent : wRest);
+            var w = s.getBoundingClientRect().width;
+            s.style.fontVariationSettings = keep;
+            s.style.width = w + "px";
+            total += w;
+          });
+          if (total <= MAX_WIDTH) break;
+          size = size * MAX_WIDTH / total;
+        }
+        line.style.marginTop = -(size * 1.3 / 2) + "px";
+      }
+      layout();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+      var t0 = Number(get("startAt"));
+      var span = Number(get("waveWidth"));
+      var step = Number(get("sweepDuration")) / (n - 1 + span);
+      var rise = span * step * 0.4;
+      var fall = span * step * 0.6;
+      var ez = get("waveEase");
+      var tl = gsap.timeline({ paused: true });
+      function wg(w) { return { fontVariationSettings: '"wght" ' + w }; }
+      cells.forEach(function (s, i) {
+        var start = t0 + i * step;
+        tl.fromTo(s, wg(wFrom), Object.assign(wg(wPeak), { duration: rise, ease: ez }), start);
+        tl.fromTo(s, wg(wPeak), Object.assign(wg(wRest), { duration: fall, ease: ez, immediateRender: false }), start + rise);
+        if (s.dataset.accent) {
+          tl.fromTo(s, wg(wRest), Object.assign(wg(wAccent), { duration: Number(get("accentDuration")), ease: get("accentEase"), immediateRender: false }), Number(get('accentStart')));
+        }
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["wave"] = tl;
+    })();
+  </script>
+</template>

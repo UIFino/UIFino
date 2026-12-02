@@ -1,0 +1,364 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-typewriter-letter",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "写信式逐字打出",
+    "en": "Typed Like a Letter"
+  },
+  "summary": {
+    "zh": "一句开场白像写信一样逐字打出，每字间隔 55 到 90 毫秒，逗号、句号处停顿，光标只在停顿时闪烁，打完收起、整句静止；适合发布片的第一句话。",
+    "en": "An opening line types itself one character at a time like a letter: 55 to 90 ms per key, longer stops at commas and full stops, a cursor that blinks only while idle and retracts when done; for the first line of a launch film."
+  },
+  "purposes": [
+    "launch",
+    "brand"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "发布片、品牌片的第一句开场白",
+      "一句话、整句能排在一行里（中文 16 个字上下，英文 40 个字符上下）",
+      "底色干净、只想让一句话被读到的场景"
+    ],
+    "en": [
+      "The first line of a launch or brand film",
+      "One sentence that fits on a single line",
+      "A clean ground where one sentence is the whole point"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要多行、多段文字的场景",
+      "需要整句淡入或逐词出现的场景",
+      "要求打错再删改的演示（这条不做退格）"
+    ],
+    "en": [
+      "Multi-line or multi-paragraph copy",
+      "Whole-sentence fades or word-by-word reveals",
+      "Demos that need typos and backspacing (this one never deletes)"
+    ]
+  },
+  "tags": [
+    "text",
+    "typewriter",
+    "cursor",
+    "opening-line",
+    "human-rhythm",
+    "seeded-random"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "wait",
+      "start": 0,
+      "duration": 1,
+      "purpose": {
+        "zh": "让光标先出现，告诉观众这里要写东西",
+        "en": "Show the cursor first so the viewer knows something is about to be written"
+      },
+      "visual": {
+        "zh": "纸色底，光标在行首，常亮 0.3 秒，灭 0.5 秒，再亮 0.2 秒",
+        "en": "Paper ground, cursor at the line start: solid 0.3 s, off 0.5 s, on 0.2 s"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "type-1",
+      "start": 1,
+      "duration": 0.113,
+      "purpose": {
+        "zh": "开头两个字和逗号",
+        "en": "The first two characters and the comma (English: \"Hi.\")"
+      },
+      "visual": {
+        "zh": "一个字一个字瞬间出现，间隔 55 和 58 毫秒，光标跟在最新的字后面常亮",
+        "en": "Characters pop in one by one, 55 and 58 ms apart, cursor solid right after the newest one"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "你好，",
+        "en": "Hi."
+      }
+    },
+    {
+      "id": "comma",
+      "start": 1.113,
+      "duration": 0.35,
+      "purpose": {
+        "zh": "逗号后的停顿，像人在想下一句",
+        "en": "The pause after the comma, like a person thinking"
+      },
+      "visual": {
+        "zh": "停 0.35 秒，光标 0.3 秒后才开始灭，只灭约 0.05 秒就被下一个字打断",
+        "en": "0.35 s stop; the cursor only starts to blink after 0.3 s and is cut off after about 0.05 s"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "type-2",
+      "start": 1.463,
+      "duration": 0.852,
+      "purpose": {
+        "zh": "一口气打完后半句",
+        "en": "Type the rest of the sentence in one run"
+      },
+      "visual": {
+        "zh": "13 个字，每字 55 到 90 毫秒，固定种子，每次渲染一样；光标始终常亮",
+        "en": "13 characters at 55 to 90 ms each, fixed seed, same every render; cursor stays solid"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "这是我们准备了一年的东西。",
+        "en": "This is what we spent a year on."
+      }
+    },
+    {
+      "id": "end-idle",
+      "start": 2.315,
+      "duration": 0.8,
+      "purpose": {
+        "zh": "句号后停一下，光标闪一次",
+        "en": "Rest after the full stop, one cursor blink"
+      },
+      "visual": {
+        "zh": "常亮 0.3 秒，灭 0.5 秒（2.615 到 3.115 秒）",
+        "en": "Solid 0.3 s, off 0.5 s (2.615 to 3.115 s)"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "retract",
+      "start": 3.115,
+      "duration": 0.2,
+      "purpose": {
+        "zh": "光标收起",
+        "en": "The cursor goes away"
+      },
+      "visual": {
+        "zh": "光标亮起并立刻从中心向内收没，0.2 秒，power3.in",
+        "en": "Cursor comes on and collapses to its center, 0.2 s, power3.in"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "hold",
+      "start": 3.315,
+      "duration": 2.185,
+      "purpose": {
+        "zh": "让整句被读完",
+        "en": "Let the sentence be read"
+      },
+      "visual": {
+        "zh": "整句完全静止 2.185 秒",
+        "en": "The sentence stays fully still for 2.185 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "你好，这是我们准备了一年的东西。",
+        "en": "Hi. This is what we spent a year on."
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "text",
+      "label": {
+        "zh": "要打的句子",
+        "en": "Sentence to type"
+      },
+      "default": "你好，这是我们准备了一年的东西。",
+      "role": "content"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "最大字号",
+        "en": "Max font size"
+      },
+      "default": 88,
+      "min": 56,
+      "max": 120,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "startAt",
+      "label": {
+        "zh": "第一个字出现的时间",
+        "en": "First character time"
+      },
+      "default": 1,
+      "min": 0.3,
+      "max": 2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "seed",
+      "label": {
+        "zh": "随机种子",
+        "en": "Random seed"
+      },
+      "default": 7,
+      "min": 1,
+      "max": 999,
+      "role": "motion"
+    },
+    {
+      "id": "gapMin",
+      "label": {
+        "zh": "每字最短间隔",
+        "en": "Shortest key gap"
+      },
+      "default": 0.055,
+      "min": 0.03,
+      "max": 0.1,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "gapMax",
+      "label": {
+        "zh": "每字最长间隔",
+        "en": "Longest key gap"
+      },
+      "default": 0.09,
+      "min": 0.05,
+      "max": 0.15,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "commaPause",
+      "label": {
+        "zh": "逗号后停顿",
+        "en": "Pause after a comma"
+      },
+      "default": 0.35,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "endPause",
+      "label": {
+        "zh": "句末后停顿",
+        "en": "Pause after a sentence end"
+      },
+      "default": 0.6,
+      "min": 0.3,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "blinkAfter",
+      "label": {
+        "zh": "停多久后开始闪",
+        "en": "Idle time before blinking"
+      },
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "blinkPeriod",
+      "label": {
+        "zh": "闪烁周期",
+        "en": "Blink period"
+      },
+      "default": 1,
+      "min": 0.6,
+      "max": 1.4,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "retractDelay",
+      "label": {
+        "zh": "最后一字到光标收起",
+        "en": "Last character to cursor retract"
+      },
+      "default": 0.8,
+      "min": 0.4,
+      "max": 1.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "字和光标颜色",
+        "en": "Text and cursor color"
+      },
+      "default": "#121212",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#F6F5F2",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "text",
+    "fontSize",
+    "startAt",
+    "seed",
+    "gapMin",
+    "gapMax",
+    "commaPause",
+    "endPause",
+    "blinkAfter",
+    "blinkPeriod",
+    "retractDelay",
+    "ink",
+    "bg"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "typewriter",
+      "title": "Typewriter",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "typed-prompt",
+      "title": "Typed Prompt",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Serif SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Instrument Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 2.8,
+  "license": "Apache-2.0"
+}

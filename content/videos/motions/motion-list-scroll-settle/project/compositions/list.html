@@ -1,0 +1,123 @@
+<!-- 来源：HyperFrames scroll-feed、ticker-takeover（只取「整列向上滚动、落定后定位」的技法），Apache-2.0，已修改 -->
+<template id="list-template">
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/ibm-plex-sans.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #0E0E10);
+      font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+    }
+    #sl-view {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      filter: url(#sl-vblur);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 66%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 66%, transparent 100%);
+    }
+    #sl-track {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      will-change: transform;
+    }
+    .sl-row {
+      height: 120px;
+      line-height: 120px;
+      text-align: center;
+      white-space: nowrap;
+      font-size: 80px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink, #F4F4F2);
+      opacity: 0.55;
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"words","type":"string","label":"Words, separated by | (zh: 教程|品牌片|功能更新|口播|广告|发布片; en: Tutorial|Brand film|Feature update|Talking head|Ad|Launch film)","default":"教程|品牌片|功能更新|口播|广告|发布片"},
+      {"id":"target","type":"string","label":"Landing word (must equal one word in the list; en: Launch film)","default":"发布片"},
+      {"id":"accentColor","type":"color","label":"Accent color of the landed word","default":"#F2B544"},
+      {"id":"bg","type":"color","label":"Background","default":"#0E0E10"},
+      {"id":"ink","type":"color","label":"Text color","default":"#F4F4F2"},
+      {"id":"fontSize","type":"number","label":"Font size","default":80,"min":48,"max":96,"step":4,"unit":"px"},
+      {"id":"startDelay","type":"number","label":"Scroll start","default":0.2,"min":0,"max":1,"step":0.05,"unit":"s"},
+      {"id":"accelRows","type":"number","label":"Rows passed while accelerating","default":8,"min":4,"max":12,"step":1},
+      {"id":"accelDuration","type":"number","label":"Acceleration duration","default":0.4,"min":0.3,"max":0.6,"step":0.05,"unit":"s"},
+      {"id":"accelEase","type":"string","label":"Acceleration ease","default":"power2.in"},
+      {"id":"settleRows","type":"number","label":"Rows passed while settling","default":7,"min":4,"max":12,"step":1},
+      {"id":"settleDuration","type":"number","label":"Settle duration","default":1.2,"min":0.9,"max":1.6,"step":0.05,"unit":"s"},
+      {"id":"settleEase","type":"string","label":"Settle ease","default":"expo.out"},
+      {"id":"litDelay","type":"number","label":"Wait after landing before the word lights","default":0.2,"min":0.1,"max":0.4,"step":0.05,"unit":"s"},
+      {"id":"litDuration","type":"number","label":"Light-up duration","default":0.3,"min":0.15,"max":0.5,"step":0.05,"unit":"s"},
+      {"id":"blurPeak","type":"number","label":"Vertical blur at top speed","default":10,"min":0,"max":30,"step":1,"unit":"px"},
+      {"id":"dimOpacity","type":"number","label":"Opacity of the other words after landing","default":0.22,"min":0.1,"max":0.4,"step":0.02}
+    ]' data-composition-id="list" data-width="1920" data-height="1080">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="sl-vblur" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><feGaussianBlur id="sl-vb" in="SourceGraphic" stdDeviation="0 0"/></filter></svg>
+    <div id="sl-view">
+      <div id="sl-track" data-layout-allow-overflow></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = { words: "教程|品牌片|功能更新|口播|广告|发布片", target: "发布片", accentColor: "#F2B544", fontSize: 80,
+        startDelay: 0.2, accelRows: 8, accelDuration: 0.4, accelEase: "power2.in", settleRows: 7, settleDuration: 1.2,
+        settleEase: "expo.out", litDelay: 0.2, litDuration: 0.3, blurPeak: 10, dimOpacity: 0.22 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var ROW = 120;
+      var words = String(get("words")).split("|");
+      var n = words.length;
+      var ti = Math.max(0, words.indexOf(String(get("target"))));
+      var accelRows = Number(get("accelRows"));
+      var settleRows = Number(get("settleRows"));
+      var total = accelRows + settleRows;
+      var first = 5 + (((ti - total - 5) % n) + n) % n;
+      var count = first + total + 6;
+      var track = document.querySelector("#sl-track");
+      var html = "";
+      for (var i = 0; i < count; i++) {
+        html += '<div class="sl-row' + (i === first + total ? " sl-target" : "") + '">' + words[i % n] + "</div>";
+      }
+      track.innerHTML = html;
+      var rows = track.querySelectorAll(".sl-row");
+      for (var r = 0; r < rows.length; r++) rows[r].style.fontSize = get("fontSize") + "px";
+      var y0 = 480 - first * ROW;
+      var y1 = y0 - accelRows * ROW;
+      var y2 = y1 - settleRows * ROW;
+      var t0 = Number(get("startDelay"));
+      var ta = Number(get("accelDuration"));
+      var ts = Number(get("settleDuration"));
+      var tl = gsap.timeline({ paused: true });
+      tl.set(track, { y: y0 }, 0);
+      tl.to(track, { y: y1, duration: ta, ease: get("accelEase") }, t0);
+      tl.to(track, { y: y2, duration: ts, ease: get("settleEase") }, t0 + ta);
+      var vb = document.querySelector("#sl-vb");
+      var bl = { b: 0 };
+      function applyBlur() { vb.setAttribute("stdDeviation", "0 " + bl.b.toFixed(2)); }
+      var peak = Number(get("blurPeak"));
+      tl.fromTo(bl, { b: 0 }, { b: peak, duration: ta, ease: "none", onUpdate: applyBlur }, t0);
+      tl.fromTo(bl, { b: peak }, { b: 0, duration: ts, ease: get("settleEase"), onUpdate: applyBlur, immediateRender: false }, t0 + ta);
+      applyBlur();
+      var tLit = t0 + ta + ts + Number(get("litDelay"));
+      tl.to(track.querySelectorAll(".sl-row:not(.sl-target)"), { opacity: get("dimOpacity"), duration: get("litDuration"), ease: "power2.out" }, tLit);
+      tl.to(track.querySelector(".sl-target"), { opacity: 1, color: get("accentColor"), duration: get("litDuration"), ease: "power2.out" }, tLit);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["list"] = tl;
+    })();
+  </script>
+</template>

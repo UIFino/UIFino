@@ -1,0 +1,37 @@
+{
+  "id": "motion-transition-hard-wipe",
+  "publishedAt": "2026-12-02T17:22:54.380Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 31771,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 31988,
+    "at": 4
+  },
+  "beats": [
+    {
+      "id": "hold-a",
+      "file": "beats/hold-a.jpg",
+      "bytes": 26980,
+      "at": 0.75
+    },
+    {
+      "id": "wipe",
+      "file": "beats/wipe.jpg",
+      "bytes": 31933,
+      "at": 1.8
+    },
+    {
+      "id": "hold-b",
+      "file": "beats/hold-b.jpg",
+      "bytes": 31986,
+      "at": 3.3
+    }
+  ]
+}

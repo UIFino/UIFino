@@ -1,0 +1,37 @@
+{
+  "id": "motion-text-status-flip",
+  "publishedAt": "2026-12-02T17:16:55.584Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 34363,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 34541,
+    "at": 3
+  },
+  "beats": [
+    {
+      "id": "wait",
+      "file": "beats/wait.jpg",
+      "bytes": 31757,
+      "at": 0.75
+    },
+    {
+      "id": "flip",
+      "file": "beats/flip.jpg",
+      "bytes": 30176,
+      "at": 1.675
+    },
+    {
+      "id": "done",
+      "file": "beats/done.jpg",
+      "bytes": 34541,
+      "at": 2.925
+    }
+  ]
+}

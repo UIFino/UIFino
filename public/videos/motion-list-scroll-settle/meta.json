@@ -1,0 +1,49 @@
+{
+  "id": "motion-list-scroll-settle",
+  "publishedAt": "2026-12-02T17:18:23.273Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 197603,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 33999,
+    "at": 3
+  },
+  "beats": [
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 39554,
+      "at": 0.1
+    },
+    {
+      "id": "speed-up",
+      "file": "beats/speed-up.jpg",
+      "bytes": 28093,
+      "at": 0.4
+    },
+    {
+      "id": "settle",
+      "file": "beats/settle.jpg",
+      "bytes": 38703,
+      "at": 1.2
+    },
+    {
+      "id": "lit",
+      "file": "beats/lit.jpg",
+      "bytes": 38695,
+      "at": 2.05
+    },
+    {
+      "id": "rest",
+      "file": "beats/rest.jpg",
+      "bytes": 34000,
+      "at": 3.15
+    }
+  ]
+}

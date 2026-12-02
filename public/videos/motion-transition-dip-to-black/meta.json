@@ -1,0 +1,37 @@
+{
+  "id": "motion-transition-dip-to-black",
+  "publishedAt": "2026-12-02T17:19:53.810Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 38517,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 3.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 33209,
+    "at": 0.9
+  },
+  "beats": [
+    {
+      "id": "first",
+      "file": "beats/first.jpg",
+      "bytes": 33225,
+      "at": 0.55
+    },
+    {
+      "id": "black",
+      "file": "beats/black.jpg",
+      "bytes": 12461,
+      "at": 1.3
+    },
+    {
+      "id": "second",
+      "file": "beats/second.jpg",
+      "bytes": 31062,
+      "at": 2.5
+    }
+  ]
+}

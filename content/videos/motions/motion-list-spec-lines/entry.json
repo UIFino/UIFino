@@ -1,0 +1,254 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-list-spec-lines",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "卖点逐行落定",
+    "en": "Spec Lines Settle"
+  },
+  "summary": {
+    "zh": "三行卖点从左侧依次滑入并落定，不用圆点和图标，最后一行用强调色收住；适合讲参数和结果的卖点页。",
+    "en": "Three selling points slide in from the left one after another and settle, with no bullets or icons; the last line takes the accent color. For spec-and-result lists."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "三条以内的卖点或参数",
+      "最后一条是结论或行动",
+      "中英文都能用，每行一个短语"
+    ],
+    "en": [
+      "Up to three selling points or specs",
+      "The last line is a conclusion or action",
+      "Works in Chinese and English, one short phrase per line"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "超过三行的长列表",
+      "每条需要配图或图标的功能介绍"
+    ],
+    "en": [
+      "Long lists of more than three lines",
+      "Feature lists where each item needs a picture or icon"
+    ]
+  },
+  "tags": [
+    "list",
+    "text-reveal",
+    "stagger",
+    "slide",
+    "minimal",
+    "specs"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "line1",
+      "start": 0.5,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "第一行入场",
+        "en": "First line enters"
+      },
+      "visual": {
+        "zh": "从左 40px 外滑入，power3.out，0.5 秒，字色",
+        "en": "Slides in 40px from the left, power3.out, 0.5 s, ink color"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "1080p 成片",
+        "en": "Rendered in 1080p"
+      }
+    },
+    {
+      "id": "line2",
+      "start": 0.85,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "第二行入场",
+        "en": "Second line enters"
+      },
+      "visual": {
+        "zh": "比上一行晚 0.35 秒，同样的滑入，字色",
+        "en": "0.35 s after the previous line, same slide, ink color"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "逐拍节拍表",
+        "en": "Beat-by-beat sheet"
+      }
+    },
+    {
+      "id": "line3",
+      "start": 1.2,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "结论行入场",
+        "en": "Conclusion line enters"
+      },
+      "visual": {
+        "zh": "再晚 0.35 秒，同样的滑入，只换成强调色，字号不变",
+        "en": "0.35 s later, same slide, accent color only, same size"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "一键复制提示词",
+        "en": "One-click prompt"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 1.7,
+      "duration": 3.3,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "完全静止，不缩放、不漂移、不呼吸",
+        "en": "Fully still: no scale, drift or breathing"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "startAt",
+      "label": {
+        "zh": "第一行起点",
+        "en": "First line start"
+      },
+      "default": 0.5,
+      "role": "timing",
+      "min": 0,
+      "max": 1.5,
+      "unit": "s"
+    },
+    {
+      "id": "stagger",
+      "label": {
+        "zh": "行间隔",
+        "en": "Gap between lines"
+      },
+      "default": 0.35,
+      "role": "timing",
+      "min": 0.25,
+      "max": 0.5,
+      "unit": "s"
+    },
+    {
+      "id": "slideX",
+      "label": {
+        "zh": "滑入距离",
+        "en": "Slide distance"
+      },
+      "default": 40,
+      "role": "motion",
+      "min": 24,
+      "max": 80,
+      "unit": "px"
+    },
+    {
+      "id": "slideDuration",
+      "label": {
+        "zh": "每行滑入时长",
+        "en": "Slide duration per line"
+      },
+      "default": 0.5,
+      "role": "motion",
+      "min": 0.4,
+      "max": 0.8,
+      "unit": "s"
+    },
+    {
+      "id": "slideEase",
+      "label": {
+        "zh": "滑入缓动",
+        "en": "Slide ease"
+      },
+      "default": "power3.out",
+      "role": "motion"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "default": 120,
+      "role": "look",
+      "min": 64,
+      "max": 140,
+      "unit": "px"
+    },
+    {
+      "id": "lineHeight",
+      "label": {
+        "zh": "行高倍数",
+        "en": "Line height multiple"
+      },
+      "default": 1.6,
+      "role": "look",
+      "min": 1.4,
+      "max": 1.8
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "line1",
+    "line2",
+    "line3",
+    "accentColor",
+    "bg",
+    "ink",
+    "rule",
+    "fontSize",
+    "lineHeight",
+    "startAt",
+    "stagger",
+    "slideX",
+    "slideDuration",
+    "slideEase"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "line-by-line-slide",
+      "title": "Line-by-Line Slide",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "staggered-fade-up",
+      "title": "Staggered Fade Up",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Schibsted Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 3,
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,282 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-status-flip",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "状态词翻转",
+    "en": "Status Word Flip"
+  },
+  "summary": {
+    "zh": "任务名固定不动，下方状态词在等待时只有省略点每 0.3 秒加一个，完成时纵向翻转成强调色的「已完成」；适合用状态变化交代生成、渲染、发布的进度。",
+    "en": "The task name never moves; while waiting only the dots under it grow every 0.3 s, then the status word rolls vertically into the accent-colored Done. For showing progress through a state change."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "changelog"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "交代一个任务从进行中到完成",
+      "发布片、更新日志里用一个词讲清进度",
+      "状态词 2 到 4 个汉字或一个短英文词"
+    ],
+    "en": [
+      "Showing one task going from working to done",
+      "Launch films and changelogs that explain progress in one word",
+      "Status words of 2 to 4 Chinese characters or one short English word"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要精确进度的场景（进度条、百分比）",
+      "多个任务同时更新的列表",
+      "要求完成时有庆祝效果的场景"
+    ],
+    "en": [
+      "Anything that needs exact progress such as a bar or percentage",
+      "Lists where many tasks update at once",
+      "Moments that call for a celebration effect"
+    ]
+  },
+  "tags": [
+    "text",
+    "status",
+    "state-change",
+    "mask",
+    "slot-roll",
+    "accent",
+    "dots"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "wait",
+      "start": 0,
+      "duration": 1.5,
+      "purpose": {
+        "zh": "让观众看清任务名并感到还在进行",
+        "en": "Let the viewer read the task name and feel it is still running"
+      },
+      "visual": {
+        "zh": "任务名静止，灰绿状态词后的点每 0.3 秒变一次，1、2、3、1、2 个循环",
+        "en": "Task name still; the dots after the grey-green status word change every 0.3 s, cycling 1, 2, 3, 1, 2"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "三十秒发布片 / 生成中…",
+        "en": "Launch film, thirty seconds / Rendering…"
+      }
+    },
+    {
+      "id": "flip",
+      "start": 1.5,
+      "duration": 0.35,
+      "purpose": {
+        "zh": "用一次翻转宣告完成",
+        "en": "One flip announces completion"
+      },
+      "visual": {
+        "zh": "状态窗口里的带子上移 128px，power2.inOut，0.35 秒，带 6px 峰值的拖影；旧词滚出，强调色的新词滚入",
+        "en": "The strip in the status window rolls up 128 px, power2.inOut, 0.35 s, with a 6 px blur peak; the old word leaves, the accent-colored one arrives"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "三十秒发布片 / 已完成",
+        "en": "Launch film, thirty seconds / Done"
+      }
+    },
+    {
+      "id": "done",
+      "start": 1.85,
+      "duration": 2.15,
+      "purpose": {
+        "zh": "收尾停留",
+        "en": "Final hold"
+      },
+      "visual": {
+        "zh": "完全静止到结束，没有闪光和图标",
+        "en": "Fully still to the end, no flash and no icon"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "taskName",
+      "label": {
+        "zh": "任务名",
+        "en": "Task name"
+      },
+      "default": "三十秒发布片",
+      "role": "content"
+    },
+    {
+      "id": "waitText",
+      "label": {
+        "zh": "等待状态词",
+        "en": "Waiting word"
+      },
+      "default": "生成中",
+      "role": "content"
+    },
+    {
+      "id": "doneText",
+      "label": {
+        "zh": "完成状态词",
+        "en": "Finished word"
+      },
+      "default": "已完成",
+      "role": "content"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "强调色",
+        "en": "Accent color"
+      },
+      "default": "#7FD99A",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "任务名颜色",
+        "en": "Task name color"
+      },
+      "default": "#ECF2EE",
+      "role": "look"
+    },
+    {
+      "id": "muted",
+      "label": {
+        "zh": "等待状态词颜色",
+        "en": "Waiting word color"
+      },
+      "default": "#8FA096",
+      "role": "look"
+    },
+    {
+      "id": "lineColor",
+      "label": {
+        "zh": "分隔线颜色",
+        "en": "Rule color"
+      },
+      "default": "#1F2B24",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#0F1712",
+      "role": "look"
+    },
+    {
+      "id": "nameSize",
+      "label": {
+        "zh": "任务名最大字号",
+        "en": "Max task name size"
+      },
+      "default": 120,
+      "min": 64,
+      "max": 160,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "dotStep",
+      "label": {
+        "zh": "每个点的间隔",
+        "en": "Seconds per dot"
+      },
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.4,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "flipAt",
+      "label": {
+        "zh": "翻转起点",
+        "en": "Flip start"
+      },
+      "default": 1.5,
+      "min": 1.2,
+      "max": 2.1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "flipDuration",
+      "label": {
+        "zh": "翻转时长",
+        "en": "Flip duration"
+      },
+      "default": 0.35,
+      "min": 0.3,
+      "max": 0.45,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "flipEase",
+      "label": {
+        "zh": "翻转缓动",
+        "en": "Flip ease"
+      },
+      "default": "power2.inOut",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "taskName",
+    "waitText",
+    "doneText",
+    "accentColor",
+    "ink",
+    "muted",
+    "lineColor",
+    "bg",
+    "nameSize",
+    "dotStep",
+    "flipAt",
+    "flipDuration",
+    "flipEase"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "text-state-swap",
+      "title": "Text State Swap",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Hanken Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 3,
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,300 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-outro-shrink-to-slogan",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "字标收小让位",
+    "en": "Shrink to Slogan"
+  },
+  "summary": {
+    "zh": "大字标先停一拍，再收小上移，口号在收小到一半时从下方升起，两者组成上下结构的结尾并静止；适合任何片子的最后 4 秒。",
+    "en": "A big wordmark holds a beat, shrinks and moves up, a slogan rises halfway through, and the pair settles into a still stacked end card; for the last seconds of any film."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "片尾的品牌收束",
+      "字标加一句口号的结尾卡",
+      "中英文口号都能用，单行"
+    ],
+    "en": [
+      "Brand sign-off at the end of a film",
+      "End card with a wordmark and one slogan",
+      "Works for Chinese and English single-line slogans"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要网址、按钮或多行信息的结尾",
+      "字标要变成角标的场景"
+    ],
+    "en": [
+      "End cards that need a URL, button or several lines",
+      "Wordmarks that should shrink into a corner badge"
+    ]
+  },
+  "tags": [
+    "outro",
+    "end-card",
+    "logo",
+    "wordmark",
+    "lockup",
+    "scale",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "hold",
+      "start": 0,
+      "duration": 0.8,
+      "purpose": {
+        "zh": "先让字标立住",
+        "en": "Let the wordmark land"
+      },
+      "visual": {
+        "zh": "字标 360px 居中，完全静止",
+        "en": "Wordmark at 360 px, centered, fully still"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "UIFino",
+        "en": "UIFino"
+      }
+    },
+    {
+      "id": "shrink",
+      "start": 0.8,
+      "duration": 0.8,
+      "purpose": {
+        "zh": "层级转换",
+        "en": "Hierarchy change"
+      },
+      "visual": {
+        "zh": "字标收到 120px 并上移 64px，power3.inOut；1.2 秒口号从下方 24px 升起",
+        "en": "Wordmark shrinks to 120 px and moves up 64 px, power3.inOut; slogan rises 24 px at 1.2 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "给 AI 照抄的设计参考",
+        "en": "Design references your AI can copy"
+      }
+    },
+    {
+      "id": "settle",
+      "start": 1.6,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "口号落定",
+        "en": "Slogan lands"
+      },
+      "visual": {
+        "zh": "字标到位，口号 expo.out 收尾，2.0 秒落定",
+        "en": "Wordmark in place, slogan finishes on expo.out by 2.0 s"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "end",
+      "start": 2,
+      "duration": 2.5,
+      "purpose": {
+        "zh": "结尾静止",
+        "en": "Still end card"
+      },
+      "visual": {
+        "zh": "上下结构，间距 48px，整体居中，完全静止",
+        "en": "Stacked, 48 px apart, centered as a group, dead still"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "hold",
+      "label": {
+        "zh": "字标先停",
+        "en": "Hold before shrinking"
+      },
+      "default": 0.8,
+      "min": 0.4,
+      "max": 1.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "shrinkDuration",
+      "label": {
+        "zh": "收小用时",
+        "en": "Shrink duration"
+      },
+      "default": 0.8,
+      "min": 0.6,
+      "max": 1.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "shrinkEase",
+      "label": {
+        "zh": "收小缓动",
+        "en": "Shrink ease"
+      },
+      "default": "power3.inOut",
+      "role": "motion"
+    },
+    {
+      "id": "startSize",
+      "label": {
+        "zh": "开场字标字号",
+        "en": "Opening wordmark size"
+      },
+      "default": 360,
+      "min": 240,
+      "max": 480,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "endSize",
+      "label": {
+        "zh": "最终字标字号",
+        "en": "Final wordmark size"
+      },
+      "default": 120,
+      "min": 80,
+      "max": 160,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "gap",
+      "label": {
+        "zh": "字标与口号间距",
+        "en": "Wordmark to slogan gap"
+      },
+      "default": 48,
+      "min": 24,
+      "max": 96,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "sloganSize",
+      "label": {
+        "zh": "口号字号",
+        "en": "Slogan size"
+      },
+      "default": 64,
+      "min": 36,
+      "max": 80,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "sloganAt",
+      "label": {
+        "zh": "口号升起时机（占收小进度）",
+        "en": "Slogan start (share of the shrink)"
+      },
+      "default": 0.5,
+      "min": 0.3,
+      "max": 0.7,
+      "role": "timing"
+    },
+    {
+      "id": "sloganRise",
+      "label": {
+        "zh": "口号上升距离",
+        "en": "Slogan rise distance"
+      },
+      "default": 24,
+      "min": 12,
+      "max": 48,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "sloganDuration",
+      "label": {
+        "zh": "口号升起用时",
+        "en": "Slogan rise duration"
+      },
+      "default": 0.8,
+      "min": 0.5,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "sloganEase",
+      "label": {
+        "zh": "口号缓动",
+        "en": "Slogan ease"
+      },
+      "default": "expo.out",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "brand",
+    "tagline",
+    "accentWord",
+    "bg",
+    "ink",
+    "muted",
+    "accent",
+    "hold",
+    "shrinkDuration",
+    "shrinkEase",
+    "startSize",
+    "endSize",
+    "gap",
+    "sloganSize",
+    "sloganAt",
+    "sloganRise",
+    "sloganDuration",
+    "sloganEase"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "logo-brand-close",
+      "title": "Logo Brand Close",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "titlecard-lockup",
+      "title": "Titlecard Lockup",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Hanken Grotesk",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 2.5,
+  "license": "Apache-2.0"
+}

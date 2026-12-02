@@ -1,0 +1,97 @@
+<!-- 来源：HyperFrames directional-wipe（只取「一条边扫过换幕」技法），Apache-2.0，已修改 -->
+<template id="wipe-template">
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("assets/fonts/hanken-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg, #E8E6E1);
+      font-family: "Hanken Grotesk", "Noto Sans SC", sans-serif;
+    }
+    .hw-scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 192px;
+    }
+    .hw-text {
+      font-size: 120px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 156px;
+    }
+    #hw-a { background: var(--bg, #E8E6E1); }
+    #hw-a .hw-text { color: var(--ink, #1C1C1A); }
+    #hw-b { background: var(--ink, #1C1C1A); clip-path: inset(0 0 0 1920px); }
+    #hw-b .hw-text { color: var(--bg, #E8E6E1); }
+    #hw-edge {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 12px;
+      height: 1080px;
+      background: var(--accentColor, #2F5BFF);
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"copyA","type":"string","label":"First scene line","default":"手动拼每一帧"},
+      {"id":"copyB","type":"string","label":"Second scene line","default":"照着好参考做"},
+      {"id":"bg","type":"color","label":"First scene background and second scene text","default":"#E8E6E1"},
+      {"id":"ink","type":"color","label":"First scene text and second scene background","default":"#1C1C1A"},
+      {"id":"accentColor","type":"color","label":"Wipe edge color","default":"#2F5BFF"},
+      {"id":"edgeWidth","type":"number","label":"Wipe edge width","default":12,"min":4,"max":48,"step":1,"unit":"px"},
+      {"id":"wipeStart","type":"number","label":"Wipe start","default":1.5,"min":0,"max":2,"step":0.05,"unit":"s"},
+      {"id":"wipeDuration","type":"number","label":"Wipe duration","default":0.6,"min":0.3,"max":1.5,"step":0.05,"unit":"s"},
+      {"id":"wipeEase","type":"string","label":"Wipe ease","default":"power3.inOut"}
+    ]' data-composition-id="wipe" data-width="1920" data-height="1080">
+    <div id="hw-a" class="hw-scene"><div id="hw-a-text" class="hw-text" data-var-text="copyA" data-layout-allow-occlusion data-layout-allow-overlap>手动拼每一帧</div></div>
+    <div id="hw-b" class="hw-scene"><div id="hw-b-text" class="hw-text" data-var-text="copyB">照着好参考做</div></div>
+    <div id="hw-edge" data-layout-allow-overflow></div>
+  </div>
+  <script>
+    (function () {
+      var D = { edgeWidth: 12, wipeStart: 1.5, wipeDuration: 0.6, wipeEase: "power3.inOut" };
+      var W = 1920;
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var edgeWidth = Number(get("edgeWidth"));
+      var edge = document.querySelector("#hw-edge");
+      var sceneA = document.querySelector("#hw-a");
+      var sceneB = document.querySelector("#hw-b");
+      edge.style.width = edgeWidth + "px";
+      var state = { x: W };
+      function render() {
+        var x = Math.round(state.x);
+        gsap.set(edge, { x: x });
+        var done = x <= 1 - edgeWidth;
+        edge.style.visibility = done ? "hidden" : "visible";
+        sceneA.style.visibility = done ? "hidden" : "visible";
+        sceneB.style.clipPath = "inset(0 0 0 " + (done ? 0 : x + edgeWidth) + "px)";
+      }
+      render();
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { x: W }, {
+        x: -edgeWidth,
+        duration: Number(get("wipeDuration")),
+        ease: get("wipeEase"),
+        onUpdate: render,
+        immediateRender: false
+      }, Number(get("wipeStart")));
+      tl.call(render, null, Number(get("wipeStart")) + Number(get("wipeDuration")));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["wipe"] = tl;
+    })();
+  </script>
+</template>

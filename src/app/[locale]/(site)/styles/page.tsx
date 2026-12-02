@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageBanner } from "@/components/patterns/page-banner";
 import { LoadingGridSkeleton } from "@/components/patterns/state-views";
 import { PageJsonLd } from "@/components/seo/json-ld";
@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: ChannelPageProps): Promise<Me
 
 export default async function StylesIndexPage({ params }: ChannelPageProps) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("styles");
   const tCommon = await getTranslations("common");
 

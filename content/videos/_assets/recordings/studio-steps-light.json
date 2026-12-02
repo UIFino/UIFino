@@ -1,0 +1,42 @@
+{
+ "file": "studio-steps-light.mp4",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "duration": 7,
+ "actions": [
+  {
+   "t": 0,
+   "action": "start",
+   "x": 1200,
+   "y": 267
+  },
+  {
+   "t": 1.21,
+   "action": "click",
+   "x": 517,
+   "y": 763,
+   "label": "Trigger Rules"
+  },
+  {
+   "t": 3.63,
+   "action": "click",
+   "x": 661,
+   "y": 763,
+   "label": "Route Approvals"
+  },
+  {
+   "t": 6.01,
+   "action": "click",
+   "x": 384,
+   "y": 763,
+   "label": "Connect Data"
+  },
+  {
+   "t": 7,
+   "action": "end",
+   "x": 384,
+   "y": 763
+  }
+ ]
+}

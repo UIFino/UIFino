@@ -1,0 +1,42 @@
+{
+ "file": "rbac-roles-dark.mp4",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "duration": 7,
+ "actions": [
+  {
+   "t": 0,
+   "action": "start",
+   "x": 1200,
+   "y": 267
+  },
+  {
+   "t": 1.01,
+   "action": "move",
+   "x": 1337,
+   "y": 603,
+   "label": "hover member 1"
+  },
+  {
+   "t": 3.01,
+   "action": "move",
+   "x": 1288,
+   "y": 702,
+   "label": "hover member 3"
+  },
+  {
+   "t": 5.01,
+   "action": "move",
+   "x": 1337,
+   "y": 800,
+   "label": "hover member 5"
+  },
+  {
+   "t": 7,
+   "action": "end",
+   "x": 1337,
+   "y": 800
+  }
+ ]
+}

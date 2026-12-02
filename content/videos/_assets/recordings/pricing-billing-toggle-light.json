@@ -1,0 +1,28 @@
+{
+ "file": "pricing-billing-toggle-light.mp4",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "duration": 5,
+ "actions": [
+  {
+   "t": 0,
+   "action": "start",
+   "x": 1467,
+   "y": 933
+  },
+  {
+   "t": 1.21,
+   "action": "click",
+   "x": 366,
+   "y": 685,
+   "label": "Monthly to Annual, prices change"
+  },
+  {
+   "t": 5,
+   "action": "end",
+   "x": 366,
+   "y": 685
+  }
+ ]
+}

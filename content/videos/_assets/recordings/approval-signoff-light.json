@@ -1,0 +1,28 @@
+{
+ "file": "approval-signoff-light.mp4",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "duration": 5,
+ "actions": [
+  {
+   "t": 0,
+   "action": "start",
+   "x": 1200,
+   "y": 267
+  },
+  {
+   "t": 1.31,
+   "action": "click",
+   "x": 653,
+   "y": 667,
+   "label": "Approved pill glows"
+  },
+  {
+   "t": 5,
+   "action": "end",
+   "x": 653,
+   "y": 667
+  }
+ ]
+}

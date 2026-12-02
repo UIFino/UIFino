@@ -1,0 +1,35 @@
+{
+ "file": "feature-modal-light.mp4",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "duration": 7,
+ "actions": [
+  {
+   "t": 0,
+   "action": "start",
+   "x": 1200,
+   "y": 267
+  },
+  {
+   "t": 1.22,
+   "action": "click",
+   "x": 620,
+   "y": 611,
+   "label": "open feature dialog"
+  },
+  {
+   "t": 5.41,
+   "action": "click",
+   "x": 1247,
+   "y": 409,
+   "label": "close dialog"
+  },
+  {
+   "t": 7,
+   "action": "end",
+   "x": 1247,
+   "y": 409
+  }
+ ]
+}

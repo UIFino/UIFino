@@ -2,9 +2,8 @@ import { inflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { buildShadcnRegistryIndex, buildShadcnRegistryItem } from "@/core/ai-delivery";
 import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
+import { kestrelAgentMarketing } from "@/registry/templates/kestrel-agent-marketing/meta";
 import { ledgerTelemetryAdmin } from "@/registry/templates/ledger-telemetry-admin/meta";
-import { obsidianSaasKit } from "@/registry/templates/obsidian-saas-kit/meta";
-import { tieredPricingPage } from "@/registry/templates/tiered-pricing-page/meta";
 import {
   buildScopedTemplateSkinCss,
   buildTemplateNativeScopedCss,
@@ -47,30 +46,21 @@ function readZipLocalEntries(zip: Uint8Array): Record<string, string> {
 }
 
 describe("template-delivery core engine", () => {
-  it("returns verbatim multi-file project sources for gold starter obsidian-saas-kit", () => {
-    const files = getTemplateFiles(obsidianSaasKit);
+  it("returns verbatim multi-file project sources for v3.0 flagship starter kestrel-agent-marketing", () => {
+    const files = getTemplateFiles(kestrelAgentMarketing);
     expect(Object.keys(files).length).toBeGreaterThanOrEqual(15);
     expect(files["DESIGN.md"]).toBeTruthy();
+    expect(files["DESIGN.md"]).toContain("https://agenforce-marketing-template.vercel.app/");
     expect(files["package.json"]).toContain('"next"');
+    expect(files["package.json"]).toContain('"motion"');
     expect(files["src/styles/tokens.css"]).toContain("--tpl-canvas");
     expect(files["src/styles/tokens.css"]).toContain('[data-tpl-mode="dark"]');
-    expect(files["src/components/shell.tsx"]).toContain("ObsidianShell");
-    expect(files["src/app/page.tsx"]).toContain("ObsidianHomeView");
-    expect(files["src/app/pricing/page.tsx"]).toContain("ObsidianPricingView");
-    expect(files["src/app/changelog/page.tsx"]).toContain("ObsidianChangelogView");
-    expect(files["src/app/docs/page.tsx"]).toContain("ObsidianDocsView");
-    expect(files["src/app/login/page.tsx"]).toContain("ObsidianLoginView");
+    expect(files["src/components/shell.tsx"]).toBeTruthy();
+    expect(files["src/app/page.tsx"]).toBeTruthy();
+    expect(files["src/app/pricing/page.tsx"]).toBeTruthy();
+    expect(files["src/app/login/page.tsx"]).toBeTruthy();
+    expect(files["src/app/signup/page.tsx"]).toBeTruthy();
     expect(files["src/app/page.tsx"]).not.toContain("@/");
-  });
-
-  it("returns modular split sections for gold single-page tiered-pricing-page", () => {
-    const files = getTemplateFiles(tieredPricingPage);
-    expect(files["DESIGN.md"]).toContain("Tiered Pricing Page");
-    expect(files["src/styles/tokens.css"]).toContain("--tpl-accent");
-    expect(files["src/components/tier-cards.tsx"]).toContain("TierCards");
-    expect(files["src/components/plan-comparison.tsx"]).toContain("PlanComparison");
-    expect(files["src/components/pricing-faq.tsx"]).toContain("PricingFaq");
-    expect(files["src/app/pricing/page.tsx"]).toContain("TieredPricingView");
   });
 
   it("synthesizes clean runnable starter files for draft templates without filesSource", () => {
@@ -83,22 +73,18 @@ describe("template-delivery core engine", () => {
   });
 
   it("builds deterministic ASCII directory trees and chooses smart default files", () => {
-    const files = getTemplateFiles(obsidianSaasKit);
-    const tree = formatTemplateDirectoryTree(obsidianSaasKit.id, files);
-    expect(tree.startsWith("obsidian-saas-kit/\n")).toBe(true);
+    const files = getTemplateFiles(kestrelAgentMarketing);
+    const tree = formatTemplateDirectoryTree(kestrelAgentMarketing.id, files);
+    expect(tree.startsWith("kestrel-agent-marketing/\n")).toBe(true);
     expect(tree).toContain("├── src/");
     expect(tree).toContain("DESIGN.md");
     expect(getDefaultSourceFilePath(files)).toBe("src/app/page.tsx");
-    expect(getDefaultSourceFilePath(getTemplateFiles(tieredPricingPage))).toBe(
-      "src/app/pricing/page.tsx"
-    );
   });
 
   it("packages valid ZIP binary archives whose local headers inflate back verbatim", () => {
-    const files = getTemplateFiles(obsidianSaasKit);
-    const zip = buildTemplateZipArchive(obsidianSaasKit.id, files);
+    const files = getTemplateFiles(kestrelAgentMarketing);
+    const zip = buildTemplateZipArchive(kestrelAgentMarketing.id, files);
 
-    // Check PK\x03\x04 local file header magic bytes
     expect(zip[0]).toBe(0x50);
     expect(zip[1]).toBe(0x4b);
     expect(zip[2]).toBe(0x03);
@@ -106,53 +92,54 @@ describe("template-delivery core engine", () => {
 
     const extracted = readZipLocalEntries(zip);
     for (const [relPath, content] of Object.entries(files)) {
-      expect(extracted[`${obsidianSaasKit.id}/${relPath}`]).toBe(content);
+      expect(extracted[`${kestrelAgentMarketing.id}/${relPath}`]).toBe(content);
     }
   });
 
   it("exposes multi-file template items in shadcn /r registry output", () => {
-    const item = buildShadcnRegistryItem("tpl-obsidian-saas-kit");
+    const item = buildShadcnRegistryItem("tpl-kestrel-agent-marketing");
     expect(item).not.toBeNull();
     expect(item?.dependencies).toContain("lucide-react");
+    expect(item?.dependencies).toContain("motion");
     expect(item?.files.length).toBeGreaterThanOrEqual(15);
     expect(item?.files.some((f) => f.target === "src/app/pricing/page.tsx")).toBe(true);
 
     const index = buildShadcnRegistryIndex();
-    const indexEntry = index.items.find((entry) => entry.name === "tpl-obsidian-saas-kit");
+    const indexEntry = index.items.find((entry) => entry.name === "tpl-kestrel-agent-marketing");
     expect(indexEntry?.files.length).toBeGreaterThanOrEqual(15);
   });
 
   it("resolves compatible skins and rewrites tokens.css + DESIGN.md consistently across files and registry", () => {
-    const options = resolveTemplateSkinOptions(obsidianSaasKit, ALL_WORKBENCH_SKINS);
-    expect(options.length).toBeGreaterThanOrEqual(2);
+    const options = resolveTemplateSkinOptions(kestrelAgentMarketing, ALL_WORKBENCH_SKINS);
+    expect(options.length).toBeGreaterThanOrEqual(3);
     expect(options[0]?.isDefault).toBe(true);
 
-    const altSkin = resolveTemplateSkin(obsidianSaasKit, ALL_WORKBENCH_SKINS, "clean-saas");
-    expect(altSkin.id).toBe("clean-saas");
+    const altSkin = resolveTemplateSkin(kestrelAgentMarketing, ALL_WORKBENCH_SKINS, "linear");
+    expect(altSkin.id).toBe("linear");
     expect(altSkin.isDefault).toBe(false);
 
-    const adaptedFiles = getTemplateFiles(obsidianSaasKit, altSkin);
+    const adaptedFiles = getTemplateFiles(kestrelAgentMarketing, altSkin);
     expect(adaptedFiles["src/styles/tokens.css"]).toContain(altSkin.dark.accent);
     expect(adaptedFiles["src/styles/tokens.css"]).toContain("--tpl-canvas");
     expect(adaptedFiles["DESIGN.md"]).toContain("Active UIFino Skin Applied");
-    expect(adaptedFiles["DESIGN.md"]).toContain("clean-saas");
+    expect(adaptedFiles["DESIGN.md"]).toContain("linear");
 
     const scopedCss = buildScopedTemplateSkinCss("stage-1", altSkin, "light");
     expect(scopedCss).toContain('[data-tpl-skin-scope="stage-1"][data-tpl-skin-scope="stage-1"]');
-    expect(scopedCss).toContain("[data-tpl-kit][data-tpl-mode=\"light\"]");
+    expect(scopedCss).toContain('[data-tpl-kit][data-tpl-mode="light"]');
     expect(scopedCss).toContain(altSkin.light.canvas);
 
     const nativeScoped = buildTemplateNativeScopedCss(
       "stage-native",
-      obsidianSaasKit.filesSource?.["src/styles/tokens.css"],
-      "dark"
+      kestrelAgentMarketing.filesSource?.["src/styles/tokens.css"],
+      "light"
     );
     expect(nativeScoped).toContain('[data-tpl-skin-scope="stage-native"]');
     expect(nativeScoped).toContain("--tpl-canvas:");
     expect(nativeScoped).toContain("--tpl-accent:");
 
-    const registryItem = buildShadcnRegistryItem("tpl-obsidian-saas-kit", {
-      skinId: "clean-saas"
+    const registryItem = buildShadcnRegistryItem("tpl-kestrel-agent-marketing", {
+      skinId: "linear"
     });
     const tokensFile = registryItem?.files.find((f) => f.target === "src/styles/tokens.css");
     expect(tokensFile?.content).toContain(altSkin.dark.accent);

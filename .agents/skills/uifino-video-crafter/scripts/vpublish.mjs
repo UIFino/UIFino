@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// vpublish <entryDir> --repack: only rebuild source/, files.json and source.zip of a published entry.
 // vpublish <entryDir>: final render on the mac (--quality looks), web preview MP4, poster,
 // one JPG per beat; copies them to public/videos/<id>/, marks the entry published, rebuilds the index.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, copyFileSync } from 'node:fs';
@@ -88,9 +89,25 @@ export async function publish(dir) {
   return { out, seconds: Math.round((now() - t0) * 10) / 10, count: idx.count };
 }
 
+/** Rebuild source/, files.json and source.zip of an already published entry; no render. */
+export function repack(dir) {
+  const id = entryId(dir);
+  const out = join(PUBLIC_VIDEOS_DIR, id);
+  if (!existsSync(join(out, 'meta.json'))) throw new Error(`${id} is not published yet (no public/videos/${id}/meta.json)`);
+  rmSync(join(out, 'source'), { recursive: true, force: true });
+  const pack = packSource(dir, id, out);
+  const idx = writeIndex();
+  return { out, ...pack, count: idx.count };
+}
+
 if (isMain(import.meta.url)) {
   try {
-    const { pos } = parseArgs(process.argv.slice(2));
+    const { pos, flags } = parseArgs(process.argv.slice(2));
+    if (flags.has('repack')) {
+      const r = repack(resolveEntryDir(pos[0]));
+      console.log(`repacked ${r.out}: ${r.files} text files, source.zip ${r.zipBytes} bytes; index lists ${r.count} entries`);
+      process.exit(0);
+    }
     const res = await publish(resolveEntryDir(pos[0]));
     console.log(`published to ${res.out} in ${res.seconds}s; index now lists ${res.count} entries`);
   } catch (e) {

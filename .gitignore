@@ -12,3 +12,6 @@ next-env.d.ts
 *.tsbuildinfo
 .tmp/
 .fleet/
+
+# video entry gate artifacts (rendered drafts, contact sheets)
+content/videos/**/.gate/

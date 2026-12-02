@@ -1,0 +1,90 @@
+<!-- 来源：HyperFrames per-word-rise（只取「逐词从遮罩下方升起」技法），Apache-2.0，已修改 -->
+<template id="headline-template">
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/ibm-plex-sans.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #F6F5F2);
+      font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+    }
+    #hl-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 486px;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: center;
+      white-space: nowrap;
+      font-size: 120px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--ink, #121212);
+    }
+    .hl-mask { display: inline-block; overflow: hidden; }
+    .hl-word { display: inline-block; will-change: transform; }
+    .hl-accent { color: var(--accentColor, #D4412A); }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"headline","type":"string","label":"Headline, groups separated by | (3 to 5 groups)","default":"把想法|变成|能跑的|页面"},
+      {"id":"accentWord","type":"string","label":"Accent group (must equal one group of the headline)","default":"能跑的"},
+      {"id":"accentColor","type":"color","label":"Accent color","default":"#D4412A"},
+      {"id":"bg","type":"color","label":"Background","default":"#F6F5F2"},
+      {"id":"ink","type":"color","label":"Text color","default":"#121212"},
+      {"id":"fontSize","type":"number","label":"Font size","default":120,"min":64,"max":160,"step":4,"unit":"px"},
+      {"id":"stagger","type":"number","label":"Entrance stagger","default":0.07,"min":0.06,"max":0.09,"step":0.01,"unit":"s"},
+      {"id":"riseDuration","type":"number","label":"Entrance duration per group","default":0.69,"min":0.5,"max":0.9,"step":0.01,"unit":"s"},
+      {"id":"riseEase","type":"string","label":"Entrance ease","default":"expo.out"},
+      {"id":"exitStagger","type":"number","label":"Exit stagger","default":0.04,"min":0.02,"max":0.08,"step":0.01,"unit":"s"},
+      {"id":"exitDuration","type":"number","label":"Exit duration per group","default":0.28,"min":0.2,"max":0.4,"step":0.01,"unit":"s"},
+      {"id":"exitEase","type":"string","label":"Exit ease","default":"power3.in"}
+    ]' data-composition-id="headline" data-width="1920" data-height="1080">
+    <h1 id="hl-line">
+      <span class="hl-mask"><span class="hl-word">把想法</span></span>
+      <span class="hl-mask"><span class="hl-word">变成</span></span>
+      <span class="hl-mask"><span class="hl-word hl-accent" data-accent="1">能跑的</span></span>
+      <span class="hl-mask"><span class="hl-word">页面</span></span>
+    </h1>
+  </div>
+  <script>
+    (function () {
+      var D = { headline: "把想法|变成|能跑的|页面", accentWord: "能跑的", fontSize: 120, stagger: 0.07,
+        riseDuration: 0.69, riseEase: "expo.out", exitStagger: 0.04, exitDuration: 0.28, exitEase: "power3.in" };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var line = document.querySelector("#hl-line");
+      line.style.fontSize = get("fontSize") + "px";
+      if (get("headline") !== D.headline) {
+        line.innerHTML = "";
+        var groups = String(get("headline")).split("|");
+        groups.forEach(function (w, i) {
+          var m = document.createElement("span");
+          m.className = "hl-mask";
+          var s = document.createElement("span");
+          s.className = "hl-word" + (w === get("accentWord") ? " hl-accent" : "");
+          s.textContent = w + (i < groups.length - 1 && /^[A-Za-z0-9 .,'-]+$/.test(w) ? String.fromCharCode(160) : "");
+          m.appendChild(s);
+          line.appendChild(m);
+        });
+      }
+      var words = line.querySelectorAll(".hl-word");
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(words, { yPercent: 115 }, { yPercent: 0, duration: get("riseDuration"), ease: get("riseEase"), stagger: get("stagger") }, 0);
+      tl.to(words, { yPercent: -115, duration: get("exitDuration"), ease: get("exitEase"), stagger: get("exitStagger") }, 2.4);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["headline"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,183 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-camera-push-in-headline",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "缓推聚焦标题",
+    "en": "Slow Push-In Headline"
+  },
+  "summary": {
+    "zh": "一句居中的标题在一次不停顿的缓慢镜头推进里获得分量，标题层推得比背景层多，推完静止；适合任何片子里一句要被看清的主张。",
+    "en": "A centered headline gains weight in one slow, unbroken camera push; the headline layer pushes further than the background for a touch of depth, then holds still."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "开场或章节里一句要被认真读完的主张",
+      "需要克制、不抢戏、有一点电影感的标题镜头",
+      "中英文标题都能用，一句话、不超过两行"
+    ],
+    "en": [
+      "A single claim at the start of a film or chapter that deserves a slow read",
+      "A restrained, quiet, slightly cinematic title shot",
+      "Works for Chinese and English, one sentence of up to two lines"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要标题自己有入场动作的场景",
+      "多段文字或需要和其他元素同时运动的画面"
+    ],
+    "en": [
+      "Scenes where the title needs its own entrance animation",
+      "Multi-block text or frames where other elements move at the same time"
+    ]
+  },
+  "tags": [
+    "camera",
+    "push-in",
+    "headline",
+    "parallax",
+    "title",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "push",
+      "start": 0,
+      "duration": 3.6,
+      "purpose": {
+        "zh": "让标题在推进里获得分量",
+        "en": "Give the headline weight through the push"
+      },
+      "visual": {
+        "zh": "标题层 1.00 到 1.12，背景格子 1.00 到 1.05，同时开始同时结束，sine.inOut 不间断，3.6 秒",
+        "en": "Headline layer 1.00 to 1.12, background grid 1.00 to 1.05, same start and end, sine.inOut without a pause, 3.6 s"
+      },
+      "camera": "push-in",
+      "copy": {
+        "zh": "一个想法，值得被看清",
+        "en": "An idea worth seeing clearly"
+      }
+    },
+    {
+      "id": "settle",
+      "start": 3.6,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "推进停下，标题落在最舒服的大小",
+        "en": "The push ends and the headline sits at its best size"
+      },
+      "visual": {
+        "zh": "完全静止，没有任何动画",
+        "en": "Fully still, no tween at all"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "textScale",
+      "label": {
+        "zh": "标题层推进终点倍率",
+        "en": "Headline layer end scale"
+      },
+      "default": 1.12,
+      "min": 1.05,
+      "max": 1.25,
+      "role": "motion"
+    },
+    {
+      "id": "bgScale",
+      "label": {
+        "zh": "背景格子推进终点倍率（要小于标题层）",
+        "en": "Background grid end scale (below the headline layer)"
+      },
+      "default": 1.05,
+      "min": 1,
+      "max": 1.15,
+      "role": "motion"
+    },
+    {
+      "id": "pushDuration",
+      "label": {
+        "zh": "推进时长",
+        "en": "Push duration"
+      },
+      "default": 3.6,
+      "min": 3,
+      "max": 3.8,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "pushEase",
+      "label": {
+        "zh": "推进缓动",
+        "en": "Push ease"
+      },
+      "default": "sine.inOut",
+      "role": "motion"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "标题字号",
+        "en": "Headline font size"
+      },
+      "default": 120,
+      "min": 64,
+      "max": 160,
+      "unit": "px",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "headline",
+    "accentWord",
+    "accentColor",
+    "bg",
+    "ink",
+    "lineColor",
+    "fontSize",
+    "textScale",
+    "bgScale",
+    "pushDuration",
+    "pushEase"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "push-in",
+      "title": "Push In",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Serif SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Instrument Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 2,
+  "license": "Apache-2.0"
+}

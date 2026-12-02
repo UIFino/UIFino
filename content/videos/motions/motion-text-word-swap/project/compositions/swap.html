@@ -1,0 +1,154 @@
+<!-- 来源：HyperFrames kinetic-type-swap（只取「固定句子里一个词槽纵向滚动换词」的技法），Apache-2.0，已修改 -->
+<template id="swap-template">
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/ibm-plex-sans.woff2");
+      font-weight: 100 700;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #E8E6E1);
+      font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    #sw-line {
+      position: absolute;
+      left: 220px;
+      top: 410px;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .sw-fixed {
+      flex: none;
+      color: var(--ink, #1C1C1A);
+    }
+    #sw-slot {
+      position: relative;
+      flex: none;
+      overflow: hidden;
+    }
+    #sw-strip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      will-change: transform;
+    }
+    .sw-word {
+      white-space: nowrap;
+      color: var(--accentColor, #2F5BFF);
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"pre","type":"string","label":"Fixed text before the slot (English: Built for)","default":"为"},
+      {"id":"word1","type":"string","label":"First word in the slot (English: designers)","default":"设计师"},
+      {"id":"word2","type":"string","label":"Second word (English: engineers)","default":"工程师"},
+      {"id":"word3","type":"string","label":"Third word (English: founders)","default":"产品经理"},
+      {"id":"post","type":"string","label":"Fixed text after the slot, may be empty (English: empty)","default":"而做"},
+      {"id":"accentColor","type":"color","label":"Accent color of the swapped word","default":"#2F5BFF"},
+      {"id":"ink","type":"color","label":"Text color of the fixed words","default":"#1C1C1A"},
+      {"id":"bg","type":"color","label":"Background","default":"#E8E6E1"},
+      {"id":"fontSize","type":"number","label":"Max font size, shrinks to keep the widest sentence at 81% of the width","default":200,"min":120,"max":240,"step":4,"unit":"px"},
+      {"id":"swapOneAt","type":"number","label":"First swap start","default":1.1,"min":0.5,"max":2,"step":0.05,"unit":"s"},
+      {"id":"swapTwoAt","type":"number","label":"Second swap start, keep at least 1.4 s after the first","default":2.6,"min":1.9,"max":3.4,"step":0.05,"unit":"s"},
+      {"id":"swapDuration","type":"number","label":"Duration of each swap","default":0.4,"min":0.35,"max":0.45,"step":0.01,"unit":"s"},
+      {"id":"swapEase","type":"string","label":"Ease of the roll and the width change","default":"power3.inOut"}
+    ]' data-composition-id="swap" data-width="1920" data-height="1080">
+    <div id="sw-line">
+      <span id="sw-pre" class="sw-fixed">为</span>
+      <div id="sw-slot">
+        <div id="sw-strip" data-layout-allow-overflow>
+          <div class="sw-word">设计师</div>
+          <div class="sw-word">工程师</div>
+          <div class="sw-word">产品经理</div>
+        </div>
+      </div>
+      <span id="sw-post" class="sw-fixed">而做</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = { pre: "为", word1: "设计师", word2: "工程师", word3: "产品经理", post: "而做", fontSize: 200,
+        swapOneAt: 1.1, swapTwoAt: 2.6, swapDuration: 0.4, swapEase: "power3.inOut" };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== null ? v[k] : D[k]; }
+      var pre = String(get("pre"));
+      var post = String(get("post"));
+      var words = [String(get("word1")), String(get("word2")), String(get("word3"))];
+      var root = document.querySelector("#root");
+      var line = document.querySelector("#sw-line");
+      var preEl = document.querySelector("#sw-pre");
+      var postEl = document.querySelector("#sw-post");
+      var slot = document.querySelector("#sw-slot");
+      var strip = document.querySelector("#sw-strip");
+      var wordEls = Array.from(strip.children);
+      preEl.textContent = pre;
+      postEl.textContent = post;
+      wordEls.forEach(function (el, i) { el.textContent = words[i]; });
+      preEl.style.display = pre ? "" : "none";
+      postEl.style.display = post ? "" : "none";
+
+      function measure(text) {
+        var m = document.createElement("span");
+        m.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;display:inline-block";
+        m.textContent = text;
+        root.appendChild(m);
+        var w = m.getBoundingClientRect().width;
+        root.removeChild(m);
+        return w;
+      }
+
+      function build() {
+        var w100 = words.map(measure);
+        var pre100 = pre ? measure(pre) : 0;
+        var post100 = post ? measure(post) : 0;
+        var widest100 = pre100 + (pre ? 20 : 0) + Math.max.apply(null, w100) + (post ? 20 : 0) + post100;
+        var fs = Math.min(Number(get("fontSize")), Math.floor(156000 / widest100));
+        var lh = Math.round(fs * 1.3);
+        var gap = Math.round(fs * 0.2);
+        var ws = w100.map(function (w) { return Math.round((w * fs) / 100); });
+        var total = Math.round((widest100 * fs) / 100);
+        root.style.fontSize = fs + "px";
+        line.style.left = Math.round((1920 - total) / 2) + "px";
+        line.style.top = Math.round(540 - lh / 2) + "px";
+        line.style.height = lh + "px";
+        preEl.style.lineHeight = lh + "px";
+        postEl.style.lineHeight = lh + "px";
+        preEl.style.marginRight = gap + "px";
+        postEl.style.marginLeft = gap + "px";
+        slot.style.height = lh + "px";
+        slot.style.width = ws[0] + "px";
+        wordEls.forEach(function (el) { el.style.height = lh + "px"; el.style.lineHeight = lh + "px"; });
+        var d = Number(get("swapDuration"));
+        var ease = String(get("swapEase"));
+        var tl = gsap.timeline({ paused: true });
+        gsap.set(strip, { y: 0, filter: "blur(0px)" });
+        gsap.set(slot, { width: ws[0] });
+        [Number(get("swapOneAt")), Number(get("swapTwoAt"))].forEach(function (at, i) {
+          tl.fromTo(strip, { y: -lh * i }, { y: -lh * (i + 1), duration: d, ease: ease, immediateRender: false }, at);
+          tl.fromTo(strip, { filter: "blur(0px)" }, { filter: "blur(9px)", duration: d / 2, ease: "power2.out", immediateRender: false }, at);
+          tl.to(strip, { filter: "blur(0px)", duration: d / 2, ease: "power2.in" }, at + d / 2);
+          tl.fromTo(slot, { width: ws[i] }, { width: ws[i + 1], duration: d, ease: ease, immediateRender: false }, at);
+        });
+        window.__timelines = window.__timelines || {};
+        window.__timelines["swap"] = tl;
+      }
+
+      var loads = [];
+      try {
+        var sample = pre + words.join("") + post;
+        loads = ["IBM Plex Sans", "Noto Sans SC"].map(function (f) { return document.fonts.load("600 100px \"" + f + "\"", sample); });
+      } catch (e) {}
+      Promise.all(loads).then(build, build);
+    })();
+  </script>
+</template>

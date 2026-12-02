@@ -1,0 +1,43 @@
+{
+  "id": "motion-text-marker-highlight",
+  "publishedAt": "2026-12-02T15:32:45.676Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 61001,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 40840,
+    "at": 2.2
+  },
+  "beats": [
+    {
+      "id": "enter",
+      "file": "beats/enter.jpg",
+      "bytes": 38039,
+      "at": 0.35
+    },
+    {
+      "id": "wait",
+      "file": "beats/wait.jpg",
+      "bytes": 39590,
+      "at": 0.9
+    },
+    {
+      "id": "mark",
+      "file": "beats/mark.jpg",
+      "bytes": 40529,
+      "at": 1.4
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 40824,
+      "at": 2.85
+    }
+  ]
+}

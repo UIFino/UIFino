@@ -1,0 +1,101 @@
+<!-- 来源：HyperFrames push-in（只取「标题层与背景层按不同倍率缓推」技法），Apache-2.0，已修改 -->
+<template id="push-template">
+  <style>
+    @font-face {
+      font-family: "Noto Serif SC";
+      src: url("assets/fonts/noto-serif-sc.woff2");
+      font-weight: 200 900;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2");
+      font-weight: 400 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #0F1712);
+    }
+    #pi-ground {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, var(--lineColor, #25352B) 0 2px, transparent 2px),
+        linear-gradient(180deg, var(--lineColor, #25352B) 0 2px, transparent 2px);
+      background-size: 120px 120px;
+      background-position: 50% 50%;
+    }
+    #pi-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #pi-title {
+      max-width: 1300px;
+      text-align: center;
+      text-wrap: balance;
+      font-family: "Instrument Sans", "Noto Serif SC", serif;
+      font-size: 120px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      color: var(--ink, #ECF2EE);
+      transform-origin: 50% 50%;
+    }
+    #pi-title .pi-accent { color: var(--accentColor, #7FD99A); }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"headline","type":"string","label":"Headline","default":"一个想法，值得被看清"},
+      {"id":"accentWord","type":"string","label":"Accent word (must be a part of the headline, empty for none)","default":"看清"},
+      {"id":"accentColor","type":"color","label":"Accent color","default":"#7FD99A"},
+      {"id":"bg","type":"color","label":"Background","default":"#0F1712"},
+      {"id":"ink","type":"color","label":"Text color","default":"#ECF2EE"},
+      {"id":"lineColor","type":"color","label":"Texture line color","default":"#25352B"},
+      {"id":"fontSize","type":"number","label":"Font size","default":120,"min":64,"max":160,"step":4,"unit":"px"},
+      {"id":"textScale","type":"number","label":"Headline layer end scale","default":1.12,"min":1.05,"max":1.25,"step":0.01},
+      {"id":"bgScale","type":"number","label":"Background layer end scale (keep below the headline scale)","default":1.05,"min":1,"max":1.15,"step":0.01},
+      {"id":"pushDuration","type":"number","label":"Push duration","default":3.6,"min":3,"max":3.8,"step":0.1,"unit":"s"},
+      {"id":"pushEase","type":"string","label":"Push ease","default":"sine.inOut"}
+    ]' data-composition-id="push" data-width="1920" data-height="1080">
+    <div id="pi-ground"></div>
+    <div id="pi-stage">
+      <h1 id="pi-title">一个想法，值得被<span class="pi-accent">看清</span></h1>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = { headline: "一个想法，值得被看清", accentWord: "看清", fontSize: 120, textScale: 1.12,
+        bgScale: 1.05, pushDuration: 3.6, pushEase: "sine.inOut" };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var title = document.querySelector("#pi-title");
+      title.style.fontSize = get("fontSize") + "px";
+      var text = v.headline !== undefined ? String(v.headline) : D.headline;
+      var word = v.accentWord !== undefined ? String(v.accentWord) : D.accentWord;
+      if (text !== D.headline || word !== D.accentWord) {
+        title.textContent = "";
+        var at = word ? text.indexOf(word) : -1;
+        if (at < 0) {
+          title.appendChild(document.createTextNode(text));
+        } else {
+          var mark = document.createElement("span");
+          mark.className = "pi-accent";
+          mark.textContent = word;
+          title.appendChild(document.createTextNode(text.slice(0, at)));
+          title.appendChild(mark);
+          title.appendChild(document.createTextNode(text.slice(at + word.length)));
+        }
+      }
+      var tl = gsap.timeline({ paused: true });
+      var dur = Number(get("pushDuration"));
+      var ease = get("pushEase");
+      tl.fromTo("#pi-title", { scale: 1 }, { scale: Number(get("textScale")), duration: dur, ease: ease, force3D: false }, 0);
+      tl.fromTo("#pi-ground", { backgroundSize: "120px 120px" }, { backgroundSize: (120 * Number(get("bgScale"))) + "px " + (120 * Number(get("bgScale"))) + "px", duration: dur, ease: ease }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["push"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,157 @@
+<!-- 来源：HyperFrames zoom-through-transition（只取「穿过焦点卡进入下一幕」技法），Apache-2.0，已修改 -->
+<template id="zoom-template">
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("assets/fonts/hanken-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg, #F6F5F2);
+      font-family: "Hanken Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #zt-ground { position: absolute; inset: 0; background: var(--bg, #F6F5F2); }
+    #zt-cam { position: absolute; inset: 0; }
+    .zt-card {
+      position: absolute;
+      width: 592px;
+      height: 396px;
+      padding: 6px;
+      border: 2px solid var(--line, #E2DFD8);
+      border-radius: 16px;
+      background: var(--bg, #F6F5F2);
+      box-sizing: border-box;
+    }
+    .zt-title {
+      height: 56px;
+      padding-left: 8px;
+      line-height: 56px;
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--accentColor, #D4412A);
+      white-space: nowrap;
+    }
+    .zt-slot {
+      position: relative;
+      width: 576px;
+      height: 324px;
+      border-radius: 8px;
+      background: var(--line, #E2DFD8);
+      overflow: hidden;
+    }
+    #zt-hero { left: 664px; top: 314px; box-shadow: 0 8px 24px rgba(18, 18, 18, 0.08); }
+    #zt-next {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      background: var(--ink, #121212);
+    }
+    #zt-line {
+      position: absolute;
+      left: 192px;
+      top: 408px;
+      font-size: 120px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 156px;
+      color: var(--nextInk, #F6F5F2);
+      white-space: nowrap;
+    }
+    #zt-bar { position: absolute; left: 192px; top: 592px; width: 160px; height: 8px; background: var(--accentColor, #D4412A); }
+    #zt-g1 { left: -16px; top: -170px; }
+    #zt-g2 { left: 664px; top: -170px; }
+    #zt-g3 { left: 1344px; top: -170px; }
+    #zt-g4 { left: -16px; top: 314px; }
+    #zt-g5 { left: 1344px; top: 314px; }
+    #zt-g6 { left: -16px; top: 798px; }
+    #zt-g7 { left: 664px; top: 798px; }
+    #zt-g8 { left: 1344px; top: 798px; }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"cardTitle","type":"string","label":"Card title","default":"下一步"},
+      {"id":"nextText","type":"string","label":"Next scene line","default":"从这里开始"},
+      {"id":"bg","type":"color","label":"Background","default":"#F6F5F2"},
+      {"id":"ink","type":"color","label":"Next scene background","default":"#121212"},
+      {"id":"nextInk","type":"color","label":"Next scene text","default":"#F6F5F2"},
+      {"id":"line","type":"color","label":"Card line and empty slot","default":"#E2DFD8"},
+      {"id":"accentColor","type":"color","label":"Accent color","default":"#D4412A"},
+      {"id":"diveStart","type":"number","label":"Dive start","default":0.8,"min":0.3,"max":1.5,"step":0.05,"unit":"s"},
+      {"id":"inDuration","type":"number","label":"Accelerating part duration","default":0.4,"min":0.25,"max":0.6,"step":0.01,"unit":"s"},
+      {"id":"inEase","type":"string","label":"Accelerating part ease","default":"power3.in"},
+      {"id":"outDuration","type":"number","label":"Landing part duration","default":0.3,"min":0.2,"max":0.5,"step":0.01,"unit":"s"},
+      {"id":"outEase","type":"string","label":"Landing part ease","default":"expo.out"},
+      {"id":"inShare","type":"number","label":"Zoom progress at the end of the accelerating part","default":0.755,"min":0.6,"max":0.9,"step":0.005}
+    ]' data-composition-id="zoom" data-width="1920" data-height="1080">
+    <div id="zt-ground"></div>
+    <div id="zt-cam" data-layout-allow-overflow>
+      <div id="zt-g1" class="zt-card"><div class="zt-title"></div><div class="zt-slot"></div></div>
+      <div id="zt-g2" class="zt-card"><div class="zt-title"></div><div class="zt-slot"></div></div>
+      <div id="zt-g3" class="zt-card"><div class="zt-title"></div><div class="zt-slot"></div></div>
+      <div id="zt-g4" class="zt-card"><div class="zt-title"></div><div class="zt-slot"></div></div>
+      <div id="zt-g5" class="zt-card"><div class="zt-title"></div><div class="zt-slot"></div></div>
+      <div id="zt-g6" class="zt-card"><div class="zt-title"></div><div class="zt-slot"></div></div>
+      <div id="zt-g7" class="zt-card"><div class="zt-title"></div><div class="zt-slot"></div></div>
+      <div id="zt-g8" class="zt-card"><div class="zt-title"></div><div class="zt-slot"></div></div>
+      <div id="zt-hero" class="zt-card">
+        <div id="zt-title" class="zt-title" data-var-text="cardTitle">下一步</div>
+        <div id="zt-body" class="zt-slot">
+          <div id="zt-next">
+            <div id="zt-line" data-var-text="nextText">从这里开始</div>
+            <div id="zt-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = { diveStart: 0.8, inDuration: 0.4, inEase: "power3.in", outDuration: 0.3, outEase: "expo.out", inShare: 0.755 };
+      var BODY_RADIUS = 8;
+      var ZOOM = 10 / 3;
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".zt-card"));
+      var body = document.querySelector("#zt-body");
+      var next = document.querySelector("#zt-next");
+      gsap.set(next, { scale: 0.3, x: 0, y: 0, transformOrigin: "0px 0px" });
+      cards.forEach(function (c) {
+        gsap.set(c, { transformOrigin: (960 - c.offsetLeft) + "px " + (540 - c.offsetTop) + "px" });
+      });
+      function apply(p) {
+        gsap.set(cards, { scale: Math.pow(ZOOM, p) });
+        body.style.borderRadius = BODY_RADIUS * (1 - p) + "px";
+      }
+      apply(0);
+      var easeIn = gsap.parseEase(get("inEase"));
+      var easeOut = gsap.parseEase(get("outEase"));
+      var dIn = Number(get("inDuration"));
+      var dOut = Number(get("outDuration"));
+      var share = Number(get("inShare"));
+      var split = dIn / (dIn + dOut);
+      var state = { p: 0 };
+      var tl = gsap.timeline({ paused: true });
+      tl.to(state, {
+        p: 1,
+        duration: dIn + dOut,
+        ease: function (t) {
+          if (t < split) return share * easeIn(t / split);
+          return share + (1 - share) * easeOut((t - split) / (1 - split));
+        },
+        onUpdate: function () { apply(state.p); }
+      }, Number(get("diveStart")));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["zoom"] = tl;
+    })();
+  </script>
+</template>

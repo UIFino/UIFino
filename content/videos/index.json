@@ -399,14 +399,14 @@
     {
       "id": "motion-camera-pull-back-reveal",
       "layer": "motion",
-      "status": "draft",
+      "status": "published",
       "title": {
-        "zh": "待填写",
-        "en": "To be written"
+        "zh": "拉远揭示",
+        "en": "Pull-Back Reveal"
       },
       "summary": {
-        "zh": "待填写：一句话说明它是什么、什么时候用。",
-        "en": "To be written: one sentence on what it is and when to use it."
+        "zh": "镜头先贴着一个大数字停住，再用一次减速拉远，让整句话在拉远结束时刚好完整入画并停住；适合先给悬念再给答案的一句话。",
+        "en": "The camera holds tight on one big number, then makes a single decelerating pull-back that lands exactly on the full sentence; a suspense-then-answer beat for one line."
       },
       "purposes": [
         "any"
@@ -414,19 +414,28 @@
       "platforms": [
         "any"
       ],
-      "tags": [],
+      "tags": [
+        "camera",
+        "pull-back",
+        "reveal",
+        "suspense",
+        "headline",
+        "minimal"
+      ],
       "canvas": {
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "duration": 3
+        "duration": 4.5
       },
-      "uses": []
+      "uses": [],
+      "poster": "/videos/motion-camera-pull-back-reveal/poster.jpg",
+      "preview": "/videos/motion-camera-pull-back-reveal/preview.mp4"
     },
     {
       "id": "motion-camera-push-in-headline",
       "layer": "motion",
-      "status": "review",
+      "status": "published",
       "title": {
         "zh": "缓推聚焦标题",
         "en": "Slow Push-In Headline"
@@ -455,61 +464,89 @@
         "fps": 30,
         "duration": 4
       },
-      "uses": []
+      "uses": [],
+      "poster": "/videos/motion-camera-push-in-headline/poster.jpg",
+      "preview": "/videos/motion-camera-push-in-headline/preview.mp4"
     },
     {
       "id": "motion-caption-word-highlight",
       "layer": "motion",
-      "status": "draft",
+      "status": "published",
       "title": {
-        "zh": "待填写",
-        "en": "To be written"
+        "zh": "逐词高亮字幕",
+        "en": "Word-by-Word Highlight Captions"
       },
       "summary": {
-        "zh": "待填写：一句话说明它是什么、什么时候用。",
-        "en": "To be written: one sentence on what it is and when to use it."
+        "zh": "画面下方一行字幕跟着语速逐词变亮，一个半透明底色块在词与词之间滑动，两句之间整句切换；适合 B 站、抖音的口播和讲解片。",
+        "en": "A caption line at the bottom brightens word by word at speaking pace while one soft block slides from word to word, and whole lines swap; for talking-head and explainer videos."
       },
       "purposes": [
-        "any"
+        "tutorial",
+        "feature",
+        "brand"
       ],
       "platforms": [
-        "any"
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "wechat-channels"
       ],
-      "tags": [],
+      "tags": [
+        "captions",
+        "subtitle",
+        "word-highlight",
+        "karaoke",
+        "text",
+        "voiceover"
+      ],
       "canvas": {
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "duration": 3
+        "duration": 5
       },
-      "uses": []
+      "uses": [],
+      "poster": "/videos/motion-caption-word-highlight/poster.jpg",
+      "preview": "/videos/motion-caption-word-highlight/preview.mp4"
     },
     {
       "id": "motion-data-chart-story",
       "layer": "motion",
-      "status": "draft",
+      "status": "published",
       "title": {
-        "zh": "待填写",
-        "en": "To be written"
+        "zh": "按阅读顺序长出的柱状图",
+        "en": "Bar Chart Told in Reading Order"
       },
       "summary": {
-        "zh": "待填写：一句话说明它是什么、什么时候用。",
-        "en": "To be written: one sentence on what it is and when to use it."
+        "zh": "六根柱子从左到右依次长出，只有最后一根用强调色并标出数值，把图表变成一句结论；适合讲一个增长或对比的结论。",
+        "en": "Six bars grow left to right in reading order; only the last one takes the accent color and carries its value, so the chart makes one point."
       },
       "purposes": [
+        "launch",
+        "changelog",
+        "brand",
         "any"
       ],
       "platforms": [
         "any"
       ],
-      "tags": [],
+      "tags": [
+        "data",
+        "chart",
+        "bars",
+        "stagger",
+        "power3-out",
+        "minimal"
+      ],
       "canvas": {
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "duration": 3
+        "duration": 5
       },
-      "uses": []
+      "uses": [],
+      "poster": "/videos/motion-data-chart-story/poster.jpg",
+      "preview": "/videos/motion-data-chart-story/preview.mp4"
     },
     {
       "id": "motion-data-count-up",
@@ -663,14 +700,14 @@
     {
       "id": "motion-text-marker-highlight",
       "layer": "motion",
-      "status": "draft",
+      "status": "published",
       "title": {
-        "zh": "待填写",
-        "en": "To be written"
+        "zh": "记号笔划重点",
+        "en": "Marker Highlight"
       },
       "summary": {
-        "zh": "待填写：一句话说明它是什么、什么时候用。",
-        "en": "To be written: one sentence on what it is and when to use it."
+        "zh": "标题落定后停 0.4 秒，一笔半透明记号笔从左到右划过一个关键词，起笔收笔慢、中间快；适合在片中强调一句话里最重要的那个词。",
+        "en": "After the headline settles and rests 0.4 s, one semi-transparent marker stroke runs across a single key word, slow at both ends and fast in the middle; for stressing the one word that matters."
       },
       "purposes": [
         "any"
@@ -678,14 +715,23 @@
       "platforms": [
         "any"
       ],
-      "tags": [],
+      "tags": [
+        "title",
+        "emphasis",
+        "marker",
+        "svg-stroke",
+        "highlight",
+        "minimal"
+      ],
       "canvas": {
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "duration": 3
+        "duration": 4
       },
-      "uses": []
+      "uses": [],
+      "poster": "/videos/motion-text-marker-highlight/poster.jpg",
+      "preview": "/videos/motion-text-marker-highlight/preview.mp4"
     },
     {
       "id": "motion-text-mask-slam",
@@ -727,29 +773,41 @@
     {
       "id": "motion-text-word-swap",
       "layer": "motion",
-      "status": "draft",
+      "status": "published",
       "title": {
-        "zh": "待填写",
-        "en": "To be written"
+        "zh": "句中换词",
+        "en": "Word Swap in a Sentence"
       },
       "summary": {
-        "zh": "待填写：一句话说明它是什么、什么时候用。",
-        "en": "To be written: one sentence on what it is and when to use it."
+        "zh": "一句话固定不动，只有中间一个词像老虎机一样纵向滚动换成下一个，词槽宽度同步过渡；适合一句话讲三类人群、三种场景的发布片段。",
+        "en": "A sentence stays put while one word rolls vertically like a slot machine into the next, the slot width easing along; for naming three audiences or use cases in one line."
       },
       "purposes": [
-        "any"
+        "launch",
+        "feature",
+        "brand"
       ],
       "platforms": [
         "any"
       ],
-      "tags": [],
+      "tags": [
+        "text",
+        "kinetic-type",
+        "word-swap",
+        "slot-roll",
+        "mask",
+        "headline",
+        "accent"
+      ],
       "canvas": {
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "duration": 3
+        "duration": 5
       },
-      "uses": []
+      "uses": [],
+      "poster": "/videos/motion-text-word-swap/poster.jpg",
+      "preview": "/videos/motion-text-word-swap/preview.mp4"
     },
     {
       "id": "motion-transition-match-cut-shape",
@@ -790,14 +848,14 @@
     {
       "id": "motion-transition-zoom-through",
       "layer": "motion",
-      "status": "draft",
+      "status": "published",
       "title": {
-        "zh": "待填写",
-        "en": "To be written"
+        "zh": "穿卡转场",
+        "en": "Zoom Through the Card"
       },
       "summary": {
-        "zh": "待填写：一句话说明它是什么、什么时候用。",
-        "en": "To be written: one sentence on what it is and when to use it."
+        "zh": "镜头冲进牌墙中央的一张卡，卡窗口里的画面撑满屏幕就是下一幕，全程没有切换；适合从一个界面或一句话进入下一段。",
+        "en": "The camera dives into one card on a wall of cards; the scene sitting in its window fills the screen and becomes the next scene, with no cut."
       },
       "purposes": [
         "any"
@@ -805,14 +863,23 @@
       "platforms": [
         "any"
       ],
-      "tags": [],
+      "tags": [
+        "transition",
+        "zoom-through",
+        "card",
+        "camera",
+        "match-cut",
+        "minimal"
+      ],
       "canvas": {
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "duration": 3
+        "duration": 3.5
       },
-      "uses": []
+      "uses": [],
+      "poster": "/videos/motion-transition-zoom-through/poster.jpg",
+      "preview": "/videos/motion-transition-zoom-through/preview.mp4"
     },
     {
       "id": "motion-whip-pan",

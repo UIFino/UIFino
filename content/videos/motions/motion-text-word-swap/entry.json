@@ -1,0 +1,314 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-word-swap",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "句中换词",
+    "en": "Word Swap in a Sentence"
+  },
+  "summary": {
+    "zh": "一句话固定不动，只有中间一个词像老虎机一样纵向滚动换成下一个，词槽宽度同步过渡；适合一句话讲三类人群、三种场景的发布片段。",
+    "en": "A sentence stays put while one word rolls vertically like a slot machine into the next, the slot width easing along; for naming three audiences or use cases in one line."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "brand"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "一句话里需要列举 3 个并列的对象或场景",
+      "发布片、官网首屏、产品介绍里的主张句",
+      "每个词 3 到 4 个汉字，或一个短英文词"
+    ],
+    "en": [
+      "One sentence that names 3 parallel audiences or use cases",
+      "The claim line of a launch film, hero or product intro",
+      "Words of 3 to 4 Chinese characters or one short English word"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要整句一起换的场景",
+      "词太长、太多（超过 3 个）的列举",
+      "要求每个词都有配图的场景"
+    ],
+    "en": [
+      "Swapping the whole sentence at once",
+      "Long words or lists of more than 3",
+      "Each option needing its own picture"
+    ]
+  },
+  "tags": [
+    "text",
+    "kinetic-type",
+    "word-swap",
+    "slot-roll",
+    "mask",
+    "headline",
+    "accent"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "hold-1",
+      "start": 0,
+      "duration": 1.1,
+      "purpose": {
+        "zh": "让观众读完整句和第一个词",
+        "en": "Let the viewer read the sentence and the first word"
+      },
+      "visual": {
+        "zh": "整句静止，词槽里是设计师（强调色），其余字是深色",
+        "en": "Sentence still, the slot shows the first word in the accent color, the rest in ink"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "为 设计师 而做",
+        "en": "Built for designers"
+      }
+    },
+    {
+      "id": "swap-1",
+      "start": 1.1,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "第一次换词",
+        "en": "First swap"
+      },
+      "visual": {
+        "zh": "词带向上滚 260px，power3.inOut，0.4 秒，带 9px 峰值的拖影；两个词一样宽，句子其余部分不动",
+        "en": "The word strip rolls up 260 px, power3.inOut, 0.4 s; both words are the same width so nothing else moves"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "为 工程师 而做",
+        "en": "Built for engineers"
+      }
+    },
+    {
+      "id": "hold-2",
+      "start": 1.5,
+      "duration": 1.1,
+      "purpose": {
+        "zh": "读第二个词",
+        "en": "Read the second word"
+      },
+      "visual": {
+        "zh": "完全静止",
+        "en": "Fully still"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "swap-2",
+      "start": 2.6,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "第二次换词，词槽变宽",
+        "en": "Second swap, the slot widens"
+      },
+      "visual": {
+        "zh": "同样滚 0.4 秒，带 9px 峰值的拖影；词槽宽度 600 到 800px，同缓动，右边的「而做」跟着平滑右移 200px，「为」不动",
+        "en": "Same 0.4 s roll; slot width 600 to 800 px on the same ease, the trailing text glides 200 px right, the leading text never moves"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "为 产品经理 而做",
+        "en": "Built for founders"
+      }
+    },
+    {
+      "id": "hold-3",
+      "start": 3,
+      "duration": 2,
+      "purpose": {
+        "zh": "收尾停留",
+        "en": "Final hold"
+      },
+      "visual": {
+        "zh": "完全静止到结束，停留 2 秒",
+        "en": "Fully still to the end, 2 s"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "pre",
+      "label": {
+        "zh": "前缀",
+        "en": "Leading text"
+      },
+      "default": "为",
+      "role": "content"
+    },
+    {
+      "id": "word1",
+      "label": {
+        "zh": "第一个词",
+        "en": "First word"
+      },
+      "default": "设计师",
+      "role": "content"
+    },
+    {
+      "id": "word2",
+      "label": {
+        "zh": "第二个词",
+        "en": "Second word"
+      },
+      "default": "工程师",
+      "role": "content"
+    },
+    {
+      "id": "word3",
+      "label": {
+        "zh": "第三个词",
+        "en": "Third word"
+      },
+      "default": "产品经理",
+      "role": "content"
+    },
+    {
+      "id": "post",
+      "label": {
+        "zh": "后缀",
+        "en": "Trailing text"
+      },
+      "default": "而做",
+      "role": "content"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "强调色",
+        "en": "Accent color"
+      },
+      "default": "#2F5BFF",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "固定文字色",
+        "en": "Text color"
+      },
+      "default": "#1C1C1A",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#E8E6E1",
+      "role": "look"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "最大字号",
+        "en": "Max font size"
+      },
+      "default": 200,
+      "min": 120,
+      "max": 240,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "swapOneAt",
+      "label": {
+        "zh": "第一次换词起点",
+        "en": "First swap start"
+      },
+      "default": 1.1,
+      "min": 0.5,
+      "max": 2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "swapTwoAt",
+      "label": {
+        "zh": "第二次换词起点",
+        "en": "Second swap start"
+      },
+      "default": 2.6,
+      "min": 1.9,
+      "max": 3.4,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "swapDuration",
+      "label": {
+        "zh": "每次换词时长",
+        "en": "Swap duration"
+      },
+      "default": 0.4,
+      "min": 0.35,
+      "max": 0.45,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "swapEase",
+      "label": {
+        "zh": "换词缓动",
+        "en": "Swap ease"
+      },
+      "default": "power3.inOut",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "pre",
+    "word1",
+    "word2",
+    "word3",
+    "post",
+    "accentColor",
+    "ink",
+    "bg",
+    "fontSize",
+    "swapOneAt",
+    "swapTwoAt",
+    "swapDuration",
+    "swapEase"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "kinetic-type-swap",
+      "title": "Kinetic Type Swap",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 2,
+  "license": "Apache-2.0"
+}

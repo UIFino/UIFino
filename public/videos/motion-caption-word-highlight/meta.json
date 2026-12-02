@@ -1,0 +1,31 @@
+{
+  "id": "motion-caption-word-highlight",
+  "publishedAt": "2026-12-02T15:37:14.589Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 84721,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 26799,
+    "at": 1.5
+  },
+  "beats": [
+    {
+      "id": "line-1",
+      "file": "beats/line-1.jpg",
+      "bytes": 26799,
+      "at": 1.29
+    },
+    {
+      "id": "line-2",
+      "file": "beats/line-2.jpg",
+      "bytes": 27905,
+      "at": 3.79
+    }
+  ]
+}

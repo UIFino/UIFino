@@ -1,0 +1,165 @@
+<!-- 来源：HyperFrames caption-highlight、caption-pill-karaoke（只取「逐词高亮、整组切换」的技法），Apache-2.0，已修改 -->
+<template id="caption-template">
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("assets/fonts/hanken-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #caption-root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #0F1712);
+      font-family: "Hanken Grotesk", "Noto Sans SC", sans-serif;
+      font-weight: 500;
+    }
+    .cp-line {
+      position: absolute;
+      left: 0;
+      bottom: 120px;
+      width: 1920px;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+    }
+    .cp-inner {
+      position: relative;
+      display: flex;
+      white-space: nowrap;
+    }
+    .cp-block {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      background: var(--accentColor, #7FD99A);
+      border-radius: 8px;
+      opacity: 0;
+    }
+    .cp-word {
+      position: relative;
+      z-index: 1;
+      flex: none;
+      margin: 0 0.17em;
+      color: var(--dimInk, #8FA096);
+    }
+  </style>
+  <div id="caption-root" data-composition-variables='[
+      {"id":"line1","type":"string","label":"First caption line, words split by | (English: We turned great launch videos)","default":"我们|把|好看的|宣传片"},
+      {"id":"line2","type":"string","label":"Second caption line, words split by | (English: into scripts you can copy)","default":"拆成了|能|照抄的|剧本"},
+      {"id":"line1At","type":"number","label":"First word of line 1 starts being spoken","default":0.5,"min":0.3,"max":1.5,"step":0.05,"unit":"s"},
+      {"id":"charsPerSecond","type":"number","label":"Speech pace, characters per second (never above 9)","default":5.2,"min":3,"max":9,"step":0.1,"unit":"chars/s"},
+      {"id":"finishBy","type":"number","label":"Latest end of the last word; the pace is raised to fit it","default":4.7,"min":3.5,"max":4.8,"step":0.05,"unit":"s"},
+      {"id":"shiftDuration","type":"number","label":"Highlight block slide time between words","default":0.14,"min":0.08,"max":0.25,"step":0.01,"unit":"s"},
+      {"id":"blockOpacity","type":"number","label":"Opacity of the highlight block","default":0.22,"min":0.12,"max":0.35,"step":0.01},
+      {"id":"fontSize","type":"number","label":"Max caption size, shrinks so the line stays within 80% of the width","default":72,"min":44,"max":96,"step":2,"unit":"px"},
+      {"id":"accentColor","type":"color","label":"Highlight block color","default":"#7FD99A"},
+      {"id":"ink","type":"color","label":"Text color of the current and spoken words","default":"#ECF2EE"},
+      {"id":"dimInk","type":"color","label":"Text color of words not yet spoken","default":"#8FA096"},
+      {"id":"bg","type":"color","label":"Background color","default":"#0F1712"}
+    ]' data-composition-id="caption" data-width="1920" data-height="1080">
+    <div id="cp-line-1" class="cp-line"><div class="cp-inner"><div class="cp-block"></div></div></div>
+    <div id="cp-line-2" class="cp-line"><div class="cp-inner"><div class="cp-block"></div></div></div>
+  </div>
+  <script>
+    (function () {
+      var D = { line1: "我们|把|好看的|宣传片", line2: "拆成了|能|照抄的|剧本", line1At: 0.5, charsPerSecond: 5.2,
+        finishBy: 4.7, ink: "#ECF2EE", dimInk: "#8FA096", shiftDuration: 0.14, blockOpacity: 0.22, fontSize: 72 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== null ? v[k] : D[k]; }
+
+      function split(t) {
+        t = String(t).trim();
+        if (t.indexOf("|") >= 0) return t.split("|").map(function (s) { return s.trim(); }).filter(Boolean);
+        if (/\s/.test(t)) return t.split(/\s+/);
+        return Array.from(t);
+      }
+      function weight(w) {
+        var cjk = (w.match(/[㐀-鿿぀-ヿ가-힯]/g) || []).length;
+        return Math.max(1, cjk + 0.45 * (w.length - cjk));
+      }
+
+      var lineEls = [document.querySelector("#cp-line-1"), document.querySelector("#cp-line-2")];
+      var lines = [split(get("line1")), split(get("line2"))];
+      var weights = lines.map(function (ws) { return ws.map(weight); });
+      var sums = weights.map(function (w) { return w.reduce(function (a, b) { return a + b; }, 0); });
+
+      var ENTER = 0.3, HOLD = 0.2, EXIT = 0.15, SETTLE = 0.34;
+      var line1At = Number(get("line1At"));
+      var cps = Math.min(9, Math.max(Number(get("charsPerSecond")),
+        (sums[0] + sums[1]) / (Number(get("finishBy")) - line1At - (HOLD + EXIT + SETTLE))));
+
+      var wordEls = lines.map(function (ws, li) {
+        var inner = lineEls[li].querySelector(".cp-inner");
+        return ws.map(function (text) {
+          var el = document.createElement("div");
+          el.className = "cp-word";
+          el.textContent = text;
+          inner.appendChild(el);
+          return el;
+        });
+      });
+
+      function build() {
+        var maxW = 0;
+        lineEls.forEach(function (ln) { ln.style.fontSize = "100px"; });
+        lineEls.forEach(function (ln) { maxW = Math.max(maxW, ln.querySelector(".cp-inner").getBoundingClientRect().width); });
+        var fs = Math.max(44, Math.min(Number(get("fontSize")), Math.floor(1536 / maxW * 100)));
+        var lh = Math.round(fs * 1.3);
+        var pad = Math.round(fs * 0.11);
+        lineEls.forEach(function (ln, li) {
+          ln.style.fontSize = fs + "px";
+          ln.style.lineHeight = lh + "px";
+          wordEls[li].forEach(function (el) { el.style.height = lh + "px"; });
+          ln.querySelector(".cp-block").style.height = lh + "px";
+        });
+
+        var d = Number(get("shiftDuration"));
+        var op = Number(get("blockOpacity"));
+        var ink = String(get("ink"));
+        var dim = String(get("dimInk"));
+        var tl = gsap.timeline({ paused: true });
+        var start = line1At;
+        lineEls.forEach(function (ln, li) {
+          var block = ln.querySelector(".cp-block");
+          var els = wordEls[li];
+          var boxes = els.map(function (el) { return { x: el.offsetLeft - pad, w: el.offsetWidth + pad * 2 }; });
+          var t = start;
+          var starts = weights[li].map(function (w) { var s = t; t += w / cps; return s; });
+          var end = t;
+
+          tl.fromTo(ln, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: ENTER, ease: "expo.out" }, start - ENTER);
+          els.forEach(function (el, k) {
+            tl.fromTo(el, { color: dim }, { color: ink, duration: 0.12, ease: "power3.out" }, starts[k]);
+            if (k === 0) {
+              tl.fromTo(block, { opacity: 0, x: boxes[0].x, width: boxes[0].w }, { opacity: op, duration: 0.12, ease: "power2.out" }, starts[0] - 0.04);
+            } else {
+              tl.fromTo(block, { x: boxes[k - 1].x, width: boxes[k - 1].w }, { x: boxes[k].x, width: boxes[k].w, duration: d, ease: "power3.out", immediateRender: false }, starts[k] - 0.04);
+            }
+          });
+          if (li === lines.length - 1) {
+            tl.to(block, { opacity: 0, duration: 0.2, ease: "power2.in" }, end + 0.1);
+          } else {
+            tl.to(ln, { opacity: 0, filter: "blur(8px)", duration: EXIT, ease: "power3.in" }, end + HOLD);
+            start = end + HOLD + EXIT + SETTLE;
+          }
+        });
+        window.__timelines = window.__timelines || {};
+        window.__timelines["caption"] = tl;
+      }
+
+      var loads = [];
+      try {
+        var sample = lines.join("").replace(/\|/g, "") + "abcdefghijklmnopqrstuvwxyz";
+        loads = ["Hanken Grotesk", "Noto Sans SC"].map(function (f) { return document.fonts.load("500 100px \"" + f + "\"", sample); });
+      } catch (e) {}
+      Promise.all(loads).then(build, build);
+    })();
+  </script>
+</template>

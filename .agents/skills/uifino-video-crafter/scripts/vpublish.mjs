@@ -7,6 +7,7 @@ import { resolveEntryDir, parseArgs, isMain, entryId, readJson, writeJson, PUBLI
 import { checkEntry } from './lib/entry.mjs';
 import { pushDir, pullDir, sshRun, ENV_HEADER, REMOTE_ROOT } from './lib/remote.mjs';
 import { fontStepScript } from './lib/fonts.mjs';
+import { readText } from './lib/text.mjs';
 import { writeIndex } from './lib/index-build.mjs';
 
 const now = () => Date.now() / 1000;
@@ -46,7 +47,7 @@ export async function publish(dir) {
   if (entry.status !== 'review') throw new Error(`status is "${entry.status}"; vpublish needs "review"`);
   const reviewFile = join(dir, 'REVIEW.md');
   if (!existsSync(reviewFile)) throw new Error('REVIEW.md is missing');
-  const v = reviewVerdict(readFileSync(reviewFile, 'utf8'));
+  const v = reviewVerdict(readText(reviewFile));
   if (!v.pass) throw new Error(v.why);
 
   const W = `${REMOTE_ROOT}/work/${id}`;

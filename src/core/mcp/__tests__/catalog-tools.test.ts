@@ -149,7 +149,8 @@ describe("tool answers stay inside the context budget", () => {
       expect(outcome.text).toContain("## Files");
       // templates install through shadcn; videos are references delivered as a ZIP
       expect(outcome.text).toContain(kind === "template" ? "npx shadcn@latest add" : "ZIP: ");
-      expect(outcome.text).toContain(AI_TOOL_NAMES.files);
+      // a video inlines its two small docs, so there is nothing deferred to fetch by path
+      if (kind === "template") expect(outcome.text).toContain(AI_TOOL_NAMES.files);
       expect(outcome.text).not.toMatch(/^### .+\.tsx$/m);
     }
   });

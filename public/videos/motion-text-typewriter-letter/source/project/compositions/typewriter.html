@@ -1,0 +1,169 @@
+<!-- 来源：HyperFrames typewriter、typed-prompt（只取逐字出现加确定性光标的技法），Apache-2.0，已修改 -->
+<template id="typewriter-template">
+  <style>
+    @font-face {
+      font-family: "Noto Serif SC";
+      src: url("assets/fonts/noto-serif-sc.woff2");
+      font-weight: 200 900;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2");
+      font-weight: 400 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #F6F5F2);
+      font-family: "Instrument Sans", "Noto Serif SC", serif;
+      font-weight: 500;
+    }
+    #ty-line {
+      position: absolute;
+      left: 0;
+      top: 0;
+      white-space: pre;
+      color: var(--ink, #121212);
+    }
+    .ty-ch {
+      opacity: 0;
+    }
+    #ty-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: var(--ink, #121212);
+      will-change: transform;
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"text","type":"string","label":"Sentence to type (English: Hi. This is what we spent a year on.)","default":"你好，这是我们准备了一年的东西。"},
+      {"id":"fontSize","type":"number","label":"Max font size, shrinks to keep the sentence inside 1536 px","default":88,"min":56,"max":120,"step":2,"unit":"px"},
+      {"id":"startAt","type":"number","label":"First character lands","default":1,"min":0.3,"max":2,"step":0.05,"unit":"s"},
+      {"id":"seed","type":"number","label":"Random seed for the keystroke gaps","default":7,"min":1,"max":999,"step":1},
+      {"id":"gapMin","type":"number","label":"Shortest gap between characters","default":0.055,"min":0.03,"max":0.1,"step":0.005,"unit":"s"},
+      {"id":"gapMax","type":"number","label":"Longest gap between characters","default":0.09,"min":0.05,"max":0.15,"step":0.005,"unit":"s"},
+      {"id":"commaPause","type":"number","label":"Pause after a comma","default":0.35,"min":0.2,"max":0.6,"step":0.05,"unit":"s"},
+      {"id":"endPause","type":"number","label":"Pause after a sentence end","default":0.6,"min":0.3,"max":1,"step":0.05,"unit":"s"},
+      {"id":"blinkAfter","type":"number","label":"Idle time before the cursor starts blinking","default":0.3,"min":0.2,"max":0.6,"step":0.05,"unit":"s"},
+      {"id":"blinkPeriod","type":"number","label":"Blink period, half on and half off","default":1,"min":0.6,"max":1.4,"step":0.1,"unit":"s"},
+      {"id":"retractDelay","type":"number","label":"Delay from the last character to the cursor retracting","default":0.8,"min":0.4,"max":1.5,"step":0.05,"unit":"s"},
+      {"id":"ink","type":"color","label":"Text and cursor color","default":"#121212"},
+      {"id":"bg","type":"color","label":"Background","default":"#F6F5F2"}
+    ]' data-composition-id="typewriter" data-width="1920" data-height="1080">
+    <div id="ty-line"></div>
+    <div id="ty-cursor"></div>
+  </div>
+  <script>
+    (function () {
+      var D = { text: "你好，这是我们准备了一年的东西。", fontSize: 88, startAt: 1, seed: 7, gapMin: 0.055, gapMax: 0.09,
+        commaPause: 0.35, endPause: 0.6, blinkAfter: 0.3, blinkPeriod: 1, retractDelay: 0.8 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== null ? v[k] : D[k]; }
+      var text = String(get("text"));
+      var chars = Array.from(text);
+      var root = document.querySelector("#root");
+      var line = document.querySelector("#ty-line");
+      var cursor = document.querySelector("#ty-cursor");
+      var els = chars.map(function (c) {
+        var s = document.createElement("span");
+        s.className = "ty-ch";
+        s.textContent = c;
+        line.appendChild(s);
+        return s;
+      });
+
+      function rng(seed) {
+        var a = seed | 0;
+        return function () {
+          a = (a + 0x6D2B79F5) | 0;
+          var t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function ms(x) { return Math.round(x * 1000) / 1000; }
+
+      function build() {
+        line.style.fontSize = "100px";
+        var w100 = line.getBoundingClientRect().width;
+        var fs = Math.min(Number(get("fontSize")), Math.floor((1536 / w100) * 100));
+        var lh = Math.round(fs * 1.3);
+        line.style.fontSize = fs + "px";
+        line.style.lineHeight = lh + "px";
+        var width = line.getBoundingClientRect().width;
+        var left = Math.round((1920 - width) / 2);
+        var top = Math.round(540 - lh / 2);
+        line.style.left = left + "px";
+        line.style.top = top + "px";
+
+        var cw = Math.round(fs * 0.045);
+        var ch = Math.round(fs * 1.05);
+        var nudge = Math.round(fs * 0.03);
+        cursor.style.width = cw + "px";
+        cursor.style.height = ch + "px";
+        cursor.style.top = Math.round(540 - ch / 2) + "px";
+
+        var rootLeft = root.getBoundingClientRect().left;
+        var xs = els.map(function (el) { return Math.round(el.getBoundingClientRect().right - rootLeft) + nudge; });
+        var x0 = left;
+
+        var rand = rng(Number(get("seed")));
+        var gmin = Number(get("gapMin")), gmax = Number(get("gapMax"));
+        var times = [];
+        var t = Number(get("startAt"));
+        for (var i = 0; i < chars.length; i++) {
+          if (i > 0) {
+            var p = chars[i - 1];
+            var g = gmin + rand() * (gmax - gmin);
+            if (/[,，、;；:：]/.test(p)) g = Number(get("commaPause"));
+            else if (/[。！？!?…]/.test(p) || (p === "." && chars[i] === " ")) g = Number(get("endPause"));
+            t += g;
+          }
+          times.push(ms(t));
+        }
+        var lastAt = times[times.length - 1];
+        var retractAt = ms(lastAt + Number(get("retractDelay")));
+        var blinkAfter = Number(get("blinkAfter"));
+        var half = Number(get("blinkPeriod")) / 2;
+
+        var tl = gsap.timeline({ paused: true });
+        gsap.set(els, { opacity: 0 });
+        gsap.set(cursor, { x: x0, opacity: 1, scaleY: 1 });
+
+        var state = 1;
+        function cursorTo(value, at) {
+          if (value === state) return;
+          tl.fromTo(cursor, { opacity: state }, { opacity: value, duration: 0.001, immediateRender: false }, at);
+          state = value;
+        }
+        function idle(from, until) {
+          var k = 0;
+          while (ms(from + blinkAfter + k * half) < until - 1e-6) {
+            cursorTo(k % 2 === 0 ? 0 : 1, ms(from + blinkAfter + k * half));
+            k++;
+          }
+          cursorTo(1, until);
+        }
+
+        idle(0, times[0]);
+        for (var j = 0; j < chars.length; j++) {
+          tl.fromTo(els[j], { opacity: 0 }, { opacity: 1, duration: 0.001, immediateRender: false }, times[j]);
+          tl.fromTo(cursor, { x: j === 0 ? x0 : xs[j - 1] }, { x: xs[j], duration: 0.001, immediateRender: false }, times[j]);
+          idle(times[j], j + 1 < chars.length ? times[j + 1] : retractAt);
+        }
+        tl.fromTo(cursor, { scaleY: 1 }, { scaleY: 0, duration: 0.2, ease: "power3.in", immediateRender: false }, retractAt);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["typewriter"] = tl;
+      }
+
+      var loads = [];
+      try {
+        loads = ["Noto Serif SC", "Instrument Sans"].map(function (f) { return document.fonts.load("500 100px \"" + f + "\"", text); });
+      } catch (e) {}
+      Promise.all(loads).then(build, build);
+    })();
+  </script>
+</template>

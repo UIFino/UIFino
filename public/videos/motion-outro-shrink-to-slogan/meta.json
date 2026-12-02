@@ -1,0 +1,43 @@
+{
+  "id": "motion-outro-shrink-to-slogan",
+  "publishedAt": "2026-12-02T17:22:13.729Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 58134,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 28544,
+    "at": 2.5
+  },
+  "beats": [
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 26285,
+      "at": 0.4
+    },
+    {
+      "id": "shrink",
+      "file": "beats/shrink.jpg",
+      "bytes": 20979,
+      "at": 1.2
+    },
+    {
+      "id": "settle",
+      "file": "beats/settle.jpg",
+      "bytes": 28535,
+      "at": 1.8
+    },
+    {
+      "id": "end",
+      "file": "beats/end.jpg",
+      "bytes": 28551,
+      "at": 3.25
+    }
+  ]
+}

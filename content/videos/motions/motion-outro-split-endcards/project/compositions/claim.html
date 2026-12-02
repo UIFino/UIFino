@@ -1,0 +1,54 @@
+<!-- 来源：HyperFrames titlecard-lockup（只取「一张卡只放一样东西、居中、落定后静止」的技法），Apache-2.0，已修改 -->
+<template id="claim-template">
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("assets/fonts/schibsted-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg, #0E0E10);
+      font-family: "Schibsted Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #claim-text {
+      max-width: 1520px;
+      text-align: center;
+      text-wrap: balance;
+      font-size: 120px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 150px;
+      color: var(--ink, #F4F4F2);
+    }
+    #claim-tail { color: var(--accent, #F2B544); }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"claimLead","type":"string","label":"Claim, first half","default":"照着好参考，"},
+      {"id":"claimTail","type":"string","label":"Claim, second half (accent color)","default":"做出好视频"},
+      {"id":"accent","type":"color","label":"Accent color (second half)","default":"#F2B544"},
+      {"id":"bg","type":"color","label":"Background","default":"#0E0E10"},
+      {"id":"ink","type":"color","label":"Text color","default":"#F4F4F2"}
+    ]' data-composition-id="claim" data-width="1920" data-height="1080">
+    <div data-endcard>
+      <p id="claim-text"><span id="claim-lead" data-var-text="claimLead">照着好参考，</span><span id="claim-tail" data-var-text="claimTail">做出好视频</span></p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.set("#claim-text", { opacity: 1 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["claim"] = tl;
+    })();
+  </script>
+</template>

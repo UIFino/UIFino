@@ -103,6 +103,37 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/motion-camera-push-in-headline/preview.mp4"
   },
   {
+    "id": "motion-camera-truck-push",
+    "layer": "motion",
+    "title": {
+      "zh": "横移推近",
+      "en": "Truck and Push"
+    },
+    "summary": {
+      "zh": "一句比画面还宽的长句，镜头边横移边轻推，横移和推近用同一条缓动同时开始同时结束，停在句尾的关键词上；适合一句话的收束主张。",
+      "en": "A sentence wider than the frame: the camera trucks across it while pushing in slightly, one ease for both, and stops on the final key word."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "camera",
+      "truck",
+      "push-in",
+      "parallax",
+      "headline",
+      "minimal"
+    ],
+    "duration": 4.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-camera-truck-push/poster.jpg",
+    "video": "/videos/motion-camera-truck-push/preview.mp4"
+  },
+  {
     "id": "motion-caption-word-highlight",
     "layer": "motion",
     "title": {
@@ -137,6 +168,37 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-caption-word-highlight/poster.jpg",
     "video": "/videos/motion-caption-word-highlight/preview.mp4"
+  },
+  {
+    "id": "motion-data-before-after",
+    "layer": "motion",
+    "title": {
+      "zh": "划掉旧数字",
+      "en": "Strike Out the Old Number"
+    },
+    "summary": {
+      "zh": "旧数字先出现，一条线从左到右把它划掉并变灰，新数字晚一点在右边用强调色落定；做前后对比时用，对比只做一次。",
+      "en": "The old number appears, a line strikes it out left to right and dims it, then the new number lands beside it in the accent color; a one-shot before-and-after comparison."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "data",
+      "strikethrough",
+      "before-after",
+      "comparison",
+      "text",
+      "minimal"
+    ],
+    "duration": 4,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-data-before-after/poster.jpg",
+    "video": "/videos/motion-data-before-after/preview.mp4"
   },
   {
     "id": "motion-data-chart-story",
@@ -238,6 +300,71 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/motion-headline-settle/preview.mp4"
   },
   {
+    "id": "motion-list-scroll-settle",
+    "layer": "motion",
+    "title": {
+      "zh": "快滚停在目标行",
+      "en": "List Scroll Settle"
+    },
+    "summary": {
+      "zh": "一列词先加速、再长尾减速向上滚动，不回弹地停在画面中线的目标词上，停稳后目标词变亮、其余压暗；适合「从一堆选项里选中一个」的转折。",
+      "en": "A column of words accelerates then decelerates on a long tail, lands on the target word at the vertical center without bounce, then the target lights up while the rest dim; for picking one option out of many."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "list",
+      "scroll",
+      "slot",
+      "ticker",
+      "text",
+      "motion-blur",
+      "minimal"
+    ],
+    "duration": 4,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-list-scroll-settle/poster.jpg",
+    "video": "/videos/motion-list-scroll-settle/preview.mp4"
+  },
+  {
+    "id": "motion-list-spec-lines",
+    "layer": "motion",
+    "title": {
+      "zh": "卖点逐行落定",
+      "en": "Spec Lines Settle"
+    },
+    "summary": {
+      "zh": "三行卖点从左侧依次滑入并落定，不用圆点和图标，最后一行用强调色收住；适合讲参数和结果的卖点页。",
+      "en": "Three selling points slide in from the left one after another and settle, with no bullets or icons; the last line takes the accent color. For spec-and-result lists."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "list",
+      "text-reveal",
+      "stagger",
+      "slide",
+      "minimal",
+      "specs"
+    ],
+    "duration": 5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-list-spec-lines/poster.jpg",
+    "video": "/videos/motion-list-spec-lines/preview.mp4"
+  },
+  {
     "id": "motion-outro-cta-lockup",
     "layer": "motion",
     "title": {
@@ -268,6 +395,100 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-outro-cta-lockup/poster.jpg",
     "video": "/videos/motion-outro-cta-lockup/preview.mp4"
+  },
+  {
+    "id": "motion-outro-shrink-to-slogan",
+    "layer": "motion",
+    "title": {
+      "zh": "字标收小让位",
+      "en": "Shrink to Slogan"
+    },
+    "summary": {
+      "zh": "大字标先停一拍，再收小上移，口号在收小到一半时从下方升起，两者组成上下结构的结尾并静止；适合任何片子的最后 4 秒。",
+      "en": "A big wordmark holds a beat, shrinks and moves up, a slogan rises halfway through, and the pair settles into a still stacked end card; for the last seconds of any film."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "outro",
+      "end-card",
+      "logo",
+      "wordmark",
+      "lockup",
+      "scale",
+      "minimal"
+    ],
+    "duration": 4.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-outro-shrink-to-slogan/poster.jpg",
+    "video": "/videos/motion-outro-shrink-to-slogan/preview.mp4"
+  },
+  {
+    "id": "motion-outro-split-endcards",
+    "layer": "motion",
+    "title": {
+      "zh": "分屏收尾三连卡",
+      "en": "Split End Cards"
+    },
+    "summary": {
+      "zh": "收尾拆成三张卡依次硬切：一句主张、一个网址、一个字标，每张只放一样东西、位置相同、各停够读完；适合任何片子的结尾。",
+      "en": "The ending split into three hard-cut cards: one claim, one address, one wordmark, each alone, in the same place, each held long enough to read; a closer for any film."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "end-card",
+      "outro",
+      "hard-cut",
+      "wordmark",
+      "minimal",
+      "dark"
+    ],
+    "duration": 5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-outro-split-endcards/poster.jpg",
+    "video": "/videos/motion-outro-split-endcards/preview.mp4"
+  },
+  {
+    "id": "motion-text-complete-the-line",
+    "layer": "motion",
+    "title": {
+      "zh": "先留半句再补全",
+      "en": "Complete the Line"
+    },
+    "summary": {
+      "zh": "前半句先落定并停住，等观众开始猜，后半句再用强调色从旁边推进来补全；前半句纹丝不动，适合一句有转折的主张。",
+      "en": "The first half of a line lands and holds so the viewer starts guessing, then the second half pushes in in the accent color; the first half never moves. For a claim with a turn in it."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "title",
+      "text-reveal",
+      "mask",
+      "two-part",
+      "accent",
+      "suspense"
+    ],
+    "duration": 4,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-complete-the-line/poster.jpg",
+    "video": "/videos/motion-text-complete-the-line/preview.mp4"
   },
   {
     "id": "motion-text-focus-pull",
@@ -365,6 +586,135 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/motion-text-mask-slam/preview.mp4"
   },
   {
+    "id": "motion-text-question-stack",
+    "layer": "motion",
+    "title": {
+      "zh": "三问连抛",
+      "en": "Question Stack"
+    },
+    "summary": {
+      "zh": "三个短问题一句接一句升入，间隔 1.1 秒、0.8 秒越来越快，前一句变淡到 35% 留在原处，只有最新一句全亮；适合发布片开头连抛痛点。",
+      "en": "Three short questions rise in one after another, gaps of 1.1 s then 0.8 s so it speeds up; each earlier line dims to 35% and stays put, so only the newest is fully lit. For opening a launch film with a run of pain points."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "title",
+      "text-reveal",
+      "stack",
+      "question",
+      "rhythm",
+      "opening"
+    ],
+    "duration": 5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-question-stack/poster.jpg",
+    "video": "/videos/motion-text-question-stack/preview.mp4"
+  },
+  {
+    "id": "motion-text-status-flip",
+    "layer": "motion",
+    "title": {
+      "zh": "状态词翻转",
+      "en": "Status Word Flip"
+    },
+    "summary": {
+      "zh": "任务名固定不动，下方状态词在等待时只有省略点每 0.3 秒加一个，完成时纵向翻转成强调色的「已完成」；适合用状态变化交代生成、渲染、发布的进度。",
+      "en": "The task name never moves; while waiting only the dots under it grow every 0.3 s, then the status word rolls vertically into the accent-colored Done. For showing progress through a state change."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "changelog"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "text",
+      "status",
+      "state-change",
+      "mask",
+      "slot-roll",
+      "accent",
+      "dots"
+    ],
+    "duration": 4,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-status-flip/poster.jpg",
+    "video": "/videos/motion-text-status-flip/preview.mp4"
+  },
+  {
+    "id": "motion-text-typewriter-letter",
+    "layer": "motion",
+    "title": {
+      "zh": "写信式逐字打出",
+      "en": "Typed Like a Letter"
+    },
+    "summary": {
+      "zh": "一句开场白像写信一样逐字打出，每字间隔 55 到 90 毫秒，逗号、句号处停顿，光标只在停顿时闪烁，打完收起、整句静止；适合发布片的第一句话。",
+      "en": "An opening line types itself one character at a time like a letter: 55 to 90 ms per key, longer stops at commas and full stops, a cursor that blinks only while idle and retracts when done; for the first line of a launch film."
+    },
+    "purposes": [
+      "launch",
+      "brand"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "text",
+      "typewriter",
+      "cursor",
+      "opening-line",
+      "human-rhythm",
+      "seeded-random"
+    ],
+    "duration": 5.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-typewriter-letter/poster.jpg",
+    "video": "/videos/motion-text-typewriter-letter/preview.mp4"
+  },
+  {
+    "id": "motion-text-weight-wave",
+    "layer": "motion",
+    "title": {
+      "zh": "字重波",
+      "en": "Weight Wave"
+    },
+    "summary": {
+      "zh": "一句标题从最细开始，一道约 3 个字宽的加粗波从左扫到右，波过之后字落回常规粗细，最后只留强调词最粗；只动字重，不动大小和位置，适合片头主张和章节句。",
+      "en": "A line starts at its thinnest; a bold wave about three characters wide sweeps left to right, each character settles at regular weight, and only the accent word ends heaviest. Weight only, no size or position change; for an opening claim or a chapter line."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "title",
+      "text-reveal",
+      "variable-font",
+      "font-weight",
+      "kinetic-type",
+      "headline",
+      "minimal"
+    ],
+    "duration": 4,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-weight-wave/poster.jpg",
+    "video": "/videos/motion-text-weight-wave/preview.mp4"
+  },
+  {
     "id": "motion-text-word-swap",
     "layer": "motion",
     "title": {
@@ -399,6 +749,68 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/motion-text-word-swap/preview.mp4"
   },
   {
+    "id": "motion-transition-dip-to-black",
+    "layer": "motion",
+    "title": {
+      "zh": "黑场断句",
+      "en": "Dip to Black"
+    },
+    "summary": {
+      "zh": "第一句落定后硬切成纯黑停 0.4 秒，再硬切到浅色底上已就位的第二句，用黑场把两段话断开；适合两段话之间需要明显停顿的地方。",
+      "en": "A hard cut to pure black for 0.4 s after the first line settles, then a hard cut to a light ground with the second line already in place; a clean full stop between two statements."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "transition",
+      "dip-to-black",
+      "hard-cut",
+      "text",
+      "minimal",
+      "pacing"
+    ],
+    "duration": 3.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-transition-dip-to-black/poster.jpg",
+    "video": "/videos/motion-transition-dip-to-black/preview.mp4"
+  },
+  {
+    "id": "motion-transition-hard-wipe",
+    "layer": "motion",
+    "title": {
+      "zh": "硬边擦除",
+      "en": "Hard-Edge Wipe"
+    },
+    "summary": {
+      "zh": "一条强调色竖边从右往左扫过画面，边走过的地方露出下一幕，两幕各自静止；适合两句话之间干脆地换场。",
+      "en": "A hard accent-colored edge sweeps right to left and reveals the next scene behind it, while both scenes stay still; for a clean change between two lines."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "transition",
+      "wipe",
+      "hard-edge",
+      "accent",
+      "minimal",
+      "contrast"
+    ],
+    "duration": 4.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-transition-hard-wipe/poster.jpg",
+    "video": "/videos/motion-transition-hard-wipe/preview.mp4"
+  },
+  {
     "id": "motion-transition-match-cut-shape",
     "layer": "motion",
     "title": {
@@ -428,6 +840,40 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-transition-match-cut-shape/poster.jpg",
     "video": "/videos/motion-transition-match-cut-shape/preview.mp4"
+  },
+  {
+    "id": "motion-transition-waveform-to-text",
+    "layer": "motion",
+    "title": {
+      "zh": "声波变文字",
+      "en": "Waveform to Text"
+    },
+    "summary": {
+      "zh": "一条声波线收拢成三条横线，三行文字从横线的位置和宽度里逐行显出；适合把录音、语音、会议接到文字纪要的转场。",
+      "en": "A waveform collapses into three flat lines, and three text lines open out of those exact lines one after another; a bridge from audio or meetings to written notes."
+    },
+    "purposes": [
+      "feature",
+      "launch",
+      "tutorial"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "transition",
+      "waveform",
+      "svg",
+      "shape-continuity",
+      "text-reveal",
+      "clip-path",
+      "minimal"
+    ],
+    "duration": 4.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-transition-waveform-to-text/poster.jpg",
+    "video": "/videos/motion-transition-waveform-to-text/preview.mp4"
   },
   {
     "id": "motion-transition-zoom-through",

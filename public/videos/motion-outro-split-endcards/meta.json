@@ -1,0 +1,37 @@
+{
+  "id": "motion-outro-split-endcards",
+  "publishedAt": "2026-12-02T17:21:46.165Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 38728,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 52183,
+    "at": 0.5
+  },
+  "beats": [
+    {
+      "id": "claim",
+      "file": "beats/claim.jpg",
+      "bytes": 52186,
+      "at": 0.65
+    },
+    {
+      "id": "url",
+      "file": "beats/url.jpg",
+      "bytes": 17870,
+      "at": 2.05
+    },
+    {
+      "id": "mark",
+      "file": "beats/mark.jpg",
+      "bytes": 18244,
+      "at": 3.9
+    }
+  ]
+}

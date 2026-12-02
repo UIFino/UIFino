@@ -1,0 +1,325 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-question-stack",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "三问连抛",
+    "en": "Question Stack"
+  },
+  "summary": {
+    "zh": "三个短问题一句接一句升入，间隔 1.1 秒、0.8 秒越来越快，前一句变淡到 35% 留在原处，只有最新一句全亮；适合发布片开头连抛痛点。",
+    "en": "Three short questions rise in one after another, gaps of 1.1 s then 0.8 s so it speeds up; each earlier line dims to 35% and stays put, so only the newest is fully lit. For opening a launch film with a run of pain points."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "开场连抛三个痛点或疑问",
+      "每句中文 4 到 8 个字，或英文 3 到 6 个词",
+      "需要节奏越来越紧的发布片开头"
+    ],
+    "en": [
+      "Opening with three pain points or questions",
+      "Each line about 4 to 8 Chinese characters, or 3 to 6 English words",
+      "A launch-film opening that should tighten as it goes"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "要一次读完的长句",
+      "超过三句的清单",
+      "需要逐字打出的场合"
+    ],
+    "en": [
+      "Long lines meant to be read in one go",
+      "Lists of more than three lines",
+      "When you want a typewriter effect"
+    ]
+  },
+  "tags": [
+    "title",
+    "text-reveal",
+    "stack",
+    "question",
+    "rhythm",
+    "opening"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "first",
+      "start": 0,
+      "duration": 1.4,
+      "purpose": {
+        "zh": "抛出第一问",
+        "en": "Throw the first question"
+      },
+      "visual": {
+        "zh": "0.3 秒前只有底色；第一句从下方 24px 升入并停住",
+        "en": "Ground only until 0.3 s; the first line rises 24 px and holds"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "要做发布片？",
+        "en": "Need a launch film?"
+      }
+    },
+    {
+      "id": "second",
+      "start": 1.4,
+      "duration": 0.8,
+      "purpose": {
+        "zh": "第二问，节奏加快",
+        "en": "Second question, faster"
+      },
+      "visual": {
+        "zh": "第二句升入，第一句让位到 35% 不动",
+        "en": "The second line rises in, the first dims to 35% and stays"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "不会分镜？",
+        "en": "No storyboard?"
+      }
+    },
+    {
+      "id": "third",
+      "start": 2.2,
+      "duration": 0.45,
+      "purpose": {
+        "zh": "第三问，更快",
+        "en": "Third question, faster still"
+      },
+      "visual": {
+        "zh": "第三句升入，第二句让位到 35%，第一句仍是 35%",
+        "en": "The third line rises in, the second dims to 35%, the first stays at 35%"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "没时间从零做？",
+        "en": "No time to start from zero?"
+      }
+    },
+    {
+      "id": "rest",
+      "start": 2.65,
+      "duration": 2.35,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "三句完全静止 2.35 秒",
+        "en": "All three lines stay fully still for 2.35 s"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "line1",
+      "label": {
+        "zh": "第一句",
+        "en": "First line"
+      },
+      "default": "要做发布片？",
+      "role": "content"
+    },
+    {
+      "id": "line2",
+      "label": {
+        "zh": "第二句",
+        "en": "Second line"
+      },
+      "default": "不会分镜？",
+      "role": "content"
+    },
+    {
+      "id": "line3",
+      "label": {
+        "zh": "第三句",
+        "en": "Third line"
+      },
+      "default": "没时间从零做？",
+      "role": "content"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#E8E6E1",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "字色",
+        "en": "Text color"
+      },
+      "default": "#1C1C1A",
+      "role": "look"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "最大字号",
+        "en": "Max font size"
+      },
+      "default": 120,
+      "min": 64,
+      "max": 160,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "firstAt",
+      "label": {
+        "zh": "第一句入场起点",
+        "en": "First line start"
+      },
+      "default": 0.3,
+      "min": 0,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "gap2",
+      "label": {
+        "zh": "第一句到第二句的间隔",
+        "en": "Gap from line 1 to 2"
+      },
+      "default": 1.1,
+      "min": 0.6,
+      "max": 1.6,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "gap3",
+      "label": {
+        "zh": "第二句到第三句的间隔",
+        "en": "Gap from line 2 to 3"
+      },
+      "default": 0.8,
+      "min": 0.4,
+      "max": 1.4,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "rise",
+      "label": {
+        "zh": "升入距离",
+        "en": "Rise distance"
+      },
+      "default": 24,
+      "min": 8,
+      "max": 64,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "enterDuration",
+      "label": {
+        "zh": "入场时长",
+        "en": "Entrance duration"
+      },
+      "default": 0.45,
+      "min": 0.3,
+      "max": 0.8,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "enterEase",
+      "label": {
+        "zh": "入场缓动",
+        "en": "Entrance ease"
+      },
+      "default": "power3.out",
+      "role": "motion"
+    },
+    {
+      "id": "dimOpacity",
+      "label": {
+        "zh": "旧句不透明度",
+        "en": "Earlier lines opacity"
+      },
+      "default": 0.35,
+      "min": 0.2,
+      "max": 0.6,
+      "role": "look"
+    },
+    {
+      "id": "dimDuration",
+      "label": {
+        "zh": "让位时长",
+        "en": "Dim duration"
+      },
+      "default": 0.45,
+      "min": 0.2,
+      "max": 0.8,
+      "unit": "s",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "line1",
+    "line2",
+    "line3",
+    "bg",
+    "ink",
+    "fontSize",
+    "firstAt",
+    "gap2",
+    "gap3",
+    "rise",
+    "enterDuration",
+    "enterEase",
+    "dimOpacity",
+    "dimDuration"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "line-by-line-slide",
+      "title": "Line-by-Line Slide",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "staggered-fade-up",
+      "title": "Staggered Fade Up",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 4,
+  "license": "Apache-2.0"
+}

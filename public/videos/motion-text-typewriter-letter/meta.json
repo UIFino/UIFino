@@ -1,0 +1,61 @@
+{
+  "id": "motion-text-typewriter-letter",
+  "publishedAt": "2026-12-02T17:15:24.160Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 31569,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 41199,
+    "at": 2.8
+  },
+  "beats": [
+    {
+      "id": "wait",
+      "file": "beats/wait.jpg",
+      "bytes": 12463,
+      "at": 0.5
+    },
+    {
+      "id": "type-1",
+      "file": "beats/type-1.jpg",
+      "bytes": 17453,
+      "at": 1.057
+    },
+    {
+      "id": "comma",
+      "file": "beats/comma.jpg",
+      "bytes": 17791,
+      "at": 1.288
+    },
+    {
+      "id": "type-2",
+      "file": "beats/type-2.jpg",
+      "bytes": 32436,
+      "at": 1.889
+    },
+    {
+      "id": "end-idle",
+      "file": "beats/end-idle.jpg",
+      "bytes": 41199,
+      "at": 2.715
+    },
+    {
+      "id": "retract",
+      "file": "beats/retract.jpg",
+      "bytes": 41415,
+      "at": 3.215
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 41185,
+      "at": 4.408
+    }
+  ]
+}

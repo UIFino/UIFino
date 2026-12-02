@@ -1,0 +1,43 @@
+{
+  "id": "motion-transition-waveform-to-text",
+  "publishedAt": "2026-12-02T17:20:19.901Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 165155,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 34828,
+    "at": 2.2
+  },
+  "beats": [
+    {
+      "id": "wave",
+      "file": "beats/wave.jpg",
+      "bytes": 30687,
+      "at": 0.6
+    },
+    {
+      "id": "collapse",
+      "file": "beats/collapse.jpg",
+      "bytes": 16043,
+      "at": 1.6
+    },
+    {
+      "id": "reveal",
+      "file": "beats/reveal.jpg",
+      "bytes": 45322,
+      "at": 2.45
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 45337,
+      "at": 3.7
+    }
+  ]
+}

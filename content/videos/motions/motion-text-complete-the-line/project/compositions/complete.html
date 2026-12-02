@@ -1,0 +1,86 @@
+<!-- 来源：HyperFrames per-word-rise、line-swap（只取遮罩内位移入场的思路），Apache-2.0，已修改 -->
+<template id="complete-template">
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("assets/fonts/schibsted-grotesk.woff2");
+      font-weight: 400 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #0E0E10);
+      font-family: "Schibsted Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #cm-line {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 128px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      white-space: pre;
+    }
+    .cm-mask { display: block; overflow: hidden; }
+    .cm-part { display: block; will-change: transform; }
+    #cm-first { color: var(--ink, #F4F4F2); }
+    #cm-second { color: var(--accentColor, #F2B544); }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"firstHalf","type":"string","label":"First half of the line, ends with its punctuation (English default: Good-looking video? with a trailing space)","default":"好看的视频，"},
+      {"id":"secondHalf","type":"string","label":"Second half, the completion (English default: Copy a good one.)","default":"照着抄就行。"},
+      {"id":"accentColor","type":"color","label":"Accent color, second half only","default":"#F2B544"},
+      {"id":"bg","type":"color","label":"Background","default":"#0E0E10"},
+      {"id":"ink","type":"color","label":"First half color","default":"#F4F4F2"},
+      {"id":"fontSize","type":"number","label":"Max font size, shrinks to keep the whole line within 1560px","default":128,"min":72,"max":160,"step":2,"unit":"px"},
+      {"id":"firstAt","type":"number","label":"First half entrance start","default":0.1,"min":0,"max":0.5,"step":0.05,"unit":"s"},
+      {"id":"firstDuration","type":"number","label":"First half entrance duration","default":0.45,"min":0.3,"max":0.8,"step":0.05,"unit":"s"},
+      {"id":"firstEase","type":"string","label":"First half entrance ease","default":"power4.out"},
+      {"id":"holdGap","type":"number","label":"Pause between first half landing and second half starting","default":0.95,"min":0.9,"max":1.2,"step":0.05,"unit":"s"},
+      {"id":"pushDuration","type":"number","label":"Second half push-in duration","default":0.5,"min":0.4,"max":0.7,"step":0.05,"unit":"s"},
+      {"id":"pushEase","type":"string","label":"Second half push-in ease","default":"power3.out"}
+    ]' data-composition-id="complete" data-width="1920" data-height="1080">
+    <h1 id="cm-line">
+      <span class="cm-mask" data-layout-allow-overflow><span id="cm-first" class="cm-part">好看的视频，</span></span>
+      <span class="cm-mask" data-layout-allow-overflow><span id="cm-second" class="cm-part">照着抄就行。</span></span>
+    </h1>
+  </div>
+  <script>
+    (function () {
+      var D = { firstHalf: "好看的视频，", secondHalf: "照着抄就行。", fontSize: 128, firstAt: 0.1,
+        firstDuration: 0.45, firstEase: "power4.out", holdGap: 0.95, pushDuration: 0.5, pushEase: "power3.out" };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var first = String(get("firstHalf"));
+      var second = String(get("secondHalf"));
+      var a = document.querySelector("#cm-first");
+      var b = document.querySelector("#cm-second");
+      a.textContent = first;
+      b.textContent = second;
+      var em = 0;
+      Array.from(first + second).forEach(function (c) {
+        em += c === " " ? 0.25 : /[　-鿿＀-￯]/.test(c) ? 1 : 0.56;
+      });
+      document.querySelector("#cm-line").style.fontSize = Math.min(get("fontSize"), Math.floor(1560 / em)) + "px";
+      var at = get("firstAt");
+      var landed = at + get("firstDuration");
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(a, { yPercent: 110 }, { yPercent: 0, duration: get("firstDuration"), ease: get("firstEase") }, at);
+      tl.fromTo(b, { xPercent: -105 }, { xPercent: 0, duration: get("pushDuration"), ease: get("pushEase") }, landed + get("holdGap"));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["complete"] = tl;
+    })();
+  </script>
+</template>

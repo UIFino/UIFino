@@ -1,0 +1,43 @@
+{
+  "id": "motion-text-weight-wave",
+  "publishedAt": "2026-12-02T17:17:53.224Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 69041,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 45406,
+    "at": 3
+  },
+  "beats": [
+    {
+      "id": "thin",
+      "file": "beats/thin.jpg",
+      "bytes": 42878,
+      "at": 0.15
+    },
+    {
+      "id": "wave",
+      "file": "beats/wave.jpg",
+      "bytes": 45222,
+      "at": 0.9
+    },
+    {
+      "id": "accent",
+      "file": "beats/accent.jpg",
+      "bytes": 45488,
+      "at": 2.1
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 45403,
+      "at": 3.2
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "motion-list-spec-lines",
+  "publishedAt": "2026-12-02T17:18:51.916Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 144959,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 67503,
+    "at": 3
+  },
+  "beats": [
+    {
+      "id": "line1",
+      "file": "beats/line1.jpg",
+      "bytes": 27999,
+      "at": 0.75
+    },
+    {
+      "id": "line2",
+      "file": "beats/line2.jpg",
+      "bytes": 42630,
+      "at": 1.1
+    },
+    {
+      "id": "line3",
+      "file": "beats/line3.jpg",
+      "bytes": 66794,
+      "at": 1.45
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 68472,
+      "at": 3.35
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+<!-- 来源：HyperFrames strikethrough-replace（只取「划线再替换」技法），Apache-2.0，已修改 -->
+<template id="before-after-template">
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("assets/fonts/schibsted-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #F6F5F2);
+      font-family: "Schibsted Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #ba-stack {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      transform: translateY(-50%);
+      white-space: nowrap;
+    }
+    #ba-lead {
+      font-size: 64px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--inkMuted, #6B6966);
+    }
+    #ba-row {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      font-size: 120px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--ink, #121212);
+    }
+    #ba-old { position: relative; display: inline-block; }
+    #ba-strike {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      background: var(--ink, #121212);
+      transform-origin: 0 50%;
+    }
+    #ba-arrow { color: var(--inkMuted, #6B6966); font-weight: 400; }
+    #ba-new { color: var(--accentColor, #D4412A); }
+    #ba-after { display: flex; align-items: center; gap: 48px; }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"leadText","type":"string","label":"Lead-in line above the numbers","default":"出一支片子："},
+      {"id":"oldText","type":"string","label":"Old value (gets struck out)","default":"12 分钟"},
+      {"id":"newText","type":"string","label":"New value (accent color)","default":"40 秒"},
+      {"id":"arrowText","type":"string","label":"Character between the two values","default":"→"},
+      {"id":"accentColor","type":"color","label":"Accent color","default":"#D4412A"},
+      {"id":"bg","type":"color","label":"Background","default":"#F6F5F2"},
+      {"id":"ink","type":"color","label":"Text and strike color","default":"#121212"},
+      {"id":"inkMuted","type":"color","label":"Lead-in and arrow color","default":"#6B6966"},
+      {"id":"bigSize","type":"number","label":"Number row font size","default":120,"min":96,"max":120,"step":4,"unit":"px"},
+      {"id":"leadSize","type":"number","label":"Lead-in font size","default":64,"min":48,"max":64,"step":4,"unit":"px"},
+      {"id":"strikeStart","type":"number","label":"Strike start","default":1.0,"min":0.8,"max":1.4,"step":0.05,"unit":"s"},
+      {"id":"strikeDuration","type":"number","label":"Strike duration","default":0.35,"min":0.25,"max":0.5,"step":0.01,"unit":"s"},
+      {"id":"strikeThickness","type":"number","label":"Strike thickness","default":6,"min":4,"max":8,"step":1,"unit":"px"},
+      {"id":"newDelay","type":"number","label":"New value delay after the strike ends","default":0.15,"min":0.1,"max":0.25,"step":0.01,"unit":"s"},
+      {"id":"oldDim","type":"number","label":"Old value opacity after the strike","default":0.5,"min":0.3,"max":0.6,"step":0.05}
+    ]' data-composition-id="before-after" data-width="1920" data-height="1080">
+    <div id="ba-stack">
+      <div id="ba-lead">出一支片子：</div>
+      <div id="ba-row">
+        <span id="ba-old"><span id="ba-old-text">12 分钟</span><span id="ba-strike"></span></span>
+        <span id="ba-after"><span id="ba-arrow">→</span><span id="ba-new">40 秒</span></span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = { leadText: "出一支片子：", oldText: "12 分钟", newText: "40 秒", arrowText: "→",
+        accentColor: "#D4412A", bg: "#F6F5F2", ink: "#121212", inkMuted: "#6B6966",
+        bigSize: 120, leadSize: 64, strikeStart: 1.0, strikeDuration: 0.35, strikeThickness: 6,
+        newDelay: 0.15, oldDim: 0.5 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var root = document.querySelector("#root");
+      root.style.setProperty("--bg", get("bg"));
+      root.style.setProperty("--ink", get("ink"));
+      root.style.setProperty("--inkMuted", get("inkMuted"));
+      root.style.setProperty("--accentColor", get("accentColor"));
+      var lead = document.querySelector("#ba-lead");
+      var row = document.querySelector("#ba-row");
+      var old = document.querySelector("#ba-old");
+      var oldText = document.querySelector("#ba-old-text");
+      var strike = document.querySelector("#ba-strike");
+      var after = document.querySelector("#ba-after");
+      lead.style.fontSize = get("leadSize") + "px";
+      row.style.fontSize = get("bigSize") + "px";
+      lead.textContent = get("leadText");
+      oldText.textContent = get("oldText");
+      document.querySelector("#ba-arrow").textContent = get("arrowText");
+      document.querySelector("#ba-new").textContent = get("newText");
+      var t = Number(get("strikeThickness"));
+      strike.style.height = t + "px";
+      strike.style.top = "calc(53% - " + t / 2 + "px)";
+      var sStart = Number(get("strikeStart"));
+      var sDur = Number(get("strikeDuration"));
+      var nStart = sStart + sDur + Number(get("newDelay"));
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo([lead, old], { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.2);
+      tl.fromTo(strike, { scaleX: 0 }, { scaleX: 1, duration: sDur, ease: "power2.inOut" }, sStart);
+      tl.to(oldText, { opacity: Number(get("oldDim")), duration: sDur, ease: "none" }, sStart);
+      tl.fromTo(after, { opacity: 0, x: 24, filter: "blur(6px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, nStart);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["before-after"] = tl;
+    })();
+  </script>
+</template>

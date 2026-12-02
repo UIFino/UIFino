@@ -1,0 +1,118 @@
+<!-- 来源：HyperFrames logo-brand-close、titlecard-lockup（只取「字标先立住、再收成上下结构后静止」的思路），Apache-2.0，已修改 -->
+<template id="outro-template">
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("assets/fonts/hanken-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #E8E6E1);
+      font-family: "Hanken Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #outro-brand {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      white-space: nowrap;
+      font-size: 120px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--ink, #1C1C1A);
+      transform-origin: 50% 50%;
+    }
+    #outro-slogan {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      white-space: nowrap;
+      font-size: 64px;
+      font-weight: 500;
+      line-height: 80px;
+      color: var(--muted, #6E6C66);
+    }
+    #outro-slogan .accent { color: var(--accent, #2F5BFF); }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"brand","type":"string","label":"Wordmark","default":"UIFino"},
+      {"id":"tagline","type":"string","label":"Slogan","default":"给 AI 照抄的设计参考"},
+      {"id":"accentWord","type":"string","label":"Accent word inside the slogan (must appear in it)","default":"AI"},
+      {"id":"bg","type":"color","label":"Background","default":"#E8E6E1"},
+      {"id":"ink","type":"color","label":"Wordmark color","default":"#1C1C1A"},
+      {"id":"muted","type":"color","label":"Slogan color","default":"#6E6C66"},
+      {"id":"accent","type":"color","label":"Accent color","default":"#2F5BFF"},
+      {"id":"hold","type":"number","label":"Hold before shrinking","default":0.8,"min":0.4,"max":1.2,"step":0.1,"unit":"s"},
+      {"id":"shrinkDuration","type":"number","label":"Shrink duration","default":0.8,"min":0.6,"max":1.2,"step":0.1,"unit":"s"},
+      {"id":"shrinkEase","type":"string","label":"Shrink ease","default":"power3.inOut"},
+      {"id":"startSize","type":"number","label":"Opening wordmark size","default":360,"min":240,"max":480,"step":10,"unit":"px"},
+      {"id":"endSize","type":"number","label":"Final wordmark size","default":120,"min":80,"max":160,"step":4,"unit":"px"},
+      {"id":"gap","type":"number","label":"Gap between wordmark and slogan","default":48,"min":24,"max":96,"step":4,"unit":"px"},
+      {"id":"sloganSize","type":"number","label":"Slogan size","default":64,"min":36,"max":80,"step":4,"unit":"px"},
+      {"id":"sloganAt","type":"number","label":"Slogan starts at this share of the shrink","default":0.5,"min":0.3,"max":0.7,"step":0.05},
+      {"id":"sloganRise","type":"number","label":"Slogan rise distance","default":24,"min":12,"max":48,"step":4,"unit":"px"},
+      {"id":"sloganDuration","type":"number","label":"Slogan rise duration","default":0.8,"min":0.5,"max":1,"step":0.1,"unit":"s"},
+      {"id":"sloganEase","type":"string","label":"Slogan ease","default":"expo.out"}
+    ]' data-composition-id="outro" data-width="1920" data-height="1080">
+    <div data-endcard>
+      <div id="outro-brand">UIFino</div>
+      <div id="outro-slogan">给 AI 照抄的设计参考</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = { brand: "UIFino", tagline: "给 AI 照抄的设计参考", accentWord: "AI", hold: 0.8, shrinkDuration: 0.8,
+        shrinkEase: "power3.inOut", startSize: 360, endSize: 120, gap: 48, sloganSize: 64, sloganAt: 0.5,
+        sloganRise: 24, sloganDuration: 0.8, sloganEase: "expo.out" };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      function num(k) { return Number(get(k)); }
+      var brand = document.querySelector("#outro-brand");
+      var slogan = document.querySelector("#outro-slogan");
+      var endSize = num("endSize");
+      var sloganH = Math.round(num("sloganSize") * 1.25);
+      var total = endSize + num("gap") + sloganH;
+      var top = (1080 - total) / 2;
+      brand.textContent = String(get("brand"));
+      brand.style.fontSize = endSize + "px";
+      brand.style.height = endSize + "px";
+      brand.style.top = top + "px";
+      slogan.style.fontSize = num("sloganSize") + "px";
+      slogan.style.lineHeight = sloganH + "px";
+      slogan.style.height = sloganH + "px";
+      slogan.style.top = top + endSize + num("gap") + "px";
+      var text = String(get("tagline"));
+      var word = String(get("accentWord"));
+      var at = word ? text.indexOf(word) : -1;
+      slogan.textContent = "";
+      if (at < 0) {
+        slogan.appendChild(document.createTextNode(text));
+      } else {
+        var mark = document.createElement("span");
+        mark.className = "accent";
+        mark.textContent = word;
+        slogan.appendChild(document.createTextNode(text.slice(0, at)));
+        slogan.appendChild(mark);
+        slogan.appendChild(document.createTextNode(text.slice(at + word.length)));
+      }
+      var y0 = 540 - (top + endSize / 2);
+      var hold = num("hold");
+      var shrink = num("shrinkDuration");
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(brand, { scale: num("startSize") / endSize, y: y0 }, { scale: 1, y: 0, duration: shrink, ease: get("shrinkEase") }, hold);
+      tl.fromTo(slogan, { y: num("sloganRise"), opacity: 0 }, { y: 0, opacity: 1, duration: num("sloganDuration"), ease: get("sloganEase") }, hold + shrink * num("sloganAt"));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["outro"] = tl;
+    })();
+  </script>
+</template>

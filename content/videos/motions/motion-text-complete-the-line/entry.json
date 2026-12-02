@@ -1,0 +1,293 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-complete-the-line",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "先留半句再补全",
+    "en": "Complete the Line"
+  },
+  "summary": {
+    "zh": "前半句先落定并停住，等观众开始猜，后半句再用强调色从旁边推进来补全；前半句纹丝不动，适合一句有转折的主张。",
+    "en": "The first half of a line lands and holds so the viewer starts guessing, then the second half pushes in in the accent color; the first half never moves. For a claim with a turn in it."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "前半句抛问题或条件、后半句给答案的口号",
+      "中文 5 到 8 个字加 5 到 8 个字，或英文各 2 到 3 个词",
+      "需要停顿制造期待的发布片主张"
+    ],
+    "en": [
+      "A slogan whose first half poses a question or condition and the second answers it",
+      "Two halves of about 5 to 8 Chinese characters, or 2 to 3 English words each",
+      "A launch claim that needs a beat of suspense"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "整句没有转折、一口气读完的话",
+      "三段以上的多层句子",
+      "需要逐字打字效果的场合"
+    ],
+    "en": [
+      "A line with no turn that reads in one breath",
+      "Sentences with three or more parts",
+      "When you want a typewriter effect"
+    ]
+  },
+  "tags": [
+    "title",
+    "text-reveal",
+    "mask",
+    "two-part",
+    "accent",
+    "suspense"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "first",
+      "start": 0,
+      "duration": 0.55,
+      "purpose": {
+        "zh": "抛出前半句",
+        "en": "Put out the first half"
+      },
+      "visual": {
+        "zh": "0.1 秒前只有底色；前半句在遮罩盒里从下往上升进来，0.45 秒，power4.out",
+        "en": "Ground only until 0.1 s; the first half rises up inside its mask, 0.45 s, power4.out"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "好看的视频，",
+        "en": "Good-looking video?"
+      }
+    },
+    {
+      "id": "gap",
+      "start": 0.55,
+      "duration": 0.95,
+      "purpose": {
+        "zh": "留白让观众猜",
+        "en": "Let the viewer guess"
+      },
+      "visual": {
+        "zh": "前半句完全静止，右边留着空位，0.95 秒",
+        "en": "The first half is dead still with room to its right, 0.95 s"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "second",
+      "start": 1.5,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "补全后半句",
+        "en": "Complete the line"
+      },
+      "visual": {
+        "zh": "后半句换成强调色，从左往右推进遮罩盒，0.5 秒，power3.out，前半句不动",
+        "en": "The second half in the accent color pushes in left to right through its mask, 0.5 s, power3.out; the first half stays put"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "照着抄就行。",
+        "en": "Copy a good one."
+      }
+    },
+    {
+      "id": "rest",
+      "start": 2,
+      "duration": 2,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "整句完全静止 2 秒",
+        "en": "The whole line stays fully still for 2 s"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "firstHalf",
+      "label": {
+        "zh": "前半句",
+        "en": "First half"
+      },
+      "default": "好看的视频，",
+      "role": "content"
+    },
+    {
+      "id": "secondHalf",
+      "label": {
+        "zh": "后半句",
+        "en": "Second half"
+      },
+      "default": "照着抄就行。",
+      "role": "content"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "强调色（后半句）",
+        "en": "Accent color (second half)"
+      },
+      "default": "#F2B544",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#0E0E10",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "前半句字色",
+        "en": "First half color"
+      },
+      "default": "#F4F4F2",
+      "role": "look"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "最大字号",
+        "en": "Max font size"
+      },
+      "default": 128,
+      "min": 72,
+      "max": 160,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "firstAt",
+      "label": {
+        "zh": "前半句入场起点",
+        "en": "First half start"
+      },
+      "default": 0.1,
+      "min": 0,
+      "max": 0.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "firstDuration",
+      "label": {
+        "zh": "前半句入场时长",
+        "en": "First half duration"
+      },
+      "default": 0.45,
+      "min": 0.3,
+      "max": 0.8,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "firstEase",
+      "label": {
+        "zh": "前半句缓动",
+        "en": "First half ease"
+      },
+      "default": "power4.out",
+      "role": "motion"
+    },
+    {
+      "id": "holdGap",
+      "label": {
+        "zh": "停顿时长",
+        "en": "Pause before the second half"
+      },
+      "default": 0.95,
+      "min": 0.9,
+      "max": 1.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "pushDuration",
+      "label": {
+        "zh": "后半句推入时长",
+        "en": "Push-in duration"
+      },
+      "default": 0.5,
+      "min": 0.4,
+      "max": 0.7,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "pushEase",
+      "label": {
+        "zh": "后半句缓动",
+        "en": "Push-in ease"
+      },
+      "default": "power3.out",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "firstHalf",
+    "secondHalf",
+    "accentColor",
+    "bg",
+    "ink",
+    "fontSize",
+    "firstAt",
+    "firstDuration",
+    "firstEase",
+    "holdGap",
+    "pushDuration",
+    "pushEase"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "per-word-rise",
+      "title": "Per-Word Rise",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "line-swap",
+      "title": "Line Swap",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Schibsted Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 3,
+  "license": "Apache-2.0"
+}

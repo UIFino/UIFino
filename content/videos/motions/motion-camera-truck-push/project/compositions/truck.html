@@ -1,0 +1,115 @@
+<!-- 来源：HyperFrames pan-stations、push-in（只取横移与缓推的技法），Apache-2.0，已修改 -->
+<template id="truck-template">
+  <style>
+    @font-face {
+      font-family: "Noto Serif SC";
+      src: url("assets/fonts/noto-serif-sc.woff2");
+      font-weight: 200 900;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2");
+      font-weight: 400 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg, #0F1712);
+    }
+    #tk-ground {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, var(--lineColor, #1F2B24) 0 2px, transparent 2px),
+        linear-gradient(180deg, var(--lineColor, #1F2B24) 0 2px, transparent 2px);
+      background-size: 120px 120px;
+      background-position: 0px 0px;
+    }
+    #tk-line {
+      position: absolute;
+      left: 160px;
+      top: 0;
+      height: 1080px;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      font-family: "Instrument Sans", "Noto Serif SC", serif;
+      font-size: 120px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      color: var(--ink, #ECF2EE);
+    }
+    #tk-pre { white-space: pre; }
+    #tk-key { color: var(--accentColor, #7FD99A); }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"headline","type":"string","label":"Headline (one line, wider than the frame)","default":"从一个想法，到一支能发出去的片子"},
+      {"id":"keyWord","type":"string","label":"Key word where the camera stops (the end of the headline)","default":"片子"},
+      {"id":"accentColor","type":"color","label":"Accent color","default":"#7FD99A"},
+      {"id":"bg","type":"color","label":"Background","default":"#0F1712"},
+      {"id":"ink","type":"color","label":"Text color","default":"#ECF2EE"},
+      {"id":"lineColor","type":"color","label":"Texture line color","default":"#1F2B24"},
+      {"id":"fontSize","type":"number","label":"Font size","default":120,"min":96,"max":144,"step":4,"unit":"px"},
+      {"id":"pushScale","type":"number","label":"Push end scale","default":1.15,"min":1.05,"max":1.25,"step":0.01},
+      {"id":"bgPanRatio","type":"number","label":"Background pan distance as a share of the text pan","default":0.6,"min":0.3,"max":0.9,"step":0.05},
+      {"id":"moveDuration","type":"number","label":"Move duration","default":3.2,"min":2.4,"max":3.6,"step":0.1,"unit":"s"},
+      {"id":"moveEase","type":"string","label":"Move ease","default":"power2.inOut"}
+    ]' data-composition-id="truck" data-width="1920" data-height="1080">
+    <div id="tk-ground"></div>
+    <h1 id="tk-line" data-layout-allow-overflow><span id="tk-pre">从一个想法，到一支能发出去的</span><span id="tk-key">片子</span></h1>
+  </div>
+  <script>
+    (function () {
+      var D = { headline: "从一个想法，到一支能发出去的片子", keyWord: "片子", fontSize: 120, pushScale: 1.15,
+        bgPanRatio: 0.6, moveDuration: 3.2, moveEase: "power2.inOut" };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var line = document.querySelector("#tk-line");
+      var pre = document.querySelector("#tk-pre");
+      var key = document.querySelector("#tk-key");
+      line.style.fontSize = get("fontSize") + "px";
+      var text = String(get("headline"));
+      var word = String(get("keyWord"));
+      var at = text.lastIndexOf(word);
+      if (at < 0 || at + word.length !== text.length) { at = text.length; word = ""; }
+      pre.textContent = text.slice(0, at);
+      key.textContent = word;
+
+      var CX = 960;
+      var LEFT = 160;
+      var PITCH = 120;
+      var BG_END = 1.05;
+      var panX = 0;
+      var originX = 0;
+      function measure() {
+        var keyEnd = word ? key.offsetLeft + key.offsetWidth / 2 : line.offsetWidth / 2;
+        originX = keyEnd;
+        panX = CX - LEFT - keyEnd;
+        line.style.transformOrigin = originX + "px 540px";
+      }
+      measure();
+
+      var tl = gsap.timeline({ paused: true });
+      var dur = Number(get("moveDuration"));
+      var ease = get("moveEase");
+      tl.fromTo("#tk-line",
+        { x: 0, scale: 1 },
+        { x: function () { return panX; }, scale: Number(get("pushScale")), duration: dur, ease: ease, force3D: false }, 0);
+      tl.fromTo("#tk-ground",
+        { backgroundSize: PITCH + "px " + PITCH + "px", backgroundPosition: "0px 0px" },
+        { backgroundSize: (PITCH * BG_END) + "px " + (PITCH * BG_END) + "px",
+          backgroundPosition: function () {
+            return Math.round(CX * (1 - BG_END) + panX * Number(get("bgPanRatio"))) + "px " + Math.round(540 * (1 - BG_END)) + "px";
+          },
+          duration: dur, ease: ease }, 0);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { measure(); tl.invalidate(); });
+      }
+      window.__timelines = window.__timelines || {};
+      window.__timelines["truck"] = tl;
+    })();
+  </script>
+</template>

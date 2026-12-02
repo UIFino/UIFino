@@ -1,0 +1,140 @@
+<!-- 来源：HyperFrames text-state-swap（只取「旧状态出、新状态入」的技法），Apache-2.0，已修改 -->
+<template id="flip-template">
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("assets/fonts/hanken-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #0F1712);
+      font-family: "Hanken Grotesk", "Noto Sans SC", sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    #fl-name {
+      position: absolute;
+      left: 240px;
+      top: 347px;
+      width: 1440px;
+      height: 144px;
+      line-height: 144px;
+      font-size: 120px;
+      white-space: nowrap;
+      color: var(--ink, #ECF2EE);
+    }
+    #fl-rule {
+      position: absolute;
+      left: 240px;
+      top: 547px;
+      width: 1440px;
+      height: 2px;
+      background: var(--lineColor, #1F2B24);
+    }
+    #fl-slot {
+      position: absolute;
+      left: 240px;
+      top: 605px;
+      width: 1440px;
+      height: 128px;
+      overflow: hidden;
+    }
+    #fl-strip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1440px;
+      will-change: transform;
+    }
+    .fl-row {
+      height: 128px;
+      line-height: 128px;
+      font-size: 96px;
+      white-space: nowrap;
+    }
+    #fl-wait { color: var(--muted, #8FA096); }
+    #fl-done { color: var(--accentColor, #7FD99A); }
+    .fl-dot { letter-spacing: 0.08em; opacity: 0; }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"taskName","type":"string","label":"Task name, never moves (English: Launch film, thirty seconds)","default":"三十秒发布片"},
+      {"id":"waitText","type":"string","label":"Waiting word, three dots are added after it (English: Rendering)","default":"生成中"},
+      {"id":"doneText","type":"string","label":"Finished word (English: Done)","default":"已完成"},
+      {"id":"accentColor","type":"color","label":"Accent color, only the finished word","default":"#7FD99A"},
+      {"id":"ink","type":"color","label":"Task name color","default":"#ECF2EE"},
+      {"id":"muted","type":"color","label":"Waiting word color","default":"#8FA096"},
+      {"id":"lineColor","type":"color","label":"Rule color","default":"#1F2B24"},
+      {"id":"bg","type":"color","label":"Background","default":"#0F1712"},
+      {"id":"nameSize","type":"number","label":"Max task name size, shrinks to fit 1440 px width","default":120,"min":64,"max":160,"step":4,"unit":"px"},
+      {"id":"flipAt","type":"number","label":"Flip start, keep it a multiple of the dot step","default":1.5,"min":1.2,"max":2.1,"step":0.3,"unit":"s"},
+      {"id":"flipDuration","type":"number","label":"Flip duration","default":0.35,"min":0.3,"max":0.45,"step":0.01,"unit":"s"},
+      {"id":"flipEase","type":"string","label":"Ease of the flip","default":"power2.inOut"},
+      {"id":"dotStep","type":"number","label":"Seconds per added dot","default":0.3,"min":0.2,"max":0.4,"step":0.05,"unit":"s"}
+    ]' data-composition-id="flip" data-width="1920" data-height="1080">
+    <div id="fl-name">三十秒发布片</div>
+    <div id="fl-rule"></div>
+    <div id="fl-slot">
+      <div id="fl-strip" data-layout-allow-overflow>
+        <div id="fl-wait" class="fl-row"><span id="fl-wait-text">生成中</span><span class="fl-dot">.</span><span class="fl-dot">.</span><span class="fl-dot">.</span></div>
+        <div id="fl-done" class="fl-row">已完成</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = { taskName: "三十秒发布片", waitText: "生成中", doneText: "已完成", nameSize: 120,
+        flipAt: 1.5, flipDuration: 0.35, flipEase: "power2.inOut", dotStep: 0.3 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== null ? v[k] : D[k]; }
+      var nameEl = document.querySelector("#fl-name");
+      var strip = document.querySelector("#fl-strip");
+      var dots = Array.from(document.querySelectorAll(".fl-dot"));
+      var task = String(get("taskName"));
+      nameEl.textContent = task;
+      document.querySelector("#fl-wait-text").textContent = String(get("waitText"));
+      document.querySelector("#fl-done").textContent = String(get("doneText"));
+
+      function build() {
+        var m = document.createElement("span");
+        m.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;display:inline-block";
+        m.textContent = task;
+        document.querySelector("#root").appendChild(m);
+        var w100 = m.getBoundingClientRect().width;
+        m.parentNode.removeChild(m);
+        var fs = Math.min(Number(get("nameSize")), Math.floor(144000 / w100));
+        nameEl.style.fontSize = fs + "px";
+
+        var step = Number(get("dotStep"));
+        var flipAt = Number(get("flipAt"));
+        var d = Number(get("flipDuration"));
+        var ease = String(get("flipEase"));
+        var tl = gsap.timeline({ paused: true });
+        gsap.set(strip, { y: 0, filter: "blur(0px)" });
+        for (var i = 0; i * step < flipAt - 0.001; i++) {
+          var n = (i % 3) + 1;
+          dots.forEach(function (dot, k) { tl.set(dot, { opacity: k < n ? 1 : 0 }, i * step); });
+        }
+        tl.fromTo(strip, { y: 0 }, { y: -128, duration: d, ease: ease, immediateRender: false }, flipAt);
+        tl.fromTo(strip, { filter: "blur(0px)" }, { filter: "blur(6px)", duration: d / 2, ease: "power2.out", immediateRender: false }, flipAt);
+        tl.to(strip, { filter: "blur(0px)", duration: d / 2, ease: "power2.in" }, flipAt + d / 2);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["flip"] = tl;
+      }
+
+      var loads = [];
+      try {
+        var sample = task + String(get("waitText")) + String(get("doneText")) + ".";
+        loads = ["Hanken Grotesk", "Noto Sans SC"].map(function (f) { return document.fonts.load("600 100px \"" + f + "\"", sample); });
+      } catch (e) {}
+      Promise.all(loads).then(build, build);
+    })();
+  </script>
+</template>

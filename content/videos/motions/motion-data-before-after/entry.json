@@ -1,0 +1,314 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-data-before-after",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "划掉旧数字",
+    "en": "Strike Out the Old Number"
+  },
+  "summary": {
+    "zh": "旧数字先出现，一条线从左到右把它划掉并变灰，新数字晚一点在右边用强调色落定；做前后对比时用，对比只做一次。",
+    "en": "The old number appears, a line strikes it out left to right and dims it, then the new number lands beside it in the accent color; a one-shot before-and-after comparison."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "一个数字变成另一个数字的前后对比",
+      "发布片里的效率或成本提升",
+      "中英文文案都能用"
+    ],
+    "en": [
+      "A before-and-after of one number",
+      "Efficiency or cost gains in a launch film",
+      "Works for Chinese and English copy"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要数字滚动计数的场景",
+      "多组数据同时对比",
+      "需要手绘风格的片子"
+    ],
+    "en": [
+      "Scenes that need a rolling counter",
+      "Several comparisons at once",
+      "Hand-drawn looks"
+    ]
+  },
+  "tags": [
+    "data",
+    "strikethrough",
+    "before-after",
+    "comparison",
+    "text",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "old",
+      "start": 0,
+      "duration": 1,
+      "purpose": {
+        "zh": "先让观众看到旧值",
+        "en": "Show the old value first"
+      },
+      "visual": {
+        "zh": "0.2 秒起引导语和旧值从模糊变清晰，power4.out，0.2 秒，无位移",
+        "en": "From 0.2 s the lead-in and old value sharpen from blur, power4.out, 0.2 s, no movement"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "出一支片子：12 分钟",
+        "en": "One film: 12 minutes"
+      }
+    },
+    {
+      "id": "strike",
+      "start": 1,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "划掉旧值",
+        "en": "Strike the old value"
+      },
+      "visual": {
+        "zh": "6px 直线从左到右划过旧值，0.35 秒，power2.inOut；旧值同时变灰到 50% 并保留；之后停顿 0.15 秒",
+        "en": "A 6 px line strikes the old value left to right in 0.35 s, power2.inOut; it dims to 50% and stays; then a 0.15 s pause"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "new",
+      "start": 1.5,
+      "duration": 2.5,
+      "purpose": {
+        "zh": "新值落定，整句静止",
+        "en": "New value lands, then everything holds"
+      },
+      "visual": {
+        "zh": "「→ 40 秒」强调色，从右侧 24px 滑入并变清晰，0.45 秒，expo.out；1.95 秒后静止 2.05 秒",
+        "en": "\"→ 40 seconds\" in the accent color slides in 24 px and sharpens, 0.45 s, expo.out; still from 1.95 s for 2.05 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "出一支片子：12 分钟 → 40 秒",
+        "en": "One film: 12 minutes → 40 seconds"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "leadText",
+      "label": {
+        "zh": "引导语",
+        "en": "Lead-in"
+      },
+      "default": "出一支片子：",
+      "role": "content"
+    },
+    {
+      "id": "oldText",
+      "label": {
+        "zh": "旧值",
+        "en": "Old value"
+      },
+      "default": "12 分钟",
+      "role": "content"
+    },
+    {
+      "id": "newText",
+      "label": {
+        "zh": "新值",
+        "en": "New value"
+      },
+      "default": "40 秒",
+      "role": "content"
+    },
+    {
+      "id": "arrowText",
+      "label": {
+        "zh": "中间字符",
+        "en": "Connector character"
+      },
+      "default": "→",
+      "role": "content"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "强调色",
+        "en": "Accent color"
+      },
+      "default": "#D4412A",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#F6F5F2",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "字色和划线色",
+        "en": "Text and strike color"
+      },
+      "default": "#121212",
+      "role": "look"
+    },
+    {
+      "id": "inkMuted",
+      "label": {
+        "zh": "次要字色",
+        "en": "Muted text color"
+      },
+      "default": "#6B6966",
+      "role": "look"
+    },
+    {
+      "id": "bigSize",
+      "label": {
+        "zh": "数字行字号",
+        "en": "Number row size"
+      },
+      "default": 120,
+      "min": 96,
+      "max": 120,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "leadSize",
+      "label": {
+        "zh": "引导语字号",
+        "en": "Lead-in size"
+      },
+      "default": 64,
+      "min": 48,
+      "max": 64,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "strikeStart",
+      "label": {
+        "zh": "划线起点",
+        "en": "Strike start"
+      },
+      "default": 1,
+      "min": 0.8,
+      "max": 1.4,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "strikeDuration",
+      "label": {
+        "zh": "划线时长",
+        "en": "Strike duration"
+      },
+      "default": 0.35,
+      "min": 0.25,
+      "max": 0.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "strikeThickness",
+      "label": {
+        "zh": "划线粗细",
+        "en": "Strike thickness"
+      },
+      "default": 6,
+      "min": 4,
+      "max": 8,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "newDelay",
+      "label": {
+        "zh": "新值延迟",
+        "en": "New value delay"
+      },
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.25,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "oldDim",
+      "label": {
+        "zh": "旧值保留不透明度",
+        "en": "Old value opacity"
+      },
+      "default": 0.5,
+      "min": 0.3,
+      "max": 0.6,
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "leadText",
+    "oldText",
+    "newText",
+    "arrowText",
+    "accentColor",
+    "bg",
+    "ink",
+    "inkMuted",
+    "bigSize",
+    "leadSize",
+    "strikeStart",
+    "strikeDuration",
+    "strikeThickness",
+    "newDelay",
+    "oldDim"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "strikethrough-replace",
+      "title": "Strikethrough Replace",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "hw-underline",
+      "title": "Squiggle Marks",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Schibsted Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 3,
+  "license": "Apache-2.0"
+}

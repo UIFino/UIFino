@@ -1,0 +1,218 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-outro-split-endcards",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "分屏收尾三连卡",
+    "en": "Split End Cards"
+  },
+  "summary": {
+    "zh": "收尾拆成三张卡依次硬切：一句主张、一个网址、一个字标，每张只放一样东西、位置相同、各停够读完；适合任何片子的结尾。",
+    "en": "The ending split into three hard-cut cards: one claim, one address, one wordmark, each alone, in the same place, each held long enough to read; a closer for any film."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "片子最后 5 秒的收尾",
+      "主张、网址、品牌三样都要交代，又不想挤在一张卡上",
+      "中英文文案都能用"
+    ],
+    "en": [
+      "The last 5 seconds of a film",
+      "Claim, address and brand all need saying, but not on one crowded card",
+      "Works for Chinese and English copy"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要按钮、二维码或多个行动入口的结尾",
+      "需要淡入淡出或动画落定感的结尾"
+    ],
+    "en": [
+      "Endings that need a button, a QR code or several actions",
+      "Endings that want fades or animated settling"
+    ]
+  },
+  "tags": [
+    "end-card",
+    "outro",
+    "hard-cut",
+    "wordmark",
+    "minimal",
+    "dark"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "claim",
+      "start": 0,
+      "duration": 1.3,
+      "purpose": {
+        "zh": "一句主张",
+        "en": "One claim"
+      },
+      "visual": {
+        "zh": "一句主张居中，后半句用强调色，从第一帧起完整在位，不动",
+        "en": "One claim centered, second half in the accent color, fully in place from the first frame, still"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "照着好参考，做出好视频",
+        "en": "Copy good references, make good videos"
+      }
+    },
+    {
+      "id": "url",
+      "start": 1.3,
+      "duration": 1.5,
+      "purpose": {
+        "zh": "一个网址",
+        "en": "One address"
+      },
+      "visual": {
+        "zh": "第 39 帧硬切到网址，居中，64px，不动",
+        "en": "Hard cut at frame 39 to the address, centered, 64px, still"
+      },
+      "camera": "static",
+      "transition": "hard cut",
+      "copy": {
+        "zh": "uifino.com",
+        "en": "uifino.com"
+      }
+    },
+    {
+      "id": "mark",
+      "start": 2.8,
+      "duration": 2.2,
+      "purpose": {
+        "zh": "一个字标，停到结尾",
+        "en": "One wordmark, held to the end"
+      },
+      "visual": {
+        "zh": "第 84 帧硬切到字标，居中，120px，不加光晕，停 2.2 秒",
+        "en": "Hard cut at frame 84 to the wordmark, centered, 120px, no glow, held 2.2 s"
+      },
+      "camera": "static",
+      "transition": "hard cut",
+      "copy": {
+        "zh": "UIFino",
+        "en": "UIFino"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "claimLead",
+      "label": {
+        "zh": "主张前半句",
+        "en": "Claim, first half"
+      },
+      "default": "照着好参考，",
+      "role": "content"
+    },
+    {
+      "id": "claimTail",
+      "label": {
+        "zh": "主张后半句（强调色）",
+        "en": "Claim, second half (accent color)"
+      },
+      "default": "做出好视频",
+      "role": "content"
+    },
+    {
+      "id": "url",
+      "label": {
+        "zh": "网址",
+        "en": "Web address"
+      },
+      "default": "uifino.com",
+      "role": "content"
+    },
+    {
+      "id": "brand",
+      "label": {
+        "zh": "字标",
+        "en": "Brand wordmark"
+      },
+      "default": "UIFino",
+      "role": "content"
+    },
+    {
+      "id": "accent",
+      "label": {
+        "zh": "强调色（主张后半句）",
+        "en": "Accent color (second half)"
+      },
+      "default": "#F2B544",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#0E0E10",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "字色",
+        "en": "Text color"
+      },
+      "default": "#F4F4F2",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "claimLead",
+    "claimTail",
+    "url",
+    "brand",
+    "accent",
+    "bg",
+    "ink"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "titlecard-lockup",
+      "title": "Titlecard Lockup",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "logo-brand-close",
+      "title": "Logo Brand Close",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Schibsted Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 0.5,
+  "license": "Apache-2.0"
+}

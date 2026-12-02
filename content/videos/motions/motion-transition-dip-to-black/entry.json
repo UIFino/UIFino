@@ -1,0 +1,238 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-transition-dip-to-black",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "黑场断句",
+    "en": "Dip to Black"
+  },
+  "summary": {
+    "zh": "第一句落定后硬切成纯黑停 0.4 秒，再硬切到浅色底上已就位的第二句，用黑场把两段话断开；适合两段话之间需要明显停顿的地方。",
+    "en": "A hard cut to pure black for 0.4 s after the first line settles, then a hard cut to a light ground with the second line already in place; a clean full stop between two statements."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "两段话之间需要一个清楚的停顿",
+      "上一段是深色、下一段是浅色（或反过来）",
+      "发布片、宣言片里的前后两句主张"
+    ],
+    "en": [
+      "A clear pause between two statements",
+      "Dark scene followed by a light one, or the reverse",
+      "Two-line claims in launch or manifesto films"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "两段用同一个底色，黑场只会像闪一下",
+      "需要在黑场里放标志或文字",
+      "连续使用，一支片里黑场不宜超过 1 到 2 次"
+    ],
+    "en": [
+      "Both scenes share one ground: the black just flashes",
+      "Black that must carry a logo or text",
+      "Repeated use: one or two dips per film at most"
+    ]
+  },
+  "tags": [
+    "transition",
+    "dip-to-black",
+    "hard-cut",
+    "text",
+    "minimal",
+    "pacing"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 3.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "first",
+      "start": 0,
+      "duration": 1.1,
+      "purpose": {
+        "zh": "第一句落定并停住",
+        "en": "First line lands and holds"
+      },
+      "visual": {
+        "zh": "ink 底，第一句 0.1–0.3 秒模糊转清晰（power4.out），之后静止 0.8 秒",
+        "en": "Ink ground, line one sharpens in 0.1-0.3 s (power4.out), then holds 0.8 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "先把它做出来。",
+        "en": "First, make it."
+      }
+    },
+    {
+      "id": "black",
+      "start": 1.1,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "黑场当标点",
+        "en": "Black as punctuation"
+      },
+      "visual": {
+        "zh": "纯 #000000，没有任何元素；硬切进，硬切出",
+        "en": "Pure #000000, nothing in it; hard cut in, hard cut out"
+      },
+      "camera": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "second",
+      "start": 1.5,
+      "duration": 2,
+      "purpose": {
+        "zh": "第二句已就位",
+        "en": "Second line already in place"
+      },
+      "visual": {
+        "zh": "paper 底，第二句不做入场，静止 2.0 秒",
+        "en": "Paper ground, no entrance for line two, holds 2.0 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "再让所有人看见。",
+        "en": "Then let everyone see it."
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "holdBefore",
+      "label": {
+        "zh": "落定后到进黑的停顿",
+        "en": "Hold before the black"
+      },
+      "default": 0.8,
+      "min": 0.5,
+      "max": 1.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "blackDuration",
+      "label": {
+        "zh": "黑场总长",
+        "en": "Black duration"
+      },
+      "default": 0.4,
+      "min": 0.3,
+      "max": 0.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "cutFade",
+      "label": {
+        "zh": "进出黑的渐变（0 为硬切）",
+        "en": "Fade into and out of black"
+      },
+      "default": 0,
+      "min": 0,
+      "max": 0.1,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "enterDuration",
+      "label": {
+        "zh": "第一句入场时长",
+        "en": "First line entrance"
+      },
+      "default": 0.2,
+      "min": 0.13,
+      "max": 0.3,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "default": 120,
+      "min": 64,
+      "max": 160,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "inkBg",
+      "label": {
+        "zh": "第一段底色",
+        "en": "First scene background"
+      },
+      "default": "#0E0E10",
+      "role": "look"
+    },
+    {
+      "id": "paperBg",
+      "label": {
+        "zh": "第二段底色",
+        "en": "Second scene background"
+      },
+      "default": "#F6F5F2",
+      "role": "look"
+    },
+    {
+      "id": "accent",
+      "label": {
+        "zh": "强调色",
+        "en": "Accent color"
+      },
+      "default": "#F2B544",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "text1",
+    "text2",
+    "accentWord",
+    "accent",
+    "inkBg",
+    "inkText",
+    "paperBg",
+    "paperText",
+    "fontSize",
+    "enterDuration",
+    "holdBefore",
+    "blackDuration",
+    "cutFade"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "fade-through",
+      "title": "Fade Through",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 0.9,
+  "license": "Apache-2.0"
+}

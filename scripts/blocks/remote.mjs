@@ -93,7 +93,7 @@ function sync() {
 function ensureDev() {
   const running = ssh(`lsof -ti tcp:${PORT} || true`, { capture: true }).stdout.trim();
   if (running) return;
-  ssh(`nohup pnpm exec next dev --port ${PORT} > ~/${REMOTE_DIR}.log 2>&1 &`);
+  ssh(`nohup node scripts/blocks/serve.mjs ${PORT} > ~/${REMOTE_DIR}.log 2>&1 &`);
   for (let i = 0; i < 60; i += 1) {
     const code = ssh(`curl -s -o /dev/null -w '%{http_code}' http://localhost:${PORT}/view/__warmup || true`, { capture: true }).stdout.trim();
     if (code && code !== "000") return;

@@ -72,8 +72,9 @@ node scripts/blocks/remote.mjs check <名字>       # 登记 + 静态检查 + �
 node scripts/blocks/remote.mjs ref <网址> <代号>  # 截参考站，存到 .tmp/refs/<代号>/
 ```
 
-- 截图在 `.tmp/blocks/<名字>/`，`report.json` 里有运行报错、横向溢出和 impeccable 的发现。**每张图都要自己打开看**，对照第 3 节挑毛病。
+- 截图在 `.tmp/blocks/<名字>/`：每个示例的明暗 × 1280/390，加 8 张压力图（换 3 套皮肤、圆角 0/16、密度两档、中文）和两张总览图 `sheet-states.png`、`sheet-stress.png`。`report.json` 里有运行报错、横向溢出和 impeccable 的发现。**每张图都要自己打开看**，对照第 3 节挑毛病。
 - 看图 → 修 → 再截，最多三轮。三轮还过不了，把剩下的问题写进回报。
+- **独立审查**：自查完由另一个子代理按 [REVIEW.md](REVIEW.md) 挑刺，报告写到 `.tmp/reviews/<名字>.md`。写的人按报告处理全部"必须改"和"应该改"，审查人复查一次；复查还没通过的交主会话裁决。
 - 本机只做读写文件和跑上面这几个轻脚本。不要在本机跑 dev、build、tsc、装依赖。
 
 ## 6. 完成标准
@@ -81,4 +82,5 @@ node scripts/blocks/remote.mjs ref <网址> <代号>  # 截参考站，存到 .t
 - `lint` 0 个错误，impeccable 0 个发现（有误报就在回报里说明）。
 - 明暗两套、桌面和 390 宽的截图自己看过，没有溢出、没有看不见的字、没有错位。
 - `remote.mjs check` 通过。
+- 独立审查结论为"通过"。
 - 不碰别人的区块、不改 `src/components/ui`、不提交 git。

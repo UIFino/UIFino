@@ -4,7 +4,7 @@ export const content = {
     description: "Send your first 3,000 emails free. Pay for volume when you need it.",
     monthlyLabel: "Monthly",
     annualLabel: "Annual",
-    annualDiscount: 0.2,
+    discountBadge: "Save 20%",
     perMonth: "/ mo",
     billedAnnually: "{total} billed yearly",
     billedMonthly: "Billed every month",
@@ -14,16 +14,18 @@ export const content = {
         name: "Free",
         monthlyPrice: 0,
         volume: "3,000 emails / mo",
-        overage: "100 emails a day cap",
+        volumeNote: "Up to 100 emails a day",
         features: ["1 sending domain", "1 API key", "REST API and SMTP relay", "1 day of logs", "Community support"],
+        hint: "No card needed",
         cta: "Start for free"
       },
       {
         id: "pro",
         name: "Pro",
-        monthlyPrice: 19,
+        monthlyPrice: 20,
+        annualMonthlyPrice: 16,
         volume: "50,000 emails / mo",
-        overage: "Extra emails $0.90 per 1,000",
+        volumeNote: "Extra emails $0.90 per 1,000",
         features: [
           "10 sending domains",
           "Unlimited API keys",
@@ -37,13 +39,15 @@ export const content = {
       {
         id: "scale",
         name: "Scale",
-        monthlyPrice: 74,
+        monthlyPrice: 75,
+        annualMonthlyPrice: 60,
         volume: "250,000 emails / mo",
-        overage: "Extra emails $0.65 per 1,000",
+        volumeNote: "Extra emails $0.65 per 1,000",
         features: [
+          "Everything in Pro",
           "1,000 sending domains",
           "Webhooks to 25 endpoints",
-          "Dedicated IP add-on at $30 / mo",
+          "Dedicated IP for $30/mo",
           "Automatic suppression lists",
           "30 days of logs",
           "Shared Slack channel"
@@ -58,14 +62,16 @@ export const content = {
         monthlyPrice: null,
         customPrice: "Custom",
         volume: "Millions of emails / mo",
-        overage: "Volume pricing from $0.30 per 1,000",
+        volumeNote: "Volume pricing from $0.30/1,000",
         features: [
+          "Everything in Scale",
           "Dedicated IP pool with warm-up",
           "SAML single sign-on",
           "99.99% uptime SLA",
           "1 year of log retention",
           "Named deliverability engineer"
         ],
+        hint: "Annual contract",
         cta: "Talk to sales"
       }
     ]
@@ -75,7 +81,7 @@ export const content = {
     description: "前 3,000 封邮件免费，用量上来了再付费。",
     monthlyLabel: "按月",
     annualLabel: "按年",
-    annualDiscount: 0.2,
+    discountBadge: "省 20%",
     perMonth: "/ 月",
     billedAnnually: "按年结算 {total}",
     billedMonthly: "每月结算",
@@ -85,26 +91,30 @@ export const content = {
         name: "免费版",
         monthlyPrice: 0,
         volume: "每月 3,000 封",
-        overage: "每天最多 100 封",
+        volumeNote: "每天最多 100 封",
         features: ["1 个发信域名", "1 个 API 密钥", "REST API 与 SMTP 中继", "日志保留 1 天", "社区支持"],
+        hint: "无需绑卡",
         cta: "免费开始"
       },
       {
         id: "pro",
         name: "专业版",
-        monthlyPrice: 19,
+        monthlyPrice: 20,
+        annualMonthlyPrice: 16,
         volume: "每月 50,000 封",
-        overage: "超出部分每千封 $0.90",
+        volumeNote: "超出部分每千封 $0.90",
         features: ["10 个发信域名", "不限数量的 API 密钥", "最多 5 个 Webhook 地址", "打开与点击追踪", "日志保留 3 天", "邮件支持"],
         cta: "选择专业版"
       },
       {
         id: "scale",
         name: "规模版",
-        monthlyPrice: 74,
+        monthlyPrice: 75,
+        annualMonthlyPrice: 60,
         volume: "每月 250,000 封",
-        overage: "超出部分每千封 $0.65",
+        volumeNote: "超出部分每千封 $0.65",
         features: [
+          "专业版全部功能",
           "1,000 个发信域名",
           "最多 25 个 Webhook 地址",
           "可加购独立 IP，$30 / 月",
@@ -122,8 +132,9 @@ export const content = {
         monthlyPrice: null,
         customPrice: "定制",
         volume: "每月百万封以上",
-        overage: "批量价低至每千封 $0.30",
-        features: ["独立 IP 池与预热", "SAML 单点登录", "99.99% 可用性 SLA", "日志保留 1 年", "专属送达率工程师"],
+        volumeNote: "批量价低至每千封 $0.30",
+        features: ["规模版全部功能", "独立 IP 池与预热", "SAML 单点登录", "99.99% 可用性 SLA", "日志保留 1 年", "专属送达率工程师"],
+        hint: "按年签约",
         cta: "联系销售"
       }
     ]

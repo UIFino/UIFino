@@ -26,40 +26,52 @@ export interface HeroLiveMetricsProps {
   readonly description: string;
   readonly primaryAction: string;
   readonly secondaryAction: string;
-  readonly window: string;
+  readonly windowLabel: string;
   readonly regionsTitle: string;
   readonly p99Label: string;
   readonly queriesLabel: string;
+  readonly locale?: string;
   readonly stats: readonly HeroLiveMetricsStat[];
   readonly regions: readonly HeroLiveMetricsRegion[];
 }
 
-function formatNumber(value: number, decimals: number) {
-  return value.toLocaleString("en-US", {
+function formatNumber(value: number, decimals: number, locale: string) {
+  return value.toLocaleString(locale, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals
   });
 }
 
-function TickingNumber({ value, decimals }: { readonly value: number; readonly decimals: number }) {
+const START_RATIO = 0.82;
+
+function TickingNumber({
+  value,
+  decimals,
+  locale
+}: {
+  readonly value: number;
+  readonly decimals: number;
+  readonly locale: string;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const reduceMotion = useReducedMotion();
-  const [display, setDisplay] = useState(value);
+  const [display, setDisplay] = useState<number | null>(null);
 
   useEffect(() => {
-    if (!inView || reduceMotion) return;
-    const controls = animate(value * 0.82, value, {
+    if (reduceMotion || !inView) return;
+    const controls = animate(value * START_RATIO, value, {
       duration: 1.1,
       ease: [0.16, 1, 0.3, 1],
-      onUpdate: setDisplay
+      onUpdate: setDisplay,
+      onComplete: () => setDisplay(null)
     });
     return () => controls.stop();
   }, [inView, reduceMotion, value]);
 
   return (
     <span ref={ref} className="tabular-nums">
-      {formatNumber(display, decimals)}
+      {formatNumber(display ?? value, decimals, locale)}
     </span>
   );
 }
@@ -69,19 +81,20 @@ export function HeroLiveMetrics({
   description,
   primaryAction,
   secondaryAction,
-  window,
+  windowLabel,
   regionsTitle,
   p99Label,
   queriesLabel,
   stats,
-  regions
+  regions,
+  locale = "en-US"
 }: HeroLiveMetricsProps) {
   const slowest = Math.max(...regions.map((region) => region.p99), 1);
 
   return (
     <section className="@container relative flex min-h-svh flex-col overflow-hidden bg-background text-foreground">
       <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-4 pt-16 text-center @3xl:pt-24">
-        <h1 className="font-heading text-4xl font-medium tracking-tight text-balance whitespace-pre-line @3xl:text-6xl @3xl:leading-[1.05]">
+        <h1 className="font-heading text-3xl font-medium tracking-tight text-balance @3xl:text-6xl @3xl:whitespace-pre-line @3xl:leading-[1.05]">
           {title}
         </h1>
         <p className="mt-6 max-w-xl text-base text-muted-foreground @3xl:text-lg">{description}</p>
@@ -96,13 +109,13 @@ export function HeroLiveMetrics({
 
       <div className="mx-auto mt-12 w-full max-w-5xl flex-1 px-4 @3xl:mt-16 @3xl:px-8">
         <div className="rounded-xl border bg-card">
-          <p className="px-4 py-3 text-sm text-muted-foreground @3xl:px-5">{window}</p>
+          <p className="px-4 py-3 text-sm text-muted-foreground @3xl:px-5">{windowLabel}</p>
           <dl className="grid grid-cols-2 gap-px border-y bg-border @3xl:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.id} className="flex min-w-0 flex-col gap-1 bg-card p-4 @3xl:p-5">
                 <dt className="truncate text-sm text-muted-foreground">{stat.label}</dt>
                 <dd className="flex items-baseline gap-1 text-3xl font-medium tracking-tight @3xl:text-4xl">
-                  <TickingNumber value={stat.value} decimals={stat.decimals} />
+                  <TickingNumber value={stat.value} decimals={stat.decimals} locale={locale} />
                   <span className="text-base font-normal text-muted-foreground">{stat.unit}</span>
                 </dd>
                 <p className="truncate text-sm text-muted-foreground">{stat.note}</p>
@@ -123,7 +136,12 @@ export function HeroLiveMetrics({
                   key={region.id}
                   className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-t py-2.5 text-sm @3xl:grid-cols-[10rem_minmax(0,1fr)_5rem_6rem]"
                 >
-                  <span className="truncate font-medium">{region.name}</span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="truncate font-medium">{region.name}</span>
+                    <span className="truncate text-muted-foreground @3xl:hidden">
+                      {region.queries} {queriesLabel}
+                    </span>
+                  </span>
                   <span className="hidden h-1.5 overflow-hidden rounded-full bg-muted @3xl:block">
                     <span
                       className="block h-full rounded-full bg-chart-1"

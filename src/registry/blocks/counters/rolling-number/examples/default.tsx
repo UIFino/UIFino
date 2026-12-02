@@ -14,6 +14,7 @@ const PRICE_PER_SEAT = 12;
 const YEARLY_FACTOR = 0.8;
 const MIN_SEATS = 1;
 const MAX_SEATS = 250;
+const selectedSegment = "data-[state=on]:bg-foreground data-[state=on]:text-background";
 
 export default function Example({ lang = "en" }: { lang?: "en" | "zh" }) {
   const t = content[lang];
@@ -43,8 +44,8 @@ export default function Example({ lang = "en" }: { lang?: "en" | "zh" }) {
                 if (next === "monthly" || next === "yearly") setPeriod(next);
               }}
             >
-              <ToggleGroupItem value="monthly">{t.monthly}</ToggleGroupItem>
-              <ToggleGroupItem value="yearly">{t.yearly}</ToggleGroupItem>
+              <ToggleGroupItem value="monthly" className={selectedSegment}>{t.monthly}</ToggleGroupItem>
+              <ToggleGroupItem value="yearly" className={selectedSegment}>{t.yearly}</ToggleGroupItem>
             </ToggleGroup>
           </CardTitle>
         </CardHeader>

@@ -15,6 +15,8 @@ import {
 import { cn } from "@/lib/utils";
 import type { PageIcon, PageNode } from "./types";
 
+export const ACTIVE_ROW = "data-[active=true]:bg-sidebar-primary/10 data-[active=true]:text-sidebar-foreground";
+
 const ICONS: Record<PageIcon, ComponentType> = {
   home: House,
   projects: Briefcase,
@@ -24,6 +26,11 @@ const ICONS: Record<PageIcon, ComponentType> = {
   handbook: Library,
   page: FileText
 };
+
+export function PageGlyph({ icon }: { readonly icon?: PageIcon }) {
+  const Icon = ICONS[icon ?? "page"];
+  return <Icon />;
+}
 
 function containsPage(node: PageNode, pageId: string): boolean {
   return node.id === pageId || (node.children ?? []).some((child) => containsPage(child, pageId));
@@ -52,7 +59,6 @@ interface NodeProps {
 }
 
 function TopLevelPage({ page, activeId, onSelect }: NodeProps) {
-  const Icon = ICONS[page.icon ?? "page"];
   const hasChildren = (page.children?.length ?? 0) > 0;
 
   const button = (
@@ -60,7 +66,7 @@ function TopLevelPage({ page, activeId, onSelect }: NodeProps) {
       asChild
       tooltip={page.title}
       isActive={page.id === activeId}
-      className={cn(hasChildren && "pr-8")}
+      className={cn(ACTIVE_ROW, hasChildren && "pr-8")}
     >
       <a
         href="#"
@@ -69,8 +75,8 @@ function TopLevelPage({ page, activeId, onSelect }: NodeProps) {
           onSelect(page.id);
         }}
       >
-        <Icon />
-        <span>{page.title}</span>
+        <PageGlyph icon={page.icon} />
+        <span title={page.title}>{page.title}</span>
       </a>
     </SidebarMenuButton>
   );
@@ -118,7 +124,7 @@ function SubPage({ page, activeId, onSelect }: NodeProps) {
     <SidebarMenuSubButton
       asChild
       isActive={page.id === activeId}
-      className={cn(hasChildren && "pr-8")}
+      className={cn(ACTIVE_ROW, hasChildren && "pr-8")}
     >
       <a
         href="#"
@@ -127,7 +133,7 @@ function SubPage({ page, activeId, onSelect }: NodeProps) {
           onSelect(page.id);
         }}
       >
-        <span>{page.title}</span>
+        <span title={page.title}>{page.title}</span>
       </a>
     </SidebarMenuSubButton>
   );
@@ -139,13 +145,10 @@ function SubPage({ page, activeId, onSelect }: NodeProps) {
       <SidebarMenuSubItem>
         {link}
         <CollapsibleTrigger asChild>
-          <button
-            type="button"
-            className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-md text-sidebar-foreground outline-hidden ring-sidebar-ring transition-transform hover:bg-sidebar-accent focus-visible:ring-2 data-[state=open]:rotate-90 [&>svg]:size-4"
-          >
+          <SidebarMenuAction className="top-1 -right-5 data-[state=open]:rotate-90">
             <ChevronRight />
             <span className="sr-only">{page.title}</span>
-          </button>
+          </SidebarMenuAction>
         </CollapsibleTrigger>
         <CollapsibleContent>
           <SubPages pages={page.children ?? []} activeId={activeId} onSelect={onSelect} />

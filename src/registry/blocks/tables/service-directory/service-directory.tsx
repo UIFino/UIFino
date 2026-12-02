@@ -22,7 +22,13 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle
+} from "@/components/ui/empty";
 import {
   InputGroup,
   InputGroupAddon,
@@ -30,7 +36,14 @@ import {
   InputGroupInput
 } from "@/components/ui/input-group";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
+} from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 
 export type ServiceStatus = "healthy" | "degraded" | "paused";
@@ -71,6 +84,8 @@ export interface ServiceDirectoryLabels {
   readonly errorTitle: string;
   readonly errorDescription: string;
   readonly retry: string;
+  readonly unitMs: string;
+  readonly noData: string;
 }
 
 export interface ServiceDirectoryProps {
@@ -79,6 +94,8 @@ export interface ServiceDirectoryProps {
   readonly labels: ServiceDirectoryLabels;
   readonly status?: "ready" | "loading" | "error";
   readonly defaultQuery?: string;
+  readonly defaultSelectedIds?: readonly string[];
+  readonly slowThresholdMs?: number;
   readonly onRetry?: () => void;
   readonly className?: string;
 }
@@ -101,6 +118,8 @@ export function ServiceDirectory({
   labels,
   status = "ready",
   defaultQuery = "",
+  defaultSelectedIds = [],
+  slowThresholdMs = 100,
   onRetry,
   className
 }: ServiceDirectoryProps) {
@@ -108,7 +127,7 @@ export function ServiceDirectory({
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [sortKey, setSortKey] = useState<SortKey>("p99Ms");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
-  const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
+  const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set(defaultSelectedIds));
 
   const visibleRows = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -178,7 +197,7 @@ export function ServiceDirectory({
         <button
           type="button"
           onClick={() => toggleSort(key)}
-          className="-mr-1.5 inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="hover:text-foreground focus-visible:ring-ring/50 -mr-1.5 inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
         >
           {label}
           <Icon className={cn("size-3.5", !active && "opacity-50")} aria-hidden="true" />
@@ -188,12 +207,17 @@ export function ServiceDirectory({
   };
 
   return (
-    <section className={cn("@container w-full min-w-0 overflow-hidden rounded-xl border bg-card text-card-foreground", className)}>
+    <section
+      className={cn(
+        "bg-card text-card-foreground @container w-full min-w-0 overflow-hidden rounded-xl border",
+        className
+      )}
+    >
       <div className="flex flex-col gap-3 border-b p-4 @xl:flex-row @xl:items-center @xl:justify-between">
         <div className="flex min-w-0 items-baseline gap-2">
-          <h3 className="truncate text-base font-semibold">{title}</h3>
-          <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
-            {visibleRows.length}/{rows.length}
+          <h2 className="truncate text-base font-medium">{title}</h2>
+          <span className="text-muted-foreground shrink-0 text-sm tabular-nums">
+            {filtersActive ? `${visibleRows.length}/${rows.length}` : rows.length}
           </span>
         </div>
         <div className="flex min-w-0 items-center gap-2">
@@ -210,7 +234,11 @@ export function ServiceDirectory({
             />
             {query ? (
               <InputGroupAddon align="inline-end">
-                <InputGroupButton size="icon-xs" aria-label={labels.clearSearch} onClick={() => setQuery("")}>
+                <InputGroupButton
+                  size="icon-xs"
+                  aria-label={labels.clearSearch}
+                  onClick={() => setQuery("")}
+                >
                   <X />
                 </InputGroupButton>
               </InputGroupAddon>
@@ -220,7 +248,9 @@ export function ServiceDirectory({
             <DropdownMenuTrigger asChild>
               <Button variant="outline" disabled={!ready} aria-label={labels.filter}>
                 <ListFilter aria-hidden="true" />
-                <span className="hidden @md:inline">{statusFilter === "all" ? labels.filter : statusText[statusFilter]}</span>
+                <span className="hidden @md:inline">
+                  {statusFilter === "all" ? labels.filter : statusText[statusFilter]}
+                </span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -239,7 +269,7 @@ export function ServiceDirectory({
         </div>
       </div>
 
-      <Table className="min-w-[34rem]">
+      <Table>
         <TableHeader>
           <TableRow className="hover:bg-transparent">
             <TableHead className="w-10 pl-4">
@@ -252,82 +282,124 @@ export function ServiceDirectory({
             </TableHead>
             <TableHead>{labels.service}</TableHead>
             <TableHead className="hidden @2xl:table-cell">{labels.region}</TableHead>
-            <TableHead>{labels.status}</TableHead>
-            {sortHead("p99Ms", labels.p99)}
+            <TableHead>
+              <span className="max-@xl:sr-only">{labels.status}</span>
+            </TableHead>
+            {sortHead("p99Ms", labels.p99, "hidden @xl:table-cell")}
             {sortHead("errorRatePct", labels.errorRate, "hidden @xl:table-cell")}
-            {sortHead("rpm", labels.throughput, "pr-4")}
+            {sortHead("rpm", labels.throughput, "hidden pr-4 @xl:table-cell")}
           </TableRow>
         </TableHeader>
         <TableBody>
-          {status === "loading" ? (
-            LOADING_ROWS.map((index) => (
-              <TableRow key={index} className="hover:bg-transparent">
-                <TableCell className="pl-4">
-                  <Skeleton className="size-4" />
-                </TableCell>
-                <TableCell>
-                  <Skeleton className="h-4 w-36" />
-                  <Skeleton className="mt-1.5 h-3 w-24" />
-                </TableCell>
-                <TableCell className="hidden @2xl:table-cell">
-                  <Skeleton className="h-4 w-12" />
-                </TableCell>
-                <TableCell>
-                  <Skeleton className="h-5 w-20 rounded-full" />
-                </TableCell>
-                <TableCell>
-                  <Skeleton className="ml-auto h-4 w-14" />
-                </TableCell>
-                <TableCell className="hidden @xl:table-cell">
-                  <Skeleton className="ml-auto h-4 w-10" />
-                </TableCell>
-                <TableCell className="pr-4">
-                  <Skeleton className="ml-auto h-4 w-14" />
-                </TableCell>
-              </TableRow>
-            ))
-          ) : status === "error" ? null : (
-            visibleRows.map((row) => (
-              <TableRow key={row.id} data-state={selected.has(row.id) ? "selected" : undefined}>
-                <TableCell className="pl-4">
-                  <Checkbox
-                    aria-label={`${labels.selectRow} ${row.name}`}
-                    checked={selected.has(row.id)}
-                    onCheckedChange={(value) => toggleRow(row.id, value === true)}
-                  />
-                </TableCell>
-                <TableCell className="max-w-0 min-w-40">
-                  <div className="truncate font-medium">{row.name}</div>
-                  <div className="truncate text-xs text-muted-foreground">
-                    {row.runtime} · {row.release}
-                  </div>
-                </TableCell>
-                <TableCell className="hidden text-muted-foreground @2xl:table-cell">{row.region}</TableCell>
-                <TableCell>
-                  <Badge variant="outline" className="gap-1.5 font-normal">
-                    <span className={cn("size-1.5 rounded-full", STATUS_DOT[row.status])} aria-hidden="true" />
-                    {statusText[row.status]}
-                  </Badge>
-                </TableCell>
-                <TableCell
-                  className={cn("text-right tabular-nums", row.p99Ms >= 100 && "font-medium text-destructive")}
-                >
-                  {row.status === "paused" ? "–" : `${row.p99Ms.toFixed(1)} ms`}
-                </TableCell>
-                <TableCell className="hidden text-right text-muted-foreground tabular-nums @xl:table-cell">
-                  {row.status === "paused" ? "–" : `${row.errorRatePct.toFixed(2)}%`}
-                </TableCell>
-                <TableCell className="pr-4 text-right tabular-nums">
-                  {row.status === "paused" ? "–" : row.rpm.toLocaleString("en-US")}
-                </TableCell>
-              </TableRow>
-            ))
-          )}
+          {status === "loading"
+            ? LOADING_ROWS.map((index) => (
+                <TableRow key={index} className="hover:bg-transparent">
+                  <TableCell className="pl-4">
+                    <Skeleton className="size-4" />
+                  </TableCell>
+                  <TableCell>
+                    <Skeleton className="h-4 w-36" />
+                    <Skeleton className="mt-1.5 h-3 w-24" />
+                  </TableCell>
+                  <TableCell className="hidden @2xl:table-cell">
+                    <Skeleton className="h-4 w-12" />
+                  </TableCell>
+                  <TableCell>
+                    <Skeleton className="h-4 w-12 @xl:h-5 @xl:w-20" />
+                  </TableCell>
+                  <TableCell className="hidden @xl:table-cell">
+                    <Skeleton className="ml-auto h-4 w-14" />
+                  </TableCell>
+                  <TableCell className="hidden @xl:table-cell">
+                    <Skeleton className="ml-auto h-4 w-10" />
+                  </TableCell>
+                  <TableCell className="hidden pr-4 @xl:table-cell">
+                    <Skeleton className="ml-auto h-4 w-14" />
+                  </TableCell>
+                </TableRow>
+              ))
+            : status === "error"
+              ? null
+              : visibleRows.map((row) => {
+                  const paused = row.status === "paused";
+                  const slow = row.p99Ms >= slowThresholdMs;
+                  const noData = (
+                    <>
+                      <span aria-hidden="true">–</span>
+                      <span className="sr-only">{labels.noData}</span>
+                    </>
+                  );
+                  return (
+                    <TableRow
+                      key={row.id}
+                      data-state={selected.has(row.id) ? "selected" : undefined}
+                    >
+                      <TableCell className="pl-4">
+                        <Checkbox
+                          aria-label={`${labels.selectRow} ${row.name}`}
+                          checked={selected.has(row.id)}
+                          onCheckedChange={(value) => toggleRow(row.id, value === true)}
+                        />
+                      </TableCell>
+                      <TableCell className="max-w-0 min-w-40">
+                        <div className="truncate font-medium">{row.name}</div>
+                        <div className="text-muted-foreground truncate text-xs">
+                          {row.runtime} · {row.release}
+                        </div>
+                        {paused ? null : (
+                          <div className="text-muted-foreground truncate text-xs tabular-nums @xl:hidden">
+                            <span className={cn(slow && "text-destructive font-medium")}>
+                              {row.p99Ms.toFixed(1)} {labels.unitMs}
+                            </span>
+                            {" · "}
+                            {row.rpm.toLocaleString("en-US")} {labels.throughput}
+                          </div>
+                        )}
+                      </TableCell>
+                      <TableCell className="text-muted-foreground hidden @2xl:table-cell">
+                        {row.region}
+                      </TableCell>
+                      <TableCell>
+                        <span className="flex items-center @xl:hidden">
+                          <span
+                            className={cn("size-2 rounded-full", STATUS_DOT[row.status])}
+                            aria-hidden="true"
+                          />
+                          <span className="sr-only">{statusText[row.status]}</span>
+                        </span>
+                        <Badge
+                          variant="outline"
+                          className="hidden gap-1.5 font-normal @xl:inline-flex"
+                        >
+                          <span
+                            className={cn("size-1.5 rounded-full", STATUS_DOT[row.status])}
+                            aria-hidden="true"
+                          />
+                          {statusText[row.status]}
+                        </Badge>
+                      </TableCell>
+                      <TableCell
+                        className={cn(
+                          "hidden text-right tabular-nums @xl:table-cell",
+                          slow && !paused && "text-destructive font-medium"
+                        )}
+                      >
+                        {paused ? noData : `${row.p99Ms.toFixed(1)} ${labels.unitMs}`}
+                      </TableCell>
+                      <TableCell className="text-muted-foreground hidden text-right tabular-nums @xl:table-cell">
+                        {paused ? noData : `${row.errorRatePct.toFixed(2)}%`}
+                      </TableCell>
+                      <TableCell className="hidden pr-4 text-right tabular-nums @xl:table-cell">
+                        {paused ? noData : row.rpm.toLocaleString("en-US")}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
         </TableBody>
       </Table>
 
       {status === "error" ? (
-        <Empty className="border-t py-12">
+        <Empty className="rounded-none border-x-0 border-t border-b-0 border-solid py-12">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <CloudOff />
@@ -345,7 +417,7 @@ export function ServiceDirectory({
       ) : null}
 
       {ready && visibleRows.length === 0 ? (
-        <Empty className="border-t py-12">
+        <Empty className="rounded-none border-x-0 border-t border-b-0 border-solid py-12">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <SearchX />
@@ -363,7 +435,7 @@ export function ServiceDirectory({
 
       {selected.size > 0 && ready ? (
         <div className="flex items-center justify-between gap-3 border-t px-4 py-2 text-sm">
-          <span className="truncate text-muted-foreground tabular-nums">
+          <span className="text-muted-foreground truncate tabular-nums">
             {selected.size} {labels.selected}
           </span>
           <Button variant="ghost" size="sm" onClick={() => setSelected(new Set())}>

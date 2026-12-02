@@ -29,8 +29,8 @@ export interface WorkspaceSidebarLabels {
   readonly profile: string;
   readonly settings: string;
   readonly signOut: string;
-  readonly expand: string;
-  readonly collapse: string;
+  readonly untitled: string;
+  readonly noResults: string;
 }
 
 export interface DocumentBody {

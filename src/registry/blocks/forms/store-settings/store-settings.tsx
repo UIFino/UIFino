@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useId, useState } from "react";
+import { type FormEvent, type ReactNode, useId, useRef, useState } from "react";
 import { CircleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -54,6 +54,7 @@ export interface ProcessingOption {
 }
 
 export interface StoreSettingsLabels {
+  readonly title: string;
   readonly storeTitle: string;
   readonly storeDescription: string;
   readonly name: string;
@@ -79,7 +80,7 @@ export interface StoreSettingsLabels {
   readonly discard: string;
   readonly save: string;
   readonly saving: string;
-  readonly saveFailedTitle: string;
+  readonly saveFailedTitle: (count: number) => string;
   readonly saveFailedDescription: string;
 }
 
@@ -88,19 +89,17 @@ export interface StoreSettingsProps {
   readonly currencies: readonly CurrencyOption[];
   readonly processingOptions: readonly ProcessingOption[];
   readonly labels: StoreSettingsLabels;
-  readonly draft?: StoreSettingsValues;
+  readonly defaultDraft?: StoreSettingsValues;
   readonly status?: StoreSettingsStatus;
   readonly onSave?: (values: StoreSettingsValues) => void;
   readonly className?: string;
 }
 
-type ErrorKey = string;
-
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PRICE_PATTERN = /^\d+(\.\d{1,2})?$/;
 
-function validate(values: StoreSettingsValues, labels: StoreSettingsLabels): Record<ErrorKey, string> {
-  const errors: Record<ErrorKey, string> = {};
+function validate(values: StoreSettingsValues, labels: StoreSettingsLabels): Record<string, string> {
+  const errors: Record<string, string> = {};
   if (!values.name.trim()) errors.name = labels.required;
   if (!values.email.trim()) errors.email = labels.required;
   else if (!EMAIL_PATTERN.test(values.email.trim())) errors.email = labels.emailInvalid;
@@ -116,22 +115,88 @@ function serialize(values: StoreSettingsValues): string {
   return JSON.stringify(values);
 }
 
-function SectionSkeleton({ rows }: { rows: number }) {
+const SKELETON_TONE = "bg-muted-foreground/15";
+
+function FieldSkeleton({ className }: { className?: string }) {
   return (
-    <Card>
-      <CardHeader className="gap-2">
-        <Skeleton className="bg-muted-foreground/15 h-5 w-40" />
-        <Skeleton className="bg-muted-foreground/15 h-4 w-64 max-w-full" />
-      </CardHeader>
-      <CardContent className="flex flex-col gap-5">
-        {Array.from({ length: rows }, (_, index) => (
-          <div key={index} className="flex flex-col gap-2">
-            <Skeleton className="bg-muted-foreground/15 h-4 w-28" />
-            <Skeleton className="bg-muted-foreground/15 h-9 w-full" />
+    <div className={cn("flex flex-col gap-2", className)}>
+      <Skeleton className={cn(SKELETON_TONE, "h-4 w-28")} />
+      <Skeleton className={cn(SKELETON_TONE, "h-9 w-full")} />
+    </div>
+  );
+}
+
+function SwitchRowSkeleton() {
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-1 flex-col gap-2">
+        <Skeleton className={cn(SKELETON_TONE, "h-4 w-32")} />
+        <Skeleton className={cn(SKELETON_TONE, "h-4 w-3/4")} />
+      </div>
+      <Skeleton className={cn(SKELETON_TONE, "h-5 w-9 rounded-full")} />
+    </div>
+  );
+}
+
+function LoadingSettings({ className }: { className?: string }) {
+  return (
+    <div className={cn("@container flex w-full max-w-2xl flex-col gap-4", className)} aria-busy="true">
+      <div className="flex items-center rounded-xl border bg-card px-4 py-3">
+        <Skeleton className={cn(SKELETON_TONE, "h-6 w-24")} />
+      </div>
+      <Card>
+        <CardHeader className="gap-2">
+          <Skeleton className={cn(SKELETON_TONE, "h-5 w-32")} />
+          <Skeleton className={cn(SKELETON_TONE, "h-4 w-64 max-w-full")} />
+        </CardHeader>
+        <CardContent className="flex flex-col gap-5">
+          <div className="grid gap-5 @lg:grid-cols-2">
+            <FieldSkeleton />
+            <FieldSkeleton />
           </div>
-        ))}
-      </CardContent>
-    </Card>
+          <Skeleton className={cn(SKELETON_TONE, "h-20 w-full")} />
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader className="gap-2">
+          <Skeleton className={cn(SKELETON_TONE, "h-5 w-24")} />
+          <Skeleton className={cn(SKELETON_TONE, "h-4 w-72 max-w-full")} />
+        </CardHeader>
+        <CardContent className="flex flex-col gap-5">
+          {Array.from({ length: 2 }, (_, index) => (
+            <div key={index} className="grid gap-4 @lg:grid-cols-2">
+              <FieldSkeleton />
+              <FieldSkeleton />
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+      <div className="flex flex-col gap-5 px-1 pt-2">
+        <Skeleton className={cn(SKELETON_TONE, "h-5 w-36")} />
+        <SwitchRowSkeleton />
+        <SwitchRowSkeleton />
+      </div>
+    </div>
+  );
+}
+
+function PlainSection({
+  title,
+  description,
+  children
+}: {
+  readonly title: string;
+  readonly description: string;
+  readonly children: ReactNode;
+}) {
+  return (
+    <section className="flex flex-col gap-5 px-1">
+      <div className="flex flex-col gap-1">
+        <h2 className="font-heading text-base font-medium">{title}</h2>
+        <p className="text-sm text-muted-foreground">{description}</p>
+      </div>
+      {children}
+    </section>
   );
 }
 
@@ -140,30 +205,36 @@ export function StoreSettings({
   currencies,
   processingOptions,
   labels,
-  draft,
+  defaultDraft,
   status = "ready",
   onSave,
   className
 }: StoreSettingsProps) {
   const id = useId();
   const [saved, setSaved] = useState(values);
-  const [current, setCurrent] = useState(draft ?? values);
-  const [showErrors, setShowErrors] = useState(status === "error");
-  const [saveFailed, setSaveFailed] = useState(status === "error");
+  const [current, setCurrent] = useState(defaultDraft ?? values);
+  const [attempted, setAttempted] = useState(false);
+  const serializedValues = serialize(values);
+  const [syncedValues, setSyncedValues] = useState(serializedValues);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  if (serializedValues !== syncedValues) {
+    setSyncedValues(serializedValues);
+    setSaved(values);
+    setCurrent(values);
+    setAttempted(false);
+  }
 
   if (status === "loading") {
-    return (
-      <div className={cn("@container flex w-full max-w-2xl flex-col gap-4", className)} aria-busy="true">
-        <SectionSkeleton rows={3} />
-        <SectionSkeleton rows={2} />
-        <SectionSkeleton rows={3} />
-      </div>
-    );
+    return <LoadingSettings className={className} />;
   }
 
   const saving = status === "saving";
   const dirty = serialize(current) !== serialize(saved);
+  const showErrors = attempted || status === "error";
   const errors = showErrors ? validate(current, labels) : {};
+  const errorCount = Object.keys(errors).length;
+  const saveFailed = status === "error" || (attempted && errorCount > 0);
 
   const patch = (next: Partial<StoreSettingsValues>) => setCurrent((prev) => ({ ...prev, ...next }));
   const patchZone = (zoneId: string, next: Partial<ShippingZoneValue>) =>
@@ -176,21 +247,55 @@ export function StoreSettings({
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (saving) return;
-    setShowErrors(true);
-    if (Object.keys(validate(current, labels)).length > 0) return;
-    setSaveFailed(false);
+    setAttempted(true);
+    if (Object.keys(validate(current, labels)).length > 0) {
+      requestAnimationFrame(() => {
+        const firstInvalid = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+        firstInvalid?.scrollIntoView({ block: "center" });
+        firstInvalid?.focus({ preventScroll: true });
+      });
+      return;
+    }
     setSaved(current);
     onSave?.(current);
   };
 
   const discard = () => {
     setCurrent(saved);
-    setShowErrors(false);
-    setSaveFailed(false);
+    setAttempted(false);
   };
 
   return (
-    <form onSubmit={submit} noValidate className={cn("@container flex w-full max-w-2xl flex-col gap-4", className)}>
+    <form ref={formRef} onSubmit={submit} noValidate className={cn("@container flex w-full max-w-2xl flex-col gap-4", className)}>
+      <div className="sticky top-0 z-10 flex flex-col gap-3 rounded-xl border bg-card px-4 py-3 @lg:flex-row @lg:items-center @lg:justify-between">
+        <div className="flex min-w-0 flex-col gap-1">
+          <h1 className="truncate font-heading text-2xl font-medium">{labels.title}</h1>
+          {saveFailed && (
+            <div role="alert" className="flex gap-2 text-sm">
+              <CircleAlert className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
+              <p className="text-pretty">
+                <span className="font-medium text-destructive">{labels.saveFailedTitle(errorCount)}</span>{" "}
+                <span className="text-muted-foreground">{labels.saveFailedDescription}</span>
+              </p>
+            </div>
+          )}
+        </div>
+        {(dirty || saving || saveFailed) && (
+          <div className="flex min-w-0 shrink-0 flex-wrap items-center gap-2 @lg:flex-nowrap">
+            {!saveFailed && (
+              <p className="basis-full text-sm text-pretty text-muted-foreground @lg:basis-auto">{labels.unsaved}</p>
+            )}
+            <Button type="button" variant="ghost" disabled={saving} onClick={discard} className="ml-auto">
+              {labels.discard}
+            </Button>
+            <Button type="submit" disabled={saving} aria-busy={saving}>
+              {saving && <Spinner />}
+              {saving ? labels.saving : labels.save}
+            </Button>
+          </div>
+        )}
+      </div>
+
       <Card>
         <CardHeader>
           <CardTitle>{labels.storeTitle}</CardTitle>
@@ -239,44 +344,6 @@ export function StoreSettings({
 
       <Card>
         <CardHeader>
-          <CardTitle>{labels.currencyTitle}</CardTitle>
-          <CardDescription>{labels.currencyDescription}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <FieldGroup className="gap-5">
-            <Field className="@lg:max-w-xs">
-              <FieldLabel htmlFor={`${id}-currency`}>{labels.currency}</FieldLabel>
-              <Select value={current.currency} onValueChange={(currency) => patch({ currency })}>
-                <SelectTrigger id={`${id}-currency`} className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {currencies.map((currency) => (
-                    <SelectItem key={currency.code} value={currency.code}>
-                      {currency.code} · {currency.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-            <Separator />
-            <Field orientation="horizontal">
-              <FieldContent>
-                <FieldLabel htmlFor={`${id}-tax`}>{labels.taxInclusive}</FieldLabel>
-                <FieldDescription className="text-balance">{labels.taxInclusiveHelp}</FieldDescription>
-              </FieldContent>
-              <Switch
-                id={`${id}-tax`}
-                checked={current.taxInclusive}
-                onCheckedChange={(taxInclusive) => patch({ taxInclusive })}
-              />
-            </Field>
-          </FieldGroup>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
           <CardTitle>{labels.shippingTitle}</CardTitle>
           <CardDescription>{labels.shippingDescription}</CardDescription>
         </CardHeader>
@@ -285,11 +352,11 @@ export function StoreSettings({
             {current.zones.map((zone, index) => (
               <div key={zone.id} className="flex flex-col gap-5">
                 {index > 0 && <Separator />}
-                <div className="flex flex-col gap-3">
-                  <p className="truncate text-sm font-medium">{zone.name}</p>
+                <div className="flex flex-col gap-4">
+                  <p className="truncate font-heading text-base font-medium">{zone.name}</p>
                   <div className="grid gap-4 @lg:grid-cols-2">
                     <Field data-invalid={Boolean(errors[`price-${zone.id}`])}>
-                      <FieldLabel htmlFor={`${id}-price-${zone.id}`}>{labels.zonePrice}</FieldLabel>
+                      <FieldLabel htmlFor={`${id}-price-${zone.id}`} className="font-normal text-muted-foreground">{labels.zonePrice}</FieldLabel>
                       <div className="relative">
                         <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-muted-foreground">
                           {current.currency}
@@ -306,7 +373,7 @@ export function StoreSettings({
                       {errors[`price-${zone.id}`] && <FieldError>{errors[`price-${zone.id}`]}</FieldError>}
                     </Field>
                     <Field data-invalid={Boolean(errors[`estimate-${zone.id}`])}>
-                      <FieldLabel htmlFor={`${id}-estimate-${zone.id}`}>{labels.zoneEstimate}</FieldLabel>
+                      <FieldLabel htmlFor={`${id}-estimate-${zone.id}`} className="font-normal text-muted-foreground">{labels.zoneEstimate}</FieldLabel>
                       <Input
                         id={`${id}-estimate-${zone.id}`}
                         value={zone.estimate}
@@ -340,63 +407,63 @@ export function StoreSettings({
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{labels.notificationsTitle}</CardTitle>
-          <CardDescription>{labels.notificationsDescription}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <FieldGroup className="gap-4">
-            {current.notifications.map((item, index) => (
-              <div key={item.id} className="flex flex-col gap-4">
-                {index > 0 && <Separator />}
-                <Field orientation="horizontal">
-                  <FieldContent>
-                    <FieldLabel htmlFor={`${id}-notify-${item.id}`}>{item.label}</FieldLabel>
-                    <FieldDescription className="text-balance">{item.description}</FieldDescription>
-                  </FieldContent>
-                  <Switch
-                    id={`${id}-notify-${item.id}`}
-                    checked={item.enabled}
-                    onCheckedChange={(enabled) => patchNotification(item.id, enabled)}
-                  />
-                </Field>
-              </div>
-            ))}
-          </FieldGroup>
-        </CardContent>
-      </Card>
+      <Separator />
 
-      {(dirty || saving || saveFailed) && (
-        <div
-          className="sticky bottom-4 z-10 flex flex-col gap-3 rounded-xl border bg-card p-3 shadow-md @lg:flex-row @lg:items-center @lg:justify-between"
-          role="region"
-          aria-label={labels.unsaved}
-        >
-          <div className="flex min-w-0 flex-col gap-1">
-            {saveFailed ? (
-              <div role="alert" className="flex gap-2 text-sm text-destructive">
-                <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                <div className="flex min-w-0 flex-col">
-                  <p className="font-medium">{labels.saveFailedTitle}</p>
-                  <p className="text-pretty">{labels.saveFailedDescription}</p>
-                </div>
-              </div>
-            ) : (
-              <p className="truncate text-sm font-medium">{labels.unsaved}</p>
-            )}
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <Button type="button" variant="ghost" disabled={saving} onClick={discard}>
-              {labels.discard}
-            </Button>
-            <Button type="submit" disabled={saving} aria-busy={saving}>
-              {saving && <Spinner />}
-              {saving ? labels.saving : labels.save}
-            </Button>
-          </div>
-        </div>
-      )}
+      <PlainSection title={labels.currencyTitle} description={labels.currencyDescription}>
+        <FieldGroup className="gap-5">
+          <Field className="@lg:max-w-xs">
+            <FieldLabel htmlFor={`${id}-currency`}>{labels.currency}</FieldLabel>
+            <Select value={current.currency} onValueChange={(currency) => patch({ currency })}>
+              <SelectTrigger id={`${id}-currency`} className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {currencies.map((currency) => (
+                  <SelectItem key={currency.code} value={currency.code}>
+                    {currency.code} · {currency.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
+          <Separator />
+          <Field orientation="horizontal">
+            <FieldContent>
+              <FieldLabel htmlFor={`${id}-tax`}>{labels.taxInclusive}</FieldLabel>
+              <FieldDescription className="text-balance">{labels.taxInclusiveHelp}</FieldDescription>
+            </FieldContent>
+            <Switch
+              id={`${id}-tax`}
+              checked={current.taxInclusive}
+              onCheckedChange={(taxInclusive) => patch({ taxInclusive })}
+            />
+          </Field>
+        </FieldGroup>
+      </PlainSection>
+
+      <Separator />
+
+      <PlainSection title={labels.notificationsTitle} description={labels.notificationsDescription}>
+        <FieldGroup className="gap-4">
+          {current.notifications.map((item, index) => (
+            <div key={item.id} className="flex flex-col gap-4">
+              {index > 0 && <Separator />}
+              <Field orientation="horizontal">
+                <FieldContent>
+                  <FieldLabel htmlFor={`${id}-notify-${item.id}`}>{item.label}</FieldLabel>
+                  <FieldDescription className="text-balance">{item.description}</FieldDescription>
+                </FieldContent>
+                <Switch
+                  id={`${id}-notify-${item.id}`}
+                  checked={item.enabled}
+                  onCheckedChange={(enabled) => patchNotification(item.id, enabled)}
+                />
+              </Field>
+            </div>
+          ))}
+        </FieldGroup>
+      </PlainSection>
+
     </form>
   );
 }

@@ -26,7 +26,7 @@ export const content = {
       },
       {
         id: "wires",
-        question: "What do wires cost, and when is the cut-off?",
+        question: "What do wires cost, and when do they go out?",
         answer:
           "Incoming domestic wires are free. Outgoing domestic wires cost $10 each. Wires submitted before 4:00pm ET on a business day are sent the same day. Anything after that, or on a weekend or bank holiday, goes out the next business day."
       },

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, Check, Copy, Globe } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowRight, Check, Copy, Globe, X } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,30 +21,24 @@ export interface CtaClosingProps {
     readonly link: string;
     readonly copy: string;
     readonly copied: string;
+    readonly failed: string;
     readonly access: string;
-    readonly viewers: readonly string[];
+    readonly viewers: readonly { readonly name: string; readonly initials: string }[];
     readonly viewing: string;
   };
   readonly variant?: "default" | "compact";
 }
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2);
-}
-
 const avatarTones = ["bg-chart-1/20", "bg-chart-2/20", "bg-chart-3/20", "bg-chart-4/20", "bg-chart-5/20"] as const;
 
-function ViewerStack({ viewers, label }: { readonly viewers: readonly string[]; readonly label: string }) {
+function ViewerStack({ viewers, label }: { readonly viewers: CtaClosingProps["share"]["viewers"]; readonly label: string }) {
+  if (viewers.length === 0) return null;
   return (
     <div className="flex items-center gap-3">
       <div className="flex -space-x-1">
-        {viewers.map((name, i) => (
-          <Avatar key={name} className="size-8 ring-2 ring-background" aria-label={name}>
-            <AvatarFallback className={cn("text-xs font-medium text-foreground", avatarTones[i % avatarTones.length])}>{initials(name)}</AvatarFallback>
+        {viewers.map(({ name, initials }, i) => (
+          <Avatar key={name} className="size-8 bg-background ring-2 ring-background" aria-label={name}>
+            <AvatarFallback className={cn("text-xs font-medium text-foreground", avatarTones[i % avatarTones.length])}>{initials}</AvatarFallback>
           </Avatar>
         ))}
       </div>
@@ -53,46 +47,81 @@ function ViewerStack({ viewers, label }: { readonly viewers: readonly string[]; 
   );
 }
 
+type CopyState = "idle" | "copied" | "failed";
+
 function CopyLinkRow({ share }: { readonly share: CtaClosingProps["share"] }) {
-  const [copied, setCopied] = useState(false);
+  const [state, setState] = useState<CopyState>("idle");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(share.link);
+      setState("copied");
+    } catch {
+      inputRef.current?.select();
+      setState("failed");
+    }
+    window.setTimeout(() => setState("idle"), 1800);
+  }
+
+  const label = state === "copied" ? share.copied : state === "failed" ? share.failed : share.copy;
   return (
     <div className="flex items-center gap-2">
-      <Input readOnly value={share.link} aria-label={share.link} className="min-w-0 flex-1 bg-background" />
-      <Button
-        variant="secondary"
-        className="shrink-0"
-        onClick={() => {
-          setCopied(true);
-          window.setTimeout(() => setCopied(false), 1800);
-        }}
-      >
-        {copied ? <Check /> : <Copy />}
-        {copied ? share.copied : share.copy}
+      <Input ref={inputRef} readOnly value={share.link} title={share.link} aria-label={share.link} className="min-w-0 flex-1 bg-background" />
+      <Button variant="outline" className="shrink-0" onClick={copyLink} aria-label={label}>
+        {state === "copied" ? <Check /> : state === "failed" ? <X /> : <Copy />}
+        <span className="sr-only @md:not-sr-only" aria-live="polite">
+          {label}
+        </span>
       </Button>
     </div>
   );
 }
 
-const thumbFaces = [
-  { face: "bg-primary", bar: "bg-primary-foreground", sub: "bg-primary-foreground/50" },
-  { face: "bg-chart-4/25", bar: "bg-foreground/70", sub: "bg-foreground/30" },
-  { face: "bg-background", bar: "bg-foreground/70", sub: "bg-chart-2/60" },
-  { face: "bg-chart-2/25", bar: "bg-foreground/70", sub: "bg-foreground/30" }
-] as const;
+function ThumbLayout({ index }: { readonly index: number }) {
+  switch (index % 4) {
+    case 0:
+      return (
+        <>
+          <span className="h-2 w-3/5 rounded-full bg-foreground/70" />
+          <span className="h-1 w-2/5 rounded-full bg-foreground/30" />
+        </>
+      );
+    case 1:
+      return (
+        <div className="grid h-full grid-cols-2 gap-1.5">
+          <span className="rounded-sm bg-foreground/30" />
+          <span className="rounded-sm bg-chart-4/50" />
+        </div>
+      );
+    case 2:
+      return (
+        <div className="flex h-full flex-col items-center justify-center gap-1">
+          <span className="h-3 w-1/3 rounded-sm bg-chart-2/60" />
+          <span className="h-1 w-1/2 rounded-full bg-foreground/30" />
+        </div>
+      );
+    default:
+      return (
+        <div className="flex h-full items-end gap-1">
+          <span className="h-1/3 flex-1 rounded-sm bg-chart-2/40" />
+          <span className="h-2/3 flex-1 rounded-sm bg-chart-2/60" />
+          <span className="h-full flex-1 rounded-sm bg-chart-2/80" />
+        </div>
+      );
+  }
+}
 
 function SlideThumb({ label, index }: { readonly label: string; readonly index: number }) {
-  const look = thumbFaces[index % thumbFaces.length] ?? thumbFaces[0];
   return (
     <li className="min-w-0 flex-1">
       <div
         className={cn(
-          "flex aspect-video flex-col justify-end gap-1 rounded-md border p-2",
-          look.face,
-          index === 0 && "ring-2 ring-primary/30 ring-offset-2 ring-offset-card"
+          "flex aspect-video flex-col justify-end gap-1 rounded-md border bg-background p-2",
+          index === 0 && "ring-2 ring-ring/40 ring-offset-2 ring-offset-card"
         )}
       >
-        <span className={cn("h-1.5 w-3/5 rounded-full", look.bar)} />
-        <span className={cn("h-1 w-2/5 rounded-full", look.sub)} />
+        <ThumbLayout index={index} />
       </div>
       <p className="mt-1.5 truncate text-xs text-muted-foreground">{label}</p>
     </li>
@@ -139,14 +168,14 @@ export function CtaClosing({ title, description, actions, share, variant = "defa
         <div className="mx-auto w-full max-w-4xl px-4 py-12 @3xl:px-8">
           <div className="grid items-center gap-8 rounded-xl bg-muted p-6 @3xl:grid-cols-2 @3xl:gap-10 @3xl:p-10">
             <div>
-              <h2 className="font-heading text-2xl font-medium tracking-tight text-balance @3xl:text-3xl">{title}</h2>
-              <p className="mt-3 text-base text-pretty text-muted-foreground">{description}</p>
+              <h2 className="font-heading text-2xl font-medium leading-tight tracking-tight text-balance @3xl:text-3xl">{title}</h2>
+              <p className="mt-3 text-base break-keep text-pretty text-muted-foreground">{description}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button size="lg">
                   {actions.primary}
                   <ArrowRight />
                 </Button>
-                <Button size="lg" variant="ghost">
+                <Button size="lg" variant="outline">
                   {actions.secondary}
                 </Button>
               </div>
@@ -162,8 +191,8 @@ export function CtaClosing({ title, description, actions, share, variant = "defa
     <section className="@container bg-background text-foreground">
       <div className="mx-auto w-full max-w-6xl px-4 pt-20 pb-16 @3xl:px-8 @3xl:pt-32 @3xl:pb-24">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <h2 className="font-heading text-4xl font-medium tracking-tight text-balance @3xl:text-7xl">{title}</h2>
-          <p className="mt-5 max-w-xl text-base text-pretty text-muted-foreground @3xl:text-xl">{description}</p>
+          <h2 className="font-heading text-4xl font-medium leading-tight tracking-tight text-balance @3xl:text-7xl">{title}</h2>
+          <p className="mt-5 max-w-xl text-base break-keep text-balance text-muted-foreground @3xl:text-xl">{description}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button size="lg">
               {actions.primary}
@@ -174,7 +203,7 @@ export function CtaClosing({ title, description, actions, share, variant = "defa
             </Button>
           </div>
         </div>
-        <div className="mx-auto mt-14 w-full max-w-xl @3xl:mt-20">
+        <div className="mx-auto mt-14 w-full max-w-2xl @3xl:mt-16">
           <SharePanel share={share} compact={false} />
         </div>
       </div>

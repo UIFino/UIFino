@@ -1,3 +1,5 @@
+"use client";
+
 import { HeroTiltedPanels } from "../hero-tilted-panels";
 import { content } from "./content";
 

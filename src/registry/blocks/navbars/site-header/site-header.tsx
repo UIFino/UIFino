@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Building2,
@@ -91,15 +91,22 @@ export interface SiteHeaderProps {
   readonly links: readonly SiteHeaderLink[];
   readonly labels: SiteHeaderLabels;
   readonly defaultOpenMenu?: string;
+  readonly defaultMobileOpen?: boolean;
+  readonly logo?: ReactNode;
+  readonly brandHref?: string;
+  readonly actionHref?: string;
+  readonly signInHref?: string;
   readonly className?: string;
 }
 
-function Brand({ name }: { readonly name: string }) {
+function Brand({ name, logo, href }: { readonly name: string; readonly logo?: ReactNode; readonly href: string }) {
   return (
-    <a href="#" className="flex shrink-0 items-center gap-2 rounded-md font-semibold tracking-tight">
-      <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-        <Waves className="size-4" aria-hidden="true" />
-      </span>
+    <a href={href} className="flex shrink-0 items-center gap-2 rounded-md font-semibold tracking-tight">
+      {logo ?? (
+        <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <Waves className="size-4" aria-hidden="true" />
+        </span>
+      )}
       <span className="text-base">{name}</span>
     </a>
   );
@@ -130,7 +137,7 @@ function MenuPanel({ menu }: { readonly menu: SiteHeaderMenu }) {
       {featured ? (
         <a
           href={featured.href}
-          className="group/featured flex w-56 shrink-0 flex-col gap-3 rounded-lg bg-muted p-4 outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="group/featured flex w-56 shrink-0 flex-col gap-4 rounded-lg bg-muted p-4 outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           <span className="text-xs font-medium text-muted-foreground">{featured.eyebrow}</span>
           <span className="flex flex-col gap-1">
@@ -142,7 +149,7 @@ function MenuPanel({ menu }: { readonly menu: SiteHeaderMenu }) {
               <li key={fact}>{fact}</li>
             ))}
           </ul>
-          <span className="mt-auto flex items-center gap-1 text-sm font-medium text-foreground">
+          <span className="flex items-center gap-1 text-sm font-medium text-foreground">
             {featured.cta}
             <ArrowUpRight
               className="size-4 transition-transform group-hover/featured:translate-x-0.5 group-hover/featured:-translate-y-0.5"
@@ -155,8 +162,14 @@ function MenuPanel({ menu }: { readonly menu: SiteHeaderMenu }) {
   );
 }
 
-function MobileMenu({ menus, links, labels }: Pick<SiteHeaderProps, "menus" | "links" | "labels">) {
-  const [open, setOpen] = useState(false);
+function MobileMenu({
+  menus,
+  links,
+  labels,
+  signInHref,
+  defaultOpen
+}: Pick<SiteHeaderProps, "menus" | "links" | "labels" | "signInHref"> & { readonly defaultOpen: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
@@ -210,8 +223,8 @@ function MobileMenu({ menus, links, labels }: Pick<SiteHeaderProps, "menus" | "l
               </li>
             ))}
           </ul>
-          <Button variant="outline" className="w-full">
-            {labels.signIn}
+          <Button variant="outline" className="w-full" asChild>
+            <a href={signInHref ?? "#"}>{labels.signIn}</a>
           </Button>
         </nav>
       </SheetContent>
@@ -219,11 +232,23 @@ function MobileMenu({ menus, links, labels }: Pick<SiteHeaderProps, "menus" | "l
   );
 }
 
-export function SiteHeader({ brand, menus, links, labels, defaultOpenMenu, className }: SiteHeaderProps) {
+export function SiteHeader({
+  brand,
+  menus,
+  links,
+  labels,
+  defaultOpenMenu,
+  defaultMobileOpen = false,
+  logo,
+  brandHref = "#",
+  actionHref = "#",
+  signInHref = "#",
+  className
+}: SiteHeaderProps) {
   return (
     <header className={cn("@container border-b border-border bg-background text-foreground", className)}>
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 @3xl:px-6">
-        <Brand name={brand} />
+        <Brand name={brand} logo={logo} href={brandHref} />
         <NavigationMenu defaultValue={defaultOpenMenu} className="hidden justify-start @3xl:flex">
           <NavigationMenuList>
             {menus.map((menu) => (
@@ -244,12 +269,20 @@ export function SiteHeader({ brand, menus, links, labels, defaultOpenMenu, class
           </NavigationMenuList>
         </NavigationMenu>
         <div className="ml-auto flex items-center gap-2">
-          <Button variant="ghost" className="hidden @3xl:inline-flex">
-            {labels.signIn}
+          <Button variant="ghost" className="hidden @3xl:inline-flex" asChild>
+            <a href={signInHref}>{labels.signIn}</a>
           </Button>
-          <Button>{labels.action}</Button>
+          <Button asChild>
+            <a href={actionHref}>{labels.action}</a>
+          </Button>
           <div className="@3xl:hidden">
-            <MobileMenu menus={menus} links={links} labels={labels} />
+            <MobileMenu
+              menus={menus}
+              links={links}
+              labels={labels}
+              signInHref={signInHref}
+              defaultOpen={defaultMobileOpen}
+            />
           </div>
         </div>
       </div>

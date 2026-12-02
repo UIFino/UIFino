@@ -2,6 +2,7 @@ export const content = {
   en: {
     brand: "Lintel",
     tagline: "An independent magazine on architecture and the cities we build, published four times a year.",
+    colophon: "Printed in Leeds since 2011.",
     newsletter: {
       title: "The Thursday letter",
       description: "One building, one street and one idea worth slowing down for, in your inbox every other Thursday.",
@@ -12,7 +13,8 @@ export const content = {
       success: "Thank you. A confirmation note is on its way to {email}.",
       invalid: "That address does not look right. Please check it and try again.",
       failed: "We could not reach the list just now. Please try again in a moment.",
-      note: "No advertising. Leave whenever you like."
+      note: "No advertising. Leave whenever you like.",
+      change: "Use a different address"
     },
     columns: [
       {
@@ -60,6 +62,7 @@ export const content = {
   zh: {
     brand: "门楣",
     tagline: "一本关于建筑与城市的独立杂志，每年出版四期。",
+    colophon: "2011 年创刊，在利兹印制。",
     newsletter: {
       title: "周四来信",
       description: "每两周的周四，一座建筑、一条街道、一个值得慢下来想一想的念头，直接送到你的邮箱。",
@@ -70,7 +73,8 @@ export const content = {
       success: "谢谢你。确认邮件已发往 {email}。",
       invalid: "这个邮箱地址好像不对，请检查后再试。",
       failed: "暂时没能连上订阅服务，请稍后再试。",
-      note: "没有广告，随时可以退订。"
+      note: "没有广告，随时可以退订。",
+      change: "换一个邮箱"
     },
     columns: [
       {

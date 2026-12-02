@@ -6,6 +6,7 @@ export const content = {
       title: "Retention without the spreadsheet",
       description: "Weekly cohorts plotted against the plan you shipped them on.",
       metric: "Week 8 retention",
+      axis: ["Week 0", "Week 8"],
       value: "41.6%",
       delta: "+3.2 pts",
       series: [
@@ -17,11 +18,12 @@ export const content = {
       title: "Ask in plain language",
       description: "Plotline writes the query, shows it, and lets you edit it.",
       prompt: "Who invited a teammate within a day of signing up?",
-      sql: "SELECT COUNT(DISTINCT user_id) FROM invites WHERE delay_hours <= 24",
+      sql: "SELECT COUNT(DISTINCT user_id)\nFROM invites\nWHERE delay_hours <= 24",
       rows: [
         { label: "Invited in 24h", value: "2,418" },
         { label: "Signed up", value: "9,730" },
-        { label: "Rate", value: "24.9%" }
+        { label: "Rate", value: "24.9%" },
+        { label: "Median time to invite", value: "3.2 h" }
       ],
       run: "Run"
     },
@@ -41,6 +43,7 @@ export const content = {
       rules: [
         { label: "Signups drop 20% day over day", on: true },
         { label: "Checkout errors above 2%", on: true },
+        { label: "API p95 above 800 ms", on: true },
         { label: "New enterprise lead", on: false }
       ]
     },
@@ -48,9 +51,10 @@ export const content = {
       title: "Cohorts your team can reuse",
       description: "Save a segment once and use it in every chart.",
       items: [
-        { name: "Power users", detail: "5+ sessions a week", size: "1,204", owner: "Maya Chen" },
-        { name: "At risk", detail: "No login in 14 days", size: "866", owner: "Diego Alvarez" },
-        { name: "Trial to paid", detail: "Upgraded within 30 days", size: "512", owner: "Priya Nair" }
+        { name: "Power users", detail: "Maya Chen · 5+ sessions a week", size: "1,204", owner: "Maya Chen" },
+        { name: "At risk", detail: "Diego Alvarez · no login in 14 days", size: "866", owner: "Diego Alvarez" },
+        { name: "Trial to paid", detail: "Priya Nair · upgraded within 30 days", size: "512", owner: "Priya Nair" },
+        { name: "Annual plans", detail: "Jonas Weber · billed yearly", size: "308", owner: "Jonas Weber" }
       ]
     }
   },
@@ -61,6 +65,7 @@ export const content = {
       title: "不用表格的留存分析",
       description: "按套餐拆开的每周留存曲线。",
       metric: "第 8 周留存",
+      axis: ["第 0 周", "第 8 周"],
       value: "41.6%",
       delta: "+3.2 个百分点",
       series: [
@@ -72,11 +77,12 @@ export const content = {
       title: "用大白话提问",
       description: "Plotline 自动写好查询，展示出来，你也可以改。",
       prompt: "注册后一天内邀请了同事的有多少人？",
-      sql: "SELECT COUNT(DISTINCT user_id) FROM invites WHERE delay_hours <= 24",
+      sql: "SELECT COUNT(DISTINCT user_id)\nFROM invites\nWHERE delay_hours <= 24",
       rows: [
         { label: "24 小时内邀请", value: "2,418" },
         { label: "注册人数", value: "9,730" },
-        { label: "占比", value: "24.9%" }
+        { label: "占比", value: "24.9%" },
+        { label: "邀请耗时中位数", value: "3.2 小时" }
       ],
       run: "运行"
     },
@@ -96,6 +102,7 @@ export const content = {
       rules: [
         { label: "注册量日环比下降 20%", on: true },
         { label: "结账错误率超过 2%", on: true },
+        { label: "接口 p95 超过 800 毫秒", on: true },
         { label: "出现新的企业线索", on: false }
       ]
     },
@@ -103,9 +110,10 @@ export const content = {
       title: "可复用的人群",
       description: "保存一次，所有图表都能直接用。",
       items: [
-        { name: "活跃用户", detail: "每周 5 次以上", size: "1,204", owner: "陈美雅" },
-        { name: "流失风险", detail: "14 天未登录", size: "866", owner: "迪亚戈" },
-        { name: "试用转付费", detail: "30 天内升级", size: "512", owner: "普里娅" }
+        { name: "活跃用户", detail: "陈美雅 · 每周 5 次以上", size: "1,204", owner: "陈美雅" },
+        { name: "流失风险", detail: "迪亚戈 · 14 天未登录", size: "866", owner: "迪亚戈" },
+        { name: "试用转付费", detail: "普里娅 · 30 天内升级", size: "512", owner: "普里娅" },
+        { name: "年付客户", detail: "约纳斯 · 按年付费", size: "308", owner: "约纳斯" }
       ]
     }
   }

@@ -2,8 +2,9 @@ export const content = {
   en: {
     title: "Small changes, real mornings",
     description: "What people told us after a few weeks with Dozewell.",
-    featuredTitle: "After a few weeks",
+    labels: { showMore: "Show more stories", showLess: "Show fewer" },
     featured: {
+      highlight: { value: "3 weeks", label: "without the 3pm coffee" },
       quote:
         "I used to lie there doing sums about how little sleep I'd get. Now my wind-down reminder goes off at 9:40, the phone goes in the hallway, and I'm out by 10:15. Three weeks in, I haven't needed my 3pm coffee once.",
       name: "Hannah Brooks",
@@ -43,6 +44,7 @@ export const content = {
       {
         quote:
           "Exam season used to mean all-nighters. Now I study until 11 and stop, and my average sleep went from five hours to seven.",
+        highlight: { value: "5 h to 7 h", label: "average sleep" },
         name: "Jin Park",
         role: "Medical student, Toronto"
       },
@@ -61,6 +63,7 @@ export const content = {
       {
         quote:
           "I work a bakery shift that starts at 4am. Going to bed at 7:30 felt silly until the app showed me what it did for my afternoons.",
+        highlight: { value: "7:30pm", label: "new lights-out time" },
         name: "Sam Okafor",
         role: "Baker, Bristol"
       }
@@ -69,8 +72,9 @@ export const content = {
   zh: {
     title: "小小的改变，不一样的早晨",
     description: "用了几周之后，他们是这样说的。",
-    featuredTitle: "用了几周之后",
+    labels: { showMore: "查看更多评价", showLess: "收起" },
     featured: {
+      highlight: { value: "3 周", label: "没再喝过下午那杯咖啡" },
       quote:
         "以前躺在床上总在算今晚还能睡几个小时，越算越睡不着。现在九点四十提醒我放下手机，十点一刻就睡着了。三周了，下午三点那杯咖啡再也没喝过。",
       name: "林晓雯",
@@ -107,6 +111,7 @@ export const content = {
       },
       {
         quote: "备考时总是通宵。现在学到十一点就停，平均睡眠从五小时涨到了七小时。",
+        highlight: { value: "5 到 7 小时", label: "平均睡眠" },
         name: "何思远",
         role: "医学院学生，武汉"
       },
@@ -122,9 +127,33 @@ export const content = {
       },
       {
         quote: "我在早餐店上班，凌晨四点就得起。晚上七点半睡一开始觉得很可笑，直到发现下午不再犯困了。",
+        highlight: { value: "19:30", label: "现在的熄灯时间" },
         name: "刘国强",
         role: "早餐店老板，长沙"
       }
     ]
+  }
+} as const;
+
+export const storyContent = {
+  en: {
+    title: "Sleep that travels with you",
+    featured: {
+      highlight: { value: "4 time zones", label: "and still asleep by 11pm local" },
+      quote:
+        "I fly Dubai to London to Singapore in one rotation. Dozewell stopped telling me to go to bed at the same time every night and started shifting my wind-down a little each day. By the third landing, I was sleeping like I was home.",
+      name: "Dev Malhotra",
+      role: "Long-haul first officer, Dubai"
+    }
+  },
+  zh: {
+    title: "跟着你出差的好睡眠",
+    featured: {
+      highlight: { value: "4 个时区", label: "落地当晚照样能睡着" },
+      quote:
+        "一个排班里我要飞迪拜、伦敦、新加坡。它不再催我每晚同一时间睡觉，而是每天把放松提醒挪一点。到第三次落地，我已经睡得像在家里一样。",
+      name: "陆远",
+      role: "国际航线副驾驶，上海"
+    }
   }
 } as const;

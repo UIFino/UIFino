@@ -44,7 +44,9 @@ export const content: Record<"en" | "zh", DirectoryContent> = {
       resetFilters: "Clear filters",
       errorTitle: "Couldn't load services",
       errorDescription: "The metrics API didn't respond. Try again in a moment.",
-      retry: "Try again"
+      retry: "Try again",
+      unitMs: "ms",
+      noData: "No data"
     }
   },
   zh: {
@@ -74,7 +76,9 @@ export const content: Record<"en" | "zh", DirectoryContent> = {
       resetFilters: "清除筛选",
       errorTitle: "服务列表加载失败",
       errorDescription: "指标接口没有响应，请稍后重试。",
-      retry: "重试"
+      retry: "重试",
+      unitMs: "毫秒",
+      noData: "暂无数据"
     }
   }
 };

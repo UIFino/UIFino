@@ -8,8 +8,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { RollingNumber } from "../rolling-number";
 import { regions } from "./content";
 
-const STEP = 1250.5;
+const STEP = 1250;
 const START = 4999;
+
+const formats = Object.fromEntries(
+  ["USD", "EUR", "JPY", "INR", "EGP"].map((currency) => [currency, { style: "currency", currency }])
+) as Record<string, Intl.NumberFormatOptions>;
 
 export default function Example({ lang = "en" }: { lang?: "en" | "zh" }) {
   const t = regions[lang];
@@ -39,7 +43,7 @@ export default function Example({ lang = "en" }: { lang?: "en" | "zh" }) {
                 <RollingNumber
                   value={amount}
                   locale={item.locale}
-                  format={{ style: "currency", currency: item.currency }}
+                  format={formats[item.currency]}
                   className="text-2xl font-medium"
                 />
               </li>

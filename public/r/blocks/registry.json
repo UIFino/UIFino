@@ -17,12 +17,10 @@
       ],
       "registryDependencies": [
         "accordion",
-        "avatar",
         "badge",
         "button",
         "empty",
         "input-group",
-        "scroll-area",
         "skeleton"
       ],
       "files": [
@@ -55,6 +53,11 @@
           "path": "src/registry/blocks/ai-chat/agent-thread/examples/loading.tsx",
           "type": "registry:component",
           "target": "components/blocks/agent-thread/examples/loading.tsx"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/agent-thread/examples/working.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/agent-thread/examples/working.tsx"
         }
       ]
     },
@@ -63,7 +66,7 @@
       "name": "passkey-sign-in",
       "type": "registry:block",
       "title": "Passkey sign-in",
-      "description": "Sign-in card with a passkey button and an email-link fallback: verifying, first-visit and failed-verification states.",
+      "description": "Sign-in card with a passkey button and an email-link fallback: verifying, first-visit, failed-verification and link-sent states.",
       "categories": [
         "auth"
       ],
@@ -102,6 +105,11 @@
           "path": "src/registry/blocks/auth/passkey-sign-in/examples/loading.tsx",
           "type": "registry:component",
           "target": "components/blocks/passkey-sign-in/examples/loading.tsx"
+        },
+        {
+          "path": "src/registry/blocks/auth/passkey-sign-in/examples/sent.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/passkey-sign-in/examples/sent.tsx"
         },
         {
           "path": "src/registry/blocks/auth/passkey-sign-in/passkey-sign-in.tsx",
@@ -164,7 +172,8 @@
         "command",
         "kbd",
         "separator",
-        "skeleton"
+        "skeleton",
+        "spinner"
       ],
       "files": [
         {
@@ -234,6 +243,11 @@
           "target": "components/blocks/rolling-number/examples/regions.tsx"
         },
         {
+          "path": "src/registry/blocks/counters/rolling-number/examples/stat.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/rolling-number/examples/stat.tsx"
+        },
+        {
           "path": "src/registry/blocks/counters/rolling-number/rolling-number.tsx",
           "type": "registry:component",
           "target": "components/blocks/rolling-number/rolling-number.tsx"
@@ -294,7 +308,8 @@
       ],
       "registryDependencies": [
         "button",
-        "empty"
+        "empty",
+        "spinner"
       ],
       "files": [
         {
@@ -392,6 +407,16 @@
           "path": "src/registry/blocks/footers/site-footer/examples/default.tsx",
           "type": "registry:component",
           "target": "components/blocks/site-footer/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/footers/site-footer/examples/failed.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/site-footer/examples/failed.tsx"
+        },
+        {
+          "path": "src/registry/blocks/footers/site-footer/examples/invalid.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/site-footer/examples/invalid.tsx"
         },
         {
           "path": "src/registry/blocks/footers/site-footer/examples/subscribed.tsx",
@@ -512,9 +537,15 @@
       "registryDependencies": [
         "badge",
         "button",
+        "progress",
         "separator"
       ],
       "files": [
+        {
+          "path": "src/registry/blocks/hero/hero-product-panel/examples/building.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-product-panel/examples/building.tsx"
+        },
         {
           "path": "src/registry/blocks/hero/hero-product-panel/examples/content.ts",
           "type": "registry:component",
@@ -537,7 +568,7 @@
       "name": "hero-tilted-panels",
       "type": "registry:block",
       "title": "Hero with tilted layered panels",
-      "description": "Left-aligned hero with two product panels in perspective: a ticket inbox behind and an AI reply draft in front, fading out at the right and bottom edges. Flat and stacked on narrow containers.",
+      "description": "Left-aligned hero with two product panels in perspective: a ticket inbox behind and an AI reply draft in front, with the inbox fading out at the right and bottom edges. Flat and stacked on narrow containers.",
       "categories": [
         "hero"
       ],
@@ -639,6 +670,11 @@
           "target": "components/blocks/pricing-tiers/examples/default.tsx"
         },
         {
+          "path": "src/registry/blocks/pricing/pricing-tiers/examples/monthly.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pricing-tiers/examples/monthly.tsx"
+        },
+        {
           "path": "src/registry/blocks/pricing/pricing-tiers/pricing-tiers.tsx",
           "type": "registry:component",
           "target": "components/blocks/pricing-tiers/pricing-tiers.tsx"
@@ -650,13 +686,14 @@
       "name": "testimonial-wall",
       "type": "registry:block",
       "title": "Testimonial wall of real life changes",
-      "description": "A centered heading, one large featured quote, and a staggered wall of short quotes. Each quote names one concrete change in someone's life, with initials avatars and a role or city. No photos, star rows or rating totals.",
+      "description": "A centered heading, one large featured quote, and a three-column wall of short quotes. Each quote names one concrete change in someone's life, with initials avatars and a role or city. No photos, star rows or rating totals.",
       "categories": [
         "reviews"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "avatar"
+        "avatar",
+        "button"
       ],
       "files": [
         {
@@ -698,6 +735,7 @@
         "breadcrumb",
         "checkbox",
         "collapsible",
+        "command",
         "dropdown-menu",
         "kbd",
         "separator",
@@ -720,9 +758,19 @@
           "target": "components/blocks/workspace-sidebar/examples/default.tsx"
         },
         {
+          "path": "src/registry/blocks/sidebars/workspace-sidebar/examples/mobile-drawer.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/workspace-sidebar/examples/mobile-drawer.tsx"
+        },
+        {
           "path": "src/registry/blocks/sidebars/workspace-sidebar/page-tree.tsx",
           "type": "registry:component",
           "target": "components/blocks/workspace-sidebar/page-tree.tsx"
+        },
+        {
+          "path": "src/registry/blocks/sidebars/workspace-sidebar/search-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/workspace-sidebar/search-dialog.tsx"
         },
         {
           "path": "src/registry/blocks/sidebars/workspace-sidebar/types.ts",
@@ -847,6 +895,11 @@
           "path": "src/registry/blocks/tables/service-directory/examples/loading.tsx",
           "type": "registry:component",
           "target": "components/blocks/service-directory/examples/loading.tsx"
+        },
+        {
+          "path": "src/registry/blocks/tables/service-directory/examples/selected.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-directory/examples/selected.tsx"
         },
         {
           "path": "src/registry/blocks/tables/service-directory/service-directory.tsx",

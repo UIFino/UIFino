@@ -1,11 +1,12 @@
 export const content = {
   en: {
+    locale: "en-US",
     title: "A Postgres that stays fast\nwhen the traffic doesn't.",
     description:
       "Tern runs serverless Postgres with read replicas in every region you pick, and scales to zero between bursts.",
     primaryAction: "Create a database",
     secondaryAction: "See the benchmarks",
-    window: "Across all Tern clusters, last 5 minutes",
+    windowLabel: "Across all Tern clusters, last 5 minutes",
     regionsTitle: "Region",
     p99Label: "p99 read",
     queriesLabel: "Queries/s",
@@ -23,11 +24,12 @@ export const content = {
     ]
   },
   zh: {
+    locale: "zh-CN",
     title: "流量再大，\nPostgres 也不慢。",
     description: "Tern 提供 Serverless Postgres，只读副本部署在你选的每个区域，流量低谷时自动缩到零。",
     primaryAction: "创建数据库",
     secondaryAction: "查看基准测试",
-    window: "全部 Tern 集群，最近 5 分钟",
+    windowLabel: "全部 Tern 集群，最近 5 分钟",
     regionsTitle: "区域",
     p99Label: "p99 读取",
     queriesLabel: "每秒查询",

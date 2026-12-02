@@ -1,3 +1,5 @@
+"use client";
+
 import { HeroLiveMetrics } from "../hero-live-metrics";
 import { content } from "./content";
 

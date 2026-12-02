@@ -5,8 +5,8 @@ export const meta: BlockMeta = {
   category: "reviews",
   title: { en: "Testimonial wall of real life changes", zh: "记录真实生活变化的用户评价墙" },
   description: {
-    en: "A centered heading, one large featured quote, and a staggered wall of short quotes. Each quote names one concrete change in someone's life, with initials avatars and a role or city. No photos, star rows or rating totals.",
-    zh: "居中标题，下方一条放大的主推评价，再接一面高低错落的短评墙。每条评价只讲一个具体的生活变化，配首字母头像和身份城市，没有照片、星级和评分总数。"
+    en: "A centered heading, one large featured quote, and a three-column wall of short quotes. Each quote names one concrete change in someone's life, with initials avatars and a role or city. No photos, star rows or rating totals.",
+    zh: "居中标题，下方一条放大的主推评价，再接一面三列短评墙。每条评价只讲一个具体的生活变化，配首字母头像和身份城市，没有照片、星级和评分总数。"
   },
   tags: ["reviews", "testimonials", "wellness", "light"],
   reference: {

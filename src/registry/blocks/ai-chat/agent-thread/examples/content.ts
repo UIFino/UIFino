@@ -27,7 +27,6 @@ export const content: Record<"en" | "zh", ThreadContent> = {
       emptyDescription: "Ask about a region, a route or a deploy. The agent reads traces and config for you.",
       errorTitle: "Connection lost",
       errorDescription: "The agent stopped responding after 15 seconds. Your messages are saved.",
-      you: "You"
     },
     messages: [
       {
@@ -71,11 +70,46 @@ export const content: Record<"en" | "zh", ThreadContent> = {
           filename: "edge/gateway.config.ts",
           code: 'export const originPool = {\n  region: "fra1",\n  keepAliveTimeoutMs: 65_000,\n  originTimeoutMs: 900,\n  hedgedRetry: { enabled: true, delayMs: 240 }\n};'
         }
+      },
+      {
+        id: "m3",
+        role: "user",
+        time: "14:31",
+        content: "Ship it to the canary first and tell me if it holds."
+      },
+      {
+        id: "m4",
+        role: "assistant",
+        reasoning: {
+          duration: "0.8s",
+          open: true,
+          steps: [
+            "The patch touches one config file, so a canary on 5% of fra1 is enough.",
+            "Rollout needs the deploy token from the vault before it can start."
+          ]
+        },
+        toolCalls: [
+          {
+            id: "t3",
+            name: "apply_patch",
+            summary: "edge/gateway.config.ts",
+            status: "error",
+            durationMs: 310,
+            output: "Error: deploy token expired 3 minutes ago"
+          },
+          {
+            id: "t4",
+            name: "refresh_token",
+            summary: "scope=deploy",
+            status: "running"
+          }
+        ],
+        content: "The first attempt failed on an expired deploy token. I am refreshing it and will retry the canary."
       }
     ],
     starters: [
-      { id: "s1", label: "5xx rate by region", prompt: "Show the 5xx rate by region for the last 30 minutes" },
-      { id: "s2", label: "Top rate-limited routes", prompt: "Which five routes hit rate limits most today?" }
+      { id: "s1", label: "What is the 5xx rate by region?", prompt: "Show the 5xx rate by region for the last 30 minutes" },
+      { id: "s2", label: "Which routes are rate limited most?", prompt: "Which five routes hit rate limits most today?" }
     ]
   },
   zh: {
@@ -95,7 +129,6 @@ export const content: Record<"en" | "zh", ThreadContent> = {
       emptyDescription: "问问某个区域、某条路由或某次发布，智能体会帮你读链路和配置。",
       errorTitle: "连接中断",
       errorDescription: "智能体 15 秒没有响应，已有的对话都保留着。",
-      you: "我"
     },
     messages: [
       {
@@ -139,11 +172,46 @@ export const content: Record<"en" | "zh", ThreadContent> = {
           filename: "edge/gateway.config.ts",
           code: 'export const originPool = {\n  region: "fra1",\n  keepAliveTimeoutMs: 65_000,\n  originTimeoutMs: 900,\n  hedgedRetry: { enabled: true, delayMs: 240 }\n};'
         }
+      },
+      {
+        id: "m3",
+        role: "user",
+        time: "14:31",
+        content: "先发到金丝雀环境，撑得住再告诉我。"
+      },
+      {
+        id: "m4",
+        role: "assistant",
+        reasoning: {
+          duration: "0.8 秒",
+          open: true,
+          steps: [
+            "补丁只改一个配置文件，先在 fra1 切 5% 流量做金丝雀就够了。",
+            "开始发布前要先从密钥库取部署令牌。"
+          ]
+        },
+        toolCalls: [
+          {
+            id: "t3",
+            name: "apply_patch",
+            summary: "edge/gateway.config.ts",
+            status: "error",
+            durationMs: 310,
+            output: "Error: 部署令牌 3 分钟前已过期"
+          },
+          {
+            id: "t4",
+            name: "refresh_token",
+            summary: "scope=deploy",
+            status: "running"
+          }
+        ],
+        content: "第一次尝试因为部署令牌过期失败了。我正在刷新令牌，然后重试金丝雀发布。"
       }
     ],
     starters: [
-      { id: "s1", label: "各区域 5xx 比例", prompt: "查看过去 30 分钟各区域的 5xx 比例" },
-      { id: "s2", label: "限流最多的路由", prompt: "今天哪五条路由触发限流最多？" }
+      { id: "s1", label: "各区域的 5xx 比例是多少？", prompt: "查看过去 30 分钟各区域的 5xx 比例" },
+      { id: "s2", label: "哪些路由被限流最多？", prompt: "今天哪五条路由触发限流最多？" }
     ]
   }
 };

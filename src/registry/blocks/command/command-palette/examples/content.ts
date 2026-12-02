@@ -1,12 +1,10 @@
 import {
-  Globe,
   GitPullRequest,
   History,
   KeyRound,
   Layers,
   Link,
   Rocket,
-  ScrollText,
   Settings
 } from "lucide-react";
 import type { CommandPaletteGroup, CommandPaletteLabels } from "../command-palette";
@@ -24,7 +22,8 @@ export const content: Record<"en" | "zh", PaletteContent> = {
     missQuery: "kubernetes ingress",
     labels: {
       placeholder: "Type a command or search…",
-      empty: "No commands match that search.",
+      empty: (query) => `No commands match "${query}"`,
+      emptyAction: "Search the docs",
       open: "Open",
       actions: "Actions",
       error: "Commands didn't load. Check your connection and try again.",
@@ -50,8 +49,6 @@ export const content: Record<"en" | "zh", PaletteContent> = {
         heading: "Go to",
         items: [
           { id: "deployments", label: "Deployments", icon: Layers, shortcut: ["G", "D"] },
-          { id: "logs", label: "Runtime logs", icon: ScrollText, shortcut: ["G", "L"] },
-          { id: "domains", label: "Domains", icon: Globe, shortcut: ["G", "O"] },
           { id: "settings", label: "Project settings", icon: Settings, shortcut: ["G", "S"] }
         ]
       }
@@ -62,7 +59,8 @@ export const content: Record<"en" | "zh", PaletteContent> = {
     missQuery: "集群入口",
     labels: {
       placeholder: "输入命令或搜索…",
-      empty: "没有匹配的命令",
+      empty: (query) => `没有匹配“${query}”的命令`,
+      emptyAction: "搜索文档",
       open: "打开",
       actions: "更多操作",
       error: "命令没加载出来，检查网络后重试。",
@@ -88,8 +86,6 @@ export const content: Record<"en" | "zh", PaletteContent> = {
         heading: "跳转",
         items: [
           { id: "deployments", label: "部署记录", icon: Layers, shortcut: ["G", "D"] },
-          { id: "logs", label: "运行日志", icon: ScrollText, shortcut: ["G", "L"] },
-          { id: "domains", label: "域名", icon: Globe, shortcut: ["G", "O"] },
           { id: "settings", label: "项目设置", icon: Settings, shortcut: ["G", "S"] }
         ]
       }

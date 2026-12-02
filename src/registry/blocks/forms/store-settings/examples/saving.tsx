@@ -12,7 +12,7 @@ export default function Example({ lang = "en" }: { lang?: "en" | "zh" }) {
         currencies={c.currencies}
         processingOptions={c.processingOptions}
         labels={c.labels}
-        draft={{ ...c.values, name: lang === "zh" ? "窑火陶舍 · 手作" : "Kiln & Clay Pottery Studio" }}
+        defaultDraft={{ ...c.values, name: lang === "zh" ? "窑火陶舍 · 手作" : "Kiln & Clay Pottery Studio" }}
         status="saving"
       />
     </div>

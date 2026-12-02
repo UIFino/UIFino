@@ -8,6 +8,7 @@ import {
   type SeoPageDescriptor
 } from "@/core/seo";
 import { compileStyleDesignMd } from "@/core/styles";
+import { buildAiMarkdownPath } from "../ai/shared";
 import { CATALOG_ITEMS, findCatalogBrandById } from "../catalog";
 import { listBlockCategoryGroups } from "../blocks";
 import { findUiStyleBySlug, STYLE_ITEMS } from "../styles";
@@ -70,6 +71,7 @@ function buildIndex(): SeoContentIndex {
       nameEn: block.title.en,
       summaryZh: block.description.zh,
       summaryEn: block.description.en,
+      markdownPath: buildAiMarkdownPath("components", block.name),
       keywords: [category.title.en, "React", "Tailwind CSS", "shadcn", ...block.tags]
     }))
   }));
@@ -83,6 +85,7 @@ function buildIndex(): SeoContentIndex {
     ...optional("coverZh", tpl.covers?.dark),
     ...optional("coverEn", tpl.covers?.enDark ?? tpl.covers?.dark),
     ...optional("accent", hexOrUndefined(tpl.accent)),
+    markdownPath: buildAiMarkdownPath("templates", tpl.id),
     keywords: [tpl.stack, "website template", tpl.category]
   }));
 
@@ -95,6 +98,7 @@ function buildIndex(): SeoContentIndex {
     coverZh: video.covers.dark,
     coverEn: video.covers.enDark ?? video.covers.dark,
     ...optional("accent", hexOrUndefined(video.accent)),
+    markdownPath: buildAiMarkdownPath("videos", video.id),
     keywords: ["product launch video", "Remotion", video.category]
   }));
 

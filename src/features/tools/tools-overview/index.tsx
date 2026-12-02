@@ -60,8 +60,8 @@ export function ToolsOverviewView() {
                 </h2>
                 <p className="mt-2 text-[13.5px] leading-[1.58] text-muted">
                   {isZh
-                    ? "五大工作室参数已通过 MCP 工具 compute_surface_tokens 与 shadcn 注册表实时向 AI 开放。"
-                    : "All five studios are exposed live via MCP compute_surface_tokens and the shadcn registry."}
+                    ? "五大工作室参数已通过 MCP 工具 compute_tokens 与 shadcn 注册表实时向 AI 开放。"
+                    : "All five studios are exposed live via MCP compute_tokens and the shadcn registry."}
                 </p>
               </div>
               <div className="font-mono-ui text-xs font-semibold text-accent-text">

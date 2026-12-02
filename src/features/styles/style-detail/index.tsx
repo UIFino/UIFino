@@ -22,6 +22,7 @@ import {
   type UiStyleSpec
 } from "@/core/styles";
 import type { RadiusStop, ThemeMode } from "@/core/tokens";
+import { AiActions } from "@/features/ai-actions";
 import { useClipboard } from "@/hooks/use-clipboard";
 import { useDownload } from "@/hooks/use-download";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -378,6 +379,7 @@ export function StyleDetailView({ slug }: { readonly slug: string }) {
                   <ChevronRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
+              <AiActions kind="style" id={item.slug} name={item.name} />
             </div>
           </div>
 

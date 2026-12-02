@@ -1,7 +1,4 @@
 import type { AssetType, ComponentAssetMeta } from "@/core/codegen";
-import type { CatalogBrandSpec } from "@/core/design-md";
-import type { BackgroundPreset } from "@/core/studios/background";
-import type { ShadowPreset } from "@/core/studios/shadow";
 
 export type CmdkFilterGroup =
   | "all"
@@ -44,20 +41,6 @@ export interface TemplateSummaryEntry {
   readonly stack: string;
 }
 
-export interface McpTemplateEntry {
-  readonly id: string;
-  readonly kind: "starter" | "page";
-  readonly scene: string;
-  readonly category: string;
-  readonly name: string;
-  readonly nameZh: string;
-  readonly skinId: string;
-  readonly compatibleSkinIds?: readonly string[];
-  readonly routes: readonly string[];
-  readonly descEn: string;
-  readonly descZh: string;
-}
-
 export interface SearchableItem {
   readonly id: string;
   readonly group: Exclude<CmdkFilterGroup, "all">;
@@ -66,28 +49,4 @@ export interface SearchableItem {
   readonly keywords?: string;
   readonly meta: string;
   readonly href: string;
-}
-
-export interface McpQueryFilter {
-  readonly query?: string;
-  readonly style?: string;
-  readonly layout?: string;
-  readonly assetType?: "all" | AssetType;
-}
-
-export interface McpRegistrySnapshot {
-  readonly brands: readonly CatalogBrandSpec[];
-  readonly assets: readonly FlattenedComponentEntry[];
-  readonly templates?: readonly McpTemplateEntry[];
-  readonly bgPresets: readonly BackgroundPreset[];
-  readonly shadowPresets: readonly ShadowPreset[];
-}
-
-export interface McpQueryResult {
-  readonly brands: readonly CatalogBrandSpec[];
-  readonly assets: readonly FlattenedComponentEntry[];
-  readonly templates: readonly McpTemplateEntry[];
-  readonly toolPreset: BackgroundPreset | undefined;
-  readonly shadowPreset: ShadowPreset | undefined;
-  readonly jsonPayload: string;
 }

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// UIFino Zero-Empty-Shell Code Videos Barrel Synchronizer (v1.0)
-// Scans src/registry/videos/<slug>/ and ONLY registers fully crafted, self-contained videos
-// (requiring meta.ts + composition.tsx + source.ts + project/DESIGN.md) into src/registry/videos/index.ts.
+// UIFino Zero-Empty-Shell Code Videos Barrel Synchronizer (v3.0 Cinema Studio)
+// Scans src/registry/videos/<slug>/ (skipping _cinema and other _-prefixed folders)
+// and registers only fully crafted, self-contained cinema films & motion primitives
+// into src/registry/videos/index.ts.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -10,12 +11,15 @@ const dryRun = process.argv.includes("--dry-run");
 const videoRoot = path.resolve("src", "registry", "videos");
 
 const PINNED_ORDER = [
-  "kestrel-launch-film",
-  "meridian-v3-changelog",
-  "anvil-cli-workflow",
-  "atelier-command-spotlight",
-  "monolith-kinetic-manifesto",
-  "solstice-annual-metrics"
+  "aperture-cinema-launch",
+  "cam-context-zoom",
+  "cam-continuous-pan",
+  "tr-whip-pan-blur",
+  "tr-match-cut-morph",
+  "type-mask-slam",
+  "type-blur-focus",
+  "ui-product-stage",
+  "film-atmosphere-grade"
 ];
 
 function isPublishedVideo(slug) {
@@ -66,8 +70,8 @@ export * from "./_taxonomy";
 export * from "./details";
 
 /**
- * Only self-contained, verified pure-code videos with real project source
- * and deterministic frame-driven compositions are published on the public shelf.
+ * Only self-contained, verified Cinema Studio v2.0 films and motion primitives
+ * with real project source and deterministic frame-driven compositions are published.
  * Maintained automatically by \`.agents/skills/uifino-video-crafter/scripts/sync-videos-index.mjs\`.
  */
 export const VIDEO_ITEMS: readonly VideoTemplateSpec[] = [
@@ -97,6 +101,6 @@ if (dryRun) {
 } else {
   fs.writeFileSync(target, out, "utf8");
   console.log(
-    `[sync-videos] Updated ${target} (${items.length} published videos; ${skippedDrafts.length} uncrafted drafts kept off public shelf).`
+    `[sync-videos] Updated ${target} (${items.length} published video assets; ${skippedDrafts.length} drafts kept off shelf).`
   );
 }

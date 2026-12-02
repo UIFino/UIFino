@@ -72,7 +72,7 @@ export function buildGlobalSearchItems(
       group: "videos",
       badge: "VIDEO",
       label: `${vid.nameZh} · ${vid.name}`,
-      keywords: `${vid.id} ${vid.category} video mp4 remotion`,
+      keywords: `${vid.id} ${vid.category} video mp4 cinema storyboard hyperframes remotion`,
       meta: `${secs}s · ${vid.fps}fps`,
       href: `/videos/${vid.id}`
     });

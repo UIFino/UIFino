@@ -1,12 +1,15 @@
 import type { ThemeMode } from "@/core/tokens";
 import {
   buildSynthSfxScript,
+  clamp,
+  formatDurationSeconds,
   getVideoGeometry,
   type VideoAspectRatio,
   type VideoExportFormat
 } from "@/core/video-engine";
 import type { VideoTemplateSpec } from "@/registry/videos/_taxonomy";
 import { compileVideoTokensCss, type ResolvedVideoSkin } from "./skins";
+import { compileMotionMd, compileStoryboardMd } from "./storyboard-md";
 
 export interface BuildVideoProjectOptions {
   readonly video: VideoTemplateSpec;
@@ -15,6 +18,8 @@ export interface BuildVideoProjectOptions {
   readonly format?: VideoExportFormat;
   readonly aspect?: VideoAspectRatio;
   readonly slotOverrides?: Readonly<Record<string, string>>;
+  readonly motionParams?: Readonly<Record<string, number>>;
+  readonly mediaUrl?: string;
   readonly locale?: "zh" | "en";
 }
 
@@ -40,7 +45,26 @@ export function resolveVideoSlotValues(
 }
 
 /**
- * Safely encodes slot overrides into a compact URL query string (base64url JSON or key-value).
+ * Resolves numeric motion feel parameters clamped cleanly to each parameter's declared bounds.
+ */
+export function resolveVideoMotionParams(
+  video: VideoTemplateSpec,
+  overrides?: Readonly<Record<string, number>>
+): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const spec of video.motionParams ?? []) {
+    const candidate = overrides?.[spec.key];
+    if (typeof candidate === "number" && Number.isFinite(candidate)) {
+      out[spec.key] = Number(clamp(candidate, spec.min, spec.max).toFixed(4));
+    } else {
+      out[spec.key] = spec.defaultValue;
+    }
+  }
+  return out;
+}
+
+/**
+ * Safely encodes slot overrides into a compact JSON string for URL query params.
  */
 export function serializeSlotOverridesParam(
   video: VideoTemplateSpec,
@@ -84,9 +108,56 @@ export function parseSlotOverridesParam(
 }
 
 /**
+ * Safely serializes non-default numeric motion parameter overrides for URL sharing.
+ */
+export function serializeMotionParamsParam(
+  video: VideoTemplateSpec,
+  overrides: Readonly<Record<string, number>>
+): string {
+  const clean: Record<string, number> = {};
+  for (const spec of video.motionParams ?? []) {
+    const val = overrides[spec.key];
+    if (typeof val === "number" && Number.isFinite(val)) {
+      const clamped = Number(clamp(val, spec.min, spec.max).toFixed(4));
+      if (Math.abs(clamped - spec.defaultValue) > 1e-6) {
+        clean[spec.key] = clamped;
+      }
+    }
+  }
+  if (Object.keys(clean).length === 0) return "";
+  return JSON.stringify(clean);
+}
+
+/**
+ * Parses URL `params` JSON safely with allow-list and min/max clamping.
+ */
+export function parseMotionParamsParam(
+  video: VideoTemplateSpec,
+  raw: string | null | undefined
+): Record<string, number> {
+  if (!raw || !raw.trim()) return {};
+  try {
+    const parsed = JSON.parse(raw) as unknown;
+    if (typeof parsed !== "object" || parsed === null) return {};
+    const record = parsed as Record<string, unknown>;
+    const allowed = new Map((video.motionParams ?? []).map((p) => [p.key, p]));
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(record)) {
+      const spec = allowed.get(k);
+      const num = typeof v === "number" ? v : typeof v === "string" ? Number(v) : Number.NaN;
+      if (spec && Number.isFinite(num)) {
+        out[k] = Number(clamp(num, spec.min, spec.max).toFixed(4));
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+/**
  * Injects resolved slot overrides cleanly into `src/video/config.ts` by replacing
- * the `// UIFINO_SLOTS_START ... // UIFINO_SLOTS_END` block when present,
- * preserving strict TypeScript safety.
+ * the `// UIFINO_SLOTS_START ... // UIFINO_SLOTS_END` block when present.
  */
 export function injectSlotsIntoVideoConfig(
   configSource: string,
@@ -100,8 +171,7 @@ export function injectSlotsIntoVideoConfig(
   const mergedZh = resolveVideoSlotValues(video, true, overrides);
   const mergedEn = resolveVideoSlotValues(video, false, overrides);
 
-  const markerRegex =
-    /\/\/\s*UIFINO_SLOTS_START[\s\S]*?\/\/\s*UIFINO_SLOTS_END/;
+  const markerRegex = /\/\/\s*UIFINO_SLOTS_START[\s\S]*?\/\/\s*UIFINO_SLOTS_END/;
 
   const replacement = `// UIFINO_SLOTS_START
 export const DEFAULT_SLOTS_ZH: Readonly<Record<string, string>> = ${JSON.stringify(mergedZh, null, 2)};
@@ -115,16 +185,44 @@ export const DEFAULT_SLOTS_EN: Readonly<Record<string, string>> = ${JSON.stringi
   return configSource;
 }
 
+/**
+ * Injects live tuned motion parameters into `src/video/config.ts` when marker block exists.
+ */
+export function injectMotionParamsIntoVideoConfig(
+  configSource: string,
+  video: VideoTemplateSpec,
+  motionParams?: Readonly<Record<string, number>>
+): string {
+  if (!motionParams || Object.keys(motionParams).length === 0) {
+    return configSource;
+  }
+  const merged = resolveVideoMotionParams(video, motionParams);
+  const markerRegex = /\/\/\s*UIFINO_PARAMS_START[\s\S]*?\/\/\s*UIFINO_PARAMS_END/;
+  const replacement = `// UIFINO_PARAMS_START
+export const DEFAULT_MOTION_PARAMS: Readonly<Record<string, number>> = ${JSON.stringify(merged, null, 2)};
+// UIFINO_PARAMS_END`;
+  if (markerRegex.test(configSource)) {
+    return configSource.replace(markerRegex, replacement);
+  }
+  return configSource;
+}
+
+function buildFormatLabel(format: VideoExportFormat): string {
+  if (format === "hyperframes") return "HyperFrames HTML World (Apache-2.0)";
+  if (format === "remotion") return "Remotion Compatible";
+  return "Native MIT Frame-Driven";
+}
+
 function buildDesignMdBanner(
   video: VideoTemplateSpec,
   skin: ResolvedVideoSkin,
   format: VideoExportFormat,
   mode: ThemeMode
 ): string {
-  return `> **Active UIFino Video Skin Applied**: \`${skin.name}\` (\`${skin.id}\`) · Mode \`${mode}\` · Export Format \`${format === "native" ? "Native MIT Frame-Driven" : "Remotion Compatible"}\`
-> - Dark Tokens: Canvas \`${skin.dark.canvas}\` · Surface \`${skin.dark.surface}\` · Border \`${skin.dark.border}\` · Ink \`${skin.dark.ink}\` · Accent \`${skin.dark.accent}\` (AA ${skin.darkAudit.inkOnCanvas.toFixed(1)}:1)
-> - Light Tokens: Canvas \`${skin.light.canvas}\` · Surface \`${skin.light.surface}\` · Border \`${skin.light.border}\` · Ink \`${skin.light.ink}\` · Accent \`${skin.light.accent}\` (AA ${skin.lightAudit.inkOnCanvas.toFixed(1)}:1)
-> - Typography & Radius: Display \`${skin.fonts.display}\` / Body \`${skin.fonts.body}\` / Mono \`${skin.fonts.mono}\` · Base Radius \`${skin.radiusPx}px\``;
+  return `> **Active UIFino Cinema Skin Applied**: \`${skin.name}\` (\`${skin.id}\`) · Mode \`${mode}\` · Export Format \`${buildFormatLabel(format)}\` · Asset Kind \`${video.assetKind}\`
+> - Dark Tokens: Canvas \`${skin.dark.canvas}\` · Surface \`${skin.dark.surface}\` · Border \`${skin.dark.border}\` · Ink \`${skin.dark.ink}\` · Accent \`${skin.dark.accent}\` · Accent Text \`${skin.darkAccentText}\` (AA ${skin.darkAudit.inkOnCanvas.toFixed(1)}:1)
+> - Light Tokens: Canvas \`${skin.light.canvas}\` · Surface \`${skin.light.surface}\` · Border \`${skin.light.border}\` · Ink \`${skin.light.ink}\` · Accent \`${skin.light.accent}\` · Accent Text \`${skin.lightAccentText}\` (AA ${skin.lightAudit.inkOnCanvas.toFixed(1)}:1)
+> - Director Protocols: See \`./STORYBOARD.md\` and \`./MOTION.md\` before editing timing or camera paths.`;
 }
 
 function buildNativeRenderScript(video: VideoTemplateSpec, defaultMode: ThemeMode): string {
@@ -417,7 +515,8 @@ function buildNativeProjectScaffold(
   skin: ResolvedVideoSkin,
   mode: ThemeMode,
   aspect: VideoAspectRatio,
-  locale: "zh" | "en"
+  locale: "zh" | "en",
+  resolvedMotionParams: Readonly<Record<string, number>>
 ): Record<string, string> {
   const depMap: Record<string, string> = {
     react: "^19.1.0",
@@ -431,7 +530,7 @@ function buildNativeProjectScaffold(
 
   const pkg = {
     name: video.id,
-    version: "1.0.0",
+    version: "2.0.0",
     private: true,
     license: "MIT",
     type: "module",
@@ -495,6 +594,8 @@ const ASPECT_DIMENSIONS: Record<AspectRatio, { readonly width: number; readonly 
   "1:1": { width: 1080, height: 1080 }
 };
 
+const INITIAL_MOTION_PARAMS: Readonly<Record<string, number>> = ${JSON.stringify(resolvedMotionParams)};
+
 declare global {
   interface Window {
     __UIFINO_SET_FRAME__?: (nextFrame: number) => void;
@@ -502,19 +603,20 @@ declare global {
 }
 
 export function App() {
-  const params = new URLSearchParams(window.location.search);
-  const isRenderMode = params.get("render") === "1";
-  const initialAspectParam = params.get("aspect");
+  const search = new URLSearchParams(window.location.search);
+  const isRenderMode = search.get("render") === "1";
+  const initialAspectParam = search.get("aspect");
   const initialAspect: AspectRatio =
     initialAspectParam === "9:16" || initialAspectParam === "1:1" || initialAspectParam === "16:9"
       ? initialAspectParam
       : ${JSON.stringify(aspect)};
   const initialMode: ThemeMode =
-    params.get("mode") === "light" || params.get("mode") === "dark"
-      ? (params.get("mode") as ThemeMode)
+    search.get("mode") === "light" || search.get("mode") === "dark"
+      ? (search.get("mode") as ThemeMode)
       : ${JSON.stringify(mode)};
-  const initialIsZh = params.get("locale") ? params.get("locale") === "zh" : ${JSON.stringify(locale === "zh")};
-  const initialFrame = Number.parseInt(params.get("frame") || "0", 10);
+  const initialIsZh = search.get("locale") ? search.get("locale") === "zh" : ${JSON.stringify(locale === "zh")};
+  const initialFrame = Number.parseInt(search.get("frame") || "0", 10);
+  const mediaParam = search.get("media") || undefined;
 
   const [aspect, setAspect] = useState<AspectRatio>(initialAspect);
   const [mode, setMode] = useState<ThemeMode>(initialMode);
@@ -597,6 +699,8 @@ export function App() {
           mode={mode}
           isZh={isZh}
           slots={slots}
+          params={INITIAL_MOTION_PARAMS}
+          userMediaUrl={mediaParam}
         />
       </div>
     );
@@ -628,7 +732,7 @@ export function App() {
           fontSize: 12
         }}
       >
-        <strong>${video.name} · 60fps MIT Preview</strong>
+        <strong>${video.name} · Cinema Engine v2.0 (MIT)</strong>
         <div style={{ display: "flex", gap: 8 }}>
           {(["16:9", "9:16", "1:1"] as const).map((a) => (
             <button
@@ -712,6 +816,8 @@ export function App() {
               mode={mode}
               isZh={isZh}
               slots={slots}
+              params={INITIAL_MOTION_PARAMS}
+              userMediaUrl={mediaParam}
             />
           </div>
         </div>
@@ -784,13 +890,14 @@ export function App() {
 `;
 
   const bgmFadeStart = Math.max(0, Math.round(video.totalFrames / Math.max(1, video.fps)) - 2);
-  const readme = `# ${video.name} (${video.nameZh}) — Native MIT Frame-Driven Video
+  const readme = `# ${video.name} (${video.nameZh}) — Native MIT Cinema Engine v2.0
 
-100% open-source MIT commercial-ready product film built with deterministic React + Tailwind frame math (zero proprietary video license restrictions).
+100% open-source MIT commercial-ready cinema product film built with UIFino Cinema Engine v2.0 (3D virtual camera, velocity-derived SVG motion blur, 3-layer film grade, zero proprietary video license restrictions).
 
 - **Skin Applied**: ${skin.name} (\`${skin.id}\`)
-- **Duration**: ${(video.totalFrames / video.fps).toFixed(0)}s (${video.totalFrames} frames @ ${video.fps}fps)
+- **Duration**: ${formatDurationSeconds(video.totalFrames, video.fps)} (${video.totalFrames} frames @ ${video.fps}fps)
 - **Native Aspect Ratios**: \`16:9\` (1920×1080) · \`9:16\` (1080×1920) · \`1:1\` (1080×1080)
+- **Director Protocols**: \`./STORYBOARD.md\` · \`./MOTION.md\` · \`./DESIGN.md\`
 
 ## 1. Local 60fps Live Preview
 
@@ -826,14 +933,14 @@ ffmpeg -i dist/${video.id}.mp4 -i your-bgm.mp3 \\
 
 ## 4. AI Editing Guardrails
 
-Always ask Claude Code, Cursor, or Codex to read \`./DESIGN.md\` before editing scenes or timing.
+Always ask Claude Code, Cursor, or Codex to read \`./STORYBOARD.md\` and \`./MOTION.md\` before modifying beats, camera moves, or copy slots.
 `;
 
   return {
     "package.json": `${JSON.stringify(pkg, null, 2)}\n`,
     "tsconfig.json": `${JSON.stringify(tsconfig, null, 2)}\n`,
     "vite.config.ts": `import tailwindcss from "@tailwindcss/vite";\nimport react from "@vitejs/plugin-react";\nimport { defineConfig } from "vite";\n\nexport default defineConfig({\n  plugins: [react(), tailwindcss()]\n});\n`,
-    "index.html": `<!doctype html>\n<html lang="${locale === "zh" ? "zh-CN" : "en"}" data-vid-mode="${mode}">\n  <head>\n    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <title>${video.name} — 60fps Code Video</title>\n  </head>\n  <body style="margin:0;background:${mode === "light" ? skin.light.canvas : skin.dark.canvas}">\n    <div id="root"></div>\n    <script type="module" src="/src/main.tsx"></script>\n  </body>\n</html>\n`,
+    "index.html": `<!doctype html>\n<html lang="${locale === "zh" ? "zh-CN" : "en"}" data-vid-mode="${mode}">\n  <head>\n    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <title>${video.name} — Cinema Engine v2.0</title>\n  </head>\n  <body style="margin:0;background:${mode === "light" ? skin.light.canvas : skin.dark.canvas}">\n    <div id="root"></div>\n    <script type="module" src="/src/main.tsx"></script>\n  </body>\n</html>\n`,
     "src/index.css": `@import "tailwindcss";\n@import "./styles/tokens.css";\n\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  background: var(--vid-canvas);\n  color: var(--vid-ink);\n  font-family: var(--vid-font-body);\n  -webkit-font-smoothing: antialiased;\n}\n`,
     "src/main.tsx": `import { StrictMode } from "react";\nimport { createRoot } from "react-dom/client";\nimport { App } from "./App";\nimport "./index.css";\n\ncreateRoot(document.getElementById("root")!).render(\n  <StrictMode>\n    <App />\n  </StrictMode>\n);\n`,
     "src/App.tsx": appTsx,
@@ -844,11 +951,334 @@ Always ask Claude Code, Cursor, or Codex to read \`./DESIGN.md\` before editing 
   };
 }
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/**
+ * Generates a 100% open-source Apache-2.0 HyperFrames continuous HTML world project
+ * with declarative `data-start`, `data-duration`, `data-motion-blur="on"`, pure deterministic
+ * `src/timeline-driver.js`, zero proprietary runtime locks, and `STORYBOARD.md` + `MOTION.md`.
+ */
+function buildHyperframesProjectScaffold(
+  video: VideoTemplateSpec,
+  skin: ResolvedVideoSkin,
+  mode: ThemeMode,
+  aspect: VideoAspectRatio,
+  locale: "zh" | "en",
+  slotsZh: Readonly<Record<string, string>>,
+  slotsEn: Readonly<Record<string, string>>,
+  motionParams: Readonly<Record<string, number>>
+): Record<string, string> {
+  const geom = getVideoGeometry(aspect);
+  const totalSec = Number((video.totalFrames / Math.max(1, video.fps)).toFixed(2));
+  const isZh = locale === "zh";
+  const activeSlots = isZh ? slotsZh : slotsEn;
+  const firstSlotKey = video.textSlots[0]?.key ?? "brandName";
+  const brandTitle = activeSlots[firstSlotKey] ?? (isZh ? video.nameZh : video.name);
+
+  const pkg = {
+    name: `${video.id}-hyperframes`,
+    version: "2.0.0",
+    private: true,
+    license: "Apache-2.0",
+    type: "module",
+    scripts: {
+      preview: "npx serve . -l 4174",
+      render: `npx hyperframes render index.html --out dist/${video.id}.mp4 --fps ${video.fps} --width ${geom.width} --height ${geom.height} --duration ${totalSec}`,
+      "render:vertical": `npx hyperframes render index.html --out dist/${video.id}-vertical.mp4 --fps ${video.fps} --width 1080 --height 1920 --duration ${totalSec}`
+    },
+    dependencies: {},
+    devDependencies: {}
+  };
+
+  const beatsSpec = video.scenes.map((sc, idx) => ({
+    index: idx + 1,
+    id: sc.id,
+    labelZh: sc.labelZh,
+    labelEn: sc.labelEn,
+    startSec: Number((sc.startFrame / Math.max(1, video.fps)).toFixed(3)),
+    durationSec: Number((sc.durationInFrames / Math.max(1, video.fps)).toFixed(3)),
+    startFrame: sc.startFrame,
+    durationInFrames: sc.durationInFrames,
+    cameraPath: sc.cameraPathEn || sc.motionNoteEn || sc.summaryEn,
+    transition: sc.transitionEn || "Continuous overlap"
+  }));
+
+  const beatSections = beatsSpec
+    .map((b) => {
+      const sc = video.scenes[b.index - 1]!;
+      const heading = isZh ? sc.labelZh : sc.labelEn;
+      const body = isZh ? sc.summaryZh : sc.summaryEn;
+      return `      <section
+        class="hf-beat"
+        data-beat-id="${escapeHtml(b.id)}"
+        data-start="${b.startSec}"
+        data-duration="${b.durationSec}"
+        data-motion-blur="on"
+      >
+        <div class="hf-beat-inner">
+          <div class="hf-kicker">${escapeHtml(brandTitle)} · 0${b.index}</div>
+          <h2 class="hf-headline">${escapeHtml(heading)}</h2>
+          <p class="hf-summary">${escapeHtml(body)}</p>
+        </div>
+      </section>`;
+    })
+    .join("\n");
+
+  const indexHtml = `<!doctype html>
+<html lang="${isZh ? "zh-CN" : "en"}" data-vid-mode="${mode}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${escapeHtml(video.name)} — HyperFrames Apache-2.0 Composition</title>
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--vid-canvas);
+        color: var(--vid-ink);
+        font-family: var(--vid-font-body);
+        -webkit-font-smoothing: antialiased;
+      }
+      #hf-world {
+        position: relative;
+        width: ${geom.width}px;
+        height: ${geom.height}px;
+        overflow: hidden;
+        background: var(--vid-canvas);
+      }
+      .hf-ambient {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(62% 58% at 24% 20%, color-mix(in srgb, var(--vid-accent) 18%, transparent), transparent 72%),
+          radial-gradient(54% 52% at 78% 76%, color-mix(in srgb, var(--vid-accent-text) 11%, transparent), transparent 74%);
+      }
+      #hf-camera-stage {
+        position: absolute;
+        inset: 0;
+        transform-origin: center center;
+        will-change: transform, filter;
+      }
+      .hf-beat {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8%;
+        opacity: 0;
+      }
+      .hf-beat-inner {
+        max-width: 1120px;
+        text-align: center;
+      }
+      .hf-kicker {
+        display: inline-block;
+        padding: 6px 14px;
+        border: 1px solid var(--vid-border);
+        border-radius: 999px;
+        background: var(--vid-surface);
+        color: var(--vid-accent-text);
+        font-family: var(--vid-font-mono);
+        font-size: 15px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .hf-headline {
+        margin: 26px 0 18px;
+        font-family: var(--vid-font-display);
+        font-size: clamp(46px, 5.2vw, 88px);
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        color: var(--vid-ink);
+      }
+      .hf-summary {
+        margin: 0 auto;
+        max-width: 780px;
+        font-size: 24px;
+        line-height: 1.48;
+        color: var(--vid-muted);
+      }
+      .hf-vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(88% 82% at 50% 48%, transparent 56%, rgba(0, 0, 0, ${mode === "dark" ? "0.52" : "0.14"}) 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <main
+      id="hf-world"
+      data-composition-id="${escapeHtml(video.id)}"
+      data-fps="${video.fps}"
+      data-start="0"
+      data-duration="${totalSec}"
+      data-width="${geom.width}"
+      data-height="${geom.height}"
+      data-motion-blur="on"
+    >
+      <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+        <defs>
+          <filter id="hf-motion-blur" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur id="hf-blur-node" in="SourceGraphic" stdDeviation="0 0" />
+          </filter>
+          <filter id="hf-film-grain" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence id="hf-grain-node" type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="1" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+        </defs>
+      </svg>
+      <div class="hf-ambient" aria-hidden="true"></div>
+      <div id="hf-camera-stage">
+${beatSections}
+      </div>
+      <svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0;pointer-events:none;opacity:${mode === "dark" ? "0.042" : "0.028"};mix-blend-mode:${mode === "dark" ? "overlay" : "multiply"}">
+        <rect width="100%" height="100%" filter="url(#hf-film-grain)" />
+      </svg>
+      <div class="hf-vignette" aria-hidden="true"></div>
+    </main>
+    <script type="module" src="./src/timeline-driver.js"></script>
+  </body>
+</html>
+`;
+
+  const timelineDriverJs = `/**
+ * UIFino HyperFrames Deterministic Cinema Timeline Driver (Apache-2.0)
+ * Zero proprietary dependencies. Exposes \`window.__HYPERFRAMES_SEEK__(timeSec)\`
+ * and \`window.__UIFINO_SET_FRAME__(frame)\` for deterministic 60fps capture.
+ */
+
+const FPS = ${video.fps};
+const TOTAL_FRAMES = ${video.totalFrames};
+const MOTION_PARAMS = ${JSON.stringify(motionParams, null, 2)};
+const BEATS = ${JSON.stringify(beatsSpec, null, 2)};
+
+function clamp(v, min, max) {
+  return Math.min(max, Math.max(min, v));
+}
+
+function expoOut(t) {
+  const c = clamp(t, 0, 1);
+  if (c <= 0) return 0;
+  if (c >= 1) return 1;
+  return (1 - Math.pow(2, -10 * c)) / (1 - Math.pow(2, -10));
+}
+
+function power2InOut(t) {
+  const c = clamp(t, 0, 1);
+  return c < 0.5 ? 2 * c * c : 1 - Math.pow(-2 * c + 2, 2) / 2;
+}
+
+export function renderAtTime(timeSec) {
+  const clampedTime = clamp(timeSec, 0, TOTAL_FRAMES / FPS);
+  const frame = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.floor(clampedTime * FPS)));
+  const stage = typeof document !== "undefined" ? document.getElementById("hf-camera-stage") : null;
+  const blurNode = typeof document !== "undefined" ? document.getElementById("hf-blur-node") : null;
+  const grainNode = typeof document !== "undefined" ? document.getElementById("hf-grain-node") : null;
+  if (!stage) return;
+
+  if (grainNode) {
+    grainNode.setAttribute("seed", String(1 + (Math.floor(frame / 2) % 24)));
+  }
+
+  const maxBlur = Number(MOTION_PARAMS.blurStrength ?? 18);
+  let activeBlurX = 0;
+
+  const beatNodes = Array.from(document.querySelectorAll(".hf-beat"));
+  beatNodes.forEach((node) => {
+    const start = Number(node.getAttribute("data-start") || "0");
+    const duration = Number(node.getAttribute("data-duration") || "2");
+    const end = start + duration;
+    const localSec = clampedTime - start;
+    const inBeat = clampedTime >= start - 0.15 && clampedTime <= end + 0.15;
+
+    if (!inBeat) {
+      node.style.opacity = "0";
+      node.style.transform = "translate3d(0, 40px, 0) scale(0.96)";
+      return;
+    }
+
+    const enterT = expoOut(clamp(localSec / 0.55, 0, 1));
+    const exitT = localSec > duration - 0.35 ? power2InOut(clamp((localSec - (duration - 0.35)) / 0.35, 0, 1)) : 0;
+
+    if (exitT > 0.05 && exitT < 0.95) {
+      activeBlurX = Math.max(activeBlurX, Math.sin(exitT * Math.PI) * maxBlur);
+    }
+
+    const tx = -exitT * 260;
+    const ty = (1 - enterT) * 34;
+    const scale = 0.96 + enterT * 0.04 + exitT * 0.06;
+    const opacity = clamp(enterT, 0, 1) * clamp(1 - exitT, 0, 1);
+
+    node.style.opacity = opacity.toFixed(3);
+    node.style.transform = \`translate3d(\${tx.toFixed(2)}px, \${ty.toFixed(2)}px, 0) scale(\${scale.toFixed(4)})\`;
+  });
+
+  if (blurNode) {
+    if (activeBlurX >= 0.2) {
+      blurNode.setAttribute("stdDeviation", \`\${activeBlurX.toFixed(2)} 0\`);
+      stage.style.filter = "url(#hf-motion-blur)";
+    } else {
+      blurNode.setAttribute("stdDeviation", "0 0");
+      stage.style.filter = "none";
+    }
+  }
+}
+
+if (typeof window !== "undefined") {
+  window.__HYPERFRAMES_SEEK__ = (tSec) => renderAtTime(Number(tSec) || 0);
+  window.__UIFINO_SET_FRAME__ = (f) => renderAtTime((Number(f) || 0) / FPS);
+  renderAtTime(0);
+}
+`;
+
+  const readme = `# ${video.name} (${video.nameZh}) — HyperFrames HTML World (Apache-2.0)
+
+100% open-source Apache-2.0 commercial-ready HTML continuous-world composition built with declarative \`data-start\`, \`data-duration\`, \`data-motion-blur="on"\`, and zero proprietary license restrictions.
+
+- **Skin Applied**: ${skin.name} (\`${skin.id}\`)
+- **Duration**: ${formatDurationSeconds(video.totalFrames, video.fps)} (${video.totalFrames} frames @ ${video.fps}fps)
+- **Director Protocols**: \`./STORYBOARD.md\` · \`./MOTION.md\` · \`./DESIGN.md\`
+
+## Quick Preview & Render
+
+\`\`\`bash
+# Preview locally in any browser
+npx serve . -l 4174
+
+# Render deterministic MP4 via open-source HyperFrames CLI
+npm run render
+\`\`\`
+`;
+
+  return {
+    "package.json": `${JSON.stringify(pkg, null, 2)}\n`,
+    "index.html": indexHtml,
+    "compositions/beats.json": `${JSON.stringify({ id: video.id, fps: video.fps, totalFrames: video.totalFrames, aspect, mode, slots: activeSlots, motionParams, beats: beatsSpec }, null, 2)}\n`,
+    "src/timeline-driver.js": timelineDriverJs,
+    LICENSE: `Apache License, Version 2.0\n\nCopyright (c) 2026 UIFino\n\nLicensed under the Apache License, Version 2.0 (the "License"); you may use this project freely for personal and commercial products without proprietary runtime fees.\n`,
+    "README.md": readme
+  };
+}
+
 function buildRemotionProjectScaffold(
   video: VideoTemplateSpec,
   skin: ResolvedVideoSkin,
   mode: ThemeMode,
-  locale: "zh" | "en"
+  locale: "zh" | "en",
+  resolvedMotionParams: Readonly<Record<string, number>>
 ): Record<string, string> {
   const wide = getVideoGeometry("16:9");
   const vertical = getVideoGeometry("9:16");
@@ -868,7 +1298,7 @@ function buildRemotionProjectScaffold(
 
   const pkg = {
     name: `${video.id}-remotion`,
-    version: "1.0.0",
+    version: "2.0.0",
     private: true,
     type: "module",
     scripts: {
@@ -914,9 +1344,18 @@ export type RemotionBridgeProps = {
   readonly mode: "dark" | "light";
   readonly isZh: boolean;
   readonly slots: Readonly<Record<string, string>>;
+  readonly params?: Readonly<Record<string, number>>;
+  readonly userMediaUrl?: string;
 };
 
-export function RemotionVideoBridge({ aspect, mode, isZh, slots }: RemotionBridgeProps) {
+export function RemotionVideoBridge({
+  aspect,
+  mode,
+  isZh,
+  slots,
+  params,
+  userMediaUrl
+}: RemotionBridgeProps) {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
 
@@ -931,6 +1370,8 @@ export function RemotionVideoBridge({ aspect, mode, isZh, slots }: RemotionBridg
         mode={mode}
         isZh={isZh}
         slots={slots}
+        params={params}
+        userMediaUrl={userMediaUrl}
       />
     </div>
   );
@@ -947,12 +1388,14 @@ import {
 import { RemotionVideoBridge, type RemotionBridgeProps } from "./remotion-bridge";
 
 const defaultSlots = ${locale === "zh" ? "DEFAULT_SLOTS_ZH" : "DEFAULT_SLOTS_EN"};
+const defaultMotionParams: Readonly<Record<string, number>> = ${JSON.stringify(resolvedMotionParams)};
 
 export function RemotionRoot() {
   const baseProps: Omit<RemotionBridgeProps, "aspect"> = {
     mode: ${JSON.stringify(mode)},
     isZh: ${JSON.stringify(locale === "zh")},
-    slots: defaultSlots
+    slots: defaultSlots,
+    params: defaultMotionParams
   };
 
   return (
@@ -991,7 +1434,7 @@ export function RemotionRoot() {
 
   const readme = `# ${video.name} (${video.nameZh}) — Remotion Compatible Project
 
-Generated losslessly from UIFino's deterministic frame-driven video engine with 3 ready-to-render compositions (\`16:9\`, \`9:16\`, \`1:1\`).
+Generated losslessly from UIFino Cinema Engine v2.0 with 3 ready-to-render compositions (\`16:9\`, \`9:16\`, \`1:1\`) plus \`STORYBOARD.md\` and \`MOTION.md\`.
 
 - **Skin Applied**: ${skin.name} (\`${skin.id}\`)
 - **Compositions**: \`${video.id}-wide\` · \`${video.id}-vertical\` · \`${video.id}-square\`
@@ -1011,7 +1454,7 @@ pnpm build:vertical
 pnpm build:square
 \`\`\`
 
-> Note: Remotion applies a company license for organizations above its free threshold. If you require 100% MIT commercial-free rendering with zero licensing constraints, switch UIFino's export format to **Native MIT** and download again.
+> **Commercial License Notice**: Remotion is free for individuals and organizations with <= 3 people; companies with 4+ people require a Remotion commercial license. For 100% open-source commercial-free rendering with zero seat limits, switch UIFino's export format to **Native MIT** or **HyperFrames (Apache-2.0)** and download again.
 `;
 
   return {
@@ -1027,8 +1470,12 @@ pnpm build:square
 }
 
 /**
- * Produces a complete, runnable, skin-injected and slot-injected multi-file project
- * in either 100% MIT Native Frame-Driven format or Remotion-compatible format.
+ * Produces a complete, runnable, skin-injected, slot-injected, and param-calibrated multi-file
+ * project in any of UIFino's 3 open-source formats:
+ * - `native`: 100% MIT React + Vite + Cinema Engine + ffmpeg MP4 renderer
+ * - `hyperframes`: 100% Apache-2.0 HTML continuous world (`data-start` / `data-duration` / `data-motion-blur`)
+ * - `remotion`: Remotion Studio + CLI 3-aspect project
+ * Every mode automatically bundles `STORYBOARD.md`, `MOTION.md`, `DESIGN.md`, and WCAG-AA `tokens.css`.
  */
 export function buildVideoProjectFiles(
   options: BuildVideoProjectOptions
@@ -1040,29 +1487,81 @@ export function buildVideoProjectFiles(
     format = "native",
     aspect = video.defaultAspect,
     slotOverrides,
+    motionParams,
     locale = "zh"
   } = options;
 
+  const resolvedSlotsZh = resolveVideoSlotValues(video, true, slotOverrides);
+  const resolvedSlotsEn = resolveVideoSlotValues(video, false, slotOverrides);
+  const resolvedMotionParams = resolveVideoMotionParams(video, motionParams);
+
+  const storyboardMd = compileStoryboardMd({
+    video,
+    skin,
+    mode,
+    format,
+    aspect,
+    slotValuesZh: resolvedSlotsZh,
+    slotValuesEn: resolvedSlotsEn,
+    motionParams: resolvedMotionParams
+  });
+  const motionMd = compileMotionMd({
+    video,
+    skin,
+    mode,
+    format,
+    motionParams: resolvedMotionParams
+  });
+
+  if (format === "hyperframes") {
+    const hfScaffold = buildHyperframesProjectScaffold(
+      video,
+      skin,
+      mode,
+      aspect,
+      locale,
+      resolvedSlotsZh,
+      resolvedSlotsEn,
+      resolvedMotionParams
+    );
+    const files: Record<string, string> = {
+      ...hfScaffold,
+      "src/styles/tokens.css": compileVideoTokensCss(video, skin),
+      "STORYBOARD.md": storyboardMd,
+      "MOTION.md": motionMd
+    };
+    const rawDesign = video.filesSource["DESIGN.md"];
+    if (rawDesign) {
+      files["DESIGN.md"] = `${buildDesignMdBanner(video, skin, format, mode)}\n\n${rawDesign.trim()}\n`;
+    }
+    return files;
+  }
+
   const scaffold =
     format === "remotion"
-      ? buildRemotionProjectScaffold(video, skin, mode, locale)
-      : buildNativeProjectScaffold(video, skin, mode, aspect, locale);
+      ? buildRemotionProjectScaffold(video, skin, mode, locale, resolvedMotionParams)
+      : buildNativeProjectScaffold(video, skin, mode, aspect, locale, resolvedMotionParams);
 
   const files: Record<string, string> = {
     ...scaffold,
-    ...video.filesSource
+    ...video.filesSource,
+    "STORYBOARD.md": storyboardMd,
+    "MOTION.md": motionMd
   };
 
   // Inject skin CSS tokens (with guaranteed WCAG AA >= 4.5:1 foreground contrast)
   files["src/styles/tokens.css"] = compileVideoTokensCss(video, skin);
 
-  // Inject slot overrides cleanly into src/video/config.ts
-  if (files["src/video/config.ts"] && slotOverrides && Object.keys(slotOverrides).length > 0) {
-    files["src/video/config.ts"] = injectSlotsIntoVideoConfig(
-      files["src/video/config.ts"],
-      video,
-      slotOverrides
-    );
+  // Inject slot overrides and motion feel parameters cleanly into src/video/config.ts
+  if (files["src/video/config.ts"]) {
+    let cfg = files["src/video/config.ts"];
+    if (slotOverrides && Object.keys(slotOverrides).length > 0) {
+      cfg = injectSlotsIntoVideoConfig(cfg, video, slotOverrides);
+    }
+    if (motionParams && Object.keys(motionParams).length > 0) {
+      cfg = injectMotionParamsIntoVideoConfig(cfg, video, motionParams);
+    }
+    files["src/video/config.ts"] = cfg;
   }
 
   // Prepend active skin & format banner into DESIGN.md
@@ -1077,9 +1576,12 @@ export function buildVideoProjectFiles(
 export function getDefaultVideoSourceFilePath(files: Readonly<Record<string, string>>): string {
   const keys = Object.keys(files).sort((a, b) => a.localeCompare(b));
   if (keys.includes("src/video/composition.tsx")) return "src/video/composition.tsx";
+  if (keys.includes("src/timeline-driver.js")) return "src/timeline-driver.js";
+  if (keys.includes("index.html")) return "index.html";
   if (keys.includes("src/Root.tsx")) return "src/Root.tsx";
   const tsxMatch = keys.find((k) => k.endsWith(".tsx"));
   if (tsxMatch) return tsxMatch;
+  if (keys.includes("STORYBOARD.md")) return "STORYBOARD.md";
   if (keys.includes("DESIGN.md")) return "DESIGN.md";
   return keys[0] ?? "";
 }

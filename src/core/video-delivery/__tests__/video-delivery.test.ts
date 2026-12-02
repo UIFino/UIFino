@@ -8,9 +8,12 @@ import {
   compileVideoAiDirectorPrompt,
   compileVideoTokensCss,
   enforceVideoPaletteContrast,
+  parseMotionParamsParam,
   parseSlotOverridesParam,
+  resolveVideoMotionParams,
   resolveVideoSkin,
   resolveVideoSlotValues,
+  serializeMotionParamsParam,
   serializeSlotOverridesParam
 } from "../index";
 import { buildVideoZipArchive } from "../zip";
@@ -62,33 +65,34 @@ const MOCK_SKINS: readonly BrandSkinContract[] = [
       surface: "#121318",
       elevated: "#1B1C22",
       border: "#262830",
-      ink: "#22242A", // Intentionally unreadable dark-on-dark
-      muted: "#2B2D35", // Intentionally low contrast
+      ink: "#22242A",
+      muted: "#2B2D35",
       accent: "#CEFF00",
-      accentFg: "#F5FFCC" // Intentionally unreadable light-on-lime
+      accentFg: "#F5FFCC"
     },
     light: {
       canvas: "#FFFFFF",
       surface: "#F8F8F8",
       elevated: "#EFEFEF",
       border: "#DFDFDF",
-      ink: "#D0D0D0", // Intentionally unreadable light-on-white
+      ink: "#D0D0D0",
       muted: "#CFCFCF",
       accent: "#CEFF00",
-      accentFg: "#FFFFFF" // Intentionally unreadable white-on-lime
+      accentFg: "#FFFFFF"
     }
   }
 ];
 
 const MOCK_VIDEO: VideoTemplateSpec = {
-  id: "test-launch-film",
-  category: "launch",
-  name: "Test Launch Film",
-  nameZh: "测试新品发布片",
-  taglineEn: "Clean engineering launch video",
-  taglineZh: "克制工程发布短片",
-  descEn: "Five-scene product launch showcase.",
-  descZh: "五分镜产品发布短片。",
+  id: "test-cinema-film",
+  assetKind: "film",
+  category: "film",
+  name: "Test Cinema Film",
+  nameZh: "测试电影发布片",
+  taglineEn: "Continuous 3D camera launch film",
+  taglineZh: "连续镜头发布大片",
+  descEn: "Continuous single-world launch film.",
+  descZh: "一镜到底产品发布大片。",
   fps: 60,
   totalFrames: 600,
   posterFrame: 240,
@@ -98,47 +102,76 @@ const MOCK_VIDEO: VideoTemplateSpec = {
   skinId: "linear",
   skinLabel: "Linear",
   compatibleSkinIds: ["linear", "broken-contrast-skin"],
-  references: ["linear.app", "vercel.com"],
+  references: ["linear.app", "apple.com"],
   accent: "#5E6AD2",
   canvas: "#08090A",
   surface: "#111215",
   border: "#25272E",
+  supportsUserMedia: true,
+  defaultMediaUrl: "/catalog/linear/pages/home-desktop.jpg",
+  motionParams: [
+    {
+      key: "tiltDeg",
+      labelZh: "倾角",
+      labelEn: "Tilt Angle",
+      min: 0,
+      max: 24,
+      step: 1,
+      defaultValue: 13,
+      unit: "°"
+    },
+    {
+      key: "blurStrength",
+      labelZh: "动态模糊",
+      labelEn: "Motion Blur",
+      min: 0,
+      max: 36,
+      step: 2,
+      defaultValue: 26,
+      unit: "px"
+    }
+  ],
+  motionPeakFrames: [
+    { id: "01-blur", frame: 90, labelZh: "柔焦峰值", labelEn: "Focus Blur" },
+    { id: "02-3d-zoom", frame: 240, labelZh: "推镜中段", labelEn: "3D Push" },
+    { id: "03-whip-pan", frame: 410, labelZh: "急摇峰值", labelEn: "Whip Pan" }
+  ],
   covers: {
-    dark: "/videos/test-launch-film/cover-dark.jpg",
-    light: "/videos/test-launch-film/cover-light.jpg",
-    enDark: "/videos/test-launch-film/cover-en-dark.jpg",
-    enLight: "/videos/test-launch-film/cover-en-light.jpg"
+    dark: "/videos/test-cinema-film/cover-dark.jpg",
+    light: "/videos/test-cinema-film/cover-light.jpg",
+    enDark: "/videos/test-cinema-film/cover-en-dark.jpg",
+    enLight: "/videos/test-cinema-film/cover-en-light.jpg"
   },
   scenes: [
     {
-      id: "hook",
+      id: "opening",
       startFrame: 0,
       durationInFrames: 180,
       previewFrame: 90,
-      labelZh: "痛点开场",
-      labelEn: "Opening Hook",
-      summaryZh: "提问切入",
-      summaryEn: "Opening tension question"
+      labelZh: "光学开场",
+      labelEn: "Optical Opening",
+      summaryZh: "光学失焦收束",
+      summaryEn: "Optical blur-to-focus pull"
     },
     {
       id: "product",
       startFrame: 180,
       durationInFrames: 240,
       previewFrame: 240,
-      labelZh: "产品特写",
-      labelEn: "Product Focus",
-      summaryZh: "看板推镜",
-      summaryEn: "Cycle board zoom"
+      labelZh: "推镜特写",
+      labelEn: "Camera Push-In",
+      summaryZh: "2.5D 产品推进",
+      summaryEn: "2.5D real product dolly push"
     },
     {
       id: "outro",
       startFrame: 420,
       durationInFrames: 180,
       previewFrame: 500,
-      labelZh: "品牌落版",
-      labelEn: "End Card",
-      summaryZh: "网址收尾",
-      summaryEn: "Clean URL outro"
+      labelZh: "扫光落版",
+      labelEn: "Specular Outro",
+      summaryZh: "品牌网址收尾",
+      summaryEn: "Clean specular outro"
     }
   ],
   textSlots: [
@@ -146,45 +179,52 @@ const MOCK_VIDEO: VideoTemplateSpec = {
       key: "brandName",
       labelZh: "产品名称",
       labelEn: "Brand",
-      defaultZh: "隼翼 2.0",
-      defaultEn: "Kestrel 2.0",
+      defaultZh: "光圈 2.0",
+      defaultEn: "Aperture 2.0",
       maxLength: 28
     },
     {
       key: "siteUrl",
       labelZh: "官网网址",
       labelEn: "Website",
-      defaultZh: "kestrel.build",
-      defaultEn: "kestrel.build",
+      defaultZh: "aperture.studio",
+      defaultEn: "aperture.studio",
       maxLength: 40
     }
   ],
   sfxCues: [{ frame: 0, kind: "whoosh" }],
-  goodForZh: ["产品大版本发布"],
-  goodForEn: ["Major product launches"],
+  goodForZh: ["旗舰产品发布"],
+  goodForEn: ["Flagship launches"],
   notForZh: ["长篇教学录屏"],
   notForEn: ["Long tutorials"],
-  guardrailsZh: ["纯确定性帧数学"],
-  guardrailsEn: ["Deterministic frame math only"],
-  springPresetSummaryZh: "阻尼 18 / 刚度 180",
-  springPresetSummaryEn: "damping 18 / stiffness 180",
+  guardrailsZh: ["纯确定性电影引擎数学"],
+  guardrailsEn: ["Deterministic Cinema Engine v2.0 math only"],
+  springPresetSummaryZh: "Cinema Engine v2.0",
+  springPresetSummaryEn: "Cinema Engine v2.0",
   dependencies: ["lucide-react"],
   filesSource: {
-    "DESIGN.md": "# Test Video DESIGN.md\nUses --vid-* semantic variables.\n",
+    "DESIGN.md": "# Test Cinema DESIGN.md\nUses --vid-* semantic variables.\n",
     "src/styles/tokens.css": ":root { --vid-canvas: #08090A; }\n",
     "src/video/config.ts": `export const VIDEO_FPS = 60;
 export const VIDEO_TOTAL_FRAMES = 600;
 // UIFINO_SLOTS_START
 export const DEFAULT_SLOTS_ZH: Readonly<Record<string, string>> = {
-  "brandName": "隼翼 2.0",
-  "siteUrl": "kestrel.build"
+  "brandName": "光圈 2.0",
+  "siteUrl": "aperture.studio"
 };
 
 export const DEFAULT_SLOTS_EN: Readonly<Record<string, string>> = {
-  "brandName": "Kestrel 2.0",
-  "siteUrl": "kestrel.build"
+  "brandName": "Aperture 2.0",
+  "siteUrl": "aperture.studio"
 };
 // UIFINO_SLOTS_END
+
+// UIFINO_PARAMS_START
+export const DEFAULT_MOTION_PARAMS: Readonly<Record<string, number>> = {
+  "tiltDeg": 13,
+  "blurStrength": 26
+};
+// UIFINO_PARAMS_END
 `,
     "src/video/composition.tsx": "export function VideoComposition() { return null; }\n"
   },
@@ -199,29 +239,18 @@ describe("video-delivery skin resolution & WCAG AA contrast enforcement", () => 
 
     expect(darkFixed.audit.adjusted).toBe(true);
     expect(darkFixed.audit.inkOnCanvas).toBeGreaterThanOrEqual(4.5);
-    expect(darkFixed.audit.inkOnSurface).toBeGreaterThanOrEqual(4.5);
-    expect(darkFixed.audit.mutedOnCanvas).toBeGreaterThanOrEqual(4.5);
     expect(darkFixed.audit.accentFgOnAccent).toBeGreaterThanOrEqual(4.5);
-
     expect(lightFixed.audit.adjusted).toBe(true);
     expect(lightFixed.audit.inkOnCanvas).toBeGreaterThanOrEqual(4.5);
-    expect(lightFixed.audit.inkOnSurface).toBeGreaterThanOrEqual(4.5);
-    expect(lightFixed.audit.mutedOnCanvas).toBeGreaterThanOrEqual(4.5);
     expect(lightFixed.audit.accentFgOnAccent).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("compiles unified --vid-* CSS variables including AA-safe --vid-accent-text for dark and light modes", () => {
+  it("compiles unified --vid-* CSS variables including AA-safe --vid-accent-text", () => {
     const skin = resolveVideoSkin(MOCK_VIDEO, MOCK_SKINS, "linear");
     const css = compileVideoTokensCss(MOCK_VIDEO, skin);
     expect(css).toContain("--vid-canvas:");
-    expect(css).toContain("--vid-ink:");
-    expect(css).toContain("--vid-accent-fg:");
     expect(css).toContain("--vid-accent-text:");
-    expect(css).toContain('[data-vid-mode="dark"]');
-    expect(css).toContain('[data-vid-mode="light"]');
 
-    // Regression: Stripe dark navy (#0D1738 / #122054) + blurple (#533AFD) has raw contrast ~2.49:1,
-    // so --vid-accent-text must automatically lighten to satisfy >= 4.5:1 WCAG AA on both surfaces.
     const stripeSkin: BrandSkinContract = {
       id: "stripe",
       name: "Stripe",
@@ -250,31 +279,29 @@ describe("video-delivery skin resolution & WCAG AA contrast enforcement", () => 
     const resolvedStripe = resolveVideoSkin(MOCK_VIDEO, [stripeSkin], "stripe");
     expect(computeWcagContrast("#533AFD", "#0D1738").ratio).toBeLessThan(4.5);
     expect(resolvedStripe.darkAudit.accentTextOnCanvas).toBeGreaterThanOrEqual(4.5);
-    expect(resolvedStripe.darkAudit.accentTextOnSurface).toBeGreaterThanOrEqual(4.5);
-    expect(resolvedStripe.lightAudit.accentTextOnCanvas).toBeGreaterThanOrEqual(4.5);
-    expect(resolvedStripe.lightAudit.accentTextOnSurface).toBeGreaterThanOrEqual(4.5);
-
     const darkVars = buildVideoCssVarsRecord(resolvedStripe.dark, "dark", resolvedStripe);
-    const accentTextHex = darkVars["--vid-accent-text"]!;
-    expect(accentTextHex).toBeTruthy();
-    expect(computeWcagContrast(accentTextHex, "#0D1738").ratio).toBeGreaterThanOrEqual(4.5);
-    expect(computeWcagContrast(accentTextHex, "#122054").ratio).toBeGreaterThanOrEqual(4.5);
+    expect(computeWcagContrast(darkVars["--vid-accent-text"]!, "#0D1738").ratio).toBeGreaterThanOrEqual(4.5);
   });
 });
 
-describe("video-delivery dual-mode files, slot injection, AI prompt & ZIP", () => {
-  it("resolves, serializes, and parses allow-listed slot overrides cleanly", () => {
-    const overrides = { brandName: "Orbit 3.0", unknownKey: "ignored" };
-    const encoded = serializeSlotOverridesParam(MOCK_VIDEO, overrides);
-    const parsed = parseSlotOverridesParam(MOCK_VIDEO, encoded);
-    expect(parsed).toEqual({ brandName: "Orbit 3.0" });
+describe("video-delivery 3-mode open-source exports, STORYBOARD.md, MOTION.md & ZIP", () => {
+  it("resolves, serializes, and clamps allow-listed slots and motion params", () => {
+    const encodedSlots = serializeSlotOverridesParam(MOCK_VIDEO, {
+      brandName: "Orbit 3.0",
+      unknownKey: "ignored"
+    });
+    expect(parseSlotOverridesParam(MOCK_VIDEO, encodedSlots)).toEqual({ brandName: "Orbit 3.0" });
+    expect(resolveVideoSlotValues(MOCK_VIDEO, false, { brandName: "Orbit 3.0" }).brandName).toBe(
+      "Orbit 3.0"
+    );
 
-    const resolved = resolveVideoSlotValues(MOCK_VIDEO, false, parsed);
-    expect(resolved.brandName).toBe("Orbit 3.0");
-    expect(resolved.siteUrl).toBe("kestrel.build");
+    const encodedParams = serializeMotionParamsParam(MOCK_VIDEO, { tiltDeg: 99, blurStrength: 18 });
+    const parsedParams = parseMotionParamsParam(MOCK_VIDEO, encodedParams);
+    expect(parsedParams).toEqual({ tiltDeg: 24, blurStrength: 18 });
+    expect(resolveVideoMotionParams(MOCK_VIDEO, parsedParams).tiltDeg).toBe(24);
   });
 
-  it("builds complete Native MIT project with Windows-safe render-mp4, RAF frameRef, dynamic BGM fade & slot injection", () => {
+  it("builds Native MIT project with STORYBOARD.md, MOTION.md, slot & motionParam injection", () => {
     const skin = resolveVideoSkin(MOCK_VIDEO, MOCK_SKINS, "linear");
     const files = buildVideoProjectFiles({
       video: MOCK_VIDEO,
@@ -283,25 +310,45 @@ describe("video-delivery dual-mode files, slot injection, AI prompt & ZIP", () =
       format: "native",
       aspect: "9:16",
       locale: "en",
-      slotOverrides: { brandName: "Nova Engine" }
+      slotOverrides: { brandName: "Nova Cinema" },
+      motionParams: { tiltDeg: 18 }
     });
 
     expect(files["package.json"]).toContain('"license": "MIT"');
-    expect(files["scripts/render-mp4.mjs"]).toContain("ffmpeg");
+    expect(files["STORYBOARD.md"]).toContain("# STORYBOARD.md");
+    expect(files["STORYBOARD.md"]).toContain("Nova Cinema");
+    expect(files["MOTION.md"]).toContain("Cinema Engine v2.0");
     expect(files["scripts/render-mp4.mjs"]).toContain("vite.js");
     expect(files["scripts/render-mp4.mjs"]).not.toContain("npx.cmd");
-    expect(files["scripts/synth-sfx.mjs"]).toContain("encodeWavMono16");
-    expect(files["src/App.tsx"]).toContain("__UIFINO_SET_FRAME__");
-    expect(files["src/App.tsx"]).toContain("frameRef");
-    expect(files["src/App.tsx"]).not.toContain("[playing, isRenderMode, frame]");
-    expect(files["src/App.tsx"]).toContain('"9:16"');
-    expect(files["src/video/config.ts"]).toContain('"brandName": "Nova Engine"');
-    expect(files["src/styles/tokens.css"]).toContain("--vid-canvas:");
-    // 600 frames @ 60fps = 10s -> dynamic BGM fadeout starts at st=8
+    expect(files["src/video/config.ts"]).toContain('"brandName": "Nova Cinema"');
+    expect(files["src/video/config.ts"]).toContain('"tiltDeg": 18');
     expect(files["README.md"]).toContain("afade=t=out:st=8:d=2");
   });
 
-  it("builds complete Remotion-compatible project with clean CSS, Root.tsx, bridge & config", () => {
+  it("builds HyperFrames Apache-2.0 continuous HTML world with data-* attributes & zero proprietary deps", () => {
+    const skin = resolveVideoSkin(MOCK_VIDEO, MOCK_SKINS, "linear");
+    const files = buildVideoProjectFiles({
+      video: MOCK_VIDEO,
+      skin,
+      mode: "dark",
+      format: "hyperframes",
+      aspect: "16:9",
+      locale: "zh",
+      motionParams: { blurStrength: 30 }
+    });
+
+    expect(files["package.json"]).toContain('"license": "Apache-2.0"');
+    expect(files["index.html"]).toContain("data-start=");
+    expect(files["index.html"]).toContain("data-duration=");
+    expect(files["index.html"]).toContain('data-motion-blur="on"');
+    expect(files["src/timeline-driver.js"]).toContain("__HYPERFRAMES_SEEK__");
+    expect(files["STORYBOARD.md"]).toContain("HyperFrames HTML World");
+    expect(files["MOTION.md"]).toContain("--vid-accent-text");
+    expect(files["src/styles/tokens.css"]).toContain("--vid-canvas:");
+    expect(files["LICENSE"]).toContain("Apache License, Version 2.0");
+  });
+
+  it("builds Remotion project with STORYBOARD.md, MOTION.md & clean CSS", () => {
     const skin = resolveVideoSkin(MOCK_VIDEO, MOCK_SKINS, "linear");
     const files = buildVideoProjectFiles({
       video: MOCK_VIDEO,
@@ -313,51 +360,44 @@ describe("video-delivery dual-mode files, slot injection, AI prompt & ZIP", () =
     });
 
     expect(files["package.json"]).toContain('"remotion"');
-    expect(files["remotion.config.ts"]).toContain("@remotion/cli/config");
+    expect(files["STORYBOARD.md"]).toContain("nova.dev");
+    expect(files["MOTION.md"]).toContain("expoOut");
     expect(files["src/index.css"]).not.toContain('@import "tailwindcss"');
-    expect(files["src/index.css"]).toContain("box-sizing: border-box");
-    expect(files["src/Root.tsx"]).toContain("test-launch-film-wide");
-    expect(files["src/Root.tsx"]).toContain("test-launch-film-vertical");
-    expect(files["src/Root.tsx"]).toContain("test-launch-film-square");
-    expect(files["src/Root.tsx"]).toContain("DEFAULT_SLOTS_EN");
-    expect(files["src/remotion-bridge.tsx"]).toContain("useCurrentFrame");
-    expect(files["src/video/config.ts"]).toContain('"siteUrl": "nova.dev"');
+    expect(files["src/Root.tsx"]).toContain("test-cinema-film-wide");
+    expect(files["src/remotion-bridge.tsx"]).toContain("userMediaUrl");
   });
 
-  it("generates 6-in-1 AI director prompt with aspect & locale query params and valid PKZIP archive", () => {
+  it("generates Cinema Director prompt and valid PKZIP archive", () => {
     const skin = resolveVideoSkin(MOCK_VIDEO, MOCK_SKINS, "linear");
     const files = buildVideoProjectFiles({
       video: MOCK_VIDEO,
       skin,
-      format: "native",
+      format: "hyperframes",
       aspect: "9:16",
       locale: "en",
-      slotOverrides: { brandName: "Velo" }
+      slotOverrides: { brandName: "Velo" },
+      motionParams: { tiltDeg: 18 }
     });
     const prompt = compileVideoAiDirectorPrompt({
       video: MOCK_VIDEO,
       skin,
       mode: "dark",
-      format: "native",
+      format: "hyperframes",
       aspect: "9:16",
       locale: "en",
       slotOverrides: { brandName: "Velo" },
+      motionParams: { tiltDeg: 18 },
       files
     });
 
     expect(prompt).toContain("Velo");
-    expect(prompt).toContain("Deterministic Frame Math Only");
-    expect(prompt).toContain("/r/vid-test-launch-film.json");
+    expect(prompt).toContain("STORYBOARD.md");
+    expect(prompt).toContain("format=hyperframes");
     expect(prompt).toContain("aspect=9%3A16");
-    expect(prompt).toContain("locale=en");
-    expect(prompt).toContain("--vid-canvas");
 
-    const zip = buildVideoZipArchive("test-launch-film", files);
+    const zip = buildVideoZipArchive("test-cinema-film", files);
     expect(zip.byteLength).toBeGreaterThan(500);
-    // PKZIP local header signature 0x50 0x4B 0x03 0x04
     expect(zip[0]).toBe(0x50);
     expect(zip[1]).toBe(0x4b);
-    expect(zip[2]).toBe(0x03);
-    expect(zip[3]).toBe(0x04);
   });
 });

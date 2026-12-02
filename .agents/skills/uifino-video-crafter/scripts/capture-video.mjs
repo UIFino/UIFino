@@ -1,18 +1,14 @@
 #!/usr/bin/env node
 /**
- * UIFino Code Video Real 16:10 Covers, Per-Scene Keyframes & 12-Shot Review Capturer (v2.0)
+ * UIFino Cinema Studio v3.0 Covers, Per-Beat Keyframes, 12-Shot Workbench & 3 Motion-Peak Capturer
  *
- * Uses a single headless Edge/Chrome CDP session to:
- * 1. (--covers-only or default) Capture 4 production 1440x900 (16:10) JPEGs into public/videos/<slug>/:
- *    - cover-dark.jpg, cover-light.jpg, cover-en-dark.jpg, cover-en-light.jpg
- *    + 2 real 1280x720 (16:9) keyframes per scene: scene-<id>-dark.jpg & scene-<id>-light.jpg
- * 2. (--review-only or default) Capture 12 full review PNGs into .tmp/video-review/<slug>/
- *    + run automated DOM health checks:
- *      - zero console/page errors, zero broken images, zero desktop/390px horizontal overflow
- *      - zero leaked CJK on /en
- *      - above-the-fold full storyboard timeline visibility on 01-detail-dark-16x9.png
- *      - live slot override DOM text presence ("Nova Studio 3.0") on 07-alt-skin-slots.png
- *      - pixel-hash difference across start / mid / end frames proving real motion
+ * Captures:
+ * 1. (--covers-only or default) 4 real 16:10 covers + 2 real 16:9 keyframes per beat in public/videos/<slug>/
+ * 2. (--review-only or default) 12 workbench review PNGs + 3 Cinema Motion-Peak PNGs in .tmp/video-review/<slug>/:
+ *      - motion-peak-01-blur.png / motion-peak-02-3d-zoom.png / motion-peak-03-whip-pan.png (from meta.motionPeakFrames)
+ *    + automated DOM health checks (console/page errors, broken images, horizontal overflow,
+ *      zero leaked CJK on /en, above-fold full storyboard timeline visibility, live slot override DOM proof,
+ *      and deterministic pixel-delta proof across motion frames).
  *
  * Usage:
  *   node .agents/skills/uifino-video-crafter/scripts/capture-video.mjs <slug> [--covers-only | --review-only] [--base http://localhost:3000]
@@ -120,16 +116,35 @@ function parseVideoMeta(slug) {
     })
     .filter(Boolean);
 
+  const peaksBlock = extractArrayBlock(src, "motionPeakFrames") ?? "";
+  const motionPeakFrames = [...peaksBlock.matchAll(/\{([\s\S]*?)\}/g)]
+    .map((m) => {
+      const b = m[1];
+      const id = b.match(/\bid\s*:\s*["']([^"']+)["']/)?.[1];
+      const frame = Number.parseInt(b.match(/\bframe\s*:\s*(\d+)/)?.[1] ?? "0", 10);
+      return id ? { id, frame } : null;
+    })
+    .filter(Boolean);
+
   const slotsBlock = extractArrayBlock(src, "textSlots") ?? "";
   const firstSlotKey = slotsBlock.match(/\bkey\s*:\s*["']([^"']+)["']/)?.[1] ?? "brandName";
+  const totalFrames = totalMatch ? Number.parseInt(totalMatch[1], 10) : 600;
 
   return {
     defaultMode: defaultModeMatch ? defaultModeMatch[1] : "dark",
     primarySkin,
     altSkin,
     posterFrame: posterMatch ? Number.parseInt(posterMatch[1], 10) : 120,
-    totalFrames: totalMatch ? Number.parseInt(totalMatch[1], 10) : 600,
+    totalFrames,
     scenes: sceneObjects,
+    motionPeakFrames:
+      motionPeakFrames.length >= 3
+        ? motionPeakFrames
+        : [
+            { id: "01-blur", frame: Math.round(totalFrames * 0.14) },
+            { id: "02-3d-zoom", frame: Math.round(totalFrames * 0.42) },
+            { id: "03-whip-pan", frame: Math.round(totalFrames * 0.68) }
+          ],
     firstSlotKey
   };
 }
@@ -153,9 +168,7 @@ async function createCdpClient(wsUrl) {
       if (msg.error) reject(new Error(msg.error.message || JSON.stringify(msg.error)));
       else resolve(msg.result);
     } else if (msg.method && listeners.has(msg.method)) {
-      for (const fn of listeners.get(msg.method)) {
-        fn(msg.params);
-      }
+      for (const fn of listeners.get(msg.method)) fn(msg.params);
     }
   });
 
@@ -196,9 +209,7 @@ const baseUrl = args.base.replace(/\/$/, "");
 try {
   const probe = await fetch(`${baseUrl}/zh/video-preview/${args.slug}?frame=${meta.posterFrame}`);
   if (!probe.ok) {
-    console.error(
-      `[FAIL] Server responded HTTP ${probe.status} for ${baseUrl}/zh/video-preview/${args.slug}`
-    );
+    console.error(`[FAIL] Server responded HTTP ${probe.status} for ${baseUrl}/zh/video-preview/${args.slug}`);
     process.exit(1);
   }
 } catch {
@@ -206,7 +217,7 @@ try {
   process.exit(1);
 }
 
-const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "uifino-vid-capture-"));
+const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "uifino-vid-capture-v3-"));
 const debugPort = 19722 + Math.floor(Math.random() * 900);
 const child = spawn(
   browser,
@@ -242,7 +253,7 @@ try {
         }
       }
     } catch {
-      // Wait for browser startup
+      // wait for browser
     }
     await sleep(250);
   }
@@ -299,7 +310,7 @@ try {
           expression: `(() => {
             if (document.readyState !== "complete") return false;
             if (document.styleSheets.length === 0) return false;
-            if (!document.body || document.body.innerText.trim().length < 10) return false;
+            if (!document.body || document.body.innerText.trim().length < 4) return false;
             const imgs = Array.from(document.images);
             return imgs.every((img) => img.complete);
           })()`,
@@ -410,28 +421,16 @@ try {
     };
   }
 
-  // 1. Production 16:10 covers + 16:9 per-scene keyframes into public/videos/<slug>/
+  // 1. Production 16:10 covers + 16:9 per-beat keyframes into public/videos/<slug>/
   if (!args.reviewOnly) {
     const publicDir = path.resolve("public", "videos", args.slug);
     fs.mkdirSync(publicDir, { recursive: true });
 
     const coverTargets = [
-      {
-        file: "cover-dark.jpg",
-        url: `${baseUrl}/zh/video-preview/${args.slug}?frame=${meta.posterFrame}&aspect=16:9&mode=dark`
-      },
-      {
-        file: "cover-light.jpg",
-        url: `${baseUrl}/zh/video-preview/${args.slug}?frame=${meta.posterFrame}&aspect=16:9&mode=light`
-      },
-      {
-        file: "cover-en-dark.jpg",
-        url: `${baseUrl}/en/video-preview/${args.slug}?frame=${meta.posterFrame}&aspect=16:9&mode=dark`
-      },
-      {
-        file: "cover-en-light.jpg",
-        url: `${baseUrl}/en/video-preview/${args.slug}?frame=${meta.posterFrame}&aspect=16:9&mode=light`
-      }
+      { file: "cover-dark.jpg", url: `${baseUrl}/zh/video-preview/${args.slug}?frame=${meta.posterFrame}&aspect=16:9&mode=dark` },
+      { file: "cover-light.jpg", url: `${baseUrl}/zh/video-preview/${args.slug}?frame=${meta.posterFrame}&aspect=16:9&mode=light` },
+      { file: "cover-en-dark.jpg", url: `${baseUrl}/en/video-preview/${args.slug}?frame=${meta.posterFrame}&aspect=16:9&mode=dark` },
+      { file: "cover-en-light.jpg", url: `${baseUrl}/en/video-preview/${args.slug}?frame=${meta.posterFrame}&aspect=16:9&mode=light` }
     ];
 
     for (const target of coverTargets) {
@@ -457,7 +456,7 @@ try {
     }
   }
 
-  // 2. 12-Shot Review Suite + Motion Frame-Delta Proof into .tmp/video-review/<slug>/
+  // 2. 12-Shot Review Suite + 3 Motion-Peak Captures into .tmp/video-review/<slug>/
   if (!args.coversOnly) {
     const reviewDir = path.resolve(".tmp", "video-review", args.slug);
     fs.mkdirSync(reviewDir, { recursive: true });
@@ -467,10 +466,8 @@ try {
       (scene, idx) =>
         idx > 0 && idx < meta.scenes.length - 1 && scene.previewFrame !== meta.posterFrame
     );
-    const fallbackNonPoster = meta.scenes.find((scene) => scene.previewFrame !== meta.posterFrame);
     const midSceneFrame =
       midCandidates[midCandidates.length - 1]?.previewFrame ??
-      fallbackNonPoster?.previewFrame ??
       meta.scenes[Math.max(0, meta.scenes.length - 2)]?.previewFrame ??
       Math.floor(meta.totalFrames * 0.65);
     const outroFrame =
@@ -482,82 +479,18 @@ try {
     );
 
     const reviewShots = [
-      {
-        file: "01-detail-dark-16x9.png",
-        url: `${baseUrl}/zh/videos/${args.slug}?mode=dark&aspect=16:9&frame=${meta.posterFrame}`,
-        width: 1440,
-        height: 900,
-        checkTimelineFold: true
-      },
-      {
-        file: "02-detail-light-16x9.png",
-        url: `${baseUrl}/zh/videos/${args.slug}?mode=light&aspect=16:9&frame=${meta.posterFrame}`,
-        width: 1440,
-        height: 900
-      },
-      {
-        file: "03-aspect-9x16.png",
-        url: `${baseUrl}/zh/videos/${args.slug}?mode=${meta.defaultMode}&aspect=9:16&frame=${meta.posterFrame}`,
-        width: 1440,
-        height: 900
-      },
-      {
-        file: "04-aspect-1x1.png",
-        url: `${baseUrl}/zh/videos/${args.slug}?mode=${meta.defaultMode}&aspect=1:1&frame=${meta.posterFrame}`,
-        width: 1440,
-        height: 900
-      },
-      {
-        file: "05-scene-mid.png",
-        url: `${baseUrl}/zh/videos/${args.slug}?mode=${meta.defaultMode}&aspect=16:9&frame=${midSceneFrame}`,
-        width: 1440,
-        height: 900
-      },
-      {
-        file: "06-scene-outro.png",
-        url: `${baseUrl}/zh/videos/${args.slug}?mode=${meta.defaultMode}&aspect=16:9&frame=${outroFrame}`,
-        width: 1440,
-        height: 900
-      },
-      {
-        file: "07-alt-skin-slots.png",
-        url: `${baseUrl}/zh/videos/${args.slug}?mode=${meta.defaultMode}&skin=${encodeURIComponent(meta.altSkin)}&slots=${customSlotPayload}&frame=${outroFrame}`,
-        width: 1440,
-        height: 900,
-        expectText: slotOverrideText
-      },
-      {
-        file: "08-mobile-390.png",
-        url: `${baseUrl}/zh/videos/${args.slug}?mode=${meta.defaultMode}&aspect=9:16&frame=${meta.posterFrame}`,
-        width: 390,
-        height: 844,
-        mobile: true
-      },
-      {
-        file: "09-source-native-remotion.png",
-        url: `${baseUrl}/zh/videos/${args.slug}?tab=source&format=remotion`,
-        width: 1440,
-        height: 900
-      },
-      {
-        file: "10-breakdown-scenes.png",
-        url: `${baseUrl}/zh/videos/${args.slug}?tab=breakdown&mode=${meta.defaultMode}`,
-        width: 1440,
-        height: 900
-      },
-      {
-        file: "11-en-bilingual.png",
-        url: `${baseUrl}/en/videos/${args.slug}?mode=${meta.defaultMode}&frame=${meta.posterFrame}`,
-        width: 1440,
-        height: 900,
-        checkEnOnly: true
-      },
-      {
-        file: "12-videos-list.png",
-        url: `${baseUrl}/zh/videos?q=${encodeURIComponent(args.slug)}`,
-        width: 1440,
-        height: 900
-      }
+      { file: "01-detail-dark-16x9.png", url: `${baseUrl}/zh/videos/${args.slug}?mode=dark&aspect=16:9&frame=${meta.posterFrame}`, width: 1440, height: 900, checkTimelineFold: true },
+      { file: "02-detail-light-16x9.png", url: `${baseUrl}/zh/videos/${args.slug}?mode=light&aspect=16:9&frame=${meta.posterFrame}`, width: 1440, height: 900 },
+      { file: "03-aspect-9x16.png", url: `${baseUrl}/zh/videos/${args.slug}?mode=${meta.defaultMode}&aspect=9:16&frame=${meta.posterFrame}`, width: 1440, height: 900 },
+      { file: "04-aspect-1x1.png", url: `${baseUrl}/zh/videos/${args.slug}?mode=${meta.defaultMode}&aspect=1:1&frame=${meta.posterFrame}`, width: 1440, height: 900 },
+      { file: "05-scene-mid.png", url: `${baseUrl}/zh/videos/${args.slug}?mode=${meta.defaultMode}&aspect=16:9&frame=${midSceneFrame}`, width: 1440, height: 900 },
+      { file: "06-scene-outro.png", url: `${baseUrl}/zh/videos/${args.slug}?mode=${meta.defaultMode}&aspect=16:9&frame=${outroFrame}`, width: 1440, height: 900 },
+      { file: "07-alt-skin-slots.png", url: `${baseUrl}/zh/videos/${args.slug}?mode=${meta.defaultMode}&skin=${encodeURIComponent(meta.altSkin)}&slots=${customSlotPayload}&frame=${outroFrame}`, width: 1440, height: 900, expectText: slotOverrideText },
+      { file: "08-mobile-390.png", url: `${baseUrl}/zh/videos/${args.slug}?mode=${meta.defaultMode}&aspect=9:16&frame=${meta.posterFrame}`, width: 390, height: 844, mobile: true },
+      { file: "09-source-native-remotion.png", url: `${baseUrl}/zh/videos/${args.slug}?tab=source&format=hyperframes`, width: 1440, height: 900 },
+      { file: "10-breakdown-scenes.png", url: `${baseUrl}/zh/videos/${args.slug}?tab=breakdown&mode=${meta.defaultMode}`, width: 1440, height: 900 },
+      { file: "11-en-bilingual.png", url: `${baseUrl}/en/videos/${args.slug}?mode=${meta.defaultMode}&frame=${meta.posterFrame}`, width: 1440, height: 900, checkEnOnly: true },
+      { file: "12-videos-list.png", url: `${baseUrl}/zh/videos?q=${encodeURIComponent(args.slug)}`, width: 1440, height: 900 }
     ];
 
     let foldAudit = null;
@@ -596,9 +529,7 @@ try {
       if (shot.expectText) {
         slotTextVerified = Boolean(health.expectTextMatched);
         if (!health.expectTextMatched) {
-          auditFindings.push(
-            `[${shot.file}] Expected live slot override text "${shot.expectText}" was not found in rendered DOM`
-          );
+          auditFindings.push(`[${shot.file}] Expected slot override text "${shot.expectText}" missing from DOM`);
         }
       }
 
@@ -607,7 +538,28 @@ try {
       );
     }
 
-    // 3. Deterministic Frame Pixel-Difference Proof (start vs mid vs outro)
+    // 3. Cinema v3.0 Motion-Peak Frames (1280x720 frameless captures proving real directional blur & 3D motion!)
+    const peakSamples = [];
+    for (const pk of meta.motionPeakFrames) {
+      const file = `motion-peak-${pk.id}.png`;
+      activeLabel = file;
+      const health = await navigateAndReady(
+        `${baseUrl}/zh/video-preview/${args.slug}?frame=${pk.frame}&aspect=16:9&mode=${meta.defaultMode}`,
+        { width: 1280, height: 720, hideScrollbars: true }
+      );
+      if (health.brokenImgs.length > 0) {
+        auditFindings.push(`[${file}] Broken images: ${health.brokenImgs.join(", ")}`);
+      }
+      const { data } = await cdp.send("Page.captureScreenshot", { format: "png" });
+      const buf = Buffer.from(data, "base64");
+      const outPath = path.join(reviewDir, file);
+      fs.writeFileSync(outPath, buf);
+      const sha256 = crypto.createHash("sha256").update(buf).digest("hex");
+      peakSamples.push({ id: pk.id, frame: pk.frame, file, bytes: buf.byteLength, sha256 });
+      console.log(`[MOTION-PEAK] ${outPath} (F${pk.frame}, ${buf.byteLength} bytes)`);
+    }
+
+    // 4. Deterministic Frame Pixel-Difference Proof (start vs poster vs outro + all motion peaks)
     const sampleFrames = [firstSceneFrame, meta.posterFrame, outroFrame];
     const frameHashes = [];
     for (const f of sampleFrames) {
@@ -623,14 +575,16 @@ try {
     }
 
     const uniqueHashes = new Set(frameHashes.map((h) => h.sha256));
-    const motionVerified = uniqueHashes.size === sampleFrames.length;
+    const uniquePeakHashes = new Set(peakSamples.map((h) => h.sha256));
+    const motionVerified =
+      uniqueHashes.size === sampleFrames.length && uniquePeakHashes.size === peakSamples.length;
     if (!motionVerified) {
       auditFindings.push(
-        `[motion-probe] Frames ${sampleFrames.join(", ")} produced identical pixel buffers (expected true frame motion).`
+        `[motion-probe] Identical pixel buffers detected across motion samples (unique=${uniqueHashes.size}/${sampleFrames.length}, peaks=${uniquePeakHashes.size}/${peakSamples.length})`
       );
     } else {
       console.log(
-        `[MOTION-OK] Verified ${uniqueHashes.size}/${sampleFrames.length} distinct rendered frames (${sampleFrames.join(", ")}).`
+        `[MOTION-OK] Verified ${uniqueHashes.size}/${sampleFrames.length} distinct beat frames + ${uniquePeakHashes.size}/${peakSamples.length} distinct motion-peak frames.`
       );
     }
 
@@ -644,6 +598,7 @@ try {
           altSkinTested: meta.altSkin,
           slotOverrideTested: { [meta.firstSlotKey]: slotOverrideText, verifiedInDom: slotTextVerified },
           timelineFoldAudit: foldAudit,
+          motionPeakAudit: peakSamples,
           frameMotionAudit: {
             verified: motionVerified,
             samples: frameHashes
@@ -669,7 +624,7 @@ try {
   }
 
   console.log(
-    `[PASS] Video "${args.slug}" real covers, scene keyframes, 12-shot review, above-fold timeline, slot DOM & motion pixel-delta audit passed cleanly!`
+    `[PASS] Video "${args.slug}" covers, beat keyframes, 12-shot workbench, 3 motion-peak frames, above-fold timeline, slot DOM & motion delta passed!`
   );
 } finally {
   try {
@@ -680,6 +635,6 @@ try {
   try {
     fs.rmSync(profileDir, { recursive: true, force: true });
   } catch {
-    // Ignore temp profile cleanup errors on Windows
+    // ignore temp profile cleanup errors on Windows
   }
 }

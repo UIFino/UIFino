@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Download, Play } from "lucide-react";
+import { ArrowUpRight, Clapperboard, Download, Play, Sparkles } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { parseAsString, useQueryState } from "nuqs";
 import { FilterToolbar } from "@/components/patterns/filter-bar";
@@ -10,7 +10,11 @@ import { Badge } from "@/components/primitives/badge";
 import { SearchInput } from "@/components/primitives/input";
 import { SegmentedControl } from "@/components/primitives/segmented";
 import type { ThemeMode } from "@/core/tokens";
-import { resolveVideoSkin, resolveVideoSlotValues } from "@/core/video-delivery";
+import {
+  resolveVideoMotionParams,
+  resolveVideoSkin,
+  resolveVideoSlotValues
+} from "@/core/video-delivery";
 import {
   ALL_VIDEO_ASPECTS,
   formatDurationSeconds,
@@ -21,9 +25,11 @@ import { findCatalogBrandById } from "@/registry/catalog";
 import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
 import {
   getActiveVideoCategories,
+  VIDEO_ASSET_KIND_LABELS,
   VIDEO_CATEGORY_LABELS,
   VIDEO_ITEMS,
   type VideoAspectFilter,
+  type VideoAssetKindFilter,
   type VideoCategoryFilter,
   type VideoTemplateSpec
 } from "@/registry/videos";
@@ -45,6 +51,7 @@ function VideoCardPreview({
   const [frame, setFrame] = useState<number>(video.posterFrame);
   const skin = useMemo(() => resolveVideoSkin(video, ALL_WORKBENCH_SKINS), [video]);
   const slots = useMemo(() => resolveVideoSlotValues(video, isZh), [video, isZh]);
+  const defaultParams = useMemo(() => resolveVideoMotionParams(video), [video]);
 
   useEffect(() => {
     if (!hovered) {
@@ -107,11 +114,12 @@ function VideoCardPreview({
               isZh={isZh}
               skin={skin}
               slots={slots}
+              params={defaultParams}
+              userMediaUrl={video.defaultMediaUrl}
             />
           </div>
         ) : null}
 
-        {/* Top-left duration & live indicator pill */}
         <div className="pointer-events-none absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5">
           <span className="border-hairline bg-canvas/90 text-ink inline-flex items-center gap-1 border px-2 py-0.5 font-mono text-[10.5px] font-semibold backdrop-blur-sm tabular-nums">
             <Play className="text-accent-text h-2.5 w-2.5 fill-current" />
@@ -123,7 +131,7 @@ function VideoCardPreview({
 
         <div className="pointer-events-none absolute top-2.5 right-2.5 z-20">
           <span className="border-hairline bg-canvas/90 text-muted border px-1.5 py-0.5 font-mono text-[10px] backdrop-blur-sm tabular-nums">
-            {video.scenes.length} {isZh ? "分镜" : "scenes"}
+            {video.scenes.length} {isZh ? "拍分镜" : "beats"}
           </span>
         </div>
       </div>
@@ -148,12 +156,15 @@ export function VideosListView() {
   const locale = useLocale();
   const isZh = locale === "zh";
 
+  const [kindRaw, setKind] = useQueryState("kind", parseAsString.withDefault("all"));
   const [catRaw, setCat] = useQueryState("category", parseAsString.withDefault("all"));
   const [aspectRaw, setAspect] = useQueryState("aspect", parseAsString.withDefault("all"));
   const [search, setSearch] = useQueryState("q", parseAsString.withDefault(""));
   const [modeRaw, setMode] = useQueryState("mode", parseAsString.withDefault("auto"));
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
+  const assetKind: VideoAssetKindFilter =
+    kindRaw === "film" || kindRaw === "primitive" ? kindRaw : "all";
   const categoryOptions = getActiveVideoCategories(VIDEO_ITEMS);
   const category: VideoCategoryFilter = categoryOptions.includes(catRaw as VideoCategoryFilter)
     ? (catRaw as VideoCategoryFilter)
@@ -162,8 +173,13 @@ export function VideosListView() {
   const modeSetting: VideoModeSetting =
     modeRaw === "dark" || modeRaw === "light" ? modeRaw : "auto";
 
+  const hasBothKinds =
+    VIDEO_ITEMS.some((v) => v.assetKind === "film") &&
+    VIDEO_ITEMS.some((v) => v.assetKind === "primitive");
+
   const q = search.trim().toLowerCase();
   const filtered = VIDEO_ITEMS.filter((item) => {
+    const kindOk = assetKind === "all" || item.assetKind === assetKind;
     const catOk = category === "all" || item.category === category;
     const aspectOk = aspectFilter === "all" || item.supportedAspects.includes(aspectFilter);
     const qOk =
@@ -172,6 +188,7 @@ export function VideosListView() {
         item.id,
         item.name,
         item.nameZh,
+        item.assetKind,
         item.category,
         item.skinId,
         item.skinLabel,
@@ -183,8 +200,123 @@ export function VideosListView() {
         .join(" ")
         .toLowerCase()
         .includes(q);
-    return catOk && aspectOk && qOk;
+    return kindOk && catOk && aspectOk && qOk;
   });
+
+  const films = filtered.filter((v) => v.assetKind === "film");
+  const primitives = filtered.filter((v) => v.assetKind === "primitive");
+
+  const renderStandardCard = (vid: VideoTemplateSpec, featuredWide = false) => {
+    const cardMode: ThemeMode = modeSetting === "auto" ? vid.defaultMode : modeSetting;
+    const skinHref = findCatalogBrandById(vid.skinId)
+      ? `/catalog/${vid.skinId}`
+      : `/styles/${vid.skinId}`;
+    const isHovered = hoveredId === vid.id;
+
+    return (
+      <article
+        key={vid.id}
+        onMouseEnter={() => setHoveredId(vid.id)}
+        onMouseLeave={() => setHoveredId((prev) => (prev === vid.id ? null : prev))}
+        className={
+          featuredWide
+            ? "border-hairline bg-surface/40 group grid grid-cols-1 gap-6 border p-5 lg:grid-cols-[1.28fr_1fr]"
+            : "group flex min-w-0 flex-col justify-between gap-3.5"
+        }
+      >
+        <Link
+          href={`/videos/${vid.id}`}
+          className="border-hairline bg-surface group-hover:border-accent-border relative block overflow-hidden border transition-colors duration-160"
+        >
+          <VideoCardPreview video={vid} mode={cardMode} isZh={isZh} hovered={isHovered} />
+        </Link>
+
+        <div className="flex min-w-0 flex-col justify-between gap-4 px-0.5">
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Link
+                href={`/videos/${vid.id}`}
+                className={
+                  featuredWide
+                    ? "text-ink group-hover:text-accent-text text-xl font-semibold tracking-tight transition-colors"
+                    : "text-ink group-hover:text-accent-text truncate text-[15px] font-semibold transition-colors"
+                }
+              >
+                {isZh ? vid.nameZh : vid.name}
+              </Link>
+              <Badge variant="accent">
+                {isZh
+                  ? VIDEO_CATEGORY_LABELS[vid.category].zh
+                  : VIDEO_CATEGORY_LABELS[vid.category].en}
+              </Badge>
+            </div>
+
+            <p
+              className={
+                featuredWide
+                  ? "text-muted mt-2.5 text-[13.5px] leading-[1.6]"
+                  : "text-muted mt-1.5 line-clamp-2 text-[12.5px] leading-[1.5]"
+              }
+            >
+              {isZh ? vid.descZh : vid.descEn}
+            </p>
+
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {vid.supportedAspects.map((ratio) => (
+                <Badge key={ratio} className="text-muted font-mono text-[10.5px]">
+                  {ratio}
+                </Badge>
+              ))}
+              <Badge className="text-muted font-mono text-[10.5px]">
+                MIT · HyperFrames · Remotion
+              </Badge>
+              {vid.supportsUserMedia ? (
+                <Badge className="text-accent-text font-mono text-[10.5px]">
+                  {isZh ? "支持上传真实产品图" : "Real Media Upload"}
+                </Badge>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="border-hairline flex items-center justify-between gap-2 border-t pt-3">
+            <div className="flex min-w-0 items-center gap-2 font-mono text-[11px]">
+              <Link
+                href={skinHref}
+                className="text-muted hover:text-accent-text truncate transition-colors"
+              >
+                {vid.skinLabel}
+              </Link>
+              <span className="text-subtle shrink-0">
+                ·{" "}
+                {isZh
+                  ? `全站 ${ALL_WORKBENCH_SKINS.length} 皮肤`
+                  : `${ALL_WORKBENCH_SKINS.length} skins`}
+              </span>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-1.5">
+              <a
+                href={`/api/videos/${vid.id}/download`}
+                download
+                title={t("downloadProjectZip")}
+                className="border-hairline bg-surface text-muted hover:border-accent-border hover:text-ink inline-flex h-7 items-center gap-1 border px-2 font-mono text-[11px] transition-colors"
+              >
+                <Download className="h-3 w-3" />
+                <span>.zip</span>
+              </a>
+              <Link
+                href={`/videos/${vid.id}`}
+                className="border-hairline bg-canvas text-ink hover:border-accent-border hover:text-accent-text inline-flex h-7 items-center gap-1 border px-2.5 text-[11.5px] font-medium transition-colors"
+              >
+                <span>{isZh ? "进入电影工坊" : "Open Studio"}</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  };
 
   return (
     <div className="band-full">
@@ -192,14 +324,26 @@ export function VideosListView() {
         <FilterToolbar
           left={
             <>
-              <SegmentedControl
-                options={categoryOptions.map((c) => ({
-                  value: c,
-                  label: isZh ? VIDEO_CATEGORY_LABELS[c].zh : VIDEO_CATEGORY_LABELS[c].en
-                }))}
-                value={category}
-                onChange={(v) => void setCat(v)}
-              />
+              {hasBothKinds ? (
+                <SegmentedControl
+                  options={(["all", "film", "primitive"] as VideoAssetKindFilter[]).map((k) => ({
+                    value: k,
+                    label: isZh ? VIDEO_ASSET_KIND_LABELS[k].zh : VIDEO_ASSET_KIND_LABELS[k].en
+                  }))}
+                  value={assetKind}
+                  onChange={(v) => void setKind(v)}
+                />
+              ) : null}
+              {categoryOptions.length > 2 ? (
+                <SegmentedControl
+                  options={categoryOptions.map((c) => ({
+                    value: c,
+                    label: isZh ? VIDEO_CATEGORY_LABELS[c].zh : VIDEO_CATEGORY_LABELS[c].en
+                  }))}
+                  value={category}
+                  onChange={(v) => void setCat(v)}
+                />
+              ) : null}
               <SegmentedControl
                 options={[
                   { value: "all" as VideoAspectFilter, label: t("aspectAll") },
@@ -242,106 +386,61 @@ export function VideosListView() {
             title={tCommon("emptyResult")}
             actionLabel={tCommon("resetFilter")}
             onReset={() => {
+              void setKind("all");
               void setCat("all");
               void setAspect("all");
               void setSearch("");
             }}
           />
         ) : (
-          <div className="grid grid-cols-1 gap-x-6 gap-y-8 px-6 py-7 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((vid) => {
-              const cardMode: ThemeMode =
-                modeSetting === "auto" ? vid.defaultMode : modeSetting;
-              const skinHref = findCatalogBrandById(vid.skinId)
-                ? `/catalog/${vid.skinId}`
-                : `/styles/${vid.skinId}`;
-              const isHovered = hoveredId === vid.id;
-
-              return (
-                <article
-                  key={vid.id}
-                  onMouseEnter={() => setHoveredId(vid.id)}
-                  onMouseLeave={() => setHoveredId((prev) => (prev === vid.id ? null : prev))}
-                  className="group flex min-w-0 flex-col justify-between gap-3.5"
+          <div className="grid gap-8 px-6 py-7">
+            {films.length > 0 ? (
+              <div className="grid gap-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Clapperboard className="text-accent-text h-4 w-4" />
+                    <h2 className="eyebrow-mono text-ink m-0">
+                      {isZh
+                        ? `电影级标杆分镜大片 (${films.length})`
+                        : `MASTERPIECE CINEMA FILMS (${films.length})`}
+                    </h2>
+                  </div>
+                  <span className="font-mono-ui text-subtle hidden text-[11px] sm:inline">
+                    {t("hoverPreviewHint")}
+                  </span>
+                </div>
+                <div
+                  className={
+                    films.length === 1
+                      ? "grid grid-cols-1 gap-6"
+                      : "grid grid-cols-1 gap-6 lg:grid-cols-2"
+                  }
                 >
-                  <div className="grid gap-3">
-                    <Link
-                      href={`/videos/${vid.id}`}
-                      className="border-hairline bg-surface group-hover:border-accent-border relative block overflow-hidden border transition-colors duration-160"
-                    >
-                      <VideoCardPreview
-                        video={vid}
-                        mode={cardMode}
-                        isZh={isZh}
-                        hovered={isHovered}
-                      />
-                    </Link>
+                  {films.map((vid) => renderStandardCard(vid, films.length === 1))}
+                </div>
+              </div>
+            ) : null}
 
-                    <div className="px-0.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <Link
-                          href={`/videos/${vid.id}`}
-                          className="text-ink group-hover:text-accent-text truncate text-[15px] font-semibold transition-colors"
-                        >
-                          {isZh ? vid.nameZh : vid.name}
-                        </Link>
-                        <Badge variant="accent">
-                          {isZh
-                            ? VIDEO_CATEGORY_LABELS[vid.category].zh
-                            : VIDEO_CATEGORY_LABELS[vid.category].en}
-                        </Badge>
-                      </div>
-
-                      <p className="text-muted mt-1.5 line-clamp-2 text-[12.5px] leading-[1.5]">
-                        {isZh ? vid.descZh : vid.descEn}
-                      </p>
-
-                      <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        {vid.supportedAspects.map((ratio) => (
-                          <Badge key={ratio} className="text-muted font-mono text-[10.5px]">
-                            {ratio}
-                          </Badge>
-                        ))}
-                        <Badge className="text-muted font-mono text-[10.5px]">MIT + Remotion</Badge>
-                      </div>
-                    </div>
+            {primitives.length > 0 ? (
+              <div className="grid gap-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="text-accent-text h-4 w-4" />
+                    <h2 className="eyebrow-mono text-ink m-0">
+                      {isZh
+                        ? `动作与运镜原语库 (${primitives.length})`
+                        : `MOTION & CAMERA PRIMITIVES (${primitives.length})`}
+                    </h2>
                   </div>
-
-                  <div className="border-hairline flex items-center justify-between gap-2 border-t px-0.5 pt-2.5">
-                    <div className="flex min-w-0 items-center gap-2 font-mono text-[11px]">
-                      <Link
-                        href={skinHref}
-                        className="text-muted hover:text-accent-text truncate transition-colors"
-                      >
-                        {vid.skinLabel}
-                      </Link>
-                      <span className="text-subtle shrink-0">
-                        · {isZh ? `全站 ${ALL_WORKBENCH_SKINS.length} 皮肤` : `${ALL_WORKBENCH_SKINS.length} skins`}
-                      </span>
-                    </div>
-
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      <a
-                        href={`/api/videos/${vid.id}/download`}
-                        download
-                        title={t("downloadProjectZip")}
-                        className="border-hairline bg-surface text-muted hover:border-accent-border hover:text-ink inline-flex h-7 items-center gap-1 border px-2 font-mono text-[11px] transition-colors"
-                      >
-                        <Download className="h-3 w-3" />
-                        <span>.zip</span>
-                      </a>
-                      <Link
-                        href={`/videos/${vid.id}`}
-                        className="border-hairline bg-canvas text-ink hover:border-accent-border hover:text-accent-text inline-flex h-7 items-center gap-1 border px-2.5 text-[11.5px] font-medium transition-colors"
-                      >
-                        <span>{isZh ? "审片与源码" : "Inspect"}</span>
-                        <ArrowUpRight className="h-3 w-3" />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+                  <span className="font-mono-ui text-subtle hidden text-[11px] sm:inline">
+                    {t("hoverPreviewHint")}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+                  {primitives.map((vid) => renderStandardCard(vid, false))}
+                </div>
+              </div>
+            ) : null}
           </div>
         )}
       </section>

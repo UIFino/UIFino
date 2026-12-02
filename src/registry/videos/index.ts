@@ -1,26 +1,16 @@
-import { anvilCliWorkflow } from "./anvil-cli-workflow/meta";
-import { atelierCommandSpotlight } from "./atelier-command-spotlight/meta";
-import { kestrelLaunchFilm } from "./kestrel-launch-film/meta";
-import { meridianV3Changelog } from "./meridian-v3-changelog/meta";
-import { monolithKineticManifesto } from "./monolith-kinetic-manifesto/meta";
-import { solsticeAnnualMetrics } from "./solstice-annual-metrics/meta";
+import { apertureCinemaLaunch } from "./aperture-cinema-launch/meta";
 import type { VideoTemplateSpec } from "./_taxonomy";
 
 export * from "./_taxonomy";
 export * from "./details";
 
 /**
- * Only self-contained, verified pure-code videos with real project source
- * and deterministic frame-driven compositions are published on the public shelf.
+ * Only self-contained, verified Cinema Studio v2.0 films and motion primitives
+ * with real project source and deterministic frame-driven compositions are published.
  * Maintained automatically by `.agents/skills/uifino-video-crafter/scripts/sync-videos-index.mjs`.
  */
 export const VIDEO_ITEMS: readonly VideoTemplateSpec[] = [
-  kestrelLaunchFilm,
-  meridianV3Changelog,
-  anvilCliWorkflow,
-  atelierCommandSpotlight,
-  monolithKineticManifesto,
-  solsticeAnnualMetrics
+  apertureCinemaLaunch
 ];
 
 export function findVideoById(id: string): VideoTemplateSpec | undefined {

@@ -65,22 +65,24 @@ src/registry/blocks/<分类>/<名字>/
 ```bash
 node scripts/blocks/new.mjs <分类> <名字>        # 脚手架
 # …写代码…
-node scripts/blocks/build-registry.mjs           # 登记（生成站点索引和 public/r/blocks/*.json）
 node scripts/blocks/lint.mjs <名字>               # 静态检查，0 个 ✗ 才能往下走
-node scripts/blocks/remote.mjs shoot <名字>       # 同步到 mac，截图（明暗 × 1280/390 × 每个示例）+ impeccable 检测
-node scripts/blocks/remote.mjs check <名字>       # 登记 + 静态检查 + 全量类型检查（mac 上排队执行）
-node scripts/blocks/remote.mjs ref <网址> <代号>  # 截参考站，存到 .tmp/refs/<代号>/
+# 下面几步由主会话统一跑（本机，同一时间只开一个开发服务器、一个截图进程）
+node scripts/blocks/build-registry.mjs           # 登记（生成站点索引和 public/r/blocks/*.json）
+node scripts/blocks/serve.mjs 3100               # 开发服务器
+node scripts/blocks/shoot.mjs <名字> --base http://127.0.0.1:3100   # 截图 + impeccable 检测
+node scripts/blocks/shoot-ref.mjs <网址> <代号>  # 截参考站，存到 .tmp/refs/<代号>/
+pnpm typecheck                                   # 全量类型检查
 ```
 
-- 截图在 `.tmp/blocks/<名字>/`：每个示例的明暗 × 1280/390，加 8 张压力图（换 3 套皮肤、圆角 0/16、密度两档、中文）和两张总览图 `sheet-states.png`、`sheet-stress.png`。`report.json` 里有运行报错、横向溢出和 impeccable 的发现。**每张图都要自己打开看**，对照第 3 节挑毛病。
+- 截图在 `.tmp/blocks/<名字>/`：每个示例的明暗 × 1280/390，加 8 张压力图（换 3 套皮肤、圆角 0/16、密度两档、中文）和两张总览图 `sheet-states.png`、`sheet-stress.png`。`report.json` 里有运行报错、横向溢出和 impeccable 的发现。**每张图都要自己打开看**，对照第 3 节挑毛病。impeccable 第一次用要先 `npm install --prefix .tmp/tools impeccable`。
 - 看图 → 修 → 再截，最多三轮。三轮还过不了，把剩下的问题写进回报。
-- **独立审查**：自查完由另一个子代理按 [REVIEW.md](REVIEW.md) 挑刺，报告写到 `.tmp/reviews/<名字>.md`。写的人按报告处理全部"必须改"和"应该改"，审查人复查一次；复查还没通过的交主会话裁决。
-- 本机只做读写文件和跑上面这几个轻脚本。不要在本机跑 dev、build、tsc、装依赖。
+- **独立审查**：由另一个子代理按 [REVIEW.md](REVIEW.md) 挑刺，报告写到 `.tmp/reviews/<名字>.md`。修复子代理按报告处理全部"必须改"和"应该改"，只改自己区块目录里的文件，问题出在共用件或皮肤上的写进回报交主会话。主会话统一登记、类型检查、重拍，再派新的审查子代理复审；复审还没通过的交主会话裁决。
+- 子代理只读写文件、跑 `lint.mjs`。开发服务器、截图、登记、类型检查都由主会话排队跑，免得几个子代理同时起浏览器把机器卡死。
 
 ## 6. 完成标准
 
 - `lint` 0 个错误，impeccable 0 个发现（有误报就在回报里说明）。
 - 明暗两套、桌面和 390 宽的截图自己看过，没有溢出、没有看不见的字、没有错位。
-- `remote.mjs check` 通过。
+- 登记、全量类型检查通过。
 - 独立审查结论为"通过"。
 - 不碰别人的区块、不改 `src/components/ui`、不提交 git。

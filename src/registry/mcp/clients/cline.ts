@@ -1,3 +1,4 @@
+import { MCP_ENDPOINT_URL } from "@/core/site";
 import type { McpClientConfig } from "./types";
 
 export const clineClient: McpClientConfig = {
@@ -9,7 +10,7 @@ export const clineClient: McpClientConfig = {
   snippet: `{
   "mcpServers": {
     "uifino": {
-      "url": "https://mcp.uifino.dev/mcp",
+      "url": "${MCP_ENDPOINT_URL}",
       "disabled": false
     }
   }

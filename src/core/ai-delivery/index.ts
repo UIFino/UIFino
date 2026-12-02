@@ -4,6 +4,7 @@ import {
   getComponentVirtualFiles
 } from "@/core/codegen";
 import { compileBrandDesignMd, compileBrandTokensCss } from "@/core/design-md";
+import { SITE_ORIGIN } from "@/core/site";
 import { compileStyleCssVariables, compileStyleDesignMd } from "@/core/styles";
 import {
   getTemplateDependencies,
@@ -208,7 +209,7 @@ export function buildShadcnRegistryIndex() {
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "uifino",
-    homepage: "https://uifino.dev",
+    homepage: SITE_ORIGIN,
     items: [...styles, ...components, ...templates, ...videos]
   };
 }
@@ -477,7 +478,7 @@ export function compileOneShotAiRecipe(params: {
   const dos = style.dosEn.map((r) => `- DO: ${r}`).join("\n");
   const donts = style.dontsEn.map((r) => `- DON'T: ${r}`).join("\n");
   const templateSection = matchedTemplate
-    ? `\n## Recommended Starter Architecture\n- **Template**: ${matchedTemplate.name} (${matchedTemplate.nameZh}) — \`${matchedTemplate.kind}\` · Routes: ${matchedTemplate.routes.join(" / ")}\n- **Install via shadcn Registry**: \`npx shadcn@latest add https://uifino.dev/r/tpl-${matchedTemplate.id}.json?skin=${encodeURIComponent(style.slug)}\`\n- **Direct ZIP Download**: \`/api/templates/${matchedTemplate.id}/download?skin=${encodeURIComponent(style.slug)}\`\n`
+    ? `\n## Recommended Starter Architecture\n- **Template**: ${matchedTemplate.name} (${matchedTemplate.nameZh}) — \`${matchedTemplate.kind}\` · Routes: ${matchedTemplate.routes.join(" / ")}\n- **Install via shadcn Registry**: \`npx shadcn@latest add ${SITE_ORIGIN}/r/tpl-${matchedTemplate.id}.json?skin=${encodeURIComponent(style.slug)}\`\n- **Direct ZIP Download**: \`/api/templates/${matchedTemplate.id}/download?skin=${encodeURIComponent(style.slug)}\`\n`
     : "";
 
   return `# UIFino One-Shot Build Prompt

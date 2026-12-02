@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/core/site";
 import type { McpQueryFilter, McpQueryResult, McpRegistrySnapshot } from "./types";
 
 const STYLE_TAG_MAP: Record<string, readonly string[]> = {
@@ -107,7 +108,7 @@ export function queryMcpSandbox(
       scene: tpl.scene,
       routes: tpl.routes,
       registry: `/r/tpl-${tpl.id}.json`,
-      shadcnCli: `npx shadcn@latest add https://uifino.dev/r/tpl-${tpl.id}.json`,
+      shadcnCli: `npx shadcn@latest add ${SITE_ORIGIN}/r/tpl-${tpl.id}.json`,
       downloadZip: `/api/templates/${tpl.id}/download`
     })),
     matched_design_md: brandsFinal.map((b) => ({

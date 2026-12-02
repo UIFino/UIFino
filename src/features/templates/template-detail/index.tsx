@@ -20,6 +20,7 @@ import { ViewportFrame } from "@/components/patterns/viewport-frame";
 import { DualSwatch } from "@/components/primitives/dual-swatch";
 import { SearchInput } from "@/components/primitives/input";
 import { SegmentedControl } from "@/components/primitives/segmented";
+import { SITE_ORIGIN } from "@/core/site";
 import type { ThemeMode } from "@/core/tokens";
 import { useClipboard } from "@/hooks/use-clipboard";
 import { Link } from "@/i18n/navigation";
@@ -54,7 +55,7 @@ export function TemplateDetailView({ templateId }: { readonly templateId: string
   const [vpParam, setVpParam] = useQueryState("vp", parseAsString);
   const [focusParam, setFocusParam] = useQueryState("focus", parseAsString);
 
-  const [origin, setOrigin] = useState("https://uifino.dev");
+  const [origin, setOrigin] = useState<string>(SITE_ORIGIN);
   useEffect(() => {
     if (typeof window !== "undefined" && window.location?.origin) {
       setOrigin(window.location.origin);

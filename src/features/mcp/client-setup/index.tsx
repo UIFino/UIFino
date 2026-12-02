@@ -8,12 +8,13 @@ import { FilterToolbar } from "@/components/patterns/filter-bar";
 import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
 import { SegmentedControl } from "@/components/primitives/segmented";
+import { MCP_ENDPOINT_URL } from "@/core/site";
 import { useClipboard } from "@/hooks/use-clipboard";
 import { MCP_CAPABILITIES, MCP_CLIENTS } from "@/registry/mcp";
 
 type EndpointTarget = "local" | "cloud";
 
-const CLOUD_ENDPOINT = "https://mcp.uifino.dev/mcp";
+const CLOUD_ENDPOINT = MCP_ENDPOINT_URL;
 
 export function McpClientSetup() {
   const locale = useLocale();

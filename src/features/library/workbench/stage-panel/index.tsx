@@ -18,6 +18,7 @@ import {
   getComponentPropsSpec,
   resolveFileCodeLang
 } from "@/core/codegen";
+import { SITE_ORIGIN } from "@/core/site";
 import type { ResolvedWorkbenchTokens } from "@/core/tokens";
 import { useClipboard } from "@/hooks/use-clipboard";
 import { cn } from "@/lib/cn";
@@ -61,7 +62,7 @@ export function WorkbenchStagePanel({
   const isZh = isZhProp ?? locale === "zh";
   const { copy } = useClipboard();
   const [pkg, setPkg] = useState<PkgManager>("pnpm");
-  const [origin, setOrigin] = useState("https://uifino.dev");
+  const [origin, setOrigin] = useState<string>(SITE_ORIGIN);
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.location?.origin) {

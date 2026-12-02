@@ -1,9 +1,33 @@
 {
   "palettes": {
-    "paper": { "bg": "#F6F5F2", "ink": "#121212", "muted": "#6B6966", "line": "#E2DFD8", "accent": "#D4412A" },
-    "ink": { "bg": "#0E0E10", "ink": "#F4F4F2", "muted": "#8A8A8E", "line": "#26262A", "accent": "#F2B544" },
-    "stone": { "bg": "#E8E6E1", "ink": "#1C1C1A", "muted": "#6E6C66", "line": "#D3D0C8", "accent": "#2F5BFF" },
-    "forest": { "bg": "#0F1712", "ink": "#ECF2EE", "muted": "#8FA096", "line": "#1F2B24", "accent": "#7FD99A" }
+    "paper": {
+      "bg": "#F6F5F2",
+      "ink": "#121212",
+      "muted": "#6B6966",
+      "line": "#E2DFD8",
+      "accent": "#D4412A"
+    },
+    "ink": {
+      "bg": "#0E0E10",
+      "ink": "#F4F4F2",
+      "muted": "#8A8A8E",
+      "line": "#26262A",
+      "accent": "#F2B544"
+    },
+    "stone": {
+      "bg": "#E8E6E1",
+      "ink": "#1C1C1A",
+      "muted": "#6E6C66",
+      "line": "#D3D0C8",
+      "accent": "#2F5BFF"
+    },
+    "forest": {
+      "bg": "#0F1712",
+      "ink": "#ECF2EE",
+      "muted": "#8FA096",
+      "line": "#1F2B24",
+      "accent": "#7FD99A"
+    }
   },
   "rows": [
     {
@@ -16,12 +40,25 @@
       "title": "遮罩重击大字",
       "oneLiner": "一句很短的话从遮罩里极快地破出，轻微过冲一次就稳住，然后完全静止。",
       "learn": "冲击感来自速度和一次干脆的过冲，而不是抖动和发光；过冲只给位置，不给透明度；落定后立刻静止。",
-      "catalog": ["headline-slam"],
-      "copy": { "zh": "现在就上线", "en": "Ship it today" },
+      "catalog": [
+        "headline-slam"
+      ],
+      "copy": {
+        "zh": "现在就上线",
+        "en": "Ship it today"
+      },
       "palette": "ink",
       "font": "noto-sans-sc + schibsted-grotesk",
-      "must": ["入场 0.25–0.35 秒，用 expo.out 或带一次轻微过冲的缓动（过冲不超过 4%）", "字号占画面宽度 60–80%", "落定后至少 1.5 秒完全不动"],
-      "mustNot": ["抖动三帧", "屏幕震动", "发光、描边、渐变字"]
+      "must": [
+        "入场 0.25–0.35 秒，用 expo.out 或带一次轻微过冲的缓动（过冲不超过 4%）",
+        "字号占画面宽度 60–80%",
+        "落定后至少 1.5 秒完全不动"
+      ],
+      "mustNot": [
+        "抖动三帧",
+        "屏幕震动",
+        "发光、描边、渐变字"
+      ]
     },
     {
       "id": "motion-text-focus-pull",
@@ -33,12 +70,25 @@
       "title": "对焦浮现",
       "oneLiner": "一句话从失焦的虚影里收束成清晰的字，像镜头对上了焦。",
       "learn": "对焦的手感：模糊、缩放、字距三样一起收束，时间错开一点；收束后停住；退场比入场快。",
-      "catalog": ["focus-blur-resolve"],
-      "copy": { "zh": "细节，决定质感", "en": "Details make it real" },
+      "catalog": [
+        "focus-blur-resolve"
+      ],
+      "copy": {
+        "zh": "细节，决定质感",
+        "en": "Details make it real"
+      },
       "palette": "paper",
       "font": "noto-serif-sc + instrument-sans",
-      "must": ["模糊从 24px 收到 0，同时缩放 1.06→1、字距 0.08em→0", "收束用 power3.out，约 0.9 秒", "清晰后至少停 1.5 秒"],
-      "mustNot": ["逐字闪烁", "彩色光晕", "淡入加上滑"]
+      "must": [
+        "模糊从 24px 收到 0，同时缩放 1.06→1、字距 0.08em→0",
+        "收束用 power3.out，约 0.9 秒",
+        "清晰后至少停 1.5 秒"
+      ],
+      "mustNot": [
+        "逐字闪烁",
+        "彩色光晕",
+        "淡入加上滑"
+      ]
     },
     {
       "id": "motion-text-word-swap",
@@ -50,12 +100,25 @@
       "title": "句中换词",
       "oneLiner": "一句话固定不动，其中一个词的位置像老虎机一样纵向滚动，依次换成三个词。",
       "learn": "只动一个词槽、其余文字绝对不动；词槽宽度随词变化时用短暂的宽度过渡，句子不能跳；每个词停留足够读完。",
-      "catalog": ["kinetic-type-swap"],
-      "copy": { "zh": "为 设计师 / 工程师 / 产品经理 而做", "en": "Built for designers / engineers / founders" },
+      "catalog": [
+        "kinetic-type-swap"
+      ],
+      "copy": {
+        "zh": "为 设计师 / 工程师 / 产品经理 而做",
+        "en": "Built for designers / engineers / founders"
+      },
       "palette": "stone",
       "font": "noto-sans-sc + ibm-plex-sans",
-      "must": ["换词用纵向滚动，每次 0.35–0.45 秒，用 power3.inOut", "每个词停留不少于 1 秒", "被换的词用强调色，全片只有它带颜色"],
-      "mustNot": ["整句一起动", "换词时闪白", "词槽边框或底色块"]
+      "must": [
+        "换词用纵向滚动，每次 0.35–0.45 秒，用 power3.inOut",
+        "每个词停留不少于 1 秒",
+        "被换的词用强调色，全片只有它带颜色"
+      ],
+      "mustNot": [
+        "整句一起动",
+        "换词时闪白",
+        "词槽边框或底色块"
+      ]
     },
     {
       "id": "motion-text-marker-highlight",
@@ -67,12 +130,25 @@
       "title": "记号笔划重点",
       "oneLiner": "标题先落定，然后一笔手绘感的记号笔从左到右划过关键词，像有人在纸上标重点。",
       "learn": "先让观众读完，再划重点；笔触要有速度变化（起笔慢、中间快、收笔慢）和一点不规则；只划一个词。",
-      "catalog": ["marker-highlight"],
-      "copy": { "zh": "上线前，先把细节做对", "en": "Get the details right before you ship" },
+      "catalog": [
+        "marker-highlight"
+      ],
+      "copy": {
+        "zh": "上线前，先把细节做对",
+        "en": "Get the details right before you ship"
+      },
       "palette": "paper",
       "font": "noto-sans-sc + hanken-grotesk",
-      "must": ["标题落定后再等 0.4 秒才开始划", "划线约 0.6 秒，用 SVG 路径描边动画", "记号笔颜色半透明，压在字的下层"],
-      "mustNot": ["整句都划", "多种颜色", "划完后再闪一下"]
+      "must": [
+        "标题落定后再等 0.4 秒才开始划",
+        "划线约 0.6 秒，用 SVG 路径描边动画",
+        "记号笔颜色半透明，压在字的下层"
+      ],
+      "mustNot": [
+        "整句都划",
+        "多种颜色",
+        "划完后再闪一下"
+      ]
     },
     {
       "id": "motion-camera-push-in-headline",
@@ -84,12 +160,25 @@
       "title": "缓推聚焦标题",
       "oneLiner": "一句居中的标题在一次缓慢、连续的镜头推进里获得分量，推进停下时标题刚好落在最舒服的大小。",
       "learn": "镜头推进只做一件事：慢、连续、不停顿；推进的幅度小（1.0→1.12 左右）但全程匀减速；背景层比文字层推得更少，制造一点纵深。",
-      "catalog": ["push-in"],
-      "copy": { "zh": "一个想法，值得被看清", "en": "An idea worth seeing clearly" },
+      "catalog": [
+        "push-in"
+      ],
+      "copy": {
+        "zh": "一个想法，值得被看清",
+        "en": "An idea worth seeing clearly"
+      },
       "palette": "forest",
       "font": "noto-serif-sc + instrument-sans",
-      "must": ["推进全程 3 秒以上，用 power2.inOut 或 sine.inOut", "前景与背景推进比例不同（例如 1.12 与 1.05）", "画面里只有标题和一层很淡的背景纹理"],
-      "mustNot": ["推进中途停顿或回弹", "背景粒子", "暗角加光晕组合"]
+      "must": [
+        "推进全程 3 秒以上，用 power2.inOut 或 sine.inOut",
+        "前景与背景推进比例不同（例如 1.12 与 1.05）",
+        "画面里只有标题和一层很淡的背景纹理"
+      ],
+      "mustNot": [
+        "推进中途停顿或回弹",
+        "背景粒子",
+        "暗角加光晕组合"
+      ]
     },
     {
       "id": "motion-camera-pull-back-reveal",
@@ -101,12 +190,25 @@
       "title": "拉远揭示",
       "oneLiner": "镜头先贴着一个细节（一个大数字）停住，然后一次减速拉远，露出它所在的整句话。",
       "learn": "先给悬念再给答案：特写停留够久让人好奇，拉远用一次长减速，拉远结束时整句刚好完整入画并停住。",
-      "catalog": ["pull-back-reveal"],
-      "copy": { "zh": "首屏只要 0.8 秒", "en": "First paint in 0.8s" },
+      "catalog": [
+        "pull-back-reveal"
+      ],
+      "copy": {
+        "zh": "首屏只要 0.8 秒",
+        "en": "First paint in 0.8s"
+      },
       "palette": "ink",
       "font": "noto-sans-sc + ibm-plex-sans",
-      "must": ["特写停留至少 1 秒", "拉远一次完成，约 1.2 秒，用 expo.out", "数字是演示数据，在 project/claims.json 写明「演示数据，替换成你的真实数据」"],
-      "mustNot": ["拉远时旋转", "数字跳动计数", "多余的装饰线"]
+      "must": [
+        "特写停留至少 1 秒",
+        "拉远一次完成，约 1.2 秒，用 expo.out",
+        "数字是演示数据，在 project/claims.json 写明「演示数据，替换成你的真实数据」"
+      ],
+      "mustNot": [
+        "拉远时旋转",
+        "数字跳动计数",
+        "多余的装饰线"
+      ]
     },
     {
       "id": "motion-transition-match-cut-shape",
@@ -118,12 +220,26 @@
       "title": "形状匹配剪辑",
       "oneLiner": "画面 A 里的一个圆点加速移动，在速度最快的一帧硬切到画面 B，B 里同样位置、同样大小的圆减速落定，观众感觉是同一个东西穿过了两个场景。",
       "learn": "匹配剪辑靠三样对齐：位置、大小、速度方向；切点放在速度峰值；两个场景的配色可以完全不同。",
-      "catalog": ["match-cut", "cut-the-curve"],
-      "copy": { "zh": "A 画面无字；B 画面一句：一样的点，不同的世界", "en": "Scene B: Same dot, new world" },
+      "catalog": [
+        "match-cut",
+        "cut-the-curve"
+      ],
+      "copy": {
+        "zh": "A 画面无字；B 画面一句：一样的点，不同的世界",
+        "en": "Scene B: Same dot, new world"
+      },
       "palette": "stone",
       "font": "noto-sans-sc + schibsted-grotesk",
-      "must": ["切点前后圆的位置、直径完全一致", "出场 power4.in、入场 expo.out，速度在切点衔接", "快速段开运动模糊"],
-      "mustNot": ["淡入淡出过渡", "切点处闪白", "超过两个场景"]
+      "must": [
+        "切点前后圆的位置、直径完全一致",
+        "出场 power4.in、入场 expo.out，速度在切点衔接",
+        "快速段开运动模糊"
+      ],
+      "mustNot": [
+        "淡入淡出过渡",
+        "切点处闪白",
+        "超过两个场景"
+      ]
     },
     {
       "id": "motion-transition-zoom-through",
@@ -135,12 +251,25 @@
       "title": "穿卡转场",
       "oneLiner": "镜头冲进画面中央的一张卡片，卡片充满整个画面后，卡片里的内容就成了下一个场景。",
       "learn": "穿越转场的关键是「卡片里的东西就是下一幕」：放大到卡片内容铺满画面的那一帧，和下一幕第一帧像素一致，不能有切换感。",
-      "catalog": ["zoom-through-transition"],
-      "copy": { "zh": "卡片上：下一步；下一幕：从这里开始", "en": "Card: Next; next scene: Start here" },
+      "catalog": [
+        "zoom-through-transition"
+      ],
+      "copy": {
+        "zh": "卡片上：下一步；下一幕：从这里开始",
+        "en": "Card: Next; next scene: Start here"
+      },
       "palette": "paper",
       "font": "noto-sans-sc + hanken-grotesk",
-      "must": ["卡片圆角 16px，放大后圆角随比例自然消失（不能留着圆角铺满屏）", "冲入约 0.7 秒，power3.in 接 expo.out", "全程任何一帧都没有空底"],
-      "mustNot": ["卡片阴影过重", "穿越时旋转", "白闪"]
+      "must": [
+        "卡片圆角 16px，放大后圆角随比例自然消失（不能留着圆角铺满屏）",
+        "冲入约 0.7 秒，power3.in 接 expo.out",
+        "全程任何一帧都没有空底"
+      ],
+      "mustNot": [
+        "卡片阴影过重",
+        "穿越时旋转",
+        "白闪"
+      ]
     },
     {
       "id": "motion-data-count-up",
@@ -152,12 +281,25 @@
       "title": "数字计数落定",
       "oneLiner": "一个大数字从 0 快速计数到目标值，接近终点时明显减速，落定后单位和说明才出现。",
       "learn": "计数要用缓动，不能匀速；最后 10% 走得最慢；数字用等宽数字避免宽度抖动；说明文字等数字停住再出现。",
-      "catalog": ["count-up"],
-      "copy": { "zh": "12,480 次部署 · 本周", "en": "12,480 deploys this week" },
+      "catalog": [
+        "count-up"
+      ],
+      "copy": {
+        "zh": "12,480 次部署 · 本周",
+        "en": "12,480 deploys this week"
+      },
       "palette": "forest",
       "font": "noto-sans-sc + ibm-plex-sans",
-      "must": ["计数 1.4 秒左右，用 expo.out", "数字用 font-variant-numeric: tabular-nums", "演示数据写进 project/claims.json"],
-      "mustNot": ["数字滚动时整体位置跳动", "进度环、仪表盘这类装饰", "多个数字同时计数"]
+      "must": [
+        "计数 1.4 秒左右，用 expo.out",
+        "数字用 font-variant-numeric: tabular-nums",
+        "演示数据写进 project/claims.json"
+      ],
+      "mustNot": [
+        "数字滚动时整体位置跳动",
+        "进度环、仪表盘这类装饰",
+        "多个数字同时计数"
+      ]
     },
     {
       "id": "motion-data-chart-story",
@@ -169,12 +311,25 @@
       "title": "按阅读顺序长出的柱状图",
       "oneLiner": "一张 6 根柱子的柱状图从左到右依次长出，最后一根用强调色并标出数值，讲清「最近一周增长最快」这一件事。",
       "learn": "图表动画是为了讲一个结论：按阅读顺序出现、普通柱子用中性色、只有结论那根上色并标值；坐标轴和网格尽量少。",
-      "catalog": ["chart-story"],
-      "copy": { "zh": "最近一周，增长最快", "en": "Fastest growth: last week" },
+      "catalog": [
+        "chart-story"
+      ],
+      "copy": {
+        "zh": "最近一周，增长最快",
+        "en": "Fastest growth: last week"
+      },
       "palette": "stone",
       "font": "noto-sans-sc + ibm-plex-sans",
-      "must": ["柱子依次长出，间隔 80–120 毫秒，用 power3.out", "只有最后一根用强调色并标值", "演示数据写进 project/claims.json"],
-      "mustNot": ["3D 柱子", "渐变填充", "图例和多余刻度"]
+      "must": [
+        "柱子依次长出，间隔 80–120 毫秒，用 power3.out",
+        "只有最后一根用强调色并标值",
+        "演示数据写进 project/claims.json"
+      ],
+      "mustNot": [
+        "3D 柱子",
+        "渐变填充",
+        "图例和多余刻度"
+      ]
     },
     {
       "id": "motion-outro-cta-lockup",
@@ -186,12 +341,25 @@
       "title": "结尾行动卡",
       "oneLiner": "结尾卡依次落定：品牌名、一句行动语、一个按钮和网址，然后整张卡完全静止两秒以上。",
       "learn": "结尾只留一个行动；元素按「品牌 → 行动语 → 按钮」的顺序出现，间隔紧凑；落定后完全静止，给观众记住的时间。",
-      "catalog": ["cta-lockup"],
-      "copy": { "zh": "UIFino · 给 AI 照抄的设计参考 · 开始使用 · uifino.com", "en": "UIFino · Design references your AI can copy · Get started · uifino.com" },
+      "catalog": [
+        "cta-lockup"
+      ],
+      "copy": {
+        "zh": "UIFino · 给 AI 照抄的设计参考 · 开始使用 · uifino.com",
+        "en": "UIFino · Design references your AI can copy · Get started · uifino.com"
+      },
       "palette": "ink",
       "font": "noto-sans-sc + schibsted-grotesk",
-      "must": ["按钮是全片唯一的胶囊形", "所有元素 1.5 秒内到位，之后静止至少 2 秒", "容器加 data-endcard"],
-      "mustNot": ["Logo 贴角落", "按钮呼吸或脉冲", "多个行动按钮"]
+      "must": [
+        "按钮是全片唯一的胶囊形",
+        "所有元素 1.5 秒内到位，之后静止至少 2 秒",
+        "容器加 data-endcard"
+      ],
+      "mustNot": [
+        "Logo 贴角落",
+        "按钮呼吸或脉冲",
+        "多个行动按钮"
+      ]
     },
     {
       "id": "motion-caption-word-highlight",
@@ -203,12 +371,459 @@
       "title": "逐词高亮字幕",
       "oneLiner": "画面下方一行字幕，跟着旁白节奏逐词变亮，当前词带一个克制的底色块，适合 B 站、抖音的口播片。",
       "learn": "字幕的可读性优先：位置避开平台按钮和弹幕区，字号够大，当前词高亮的切换跟着语速，句与句之间整体换行而不是滚动。",
-      "catalog": ["caption-highlight", "caption-pill-karaoke"],
-      "copy": { "zh": "我们把好看的宣传片 / 拆成了能照抄的剧本", "en": "We turned great launch videos / into scripts you can copy" },
+      "catalog": [
+        "caption-highlight",
+        "caption-pill-karaoke"
+      ],
+      "copy": {
+        "zh": "我们把好看的宣传片 / 拆成了能照抄的剧本",
+        "en": "We turned great launch videos / into scripts you can copy"
+      },
       "palette": "forest",
       "font": "noto-sans-sc + hanken-grotesk",
-      "must": ["字幕在画面下方 80% 标题安全框内，字号 1080p 下不小于 44px", "每个词的高亮时长按字数分配，中文每秒不超过 9 个字", "两句之间整句切换"],
-      "mustNot": ["每个字蹦跳", "彩虹色", "字幕加粗描边加阴影三件套"]
+      "must": [
+        "字幕在画面下方 80% 标题安全框内，字号 1080p 下不小于 44px",
+        "每个词的高亮时长按字数分配，中文每秒不超过 9 个字",
+        "两句之间整句切换"
+      ],
+      "mustNot": [
+        "每个字蹦跳",
+        "彩虹色",
+        "字幕加粗描边加阴影三件套"
+      ]
+    },
+    {
+      "id": "motion-text-typewriter-letter",
+      "layer": "motion",
+      "wave": 2,
+      "category": "text",
+      "needsProductUI": false,
+      "duration": 5.5,
+      "title": "写信式逐字打出",
+      "oneLiner": "一句开场白像写信一样逐字打出，标点处停顿，光标只在停顿时闪烁，打完后光标收起、整句静止。来自 Raycast for Windows 开场。",
+      "learn": "打字节奏要像人：每字 55–90 毫秒、固定种子的伪随机，逗号后停 0.35 秒、句末停 0.6 秒；光标打字时常亮、停下才闪；打完收起光标。",
+      "catalog": [
+        "typewriter",
+        "typed-prompt"
+      ],
+      "copy": {
+        "zh": "你好，这是我们准备了一年的东西。",
+        "en": "Hi. This is what we spent a year on."
+      },
+      "palette": "paper",
+      "font": "noto-serif-sc + instrument-sans",
+      "must": [
+        "每字间隔 55–90 毫秒，用固定种子的伪随机，每次渲染一致",
+        "逗号后停 0.35 秒，句末停 0.6 秒",
+        "光标打字时常亮，停顿超过 0.3 秒才开始闪，闪烁周期 1 秒，打完 0.8 秒后收起"
+      ],
+      "mustNot": [
+        "整句或逐字淡入（必须一个字一个字出现）",
+        "键盘、打字机或音效图标",
+        "彩色或发光的光标"
+      ]
+    },
+    {
+      "id": "motion-text-complete-the-line",
+      "layer": "motion",
+      "wave": 2,
+      "category": "text",
+      "needsProductUI": false,
+      "duration": 4,
+      "title": "先留半句再补全",
+      "oneLiner": "半句话先落定并停住，观众开始猜后半句时，后半句被推入补全，前半句纹丝不动。来自 Arc 和 Linear 的「先留半句」。",
+      "learn": "留白制造期待：前半句停 0.9–1.2 秒；后半句换一种进场方式（遮罩推入）并用强调色；补全后整句不再整体移动。",
+      "catalog": [
+        "per-word-rise",
+        "line-swap"
+      ],
+      "copy": {
+        "zh": "好看的视频， | 照着抄就行。",
+        "en": "Good-looking video? | Copy a good one."
+      },
+      "palette": "ink",
+      "font": "noto-sans-sc + schibsted-grotesk",
+      "must": [
+        "前半句落定后停 0.9–1.2 秒再出后半句",
+        "后半句用遮罩从左往右推入，0.5 秒，power3.out",
+        "只有后半句用强调色，前半句全程不动"
+      ],
+      "mustNot": [
+        "前半句为了让位整体平移",
+        "后半句逐字打出（和打字条目区分）",
+        "省略号、下划线或空框占位"
+      ]
+    },
+    {
+      "id": "motion-text-question-stack",
+      "layer": "motion",
+      "wave": 2,
+      "category": "text",
+      "needsProductUI": false,
+      "duration": 5,
+      "title": "三问连抛",
+      "oneLiner": "三个短问题一句接一句出现，前一句变淡让位但留在画面上，节奏一句比一句快，第三句后停住。来自 Arc 的开场三问。",
+      "learn": "三拍递进：间隔 1.1 秒、0.8 秒，越来越快；旧句子变淡到 35% 留在原处，不移出画面；只有最新一句是全亮的。",
+      "catalog": [
+        "line-by-line-slide",
+        "staggered-fade-up"
+      ],
+      "copy": {
+        "zh": "要做发布片？ / 不会分镜？ / 没时间从零做？",
+        "en": "Need a launch film? / No storyboard? / No time to start from zero?"
+      },
+      "palette": "stone",
+      "font": "noto-sans-sc + ibm-plex-sans",
+      "must": [
+        "三句左对齐、行距一致，新句从下方 24px 升入，0.45 秒，power3.out",
+        "旧句变淡到 35% 不透明度，不移出画面",
+        "第二、第三句与前一句的间隔分别是 1.1 秒和 0.8 秒"
+      ],
+      "mustNot": [
+        "问号放大或变色",
+        "三句同时出现",
+        "每句配图标或编号"
+      ]
+    },
+    {
+      "id": "motion-text-status-flip",
+      "layer": "motion",
+      "wave": 2,
+      "category": "text",
+      "needsProductUI": false,
+      "duration": 4,
+      "title": "状态词翻转",
+      "oneLiner": "任务名固定在上方，下方的状态词从「生成中」翻成「已完成」；等待时只有省略点在走，完成那一刻才换成强调色。来自豆包和 Notion 用状态词交代进度。",
+      "learn": "用状态变化讲进度：等待阶段只动省略点（每 0.3 秒加一个），完成时状态词纵向翻转 0.35 秒并换强调色；任务名全程不动。",
+      "catalog": [
+        "text-state-swap",
+        "icon-swap"
+      ],
+      "copy": {
+        "zh": "三十秒发布片 / 生成中… → 已完成",
+        "en": "Launch film, thirty seconds / Rendering… → Done"
+      },
+      "palette": "forest",
+      "font": "noto-sans-sc + hanken-grotesk",
+      "must": [
+        "等待阶段 1.5–2 秒，省略点每 0.3 秒加一个，循环",
+        "翻转用纵向遮罩滚动 0.35 秒，power2.inOut",
+        "只有「已完成」用强调色，全片没有勾选图标"
+      ],
+      "mustNot": [
+        "进度条或百分比",
+        "转圈的加载图标",
+        "完成时闪光或撒花"
+      ]
+    },
+    {
+      "id": "motion-text-weight-wave",
+      "layer": "motion",
+      "wave": 2,
+      "category": "text",
+      "needsProductUI": false,
+      "duration": 4,
+      "title": "字重波",
+      "oneLiner": "一句标题从细体开始，一道加粗的波从左往右扫过每个字，波过去后字停在常规粗细，最后只留强调词最粗。",
+      "learn": "可变字体的字重轴也能做动效：波宽约 3 个字，扫过全句 1.2 秒；字只变粗细，不变大小和位置；最后只留一个词最粗。",
+      "catalog": [
+        "variable-axis-type",
+        "caption-weight-shift"
+      ],
+      "copy": {
+        "zh": "每个细节，都有分量",
+        "en": "Every detail carries weight"
+      },
+      "palette": "paper",
+      "font": "noto-sans-sc + hanken-grotesk",
+      "must": [
+        "只动 font-variation-settings 的 wght，字号、字距、位置全程不变",
+        "波从 200 涨到 800 再回到 400，扫过全句 1.2 秒",
+        "最后「分量」停在 800，其余字停在 400"
+      ],
+      "mustNot": [
+        "字放大缩小",
+        "颜色随波变化",
+        "整句一起变粗"
+      ]
+    },
+    {
+      "id": "motion-list-scroll-settle",
+      "layer": "motion",
+      "wave": 2,
+      "category": "list",
+      "needsProductUI": false,
+      "duration": 4,
+      "title": "快滚停在目标行",
+      "oneLiner": "一列词快速向上滚动，长尾减速后正好停在画面中线的目标词上，停稳后目标词变亮、其余压暗。来自 Linear 的目录快滚。",
+      "learn": "速度曲线是关键：前 0.4 秒加速到最快，之后 1.2 秒长尾减速，不能回弹；停稳后再高亮目标词，不要边滚边高亮。",
+      "catalog": [
+        "ticker-takeover",
+        "scroll-feed"
+      ],
+      "copy": {
+        "zh": "教程 / 品牌片 / 功能更新 / 口播 / 广告 / 发布片（停在发布片）",
+        "en": "Tutorial / Brand film / Feature update / Talking head / Ad / Launch film (lands on Launch film)"
+      },
+      "palette": "ink",
+      "font": "noto-sans-sc + ibm-plex-sans",
+      "must": [
+        "词表至少 12 行（可循环），行高 120px",
+        "快速段开运动模糊，减速段 expo.out 1.2 秒，停稳 0.2 秒后目标词变亮",
+        "目标词停在画面垂直中线，误差 0px"
+      ],
+      "mustNot": [
+        "停住后回弹",
+        "目标词加框或底色块",
+        "滚动中所有词一样亮"
+      ]
+    },
+    {
+      "id": "motion-list-spec-lines",
+      "layer": "motion",
+      "wave": 2,
+      "category": "list",
+      "needsProductUI": false,
+      "duration": 5,
+      "title": "卖点逐行落定",
+      "oneLiner": "三行卖点从左侧依次滑入并落定，每行只有一个短语，最后一行用强调色收住。来自大疆把参数和结果各写一行。",
+      "learn": "列表不靠圆点和图标也能清楚：行首对齐、行距统一、间隔 0.35 秒依次进场；最后一行是结论，用颜色区分，不靠更大的字。",
+      "catalog": [
+        "line-by-line-slide",
+        "staggered-fade-up"
+      ],
+      "copy": {
+        "zh": "1080p 成片 / 逐拍节拍表 / 一键复制提示词",
+        "en": "Rendered in 1080p / Beat-by-beat sheet / One-click prompt"
+      },
+      "palette": "stone",
+      "font": "noto-sans-sc + schibsted-grotesk",
+      "must": [
+        "三行左对齐，行距 1.6 倍，每行从左 40px 滑入，0.5 秒，power3.out",
+        "相邻两行间隔 0.35 秒",
+        "只有最后一行用强调色"
+      ],
+      "mustNot": [
+        "行首圆点、对勾或数字编号",
+        "每行配图标",
+        "行入场后再整体缩放"
+      ]
+    },
+    {
+      "id": "motion-camera-truck-push",
+      "layer": "motion",
+      "wave": 2,
+      "category": "camera",
+      "needsProductUI": false,
+      "duration": 4.5,
+      "title": "横移推近",
+      "oneLiner": "一句比画面还宽的长句，镜头一边从左往右横移一边轻轻推近，停在句尾的关键词上。来自豆包「边横移边推近」。",
+      "learn": "两个镜头动作合成一个：横移和推近用同一条缓动、同时开始同时结束；推近幅度小（1.0 到 1.15）；背景层横移距离是文字层的 60%，做出纵深。",
+      "catalog": [
+        "pan-stations",
+        "push-in"
+      ],
+      "copy": {
+        "zh": "从一个想法，到一支能发出去的片子",
+        "en": "From one idea to a film you can ship"
+      },
+      "palette": "forest",
+      "font": "noto-serif-sc + instrument-sans",
+      "must": [
+        "横移和推近共用一条 power2.inOut，3.2 秒内完成",
+        "推近 1.0 到 1.15，最后「片子」停在画面正中",
+        "背景是极淡的同色细线（线宽 2px），横移距离是文字层的 60%"
+      ],
+      "mustNot": [
+        "先横移再推近分成两段",
+        "背景粒子或光斑",
+        "停住后再晃动"
+      ]
+    },
+    {
+      "id": "motion-transition-dip-to-black",
+      "layer": "motion",
+      "wave": 2,
+      "category": "transition",
+      "needsProductUI": false,
+      "duration": 3.5,
+      "title": "黑场断句",
+      "oneLiner": "上一段最后一句落定后，画面切成纯黑停 0.4 秒，再硬切到浅色的下一段，用一个短黑场把两段话断开。来自小米和豆包的黑场分段。",
+      "learn": "黑场是标点：长度 0.3–0.5 秒，进黑和出黑都是硬切或 0.1 秒内完成；黑场前后明暗反差越大，断开感越强。",
+      "catalog": [
+        "fade-through"
+      ],
+      "copy": {
+        "zh": "先把它做出来。 / 再让所有人看见。",
+        "en": "First, make it. / Then let everyone see it."
+      },
+      "palette": "ink",
+      "font": "noto-sans-sc + ibm-plex-sans",
+      "must": [
+        "第一句在 ink 底上落定后停 0.8 秒再进黑",
+        "黑场 0.4 秒，纯 #000000，没有任何元素",
+        "出黑后是 paper 底（#F6F5F2，字 #121212），第二句已经在位，不再做入场动画"
+      ],
+      "mustNot": [
+        "淡入淡出超过 0.2 秒",
+        "黑场里放标志或文字",
+        "两段用同一个底色"
+      ]
+    },
+    {
+      "id": "motion-transition-hard-wipe",
+      "layer": "motion",
+      "wave": 2,
+      "category": "transition",
+      "needsProductUI": false,
+      "duration": 3,
+      "title": "硬边擦除",
+      "oneLiner": "一条强调色竖边从右往左扫过画面，边走过的地方露出下一幕，先快后慢，到左边缘正好消失。来自豆包从右往左扫到下一场景。",
+      "learn": "擦除要干脆：硬边、宽 12px、强调色；扫过全屏 0.6 秒，power3.inOut；两幕各自静止，只有边在动。",
+      "catalog": [
+        "directional-wipe",
+        "before-after-wipe"
+      ],
+      "copy": {
+        "zh": "手动拼每一帧 → 照着好参考做",
+        "en": "Stitch every frame by hand → Build from a good reference"
+      },
+      "palette": "stone",
+      "font": "noto-sans-sc + hanken-grotesk",
+      "must": [
+        "边宽 12px、强调色，硬边无羽化",
+        "扫过全屏 0.6 秒，power3.inOut",
+        "两幕的文字位置相同，只换文案和底色"
+      ],
+      "mustNot": [
+        "边带发光或模糊拖影",
+        "两幕在擦除时各自移动",
+        "斜向或弧形擦除"
+      ]
+    },
+    {
+      "id": "motion-transition-waveform-to-text",
+      "layer": "motion",
+      "wave": 2,
+      "category": "transition",
+      "needsProductUI": false,
+      "duration": 4.5,
+      "title": "声波变文字",
+      "oneLiner": "一条声波线在画面中间起伏，随后收拢成三条横线，三行文字从横线的位置逐行显出，像录音变成了会议纪要。来自 Notion 用波形把会议接到转录。",
+      "learn": "用形状的连续性串起两种内容：波形收成文字行的位置和宽度，过渡 0.8 秒；文字出现时波形正好消失，中间没有空帧。",
+      "catalog": [
+        "morph-swap",
+        "svg-line-draw-loader"
+      ],
+      "copy": {
+        "zh": "确认发布日期 / 补齐落地页文案 / 周三前出片",
+        "en": "Confirm the launch date / Finish the landing copy / Ship the film by Wednesday"
+      },
+      "palette": "forest",
+      "font": "noto-sans-sc + ibm-plex-sans",
+      "must": [
+        "波形是单线 SVG，线宽 4px，振幅随时间平滑变化（固定种子）",
+        "收拢 0.8 秒，power2.inOut，收成三条横线后三行文字逐行显出，间隔 0.15 秒",
+        "任何一帧都不能是空画面"
+      ],
+      "mustNot": [
+        "彩色渐变的均衡器柱子",
+        "麦克风或录音图标",
+        "文字逐字打出（整行显出）"
+      ]
+    },
+    {
+      "id": "motion-data-before-after",
+      "layer": "motion",
+      "wave": 2,
+      "category": "data",
+      "needsProductUI": false,
+      "duration": 4,
+      "title": "划掉旧数字",
+      "oneLiner": "旧数字先出现，一道线把它划掉，新数字在它右边落定并用强调色，前后对比一眼看懂。",
+      "learn": "对比只做一次：旧值划线后变灰但不消失；划线 0.35 秒从左到右；新值比划线晚 0.15 秒出现，落定后整句静止。",
+      "catalog": [
+        "strikethrough-replace",
+        "hw-underline"
+      ],
+      "copy": {
+        "zh": "出一支片子：12 分钟 → 40 秒",
+        "en": "One film: 12 minutes → 40 seconds"
+      },
+      "palette": "paper",
+      "font": "noto-sans-sc + schibsted-grotesk",
+      "must": [
+        "划线 0.35 秒，线宽 6px，颜色和旧数字相同，划完旧数字变灰到 50%",
+        "新数字晚 0.15 秒出现，强调色，落定后静止 2 秒以上",
+        "两个数字写进 project/claims.json，注明是演示数据"
+      ],
+      "mustNot": [
+        "手绘感的乱线",
+        "箭头图标",
+        "新数字计数滚动（和计数条目区分）"
+      ]
+    },
+    {
+      "id": "motion-outro-split-endcards",
+      "layer": "motion",
+      "wave": 2,
+      "category": "outro",
+      "needsProductUI": false,
+      "duration": 5,
+      "title": "分屏收尾三连卡",
+      "oneLiner": "收尾拆成三张卡依次硬切：一句主张、一个网址、一个字标，每张卡只放一样东西，位置相同，各停够读完。来自 Notion、Arc 和小米的分屏收尾。",
+      "learn": "一屏只给一件事：主张、网址、品牌各占一屏，硬切不加转场；每张停 1.2–1.8 秒，字标那张最长。",
+      "catalog": [
+        "titlecard-lockup",
+        "logo-brand-close"
+      ],
+      "copy": {
+        "zh": "照着好参考，做出好视频 / uifino.com / UIFino",
+        "en": "Copy good references, make good videos / uifino.com / UIFino"
+      },
+      "palette": "ink",
+      "font": "noto-sans-sc + schibsted-grotesk",
+      "must": [
+        "三张卡硬切，切点间隔 1.3 秒和 1.5 秒，字标那张停到结尾、不少于 1.8 秒",
+        "三张卡的内容都在画面正中",
+        "结尾卡容器加 data-endcard"
+      ],
+      "mustNot": [
+        "卡与卡之间淡入淡出",
+        "同一张卡放两样东西",
+        "字标加光晕或闪光"
+      ]
+    },
+    {
+      "id": "motion-outro-shrink-to-slogan",
+      "layer": "motion",
+      "wave": 2,
+      "category": "outro",
+      "needsProductUI": false,
+      "duration": 4.5,
+      "title": "字标收小让位",
+      "oneLiner": "一个大字标占住画面，停一拍后收小并上移，空出来的位置升起一句口号，两者最后组成上下结构的结尾。来自豆包「头像收小，口号落定」。",
+      "learn": "收尾的层级转换：字标从 360px 收到 120px 同时上移；口号在收小进行到一半时升起；最后上下间距 48px，整体居中后静止。",
+      "catalog": [
+        "logo-brand-close",
+        "titlecard-lockup"
+      ],
+      "copy": {
+        "zh": "UIFino / 给 AI 照抄的设计参考",
+        "en": "UIFino / Design references your AI can copy"
+      },
+      "palette": "stone",
+      "font": "noto-sans-sc + hanken-grotesk",
+      "must": [
+        "字标先停 0.8 秒，再用 0.8 秒从 360px 收到 120px 并上移，power3.inOut",
+        "口号在收小进行到一半时从下方 24px 升起",
+        "最终组合在画面正中，静止至少 2 秒，容器加 data-endcard"
+      ],
+      "mustNot": [
+        "字标旋转或弹跳",
+        "口号逐字出现",
+        "字标收到角落变成角标"
+      ]
     }
   ]
 }

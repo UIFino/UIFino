@@ -3,8 +3,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { PageBanner } from "@/components/patterns/page-banner";
 import { PageJsonLd } from "@/components/seo/json-ld";
+import { BlockGallery } from "@/features/blocks";
 import { LibraryCategoryView } from "@/features/library/category";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { blocksInCategory } from "@/registry/blocks";
 import { COMPONENT_CATEGORIES, findComponentCategoryById } from "@/registry/components";
 import { getSeoPage } from "@/registry/seo";
 
@@ -44,6 +46,11 @@ export default async function ComponentsCategoryPage({ params }: CategoryPagePro
         title={isZh ? category.nameZh : category.name}
         description={isZh ? category.descZh : category.descEn}
       />
+      <div className="band-full">
+        <section className="shell-wrap py-6">
+          <BlockGallery blocks={blocksInCategory(category.id).map((entry) => entry.meta)} />
+        </section>
+      </div>
       <LibraryCategoryView category={category} />
     </div>
   );

@@ -3,6 +3,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import "@/styles/globals.css";
 import { routing } from "@/i18n/routing";
 import { fontVariablesClass } from "@/lib/fonts";
 import { buildRootMetadata } from "@/lib/seo/metadata";

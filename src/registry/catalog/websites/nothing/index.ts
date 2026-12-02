@@ -20,38 +20,42 @@ export const nothingSpec: CatalogBrandSpec = {
     "Grid"
   ],
   shortTagsZh: [
-    "点阵像素 Ndot 品牌标识",
-    "冷灰工业货架网格",
-    "NType82 锐利衬线标题",
-    "透明硬件高对比摄影"
+    "点阵像素",
+    "工业冷灰",
+    "锐利衬线",
+    "透明硬件"
   ],
   shortTagsEn: [
-    "Dot-Matrix Ndot Wordmark",
-    "Industrial Gray Grid",
-    "NType82 Editorial Serif",
-    "Transparent Hardware"
+    "Dot Matrix",
+    "Industrial Gray",
+    "NType82 Serif",
+    "Transparent Tech"
   ],
   goodForZh: [
-    "消费电子、智能穿戴与工业透明美学硬件官网",
-    "追求复古像素点阵与当代精致衬线碰撞的科技品牌",
-    "以硬朗对称产品棚拍网格驱动转化的 DTC 商城"
+    "消费电子",
+    "智能硬件",
+    "工业电商",
+    "硬件官网"
   ],
   goodForEn: [
-    "Consumer electronics, audio wearables, and transparent-hardware DTC stores",
-    "Tech brands contrasting dot-matrix nostalgia with refined editorial serifs",
-    "Product-forward retail grids built on neutral industrial gray shelves"
+    "Consumer Hardware",
+    "Audio DTC",
+    "Industrial Tech",
+    "Device Launches"
   ],
   notForZh: [
-    "圆润可爱插画风格的儿童或轻量生活社交产品",
-    "极度低对比度的温柔莫兰迪渐变网页"
+    "暖彩卡通",
+    "温柔渐变",
+    "传统金融"
   ],
   notForEn: [
-    "Playful rounded cartoon consumer apps",
-    "Low-contrast pastel gradient lifestyle sites"
+    "Cartoon Apps",
+    "Soft Pastels",
+    "Legacy Banking"
   ],
-  summaryZh: "Nothing 官网以 48.7% 冷调浅工业灰画布 (#F4F4F4) 承托高对比透明硬件微距摄影与纯黑 (#000000) 过渡段落，独树一帜地将点阵像素字体 `Ndot-Bold`（眉标与徽标）与冷峻新闻衬线体 `NType82-Regular`（48px 大标）混排，辅以 4px 锐利微圆角白钮与工业警示黄 (#FFC700) 点睛。",
-  summaryEn: "Nothing pairs a 48.7% cool industrial gray canvas (#F4F4F4) with dramatic macro transparent-hardware photography and pure #000000 contrast bands, distinctively contrasting dot-matrix `Ndot-Bold` labels against crisp `NType82-Regular` editorial serif headlines (48px), sharp 4px buttons, and industrial yellow (#FFC700) accents.",
-  openFontAlt: "Newsreader / Space Mono",
+  summaryZh: "Nothing 官网以 48.7% 冷调浅工业灰画布 (#F4F4F4) 承托高对比透明硬件微距摄影与纯黑 (#000000) 过渡段落，独树一帜地将点阵像素字体 Ndot-Bold（眉标与徽标）与冷峻新闻衬线体 NType82-Regular（48px 大标）混排，辅以 4px 锐利微圆角白钮与工业警示黄 (#FFC700) 点睛。",
+  summaryEn: "Nothing pairs a 48.7% cool industrial gray canvas (#F4F4F4) with dramatic macro transparent-hardware photography and pure #000000 contrast bands, distinctively contrasting dot-matrix Ndot-Bold labels against crisp NType82-Regular editorial serif headlines (48px), sharp 4px buttons, and industrial yellow (#FFC700) accents.",
+  openFontAlt: "Newsreader + Space Mono + Inter",
   fonts: {
     display: "Newsreader",
     body: "Space Mono",
@@ -102,12 +106,14 @@ export const nothingSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "Never replace the dot-matrix + editorial serif tension with plain Inter/Roboto across all levels.",
     "Do not wrap industrial product cutouts in blurry drop shadows or colored gradient cards—place them cleanly on flat #EAEAEA/#F4F4F4 tiles.",
-    "Avoid rounded pill CTAs; keep rectangular machined white/black buttons with crisp uppercase monospace labels."
+    "Avoid rounded pill CTAs; keep rectangular machined white/black buttons with crisp uppercase monospace labels.",
+    "Never dilute the stark #000000 vs #F4F4F4 contrast with warm beige tones or translucent glassmorphism."
   ],
   antiAiRulesZh: [
     "禁止用千篇一律的无衬线体抹平点阵像素字与优雅衬线大标之间的张力。",
     "不要给硬件棚拍图加彩色渐变底或大弥散阴影，直接落于平坦冷灰网格块中。",
-    "避免大圆角胶囊按钮，坚持矩形直角/4px 微圆角黑白硬朗按键与大写等宽标注。"
+    "避免大圆角胶囊按钮，坚持矩形直角/4px 微圆角黑白硬朗按键与大写等宽标注。",
+    "严禁掺入暖米渐变或半透明毛玻璃装饰，必须保留冷峻工业灰 #F4F4F4 与纯黑的极端明暗反差。"
   ],
   scraped: nothingScrapedData
 };

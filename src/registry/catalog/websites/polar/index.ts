@@ -20,22 +20,22 @@ export const polarSpec: CatalogBrandSpec = {
     "developer"
   ],
   shortTagsZh: [
-    "桌面网站",
-    "金融支付",
     "极简纯黑",
-    "用量计费"
+    "用量计费",
+    "哑光黑卡",
+    "开源变现"
   ],
   shortTagsEn: [
-    "Website",
-    "Fintech",
     "Monochrome Dark",
-    "Usage Billing"
+    "Usage Billing",
+    "Matte Dark Card",
+    "SaaS Billing"
   ],
   goodForZh: [
     "开源变现",
-    "AI 按量计费",
+    "按量计费",
     "订阅收银台",
-    "极简开发者金融"
+    "极简金融"
   ],
   goodForEn: [
     "AI Usage Billing",
@@ -117,12 +117,14 @@ export const polarSpec: CatalogBrandSpec = {
   antiAiRulesEn: [
     "NEVER inject neon cyan, electric purple, or rainbow gradient borders into Polar's museum-grade monochrome dark UI.",
     "NEVER use heavy 700–800 bold headings—Polar's quiet confidence comes from crisp 400 weight white-over-gray pairing.",
-    "NEVER add cluttered icon badges next to every feature list item."
+    "NEVER add cluttered icon badges next to every feature list item.",
+    "NEVER swap Polar's crisp white capsule button for frosted pill chrome or colored gradient shadows."
   ],
   antiAiRulesZh: [
     "严禁在 Polar 的极致黑白暗色画廊中混入荧光紫、霓虹青或炫彩描边。",
     "严禁使用 700–800 粗体大字，Polar 的高级感来自 400 常规字重的纯白与中灰并置。",
-    "严禁在右侧功能特性列表前堆砌花哨彩色小图标。"
+    "严禁在右侧功能特性列表前堆砌花哨彩色小图标。",
+    "严禁把纯白高对比胶囊按钮改成半透明磨砂按钮或带彩色外发光的渐变动效按钮。"
   ],
   scraped: polarScrapedData
 };

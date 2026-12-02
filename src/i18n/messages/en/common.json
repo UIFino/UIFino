@@ -1,6 +1,6 @@
 {
   "announceTag": "MCP READY",
-  "announceText": "Query DESIGN.md protocols, components, templates & tools directly from Claude Code and Cursor.",
+  "announceText": "Query DESIGN.md protocols, components, templates & tools directly from Claude Code, Grok Build and VS Code.",
   "announceAction": "Connect MCP →",
   "navCatalog": "Catalog",
   "navStyles": "Styles",
@@ -19,5 +19,16 @@
   "resetFilter": "Clear filters",
   "footerTagline": "DESIGN.md protocols & progressive UI engineering for humans and AI coding agents.",
   "notFoundTitle": "Protocol or page not found",
-  "notFoundAction": "Back to Home"
+  "notFoundAction": "Back to Home",
+  "aiActions": {
+    "copyMarkdown": "Copy as Markdown",
+    "copied": "Copied",
+    "copyFailed": "Copy failed. Try again.",
+    "more": "More AI actions",
+    "viewMarkdown": "View as Markdown",
+    "openIn": "Open in {name}",
+    "copyPrompt": "Copy prompt for AI",
+    "promptCopied": "Prompt copied",
+    "connect": "Connect UIFino to your AI tool"
+  }
 }

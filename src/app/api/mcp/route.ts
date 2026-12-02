@@ -1,809 +1,171 @@
-import { NextResponse } from "next/server";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import {
-  compileComponentAiPrompt,
-  generateComponentSource,
-  getComponentDependencies,
-  getComponentPropsSpec,
-  getComponentVirtualFiles,
-  toPascalCase
-} from "@/core/codegen";
-import { compileBrandDesignMd, compileBrandTokensCss } from "@/core/design-md";
-import { SITE_ORIGIN } from "@/core/site";
-import { computeBackgroundStudio } from "@/core/studios/background";
-import {
-  computeWcagContrast,
-  generateColorShadeScale,
-  serializeColorScaleCode
-} from "@/core/studios/colors";
-import { MOTION_STUDIO_PRESETS, serializeMotionCode } from "@/core/studios/motion";
-import { computeShadowStudio } from "@/core/studios/shadow";
-import {
-  computeTypeScale,
-  EASING_PRESETS,
-  serializeTypographyCode
-} from "@/core/studios/typography";
-import { compileStyleCssVariables, compileStyleDesignMd } from "@/core/styles";
-import { getTemplateFiles, resolveTemplateSkin } from "@/core/template-delivery";
-import { type RadiusStop, resolveWorkbenchTokens } from "@/core/tokens";
-import { CATALOG_ITEMS, findCatalogBrandById } from "@/registry/catalog";
-import {
-  COMPONENT_CATEGORIES,
-  findComponentAsset,
-  getAllComponentsFlat
-} from "@/registry/components";
-import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
-import { findUiStyleBySlug, STYLE_ITEMS } from "@/registry/styles";
-import { findTemplateById, getTemplateDetailBundle, TEMPLATE_ITEMS } from "@/registry/templates";
-import {
-  isVideoLayer,
-  isVideoPlatform,
-  isVideoPurpose,
-  matchesVideoFilter,
-  VIDEO_CARD_ITEMS
-} from "@/registry/videos";
-import { findVideoById, VIDEO_ITEMS } from "@/registry/videos/library";
+  type AiToolContext,
+  buildUsageEvent,
+  createMemoryRateLimiter,
+  handleMcpRequest,
+  type LoadedImage,
+  MCP_CORS_HEADERS,
+  MCP_RATE_LIMIT,
+  MCP_SERVER,
+  type McpHttpResponse,
+  type RateLimiter
+} from "@/core/mcp";
+import { getAiAssetCatalog } from "@/registry/ai";
 
-const CORS_HEADERS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id"
-} as const;
+/**
+ * Streamable HTTP endpoint of the MCP server. All protocol logic lives in
+ * `@/core/mcp`; this file only adapts the platform: bindings, rate limiting,
+ * image loading and the usage log.
+ */
 
-const MCP_TOOLS = [
-  {
-    name: "search_catalog",
-    description:
-      "Search Website & Mobile App DESIGN.md specs across 16 industry domains, or fetch a specific brand DESIGN.md and CSS variables.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        id: {
-          type: "string",
-          description: "Optional exact brand id (e.g. linear, vercel, stripe)"
-        },
-        kind: { type: "string", enum: ["all", "website", "app"], default: "all" },
-        category: { type: "string", description: "Industry domain filter" },
-        query: { type: "string", description: "Keyword search across tags and summary" },
-        includeSpec: { type: "boolean", default: false }
-      }
-    }
-  },
-  {
-    name: "match_ui_style",
-    description:
-      "Match UI style genres across 8 style families by group, tone, scenario, or slug and compile its DESIGN.md protocol and CSS variables.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        slug: {
-          type: "string",
-          description: "Optional exact style slug (e.g. hairline-grid, neo-brutalism)"
-        },
-        group: {
-          type: "string",
-          enum: [
-            "all",
-            "minimal",
-            "expressive",
-            "editorial",
-            "cyber",
-            "organic",
-            "playful",
-            "luxury",
-            "system"
-          ],
-          default: "all"
-        },
-        tone: { type: "string", enum: ["all", "dark", "light"], default: "all" },
-        scenario: {
-          type: "string",
-          enum: ["all", "landing", "dashboard", "ai-workspace", "docs", "commerce", "community"],
-          default: "all"
-        },
-        radius: { type: "number", enum: [0, 4, 8, 12, 16] }
-      }
-    }
-  },
-  {
-    name: "get_component_code",
-    description:
-      "Search published real components (by query, assetType, or category when id is omitted) or fetch exact React + Tailwind component source, clean Demo.tsx, dual-mode tokens.css, dependencies, and 6-in-1 AI build prompt tuned to skin/radius/density.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        id: {
-          type: "string",
-          description:
-            "Optional exact component id (e.g. pricing-3tier-divided). Omit to list or search published components."
-        },
-        query: {
-          type: "string",
-          description: "Optional keyword search across component id, name, tags, and description"
-        },
-        assetType: {
-          type: "string",
-          enum: ["all", "section", "block", "motion"],
-          default: "all"
-        },
-        category: {
-          type: "string",
-          description: "Optional category slug filter (e.g. hero, pricing, auth, stats)"
-        },
-        skin: { type: "string", default: "linear" },
-        radius: { type: "number", enum: [0, 4, 8, 12, 16], default: 8 },
-        density: { type: "string", enum: ["compact", "default", "spacious"], default: "default" },
-        mode: { type: "string", enum: ["dark", "light"], default: "dark" }
-      }
-    }
-  },
-  {
-    name: "scaffold_template",
-    description:
-      "Retrieve multi-page Next.js starter kits or single-page templates with routes, included component blocks, directory tree, skin-adapted CSS tokens, and full multi-file source.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        id: { type: "string", description: "Optional template id (e.g. kestrel-agent-marketing)" },
-        skin: {
-          type: "string",
-          description: "Optional compatible catalog brand or UI style skin id to apply to tokens.css & DESIGN.md"
-        },
-        kind: { type: "string", enum: ["all", "starter", "page"], default: "all" },
-        scene: {
-          type: "string",
-          description: "Scene filter (saas, ai-studio, admin, docs, landing, pricing, auth)"
-        }
-      }
-    }
-  },
-  {
-    name: "search_videos",
-    description:
-      "Search the UIFino video reference library (films, shots, motions written in HyperFrames). Returns id, layer, title, summary, duration, rendered video URL, and what each entry is good and not good for. Fetch the full entry with get_video.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        query: { type: "string", description: "Optional keyword search across id, title, summary and tags" },
-        layer: { type: "string", enum: ["all", "film", "shot", "motion"], default: "all" },
-        purpose: {
-          type: "string",
-          enum: ["all", "launch", "feature", "changelog", "tutorial", "brand", "social-ad"],
-          default: "all"
-        },
-        platform: {
-          type: "string",
-          enum: [
-            "all",
-            "bilibili",
-            "douyin",
-            "xiaohongshu",
-            "wechat-channels",
-            "youtube",
-            "x",
-            "linkedin",
-            "producthunt",
-            "website"
-          ],
-          default: "all"
-        }
-      }
-    }
-  },
-  {
-    name: "get_video",
-    description:
-      "Fetch one video reference by id: all metadata (beats, params, uses), SPEC.md, PROMPT.md (copy-it and learn-the-technique prompts), the URL of every source file and the project zip. Copy its beats and parameters instead of inventing a video from scratch.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        id: { type: "string", description: "Entry id from search_videos (e.g. motion-whip-pan)" }
-      },
-      required: ["id"]
-    }
-  },
-  {
-    name: "compute_surface_tokens",
-    description:
-      "Compute CSS variables or Tailwind snippets for background patterns, elevation shadows, 11-stop color scales with WCAG contrast, or modular type scales.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        studio: {
-          type: "string",
-          enum: ["colors", "typography", "background", "shadow", "motion"],
-          default: "colors"
-        },
-        seedHex: { type: "string", default: "#5E6AD2" },
-        fgHex: { type: "string", default: "#F3F5F8" },
-        bgHex: { type: "string", default: "#0A0B0E" },
-        basePx: { type: "number", default: 16 },
-        ratio: { type: "number", default: 1.2 },
-        format: { type: "string", enum: ["css", "tailwind"], default: "css" }
-      }
-    }
-  }
-] as const;
+export const dynamic = "force-dynamic";
 
-type ToolArgs = Record<string, unknown>;
-
-function asString(v: unknown, fallback = ""): string {
-  return typeof v === "string" ? v : fallback;
+interface AssetFetcher {
+  fetch(input: string): Promise<Response>;
 }
 
-function asNumber(v: unknown, fallback: number): number {
-  return typeof v === "number" && Number.isFinite(v) ? v : fallback;
+interface McpBindings {
+  readonly MCP_RATE_LIMITER?: RateLimiter;
+  readonly ASSETS?: AssetFetcher;
 }
 
-function clampRadius(v: unknown): RadiusStop | undefined {
-  const n = asNumber(v, -1);
-  if (n === 0 || n === 4 || n === 8 || n === 12 || n === 16) return n;
-  return undefined;
-}
+const RATE_LIMIT_ERROR_CODE = -32000;
+const ASSET_ORIGIN = "https://assets.local";
 
-function executeTool(name: string, args: ToolArgs): unknown {
-  switch (name) {
-    case "search_catalog": {
-      const id = asString(args.id).trim();
-      if (id) {
-        const brand = findCatalogBrandById(id);
-        if (!brand) {
-          return {
-            error: `Unknown catalog id "${id}". Available: ${CATALOG_ITEMS.map((b) => b.id).join(", ")}`
-          };
-        }
-        return {
-          brand: {
-            id: brand.id,
-            name: brand.name,
-            kind: brand.kind,
-            category: brand.category,
-            siteUrl: brand.siteUrl ?? `https://${brand.slug}`,
-            defaultRadius: brand.defaultRadius,
-            fonts: brand.fonts,
-            openFontAlt: brand.openFontAlt
-          },
-          tokensCss: compileBrandTokensCss(brand),
-          designMd: compileBrandDesignMd(brand)
-        };
-      }
+const fallbackLimiter = createMemoryRateLimiter({
+  limit: MCP_RATE_LIMIT.limit,
+  periodMs: MCP_RATE_LIMIT.periodSeconds * 1000
+});
 
-      const kind = asString(args.kind, "all");
-      const category = asString(args.category, "all").toLowerCase();
-      const q = asString(args.query).trim().toLowerCase();
-      const includeSpec = args.includeSpec === true;
-
-      const matched = CATALOG_ITEMS.filter((b) => {
-        const kindOk = kind === "all" || b.kind === kind;
-        const catOk =
-          category === "all" || !category || b.category.toLowerCase().includes(category);
-        const qOk =
-          !q ||
-          [b.id, b.name, b.category, ...b.tags, b.summaryEn, b.summaryZh]
-            .join(" ")
-            .toLowerCase()
-            .includes(q);
-        return kindOk && catOk && qOk;
-      });
-
-      return {
-        total: matched.length,
-        items: matched.map((b) => ({
-          id: b.id,
-          name: b.name,
-          kind: b.kind,
-          category: b.category,
-          defaultRadius: b.defaultRadius,
-          accent: b.dark.accent,
-          cli: `npx uifino@latest add design/${b.id}`,
-          summary: b.summaryEn,
-          ...(includeSpec ? { designMd: compileBrandDesignMd(b) } : {})
-        }))
-      };
-    }
-
-    case "match_ui_style": {
-      const slug = asString(args.slug).trim();
-      const radiusOverride = clampRadius(args.radius);
-      if (slug) {
-        const style = findUiStyleBySlug(slug);
-        if (!style) {
-          return {
-            error: `Unknown style slug "${slug}". Available: ${STYLE_ITEMS.map((s) => s.slug).join(", ")}`
-          };
-        }
-        return {
-          style: {
-            slug: style.slug,
-            name: style.name,
-            nameZh: style.nameZh,
-            group: style.group,
-            primaryTone: style.primaryTone,
-            defaultRadius: radiusOverride ?? style.defaultRadius,
-            scenarios: style.scenarios,
-            dosEn: style.dosEn,
-            dontsEn: style.dontsEn
-          },
-          cssVariables: compileStyleCssVariables(style, radiusOverride),
-          designMd: compileStyleDesignMd(style)
-        };
-      }
-
-      const group = asString(args.group, "all");
-      const tone = asString(args.tone, "all");
-      const scenario = asString(args.scenario, "all");
-      const matched = STYLE_ITEMS.filter((s) => {
-        const groupOk = group === "all" || s.group === group;
-        const toneOk = tone === "all" || s.primaryTone === tone;
-        const scenOk =
-          scenario === "all" || s.scenarios.includes(scenario as (typeof s.scenarios)[number]);
-        return groupOk && toneOk && scenOk;
-      });
-
-      const primary = matched[0] ?? STYLE_ITEMS[0]!;
-      return {
-        total: matched.length,
-        items: matched.map((s) => ({
-          slug: s.slug,
-          name: s.name,
-          nameZh: s.nameZh,
-          primaryTone: s.primaryTone,
-          defaultRadius: s.defaultRadius,
-          scenarios: s.scenarios,
-          cli: `npx uifino@latest add style/${s.slug}`
-        })),
-        primaryCssVariables: compileStyleCssVariables(primary, radiusOverride)
-      };
-    }
-
-    case "get_component_code": {
-      const allFlat = getAllComponentsFlat();
-      const requestedId = asString(args.id).trim();
-      const requestedCat = asString(args.category).trim();
-      const requestedAssetType = asString(args.assetType).trim().toLowerCase();
-      const q = asString(args.query).trim().toLowerCase();
-      const hasAssetTypeFilter =
-        requestedAssetType.length > 0 && requestedAssetType !== "all";
-
-      if (!requestedId || q.length > 0) {
-        const catLower = requestedCat.toLowerCase();
-        const matched = allFlat.filter((item) => {
-          const typeOk = !hasAssetTypeFilter || item.assetType === requestedAssetType;
-          const catOk =
-            !catLower || catLower === "all" || item.categoryId.toLowerCase() === catLower;
-          const qOk =
-            !q ||
-            [
-              item.id,
-              item.name,
-              item.nameZh ?? "",
-              item.categoryId,
-              item.categoryName,
-              item.categoryNameZh,
-              item.subcat,
-              ...item.tags,
-              item.descEn,
-              item.descZh
-            ]
-              .join(" ")
-              .toLowerCase()
-              .includes(q);
-          return typeOk && catOk && qOk;
-        });
-
-        return {
-          total: matched.length,
-          items: matched.map((c) => ({
-            id: c.id,
-            name: c.name,
-            nameZh: c.nameZh ?? c.name,
-            category: c.categoryId,
-            assetType: c.assetType,
-            descEn: c.descEn,
-            descZh: c.descZh,
-            tags: [...c.tags],
-            dependencies: [...getComponentDependencies(c)],
-            shadcnRegistryPath: `/r/components/${c.categoryId}/${c.id}.json`
-          }))
-        };
-      }
-
-      let resolved = requestedCat ? findComponentAsset(requestedCat, requestedId) : undefined;
-      if (!resolved && !requestedCat) {
-        const byId = allFlat.find((a) => a.id === requestedId);
-        if (byId) {
-          resolved = findComponentAsset(byId.categoryId, byId.id);
-        }
-      }
-      if (!resolved) {
-        return {
-          error: `Unknown component id "${requestedId}"${requestedCat ? ` in category "${requestedCat}"` : ""}.`,
-          availableIds: allFlat.map((c) => c.id),
-          availableCategories: COMPONENT_CATEGORIES.map((c) => c.id)
-        };
-      }
-
-      const radius = clampRadius(args.radius) ?? 8;
-      const densityRaw = asString(args.density, "default");
-      const density =
-        densityRaw === "compact" || densityRaw === "spacious" ? densityRaw : "default";
-      const mode = asString(args.mode, "dark") === "light" ? "light" : "dark";
-      const skinId = asString(args.skin, "linear");
-      const tokens = resolveWorkbenchTokens({
-        radius,
-        density,
-        mode,
-        skinId,
-        brands: ALL_WORKBENCH_SKINS
-      });
-      const files = getComponentVirtualFiles(resolved.item);
-      const pascalName = toPascalCase(resolved.item.id);
-      const mainFile =
-        files.find((f) => (f.endsWith(".tsx") || f.endsWith(".ts")) && !f.endsWith("Demo.tsx")) ??
-        `${pascalName}.tsx`;
-      const demoFile = files.find((f) => f.endsWith("Demo.tsx")) ?? `${pascalName}Demo.tsx`;
-      const componentCode = generateComponentSource(
-        resolved.item,
-        resolved.category,
-        tokens,
-        mainFile
-      );
-      const demoCode = generateComponentSource(resolved.item, resolved.category, tokens, demoFile);
-      const cssTokens = generateComponentSource(
-        resolved.item,
-        resolved.category,
-        tokens,
-        "tokens.css"
-      );
-      const dependencies = getComponentDependencies(resolved.item);
-      const aiPrompt = compileComponentAiPrompt({
-        item: resolved.item,
-        category: resolved.category,
-        tokens,
-        pascalName,
-        componentCode,
-        demoCode,
-        cssTokens,
-        dependencies
-      });
-
-      return {
-        component: {
-          id: resolved.item.id,
-          name: resolved.item.name,
-          nameZh: resolved.item.nameZh ?? resolved.item.name,
-          category: resolved.category.id,
-          assetType: resolved.category.assetType,
-          dependencies,
-          props: getComponentPropsSpec(resolved.item),
-          shadcnRegistryPath: `/r/components/${resolved.category.id}/${resolved.item.id}.json`
-        },
-        skin: tokens.skinName,
-        radius: tokens.radius,
-        density: tokens.density,
-        mode: tokens.mode,
-        componentCode,
-        demoCode,
-        tokensCss: cssTokens,
-        aiPrompt
-      };
-    }
-
-    case "scaffold_template": {
-      const id = asString(args.id).trim();
-      const requestedSkin = asString(args.skin).trim() || undefined;
-      if (id) {
-        const tpl = findTemplateById(id);
-        if (!tpl) {
-          return {
-            error: `Unknown template "${id}". Available: ${TEMPLATE_ITEMS.map((t) => t.id).join(", ")}`
-          };
-        }
-        const resolvedSkin = resolveTemplateSkin(tpl, ALL_WORKBENCH_SKINS, requestedSkin);
-        const detail = getTemplateDetailBundle(tpl, resolvedSkin.id);
-        const files = getTemplateFiles(tpl, resolvedSkin);
-        const skinQuery = resolvedSkin.isDefault ? "" : `?skin=${encodeURIComponent(resolvedSkin.id)}`;
-        const { filesSource: _fs, SandboxComponent: _sb, ThumbnailComponent: _th, ...templateMeta } = tpl;
-        void _fs;
-        void _sb;
-        void _th;
-        return {
-          template: templateMeta,
-          activeSkin: {
-            id: resolvedSkin.id,
-            name: resolvedSkin.name,
-            isDefault: resolvedSkin.isDefault
-          },
-          compatibleSkinIds: detail.compatibleSkins.map((s) => s.id),
-          routePages: detail.routePages,
-          includedBlocks: detail.includedBlocks,
-          directoryTree: detail.directoryTree,
-          cssVariables: detail.cssVariables,
-          aiPrompt: detail.aiPrompt,
-          files,
-          registryUrl: `/r/tpl-${tpl.id}.json${skinQuery}`,
-          shadcnCli: `npx shadcn@latest add ${SITE_ORIGIN}/r/tpl-${tpl.id}.json${skinQuery}`,
-          downloadZipPath: `/api/templates/${tpl.id}/download${skinQuery}`
-        };
-      }
-
-      const kind = asString(args.kind, "all");
-      const scene = asString(args.scene, "all");
-      const matched = TEMPLATE_ITEMS.filter((t) => {
-        const kindOk = kind === "all" || t.kind === kind;
-        const sceneOk = scene === "all" || !scene || t.scene === scene;
-        return kindOk && sceneOk;
-      });
-
-      return {
-        total: matched.length,
-        items: matched.map((t) => ({
-          id: t.id,
-          name: t.name,
-          nameZh: t.nameZh,
-          kind: t.kind,
-          scene: t.scene,
-          routes: t.routes,
-          skinId: t.skinId,
-          compatibleSkinIds: t.compatibleSkinIds ?? [t.skinId],
-          registryUrl: `/r/tpl-${t.id}.json`,
-          shadcnCli: `npx shadcn@latest add ${SITE_ORIGIN}/r/tpl-${t.id}.json`,
-          downloadZipPath: `/api/templates/${t.id}/download`
-        }))
-      };
-    }
-
-    case "search_videos": {
-      const layer = asString(args.layer, "all").trim();
-      const purpose = asString(args.purpose, "all").trim();
-      const platform = asString(args.platform, "all").trim();
-      const matched = VIDEO_CARD_ITEMS.filter((card) =>
-        matchesVideoFilter(card, {
-          layer: isVideoLayer(layer) ? layer : null,
-          purpose: isVideoPurpose(purpose) ? purpose : null,
-          platform: isVideoPlatform(platform) ? platform : null,
-          query: asString(args.query)
-        })
-      );
-      return {
-        total: matched.length,
-        items: matched.flatMap((card) => {
-          const v = findVideoById(card.id);
-          if (!v) return [];
-          return [
-            {
-              id: v.id,
-              layer: v.layer,
-              title: v.title,
-              summary: v.summary,
-              durationSeconds: v.canvas.duration,
-              videoUrl: `${SITE_ORIGIN}${v.media.video}`,
-              fit: v.fit,
-              notFit: v.notFit
-            }
-          ];
-        })
-      };
-    }
-
-    case "get_video": {
-      const id = asString(args.id).trim();
-      const video = findVideoById(id);
-      if (!video) {
-        return {
-          error: `Unknown video "${id}". Available: ${VIDEO_ITEMS.map((v) => v.id).join(", ")}`
-        };
-      }
-      const { spec, prompt, media, files, ...meta } = video;
-      return {
-        video: meta,
-        spec,
-        prompt,
-        videoUrl: `${SITE_ORIGIN}${media.video}`,
-        posterUrl: `${SITE_ORIGIN}${media.poster}`,
-        sourceFiles: files.map((f) => ({
-          path: f.path,
-          size: f.size,
-          url: `${SITE_ORIGIN}${media.source}/${f.path}`
-        })),
-        zipUrl: `${SITE_ORIGIN}${media.zip}`
-      };
-    }
-
-    case "compute_surface_tokens": {
-      const studio = asString(args.studio, "colors");
-      const format = asString(args.format, "css") === "tailwind" ? "tailwind" : "css";
-
-      if (studio === "typography") {
-        const basePx = asNumber(args.basePx, 16);
-        const ratio = asNumber(args.ratio, 1.2);
-        const steps = computeTypeScale(basePx, ratio);
-        const easing = EASING_PRESETS[0]!;
-        return {
-          studio: "typography",
-          steps,
-          easing,
-          code: serializeTypographyCode(steps, easing, format)
-        };
-      }
-
-      if (studio === "background") {
-        const output = computeBackgroundStudio(
-          {
-            engine: "grid",
-            canvas: asString(args.bgHex, "#161618"),
-            accent: asString(args.seedHex, "#CEFF00")
-          },
-          format
-        );
-        return { studio: "background", ...output };
-      }
-
-      if (studio === "shadow") {
-        const output = computeShadowStudio({ mode: "dark" }, format);
-        return { studio: "shadow", ...output };
-      }
-
-      if (studio === "motion") {
-        const preset = MOTION_STUDIO_PRESETS[0]!;
-        return {
-          studio: "motion",
-          preset,
-          code: serializeMotionCode(preset, "spring", format)
-        };
-      }
-
-      const seedHex = asString(args.seedHex, "#5E6AD2");
-      const fgHex = asString(args.fgHex, "#F3F5F8");
-      const bgHex = asString(args.bgHex, "#0A0B0E");
-      const shades = generateColorShadeScale(seedHex);
-      const contrast = computeWcagContrast(fgHex, bgHex);
-      return {
-        studio: "colors",
-        seedHex,
-        shades,
-        contrast,
-        code: serializeColorScaleCode("brand", shades, format)
-      };
-    }
-
-    default:
-      return null;
+/** Platform bindings exist on Cloudflare only; `next dev` and tests run without them. */
+function readBindings(): McpBindings {
+  try {
+    return getCloudflareContext().env as unknown as McpBindings;
+  } catch {
+    return {};
   }
 }
 
-export async function OPTIONS() {
-  return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
+function callerKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return request.headers.get("cf-connecting-ip") ?? forwarded ?? "anonymous";
 }
 
-export async function GET() {
-  return NextResponse.json(
+function createImageLoader(request: Request, bindings: McpBindings) {
+  return async (path: string): Promise<LoadedImage | undefined> => {
+    try {
+      const response = bindings.ASSETS
+        ? await bindings.ASSETS.fetch(`${ASSET_ORIGIN}${path}`)
+        : await fetch(new URL(path, request.url));
+      if (!response.ok) {
+        return undefined;
+      }
+      const buffer = Buffer.from(await response.arrayBuffer());
+      return {
+        data: buffer.toString("base64"),
+        mimeType: response.headers.get("content-type")?.split(";")[0] ?? "image/jpeg",
+        bytes: buffer.byteLength
+      };
+    } catch {
+      return undefined;
+    }
+  };
+}
+
+function toResponse(result: McpHttpResponse): Response {
+  return new Response(result.body, { status: result.status, headers: result.headers });
+}
+
+function rateLimited(): Response {
+  return new Response(
+    JSON.stringify({
+      jsonrpc: "2.0",
+      error: {
+        code: RATE_LIMIT_ERROR_CODE,
+        message: `Rate limit exceeded: ${MCP_RATE_LIMIT.limit} requests per minute. Wait and retry.`
+      }
+    }),
     {
-      name: "uifino-mcp",
-      version: "1.0.0",
-      protocolVersion: "2025-03-26",
-      transport: "streamable-http",
-      endpoint: "/api/mcp",
-      counts: {
-        catalog: CATALOG_ITEMS.length,
-        styles: STYLE_ITEMS.length,
-        componentCategories: COMPONENT_CATEGORIES.length,
-        templates: TEMPLATE_ITEMS.length,
-        videos: VIDEO_ITEMS.length
-      },
-      tools: MCP_TOOLS
-    },
-    { headers: CORS_HEADERS }
+      status: 429,
+      headers: {
+        ...MCP_CORS_HEADERS,
+        "Content-Type": "application/json",
+        "Retry-After": String(MCP_RATE_LIMIT.periodSeconds)
+      }
+    }
   );
 }
 
-interface JsonRpcRequest {
-  readonly jsonrpc?: string;
-  readonly id?: string | number | null;
-  readonly method?: string;
-  readonly params?: Record<string, unknown>;
+function readToolArguments(body: string): unknown {
+  try {
+    const parsed = JSON.parse(body) as { params?: { arguments?: unknown } };
+    return parsed.params?.arguments;
+  } catch {
+    return undefined;
+  }
+}
+
+function logUsage(result: McpHttpResponse, request: Request, body: string, startedAt: number) {
+  if (process.env.NODE_ENV === "test" || !result.summary.rpcMethod) {
+    return;
+  }
+  console.log(
+    buildUsageEvent(result.summary, {
+      status: result.status,
+      bytes: result.body?.length ?? 0,
+      durationMs: Date.now() - startedAt,
+      userAgent: request.headers.get("user-agent"),
+      toolArguments: result.summary.toolName ? readToolArguments(body) : undefined
+    })
+  );
+}
+
+async function serve(request: Request): Promise<Response> {
+  const startedAt = Date.now();
+  const bindings = readBindings();
+
+  if (request.method === "POST") {
+    const limiter = bindings.MCP_RATE_LIMITER ?? fallbackLimiter;
+    const { success } = await limiter.limit({ key: callerKey(request) });
+    if (!success) {
+      return rateLimited();
+    }
+  }
+
+  const body = request.method === "POST" ? await request.text() : "";
+  const context: AiToolContext = {
+    catalog: getAiAssetCatalog(),
+    loadImage: createImageLoader(request, bindings)
+  };
+  const result = await handleMcpRequest(
+    { method: request.method, header: (name) => request.headers.get(name), body },
+    MCP_SERVER,
+    context
+  );
+  logUsage(result, request, body, startedAt);
+  return toResponse(result);
 }
 
 export async function POST(request: Request) {
-  let body: JsonRpcRequest;
-  try {
-    body = (await request.json()) as JsonRpcRequest;
-  } catch {
-    return NextResponse.json(
-      {
-        jsonrpc: "2.0",
-        id: null,
-        error: { code: -32700, message: "Parse error: invalid JSON body" }
-      },
-      { status: 400, headers: CORS_HEADERS }
-    );
+  return serve(request);
+}
+
+export async function OPTIONS(request: Request) {
+  return serve(request);
+}
+
+export async function DELETE(request: Request) {
+  return serve(request);
+}
+
+/**
+ * MCP clients probe GET for an event stream and expect 405. A person opening
+ * the endpoint in a browser is sent to the setup page instead.
+ */
+export async function GET(request: Request) {
+  if (request.headers.get("accept")?.includes("text/html")) {
+    return Response.redirect(new URL("/mcp", request.url), 303);
   }
-
-  const id = body.id ?? null;
-  const method = body.method ?? "";
-  const params = body.params ?? {};
-
-  if (method === "notifications/initialized") {
-    return new NextResponse(null, { status: 202, headers: CORS_HEADERS });
-  }
-
-  if (method === "ping") {
-    return NextResponse.json({ jsonrpc: "2.0", id, result: {} }, { headers: CORS_HEADERS });
-  }
-
-  if (method === "initialize") {
-    return NextResponse.json(
-      {
-        jsonrpc: "2.0",
-        id,
-        result: {
-          protocolVersion: "2025-03-26",
-          capabilities: {
-            tools: { listChanged: false }
-          },
-          serverInfo: {
-            name: "uifino-mcp",
-            version: "1.0.0"
-          }
-        }
-      },
-      { headers: CORS_HEADERS }
-    );
-  }
-
-  if (method === "tools/list") {
-    return NextResponse.json(
-      {
-        jsonrpc: "2.0",
-        id,
-        result: { tools: MCP_TOOLS }
-      },
-      { headers: CORS_HEADERS }
-    );
-  }
-
-  if (method === "tools/call") {
-    const toolName = asString(params.name);
-    const toolArgs =
-      typeof params.arguments === "object" && params.arguments !== null
-        ? (params.arguments as ToolArgs)
-        : {};
-    const payload = executeTool(toolName, toolArgs);
-
-    if (payload === null) {
-      return NextResponse.json(
-        {
-          jsonrpc: "2.0",
-          id,
-          error: { code: -32602, message: `Unknown MCP tool: "${toolName}"` }
-        },
-        { status: 404, headers: CORS_HEADERS }
-      );
-    }
-
-    return NextResponse.json(
-      {
-        jsonrpc: "2.0",
-        id,
-        result: {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify(payload, null, 2)
-            }
-          ],
-          structuredContent: payload
-        }
-      },
-      { headers: CORS_HEADERS }
-    );
-  }
-
-  return NextResponse.json(
-    {
-      jsonrpc: "2.0",
-      id,
-      error: { code: -32601, message: `Method not found: "${method}"` }
-    },
-    { status: 400, headers: CORS_HEADERS }
-  );
+  return serve(request);
 }

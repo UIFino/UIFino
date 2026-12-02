@@ -1,5 +1,92 @@
 {
-  "bannerTitle": "四环一体接入 AI 编程助手（免登录零密钥）",
-  "bannerDesc": "通过标准在线 MCP 服务、兼容 shadcn 的静态注册表、防丑 Skill 护栏包与透明检索沙盒，让 Claude Code、Cursor 与 Codex 直接照抄高质感界面与代码宣发短片。",
-  "sandboxTitle": "真机透明检索沙盒"
+  "bannerTitle": "把 UIFino 接进你的 AI 编程工具",
+  "bannerDesc": "免登录，不用密钥。接好以后，AI 写界面前会先来这里找设计规范和现成组件。",
+  "copy": "复制",
+  "copied": "已复制",
+  "quickStart": {
+    "agentTitle": "让 AI 自己接",
+    "agentHint": "粘贴到任意 AI 编程工具的对话框。",
+    "terminalTitle": "用命令行",
+    "terminalHint": "选好工具，它会写好配置、技能和规则指引。"
+  },
+  "setup": {
+    "title": "手动接入",
+    "clientLabel": "选择工具",
+    "formerName": "原 {name}",
+    "kinds": {
+      "terminal": "终端",
+      "editor": "编辑器",
+      "chat": "对话应用"
+    },
+    "serverUrl": "服务地址",
+    "addTo": "一键添加到 {name}",
+    "scope": {
+      "project": "项目级",
+      "user": "用户级"
+    },
+    "verifyTitle": "验证",
+    "verifyHint": "在对话里问这一句，回答里应该出现十种风格。",
+    "docs": "官方文档"
+  },
+  "tools": {
+    "title": "接好后 AI 能做什么",
+    "search_assets": "用一句话找品牌规范、风格、组件、模板和视频，只回摘要。",
+    "get_asset": "按编号取正文：品牌和风格给完整的 DESIGN.md，组件给源码，模板和视频给文件清单。",
+    "get_asset_files": "从模板或视频工程里按路径取单个文件。",
+    "get_preview_image": "把真实截图发给 AI 看。",
+    "compute_tokens": "算色阶、字号阶梯、阴影和背景，直接给 CSS 变量。",
+    "get_design_rules": "交付前的自检清单，每条带原因和例外。"
+  },
+  "sandbox": {
+    "title": "试一下",
+    "toolLabel": "工具",
+    "queryLabel": "搜索词",
+    "queryPlaceholder": "暗色金融后台",
+    "kindLabel": "类型",
+    "kindAll": "全部",
+    "kinds": {
+      "brand": "品牌",
+      "style": "风格",
+      "component": "组件",
+      "template": "模板",
+      "video": "视频"
+    },
+    "refLabel": "资产编号",
+    "run": "运行",
+    "running": "运行中",
+    "idle": "运行后，这里显示 AI 实际收到的内容。",
+    "rateLimited": "请求太频繁，等一分钟再试。",
+    "networkError": "请求没有发出去。",
+    "previewAlt": "{ref} 的预览图",
+    "result": "运行结果"
+  },
+  "rulePacks": {
+    "title": "规则包",
+    "both": "两个文件一起装好",
+    "skillOnly": "只装技能"
+  },
+  "plain": {
+    "title": "不接 MCP 也能用",
+    "index": "全站索引",
+    "markdown": "任意资产的 Markdown 版本",
+    "shadcn": "用 shadcn 安装",
+    "shadcnNames": "shadcn 短名字（写进 components.json 的 registries）",
+    "cliAdd": "命令行取资产",
+    "cliCreate": "命令行起模板"
+  },
+  "trouble": {
+    "title": "接不上？",
+    "missingQ": "工具列表里没有 uifino",
+    "missingA": "改完配置要重启客户端，并确认改的是它实际读取的那个文件。",
+    "limitQ": "返回 429",
+    "limitA": "每个来源每分钟最多 {limit} 次请求，等一分钟再试。",
+    "networkQ": "公司网络连不上",
+    "networkA": "只需要能访问 uifino.com 的 443 端口。",
+    "authQ": "客户端让我登录",
+    "authA": "不用登录，选「不登录」或「No authentication」。",
+    "oldQ": "客户端比较旧",
+    "oldA": "支持 2025-03-26 及之后的 MCP 协议；只会用 SSE 的更老客户端连不上。",
+    "privacyQ": "会记录我问了什么吗",
+    "privacyA": "不会。每次请求只记工具名、资产编号、客户端类型、返回体积和耗时，搜索词和对话内容不落日志。"
+  }
 }

@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { legacyComponentRedirects } from "./src/registry/blocks/legacy";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -14,6 +15,9 @@ const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
   images: {
     unoptimized: true
+  },
+  async redirects() {
+    return legacyComponentRedirects();
   }
 };
 

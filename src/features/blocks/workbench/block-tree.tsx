@@ -3,14 +3,9 @@
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import type { BlockCategory, BlockMeta } from "@/registry/blocks";
+import type { BlockCategoryGroup } from "@/registry/blocks";
 
-export interface BlockTreeGroup {
-  readonly category: BlockCategory;
-  readonly blocks: readonly BlockMeta[];
-}
-
-export function BlockTree({ groups, current }: { readonly groups: readonly BlockTreeGroup[]; readonly current: string }) {
+export function BlockTree({ groups, current }: { readonly groups: readonly BlockCategoryGroup[]; readonly current: string }) {
   const isZh = useLocale() === "zh";
   return (
     <aside className="border-hairline order-2 hidden min-w-0 border-r px-4 pt-6 pb-12 lg:order-1 lg:block">

@@ -1,38 +1,35 @@
-import { NextResponse } from "next/server";
-import { buildShadcnRegistryItem, type ShadcnRegistryItemOptions } from "@/core/ai-delivery";
+import { buildShadcnRegistryItem, type ShadcnRegistryItemOptions } from "@/registry/ai/shadcn-registry";
+import { getBlockRegistryItem } from "@/registry/blocks/server";
 
-function parseRegistryOptions(urlString: string): ShadcnRegistryItemOptions {
-  const { searchParams } = new URL(urlString);
-  const skinId = searchParams.get("skin")?.trim() || undefined;
-  const radiusRaw = searchParams.get("radius");
-  const parsedRadius =
-    radiusRaw !== null && radiusRaw.trim() !== "" ? Number(radiusRaw) : undefined;
-  const radius =
-    parsedRadius !== undefined && Number.isFinite(parsedRadius) ? parsedRadius : undefined;
-  const density = searchParams.get("density")?.trim() || undefined;
-  const mode = searchParams.get("mode")?.trim() || undefined;
-  return { skinId, radius, density, mode };
+const CORS = { "Access-Control-Allow-Origin": "*" } as const;
+
+function parseRegistryOptions(url: string): ShadcnRegistryItemOptions {
+  const { searchParams } = new URL(url);
+  const read = (key: string) => searchParams.get(key)?.trim() || undefined;
+  return {
+    skinId: read("skin"),
+    mode: read("mode")
+  };
 }
 
+/**
+ * shadcn registry item by name: a block (also under its pre-migration id), a
+ * style, a brand DESIGN.md or a template. Query parameters re-skin
+ * templates, which is why this route stays dynamic.
+ */
 export async function GET(
   request: Request,
   context: { readonly params: Promise<{ name: string }> }
 ) {
   const { name } = await context.params;
-  const options = parseRegistryOptions(request.url);
-  const item = buildShadcnRegistryItem(name, options);
+  const item =
+    getBlockRegistryItem(name) ?? buildShadcnRegistryItem(name, parseRegistryOptions(request.url));
 
   if (!item) {
-    return NextResponse.json(
+    return Response.json(
       { error: `Registry item "${name}" not found. Inspect /r/registry.json for valid entries.` },
-      { status: 404, headers: { "Access-Control-Allow-Origin": "*" } }
+      { status: 404, headers: CORS }
     );
   }
-
-  return NextResponse.json(item, {
-    headers: {
-      "Access-Control-Allow-Origin": "*",
-      "Cache-Control": "public, max-age=60"
-    }
-  });
+  return Response.json(item, { headers: { ...CORS, "Cache-Control": "public, max-age=300" } });
 }

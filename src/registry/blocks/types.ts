@@ -46,4 +46,23 @@ export interface BlockCategory {
   readonly id: string;
   readonly kind: BlockKind;
   readonly title: LocalizedText;
+  readonly description: LocalizedText;
+}
+
+/** A shadcn `registry:block` item exactly as served at /r/blocks/<name>.json. */
+export interface BlockRegistryItem {
+  readonly $schema: string;
+  readonly name: string;
+  readonly type: "registry:block";
+  readonly title: string;
+  readonly description: string;
+  readonly categories: readonly string[];
+  readonly dependencies: readonly string[];
+  readonly registryDependencies: readonly string[];
+  readonly files: readonly {
+    readonly path: string;
+    readonly content: string;
+    readonly type: "registry:component";
+    readonly target: string;
+  }[];
 }

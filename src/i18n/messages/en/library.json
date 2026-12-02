@@ -1,6 +1,6 @@
 {
   "bannerTitle": "Page sections & UI blocks for every AI workflow.",
-  "bannerDesc": "Click any category card below to browse its visual gallery, then open concrete components inside the left-tree workbench.",
+  "bannerDesc": "Built on shadcn. Pick a brand skin and add any block to your project with one command.",
   "searchPlaceholder": "Filter categories…",
   "wbBack": "Back to list",
   "wbFilterTree": "Filter assets…",

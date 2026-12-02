@@ -122,9 +122,9 @@ export const SEO_CHANNELS: readonly SeoChannelEntry[] = [
     titleZh: "MCP 接入：让 Claude Code、Cursor、Codex 直接调用设计规范",
     titleEn: "MCP Server & shadcn Registry for Claude Code, Cursor and Codex",
     descZh:
-      "免登录零密钥的在线 MCP 服务、兼容 shadcn 的组件注册表与防丑 Skill 护栏包，让 Claude Code、Cursor、Codex 直接拉取设计规范、组件与模板。",
+      "免登录，不用密钥。接好以后，AI 写界面前会先来这里找设计规范和现成组件。",
     descEn:
-      "A keyless Streamable HTTP MCP server, a shadcn-compatible registry and anti-AI-slop Skill packs that let Claude Code, Cursor and Codex pull design specs, components and templates.",
+      "No account, no API key. Once connected, your agent looks here for design specs and ready-made components before it writes UI.",
     detailTitle: { zh: "{name}", en: "{name}" },
     detailSchema: "WebPage"
   }

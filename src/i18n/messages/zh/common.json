@@ -1,6 +1,6 @@
 {
   "announceTag": "MCP 协议",
-  "announceText": "在 Claude Code 与 Cursor 中按风格、布局与标签直接检索 DESIGN.md 与组件源码。",
+  "announceText": "在 Claude Code、Grok Build、VS Code 等工具里直接查 DESIGN.md、拿组件源码。",
   "announceAction": "接入配置 →",
   "navCatalog": "设计图鉴",
   "navStyles": "风格",
@@ -19,5 +19,16 @@
   "resetFilter": "清空筛选条件",
   "footerTagline": "面向人类工程师与 AI 编程助手的 DESIGN.md 设计协议与渐进式组件工程库。",
   "notFoundTitle": "未找到对应协议或页面",
-  "notFoundAction": "返回首页"
+  "notFoundAction": "返回首页",
+  "aiActions": {
+    "copyMarkdown": "复制为 Markdown",
+    "copied": "已复制",
+    "copyFailed": "复制失败，请重试",
+    "more": "更多 AI 操作",
+    "viewMarkdown": "查看 Markdown",
+    "openIn": "在 {name} 中打开",
+    "copyPrompt": "复制给 AI 的提示",
+    "promptCopied": "提示已复制",
+    "connect": "把 UIFino 接进你的 AI 工具"
+  }
 }

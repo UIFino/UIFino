@@ -1,0 +1,14 @@
+{
+  "name": "uifino",
+  "version": "0.1.0",
+  "description": "Connect your project to the UIFino MCP server and pull brands, styles, components, templates and videos into it.",
+  "keywords": ["uifino", "mcp", "design-system", "shadcn", "ai", "cli", "claude", "cursor", "codex"],
+  "license": "MIT",
+  "type": "module",
+  "bin": { "uifino": "bin/uifino.mjs" },
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "README.md"],
+  "repository": { "type": "git", "url": "git+https://github.com/UIFino/UIFino.git", "directory": "packages/cli" },
+  "homepage": "https://uifino.com/mcp",
+  "scripts": { "test": "node --test" }
+}

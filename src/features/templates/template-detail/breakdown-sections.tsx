@@ -6,7 +6,7 @@ import { Badge } from "@/components/primitives/badge";
 import type { ThemeMode } from "@/core/tokens";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { getAllComponentsFlat } from "@/registry/components";
+import { resolveBlockName } from "@/registry/blocks";
 import {
   type ResolvedTemplateDetailBundle,
   type StarterTemplateSpec,
@@ -30,7 +30,6 @@ export function TemplateBreakdownSections({
   isZh,
   onPickRouteCard
 }: TemplateBreakdownSectionsProps) {
-  const publishedComponentIds = new Set(getAllComponentsFlat().map((item) => item.id));
 
   return (
     <div className="grid gap-5">
@@ -111,7 +110,7 @@ export function TemplateBreakdownSections({
 
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {bundle.includedBlocks.map((block) => {
-            const isPublished = publishedComponentIds.has(block.id);
+            const isPublished = resolveBlockName(block.id) !== undefined;
             if (!isPublished) {
               return (
                 <div

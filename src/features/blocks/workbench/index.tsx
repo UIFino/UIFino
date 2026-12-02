@@ -6,21 +6,21 @@ import { parseAsString, useQueryState } from "nuqs";
 import type { ViewportSize } from "@/components/patterns/viewport-frame";
 import { SegmentedControl } from "@/components/primitives/segmented";
 import { resolveWorkbenchTokens } from "@/core/tokens";
-import { EXAMPLE_LABELS, type BlockCategory, type BlockMeta } from "@/registry/blocks";
+import { EXAMPLE_LABELS, type BlockCategory, type BlockCategoryGroup, type BlockMeta } from "@/registry/blocks";
 import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
-import { WorkbenchParamsPanel } from "@/features/library/workbench/params-panel";
 import { blockViewUrl } from "../view-url";
 import { BlockCode } from "./block-code";
 import { BlockInstall } from "./block-install";
 import { BlockStage } from "./block-stage";
-import { BlockTree, type BlockTreeGroup } from "./block-tree";
+import { BlockTree } from "./block-tree";
+import { ThemePanel } from "./theme-panel";
 import { useBlockTheme } from "./use-block-theme";
 
 export interface BlockWorkbenchProps {
   readonly meta: BlockMeta;
   readonly category: BlockCategory;
   readonly examples: readonly string[];
-  readonly tree: readonly BlockTreeGroup[];
+  readonly tree: readonly BlockCategoryGroup[];
 }
 
 const VIEWPORTS: readonly ViewportSize[] = ["desktop", "tablet", "mobile"];
@@ -144,18 +144,16 @@ export function BlockWorkbench({ meta, category, examples, tree }: BlockWorkbenc
           />
         </main>
 
-        <WorkbenchParamsPanel
-          tokens={tokens}
+        <ThemePanel
+          skin={theme.skin}
+          skinName={tokens.skinName}
+          accent={tokens.accent}
           radius={theme.radius}
           density={theme.density}
-          skin={theme.skin}
-          viewport={viewport}
+          onSkinChange={theme.setSkin}
           onRadiusChange={theme.setRadius}
           onDensityChange={theme.setDensity}
-          onSkinChange={theme.setSkin}
           onReset={theme.reset}
-          showToc={false}
-          showDensityPadding={false}
         />
       </div>
     </div>

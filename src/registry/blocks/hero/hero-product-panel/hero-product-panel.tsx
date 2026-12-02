@@ -60,7 +60,7 @@ export function HeroProductPanel({
   return (
     <section className="@container relative flex min-h-svh flex-col overflow-hidden bg-background text-foreground">
       <div className="mx-auto w-full max-w-6xl px-4 pt-16 @3xl:px-8 @3xl:pt-24">
-        <h1 className="max-w-3xl text-4xl whitespace-pre-line font-medium tracking-tight text-balance @3xl:text-6xl @3xl:leading-[1.05]">
+        <h1 className="font-heading max-w-3xl text-4xl whitespace-pre-line font-medium tracking-tight text-balance @3xl:text-6xl @3xl:leading-[1.05]">
           {title}
         </h1>
         <div className="mt-6 flex flex-col gap-6 @3xl:mt-8 @3xl:flex-row @3xl:items-center @3xl:justify-between">

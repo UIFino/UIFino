@@ -15,3 +15,9 @@ next-env.d.ts
 
 # video entry gate artifacts (rendered drafts, contact sheets)
 content/videos/**/.gate/
+
+# macOS metadata files that ride along when files are copied from the build machine
+._*
+
+# agent worktrees
+.claude/worktrees/

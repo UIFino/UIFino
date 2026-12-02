@@ -67,12 +67,13 @@ src/app/...                 page.tsx 里 generateMetadata + <PageJsonLd>；独�
 - 上线后：`curl https://uifino.com/robots.txt`、`/sitemap.xml`、`/llms.txt`；Google Rich Results Test 抽查详情页结构化数据；Search Console 查看 sitemap 读取与收录情况。
 
 ## 6. 待扩展项
-- 「在 ChatGPT / Claude / Cursor 中打开」与「复制为 Markdown」页面按钮（另一会话正在调研「让 AI 接入」模块，可复用本模块的 `/md/` 端点）。
-- 组件、模板、视频的 Markdown 版本（目前只有品牌与风格有 DESIGN.md）。
-- 页面目前每次请求都现算（`Cache-Control: no-store`）。改成静态生成会更快，但各频道依赖地址栏参数，静态 HTML 可能只剩加载骨架，需要单独评估。
-- `/.well-known/` 下的 MCP 服务发现文件等新约定，待其成熟后再接。
+- 「复制为 Markdown」和「在 ChatGPT / Claude / Grok Build / v0 中打开」按钮已由 [AI接入](./AI接入.md) 落地在品牌、风格、模板详情页；组件和视频详情页等这两个频道重建完再挂。
+- 组件、模板、视频的 Markdown 版本已由 [AI接入](./AI接入.md) 补齐（`/md/components|templates|videos/{id}.md`），另有 `/md/guides/` 三篇指南；`llms.txt` 的条目带上了这些地址。
+- 页面已在 2026-12-02 改为构建时生成（见 [多语言与全局导航壳层](./多语言与全局导航壳层.md) 的改动历史）；`/llms.txt`、`/llms-full.txt`、`/md/`、`/r/registry.json` 也改成构建时生成。分享卡片 `/og/` 仍是每次请求现画（单张约 50 ms 计算），可再评估预生成。
+- `/.well-known/agent-skills/` 技能发现入口已由 [AI接入](./AI接入.md) 提供；MCP 服务卡片（`/.well-known/ai-catalog.json`）待约定稳定后再接。
 
 ## 7. 改动历史
+- 2026-12-02：`/md/` 路由与 [AI接入](./AI接入.md) 共用：新增组件、模板、视频、指南四个频道并改为构建时生成；`llms.txt` 的「Connect AI agents」一节换成新的工具名，并加上接入指南、技能文件、设计规则的地址；`/llms.txt`、`/llms-full.txt` 改为构建时生成。
 - 2026-12-02：创建模块。落地每页元数据与 JSON-LD、sitemap、robots（Content-Signal 全开）、`llms.txt` / `llms-full.txt`、`/md/` Markdown 版本、`/og/` 分享卡片、预览页 noindex；元数据强制写入 `<head>`；修复 `uifino.dev` 占位域名并收口到 `src/core/site/`。
 
 ## 8. 站外曝光清单（需人工完成）

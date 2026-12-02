@@ -1,24 +1,28 @@
-import { McpCliAndPromptsSection } from "./cli-prompts";
-import { McpClientSetup } from "./client-setup";
-import { McpQuerySandbox } from "./query-sandbox";
-import { McpSkillGuardrailsSection } from "./skill-guardrails";
+import { ClientSetup } from "./client-setup";
+import { PlainUrls } from "./plain-urls";
+import { QuickStart } from "./quick-start";
+import { RulePacks } from "./rule-packs";
+import { Sandbox } from "./sandbox";
+import { SectionSpacer } from "./section-frame";
+import { ToolList } from "./tool-list";
+import { Troubleshooting } from "./troubleshooting";
 
 export function McpFeatureView() {
   return (
     <div>
-      <McpClientSetup />
-      <div className="wireframe-spacer">
-        <div className="wireframe-spacer-inner" />
-      </div>
-      <McpCliAndPromptsSection />
-      <div className="wireframe-spacer">
-        <div className="wireframe-spacer-inner" />
-      </div>
-      <McpSkillGuardrailsSection />
-      <div className="wireframe-spacer">
-        <div className="wireframe-spacer-inner" />
-      </div>
-      <McpQuerySandbox />
+      <QuickStart />
+      <SectionSpacer />
+      <ClientSetup />
+      <SectionSpacer />
+      <ToolList />
+      <SectionSpacer />
+      <Sandbox />
+      <SectionSpacer />
+      <RulePacks />
+      <SectionSpacer />
+      <PlainUrls />
+      <SectionSpacer />
+      <Troubleshooting />
     </div>
   );
 }

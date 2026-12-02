@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { GET as getMcpInfo, POST as postMcp } from "@/app/api/mcp/route";
+import { POST as postMcp } from "@/app/api/mcp/route";
 import { GET as downloadVideoZip } from "@/app/api/videos/[id]/download/route";
 import { GET as getRegistryItem } from "@/app/r/[name]/route";
-import { buildShadcnRegistryIndex, getAiGuardrailPacks } from "@/core/ai-delivery";
+import { AI_TOOL_NAMES, buildVideoRulesMarkdown, type DeliveryOptions } from "@/core/ai-delivery";
+import { getAiAssetCatalog } from "@/registry/ai";
+import { buildShadcnRegistryIndex } from "@/registry/ai/shadcn-registry";
+
+const VIDEO_REF = "video/aperture-cinema-launch";
 
 async function callMcpTool(name: string, args: Record<string, unknown>) {
   const req = new Request("http://localhost:3000/api/mcp", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "MCP-Protocol-Version": "2025-11-25" },
     body: JSON.stringify({
       jsonrpc: "2.0",
       id: 1,
@@ -18,65 +22,71 @@ async function callMcpTool(name: string, args: Record<string, unknown>) {
   const res = await postMcp(req);
   expect(res.status).toBe(200);
   const body = (await res.json()) as {
-    readonly result?: { readonly structuredContent?: Record<string, unknown> };
+    readonly result?: {
+      readonly content: readonly { readonly type: string; readonly text?: string }[];
+      readonly isError?: boolean;
+      readonly structuredContent?: Record<string, unknown>;
+    };
   };
-  return body.result?.structuredContent ?? {};
+  return {
+    text: (body.result?.content ?? []).map((block) => block.text ?? "").join("\n"),
+    isError: body.result?.isError === true,
+    structured: body.result?.structuredContent ?? {}
+  };
 }
 
-describe("video Cinema v2.0 delivery (MCP, /r registry, 3-mode ZIP, guardrails)", () => {
-  it("exposes scaffold_video as MCP tool and reports videos count", async () => {
-    const res = await getMcpInfo();
-    expect(res.status).toBe(200);
-    const info = (await res.json()) as {
-      readonly counts: Record<string, number>;
-      readonly tools: readonly { readonly name: string }[];
-    };
-    expect(info.counts.videos).toBeGreaterThanOrEqual(1);
-    expect(info.tools.map((t) => t.name)).toContain("scaffold_video");
+async function videoFiles(options: DeliveryOptions): Promise<Record<string, string>> {
+  const delivery = await getAiAssetCatalog().deliver("video", "aperture-cinema-launch", options);
+  return Object.fromEntries((delivery?.files ?? []).map((file) => [file.path, file.content]));
+}
+
+describe("video Cinema v2.0 delivery (MCP, /r registry, 3-mode ZIP, rules)", () => {
+  it("lists the film through search_assets and returns its manifest through get_asset", async () => {
+    const list = await callMcpTool(AI_TOOL_NAMES.search, { kind: "video" });
+    expect(list.structured.total).toBeGreaterThanOrEqual(1);
+
+    const manifest = await callMcpTool(AI_TOOL_NAMES.get, {
+      ref: VIDEO_REF,
+      skin: "vercel",
+      mode: "light"
+    });
+    expect(manifest.isError).toBe(false);
+    expect(manifest.text).toContain("# STORYBOARD.md");
+    expect(manifest.text).toContain("Cinema Engine v2.0");
+    expect(manifest.text).toContain("skin=vercel");
+    expect(manifest.text).toContain("mode=light");
   });
 
-  it("lists and fetches aperture-cinema-launch across all 3 open-source formats via scaffold_video", async () => {
-    const list = await callMcpTool("scaffold_video", { assetKind: "film", category: "film" });
-    expect(list.total).toBeGreaterThanOrEqual(1);
-
-    const nativePayload = await callMcpTool("scaffold_video", {
-      id: "aperture-cinema-launch",
+  it("compiles aperture-cinema-launch in all 3 open-source formats with slot and parameter overrides", async () => {
+    const nativeFiles = await videoFiles({
       format: "native",
       skin: "vercel",
       mode: "light",
       slots: { brandName: "Orbit 2.0" },
       params: { tiltDeg: 18 }
     });
-    expect(nativePayload.error).toBeUndefined();
-    expect(nativePayload.format).toBe("native");
-    expect(nativePayload.assetKind).toBe("film");
-    expect(String(nativePayload.storyboardMd)).toContain("# STORYBOARD.md");
-    expect(String(nativePayload.motionMd)).toContain("Cinema Engine v2.0");
-    const nativeFiles = nativePayload.files as Record<string, string>;
     expect(nativeFiles["scripts/render-mp4.mjs"]).toContain("ffmpeg");
     expect(nativeFiles["src/video/config.ts"]).toContain('"brandName": "Orbit 2.0"');
     expect(nativeFiles["src/video/config.ts"]).toContain('"tiltDeg": 18');
 
-    const hfPayload = await callMcpTool("scaffold_video", {
-      id: "aperture-cinema-launch",
-      format: "hyperframes",
-      skin: "linear"
-    });
-    expect(hfPayload.format).toBe("hyperframes");
-    const hfFiles = hfPayload.files as Record<string, string>;
+    const hfFiles = await videoFiles({ format: "hyperframes", skin: "linear" });
     expect(hfFiles["package.json"]).toContain('"license": "Apache-2.0"');
     expect(hfFiles["index.html"]).toContain('data-motion-blur="on"');
     expect(hfFiles["src/timeline-driver.js"]).toContain("__HYPERFRAMES_SEEK__");
 
-    const remotionPayload = await callMcpTool("scaffold_video", {
-      id: "aperture-cinema-launch",
-      format: "remotion",
-      skin: "raycast"
-    });
-    expect(remotionPayload.format).toBe("remotion");
-    const remotionFiles = remotionPayload.files as Record<string, string>;
+    const remotionFiles = await videoFiles({ format: "remotion", skin: "raycast" });
     expect(remotionFiles["src/Root.tsx"]).toContain("aperture-cinema-launch-wide");
     expect(remotionFiles["remotion.config.ts"]).toContain("@remotion/cli/config");
+  });
+
+  it("serves single project files through get_asset_files", async () => {
+    const outcome = await callMcpTool(AI_TOOL_NAMES.files, {
+      ref: VIDEO_REF,
+      format: "remotion",
+      paths: ["remotion.config.ts"]
+    });
+    expect(outcome.isError).toBe(false);
+    expect(outcome.text).toContain("@remotion/cli/config");
   });
 
   it("publishes vid-aperture-cinema-launch in /r/registry.json and supports format=hyperframes/remotion/native", async () => {
@@ -132,13 +142,10 @@ describe("video Cinema v2.0 delivery (MCP, /r registry, 3-mode ZIP, guardrails)"
     }
   });
 
-  it("includes Cinema v2.0 STORYBOARD.md / MOTION.md guardrails inside AI rule packs", () => {
-    const packs = getAiGuardrailPacks();
-    const claude = packs.find((p) => p.id === "claude-skill");
-    const cursor = packs.find((p) => p.id === "cursor-mdc");
-    const agents = packs.find((p) => p.id === "agents-md");
-    expect(claude?.content).toContain("STORYBOARD.md");
-    expect(cursor?.content).toContain("scaffold_video");
-    expect(agents?.content).toContain("MOTION.md");
+  it("keeps the STORYBOARD.md / MOTION.md contract in the code-video rules", () => {
+    const rules = buildVideoRulesMarkdown();
+    expect(rules).toContain("STORYBOARD.md");
+    expect(rules).toContain("MOTION.md");
+    expect(rules).toContain("(frame, fps)");
   });
 });

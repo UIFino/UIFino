@@ -1,44 +1,25 @@
-import { NextResponse } from "next/server";
-import { buildShadcnRegistryItem, type ShadcnRegistryItemOptions } from "@/core/ai-delivery";
+import { getBlockRegistryItem } from "@/registry/blocks/server";
 
-function parseRegistryOptions(urlString: string): ShadcnRegistryItemOptions {
-  const { searchParams } = new URL(urlString);
-  const skinId = searchParams.get("skin")?.trim() || undefined;
-  const radiusRaw = searchParams.get("radius");
-  const parsedRadius =
-    radiusRaw !== null && radiusRaw.trim() !== "" ? Number(radiusRaw) : undefined;
-  const radius =
-    parsedRadius !== undefined && Number.isFinite(parsedRadius) ? parsedRadius : undefined;
-  const density = searchParams.get("density")?.trim() || undefined;
-  const mode = searchParams.get("mode")?.trim() || undefined;
-  return { skinId, radius, density, mode };
-}
+const CORS = { "Access-Control-Allow-Origin": "*" } as const;
 
+/**
+ * Category-scoped component address kept for links handed out before the
+ * component library moved to blocks. New links use `/r/blocks/<name>.json`.
+ */
 export async function GET(
-  request: Request,
+  _request: Request,
   context: { readonly params: Promise<{ category: string; name: string }> }
 ) {
   const { category, name } = await context.params;
-  const options = parseRegistryOptions(request.url);
-  const item = buildShadcnRegistryItem(name, {
-    ...options,
-    expectedKind: "component",
-    expectedCategory: category
-  });
+  const item = getBlockRegistryItem(name);
 
-  if (!item) {
-    return NextResponse.json(
+  if (!item || !item.categories.includes(category)) {
+    return Response.json(
       {
         error: `Component registry item "${category}/${name}" not found. Inspect /r/registry.json for valid entries.`
       },
-      { status: 404, headers: { "Access-Control-Allow-Origin": "*" } }
+      { status: 404, headers: CORS }
     );
   }
-
-  return NextResponse.json(item, {
-    headers: {
-      "Access-Control-Allow-Origin": "*",
-      "Cache-Control": "public, max-age=60"
-    }
-  });
+  return Response.json(item, { headers: { ...CORS, "Cache-Control": "public, max-age=300" } });
 }

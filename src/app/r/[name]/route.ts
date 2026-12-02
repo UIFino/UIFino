@@ -1,43 +1,40 @@
-import { NextResponse } from "next/server";
-import { buildShadcnRegistryItem, type ShadcnRegistryItemOptions } from "@/core/ai-delivery";
+import { buildShadcnRegistryItem, type ShadcnRegistryItemOptions } from "@/registry/ai/shadcn-registry";
+import { getBlockRegistryItem } from "@/registry/blocks/server";
 
-function parseRegistryOptions(urlString: string): ShadcnRegistryItemOptions {
-  const { searchParams } = new URL(urlString);
-  const skinId = searchParams.get("skin")?.trim() || undefined;
-  const radiusRaw = searchParams.get("radius");
-  const parsedRadius =
-    radiusRaw !== null && radiusRaw.trim() !== "" ? Number(radiusRaw) : undefined;
-  const radius =
-    parsedRadius !== undefined && Number.isFinite(parsedRadius) ? parsedRadius : undefined;
-  const density = searchParams.get("density")?.trim() || undefined;
-  const mode = searchParams.get("mode")?.trim() || undefined;
-  const format = searchParams.get("format")?.trim() || undefined;
-  const aspect = searchParams.get("aspect")?.trim() || undefined;
-  const locale = searchParams.get("locale")?.trim() || undefined;
-  const slots = searchParams.get("slots")?.trim() || undefined;
-  const params = searchParams.get("params")?.trim() || undefined;
-  return { skinId, radius, density, mode, format, aspect, locale, slots, params };
+const CORS = { "Access-Control-Allow-Origin": "*" } as const;
+
+function parseRegistryOptions(url: string): ShadcnRegistryItemOptions {
+  const { searchParams } = new URL(url);
+  const read = (key: string) => searchParams.get(key)?.trim() || undefined;
+  return {
+    skinId: read("skin"),
+    mode: read("mode"),
+    format: read("format"),
+    aspect: read("aspect"),
+    locale: read("locale"),
+    slots: read("slots"),
+    params: read("params")
+  };
 }
 
+/**
+ * shadcn registry item by name: a block (also under its pre-migration id), a
+ * style, a brand DESIGN.md, a template or a video. Query parameters re-skin
+ * templates and videos, which is why this route stays dynamic.
+ */
 export async function GET(
   request: Request,
   context: { readonly params: Promise<{ name: string }> }
 ) {
   const { name } = await context.params;
-  const options = parseRegistryOptions(request.url);
-  const item = buildShadcnRegistryItem(name, options);
+  const item =
+    getBlockRegistryItem(name) ?? buildShadcnRegistryItem(name, parseRegistryOptions(request.url));
 
   if (!item) {
-    return NextResponse.json(
+    return Response.json(
       { error: `Registry item "${name}" not found. Inspect /r/registry.json for valid entries.` },
-      { status: 404, headers: { "Access-Control-Allow-Origin": "*" } }
+      { status: 404, headers: CORS }
     );
   }
-
-  return NextResponse.json(item, {
-    headers: {
-      "Access-Control-Allow-Origin": "*",
-      "Cache-Control": "public, max-age=60"
-    }
-  });
+  return Response.json(item, { headers: { ...CORS, "Cache-Control": "public, max-age=300" } });
 }

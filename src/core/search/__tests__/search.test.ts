@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
+import type { CatalogBrandSpec } from "@/core/design-md";
 import {
   buildGlobalSearchItems,
   filterGlobalSearchItems,
-  type McpRegistrySnapshot,
-  queryMcpSandbox
+  type FlattenedComponentEntry
 } from "@/core/search";
 
-const MOCK_SNAPSHOT: McpRegistrySnapshot = {
+const MOCK_SNAPSHOT: {
+  readonly brands: readonly CatalogBrandSpec[];
+  readonly assets: readonly FlattenedComponentEntry[];
+} = {
   brands: [
     {
       id: "linear",
@@ -63,35 +66,6 @@ const MOCK_SNAPSHOT: McpRegistrySnapshot = {
       categoryNameZh: "首屏区块",
       assetType: "section"
     }
-  ],
-  bgPresets: [
-    {
-      id: "linear-grid",
-      name: "Obsidian Grid",
-      engine: "grid",
-      canvas: "#101114",
-      accent: "#5e6ad2",
-      secondary: "#23252a",
-      cellSize: 32,
-      opacity: 34,
-      spread: 68,
-      noise: 0
-    }
-  ],
-  shadowPresets: [
-    {
-      id: "linear-panel",
-      name: "Subtle Panel",
-      mode: "dark",
-      yOffset: 6,
-      blur: 18,
-      spread: -2,
-      opacity: 38,
-      rimLight: 10,
-      borderAlpha: 14,
-      radius: 6,
-      density: "compact"
-    }
   ]
 };
 
@@ -110,35 +84,5 @@ describe("core/search", () => {
     const styleFiltered = filterGlobalSearchItems(items, "styles", "毛玻璃");
     expect(styleFiltered).toHaveLength(1);
     expect(styleFiltered[0]?.href).toBe("/styles/frosted-glass");
-  });
-
-  it("queries MCP sandbox and emits structured protocol JSON including matched templates", () => {
-    const snapshotWithTemplates: McpRegistrySnapshot = {
-      ...MOCK_SNAPSHOT,
-      templates: [
-        {
-          id: "obsidian-saas-kit",
-          kind: "starter",
-          scene: "saas",
-          category: "SaaS",
-          name: "Obsidian SaaS",
-          nameZh: "黑曜石官网",
-          skinId: "linear",
-          compatibleSkinIds: ["linear", "vercel"],
-          routes: ["Landing", "Pricing", "Docs"],
-          descEn: "Dark minimal multi-page SaaS starter kit",
-          descZh: "深色极简多路由 SaaS 产品官网"
-        }
-      ]
-    };
-    const res = queryMcpSandbox(snapshotWithTemplates, {
-      style: "dark-minimal",
-      query: "saas pricing"
-    });
-    expect(res.brands[0]?.id).toBe("linear");
-    expect(res.templates[0]?.id).toBe("obsidian-saas-kit");
-    const parsed = JSON.parse(res.jsonPayload);
-    expect(parsed.protocol).toBe("uifino-mcp/1.0");
-    expect(parsed.matched_templates[0]?.registry).toBe("/r/tpl-obsidian-saas-kit.json");
   });
 });

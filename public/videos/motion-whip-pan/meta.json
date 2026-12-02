@@ -1,0 +1,43 @@
+{
+  "id": "motion-whip-pan",
+  "publishedAt": "2026-12-02T08:31:33.427Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 454055,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 2.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 143461,
+    "at": 1.7
+  },
+  "beats": [
+    {
+      "id": "hold-a",
+      "file": "beats/hold-a.jpg",
+      "bytes": 118386,
+      "at": 0.4
+    },
+    {
+      "id": "accelerate",
+      "file": "beats/accelerate.jpg",
+      "bytes": 59713,
+      "at": 0.98
+    },
+    {
+      "id": "decelerate",
+      "file": "beats/decelerate.jpg",
+      "bytes": 100588,
+      "at": 1.38
+    },
+    {
+      "id": "hold-b",
+      "file": "beats/hold-b.jpg",
+      "bytes": 143453,
+      "at": 2.05
+    }
+  ]
+}

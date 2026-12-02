@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { PageBanner } from "@/components/patterns/page-banner";
 import { LoadingGridSkeleton } from "@/components/patterns/state-views";
@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: StudioPageProps): Promise<Met
 
 export default async function ToolsStudioPage({ params }: StudioPageProps) {
   const { locale, studio } = await params;
+  setRequestLocale(locale);
   if (!isToolStudioId(studio)) {
     notFound();
   }

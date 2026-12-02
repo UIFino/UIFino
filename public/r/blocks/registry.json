@@ -1,0 +1,310 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "uifino",
+  "homepage": "https://uifino.com",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "agent-thread",
+      "type": "registry:block",
+      "title": "Agent thread",
+      "description": "Agent conversation with collapsible reasoning, expandable tool calls, copyable code results and a docked composer. Loading, empty and error states included.",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "accordion",
+        "avatar",
+        "badge",
+        "button",
+        "empty",
+        "input-group",
+        "scroll-area",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/ai-chat/agent-thread/agent-thread.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/agent-thread/agent-thread.tsx"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/agent-thread/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/agent-thread/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/agent-thread/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/agent-thread/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/agent-thread/examples/empty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/agent-thread/examples/empty.tsx"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/agent-thread/examples/error.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/agent-thread/examples/error.tsx"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/agent-thread/examples/loading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/agent-thread/examples/loading.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "passkey-sign-in",
+      "type": "registry:block",
+      "title": "Passkey sign-in",
+      "description": "Sign-in card with a passkey button and an email-link fallback: verifying, first-visit and failed-verification states.",
+      "categories": [
+        "auth"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "field",
+        "input",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/auth/passkey-sign-in/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/passkey-sign-in/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/auth/passkey-sign-in/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/passkey-sign-in/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/auth/passkey-sign-in/examples/empty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/passkey-sign-in/examples/empty.tsx"
+        },
+        {
+          "path": "src/registry/blocks/auth/passkey-sign-in/examples/error.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/passkey-sign-in/examples/error.tsx"
+        },
+        {
+          "path": "src/registry/blocks/auth/passkey-sign-in/examples/loading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/passkey-sign-in/examples/loading.tsx"
+        },
+        {
+          "path": "src/registry/blocks/auth/passkey-sign-in/passkey-sign-in.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/passkey-sign-in/passkey-sign-in.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "command-palette",
+      "type": "registry:block",
+      "title": "Command palette",
+      "description": "Keyboard-first ⌘K palette on shadcn Command: grouped results, shortcut keys, loading, empty and error states.",
+      "categories": [
+        "command"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "command",
+        "kbd",
+        "separator",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/command/command-palette/command-palette.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/command-palette/command-palette.tsx"
+        },
+        {
+          "path": "src/registry/blocks/command/command-palette/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/command-palette/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/command/command-palette/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/command-palette/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/command/command-palette/examples/empty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/command-palette/examples/empty.tsx"
+        },
+        {
+          "path": "src/registry/blocks/command/command-palette/examples/error.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/command-palette/examples/error.tsx"
+        },
+        {
+          "path": "src/registry/blocks/command/command-palette/examples/loading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/command-palette/examples/loading.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hero-product-panel",
+      "type": "registry:block",
+      "title": "Hero with deployment panel",
+      "description": "Left-aligned hero with an oversized headline and a wide deployment detail panel that runs off the bottom edge: pipeline, live build log, preview URL and one-click rollback.",
+      "categories": [
+        "hero"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/hero/hero-product-panel/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/hero-product-panel/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/hero/hero-product-panel/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-product-panel/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/hero/hero-product-panel/hero-product-panel.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-product-panel/hero-product-panel.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kpi-strip",
+      "type": "registry:block",
+      "title": "KPI strip",
+      "description": "Three KPI cards with a range switch, hover-scrub sparklines, delta badges, and loading, empty and error states.",
+      "categories": [
+        "stats"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "alert",
+        "badge",
+        "button",
+        "card",
+        "empty",
+        "skeleton",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/stats/kpi-strip/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/kpi-strip/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/stats/kpi-strip/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/kpi-strip/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/stats/kpi-strip/examples/empty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/kpi-strip/examples/empty.tsx"
+        },
+        {
+          "path": "src/registry/blocks/stats/kpi-strip/examples/error.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/kpi-strip/examples/error.tsx"
+        },
+        {
+          "path": "src/registry/blocks/stats/kpi-strip/examples/loading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/kpi-strip/examples/loading.tsx"
+        },
+        {
+          "path": "src/registry/blocks/stats/kpi-strip/kpi-strip.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/kpi-strip/kpi-strip.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "service-directory",
+      "type": "registry:block",
+      "title": "Service directory",
+      "description": "Searchable, sortable table of running services with a status filter, row selection, and loading, empty and error states.",
+      "categories": [
+        "tables"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "dropdown-menu",
+        "empty",
+        "input-group",
+        "skeleton",
+        "table"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/tables/service-directory/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/service-directory/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/tables/service-directory/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-directory/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/tables/service-directory/examples/empty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-directory/examples/empty.tsx"
+        },
+        {
+          "path": "src/registry/blocks/tables/service-directory/examples/error.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-directory/examples/error.tsx"
+        },
+        {
+          "path": "src/registry/blocks/tables/service-directory/examples/loading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-directory/examples/loading.tsx"
+        },
+        {
+          "path": "src/registry/blocks/tables/service-directory/service-directory.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-directory/service-directory.tsx"
+        }
+      ]
+    }
+  ]
+}

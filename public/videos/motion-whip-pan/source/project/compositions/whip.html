@@ -1,0 +1,41 @@
+<!-- 来源：HyperFrames cut-the-curve（速度匹配的定向硬切），Apache-2.0，已修改 -->
+<template id="whip-template">
+  <div data-composition-id="whip" data-width="1920" data-height="1080" data-duration="2.5">
+    <div id="strip" data-product-ui data-layout-allow-overflow>
+      <div id="pane-a" class="pane" data-layout-allow-occlusion><img id="img-a" src="assets/ui/kestrel-home-dark-en.jpg" data-var-src="imageA" data-layout-allow-overflow alt="" /></div>
+      <div id="pane-b" class="pane" data-layout-allow-occlusion><img id="img-b" src="assets/ui/crop-kestrel-features-dark-en.jpg" data-var-src="imageB" data-layout-allow-overflow alt="" /></div>
+    </div>
+    <style>
+      [data-composition-id="whip"] { position: relative; width: 1920px; height: 1080px; background: #0a0a0a; overflow: hidden; }
+      [data-composition-id="whip"] #strip { position: absolute; left: 0; top: 0; width: 3840px; height: 1080px; }
+      [data-composition-id="whip"] .pane { position: absolute; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0a0a0a; }
+      [data-composition-id="whip"] .pane img { position: absolute; display: block; max-width: none; height: auto; }
+    </style>
+    <script>
+      (function () {
+        var V = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+        function num(k, d) { return typeof V[k] === "number" ? V[k] : d; }
+        var s = V.direction === "right" ? -1 : 1;
+        var W = 1920;
+        var start = num("moveStart", 0.8), total = num("moveDuration", 0.8), share = num("accelShare", 0.45);
+        var t1 = total * share, t2 = total - t1;
+        var k1 = 4 / t1, k2 = (10 * Math.LN2) / (1 - Math.pow(2, -10)) / t2;
+        var d1 = W * k2 / (k1 + k2), d2 = W - d1;
+        function place(id, w, l, t) { var e = document.querySelector(id); e.style.width = w + "px"; e.style.left = l + "px"; e.style.top = t + "px"; }
+        place("#img-a", num("aWidth", 2560), num("aLeft", -320), num("aTop", -160));
+        place("#img-b", num("bWidth", 1920), num("bLeft", 0), num("bTop", -100));
+        var first = s === 1 ? "#pane-a" : "#pane-b", second = s === 1 ? "#pane-b" : "#pane-a";
+        document.querySelector(first).style.left = "0px";
+        document.querySelector(second).style.left = W + "px";
+        var x0 = s === 1 ? 0 : -W;
+        var both = "#pane-a, #pane-b";
+        var tl = gsap.timeline({ paused: true });
+        tl.set(both, { x: x0 }, 0);
+        tl.to(both, { x: x0 - s * d1, duration: t1, ease: "power4.in" }, start);
+        tl.to(both, { x: x0 - s * W, duration: t2, ease: "expo.out" }, start + t1);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["whip"] = tl;
+      })();
+    </script>
+  </div>
+</template>

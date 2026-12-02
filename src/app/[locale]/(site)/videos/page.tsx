@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { setRequestLocale, getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { PageBanner } from "@/components/patterns/page-banner";
 import { LoadingGridSkeleton } from "@/components/patterns/state-views";
@@ -23,7 +23,7 @@ export default async function VideosIndexPage({ params }: ChannelPageProps) {
   setRequestLocale(locale);
   const t = await getTranslations("videos");
   const tCommon = await getTranslations("common");
-  
+
   return (
     <div>
       <PageJsonLd page={getSeoPage(locale, ["videos"])} />

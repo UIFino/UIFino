@@ -1,0 +1,30 @@
+[
+  {
+    "path": "SPEC.md",
+    "size": 12288
+  },
+  {
+    "path": "PROMPT.md",
+    "size": 8192
+  },
+  {
+    "path": "NOTICE.md",
+    "size": 8192
+  },
+  {
+    "path": "project/assets/fonts/OFL.txt",
+    "size": 16384
+  },
+  {
+    "path": "project/compositions/intro.html",
+    "size": 5269
+  },
+  {
+    "path": "project/hyperframes.json",
+    "size": 318
+  },
+  {
+    "path": "project/index.html",
+    "size": 2460
+  }
+]

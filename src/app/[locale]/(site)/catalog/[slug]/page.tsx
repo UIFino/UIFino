@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { PageJsonLd } from "@/components/seo/json-ld";
 import { CatalogDetailView } from "@/features/catalog/catalog-detail";
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: DetailPageProps): Promise<Met
 
 export default async function CatalogDetailPage({ params }: DetailPageProps) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const item = findCatalogBrandById(slug);
   if (!item) {
     notFound();

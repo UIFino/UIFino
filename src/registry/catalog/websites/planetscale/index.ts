@@ -14,8 +14,8 @@ export const planetscaleSpec: CatalogBrandSpec = {
   platformLabel: "Web · Sharded DB Cloud",
   category: "DevTools",
   tags: ["devtools", "light", "brutalist", "monospace", "sharp"],
-  shortTagsZh: ["桌面网站", "开发工具", "等宽粗犷", "零圆角框"],
-  shortTagsEn: ["Website", "DevTools", "Monospace Brutalist", "Zero Radius"],
+  shortTagsZh: ["等宽粗犷", "零圆角框", "白皮书风", "ASCII图"],
+  shortTagsEn: ["Monospace Brutalist", "Zero Radius", "Whitepaper", "ASCII Art"],
   goodForZh: ["硬核引擎", "白皮书站", "基准测试", "极客文档"],
   goodForEn: ["Database Engines", "Technical Manifestos", "Benchmark Sites", "RFC Docs"],
   notForZh: ["视觉画廊", "奢侈品牌", "情感社交"],
@@ -45,7 +45,7 @@ export const planetscaleSpec: CatalogBrandSpec = {
     ink: "#000000",
     muted: "#414141",
     accent: "#F35815",
-    accentFg: "#FFFFFF"
+    accentFg: "#111111"
   },
   dark: {
     canvas: "#111111",
@@ -55,7 +55,7 @@ export const planetscaleSpec: CatalogBrandSpec = {
     ink: "#FAFAFA",
     muted: "#A3A3A3",
     accent: "#F35815",
-    accentFg: "#FFFFFF"
+    accentFg: "#111111"
   },
   rules: [
     "Enforce strict 0px border-radius across every button, tab, table cell, input, and callout box—zero rounded pills or soft shadows.",

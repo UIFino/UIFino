@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const polarScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-02",
   containerMaxWidth: "1200px",
   pages: [
     {
@@ -17,18 +17,18 @@ export const polarScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏导航",
           nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
-          layoutEn: "3-Zone Header",
+          layoutZh: "极简顶栏",
+          layoutEn: "Minimal Top Bar",
           noteZh: "实测高度 72px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
           noteEn: "Measured 72px top navigation bar with brand mark, primary links, and CTA.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.12
+              heightPct: 0.52
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.47
+              heightPct: 0.45
             }
           }
         },
@@ -36,18 +36,18 @@ export const polarScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "核心首屏与视觉焦点",
           nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
+          layoutZh: "黑金首屏舞台",
+          layoutEn: "Monochrome Hero",
           noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
           noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
           bounds: {
             desktop: {
-              topPct: 2.12,
-              heightPct: 25.89
+              topPct: 0.52,
+              heightPct: 27.49
             },
             mobile: {
-              topPct: 3.47,
-              heightPct: 24.32
+              topPct: 0.45,
+              heightPct: 27.34
             }
           }
         },
@@ -55,8 +55,8 @@ export const polarScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "核心能力展示与交互卡片",
           nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
+          layoutZh: "用法矩阵预览",
+          layoutEn: "Usage + Previews",
           noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
           noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
           bounds: {
@@ -74,8 +74,8 @@ export const polarScrapedData: CatalogScrapedData = {
           index: "04",
           nameZh: "深度架构、生态集成与客户验证",
           nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
+          layoutZh: "架构与证言",
+          layoutEn: "Modules + Proof",
           noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
           noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
           bounds: {
@@ -93,8 +93,8 @@ export const polarScrapedData: CatalogScrapedData = {
           index: "05",
           nameZh: "底部转化收口与多列目录页脚",
           nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
+          layoutZh: "行动与黑页脚",
+          layoutEn: "CTA + Dark Footer",
           noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
           noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
           bounds: {
@@ -123,18 +123,18 @@ export const polarScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏导航",
           nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
+          layoutZh: "极简顶栏",
+          layoutEn: "Minimal Top Bar",
           noteZh: "实测高度 72px，跨页面保持一致导航结构与操作入口。",
           noteEn: "Measured 72px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.25
+              heightPct: 1.65
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.47
+              heightPct: 1.11
             }
           }
         },
@@ -142,18 +142,18 @@ export const polarScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "定价方案主体内容区",
           nameEn: "Pricing Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
+          layoutZh: "定价细节表",
+          layoutEn: "Pricing Matrix",
           noteZh: "完整承接 /resources/pricing 页面的核心信息密度、层级节奏与交互组件。",
           noteEn: "Delivers the core structured layout and interactive modules of /resources/pricing.",
           bounds: {
             desktop: {
-              topPct: 2.25,
-              heightPct: 80.87
+              topPct: 1.65,
+              heightPct: 81.47
             },
             mobile: {
-              topPct: 3.47,
-              heightPct: 77.03
+              topPct: 1.11,
+              heightPct: 79.39
             }
           }
         },
@@ -161,8 +161,8 @@ export const polarScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "底部导航与品牌页脚",
           nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
+          layoutZh: "黑底目录页脚",
+          layoutEn: "Dark Sitemap Foot",
           noteZh: "延续首页统一页脚架构与次级导航。",
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
@@ -191,18 +191,18 @@ export const polarScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏导航",
           nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
+          layoutZh: "极简顶栏",
+          layoutEn: "Minimal Top Bar",
           noteZh: "实测高度 72px，跨页面保持一致导航结构与操作入口。",
           noteEn: "Measured 72px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 3.05
+              heightPct: 2.55
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.47
+              heightPct: 1.7
             }
           }
         },
@@ -210,18 +210,18 @@ export const polarScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "技术博客主体内容区",
           nameEn: "Blog Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
+          layoutZh: "技术博客流",
+          layoutEn: "Engineering Blog",
           noteZh: "完整承接 /blog 页面的核心信息密度、层级节奏与交互组件。",
           noteEn: "Delivers the core structured layout and interactive modules of /blog.",
           bounds: {
             desktop: {
-              topPct: 3.05,
-              heightPct: 76.95
+              topPct: 2.55,
+              heightPct: 77.45
             },
             mobile: {
-              topPct: 3.47,
-              heightPct: 77.03
+              topPct: 1.7,
+              heightPct: 78.8
             }
           }
         },
@@ -229,8 +229,8 @@ export const polarScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "底部导航与品牌页脚",
           nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
+          layoutZh: "黑底目录页脚",
+          layoutEn: "Dark Sitemap Foot",
           noteZh: "延续首页统一页脚架构与次级导航。",
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
@@ -259,18 +259,18 @@ export const polarScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏导航",
           nameEn: "Top Navigation Bar",
-          layoutZh: "复用全站统一顶栏",
-          layoutEn: "Shared Global Header",
+          layoutZh: "极简顶栏",
+          layoutEn: "Minimal Top Bar",
           noteZh: "实测高度 72px，跨页面保持一致导航结构与操作入口。",
           noteEn: "Measured 72px global header consistent across subpages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 3.24
+              heightPct: 2.76
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.47
+              heightPct: 1.73
             }
           }
         },
@@ -278,18 +278,18 @@ export const polarScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "技术文档主体内容区",
           nameEn: "Docs Main Content",
-          layoutZh: "页首标题 + 核心结构化内容",
-          layoutEn: "Page Header + Main Content",
+          layoutZh: "三栏文档区",
+          layoutEn: "3-Col Docs Hub",
           noteZh: "完整承接 /docs 页面的核心信息密度、层级节奏与交互组件。",
           noteEn: "Delivers the core structured layout and interactive modules of /docs.",
           bounds: {
             desktop: {
-              topPct: 3.24,
-              heightPct: 76.76
+              topPct: 2.76,
+              heightPct: 77.24
             },
             mobile: {
-              topPct: 3.47,
-              heightPct: 77.03
+              topPct: 1.73,
+              heightPct: 78.77
             }
           }
         },
@@ -297,8 +297,8 @@ export const polarScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "底部导航与品牌页脚",
           nameEn: "Global Sitemap Footer",
-          layoutZh: "多列链接与版权收口",
-          layoutEn: "Multi-Column Footer",
+          layoutZh: "黑底目录页脚",
+          layoutEn: "Dark Sitemap Foot",
           noteZh: "延续首页统一页脚架构与次级导航。",
           noteEn: "Consistent closing footer matching the home route.",
           bounds: {
@@ -342,7 +342,7 @@ export const polarScrapedData: CatalogScrapedData = {
       id: "polar-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 648px (y: 252px)",
+      bbox: "1440 × 840px (y: 2402px)",
       img: "/catalog/polar/sections/03-section.jpg",
       nameZh: "核心功能矩阵与演示区",
       nameEn: "Core Capabilities & Demo Section",
@@ -353,7 +353,7 @@ export const polarScrapedData: CatalogScrapedData = {
       id: "polar-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 396px (y: 504px)",
+      bbox: "1440 × 840px (y: 7226px)",
       img: "/catalog/polar/sections/04-section.jpg",
       nameZh: "生态集成与客户验证区",
       nameEn: "Ecosystem & Customer Proof Section",
@@ -364,7 +364,7 @@ export const polarScrapedData: CatalogScrapedData = {
       id: "polar-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 840px (/pricing y: 80px)",
+      bbox: "1440 × 860px (/pricing y: 80px)",
       img: "/catalog/polar/sections/05-pricing-tiers.jpg",
       nameZh: "方案对比与子页结构",
       nameEn: "Pricing & Subpage Architecture",
@@ -375,7 +375,7 @@ export const polarScrapedData: CatalogScrapedData = {
       id: "polar-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 580px (y: 320px)",
+      bbox: "1440 × 640px (y: 13163px)",
       img: "/catalog/polar/sections/06-footer.jpg",
       nameZh: "多列目录与品牌页脚",
       nameEn: "Multi-Column Sitemap Footer",

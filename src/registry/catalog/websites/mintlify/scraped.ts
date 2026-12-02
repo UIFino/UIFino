@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const mintlifyScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-02",
   containerMaxWidth: "1088px",
   pages: [
     {
@@ -17,18 +17,18 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "纯白细线通栏顶栏",
           nameEn: "Pure-White Hairline Top Navbar",
-          layoutZh: "左绿叶标中 4 链右黑白双钮",
-          layoutEn: "3-Zone Light Header",
+          layoutZh: "三段白顶栏",
+          layoutEn: "Light Header",
           noteZh: "高度 65px，纯白底配 1px #F1F0EE 底线、翡翠叶 mintlify 标、4 项精简菜单以及 4px 描边 Sign in / 纯黑 Contact sales 按钮。",
           noteEn: "65px pure-white navbar with 1px #F1F0EE border, dual-green leaf mark, 4 links, bordered Sign in, and #08090A Contact sales CTA.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 1.91
+              heightPct: 0.7
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.25
+              heightPct: 0.46
             }
           }
         },
@@ -36,18 +36,18 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "翡翠流线首屏、实景文档窗与客户网格",
           nameEn: "Emerald-Ribbon Hero, Live Docs UI & Logos",
-          layoutZh: "左衬线标题右实景窗 + 8 格客户墙",
-          layoutEn: "Split Serif Hero + 8-Logo Grid",
-          noteZh: "左侧 50px arizonaFlare 刃口衬线标题配实时 Agent traffic 数据眉标与黑白双钮，右侧流淌浅绿丝带与三栏文档界面，下方接 2×4 暖米白客户徽标卡与实时遥测条。",
-          noteEn: "50px editorial serif headline and Agent traffic eyebrow opposite an embedded 3-column docs preview over sweeping emerald ribbons and a 2x4 warm-ivory logo grid.",
+          layoutZh: "衬线流线首屏",
+          layoutEn: "Split Hero + UI",
+          noteZh: "左侧 50px 刃口衬线标题配实时 Agent traffic 数据眉标与黑白双钮，右侧流淌浅绿丝带与三栏文档界面，下方接 2×4 暖米白客户徽标卡。",
+          noteEn: "50px editorial serif headline and Agent traffic eyebrow opposite an embedded 3-column docs preview over sweeping emerald ribbons and a 2x4 ivory logo grid.",
           bounds: {
             desktop: {
-              topPct: 1.91,
-              heightPct: 15.38
+              topPct: 0.7,
+              heightPct: 19.28
             },
             mobile: {
-              topPct: 3.25,
-              heightPct: 10.97
+              topPct: 0.46,
+              heightPct: 19.54
             }
           }
         },
@@ -55,18 +55,18 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "暖米白知识栈与多代理协作 Bento 矩阵",
           nameEn: "Warm-Ivory Knowledge Stack & Agent Bento",
-          layoutZh: "双色标题 + 暖白圆角图解卡",
-          layoutEn: "Bento Grid on #F9F6F3",
-          noteZh: "纯白底板上以柔和暖米白（#F9F6F3）圆角卡片展示权限控制、生态连接、多代理实时光标协同与自动更新文档工作流。",
-          noteEn: "Warm ivory (#F9F6F3) rounded bento cards illustrating RBAC permissions, LLM ecosystem bridges, and collaborative human/agent cursors.",
+          layoutZh: "暖米白网格卡",
+          layoutEn: "Ivory Bento Grid",
+          noteZh: "纯白底板上以柔和暖米白（#F9F6F3）圆角卡片展示 AI 问答条、自动化文档更新流与多代理协同能力。",
+          noteEn: "Warm ivory (#F9F6F3) rounded bento cards illustrating Ask AI ribbons, auto-updating flows, and agent collaboration.",
           bounds: {
             desktop: {
-              topPct: 17.29,
-              heightPct: 24.26
+              topPct: 19.98,
+              heightPct: 24.3
             },
             mobile: {
-              topPct: 14.22,
-              heightPct: 25.76
+              topPct: 20,
+              heightPct: 26
             }
           }
         },
@@ -74,18 +74,18 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "04",
           nameZh: "企业级规模指标与多彩波纹初创画廊",
           nameEn: "Scale Metrics & Colorful Startup Showcase",
-          layoutZh: "指标统计 + 彩色波纹案例卡",
-          layoutEn: "Stats + Vivid Brand Cards",
-          noteZh: "呈现全球访问与可用性数据后，用高饱和品红/薄荷/深靛/橙红波纹封面卡（Lovable、Kalshi 等）为极简浅白页面注入节奏高潮。",
-          noteEn: "Pairs enterprise reliability figures with a horizontal carousel of vivid wave-textured customer showcase cards (Lovable, Kalshi, etc.).",
+          layoutZh: "指标波纹画廊",
+          layoutEn: "Stats + Showcase",
+          noteZh: "呈现 1.4B+/2B+ 指标线图与高饱和波纹封面案例卡（Lovable、Kalshi 等）为极简浅白页面注入节奏高潮。",
+          noteEn: "Pairs scale metrics charts with vivid wave-textured customer showcase cards (Lovable, Kalshi, etc.).",
           bounds: {
             desktop: {
-              topPct: 41.55,
-              heightPct: 25.39
+              topPct: 44.28,
+              heightPct: 25.4
             },
             mobile: {
-              topPct: 39.98,
-              heightPct: 26.89
+              topPct: 46,
+              heightPct: 24
             }
           }
         },
@@ -93,18 +93,18 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "05",
           nameZh: "最新更新、收尾行动与折叠常见问题",
           nameEn: "Latest Updates, Closing Banner & FAQ",
-          layoutZh: "博客卡 + 转化条 + 问答",
-          layoutEn: "Updates + CTA + FAQ",
+          layoutZh: "动态与问答",
+          layoutEn: "Updates + FAQ",
           noteZh: "依次排列工程动态文章卡、简洁单行转化条与折叠式 FAQ，全程维持极高留白透气感。",
           noteEn: "Airy sequence of latest product updates, concise CTA band, and clean accordion FAQ.",
           bounds: {
             desktop: {
-              topPct: 66.94,
-              heightPct: 17.18
+              topPct: 69.68,
+              heightPct: 23.01
             },
             mobile: {
-              topPct: 66.87,
-              heightPct: 13.64
+              topPct: 70,
+              heightPct: 22
             }
           }
         },
@@ -112,18 +112,18 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "06",
           nameZh: "点阵装饰五列目录与主题切换页脚",
           nameEn: "Dot-Matrix 5-Column Sitemap & Theme Footer",
-          layoutZh: "左标状态 + 5 列目录 + 底栏主题切",
-          layoutEn: "Status + 5 Cols + Theme",
-          noteZh: "左右两侧以极淡绿色建筑点阵衬底，中间五列明晰目录，左侧放绿点 All systems normal 徽标，左下提供亮/暗/系统三态切换器。",
-          noteEn: "Flanked by subtle architectural dot matrices, featuring 5 clean columns, an operational status pill, and a 3-way theme toggle bottom-left.",
+          layoutZh: "五列主题页脚",
+          layoutEn: "5-Col Footer",
+          noteZh: "左右以极淡点阵衬底，中间五列明晰目录，左侧放绿点 All systems normal 徽标，左下提供三态主题切换器。",
+          noteEn: "Flanked by architectural dot matrices, balancing 5 columns, a live status pill, and bottom theme toggle.",
           bounds: {
             desktop: {
-              topPct: 84.12,
-              heightPct: 15.88
+              topPct: 92.69,
+              heightPct: 7.31
             },
             mobile: {
-              topPct: 80.51,
-              heightPct: 19.49
+              topPct: 92,
+              heightPct: 8
             }
           }
         }
@@ -142,37 +142,37 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏",
           nameEn: "Top Navbar",
-          layoutZh: "左绿叶标中 4 链右黑白双钮",
-          layoutEn: "3-Zone Light Header",
+          layoutZh: "三段白顶栏",
+          layoutEn: "Light Header",
           noteZh: "高度 65px，延续纯白细线导航栏。",
           noteEn: "65px pure-white navbar consistent with the home route.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.6
+              heightPct: 0.88
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.25
+              heightPct: 0.6
             }
           }
         },
         {
           index: "02",
-          nameZh: "四档暖米白套餐卡与客户徽标墙",
-          nameEn: "4-Tier Warm-Ivory Plan Cards & Logos",
-          layoutZh: "衬线首屏 + 4 列暖白卡",
-          layoutEn: "Serif Hero + 4-Col Cards",
-          noteZh: "衬线标题 Pricing on your terms 配月/年微绿切换器，Free / Starter ($150) / Pro ($450) / Enterprise 四列暖米白卡底部锚定纯黑 4px 行动钮。",
-          noteEn: "Editorial serif title and Monthly/Annual toggle above 4 #F9F6F3 cards with serif pricing numerals and solid #08090A CTAs.",
+          nameZh: "三档桌面 / 四档移动暖米白套餐卡",
+          nameEn: "3-Col Desktop / 4-Tier Mobile Plan Cards",
+          layoutZh: "三档暖白卡片",
+          layoutEn: "Ivory Plan Cards",
+          noteZh: "桌面端并置 Free / Pro ($450) / Enterprise 三列暖米白卡片，移动端纵向展开含 Starter ($150) 共四档，顶部配月/年切换器与纯黑行动钮。",
+          noteEn: "Desktop centers 3 warm-ivory cards (Free, Pro $450, Enterprise) while mobile stacks 4 tiers including Starter ($150) below the Monthly/Annual toggle.",
           bounds: {
             desktop: {
-              topPct: 2.6,
-              heightPct: 15.51
+              topPct: 0.88,
+              heightPct: 24.12
             },
             mobile: {
-              topPct: 3.25,
-              heightPct: 24.32
+              topPct: 0.6,
+              heightPct: 24.4
             }
           }
         },
@@ -180,18 +180,18 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "全量功能对照表、初创扶持与问答",
           nameEn: "Full Feature Comparison, Startups & FAQ",
-          layoutZh: "白底细线矩阵 + 案例 + 问答",
-          layoutEn: "Feature Matrix + FAQ",
+          layoutZh: "对比矩阵问答",
+          layoutEn: "Feature Matrix",
           noteZh: "逐项比对编辑器席位、AI 助手、认证、SLA 与合规能力，后接初创扶持计划与折叠计费问答。",
-          noteEn: "Detailed white hairline matrix comparing editor seats, AI assistant, auth, and SLAs, followed by startups program and FAQ.",
+          noteEn: "Detailed white hairline matrix comparing editor seats, AI assistant, auth, and SLAs.",
           bounds: {
             desktop: {
-              topPct: 18.11,
-              heightPct: 61.89
+              topPct: 25,
+              heightPct: 65.85
             },
             mobile: {
-              topPct: 27.57,
-              heightPct: 52.93
+              topPct: 25,
+              heightPct: 65
             }
           }
         },
@@ -199,18 +199,18 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "04",
           nameZh: "五列点阵目录页脚",
           nameEn: "5-Column Dot-Matrix Footer",
-          layoutZh: "左标状态 + 5 列目录 + 主题切",
-          layoutEn: "5-Col Light Footer",
+          layoutZh: "五列主题页脚",
+          layoutEn: "5-Col Footer",
           noteZh: "统一白底五列目录与底部主题切换器。",
           noteEn: "Standard 5-column white footer with theme switcher.",
           bounds: {
             desktop: {
-              topPct: 80,
-              heightPct: 20
+              topPct: 90.85,
+              heightPct: 9.15
             },
             mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
+              topPct: 90,
+              heightPct: 10
             }
           }
         }
@@ -229,18 +229,18 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏",
           nameEn: "Top Navbar",
-          layoutZh: "左绿叶标中 4 链右黑白双钮",
-          layoutEn: "3-Zone Light Header",
+          layoutZh: "三段白顶栏",
+          layoutEn: "Light Header",
           noteZh: "高度 65px，全站共享的纯白细线顶栏。",
           noteEn: "65px light header shared across editorial pages.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.6
+              heightPct: 1.44
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.25
+              heightPct: 0.61
             }
           }
         },
@@ -248,18 +248,18 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "精选文章与产品工程动态卡片流",
           nameEn: "Featured Stories & Engineering Blog Stream",
-          layoutZh: "频道头 + 多列图文卡 + 收尾",
-          layoutEn: "Editorial Card Grid",
+          layoutZh: "图文博客网格",
+          layoutEn: "Blog Card Grid",
           noteZh: "以极简留白卡片承载 Agent 文档范式、产品发布与设计工程文章，底部衔接统一转化条。",
-          noteEn: "Airy multi-column blog grid highlighting agent documentation essays and product releases above the closing banner.",
+          noteEn: "Airy multi-column blog grid highlighting agent documentation essays and product releases.",
           bounds: {
             desktop: {
-              topPct: 2.6,
-              heightPct: 77.4
+              topPct: 1.44,
+              heightPct: 83.54
             },
             mobile: {
-              topPct: 3.25,
-              heightPct: 77.25
+              topPct: 0.61,
+              heightPct: 89.39
             }
           }
         },
@@ -267,18 +267,18 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "五列点阵目录页脚",
           nameEn: "5-Column Dot-Matrix Footer",
-          layoutZh: "左标状态 + 5 列目录 + 主题切",
-          layoutEn: "5-Col Light Footer",
+          layoutZh: "五列主题页脚",
+          layoutEn: "5-Col Footer",
           noteZh: "收口至标准白底五列目录页脚。",
           noteEn: "Consistent 5-column Mintlify footer.",
           bounds: {
             desktop: {
-              topPct: 80,
-              heightPct: 20
+              topPct: 84.98,
+              heightPct: 15.02
             },
             mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
+              topPct: 90,
+              heightPct: 10
             }
           }
         }
@@ -297,18 +297,18 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏",
           nameEn: "Top Navbar",
-          layoutZh: "左绿叶标中 4 链右黑白双钮",
-          layoutEn: "3-Zone Light Header",
+          layoutZh: "三段白顶栏",
+          layoutEn: "Light Header",
           noteZh: "高度 65px，保持一致的纯白细线顶栏。",
           noteEn: "65px pure-white top navigation bar.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.6
+              heightPct: 0.96
             },
             mobile: {
               topPct: 0,
-              heightPct: 3.25
+              heightPct: 0.44
             }
           }
         },
@@ -316,18 +316,18 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "标杆企业文档案例画廊与数据证言",
           nameEn: "Enterprise Docs Showcase & Proof Wall",
-          layoutZh: "案例卡片墙 + 行业证言",
-          layoutEn: "Case Gallery + Quotes",
+          layoutZh: "案例波纹卡片",
+          layoutEn: "Customer Showcase",
           noteZh: "集中呈现 AI 与云基础设施标杆团队采用 Mintlify 重构技术文档的视觉成效与指标提升。",
           noteEn: "Showcases how top AI and cloud engineering teams power their documentation portals with Mintlify.",
           bounds: {
             desktop: {
-              topPct: 2.6,
-              heightPct: 77.4
+              topPct: 0.96,
+              heightPct: 89.01
             },
             mobile: {
-              topPct: 3.25,
-              heightPct: 77.25
+              topPct: 0.44,
+              heightPct: 89.56
             }
           }
         },
@@ -335,18 +335,18 @@ export const mintlifyScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "五列点阵目录页脚",
           nameEn: "5-Column Dot-Matrix Footer",
-          layoutZh: "左标状态 + 5 列目录 + 主题切",
-          layoutEn: "5-Col Light Footer",
+          layoutZh: "五列主题页脚",
+          layoutEn: "5-Col Footer",
           noteZh: "统一白底五列目录页脚。",
           noteEn: "Standard 5-column white footer.",
           bounds: {
             desktop: {
-              topPct: 80,
-              heightPct: 20
+              topPct: 89.97,
+              heightPct: 10.03
             },
             mobile: {
-              topPct: 80.5,
-              heightPct: 19.5
+              topPct: 90,
+              heightPct: 10
             }
           }
         }
@@ -373,41 +373,41 @@ export const mintlifyScrapedData: CatalogScrapedData = {
       selector: "<section>",
       bbox: "1440 × 840px (y: 65px)",
       img: "/catalog/mintlify/sections/02-hero.jpg",
-      noteZh: "50px 刃口衬线主标题配浅绿数据眉标，斜穿而过的翠绿曲线托起高保真三栏文档实景窗口与浮动 Ask assistant 入口。",
+      noteZh: "50px 刃口衬线主标题配浅绿数据眉标，斜穿而过的翠绿曲线托起高保真三栏文档实景窗口。",
       noteEn: "50px flared-serif headline and emerald telemetry badge paired with sweeping green sine ribbons and an embedded 3-pane docs window."
     },
     {
       id: "mintlify-sec-03",
       index: "03",
-      nameZh: "暖米白 Bento 能力卡与多代理光标",
-      nameEn: "Warm-Ivory Bento Cards & Agent Cursors",
+      nameZh: "暖米白 Bento 知识栈与 Ask AI 动效卡",
+      nameEn: "Warm-Ivory Knowledge Stack Bento Grid",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 2231px)",
+      bbox: "1440 × 820px (y: 1655px)",
       img: "/catalog/mintlify/sections/03-section.jpg",
-      noteZh: "三列 #F9F6F3 暖白圆角卡片克制地呈现角色权限、Anthropic/OpenAI 接入与多代理协同光标，无冗余重阴影。",
-      noteEn: "3-column #F9F6F3 warm-ivory cards illustrating RBAC roles, AI model integrations, and live multi-agent editing cursors."
+      noteZh: "两列 #F9F6F3 暖米白圆角卡片展示流动绿线托起的 Ask AI anything 胶囊输入与自动文档更新流。",
+      noteEn: "Two-column #F9F6F3 warm-ivory bento cards showcasing the emerald-ribbon Ask AI input and self-updating checklist flows."
     },
     {
       id: "mintlify-sec-04",
       index: "04",
-      nameZh: "初创生态高饱和波纹封面画廊",
-      nameEn: "Vivid Wave-Textured Startup Gallery",
+      nameZh: "智能体流量曲线与企业规模指标",
+      nameEn: "Agent Traffic Curve & Reliability Stats",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 4833px)",
+      bbox: "1440 × 820px (y: 4100px)",
       img: "/catalog/mintlify/sections/04-section.jpg",
-      noteZh: "极简浅白通栏之上横向排列品红、翠绿、深紫与橘红波纹客户封面卡，形成强烈的画廊级视觉聚焦点。",
-      noteEn: "Horizontal showcase of vibrant magenta, mint, indigo, and orange wave cards punctuating the restrained white editorial layout."
+      noteZh: "以翠绿与石墨双曲线对比呈现 Agents vs People 流量跃升，下方三列对齐 1.4B+ / 2B+ / 99.99% 可靠性数字。",
+      noteEn: "Editorial Agents vs People spline chart paired with three hairline-divided scale KPIs (1.4B+, 2B+, 99.99%)."
     },
     {
       id: "mintlify-sec-05",
       index: "05",
-      nameZh: "四档暖米白衬线定价卡片组",
-      nameEn: "4-Tier Warm-Ivory Serif Pricing Cards",
+      nameZh: "暖米白衬线定价卡片组",
+      nameEn: "Warm-Ivory Serif Pricing Cards",
       selector: "<section>",
       bbox: "1440 × 840px (/pricing y: 110px)",
       img: "/catalog/mintlify/sections/05-pricing-tiers.jpg",
-      noteZh: "衬线数字标价搭配 #F9F6F3 暖白卡片、翠绿加号增项标记与等宽纯黑 4px 行动按钮，兼顾出版物优雅与 SaaS 清晰度。",
-      noteEn: "Serif price numerals inside #F9F6F3 cards with emerald + indicators and full-width 4px #08090A buttons."
+      noteZh: "衬线标题 Pricing on your terms 下排布 Free / Pro / Enterprise 三列 #F9F6F3 卡片与月/年翡翠切换器。",
+      noteEn: "Editorial serif heading above Free, Pro ($450/mo), and Enterprise ivory cards with an emerald Monthly/Annual switch."
     },
     {
       id: "mintlify-sec-06",
@@ -415,7 +415,7 @@ export const mintlifyScrapedData: CatalogScrapedData = {
       nameZh: "五列微点阵目录与三态主题页脚",
       nameEn: "5-Column Dot-Grid Footer & Theme Toggle",
       selector: "<footer>",
-      bbox: "1440 × 677px (y: 8618px)",
+      bbox: "1440 × 677px (y: 8581px)",
       img: "/catalog/mintlify/sections/06-footer.jpg",
       noteZh: "左右极淡点阵纹理收边，中间五列高留白目录配绿点运行状态卡与底栏亮/暗/自动主题切换开关。",
       noteEn: "Flanked by subtle side dot patterns, balancing 5 airy columns, a bordered status indicator, and a bottom-left theme switcher."

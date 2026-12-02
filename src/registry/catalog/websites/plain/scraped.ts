@@ -1,7 +1,7 @@
 import type { CatalogScrapedData } from "@/core/design-md";
 
 export const plainScrapedData: CatalogScrapedData = {
-  capturedAt: "2026-11-28",
+  capturedAt: "2026-12-02",
   containerMaxWidth: "1200px",
   pages: [
     {
@@ -17,18 +17,18 @@ export const plainScrapedData: CatalogScrapedData = {
           index: "01",
           nameZh: "通栏顶栏导航",
           nameEn: "Top Navigation Bar",
-          layoutZh: "左品牌标中导航右行动钮",
+          layoutZh: "三段白顶栏",
           layoutEn: "3-Zone Header",
-          noteZh: "实测高度 72px，顶部核心品牌标识、主导航链接与行动按钮布局清晰。",
-          noteEn: "Measured 72px top navigation bar with brand mark, primary links, and CTA.",
+          noteZh: "实测高度 57px，纯净白底配翠绿 P 标、五项产品导航与胶囊描边 Sign in / 深松绿 Book a demo 按钮。",
+          noteEn: "Measured 57px crisp top navigation bar with brand mark, links, and pill CTAs.",
           bounds: {
             desktop: {
               topPct: 0,
-              heightPct: 2.12
+              heightPct: 0.65
             },
             mobile: {
               topPct: 0,
-              heightPct: 13.33
+              heightPct: 0.56
             }
           }
         },
@@ -36,18 +36,18 @@ export const plainScrapedData: CatalogScrapedData = {
           index: "02",
           nameZh: "核心首屏与视觉焦点",
           nameEn: "Primary Hero & Visual Anchor",
-          layoutZh: "大字号主标题 + 行动按钮 + 产品实景",
-          layoutEn: "Hero Headline + CTA + Visual",
-          noteZh: "首屏以高对比标题层次、精炼副标题与高辨识产品界面/视觉焦点确立全站基调。",
-          noteEn: "Establishes brand hierarchy with display typography, concise value copy, and product showcase.",
+          layoutZh: "叠层工作台屏",
+          layoutEn: "Layered Hero UI",
+          noteZh: "左侧 48px 紧距主标与深松绿双胶囊，右侧叠加暗色 CLI 终端与 Ollo 工单实景弹窗，下方接 8 企徽标 Strip。",
+          noteEn: "Split hero pairing bold geometric typography with overlapping dark CLI terminal and live support thread frames.",
           bounds: {
             desktop: {
-              topPct: 2.12,
-              heightPct: 25.9
+              topPct: 0.65,
+              heightPct: 13.35
             },
             mobile: {
-              topPct: 13.33,
-              heightPct: 21.05
+              topPct: 0.56,
+              heightPct: 14.44
             }
           }
         },
@@ -55,18 +55,18 @@ export const plainScrapedData: CatalogScrapedData = {
           index: "03",
           nameZh: "核心能力展示与交互卡片",
           nameEn: "Core Capabilities & Interactive Cards",
-          layoutZh: "结构化特性网格与实时预览",
-          layoutEn: "Feature Grid & Live Preview",
-          noteZh: "通过规整网格卡片、实时产品画面与克制细线边界展示核心工作流。",
-          noteEn: "Presents core workflows through structured grids, crisp hairlines, and live UI frames.",
+          layoutZh: "多代理协作",
+          layoutEn: "Agent Workspace",
+          noteZh: "高白留白工作台展示与 6 栏特性图标网、Sourcegraph 客户引述及 Sidekick / Customer Agent 分栏说明。",
+          noteEn: "Breaks down omni-channel inbox threads, Sidekick triage, and Customer Agent automation cleanly on #FFFFFF.",
           bounds: {
             desktop: {
-              topPct: 28.02,
-              heightPct: 30.2
+              topPct: 14,
+              heightPct: 48
             },
             mobile: {
-              topPct: 34.38,
-              heightPct: 24.56
+              topPct: 15,
+              heightPct: 47
             }
           }
         },
@@ -74,18 +74,18 @@ export const plainScrapedData: CatalogScrapedData = {
           index: "04",
           nameZh: "深度架构、生态集成与客户验证",
           nameEn: "Architecture, Ecosystem & Social Proof",
-          layoutZh: "客户徽标墙 + 技术细节模块",
-          layoutEn: "Logo Proof + Deep-Dive Modules",
-          noteZh: "结合标杆客户背书、技术性能对照或集成矩阵巩固产品信任度。",
-          noteEn: "Combines customer logos, architectural detail, and ecosystem integrations.",
+          layoutZh: "酒红证言带",
+          layoutEn: "Oxblood Proof Band",
+          noteZh: "整段切至深酒红（#28060E）高反差舞台展示 Vercel 视频与 n8n/Resend 指标，下接迁移效率与合规徽章。",
+          noteEn: "Full-bleed #28060E oxblood proof chapter featuring Vercel, n8n, and Resend speed metrics above migration KPIs.",
           bounds: {
             desktop: {
-              topPct: 58.22,
-              heightPct: 25.9
+              topPct: 62,
+              heightPct: 29.38
             },
             mobile: {
-              topPct: 58.94,
-              heightPct: 21.05
+              topPct: 62,
+              heightPct: 26
             }
           }
         },
@@ -93,18 +93,18 @@ export const plainScrapedData: CatalogScrapedData = {
           index: "05",
           nameZh: "底部转化收口与多列目录页脚",
           nameEn: "Closing CTA & Multi-Column Footer",
-          layoutZh: "收尾行动条 + 站点地图页脚",
-          layoutEn: "Closing Banner + Sitemap Footer",
-          noteZh: "以统一转化横幅衔接多列站点地图、法律声明与品牌收口。",
-          noteEn: "Pairs a closing CTA band with a clean multi-column sitemap footer.",
+          layoutZh: "深松绿五列脚",
+          layoutEn: "Forest Footer",
+          noteZh: "深松绿（#193227）大字转化横幅无缝下延为五列全站地图页脚与法律条款。",
+          noteEn: "Closes on a #193227 deep forest-green CTA banner seamlessly flowing into a 5-column sitemap footer.",
           bounds: {
             desktop: {
-              topPct: 84.12,
-              heightPct: 15.88
+              topPct: 91.38,
+              heightPct: 8.62
             },
             mobile: {
-              topPct: 79.99,
-              heightPct: 20.01
+              topPct: 88,
+              heightPct: 12
             }
           }
         }
@@ -116,67 +116,67 @@ export const plainScrapedData: CatalogScrapedData = {
       id: "plain-sec-01",
       index: "01",
       selector: "<header>",
-      bbox: "1440 × 72px (y: 0px)",
+      bbox: "1440 × 57px (y: 0px)",
       img: "/catalog/plain/sections/01-header.jpg",
       nameZh: "通栏顶栏导航",
       nameEn: "Top Navigation Header",
-      noteZh: "实测高度 72px，清晰组织品牌标识、主导航菜单与核心转化按钮。",
-      noteEn: "Measured 72px top bar organizing logo mark, navigation links, and primary CTA."
+      noteZh: "实测高度 57px，纯净白底整齐排列品牌标识、导航菜单与全圆角胶囊按钮。",
+      noteEn: "Measured 57px top bar organizing logo mark, navigation links, and pill CTA."
     },
     {
       id: "plain-sec-02",
       index: "02",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 72px)",
+      bbox: "1440 × 820px (y: 57px)",
       img: "/catalog/plain/sections/02-hero.jpg",
-      nameZh: "首屏标题与产品舞台",
-      nameEn: "Hero Headline & Product Stage",
-      noteZh: "首屏以高对比排版、副标题与核心交互画面建立第一眼品牌辨识度。",
-      noteEn: "Establishes brand identity above the fold with display typography and product visual."
+      nameZh: "叠层工作台首屏与客户徽标带",
+      nameEn: "Hero Headline & Layered Workspace",
+      noteZh: "左对齐紧距大标题配深松绿全圆胶囊，右侧叠放命令行终端与 Sidekick 工单卡片。",
+      noteEn: "Asymmetric hero combining tight typography, forest pills, dark terminal, and Sidekick support mockup."
     },
     {
       id: "plain-sec-03",
       index: "03",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 2480px)",
+      bbox: "1440 × 860px (y: 1088px)",
       img: "/catalog/plain/sections/03-section.jpg",
-      nameZh: "核心功能矩阵与演示区",
-      nameEn: "Core Capabilities & Demo Section",
-      noteZh: "通过网格卡片与实景界面模块清晰拆解核心工作流与技术优势。",
-      noteEn: "Breaks down core workflows with structured grids and live product frames."
+      nameZh: "团队与代理协同工单工作台特写",
+      nameEn: "Unified Team & Agent Workspace Frame",
+      noteZh: "双层窗口实景展现 CLI 与 Ollo 完整 工单详情、Sidekick 代理会话及 ARR 客户字段。",
+      noteEn: "Dual-window workbench pairing Node CLI output with a crisp Ollo support thread details panel."
     },
     {
       id: "plain-sec-04",
       index: "04",
       selector: "<section>",
-      bbox: "1440 × 820px (y: 4960px)",
+      bbox: "1440 × 860px (y: 3237px)",
       img: "/catalog/plain/sections/04-section.jpg",
-      nameZh: "生态集成与客户验证区",
-      nameEn: "Ecosystem & Customer Proof Section",
-      noteZh: "以标杆案例、技术架构或集成矩阵强化产品可信度与节奏变化。",
-      noteEn: "Reinforces credibility through customer proof, benchmarks, or integrations."
+      nameZh: "Sidekick 自动分诊与多代理基础设施",
+      nameEn: "Sidekick Triage & Agent Matrix",
+      noteZh: "以轻量暖石底卡片清晰拆解日志排查、事件聚合与工作流触发条件。",
+      noteEn: "Structured warm-stone mockup illustrating Slack webhook triage and autonomous workflow triggers."
     },
     {
       id: "plain-sec-05",
       index: "05",
       selector: "<section>",
-      bbox: "1440 × 820px (/home y: 6500px)",
+      bbox: "1440 × 720px (y: 5896px)",
       img: "/catalog/plain/sections/05-pricing-tiers.jpg",
-      nameZh: "方案对比与子页结构",
-      nameEn: "Pricing & Subpage Architecture",
-      noteZh: "透明展示套餐梯度或核心子页内容层级，维持全站一致的组件几何规范。",
-      noteEn: "Presents plan tiers or key subpage hierarchy with consistent component geometry."
+      nameZh: "深酒红 Vercel 客户实证反转带",
+      nameEn: "Oxblood Vercel & Migration Proof",
+      noteZh: "全宽切换至 #28060E 深酒红叙事板块，突出 Vercel 解决速度提升 50% 的客户证言与指标。",
+      noteEn: "High-contrast #28060E oxblood narrative band presenting Vercel support velocity gains."
     },
     {
       id: "plain-sec-06",
       index: "06",
       selector: "<footer>",
-      bbox: "1440 × 580px (y: 8276px)",
+      bbox: "1440 × 755px (y: 8000px)",
       img: "/catalog/plain/sections/06-footer.jpg",
-      nameZh: "多列目录与品牌页脚",
-      nameEn: "Multi-Column Sitemap Footer",
-      noteZh: "以结构化链接矩阵、社交入口与法律声明收束整页阅读动线。",
-      noteEn: "Concludes the page with organized sitemap columns and brand links."
+      nameZh: "深松绿五列目录与隐私页脚",
+      nameEn: "Forest-Green 5-Col Sitemap Footer",
+      noteZh: "延续深松绿品牌底色呈现五列高清晰目录以及 Privacy / Security / Terms 条款。",
+      noteEn: "Deep forest-green footer housing 5 clean directory columns and compliance links."
     }
   ],
   measuredColors: [

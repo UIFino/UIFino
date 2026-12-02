@@ -38,6 +38,9 @@ function parseArgs(argv) {
     else if (arg === "--from-spec") out.fromSpec = argv[++i];
     else if (arg === "--out") out.outDir = argv[++i];
     else if (arg === "--max-height") out.maxHeight = Number(argv[++i]);
+    else if (arg === "--port") out.port = Number(argv[++i]);
+    else if (arg === "--sync-bbox") out.syncBbox = true;
+    else if (arg === "--clean-probe") out.cleanProbe = true;
   }
   return out;
 }
@@ -85,6 +88,7 @@ function loadExistingSpec(brandId) {
   const slugMatch = indexSrc.match(/slug:\s*["']([^"']+)["']/);
   const baseUrl = siteUrlMatch ? siteUrlMatch[1] : slugMatch ? `https://${slugMatch[1]}` : "";
   let pages = [];
+  let sections = [];
   if (fs.existsSync(scrapedPath)) {
     const scrapedSrc = fs.readFileSync(scrapedPath, "utf8");
     const jsExpr = scrapedSrc
@@ -102,11 +106,26 @@ function loadExistingSpec(brandId) {
           titleEn: p.titleEn || p.id
         }));
       }
+      if (Array.isArray(data?.sections) && data.sections.length > 0) {
+        sections = data.sections.map((s, idx) => {
+          const m = String(s.bbox || "").match(/(\d+)\s*[×x]\s*(\d+)px(?:\s*\(y:\s*(\d+)px\))?/i);
+          return {
+            index: String(idx + 1).padStart(2, "0"),
+            id: s.id || `${brandId}-sec-${String(idx + 1).padStart(2, "0")}`,
+            selector: s.selector || "<section>",
+            fileName: path.basename(String(s.img || `${String(idx + 1).padStart(2, "0")}-section.jpg`)),
+            img: s.img || "",
+            rawBbox: String(s.bbox || ""),
+            height: m ? Number(m[2]) : idx === 0 ? 68 : 680,
+            y: m && m[3] !== undefined ? Number(m[3]) : idx === 0 ? 0 : idx * 700
+          };
+        });
+      }
     } catch {
       // fallback to auto discovery
     }
   }
-  return { id: brandId, url: baseUrl, pages };
+  return { id: brandId, url: baseUrl, pages, sections, scrapedPath };
 }
 
 async function createCdpClient(wsUrl) {
@@ -791,19 +810,25 @@ async function main() {
   let brandId = args.id;
   let rawUrl = args.url;
   let presetPages = null;
+  let presetSections = null;
+  let scrapedSpecPath = "";
 
   if (args.fromSpec) {
     const loaded = loadExistingSpec(args.fromSpec);
     brandId = loaded.id;
     rawUrl = rawUrl || loaded.url;
+    scrapedSpecPath = loaded.scrapedPath || "";
     if (loaded.pages.length > 0 && !args.pages) {
       presetPages = loaded.pages;
+    }
+    if (loaded.sections && loaded.sections.length > 0) {
+      presetSections = loaded.sections;
     }
   }
 
   if (!brandId || !rawUrl) {
     console.error(
-      'Usage:\n  node harvest-site.mjs --id <brand-id> --url <https://example.com> [--proxy <url>] [--pages "/pricing,/docs"]\n  node harvest-site.mjs --from-spec <brand-id> [--proxy <url>]'
+      'Usage:\n  node harvest-site.mjs --id <brand-id> --url <https://example.com> [--proxy <url>] [--pages "/pricing,/docs"]\n  node harvest-site.mjs --from-spec <brand-id> [--port 19810] [--sync-bbox] [--clean-probe]'
     );
     process.exit(1);
   }
@@ -827,7 +852,7 @@ async function main() {
 
   const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), `uifino-hd-${brandId}-`));
   const tileTmpDir = fs.mkdtempSync(path.join(os.tmpdir(), `uifino-tiles-${brandId}-`));
-  const debugPort = 19800 + Math.floor(Math.random() * 900);
+  const debugPort = args.port || 19800 + Math.floor(Math.random() * 900);
 
   const launchArgs = [
     "--headless=new",
@@ -931,30 +956,34 @@ async function main() {
     for (const pg of targetPages) {
       const fullUrl = pg.url && /^https?:\/\//i.test(pg.url) ? pg.url : `${origin}${pg.path}`;
       const isLogin = pg.id === "login";
+      const canReuseHome =
+        pg.id === "home" && fullUrl.replace(/\/+$/, "") === baseUrl.replace(/\/+$/, "");
       console.log(`[harvest-v3-2x] Capturing ${pg.id} (2x Retina) -> ${fullUrl}`);
 
       // --- Desktop 2x Retina (2880px wide) ---
-      await cdp.send("Emulation.setDeviceMetricsOverride", {
-        width: 1440,
-        height: 900,
-        deviceScaleFactor: 2,
-        mobile: false
-      });
-      await navigateAndWait(cdp, fullUrl);
+      if (!canReuseHome) {
+        await cdp.send("Emulation.setDeviceMetricsOverride", {
+          width: 1440,
+          height: 900,
+          deviceScaleFactor: 2,
+          mobile: false
+        });
+        await navigateAndWait(cdp, fullUrl);
 
-      const subGate = await detectPageGateOrCrash(cdp, pg.id);
-      if (subGate.blocked) {
-        if (pg.id === "home") {
-          console.error(`[BLOCKED_BY_CHALLENGE] ${fullUrl} -> ${subGate.reason}`);
-          cdp.close();
-          process.exit(4);
+        const subGate = await detectPageGateOrCrash(cdp, pg.id);
+        if (subGate.blocked) {
+          if (pg.id === "home") {
+            console.error(`[BLOCKED_BY_CHALLENGE] ${fullUrl} -> ${subGate.reason}`);
+            cdp.close();
+            process.exit(4);
+          }
+          console.warn(`[skip] Subpage ${fullUrl} skipped: ${subGate.reason}`);
+          continue;
         }
-        console.warn(`[skip] Subpage ${fullUrl} skipped: ${subGate.reason}`);
-        continue;
-      }
 
-      await dismissBlockingOverlays(cdp, isLogin);
-      await triggerLazyAndReturnTop(cdp, maxHeightCap);
+        await dismissBlockingOverlays(cdp, isLogin);
+        await triggerLazyAndReturnTop(cdp, maxHeightCap);
+      }
       await dismissBlockingOverlays(cdp, isLogin);
 
       if (pg.id === "changelog") {
@@ -975,37 +1004,99 @@ async function main() {
       );
 
       if (pg.id === "home") {
-        const sliceCandidates = desktopBands.slice(0, 6);
-        for (let i = 0; i < sliceCandidates.length; i += 1) {
-          const b = sliceCandidates[i];
-          const code = String(sectionSlices.length + 1).padStart(2, "0");
-          const fileName = `${code}-${b.tag}.jpg`;
-          const sliceCssH = Math.min(Math.max(56, b.height), 840);
-          const { data: slicePngB64 } = await cdp.send("Page.captureScreenshot", {
-            format: "png",
-            captureBeyondViewport: true,
-            clip: { x: 0, y: b.top, width: 1440, height: sliceCssH, scale: 1 }
-          });
-          const slicePngTmp = path.join(tileTmpDir, `slice-${code}.png`);
-          await fsp.writeFile(slicePngTmp, Buffer.from(slicePngB64, "base64"));
-          const sliceOutPath = path.join(sectionsDir, fileName);
-          const sliceMeta = runStitchPy(["encode", slicePngTmp, sliceOutPath, "--quality", "93"]);
-          await fsp.unlink(slicePngTmp).catch(() => {});
+        if (presetSections && presetSections.length > 0) {
+          const totalCssH = deskMeta.cssHeight;
+          const liveHeaderH =
+            desktopBands[0] && desktopBands[0].top === 0 && desktopBands[0].height >= 44 && desktopBands[0].height <= 185
+              ? desktopBands[0].height
+              : null;
+          let prevEnd = 0;
+          for (let i = 0; i < presetSections.length; i += 1) {
+            const ps = presetSections[i];
+            const isHeader = i === 0 && (ps.selector === "<header>" || ps.fileName.includes("header"));
+            const isFooter = i === presetSections.length - 1 && (ps.selector === "<footer>" || ps.fileName.includes("footer"));
+            let sliceH = Math.min(Math.max(56, ps.height || 680), 840);
+            let sliceY = Math.max(0, ps.y || 0);
 
-          const sha = crypto.createHash("sha256").update(fs.readFileSync(sliceOutPath)).digest("hex");
-          if (seenSliceHashes.has(sha) || sliceMeta.bytes < 6000) {
-            await fsp.unlink(sliceOutPath).catch(() => {});
-            console.warn(`[skip] Dropped duplicate or blank slice at y=${b.top}px`);
-            continue;
+            if (isHeader) {
+              sliceY = 0;
+              if (liveHeaderH !== null && Math.abs(liveHeaderH - sliceH) <= 60) {
+                sliceH = Math.min(Math.max(56, liveHeaderH), 185);
+              }
+            } else if (i === 1 && prevEnd > 0 && ps.y > 0 && Math.abs(ps.y - prevEnd) <= 80) {
+              sliceY = prevEnd;
+            } else if (isFooter) {
+              const footBand = desktopBands[desktopBands.length - 1];
+              if (footBand && footBand.tag === "footer" && footBand.height >= 120) {
+                sliceH = Math.min(Math.max(120, footBand.height), 840);
+                sliceY = Math.max(0, Math.min(footBand.top, totalCssH - sliceH));
+              } else {
+                sliceY = Math.max(0, totalCssH - sliceH);
+              }
+            }
+
+            if (sliceY + sliceH > totalCssH) {
+              sliceY = Math.max(0, totalCssH - sliceH);
+            }
+            if (sliceH > totalCssH) {
+              sliceH = Math.max(56, totalCssH);
+              sliceY = 0;
+            }
+            prevEnd = sliceY + sliceH;
+
+            const { data: slicePngB64 } = await cdp.send("Page.captureScreenshot", {
+              format: "png",
+              captureBeyondViewport: true,
+              clip: { x: 0, y: sliceY, width: 1440, height: sliceH, scale: 1 }
+            });
+            const slicePngTmp = path.join(tileTmpDir, `slice-${ps.index}.png`);
+            await fsp.writeFile(slicePngTmp, Buffer.from(slicePngB64, "base64"));
+            const sliceOutPath = path.join(sectionsDir, ps.fileName);
+            runStitchPy(["encode", slicePngTmp, sliceOutPath, "--quality", "93"]);
+            await fsp.unlink(slicePngTmp).catch(() => {});
+
+            sectionSlices.push({
+              index: ps.index,
+              id: ps.id,
+              selector: ps.selector,
+              rawBbox: ps.rawBbox,
+              bbox: `1440 × ${sliceH}px (y: ${sliceY}px)`,
+              img: `/catalog/${brandId}/sections/${ps.fileName}`
+            });
           }
-          seenSliceHashes.add(sha);
-          sectionSlices.push({
-            index: code,
-            selector: `<${b.tag}>`,
-            heading: b.heading,
-            bbox: `1440 × ${sliceCssH}px (y: ${b.top}px)`,
-            img: `/catalog/${brandId}/sections/${fileName}`
-          });
+        } else {
+          const sliceCandidates = desktopBands.slice(0, 6);
+          for (let i = 0; i < sliceCandidates.length; i += 1) {
+            const b = sliceCandidates[i];
+            const code = String(sectionSlices.length + 1).padStart(2, "0");
+            const fileName = `${code}-${b.tag}.jpg`;
+            const sliceCssH = Math.min(Math.max(56, b.height), 840);
+            const { data: slicePngB64 } = await cdp.send("Page.captureScreenshot", {
+              format: "png",
+              captureBeyondViewport: true,
+              clip: { x: 0, y: b.top, width: 1440, height: sliceCssH, scale: 1 }
+            });
+            const slicePngTmp = path.join(tileTmpDir, `slice-${code}.png`);
+            await fsp.writeFile(slicePngTmp, Buffer.from(slicePngB64, "base64"));
+            const sliceOutPath = path.join(sectionsDir, fileName);
+            const sliceMeta = runStitchPy(["encode", slicePngTmp, sliceOutPath, "--quality", "93"]);
+            await fsp.unlink(slicePngTmp).catch(() => {});
+
+            const sha = crypto.createHash("sha256").update(fs.readFileSync(sliceOutPath)).digest("hex");
+            if (seenSliceHashes.has(sha) || sliceMeta.bytes < 6000) {
+              await fsp.unlink(sliceOutPath).catch(() => {});
+              console.warn(`[skip] Dropped duplicate or blank slice at y=${b.top}px`);
+              continue;
+            }
+            seenSliceHashes.add(sha);
+            sectionSlices.push({
+              index: code,
+              selector: `<${b.tag}>`,
+              heading: b.heading,
+              bbox: `1440 × ${sliceCssH}px (y: ${b.top}px)`,
+              img: `/catalog/${brandId}/sections/${fileName}`
+            });
+          }
         }
       }
 
@@ -1072,9 +1163,38 @@ async function main() {
       sections: sectionSlices
     };
 
+    if (args.syncBbox && scrapedSpecPath && fs.existsSync(scrapedSpecPath) && sectionSlices.length > 0) {
+      let src = fs.readFileSync(scrapedSpecPath, "utf8");
+      let updatedCount = 0;
+      for (const s of sectionSlices) {
+        if (!s.rawBbox || s.rawBbox === s.bbox) continue;
+        const escapedRaw = s.rawBbox.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const escapedImg = s.img.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        // Prefer replacing bbox inside the exact section block referencing s.img
+        const blockRe = new RegExp(`(bbox:\\s*["'])${escapedRaw}(["'][\\s\\S]{0,600}?img:\\s*["']${escapedImg}["'])`);
+        const revBlockRe = new RegExp(`(img:\\s*["']${escapedImg}["'][\\s\\S]{0,600}?bbox:\\s*["'])${escapedRaw}(["'])`);
+        if (blockRe.test(src)) {
+          src = src.replace(blockRe, `$1${s.bbox}$2`);
+          updatedCount += 1;
+        } else if (revBlockRe.test(src)) {
+          src = src.replace(revBlockRe, `$1${s.bbox}$2`);
+          updatedCount += 1;
+        }
+      }
+      if (updatedCount > 0) {
+        await fsp.writeFile(scrapedSpecPath, src, "utf8");
+        console.log(`[harvest-v3-2x] Synced ${updatedCount} section bbox value(s) in ${path.basename(scrapedSpecPath)}`);
+      }
+    }
+
     const probePath = path.join(outRoot, "raw-probe.json");
-    await fsp.writeFile(probePath, JSON.stringify(probeReport, null, 2), "utf8");
-    console.log(`[done] v3 2x Retina harvest complete! Raw probe written to ${probePath}`);
+    if (args.cleanProbe) {
+      await fsp.unlink(probePath).catch(() => {});
+      console.log(`[done] v3 2x Retina harvest complete (clean-probe mode, zero temp probe left).`);
+    } else {
+      await fsp.writeFile(probePath, JSON.stringify(probeReport, null, 2), "utf8");
+      console.log(`[done] v3 2x Retina harvest complete! Raw probe written to ${probePath}`);
+    }
     cdp.close();
   } finally {
     child.kill();

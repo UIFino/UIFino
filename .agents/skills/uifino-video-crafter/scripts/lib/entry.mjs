@@ -4,11 +4,13 @@ import { join } from 'node:path';
 import { readJson, SCHEMA_FILE, VIDEOS_DIR, LAYERS, layerDir, entryId, entryLayerFolder } from './paths.mjs';
 import { validate } from './schema.mjs';
 import { readRoot } from './project.mjs';
+import { checkBreakdown, isBreakdownDir } from './breakdown.mjs';
 
 const EPS = 0.001;
 
 /** @returns {{errors:string[], warnings:string[], entry:any|null}} */
 export function checkEntry(dir) {
+  if (isBreakdownDir(dir)) return checkBreakdown(dir);
   const errors = [];
   const warnings = [];
   let entry = null;

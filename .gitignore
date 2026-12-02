@@ -21,3 +21,6 @@ content/videos/**/.gate/
 
 # agent worktrees
 .claude/worktrees/
+
+# local video toolchain, work copies and captures (vsetup.mjs builds it)
+.local/

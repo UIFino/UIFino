@@ -94,11 +94,11 @@ description: >-
 
 `node .agents/skills/uifino-video-crafter/scripts/vpublish.mjs content/videos/<layer>/<slug>`
 
-这一步会在 cicd mac 上用 `--quality looks` 出定稿，再转出网页预览（H.264、faststart）、封面和每拍关键帧，写到 `public/videos/<id>/`，并重建 `content/videos/index.json`。发布前 `status` 必须是 `review`，且 `REVIEW.md` 结论为 PASS；发布后 `status` 改为 `published`。
+这一步在本机工具链里用 `--quality looks` 出定稿，再转出网页预览（H.264、faststart）、封面和每拍关键帧，写到 `public/videos/<id>/`，并重建 `content/videos/index.json`。发布前 `status` 必须是 `review`，且 `REVIEW.md` 结论为 PASS；发布后 `status` 改为 `published`。
 
 ## 7. 总控：批量派活
 
-1. 一条条目一路写手，同时开 3–5 路。各写各的目录，互不重叠。
+1. 一条条目一路写手，各写各的目录，互不重叠。在本机跑时同时开 2 路（批量工作流默认就是 2，可用 `concurrency` 参数改）。
 2. BRIEF 写清：层、用途、平台、时长和画幅、这条要让 AI 学会什么、起点用目录里的哪些条目、用哪张产品截图、参考片链接、必须做和不许做的事。
 3. 写手交回后另开一路评审，最好换一家模型。REJECT 的让原写手接着改，最多 3 轮，3 轮还不过就换思路重写 BRIEF。
 4. 每轮把反复出现的问题写回本手册第 3 节或门禁规则，这是这条流水线越跑越好的办法。
@@ -114,10 +114,11 @@ description: >-
 
 ## 9. 环境
 
-- 所有渲染和浏览器检查都在 cicd mac 上跑，脚本会自动同步过去，并自动加载 mac 上的 `env.sh`，不用手动设环境变量；本机只跑 `vschema.mjs`、`vlook.mjs` 这类纯静态检查。
-- 门禁一次大约 15–60 秒（看片长）；同一时间 mac 上只跑一个渲染，多路写手撞上时会自动排队，不用重试。
+- 渲染和浏览器检查默认在本机跑，工具链在 `.local/video/toolchain`（不进 git）。第一次用先跑一次 `node .agents/skills/uifino-video-crafter/scripts/vsetup.mjs`：装固定版本的 `hyperframes@0.10.8`、字体子集工具和 impeccable 检测器的依赖，下载精选字体，并写好 `env.sh`（指向本机的 FFmpeg、FFprobe 和 Chrome，关掉遥测）。脚本自己加载 `env.sh`，不用手动设环境变量。
+- 整台机器同一时间只跑一个重活（浏览器检查或渲染）。多路写手撞上时，后来的会打印「waiting for …」排队等，不用重试；等待时间不算门禁超时。
+- 门禁一次大约 30–90 秒（看片长），排队时更久。
 - `.gate/` 里有 `report.md`、`report.json`、联系表（`review-beats.jpg`、`review-phone.jpg`、每拍一张 png）、`draft.mp4` 和原始输出 `raw/`。
-- mac 上的工具目录是 `~/remote-work/UIFino-video/toolchain`：固定 `hyperframes@0.10.8`，FFmpeg 用项目内的二进制，通过 `HYPERFRAMES_FFMPEG_PATH` 和 `HYPERFRAMES_FFPROBE_PATH` 指定，渲染浏览器用系统 Chrome，联网走 `http://127.0.0.1:7897` 代理。别动 mac 上别人的目录。
+- 设 `UIFINO_VIDEO_RUNNER=mac` 可以改回在 cicd mac 上跑（工具目录 `~/remote-work/UIFino-video/toolchain`），只在用户同意时用。
 
 ## 10. 试产里反复出现的问题（写之前看一遍）
 
@@ -131,3 +132,4 @@ description: >-
 8. **聚焦区切过文字**：「清晰区 + 周围虚化」的清晰区要用和界面元素对齐的圆角矩形（r2 = 16px），边缘落在空白处，不用椭圆；任何一行字都不能一半清楚一半糊，那看起来像渲染出错。
 9. **暗色截图发闷**：暗色界面整屏推近时，大片黑底会让画面发闷，先考虑用浅色版本的页面；浅色界面的周围不要压暗，改用 70% 左右的白色蒙层加轻微虚化。
 10. **变量放错地方**：`data-composition-variables` 要声明在读它的那个场景的根元素上，或者由宿主用 `data-variable-values` 传进去；只声明在 `index.html` 根上，子场景读不到，改了也不生效。改完变量，临时换一个值跑一次 `--no-render --at=` 确认画面真的变了。
+11. **截图对、成片不对**：门禁里的 PNG 是浏览器截图，`draft.mp4` 是逐帧渲染出来的，两者可能不一样（缓推标题那条，截图里网格铺满，成片底部 87px 断掉）。铺满画面的背景、比画布大的缩放层，要从 `draft.mp4` 里抽帧验收；没在成片上看到效果的修法，不要写进 SPEC、PROMPT 或修改记录。

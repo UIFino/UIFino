@@ -3,7 +3,7 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { readText } from './text.mjs';
 import { join } from 'node:path';
-import { listEntryDirs, readJson, writeJson, INDEX_FILE, LIBRARY_FILE, CARDS_FILE, PUBLIC_VIDEOS_DIR, entryId } from './paths.mjs';
+import { listEntryDirs, listBreakdownDirs, readJson, writeJson, INDEX_FILE, LIBRARY_FILE, CARDS_FILE, PUBLIC_VIDEOS_DIR, entryId } from './paths.mjs';
 
 export function buildIndex() {
   const entries = [];
@@ -28,6 +28,21 @@ export function buildIndex() {
       rec.preview = `/videos/${rec.id}/preview.mp4`;
     }
     entries.push(rec);
+  }
+  for (const dir of listBreakdownDirs()) {
+    let e;
+    try { e = readJson(join(dir, 'entry.json')); } catch { continue; }
+    entries.push({
+      id: e.id ?? entryId(dir),
+      layer: e.layer,
+      status: e.status,
+      title: e.title,
+      summary: e.summary,
+      purposes: e.purposes,
+      platforms: e.platforms,
+      tags: e.tags,
+      source: { brand: e.source?.brand, platform: e.source?.platform, url: e.source?.url, duration: e.source?.duration },
+    });
   }
   entries.sort((a, b) => a.id.localeCompare(b.id));
   return { generatedBy: 'vindex.mjs', count: entries.length, entries };
@@ -72,6 +87,20 @@ export function buildLibrary() {
   return out;
 }
 
+/** Published breakdowns with the BREAKDOWN.md text; nothing is rendered or hosted. */
+export function buildBreakdownLibrary() {
+  const out = [];
+  for (const dir of listBreakdownDirs()) {
+    let e;
+    try { e = readJson(join(dir, 'entry.json')); } catch { continue; }
+    if (e.status !== 'published') continue;
+    const { $schema: _schema, ...fields } = e;
+    out.push({ ...fields, markdown: readDoc(join(dir, 'BREAKDOWN.md')) });
+  }
+  out.sort((a, b) => a.id.localeCompare(b.id));
+  return out;
+}
+
 const HEADER =
   '// 自动生成，勿手改。由 .agents/skills/uifino-video-crafter/scripts/vindex.mjs 从 content/videos 生成。\n' +
   '// Generated file, do not edit by hand. Rebuild: node .agents/skills/uifino-video-crafter/scripts/vindex.mjs\n';
@@ -94,15 +123,38 @@ export function toCard(e) {
   };
 }
 
+export function toBreakdownCard(b) {
+  const [aw, ah] = /^\d+:\d+$/.test(b.source.aspect) ? b.source.aspect.split(':').map(Number) : [16, 9];
+  return {
+    id: b.id,
+    layer: 'breakdown',
+    title: b.title,
+    summary: b.summary,
+    purposes: b.purposes,
+    platforms: b.platforms,
+    tags: b.tags,
+    duration: b.source.duration,
+    width: aw,
+    height: ah,
+    breakdown: {
+      brand: b.source.brand,
+      platform: b.source.platform,
+      structure: b.structure,
+      beats: b.beats.map((x) => ({ start: x.start, duration: x.duration })),
+    },
+  };
+}
+
 export function writeLibrary() {
   const lib = buildLibrary();
+  const bd = buildBreakdownLibrary();
   writeFileSync(
     LIBRARY_FILE,
-    `${HEADER}import type { VideoLibraryEntry } from "./types";\n\nexport const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = ${JSON.stringify(lib, null, 2)};\n`,
+    `${HEADER}import type { BreakdownEntry, VideoLibraryEntry } from "./types";\n\nexport const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = ${JSON.stringify(lib, null, 2)};\n\nexport const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = ${JSON.stringify(bd, null, 2)};\n`,
   );
   writeFileSync(
     CARDS_FILE,
-    `${HEADER}import type { VideoCardData } from "./types";\n\nexport const VIDEO_CARDS: readonly VideoCardData[] = ${JSON.stringify(lib.map(toCard), null, 2)};\n`,
+    `${HEADER}import type { VideoCardData } from "./types";\n\nexport const VIDEO_CARDS: readonly VideoCardData[] = ${JSON.stringify([...lib.map(toCard), ...bd.map(toBreakdownCard)], null, 2)};\n`,
   );
   return lib;
 }

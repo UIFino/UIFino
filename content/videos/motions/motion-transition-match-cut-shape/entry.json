@@ -1,0 +1,372 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-transition-match-cut-shape",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "形状匹配剪辑",
+    "en": "Match Cut on a Shape"
+  },
+  "summary": {
+    "zh": "画面 A 里的圆点加速移动，在速度最快的一帧硬切到完全不同配色的画面 B，同样位置同样大小的圆继续减速落定，观众感觉是同一个东西穿过了两个世界。",
+    "en": "A dot accelerates across scene A and hard-cuts at its fastest frame into a differently colored scene B, where the same dot at the same spot and size decelerates to rest, so it reads as one object crossing two worlds."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "两个配色或主题完全不同的段落之间的转场",
+      "发布片里从一个章节切到下一个章节",
+      "想要硬切的干脆感，又不想闪白或叠化"
+    ],
+    "en": [
+      "A transition between two sections with very different color or theme",
+      "Cutting from one chapter to the next in a launch film",
+      "When you want a clean hard cut without a flash or dissolve"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "慢节奏、抒情的叙事",
+      "画面里找不到可以对齐的形状",
+      "同一个场景里的状态变化"
+    ],
+    "en": [
+      "Slow, lyrical storytelling",
+      "Scenes with no shape that can be aligned across the cut",
+      "State changes inside a single scene"
+    ]
+  },
+  "tags": [
+    "transition",
+    "match-cut",
+    "hard-cut",
+    "velocity-match",
+    "motion-blur",
+    "shape"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "rest",
+      "start": 0,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "让观众先看到那个点",
+        "en": "Let the viewer see the dot first"
+      },
+      "visual": {
+        "zh": "浅色底，蓝点静止在左侧一条细线上，没有字",
+        "en": "Light ground, blue dot still on a thin line at the left, no text"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "accelerate",
+      "start": 0.4,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "点加速，把速度推到峰值",
+        "en": "The dot accelerates to peak speed"
+      },
+      "visual": {
+        "zh": "点向右移动 395.33px，power4.in，带运动模糊，0.9 秒速度最快（约每秒 3163px）",
+        "en": "The dot moves right 395.33 px, power4.in, with motion blur, fastest at 0.9 s (about 3163 px/s)"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "cut",
+      "start": 0.9,
+      "duration": 0.1,
+      "purpose": {
+        "zh": "在速度峰值硬切",
+        "en": "Hard cut at peak speed"
+      },
+      "visual": {
+        "zh": "第 27 帧换成深色底，点位置、直径、速度都和上一帧衔接，没有闪白和叠化",
+        "en": "Frame 27 is the dark scene; dot position, diameter and speed continue from the previous frame, no flash or dissolve"
+      },
+      "camera": "static",
+      "transition": "hard cut at peak velocity"
+    },
+    {
+      "id": "settle",
+      "start": 1,
+      "duration": 0.7,
+      "purpose": {
+        "zh": "同一个点减速落定",
+        "en": "The same dot decelerates to rest"
+      },
+      "visual": {
+        "zh": "深色底，圆点 expo.out 向右减速 364.67px，0.8 秒落在画面中央",
+        "en": "Dark ground, the dot decelerates 364.67 px to the right on expo.out and rests at center over 0.8 s"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "text",
+      "start": 1.3,
+      "duration": 0.67,
+      "purpose": {
+        "zh": "落点上给一句主张",
+        "en": "One line at the landing"
+      },
+      "visual": {
+        "zh": "两组字从遮罩下升起，expo.out，每组 0.6 秒，间隔 0.07 秒",
+        "en": "Two word groups rise from their masks, expo.out, 0.6 s each, 0.07 s apart"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "一样的点，不同的世界",
+        "en": "Same dot, new world"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 1.97,
+      "duration": 2.03,
+      "purpose": {
+        "zh": "让字停稳",
+        "en": "Let the line rest"
+      },
+      "visual": {
+        "zh": "完全静止",
+        "en": "Fully still"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "dotSize",
+      "label": {
+        "zh": "点的直径",
+        "en": "Dot diameter"
+      },
+      "default": 160,
+      "min": 80,
+      "max": 280,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "dotY",
+      "label": {
+        "zh": "点的圆心高度",
+        "en": "Dot center y"
+      },
+      "default": 440,
+      "min": 300,
+      "max": 640,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "startX",
+      "label": {
+        "zh": "点的起点 x",
+        "en": "Dot start x"
+      },
+      "default": 200,
+      "min": 120,
+      "max": 600,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "restX",
+      "label": {
+        "zh": "点落定的 x",
+        "en": "Dot resting x"
+      },
+      "default": 960,
+      "min": 760,
+      "max": 1400,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "moveStart",
+      "label": {
+        "zh": "点开始移动的秒数（切点固定在 0.9 秒，加速段 = 0.9 − 这个值）",
+        "en": "Move start (the cut stays at 0.9 s; the accelerating move runs until then)"
+      },
+      "default": 0.4,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "settleDuration",
+      "label": {
+        "zh": "减速段时长（expo.out）",
+        "en": "Settling move length"
+      },
+      "default": 0.8,
+      "min": 0.5,
+      "max": 1.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "groundA",
+      "label": {
+        "zh": "画面 A 底色",
+        "en": "Scene A background"
+      },
+      "default": "#E8E6E1",
+      "role": "look"
+    },
+    {
+      "id": "dotColorA",
+      "label": {
+        "zh": "画面 A 点的颜色",
+        "en": "Scene A dot color"
+      },
+      "default": "#2F5BFF",
+      "role": "look"
+    },
+    {
+      "id": "lineColor",
+      "label": {
+        "zh": "画面 A 细线颜色",
+        "en": "Scene A line color"
+      },
+      "default": "#6E6C66",
+      "role": "look"
+    },
+    {
+      "id": "groundB",
+      "label": {
+        "zh": "画面 B 底色",
+        "en": "Scene B background"
+      },
+      "default": "#1C1C1A",
+      "role": "look"
+    },
+    {
+      "id": "dotColorB",
+      "label": {
+        "zh": "画面 B 点的颜色",
+        "en": "Scene B dot color"
+      },
+      "default": "#E8E6E1",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "画面 B 字色",
+        "en": "Scene B text color"
+      },
+      "default": "#E8E6E1",
+      "role": "look"
+    },
+    {
+      "id": "headline",
+      "label": {
+        "zh": "画面 B 的一句话（组间用 | 分开）",
+        "en": "Scene B line, groups separated by |"
+      },
+      "default": "一样的点，|不同的世界",
+      "role": "content"
+    },
+    {
+      "id": "textStart",
+      "label": {
+        "zh": "字在切点后多久开始升起",
+        "en": "Text start after the cut"
+      },
+      "default": 0.4,
+      "min": 0.2,
+      "max": 0.8,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "riseDuration",
+      "label": {
+        "zh": "每组字升起时长",
+        "en": "Rise duration per group"
+      },
+      "default": 0.6,
+      "min": 0.4,
+      "max": 0.9,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "stagger",
+      "label": {
+        "zh": "字组间隔",
+        "en": "Group stagger"
+      },
+      "default": 0.07,
+      "min": 0.06,
+      "max": 0.09,
+      "unit": "s",
+      "role": "timing"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "dotSize",
+    "dotY",
+    "startX",
+    "restX",
+    "moveStart",
+    "settleDuration",
+    "groundA",
+    "dotColorA",
+    "lineColor",
+    "groundB",
+    "dotColorB",
+    "ink",
+    "headline",
+    "textStart",
+    "riseDuration",
+    "stagger"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "match-cut",
+      "title": "Match Cut",
+      "url": "https://hyperframes.heygen.com/catalog/components/match-cut",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "cut-the-curve",
+      "title": "Cut the Curve",
+      "url": "https://hyperframes.heygen.com/catalog/components/cut-the-curve",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Schibsted Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 2.5,
+  "license": "Apache-2.0"
+}

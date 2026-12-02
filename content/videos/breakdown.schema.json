@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uifino.com/schemas/video-breakdown.json",
+  "title": "UIFino launch-video breakdown",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "layer",
+    "status",
+    "title",
+    "summary",
+    "source",
+    "structure",
+    "purposes",
+    "platforms",
+    "beats",
+    "techniques",
+    "lessons",
+    "fit",
+    "notFit",
+    "tags",
+    "accuracy",
+    "license"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^breakdown-[a-z0-9]+(-[a-z0-9]+)*$" },
+    "layer": { "const": "breakdown" },
+    "status": { "enum": ["draft", "review", "published"] },
+    "title": { "$ref": "#/$defs/i18nText" },
+    "summary": {
+      "$ref": "#/$defs/i18nText",
+      "description": "One sentence: what this video does well and what to learn from it."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["brand", "title", "url", "platform", "published", "duration", "aspect"],
+      "properties": {
+        "brand": { "type": "string" },
+        "title": { "type": "string" },
+        "url": { "type": "string", "pattern": "^https://" },
+        "platform": { "enum": ["youtube", "bilibili", "douyin", "xiaohongshu", "x", "vimeo", "website", "other"] },
+        "published": { "type": "string", "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$" },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "aspect": { "enum": ["16:9", "9:16", "1:1", "4:5", "other"] },
+        "views": { "type": "string", "description": "Snapshot with date, e.g. 45.9万（2026-12-02）" }
+      }
+    },
+    "structure": {
+      "enum": ["interface", "context-hook", "result-first", "montage", "talking-head", "tutorial", "other"],
+      "description": "interface = reveal / demo / proof / close; context-hook = problem first; result-first = show the finished result in the first seconds."
+    },
+    "purposes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["launch", "feature", "changelog", "tutorial", "brand", "social-ad", "any"] }
+    },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["bilibili", "douyin", "xiaohongshu", "wechat-channels", "youtube", "x", "linkedin", "producthunt", "website", "any"] }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "start", "duration", "purpose", "visual"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "start": { "type": "number", "minimum": 0 },
+          "duration": { "type": "number", "exclusiveMinimum": 0 },
+          "purpose": { "$ref": "#/$defs/i18nText" },
+          "visual": { "$ref": "#/$defs/i18nText" },
+          "camera": { "type": "string" },
+          "transition": { "type": "string" },
+          "copy": { "$ref": "#/$defs/i18nText" },
+          "uses": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^(shot|motion)-[a-z0-9]+(-[a-z0-9]+)*$" }
+          }
+        }
+      }
+    },
+    "techniques": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "at"],
+        "properties": {
+          "name": { "$ref": "#/$defs/i18nText" },
+          "at": { "type": "number", "minimum": 0 },
+          "uses": { "type": "string", "pattern": "^(shot|motion)-[a-z0-9]+(-[a-z0-9]+)*$" }
+        }
+      }
+    },
+    "rhythm": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["bpm", "cutOnBeat"],
+      "properties": {
+        "bpm": { "type": ["number", "null"], "minimum": 40, "maximum": 220 },
+        "cutOnBeat": { "type": ["boolean", "null"] },
+        "music": { "$ref": "#/$defs/i18nText" }
+      }
+    },
+    "lessons": { "$ref": "#/$defs/i18nList" },
+    "fit": { "$ref": "#/$defs/i18nList" },
+    "notFit": { "$ref": "#/$defs/i18nList" },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    },
+    "accuracy": {
+      "enum": ["frame-sampled", "official-chapters", "estimated"],
+      "description": "How the timestamps were obtained."
+    },
+    "license": { "const": "CC-BY-4.0", "description": "Licence of our breakdown text; the source video stays with its owner and is only linked." }
+  },
+  "$defs": {
+    "i18nText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh", "en"],
+      "properties": {
+        "zh": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "i18nList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh", "en"],
+      "properties": {
+        "zh": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "en": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    }
+  }
+}

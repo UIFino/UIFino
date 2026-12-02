@@ -52,5 +52,15 @@
     "timing": "时间",
     "look": "外观",
     "content": "内容"
-  }
+  },
+  "watchOriginal": "看原片",
+  "colUses": "对应条目",
+  "techniques": "手法",
+  "colTechnique": "手法",
+  "rhythm": "节奏",
+  "cutOnBeat": "卡点剪辑",
+  "lessons": "可以学什么",
+  "writeYourOwn": "照这个结构写你自己的片",
+  "promptLabel": "提示词",
+  "breakdownLicense": "拆解文字采用 CC BY 4.0 授权，原片版权归其所有者。"
 }

@@ -1,0 +1,404 @@
+{
+  "$schema": "../../breakdown.schema.json",
+  "id": "breakdown-notion-3-agents-2025",
+  "layer": "breakdown",
+  "status": "published",
+  "title": {
+    "zh": "Notion 3.0：Agents 发布片拆解",
+    "en": "Introducing Notion 3.0: Agents — Launch Film Breakdown"
+  },
+  "summary": {
+    "zh": "用约 4 秒说清谁派活、谁执行，再让同一张缺陷看板依次长出记录、负责人和摘要，最后按会议更新状态，用可见的结果证明 Agent 能把活做完。",
+    "en": "The film takes about four seconds to say who assigns and who executes, then proves the agent's value by adding records, owners, and summaries to one bug dashboard before updating its statuses from a meeting."
+  },
+  "source": {
+    "brand": "Notion",
+    "title": "Introducing Notion 3.0: Agents",
+    "url": "https://www.youtube.com/watch?v=R1cF4T4lgI4",
+    "platform": "youtube",
+    "published": "2025-09-18",
+    "duration": 90,
+    "aspect": "16:9",
+    "views": "15,761,985（2026-12-02）"
+  },
+  "structure": "interface",
+  "purposes": [
+    "launch",
+    "feature"
+  ],
+  "platforms": [
+    "youtube",
+    "bilibili",
+    "website"
+  ],
+  "beats": [
+    {
+      "id": "split-the-work",
+      "start": 0,
+      "duration": 4.04,
+      "purpose": {
+        "zh": "一句话交代用户与 Agent 的分工。",
+        "en": "Establish the division of work between user and agent."
+      },
+      "visual": {
+        "zh": "浅底中央先出现角色图形，再分两行显示承诺；第一行说谁派活，第二行答谁执行。",
+        "en": "A character appears on a pale background, then a two-line promise states who assigns the work and who does it."
+      },
+      "camera": "固定在居中构图；动的是角色和文字。 / The composition stays centered; the character and type supply the motion.",
+      "transition": "硬切到完整工作区。 / Hard cut to the full workspace.",
+      "copy": {
+        "zh": "你分派任务。你的 Agent 负责干活。",
+        "en": "You assign the tasks.\nYour Agents do the work."
+      }
+    },
+    {
+      "id": "pick-a-real-task",
+      "start": 4.04,
+      "duration": 6,
+      "purpose": {
+        "zh": "给承诺配一项具体待办，并让观众看到 Agent 从哪里打开。",
+        "en": "Give the promise a concrete to-do and show where to open the agent."
+      },
+      "visual": {
+        "zh": "从 Andy 的工作区进入待办局部，「建缺陷看板」出现在列表首项；随后右侧出现 Agent 面板。",
+        "en": "Andy's workspace gives way to a close view of the to-dos, led by the dashboard task; the agent panel then appears on the right."
+      },
+      "camera": "先给页面全貌，约 5 秒快速推近待办，再把取景移向右侧面板。 / Establish the whole page, push into the to-dos around 5s, then reframe on the right panel.",
+      "transition": "从工作区界面硬切到浅底角色设置。 / Hard cut from the workspace to agent customization on a pale background.",
+      "copy": {
+        "zh": "Andy 的工作台；待办；搭建缺陷追踪看板；今天我能帮你做什么？",
+        "en": "Andy's OS\nTo-dos\nBuild bug tracking dashboard\nHow can I help you today?"
+      },
+      "uses": [
+        "shot-ui-focus-pull"
+      ]
+    },
+    {
+      "id": "make-it-a-teammate",
+      "start": 10.04,
+      "duration": 11.17,
+      "purpose": {
+        "zh": "在派活前展示 Agent 的外观和角色可以定制。",
+        "en": "Show that the agent's appearance and role can be customized before assigning work."
+      },
+      "visual": {
+        "zh": "并排头像选项过渡到名称和配置选择，随后出现 Bug Wrangler 角色与带口吻的问候。",
+        "en": "A row of avatar choices gives way to name and profile controls, followed by the Bug Wrangler persona and its stylized greeting."
+      },
+      "camera": "以居中角色为锚点，下面换选项和设置，再给问候一个更大的角色构图。 / Keep the character as the central anchor while the choices change below, then feature it larger for the greeting.",
+      "transition": "切回右侧 Agent 面板，准备输入任务。 / Cut back to the right-hand agent panel, ready for the prompt.",
+      "copy": {
+        "zh": "名称；配置；默认；缺陷管家；你好，伙计！",
+        "en": "Name\nProfile\nDefault\nBug Wrangler\nHowdy, Partner!"
+      }
+    },
+    {
+      "id": "type-a-real-request",
+      "start": 21.21,
+      "duration": 10.79,
+      "purpose": {
+        "zh": "给出看板和三处资料来源，让任务有明确的交付物与输入。",
+        "en": "Specify the dashboard as a deliverable and name the three sources it should draw from."
+      },
+      "visual": {
+        "zh": "Agent 面板里开始输入，切到大字和输入光标，再回界面补齐 Slack、Notion 和邮件三处来源。",
+        "en": "Typing begins in the agent panel, cuts to oversized text and a caret, and returns to the UI to finish naming Slack, Notion, and email."
+      },
+      "camera": "面板全景与打字极特写交替；完成请求时回到能读整句的面板取景。 / Alternate between the panel and an extreme typing close-up, then return to a readable full-prompt view.",
+      "transition": "完整请求留在面板后，硬切到独立的处理状态。 / After the full request is visible, hard cut to the standalone progress view.",
+      "copy": {
+        "zh": "建一个缺陷追踪看板……用 Slack、Notion 和我的邮件中的反馈填充。",
+        "en": "Create a bug tracking dashboard...populate with feedback from Slack and Notion and my emails."
+      }
+    },
+    {
+      "id": "show-the-wait",
+      "start": 32,
+      "duration": 2.46,
+      "purpose": {
+        "zh": "在输入与结果之间交代 Agent 正在工作。",
+        "en": "Make it clear the agent is working between the request and the result."
+      },
+      "visual": {
+        "zh": "浅底上只保留角色和大号状态，先 Thinking，后 Crafting。",
+        "en": "A pale background isolates the character and a large status that changes from Thinking to Crafting."
+      },
+      "camera": "固定角色和文字的相对位置，由角色和状态变化提供动势。 / Lock the character and text in place relative to each other; animate the character and status.",
+      "transition": "硬切到已出现标题的看板页面。 / Hard cut to the newly titled dashboard page.",
+      "copy": {
+        "zh": "思考中；构建中",
+        "en": "Thinking\nCrafting"
+      }
+    },
+    {
+      "id": "build-and-fill",
+      "start": 34.46,
+      "duration": 10.71,
+      "purpose": {
+        "zh": "先给看板骨架，再展示从哪里搜来资料，最后让表格出现记录。",
+        "en": "Show the dashboard skeleton, where the inputs came from, and finally the table filling with records."
+      },
+      "visual": {
+        "zh": "左侧显示看板说明和缺陷表，右侧从构建进度切到整理报告和搜索结果；再回并排全貌，表格中出现缺陷行。",
+        "en": "Dashboard instructions and a bug table sit on the left; the agent pane moves from build progress to report compilation and search results. Back in the split view, bug rows appear in the table."
+      },
+      "camera": "从双栏取景推向右侧搜索过程，再拉回让左侧表格与右侧过程同屏。 / Move from the split view into the right-hand search activity, then widen to show activity and table together.",
+      "transition": "从看板与过程同屏硬切到独立的追问框。 / Hard cut from the split dashboard to a standalone follow-up prompt.",
+      "copy": {
+        "zh": "缺陷追踪看板；正在构建你的缺陷追踪数据库；正在整理缺陷报告；已搜索“缺陷报告”；正在更新数据库。",
+        "en": "Bug Tracking Dashboard\nBuilding your bug tracking database.\nCompiling bug reports\nSearched for \"bug reports\"\nUpdating database."
+      },
+      "uses": [
+        "shot-ui-focus-pull"
+      ]
+    },
+    {
+      "id": "assign-owners",
+      "start": 45.17,
+      "duration": 6.66,
+      "purpose": {
+        "zh": "用一次追问展示 Agent 会编辑已建看板，而不只是生成新页。",
+        "en": "Use a follow-up to show the agent editing the existing dashboard, not just creating a new page."
+      },
+      "visual": {
+        "zh": "追问框要求分派给合适的工程师；回到同一张缺陷表后，负责人一列出现并逐行填入姓名。",
+        "en": "The prompt asks for the appropriate engineers to be assigned; back on the same table, an Assignee column appears and names populate the rows."
+      },
+      "camera": "从居中输入框切回整页，再切近表格，让负责人列和姓名可读。 / Cut from the centered prompt to the full page, then in to the table so the Assignee column and names can be read.",
+      "transition": "从已填的表格切回相同构图的追问框。 / Cut from the populated table back to the same follow-up layout.",
+      "copy": {
+        "zh": "把什么活交给我搞定？；并分派给合适的工程师；负责人",
+        "en": "What can I wrangle up for ya?\nand assign the appropriate engineers\nAssignee"
+      }
+    },
+    {
+      "id": "open-the-summary",
+      "start": 51.83,
+      "duration": 8.34,
+      "purpose": {
+        "zh": "再用一条追问，把交付从表格字段推进到单条缺陷详情。",
+        "en": "Use another follow-up to move from editing table fields to producing a single issue's detail."
+      },
+      "visual": {
+        "zh": "输入框要求给每条缺陷写摘要；先回表格，再露出右侧 PDF 导出故障详情及其摘要内容。",
+        "en": "The prompt asks for a summary for each bug; the film returns to the table, then reveals the PDF export issue and its detail text on the right."
+      },
+      "camera": "固定追问构图后切近表格，再把表格和右侧详情放到同一取景。 / Hold the follow-up framing, cut in on the table, then show the table and issue detail together.",
+      "transition": "从缺陷详情转到会议页，换成下一次更新所用的输入。 / Move from the issue detail to the meeting page, changing the input for the next update.",
+      "copy": {
+        "zh": "并为每条缺陷写一份摘要；PDF 导出功能生成损坏的文件；问题概述",
+        "en": "AND write a summary for each bug\nPDF export feature generates corrupted files\nIssue Overview"
+      }
+    },
+    {
+      "id": "bring-in-the-meeting",
+      "start": 60.17,
+      "duration": 5.83,
+      "purpose": {
+        "zh": "先展示会议材料是如何出现的，再让观众看懂下段引用的是什么。",
+        "en": "Show the meeting material first so the reference in the next prompt has context."
+      },
+      "visual": {
+        "zh": "会议页切到独立的音频波形，再切到转录视图，会议发言文字逐步显示。",
+        "en": "The meeting page cuts to an isolated audio waveform and then to a transcript view where the spoken text builds up."
+      },
+      "camera": "从页面切离到居中波形，再以近景取到转录标签和正文。 / Leave the page for a centered waveform, then show the transcript tabs and text in close view.",
+      "transition": "切到同一套追问框，会议标题随后作为指令引用出现。 / Cut to the recurring follow-up field, where the meeting title appears as a prompt reference.",
+      "copy": {
+        "zh": "缺陷捕手双周会；转录；缺陷捕手会议 @今天",
+        "en": "Bug Catchers Bi-Weekly Meeting\nTranscript\nBug Catchers Meeting @Today"
+      }
+    },
+    {
+      "id": "verify-status-changes",
+      "start": 66,
+      "duration": 7.17,
+      "purpose": {
+        "zh": "用同一张表的状态变化证明 Agent 能按新信息回写。",
+        "en": "Prove the agent can write back new information by changing statuses on the same table."
+      },
+      "visual": {
+        "zh": "追问要求按会议更新缺陷表；约 70.75 秒切到状态列的近景，数行状态先后变为 Complete。",
+        "en": "The follow-up requests an update from the meeting; around 70.75s a close view of the status column shows rows changing to Complete in sequence."
+      },
+      "camera": "居中输入框基本固定，随后直接切近状态列。 / Keep the prompt centered, then cut straight into the status column.",
+      "transition": "硬切到角色的直接完工反馈。 / Hard cut to the character's explicit completion response.",
+      "copy": {
+        "zh": "按缺陷捕手今天的会议更新缺陷追踪表；已完成",
+        "en": "Update bug tracker based on Bug Catchers Meeting Today\nComplete"
+      }
+    },
+    {
+      "id": "one-agent-to-many",
+      "start": 73.17,
+      "duration": 8.96,
+      "purpose": {
+        "zh": "给单一任务收尾，再把观众的想象从一个角色扩到一组 Agent。",
+        "en": "Close the single workflow, then expand the idea from one persona to a team of agents."
+      },
+      "visual": {
+        "zh": "角色先报完工，再问下一步做什么；Bug Wrangler 随后独立亮相，周围逐渐露出多个带名称的 Agent。",
+        "en": "The character confirms completion and asks what to build next; Bug Wrangler then appears alone before more named agents come into view around it."
+      },
+      "camera": "先固定角色与反馈构图；切到单个署名角色后逐步拉远，让网格扩展到画面边缘。 / Hold the character-and-response layout; cut to one labeled avatar, then pull back as the grid extends to the edges.",
+      "transition": "从密集头像网格切回浅底大字。 / Cut from the dense avatar grid to large type on a pale background.",
+      "copy": {
+        "zh": "好耶，全部完成！接下来我们做什么？；缺陷管家；代码审查员",
+        "en": "Yeehaw, all complete!\nWhat should we build next?\nBug Wrangler\nCode Reviewer"
+      }
+    },
+    {
+      "id": "promise-url-brand",
+      "start": 82.13,
+      "duration": 7.87,
+      "purpose": {
+        "zh": "把角色蒙太奇收成一句主张，给出网址，再让品牌单独落版。",
+        "en": "Consolidate the role montage into one promise, give the URL, then let the brand close on its own."
+      },
+      "visual": {
+        "zh": "先是角色与两行片尾主张，85.13 秒换成行动语和网址，86.50 秒进入独立品牌落版。",
+        "en": "Characters and a two-line closing claim give way to the action line and URL at 85.13s, then to a separate brand lockup at 86.50s."
+      },
+      "camera": "保持居中轴线，靠字卡更替与标志出现划分三步，不让网址和标志争抢同一屏。 / Keep the center axis and let the title-card changes and logo reveal define the three steps; the URL and logo do not share a card.",
+      "transition": "主张卡切到网址卡，再切入独立标志动画，停在 Notion 字标。 / Cut from the claim to the URL, then to a separate logo animation that resolves on the Notion wordmark.",
+      "copy": {
+        "zh": "你的 Agent 团队已准备好开工；前往 notion.com 开始；Notion",
+        "en": "Your team of Agents\nare ready to work\nGet started at\nnotion.com\nNotion"
+      }
+    }
+  ],
+  "techniques": [
+    {
+      "name": {
+        "zh": "短承诺分两行接力",
+        "en": "Deliver the promise in two successive lines"
+      },
+      "at": 1.17
+    },
+    {
+      "name": {
+        "zh": "从工作区推近一个待办",
+        "en": "Push from the workspace into a single to-do"
+      },
+      "at": 5,
+      "uses": "shot-ui-focus-pull"
+    },
+    {
+      "name": {
+        "zh": "角色居中，下面换设置",
+        "en": "Keep the character centered while switching settings below"
+      },
+      "at": 10.04
+    },
+    {
+      "name": {
+        "zh": "把正在输入的字和光标放大",
+        "en": "Enlarge the live typing and caret"
+      },
+      "at": 22.96
+    },
+    {
+      "name": {
+        "zh": "用两条状态词交代等待",
+        "en": "Bridge the wait with two progress labels"
+      },
+      "at": 32
+    },
+    {
+      "name": {
+        "zh": "从看板推近一处搜索过程",
+        "en": "Push in from the dashboard to one search activity"
+      },
+      "at": 37,
+      "uses": "shot-ui-focus-pull"
+    },
+    {
+      "name": {
+        "zh": "复用追问框，再切回同一张表",
+        "en": "Reuse the follow-up frame, then cut back to the same table"
+      },
+      "at": 45.17
+    },
+    {
+      "name": {
+        "zh": "从一整张表切到一条缺陷详情",
+        "en": "Go from the whole table to one issue detail"
+      },
+      "at": 57.33
+    },
+    {
+      "name": {
+        "zh": "用波形把会议页接到转录",
+        "en": "Connect the meeting page to its transcript with a waveform"
+      },
+      "at": 61.5
+    },
+    {
+      "name": {
+        "zh": "切近状态列，用逐行变化作证",
+        "en": "Cut in on the status column and let row changes prove the edit"
+      },
+      "at": 70.75
+    },
+    {
+      "name": {
+        "zh": "从一个角色拉远露出角色网格",
+        "en": "Pull back from one character to reveal a grid"
+      },
+      "at": 75.46
+    },
+    {
+      "name": {
+        "zh": "主张、网址、标志分屏收尾",
+        "en": "Close on separate promise, URL, and logo cards"
+      },
+      "at": 82.13
+    }
+  ],
+  "rhythm": null,
+  "lessons": {
+    "zh": [
+      "先用约 4 秒讲清分工：承诺只做 2 行、共 9 个英文词；4.04 秒就切到产品界面。",
+      "把原始请求留出约 11 秒，但不让一屏小字撑满全段：先切约 2 秒打字特写，再回到面板读完输入和 3 处来源。",
+      "请求与结果之间只用约 2.5 秒、2 个状态词；把解释时间用在后面的搜索过程和实际表格上。",
+      "建好看板后约 28 秒内，3 次追问都改同一张表：一次给负责人、一次给详情摘要、一次更新状态。每次只找一个可见的变化当证据。",
+      "保留约 8 秒收尾，顺序是主张、网址、标志；原片网址独占约 1.4 秒。自己的网址更长时应延长停留，不必照抄这个秒数。"
+    ],
+    "en": [
+      "Take about four seconds to establish the division of labor: two lines, nine English words, then a cut to the product UI at 4.04s.",
+      "Give the initial request about eleven seconds without making it all small type: spend roughly two seconds on the typing close-up, then return to the panel to finish the prompt and name its three sources.",
+      "Bridge the prompt and the result with about 2.5 seconds and two progress labels; let the later search view and real table explain the work.",
+      "Use one table for three follow-ups in about 28 seconds: add owners, write an issue summary, and update statuses. Give each follow-up one visible change as proof.",
+      "Reserve roughly eight seconds for the promise, URL, and logo, in that order. The original gives the URL about 1.4 seconds on its own; allow longer for a more complex address."
+    ]
+  },
+  "fit": {
+    "zh": [
+      "能创建并继续编辑同一个工作成果的 Agent、自动化或协作工具。",
+      "有可读的真实界面，可用字段、状态或内容的变化证明功能。"
+    ],
+    "en": [
+      "Agents, automation, or collaboration tools that create and then update one persistent artifact.",
+      "Products with readable real UI that can prove a feature through a change in a field, status, or content."
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "没有前后可见差异、只能用概念画面解释的功能。",
+      "必须在十几秒内传达完整操作说明，或必须同时读多个密集面板的投放。"
+    ],
+    "en": [
+      "Features without a visible before-and-after that need conceptual explanation instead.",
+      "Placements that need full operating instructions in a few seconds or require reading several dense panes at once."
+    ]
+  },
+  "tags": [
+    "product-launch",
+    "ai-agent",
+    "interface-demo",
+    "workflow",
+    "typography"
+  ],
+  "accuracy": "frame-sampled",
+  "license": "CC-BY-4.0"
+}

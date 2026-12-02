@@ -41,6 +41,40 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/film-launch-30s-interface/preview.mp4"
   },
   {
+    "id": "motion-data-count-up",
+    "layer": "motion",
+    "title": {
+      "zh": "数字计数落定",
+      "en": "Data Count-Up Settle"
+    },
+    "summary": {
+      "zh": "一个大数字用长尾缓出从 0 数到目标值，最后几位慢慢停住，数字落定后单位和说明才升起；适合展示一个关键数据。",
+      "en": "One big number counts from 0 to its target on a long ease-out, slows into the last digits, and only after it lands do the unit and caption rise in; for showing one key figure."
+    },
+    "purposes": [
+      "launch",
+      "changelog",
+      "brand",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "data",
+      "counter",
+      "number",
+      "ease-out",
+      "tabular",
+      "minimal"
+    ],
+    "duration": 3.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-data-count-up/poster.jpg",
+    "video": "/videos/motion-data-count-up/preview.mp4"
+  },
+  {
     "id": "motion-headline-settle",
     "layer": "motion",
     "title": {
@@ -70,6 +104,133 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-headline-settle/poster.jpg",
     "video": "/videos/motion-headline-settle/preview.mp4"
+  },
+  {
+    "id": "motion-outro-cta-lockup",
+    "layer": "motion",
+    "title": {
+      "zh": "结尾行动卡",
+      "en": "Outro CTA Lockup"
+    },
+    "summary": {
+      "zh": "结尾卡按品牌名、行动语、按钮和网址的顺序在 1.45 秒内落定，之后整张卡完全静止 2.55 秒；适合任何片子的收尾。",
+      "en": "An end card that lands brand, action line, button and address in order within 1.45 s, then stays completely still for 2.55 s; a closer for any film."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "end-card",
+      "cta",
+      "outro",
+      "lockup",
+      "mask",
+      "minimal",
+      "dark"
+    ],
+    "duration": 4,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-outro-cta-lockup/poster.jpg",
+    "video": "/videos/motion-outro-cta-lockup/preview.mp4"
+  },
+  {
+    "id": "motion-text-focus-pull",
+    "layer": "motion",
+    "title": {
+      "zh": "对焦浮现",
+      "en": "Focus Pull Reveal"
+    },
+    "summary": {
+      "zh": "一句话从失焦的虚影里收束成清晰的字，模糊、缩放、字距错开 0.1 秒一起收束，清晰后静止，再快速虚化退场；适合片头主张和章节句。",
+      "en": "A line resolves out of a defocused ghost: blur, scale and tracking converge 0.1 s apart, hold dead still, then blur out fast; for an opening claim or a chapter line."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "title",
+      "text-reveal",
+      "focus-pull",
+      "blur",
+      "tracking",
+      "headline",
+      "minimal"
+    ],
+    "duration": 3.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-focus-pull/poster.jpg",
+    "video": "/videos/motion-text-focus-pull/preview.mp4"
+  },
+  {
+    "id": "motion-text-mask-slam",
+    "layer": "motion",
+    "title": {
+      "zh": "遮罩重击大字",
+      "en": "Mask Slam Headline"
+    },
+    "summary": {
+      "zh": "一句很短的话从遮罩里极快冲出，只过冲一次就稳住，落定后完全静止；适合发布片里最有冲击力的一句主张。",
+      "en": "A short line bursts out of a mask in 0.3 s, overshoots once, locks in and stays dead still; for the most forceful claim in a launch film."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "title",
+      "text-reveal",
+      "mask",
+      "slam",
+      "overshoot",
+      "impact",
+      "headline"
+    ],
+    "duration": 3,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-mask-slam/poster.jpg",
+    "video": "/videos/motion-text-mask-slam/preview.mp4"
+  },
+  {
+    "id": "motion-transition-match-cut-shape",
+    "layer": "motion",
+    "title": {
+      "zh": "形状匹配剪辑",
+      "en": "Match Cut on a Shape"
+    },
+    "summary": {
+      "zh": "画面 A 里的圆点加速移动，在速度最快的一帧硬切到完全不同配色的画面 B，同样位置同样大小的圆继续减速落定，观众感觉是同一个东西穿过了两个世界。",
+      "en": "A dot accelerates across scene A and hard-cuts at its fastest frame into a differently colored scene B, where the same dot at the same spot and size decelerates to rest, so it reads as one object crossing two worlds."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "transition",
+      "match-cut",
+      "hard-cut",
+      "velocity-match",
+      "motion-blur",
+      "shape"
+    ],
+    "duration": 4,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-transition-match-cut-shape/poster.jpg",
+    "video": "/videos/motion-transition-match-cut-shape/preview.mp4"
   },
   {
     "id": "motion-whip-pan",
@@ -131,5 +292,771 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/shot-ui-focus-pull/poster.jpg",
     "video": "/videos/shot-ui-focus-pull/preview.mp4"
+  },
+  {
+    "id": "breakdown-arc-call-arc-2024",
+    "layer": "breakdown",
+    "title": {
+      "zh": "Arc：Call Arc 功能宣传片拆解（2024）",
+      "en": "Arc: Call Arc Feature Film Breakdown (2024)"
+    },
+    "summary": {
+      "zh": "先用「拿起手机」交代用法，再连抛三个日常问题，只追踪最后一个从即时回答到详细结果，最后单独给出网址。",
+      "en": "Start with the instruction to pick up the phone, run through three everyday questions, follow only the last one from a quick answer to detailed results, and give the URL its own card."
+    },
+    "purposes": [
+      "launch",
+      "feature"
+    ],
+    "platforms": [
+      "youtube",
+      "website"
+    ],
+    "tags": [
+      "arc",
+      "mobile",
+      "voice-search",
+      "feature-launch",
+      "kinetic-type",
+      "live-action",
+      "ui-demo",
+      "cta"
+    ],
+    "duration": 31.114,
+    "width": 16,
+    "height": 9,
+    "breakdown": {
+      "brand": "Arc / The Browser Company",
+      "platform": "youtube",
+      "structure": "interface",
+      "beats": [
+        {
+          "start": 0,
+          "duration": 1.376
+        },
+        {
+          "start": 1.376,
+          "duration": 1.168
+        },
+        {
+          "start": 2.544,
+          "duration": 1.794
+        },
+        {
+          "start": 4.338,
+          "duration": 7.174
+        },
+        {
+          "start": 11.512,
+          "duration": 3.795
+        },
+        {
+          "start": 15.307,
+          "duration": 1.835
+        },
+        {
+          "start": 17.142,
+          "duration": 2.294
+        },
+        {
+          "start": 19.436,
+          "duration": 2.461
+        },
+        {
+          "start": 21.897,
+          "duration": 4.296
+        },
+        {
+          "start": 26.193,
+          "duration": 4.921
+        }
+      ]
+    }
+  },
+  {
+    "id": "breakdown-dji-neo-2024",
+    "layer": "breakdown",
+    "title": {
+      "zh": "DJI Neo《放手去飞》宣传片拆解",
+      "en": "DJI Neo Launch Film Breakdown: Let Go and Fly"
+    },
+    "summary": {
+      "zh": "前 12 秒先给城市视角，再用上手动作、功能字卡和署名样片交替证明这台掌上无人机能拍出什么。",
+      "en": "The first 12 seconds sell the city perspective, then hands-on gestures, feature labels, and credited footage show what the palm-sized drone can capture."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "brand"
+    ],
+    "platforms": [
+      "bilibili"
+    ],
+    "tags": [
+      "dji-neo",
+      "drone",
+      "product-launch",
+      "result-first",
+      "live-action",
+      "feature-proof"
+    ],
+    "duration": 141.354,
+    "width": 16,
+    "height": 9,
+    "breakdown": {
+      "brand": "DJI 大疆创新",
+      "platform": "bilibili",
+      "structure": "result-first",
+      "beats": [
+        {
+          "start": 0,
+          "duration": 11.645
+        },
+        {
+          "start": 11.645,
+          "duration": 15.282
+        },
+        {
+          "start": 26.927,
+          "duration": 10.01
+        },
+        {
+          "start": 36.937,
+          "duration": 27.027
+        },
+        {
+          "start": 63.964,
+          "duration": 23.457
+        },
+        {
+          "start": 87.421,
+          "duration": 8.542
+        },
+        {
+          "start": 95.963,
+          "duration": 16.016
+        },
+        {
+          "start": 111.979,
+          "duration": 15.281
+        },
+        {
+          "start": 127.26,
+          "duration": 6.707
+        },
+        {
+          "start": 133.967,
+          "duration": 7.387
+        }
+      ]
+    }
+  },
+  {
+    "id": "breakdown-doubao-work-2026",
+    "layer": "breakdown",
+    "title": {
+      "zh": "AI 新时代，我们用豆包工作｜宣传片拆解",
+      "en": "In the New AI Era, We Work with Doubao | Promo Breakdown"
+    },
+    "summary": {
+      "zh": "用品牌亮相和收尾夹住四个工作场景，每段给观众一个任务或成果，把约 15 秒用来讲工作价值，而不是演示操作步骤。",
+      "en": "Two brand beats frame four work scenes, each with a task or deliverable, so the roughly 15-second spot sells the value of the work rather than walking through the controls."
+    },
+    "purposes": [
+      "brand",
+      "social-ad"
+    ],
+    "platforms": [
+      "bilibili"
+    ],
+    "tags": [
+      "ai",
+      "workplace",
+      "brand-spot",
+      "use-case-montage"
+    ],
+    "duration": 15.018,
+    "width": 16,
+    "height": 9,
+    "breakdown": {
+      "brand": "豆包",
+      "platform": "bilibili",
+      "structure": "montage",
+      "beats": [
+        {
+          "start": 0,
+          "duration": 2.375
+        },
+        {
+          "start": 2.375,
+          "duration": 2.625
+        },
+        {
+          "start": 5,
+          "duration": 1.958
+        },
+        {
+          "start": 6.958,
+          "duration": 2.917
+        },
+        {
+          "start": 9.875,
+          "duration": 1.792
+        },
+        {
+          "start": 11.667,
+          "duration": 3.351
+        }
+      ]
+    }
+  },
+  {
+    "id": "breakdown-figma-sites-2025",
+    "layer": "breakdown",
+    "title": {
+      "zh": "Figma Sites 发布片拆解（Config 2025）",
+      "en": "Figma Sites launch film breakdown (Config 2025)"
+    },
+    "summary": {
+      "zh": "先给观众看做出来的网站，再拉回编辑器演示怎样搭建、加动效和协作，最后只留下一个动作：发布。",
+      "en": "Open on finished websites, pull back into the editor to show how they are built, animated, and shared, then close on a single action: publish."
+    },
+    "purposes": [
+      "launch",
+      "feature"
+    ],
+    "platforms": [
+      "website",
+      "youtube",
+      "bilibili"
+    ],
+    "tags": [
+      "launch-film",
+      "website-builder",
+      "result-first",
+      "responsive-layout",
+      "ui-demo",
+      "code-generation"
+    ],
+    "duration": 75.36,
+    "width": 16,
+    "height": 9,
+    "breakdown": {
+      "brand": "Figma",
+      "platform": "vimeo",
+      "structure": "result-first",
+      "beats": [
+        {
+          "start": 0,
+          "duration": 5.2
+        },
+        {
+          "start": 5.2,
+          "duration": 1.36
+        },
+        {
+          "start": 6.56,
+          "duration": 8.8
+        },
+        {
+          "start": 15.36,
+          "duration": 7.36
+        },
+        {
+          "start": 22.72,
+          "duration": 12.4
+        },
+        {
+          "start": 35.12,
+          "duration": 14.64
+        },
+        {
+          "start": 49.76,
+          "duration": 4.88
+        },
+        {
+          "start": 54.64,
+          "duration": 6.32
+        },
+        {
+          "start": 60.96,
+          "duration": 7.84
+        },
+        {
+          "start": 68.8,
+          "duration": 6.56
+        }
+      ]
+    }
+  },
+  {
+    "id": "breakdown-kimi-code-3d-web-2026",
+    "layer": "breakdown",
+    "title": {
+      "zh": "如何用 Kimi Code 做个 3D 网页？",
+      "en": "How Do You Build a 3D Website with Kimi Code?"
+    },
+    "summary": {
+      "zh": "先用同一个陶艺网页的前后对比让观众看懂升级，再沿着一句想法、第一版、视觉参考和滚动演示，把结果拆成可跟做的步骤。",
+      "en": "An early before-and-after for the same ceramics site makes the upgrade legible; a one-line idea, a first build, a visual reference, and a scroll demo then show how to get there."
+    },
+    "purposes": [
+      "tutorial",
+      "feature"
+    ],
+    "platforms": [
+      "bilibili",
+      "website"
+    ],
+    "tags": [
+      "kimi-code",
+      "3d-web",
+      "ceramics",
+      "before-after",
+      "screen-recording",
+      "scroll-demo"
+    ],
+    "duration": 205.705,
+    "width": 16,
+    "height": 9,
+    "breakdown": {
+      "brand": "Kimi",
+      "platform": "bilibili",
+      "structure": "tutorial",
+      "beats": [
+        {
+          "start": 0,
+          "duration": 7.33
+        },
+        {
+          "start": 7.33,
+          "duration": 13.64
+        },
+        {
+          "start": 20.97,
+          "duration": 19.33
+        },
+        {
+          "start": 40.3,
+          "duration": 15.47
+        },
+        {
+          "start": 55.77,
+          "duration": 22.2
+        },
+        {
+          "start": 77.97,
+          "duration": 36.96
+        },
+        {
+          "start": 114.93,
+          "duration": 22
+        },
+        {
+          "start": 136.93,
+          "duration": 28.74
+        },
+        {
+          "start": 165.67,
+          "duration": 14.93
+        },
+        {
+          "start": 180.6,
+          "duration": 14.97
+        },
+        {
+          "start": 195.57,
+          "duration": 10.135
+        }
+      ]
+    }
+  },
+  {
+    "id": "breakdown-linear-for-agents-2025",
+    "layer": "breakdown",
+    "title": {
+      "zh": "Linear for Agents（2025-05）宣传片拆解",
+      "en": "Linear for Agents (2025-05) Launch Film Breakdown"
+    },
+    "summary": {
+      "zh": "这支片先用 Codegen 的分派、状态变化和 PR 证明能交办任务，再用一次 @Devin 展示如何协作，最后只换字卡的最后一个词来扩大适用场景。",
+      "en": "The film proves delegation with a Codegen assignment, status changes and a pull request, shows collaboration with one @Devin mention, then broadens the use cases by changing only the last word of a title."
+    },
+    "purposes": [
+      "launch",
+      "feature"
+    ],
+    "platforms": [
+      "youtube"
+    ],
+    "tags": [
+      "linear",
+      "ai-agents",
+      "saas",
+      "product-launch",
+      "interface-demo",
+      "kinetic-type"
+    ],
+    "duration": 32.66,
+    "width": 16,
+    "height": 9,
+    "breakdown": {
+      "brand": "Linear",
+      "platform": "youtube",
+      "structure": "interface",
+      "beats": [
+        {
+          "start": 0,
+          "duration": 1.5
+        },
+        {
+          "start": 1.5,
+          "duration": 3.6
+        },
+        {
+          "start": 5.1,
+          "duration": 3.1
+        },
+        {
+          "start": 8.2,
+          "duration": 3.5
+        },
+        {
+          "start": 11.7,
+          "duration": 3.1
+        },
+        {
+          "start": 14.8,
+          "duration": 2.7
+        },
+        {
+          "start": 17.5,
+          "duration": 1.4
+        },
+        {
+          "start": 18.9,
+          "duration": 5.3
+        },
+        {
+          "start": 24.2,
+          "duration": 2.2
+        },
+        {
+          "start": 26.4,
+          "duration": 2.7
+        },
+        {
+          "start": 29.1,
+          "duration": 3.56
+        }
+      ]
+    }
+  },
+  {
+    "id": "breakdown-notion-3-agents-2025",
+    "layer": "breakdown",
+    "title": {
+      "zh": "Notion 3.0：Agents 发布片拆解",
+      "en": "Introducing Notion 3.0: Agents — Launch Film Breakdown"
+    },
+    "summary": {
+      "zh": "用约 4 秒说清谁派活、谁执行，再让同一张缺陷看板依次长出记录、负责人和摘要，最后按会议更新状态，用可见的结果证明 Agent 能把活做完。",
+      "en": "The film takes about four seconds to say who assigns and who executes, then proves the agent's value by adding records, owners, and summaries to one bug dashboard before updating its statuses from a meeting."
+    },
+    "purposes": [
+      "launch",
+      "feature"
+    ],
+    "platforms": [
+      "youtube",
+      "bilibili",
+      "website"
+    ],
+    "tags": [
+      "product-launch",
+      "ai-agent",
+      "interface-demo",
+      "workflow",
+      "typography"
+    ],
+    "duration": 90,
+    "width": 16,
+    "height": 9,
+    "breakdown": {
+      "brand": "Notion",
+      "platform": "youtube",
+      "structure": "interface",
+      "beats": [
+        {
+          "start": 0,
+          "duration": 4.04
+        },
+        {
+          "start": 4.04,
+          "duration": 6
+        },
+        {
+          "start": 10.04,
+          "duration": 11.17
+        },
+        {
+          "start": 21.21,
+          "duration": 10.79
+        },
+        {
+          "start": 32,
+          "duration": 2.46
+        },
+        {
+          "start": 34.46,
+          "duration": 10.71
+        },
+        {
+          "start": 45.17,
+          "duration": 6.66
+        },
+        {
+          "start": 51.83,
+          "duration": 8.34
+        },
+        {
+          "start": 60.17,
+          "duration": 5.83
+        },
+        {
+          "start": 66,
+          "duration": 7.17
+        },
+        {
+          "start": 73.17,
+          "duration": 8.96
+        },
+        {
+          "start": 82.13,
+          "duration": 7.87
+        }
+      ]
+    }
+  },
+  {
+    "id": "breakdown-raycast-for-windows-2025",
+    "layer": "breakdown",
+    "title": {
+      "zh": "一个新的开始｜Raycast for Windows",
+      "en": "A New Start | Raycast for Windows"
+    },
+    "summary": {
+      "zh": "把新平台发布拍成一封写给旧「开始」按钮的信：先用旧电脑记忆建立共鸣，再借关机动作揭示新界面。",
+      "en": "Make a platform launch a letter to the old Start button: build recognition with PC memories, then turn a shutdown into the reveal of a new interface."
+    },
+    "purposes": [
+      "launch",
+      "brand"
+    ],
+    "platforms": [
+      "youtube",
+      "x"
+    ],
+    "tags": [
+      "product-launch",
+      "windows",
+      "nostalgia",
+      "montage",
+      "late-reveal",
+      "end-card"
+    ],
+    "duration": 52.833,
+    "width": 16,
+    "height": 9,
+    "breakdown": {
+      "brand": "Raycast",
+      "platform": "youtube",
+      "structure": "montage",
+      "beats": [
+        {
+          "start": 0,
+          "duration": 4.5
+        },
+        {
+          "start": 4.5,
+          "duration": 10.792
+        },
+        {
+          "start": 15.292,
+          "duration": 9.75
+        },
+        {
+          "start": 25.042,
+          "duration": 8.875
+        },
+        {
+          "start": 33.917,
+          "duration": 7.291
+        },
+        {
+          "start": 41.208,
+          "duration": 4.042
+        },
+        {
+          "start": 45.25,
+          "duration": 2.417
+        },
+        {
+          "start": 47.667,
+          "duration": 5.166
+        }
+      ]
+    }
+  },
+  {
+    "id": "breakdown-tongyi-lingma-ide-2025",
+    "layer": "breakdown",
+    "title": {
+      "zh": "通义灵码 AI IDE 发布片拆解",
+      "en": "Tongyi Lingma AI IDE Launch Film Breakdown"
+    },
+    "summary": {
+      "zh": "先用发布消息和能力字卡立题，再以 IDE 工作流与个人博客示例证明产品能力，最后给出上线和下载入口。",
+      "en": "It opens with launch news and feature labels, demonstrates the IDE through workflows and a personal-blog example, then closes with availability and a download call to action."
+    },
+    "purposes": [
+      "launch",
+      "feature"
+    ],
+    "platforms": [
+      "bilibili",
+      "youtube",
+      "website"
+    ],
+    "tags": [
+      "product-launch",
+      "ai-ide",
+      "developer-tools",
+      "interface-demo",
+      "workflow",
+      "bilibili"
+    ],
+    "duration": 76.42,
+    "width": 16,
+    "height": 9,
+    "breakdown": {
+      "brand": "通义灵码 / Tongyi Lingma",
+      "platform": "bilibili",
+      "structure": "interface",
+      "beats": [
+        {
+          "start": 0,
+          "duration": 7
+        },
+        {
+          "start": 7,
+          "duration": 13
+        },
+        {
+          "start": 20,
+          "duration": 8
+        },
+        {
+          "start": 28,
+          "duration": 7
+        },
+        {
+          "start": 35,
+          "duration": 10
+        },
+        {
+          "start": 45,
+          "duration": 6
+        },
+        {
+          "start": 51,
+          "duration": 13
+        },
+        {
+          "start": 64,
+          "duration": 6
+        },
+        {
+          "start": 70,
+          "duration": 6.42
+        }
+      ]
+    }
+  },
+  {
+    "id": "breakdown-xiaomi-su7-ultra-prototype-2024",
+    "layer": "breakdown",
+    "title": {
+      "zh": "小米 SU7 Ultra Prototype 亮相",
+      "en": "Xiaomi SU7 Ultra Prototype Unveiled"
+    },
+    "summary": {
+      "zh": "先在夜色中用远景和车房细节让观众认出车，再用夜间与日间的行驶画面展示它如何动，最后回车房拉远，再把车型名和品牌标志分开收尾。",
+      "en": "Introduce the car in night exteriors and garage details, show how it moves in night and daylight driving shots, then return to the garage for a pullback and close with separate model and brand cards."
+    },
+    "purposes": [
+      "launch",
+      "brand"
+    ],
+    "platforms": [
+      "bilibili"
+    ],
+    "tags": [
+      "automotive",
+      "product-launch",
+      "prototype",
+      "montage",
+      "bilibili"
+    ],
+    "duration": 63.701,
+    "width": 16,
+    "height": 9,
+    "breakdown": {
+      "brand": "小米汽车 / Xiaomi Auto",
+      "platform": "bilibili",
+      "structure": "montage",
+      "beats": [
+        {
+          "start": 0,
+          "duration": 4.843
+        },
+        {
+          "start": 4.843,
+          "duration": 12.24
+        },
+        {
+          "start": 17.083,
+          "duration": 12.28
+        },
+        {
+          "start": 29.363,
+          "duration": 4
+        },
+        {
+          "start": 33.363,
+          "duration": 6.32
+        },
+        {
+          "start": 39.683,
+          "duration": 4.76
+        },
+        {
+          "start": 44.443,
+          "duration": 7.56
+        },
+        {
+          "start": 52.003,
+          "duration": 6.52
+        },
+        {
+          "start": 58.523,
+          "duration": 3.24
+        },
+        {
+          "start": 61.763,
+          "duration": 1.938
+        }
+      ]
+    }
   }
 ];

@@ -1,0 +1,43 @@
+{
+  "id": "motion-text-mask-slam",
+  "publishedAt": "2026-12-02T14:23:32.366Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 77442,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 3
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 51882,
+    "at": 1.5
+  },
+  "beats": [
+    {
+      "id": "enter",
+      "file": "beats/enter.jpg",
+      "bytes": 36016,
+      "at": 0.25
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 51882,
+      "at": 1.625
+    },
+    {
+      "id": "exit",
+      "file": "beats/exit.jpg",
+      "bytes": 43080,
+      "at": 2.82
+    },
+    {
+      "id": "clear",
+      "file": "beats/clear.jpg",
+      "bytes": 14783,
+      "at": 2.945
+    }
+  ]
+}

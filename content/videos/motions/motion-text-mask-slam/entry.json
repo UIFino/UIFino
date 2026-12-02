@@ -1,0 +1,289 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-mask-slam",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "遮罩重击大字",
+    "en": "Mask Slam Headline"
+  },
+  "summary": {
+    "zh": "一句很短的话从遮罩里极快冲出，只过冲一次就稳住，落定后完全静止；适合发布片里最有冲击力的一句主张。",
+    "en": "A short line bursts out of a mask in 0.3 s, overshoots once, locks in and stays dead still; for the most forceful claim in a launch film."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "发布片或广告里最有力的一句话",
+      "5 到 7 个字的口号，或 2 到 3 个短英文词",
+      "需要冲击感但不要抖动和发光的场合"
+    ],
+    "en": [
+      "A single punchy claim in a launch film or ad",
+      "A slogan of 5 to 7 Chinese characters or 2 to 3 short English words",
+      "When you want impact without shake or glow"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "长句或多行标题",
+      "需要和其他元素同时运动的场景"
+    ],
+    "en": [
+      "Long or multi-line headlines",
+      "Scenes where the title must move with other elements"
+    ]
+  },
+  "tags": [
+    "title",
+    "text-reveal",
+    "mask",
+    "slam",
+    "overshoot",
+    "impact",
+    "headline"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 3
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "enter",
+      "start": 0,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "字破出遮罩",
+        "en": "Line breaks out of the mask"
+      },
+      "visual": {
+        "zh": "0.2 秒前只有底色和细线；整行从遮罩下沿冲进来，0.3 秒，back.out(0.9)，过冲约 3% 后落定",
+        "en": "Only ground and hairlines until 0.2 s; the whole line bursts up from the mask edge in 0.3 s, back.out(0.9), about 3% overshoot, then settles"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "现在就上线",
+        "en": "Ship it today"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 0.5,
+      "duration": 2.25,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "完全静止，不缩放、不漂移、不呼吸",
+        "en": "Fully still: no scale, drift or breathing"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "exit",
+      "start": 2.75,
+      "duration": 0.14,
+      "purpose": {
+        "zh": "干净退场",
+        "en": "Clean exit"
+      },
+      "visual": {
+        "zh": "整行继续向上钻出遮罩，power3.in，0.14 秒（入场的 47%）",
+        "en": "The line keeps rising out of the mask, power3.in, 0.14 s (47% of the entrance)"
+      }
+    },
+    {
+      "id": "clear",
+      "start": 2.89,
+      "duration": 0.11,
+      "purpose": {
+        "zh": "空画面收尾",
+        "en": "Empty tail"
+      },
+      "visual": {
+        "zh": "只剩底色和两条细线",
+        "en": "Ground and the two hairlines only"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "text",
+      "label": {
+        "zh": "文案",
+        "en": "Copy"
+      },
+      "default": "现在就上线",
+      "role": "content"
+    },
+    {
+      "id": "accentWord",
+      "label": {
+        "zh": "强调部分",
+        "en": "Accent part"
+      },
+      "default": "上线",
+      "role": "content"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "强调色",
+        "en": "Accent color"
+      },
+      "default": "#F2B544",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#0E0E10",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "字色",
+        "en": "Text color"
+      },
+      "default": "#F4F4F2",
+      "role": "look"
+    },
+    {
+      "id": "lineColor",
+      "label": {
+        "zh": "细线颜色",
+        "en": "Hairline color"
+      },
+      "default": "#26262A",
+      "role": "look"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "最大字号",
+        "en": "Max font size"
+      },
+      "default": 260,
+      "min": 160,
+      "max": 320,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "enterAt",
+      "label": {
+        "zh": "入场起点",
+        "en": "Entrance start"
+      },
+      "default": 0.2,
+      "min": 0,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "enterDuration",
+      "label": {
+        "zh": "入场时长",
+        "en": "Entrance duration"
+      },
+      "default": 0.3,
+      "min": 0.25,
+      "max": 0.35,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "enterEase",
+      "label": {
+        "zh": "入场缓动",
+        "en": "Entrance ease"
+      },
+      "default": "back.out(0.9)",
+      "role": "motion"
+    },
+    {
+      "id": "exitAt",
+      "label": {
+        "zh": "退场起点",
+        "en": "Exit start"
+      },
+      "default": 2.75,
+      "min": 2,
+      "max": 2.85,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "exitDuration",
+      "label": {
+        "zh": "退场时长",
+        "en": "Exit duration"
+      },
+      "default": 0.14,
+      "min": 0.1,
+      "max": 0.2,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "exitEase",
+      "label": {
+        "zh": "退场缓动",
+        "en": "Exit ease"
+      },
+      "default": "power3.in",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "text",
+    "accentWord",
+    "accentColor",
+    "bg",
+    "ink",
+    "lineColor",
+    "fontSize",
+    "enterAt",
+    "enterDuration",
+    "enterEase",
+    "exitAt",
+    "exitDuration",
+    "exitEase"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "headline-slam",
+      "title": "Headline Slam",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Schibsted Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 1.5,
+  "license": "Apache-2.0"
+}

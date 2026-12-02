@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { PageJsonLd } from "@/components/seo/json-ld";
+import { BreakdownDetailView } from "@/features/videos/breakdown-detail";
 import { VideoDetailView } from "@/features/videos/video-detail";
 import { routing } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { getSeoPage } from "@/registry/seo";
-import { findVideoById, VIDEO_ITEMS } from "@/registry/videos/library";
+import { BREAKDOWN_ITEMS, findBreakdownById, findVideoById, VIDEO_ITEMS } from "@/registry/videos/library";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
-    VIDEO_ITEMS.map((video) => ({ locale, slug: video.id }))
+    [...VIDEO_ITEMS, ...BREAKDOWN_ITEMS].map((video) => ({ locale, slug: video.id }))
   );
 }
 
@@ -26,6 +27,15 @@ export async function generateMetadata({ params }: DetailPageProps): Promise<Met
 export default async function VideoDetailPage({ params }: DetailPageProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
+  const breakdown = findBreakdownById(slug);
+  if (breakdown) {
+    return (
+      <>
+        <PageJsonLd page={getSeoPage(locale, ["videos", breakdown.id])} />
+        <BreakdownDetailView entry={breakdown} locale={locale} />
+      </>
+    );
+  }
   const video = findVideoById(slug);
   if (!video) {
     notFound();

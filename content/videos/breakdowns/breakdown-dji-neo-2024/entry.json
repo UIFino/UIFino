@@ -1,0 +1,348 @@
+{
+  "$schema": "../../breakdown.schema.json",
+  "id": "breakdown-dji-neo-2024",
+  "layer": "breakdown",
+  "status": "published",
+  "title": {
+    "zh": "DJI Neo《放手去飞》宣传片拆解",
+    "en": "DJI Neo Launch Film Breakdown: Let Go and Fly"
+  },
+  "summary": {
+    "zh": "前 12 秒先给城市视角，再用上手动作、功能字卡和署名样片交替证明这台掌上无人机能拍出什么。",
+    "en": "The first 12 seconds sell the city perspective, then hands-on gestures, feature labels, and credited footage show what the palm-sized drone can capture."
+  },
+  "source": {
+    "brand": "DJI 大疆创新",
+    "title": "大疆发布 DJI Neo 掌上 Vlog 无人机，放手去飞",
+    "url": "https://www.bilibili.com/video/BV1hzpMeZEC9",
+    "platform": "bilibili",
+    "published": "2024-09-05",
+    "duration": 141.354,
+    "aspect": "16:9",
+    "views": "258,393（2026-12-02；播放页显示 25.8 万）"
+  },
+  "structure": "result-first",
+  "purposes": [
+    "launch",
+    "feature",
+    "brand"
+  ],
+  "platforms": [
+    "bilibili"
+  ],
+  "beats": [
+    {
+      "id": "city-perspective-hook",
+      "start": 0,
+      "duration": 11.645,
+      "purpose": {
+        "zh": "先让观众看到有吸引力的视角，再揭晓拍摄工具。",
+        "en": "Lead with an appealing viewpoint before naming the device."
+      },
+      "visual": {
+        "zh": "水面、桥和城市建筑先出现；中间插入设备细节，再切街区、园路与行走的人。",
+        "en": "Water, a bridge, and city buildings open the film; hardware details interrupt the sequence before it moves to streets, a path, and a walker."
+      },
+      "camera": "开场广角移动；约 6.5–8.5 秒沿建筑立面推近，间插近景。 / Moving wide shot; pushes toward a facade around 6.5–8.5 s, intercut with close views.",
+      "transition": "从行走场景切到机身近景，再揭出片名。 / Cuts from the walking scene to the hardware before revealing the title.",
+      "copy": {
+        "zh": "无确认到的主字卡；底部有拍摄许可提示。",
+        "en": "No verified main title; a filming-permission notice appears at the bottom."
+      },
+      "uses": []
+    },
+    {
+      "id": "product-and-palm-launch",
+      "start": 11.645,
+      "duration": 15.282,
+      "purpose": {
+        "zh": "亮出产品名，并用手掌、起飞和机身护罩解释上手方式。",
+        "en": "Name the product and explain first use through the palm, takeoff, and propeller guards."
+      },
+      "visual": {
+        "zh": "机身掠过画面，约 13 秒打出 DJI NEO；单手托机，接起飞动作与保护罩特写。",
+        "en": "The drone passes through frame, DJI NEO appears around 13 s, and an open hand, takeoff, and a close view of the guards follow."
+      },
+      "camera": "设备近景横移，转到手掌、人物与护罩的不同景别。 / Lateral hardware close-up, then shifts in scale among hand, person, and guard details.",
+      "transition": "从护罩与功能字卡硬切到左上角带设备署名的城市画面。 / Hard cut from the guard callout to credited city footage.",
+      "copy": {
+        "zh": "DJI NEO｜掌上起飞｜掌上操控｜全包保护罩｜飞行更安全",
+        "en": "DJI NEO | Palm Takeoff | Palm Control | Full-Coverage Propeller Guards | Safer Flight"
+      },
+      "uses": []
+    },
+    {
+      "id": "city-footage-proof",
+      "start": 26.927,
+      "duration": 10.01,
+      "purpose": {
+        "zh": "用带拍摄设备署名的成片兑现开场的城市视角。",
+        "en": "Pay off the opening city perspective with footage visibly credited to the device."
+      },
+      "visual": {
+        "zh": "切换城市街道、建筑和人物动作；多处左上角标注拍摄设备。",
+        "en": "City streets, architecture, and moving people alternate, with a camera credit at upper left in several shots."
+      },
+      "camera": "移动广景与较近的人物动作镜头交替。 / Alternates moving wide views and closer action shots.",
+      "transition": "城市段硬切至户外骑行。 / Hard cut from the city sequence to outdoor cycling.",
+      "copy": {
+        "zh": "拍摄设备 / DJI NEO",
+        "en": "Filmed with / DJI NEO"
+      },
+      "uses": []
+    },
+    {
+      "id": "cycling-and-tracking",
+      "start": 36.937,
+      "duration": 27.027,
+      "purpose": {
+        "zh": "用同一场骑行串起便携、智能跟拍、操控和规格，不为每个卖点另开场。",
+        "en": "Use one cycling outing to connect portability, tracking, controls, and recording specs without restarting for each claim."
+      },
+      "visual": {
+        "zh": "骑行者穿过林间道路；穿插设备、手持操作和骑行样片。135 克、AI 智能跟拍与 4K/30fps 分开出现。",
+        "en": "A cyclist travels through wooded roads, intercut with hardware, hands-on controls, and sample footage. Weight, AI tracking, and 4K/30fps appear separately."
+      },
+      "camera": "短近景交替前后向移动的骑行镜头；有从后方沿路跟随的镜头。 / Short close-ups alternate with moving cycling views, including a follow shot down the road.",
+      "transition": "骑行短镜头过后，暗画面隔开两组场景，切入水边。 / A dark image separates the final cycling cuts from the lakeside sequence.",
+      "copy": {
+        "zh": "135克 / 轻巧便携｜AI智能跟拍｜掌上操控｜沉浸式体感操控*｜4K/30fps 视频｜拍摄设备 / DJI NEO",
+        "en": "135 g / Lightweight and Portable | AI Subject Tracking | Palm Control | Immersive Motion Control* | 4K/30fps Video | Filmed with / DJI NEO"
+      },
+      "uses": []
+    },
+    {
+      "id": "quickshots-on-water",
+      "start": 63.964,
+      "duration": 23.457,
+      "purpose": {
+        "zh": "用同一水边场景并排演示不同的自动运镜，让观众看懂差别。",
+        "en": "Demonstrate different automated camera moves in one waterside setting so the difference is easy to see."
+      },
+      "visual": {
+        "zh": "水岸、人物、手机与桨板画面交错，依次出现环绕、渐远和螺旋三种一键短片示例。",
+        "en": "Shore, people, a phone, and paddleboard views alternate across Circle, Dronie, and Helix QuickShots examples."
+      },
+      "camera": "绕主体移动、从人后拉露出水岸、再沿弧线变化；手机镜头与成片交替。 / Orbits the subject, backs away to show the shore, and shifts along an arc; phone shots alternate with results.",
+      "transition": "从桨板样片硬切到佩戴飞行眼镜的人。 / Hard cut from the paddleboard footage to a person wearing goggles.",
+      "copy": {
+        "zh": "一键短片* / 环绕｜一键短片* / 渐远｜一键短片* / 螺旋｜语音操控*｜掌上操控｜拍摄设备 / DJI NEO",
+        "en": "QuickShots* / Circle | QuickShots* / Dronie | QuickShots* / Helix | Voice Control* | Palm Control | Filmed with / DJI NEO"
+      },
+      "uses": [
+        "motion-camera-pull-back-reveal"
+      ]
+    },
+    {
+      "id": "goggles-to-water-view",
+      "start": 87.421,
+      "duration": 8.542,
+      "purpose": {
+        "zh": "把操作者和贴近水面的镜头接起来，区别于刚才标出名称的自动模式。",
+        "en": "Connect the operator to a low-over-water view, distinct from the preceding named automatic modes."
+      },
+      "visual": {
+        "zh": "飞行眼镜近景、水面与远山、船上人物以及手持设备交替出现。",
+        "en": "A goggles close-up, water and distant hills, people in a boat, and handheld hardware alternate."
+      },
+      "camera": "人物与设备近景切到低位移动广景，再切回人和设备。 / Operator and hardware close-ups cut to a low moving wide view, then back to people and gear.",
+      "transition": "手持设备镜头切到陆地运动的署名样片。 / Cuts from handheld gear to credited footage of land-based action.",
+      "copy": {
+        "zh": "无确认到的主字卡。",
+        "en": "No verified main title or callout."
+      },
+      "uses": []
+    },
+    {
+      "id": "drift-and-skating",
+      "start": 95.963,
+      "duration": 16.016,
+      "purpose": {
+        "zh": "把一个抽象操控动作放进可辨认的球场和滑板场景。",
+        "en": "Tie an abstract control move to recognizable ball-court and skate scenes."
+      },
+      "visual": {
+        "zh": "持球人物、设备或操作画面与滑板镜头交替，约 99.5 秒出现「一键180°漂移」。",
+        "en": "A person with a ball, hardware or control views, and skate shots alternate; a one-tap 180° drift callout appears around 99.5 s."
+      },
+      "camera": "从贴近人物的移动视角切到操作细节，随后用低位镜头跟滑板动作。 / Moving close to the subject gives way to a control detail and low angles on the skateboard.",
+      "transition": "室外动作与行走画面硬切至室内宽景。 / The outdoor action and walking views hard-cut to a wide interior.",
+      "copy": {
+        "zh": "一键180°漂移｜拍摄设备 / DJI NEO",
+        "en": "One-Tap 180° Drift | Filmed with / DJI NEO"
+      },
+      "uses": []
+    },
+    {
+      "id": "interior-and-controls",
+      "start": 111.979,
+      "duration": 15.281,
+      "purpose": {
+        "zh": "把操控镜头和署名样片放进新的室内环境，给最后一次长镜头做铺垫。",
+        "en": "Bring controls and credited footage into a new interior before the final, longer shot."
+      },
+      "visual": {
+        "zh": "带楼梯、柱子和车辆陈列的室内空间；人物手持设备的画面与在室内移动的样片交替。",
+        "en": "Stairs, columns, and vehicle displays establish an interior; handheld gear and moving footage through the space trade places."
+      },
+      "camera": "切换室内广景、人物及操作近景；样片在柱子与展品间移动。 / Wide interior views alternate with people and control details; credited footage moves past columns and displays.",
+      "transition": "多次短切后，切到持续更久的车辆展示镜头。 / Several short edits give way to a longer vehicle display shot.",
+      "copy": {
+        "zh": "拍摄设备 / DJI NEO｜沉浸式体感操控*｜遥控器操控*",
+        "en": "Filmed with / DJI NEO | Immersive Motion Control* | Remote Controller Control*"
+      },
+      "uses": []
+    },
+    {
+      "id": "final-interior-pass",
+      "start": 127.26,
+      "duration": 6.707,
+      "purpose": {
+        "zh": "在片尾前用一个显著更长的镜头，让观众完整看一遍空间与展车。",
+        "en": "Give the location and the display car one noticeably longer view before closing."
+      },
+      "visual": {
+        "zh": "室内展车留在画面中，柱和其他陈列物从背景经过。",
+        "en": "A display car stays visible as columns and other exhibits pass in the background."
+      },
+      "camera": "镜头沿展车侧向移动，前段还能看到构图拉开。 / Moves sideways past the display car, opening up the framing early in the shot.",
+      "transition": "转暗，进入黑底标识及片名。 / Drops into darkness and the black-background end graphics.",
+      "copy": {
+        "zh": "无确认到的主字卡。",
+        "en": "No verified main title or callout."
+      },
+      "uses": []
+    },
+    {
+      "id": "name-and-tagline-close",
+      "start": 133.967,
+      "duration": 7.387,
+      "purpose": {
+        "zh": "去掉场景信息，让观众记住产品名和一句口号。",
+        "en": "Strip away the scene so the viewer retains the name and one line."
+      },
+      "visual": {
+        "zh": "黑底标识后出现居中的 DJI NEO 和「放手去飞」，随后换成最后的标识。",
+        "en": "A mark on black gives way to centered DJI NEO and the tagline, then a final mark replaces them."
+      },
+      "camera": "产品名与口号落定后保持居中，最后切换标识。 / The name and tagline settle at center before the final mark replaces them.",
+      "transition": "片尾结束；抽样未见网址或按钮。 / End of film; no URL or button was found in the sampled frames.",
+      "copy": {
+        "zh": "DJI NEO / 放手去飞",
+        "en": "DJI NEO / Let Go and Fly"
+      },
+      "uses": []
+    }
+  ],
+  "techniques": [
+    {
+      "name": {
+        "zh": "先给一眼成片质感，再穿插设备局部",
+        "en": "Offer an opening payoff, then tease the hardware"
+      },
+      "at": 0
+    },
+    {
+      "name": {
+        "zh": "先拍手怎么用，再切保护结构",
+        "en": "Show the gesture, then show the protective hardware"
+      },
+      "at": 21.5
+    },
+    {
+      "name": {
+        "zh": "在样片角落标明拍摄设备",
+        "en": "Credit the capture device on the sample footage"
+      },
+      "at": 26.927
+    },
+    {
+      "name": {
+        "zh": "把重量数字和结果各写一行",
+        "en": "Give the number and its benefit separate lines"
+      },
+      "at": 40
+    },
+    {
+      "name": {
+        "zh": "把录制规格写在样片上",
+        "en": "Put the recording spec on the sample footage"
+      },
+      "at": 53.5
+    },
+    {
+      "name": {
+        "zh": "从主体后拉，露出它所在的环境",
+        "en": "Pull back from the subject to reveal its setting"
+      },
+      "at": 72,
+      "uses": "motion-camera-pull-back-reveal"
+    },
+    {
+      "name": {
+        "zh": "操作近景接水面移动视角",
+        "en": "Cut from the operator to movement over the water"
+      },
+      "at": 87.421
+    },
+    {
+      "name": {
+        "zh": "用一个约 6.7 秒的镜头放慢室内快切",
+        "en": "Slow the interior montage with a roughly 6.7-second shot"
+      },
+      "at": 127.26
+    },
+    {
+      "name": {
+        "zh": "黑底只留产品名和一句口号",
+        "en": "Leave just the product name and one line on black"
+      },
+      "at": 137.5
+    }
+  ],
+  "rhythm": null,
+  "lessons": {
+    "zh": [
+      "前约 12 秒先交付城市视角，约 13 秒才亮产品名；片名不必挡在第一眼有用的画面前。",
+      "约 40、42、53.5 秒分别亮重量、跟拍和规格；同一骑行场景里一次说清一个卖点。",
+      "约 69.5–79 秒示范 3 个运镜模式，每个示例给同款模式标签，观众能把名字和画面对应起来。",
+      "127.260–133.967 秒用约 6.7 秒连续看一遍室内空间，再收成名字加一句话的黑底片尾。"
+    ],
+    "en": [
+      "Spend the first roughly 12 seconds on the city perspective and show the product name around second 13; don't put the title in front of the first useful image.",
+      "Show weight, tracking, and recording specs around 40, 42, and 53.5 seconds: one claim at a time within the same cycling scene.",
+      "Around 69.5–79 seconds, give three camera moves the same style of label so each name can be matched to its visual result.",
+      "Give the interior roughly 6.7 continuous seconds from 127.260 to 133.967 before closing on a name and one line on black."
+    ]
+  },
+  "fit": {
+    "zh": [
+      "能提供真实成片、前后结果或可见动作的硬件与创作工具发布片",
+      "同一卖点可在两三个场景里用不同实拍结果验证的产品"
+    ],
+    "en": [
+      "Hardware and creative-tool launches with real samples, visible outcomes, or demonstrable gestures",
+      "Products that can prove the same promise in two or three settings with different real results"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "必须让观众逐步读清参数、限制或完整操作的教程",
+      "首屏就必须交代价格、下单理由和入口的转化广告"
+    ],
+    "en": [
+      "Tutorials that require every parameter, condition, or step to be read in order",
+      "Conversion ads that must show price, purchase rationale, and a destination immediately"
+    ]
+  },
+  "tags": [
+    "dji-neo",
+    "drone",
+    "product-launch",
+    "result-first",
+    "live-action",
+    "feature-proof"
+  ],
+  "accuracy": "frame-sampled",
+  "license": "CC-BY-4.0"
+}

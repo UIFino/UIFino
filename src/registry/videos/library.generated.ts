@@ -1,6 +1,6 @@
 // 自动生成，勿手改。由 .agents/skills/uifino-video-crafter/scripts/vindex.mjs 从 content/videos 生成。
 // Generated file, do not edit by hand. Rebuild: node .agents/skills/uifino-video-crafter/scripts/vindex.mjs
-import type { VideoLibraryEntry } from "./types";
+import type { BreakdownEntry, VideoLibraryEntry } from "./types";
 
 export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
   {
@@ -391,6 +391,369 @@ export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
     "publishedAt": "2026-12-02T08:47:43.062Z"
   },
   {
+    "id": "motion-data-count-up",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "数字计数落定",
+      "en": "Data Count-Up Settle"
+    },
+    "summary": {
+      "zh": "一个大数字用长尾缓出从 0 数到目标值，最后几位慢慢停住，数字落定后单位和说明才升起；适合展示一个关键数据。",
+      "en": "One big number counts from 0 to its target on a long ease-out, slows into the last digits, and only after it lands do the unit and caption rise in; for showing one key figure."
+    },
+    "purposes": [
+      "launch",
+      "changelog",
+      "brand",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "一屏只讲一个关键数字，如部署次数、用户数、完成量",
+        "数字之后紧跟一句单位和时间范围",
+        "中英文都能用，数字 3 到 6 位"
+      ],
+      "en": [
+        "A single key figure per screen, such as deploys, users or completions",
+        "A unit and time range right after the number",
+        "Works in Chinese and English, numbers of 3 to 6 digits"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "多个数字同时计数的对比画面",
+        "需要图表、进度环或仪表盘的数据页"
+      ],
+      "en": [
+        "Comparison screens where several numbers count at once",
+        "Data pages that need charts, progress rings or gauges"
+      ]
+    },
+    "tags": [
+      "data",
+      "counter",
+      "number",
+      "ease-out",
+      "tabular",
+      "minimal"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 3.5
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "count",
+        "start": 0,
+        "duration": 1.5,
+        "purpose": {
+          "zh": "数字从 0 数到目标值",
+          "en": "The number counts from 0 to the target"
+        },
+        "visual": {
+          "zh": "0.1 秒起，12,480 用 expo.out 计数 1.4 秒；每位占固定宽度，整体位置不动；数字颜色从次要字色变到主字色",
+          "en": "From 0.1 s, 12,480 counts for 1.4 s on expo.out; every character has a fixed width so nothing shifts; the color goes from secondary to primary"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "12,480",
+          "en": "12,480"
+        },
+        "frame": "/videos/motion-data-count-up/beats/count.jpg"
+      },
+      {
+        "id": "unit",
+        "start": 1.5,
+        "duration": 0.9,
+        "purpose": {
+          "zh": "数字停住后出现单位和说明",
+          "en": "Unit and caption appear once the number stops"
+        },
+        "visual": {
+          "zh": "细线从左画出（线色 #3A4A40）；「次部署」「·」「本周」依次从遮罩下沿升起，expo.out 0.6 秒，间隔 0.08 秒",
+          "en": "A hairline (#3A4A40) draws from the left; unit, dot and caption rise out of masks, expo.out 0.6 s, 0.08 s apart"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "次部署 · 本周",
+          "en": "deploys · this week"
+        },
+        "frame": "/videos/motion-data-count-up/beats/unit.jpg"
+      },
+      {
+        "id": "hold",
+        "start": 2.4,
+        "duration": 1.1,
+        "purpose": {
+          "zh": "让观众读完",
+          "en": "Let the viewer read"
+        },
+        "visual": {
+          "zh": "完全静止，不缩放、不漂移、不呼吸",
+          "en": "Fully still: no scale, drift or breathing"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-data-count-up/beats/hold.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "target",
+        "label": {
+          "zh": "目标数字",
+          "en": "Target number"
+        },
+        "default": 12480,
+        "min": 100,
+        "max": 999999,
+        "role": "content"
+      },
+      {
+        "id": "unit",
+        "label": {
+          "zh": "单位文字",
+          "en": "Unit text"
+        },
+        "default": "次部署",
+        "role": "content"
+      },
+      {
+        "id": "caption",
+        "label": {
+          "zh": "说明文字",
+          "en": "Caption"
+        },
+        "default": "本周",
+        "role": "content"
+      },
+      {
+        "id": "numberSize",
+        "label": {
+          "zh": "数字字号",
+          "en": "Number font size"
+        },
+        "default": 320,
+        "min": 240,
+        "max": 400,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "countStart",
+        "label": {
+          "zh": "计数起点",
+          "en": "Count start"
+        },
+        "default": 0.1,
+        "min": 0,
+        "max": 0.5,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "countDuration",
+        "label": {
+          "zh": "计数时长",
+          "en": "Count duration"
+        },
+        "default": 1.4,
+        "min": 1,
+        "max": 2,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "countEase",
+        "label": {
+          "zh": "计数缓动",
+          "en": "Count ease"
+        },
+        "default": "expo.out",
+        "role": "motion"
+      },
+      {
+        "id": "unitDelay",
+        "label": {
+          "zh": "落定到单位出现的间隔",
+          "en": "Delay from landing to unit"
+        },
+        "default": 0.1,
+        "min": 0.05,
+        "max": 0.4,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "riseDuration",
+        "label": {
+          "zh": "单位升起时长",
+          "en": "Unit rise duration"
+        },
+        "default": 0.6,
+        "min": 0.4,
+        "max": 0.9,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "riseEase",
+        "label": {
+          "zh": "单位升起缓动",
+          "en": "Unit rise ease"
+        },
+        "default": "expo.out",
+        "role": "motion"
+      },
+      {
+        "id": "stagger",
+        "label": {
+          "zh": "单位错开间隔",
+          "en": "Unit stagger"
+        },
+        "default": 0.08,
+        "min": 0.05,
+        "max": 0.12,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "accentColor",
+        "label": {
+          "zh": "强调色",
+          "en": "Accent color"
+        },
+        "default": "#7FD99A",
+        "role": "look"
+      },
+      {
+        "id": "bg",
+        "label": {
+          "zh": "底色",
+          "en": "Background"
+        },
+        "default": "#0F1712",
+        "role": "look"
+      },
+      {
+        "id": "ink",
+        "label": {
+          "zh": "主字色",
+          "en": "Text color"
+        },
+        "default": "#ECF2EE",
+        "role": "look"
+      },
+      {
+        "id": "muted",
+        "label": {
+          "zh": "次要字色",
+          "en": "Secondary text color"
+        },
+        "default": "#8FA096",
+        "role": "look"
+      },
+      {
+        "id": "rule",
+        "label": {
+          "zh": "细线颜色",
+          "en": "Hairline color"
+        },
+        "default": "#3A4A40",
+        "role": "look"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "target",
+      "unit",
+      "caption",
+      "numberSize",
+      "countStart",
+      "countDuration",
+      "countEase",
+      "unitDelay",
+      "riseDuration",
+      "riseEase",
+      "stagger",
+      "accentColor",
+      "bg",
+      "ink",
+      "muted",
+      "rule"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "count-up",
+        "title": "Count Up",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Sans SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "IBM Plex Sans",
+        "license": "OFL-1.1"
+      }
+    ],
+    "poster": 2.6,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-data-count-up\n\n## LOOK\n- 色值（中性色 4 个，强调色 1 个）：底 `#0F1712`；主字 `#ECF2EE`；次要字 `#8FA096`；细线 `#3A4A40`（BRIEF 给的 #1F2B24 压在底色上对比度只有约 1.2:1，肉眼看不到画线动作，所以提亮；这是有意的取舍）；强调色 `#7FD99A`（只染中间那个「·」，面积远小于 10%）。\n- 字体：数字和西文 IBM Plex Sans（`assets/fonts/ibm-plex-sans.woff2`），中文 Noto Sans SC（`assets/fonts/noto-sans-sc.woff2`），都是门禁按用到的字生成的本地子集，OFL。\n- 字号只有两档：数字 320px（字重 600，字距 -0.02em，行高 320px）；单位和说明 120px（字重 500，行高 156px），约为数字宽度的三分之二。\n- 数字用 `font-variant-numeric: tabular-nums`，并且每个字符放进固定宽度的格子：数字格 0.6em（192px），逗号格 0.3em（96px），格内居中。数字块宽度由脚本按目标数字的字符数算出：宽度 = （数字个数 × 0.6 + 逗号个数 × 0.3）× numberSize，12,480 是 5 个数字加 1 个逗号，共 1056px。数字框用这个宽度固定，计数过程中左边缘不动，不会抖。\n- 圆角：无。阴影：无。没有进度环、仪表盘或任何装饰。\n- 位置：数字框、细线、单位行竖着叠成一组，组内间距 40px，整组在画布里水平和垂直居中（flex 居中，不写死坐标）。数字框高 320px、宽度如上；细线高 2px、宽度等于这一组的宽度（取数字框和单位行里较宽的那个，默认 1056px）；单位行在组内水平居中，三项之间间距 32px。默认值下数字块左边缘落在 x=432px，数字框 top 约 261px，细线 top 约 621px，单位行 top 约 663px。因为是脚本算宽度加居中，目标数字 100 到 999999、字号 240 到 400 的任何组合都不会超出画布（最宽 999,999 在 400px 下是 1560px）。\n\n## MOTION\n- 数字：第 0.1 秒起，用 `expo.out` 从 0 数到 12480，时长 1.4 秒，到 1.5 秒落定。第 0 帧画面上已经是「0」，不是空画面。最后 10% 的量（约 1248）在 0.46 秒之后的约 0.94 秒里才走完，是最慢的一段，最后一位数字在 1.34 秒前后停住。取整显示（`Math.round`）。\n- 数字颜色：同一段 1.4 秒、同一条缓动，从次要字色 `#8FA096` 变到主字色 `#ECF2EE`，落定时刚好是主字色。这是数字自己的变化，不是额外动作。\n- 数字落定后：1.5 秒起细线从左向右画出（`scaleX` 0 到 1，`expo.out`，时长 = `riseDuration` + 0.1 秒，默认 0.7 秒，不是独立变量）；1.6 秒起（落定 + `unitDelay` 0.1 秒）「次部署」「·」「本周」三项依次从各自遮罩下沿升起（`yPercent` 115 到 0，`expo.out`，每项 0.6 秒，间隔 0.08 秒）：次部署 1.60 秒、「·」1.68 秒、本周 1.76 秒起，约 2.4 秒全部落定。\n- 静止：约 2.4 秒到 3.5 秒完全不动，不缩放、不漂移、不呼吸。没有退场，片子结束在最后一帧。\n- 缓动只用 `expo.out` 一种。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| count | 0.0 - 1.5 | 数字从 0 数到 12,480，先快后慢，位置不动 | 固定 | 无 | 12,480 |\n| unit | 1.5 - 2.4 | 细线画出，次部署、·、本周依次升起 | 固定 | 无 | 次部署 · 本周 |\n| hold | 2.4 - 3.5 | 完全静止 | 固定 | 无 | 12,480 次部署 · 本周 |\n\n英文版：「12,480 deploys this week」，单位变量填 `deploys`，说明变量填 `this week`，数字、节拍、参数都不变（已临时用英文和另一个数字 9731 渲染 2.8 秒一帧确认）。\n\n## 参数接线\n所有参数都是 `project/compositions/count.html` 根元素 `data-composition-variables` 里的变量，用户的 AI 在 `index.html` 的挂载处用 `data-variable-values` 覆盖。默认值与代码里的常量表 `D` 一致：\n- 内容：`target` 12480、`unit` 次部署、`caption` 本周。\n- 外观：`numberSize` 320、`accentColor` #7FD99A、`bg` #0F1712、`ink` #ECF2EE、`muted` #8FA096、`rule` #1F2B24。\n- 时间与动作：`countStart` 0.1、`countDuration` 1.4、`countEase` expo.out、`unitDelay` 0.1、`riseDuration` 0.6、`riseEase` expo.out、`stagger` 0.08。\n- 不是变量的版面常量（在 `count.html` 的样式里改）：组内间距 40px、单位行字号 120px、行高 156px、三项间距 32px、细线高 2px。位置不用手改，换 `numberSize` 或位数后自动居中；`index.html` 与场景的 `data-duration` 3.5 也不是变量。\n- 范围：`target` 100 到 999999（3 到 6 位），`numberSize` 240 到 400，超出范围版面可能放不下。\n\n## 禁用项\n匀速计数、数字滚动时整体位移、进度环和仪表盘、同时计数的多个数字、数字落定后的缩放脉冲、淡入加上滑、弹跳、辉光、渐变、标签和注释、画面上的数字指标说明。\n\n## 已知取舍\n- 门禁警告 `line_unread`：最后一句「次部署」「本周」在画面上只有约 1.7–1.86 秒，低于结尾句 2 秒的下限。原因是 BRIEF 把总时长定死 3.5 秒，计数 1.4 秒又必须先走完，说明才能出现。放进整片时把静止段拉长即可，计数和升起参数不变。\n- 画面文字「次部署 · 本周」按「字数 × 0.25 秒」需要 1.25 秒，实际约 1.7 秒以上，够读。\n- 数字格宽用固定 0.6em 和 0.3em，是为了在字体没有等宽数字特性时也不抖；`tabular-nums` 同时保留，满足 BRIEF。\n- 细线颜色默认提亮到 `#3A4A40`，仍然很淡，是有意的：它只是分隔，不抢数字。想更醒目就调 `rule` 变量。\n- 遮罩上写了 `data-layout-allow-overflow`：升起的字本来就从遮罩下沿外面进来，门禁不用再提示它「超出容器」。\n",
+    "prompt": "# PROMPT：motion-data-count-up\n\n## 照抄复刻\n用 `/hyperframes` 做一个 1920×1080、30 fps、3.5 秒的数字计数动效。底色 `#0F1712`，主字 `#ECF2EE`，次要字 `#8FA096`，细线 `#3A4A40`，强调色 `#7FD99A`。字体用本地 `@font-face`：数字和西文 IBM Plex Sans，中文思源黑体，不要联网取字体。\n\n做法：\n1. 画面只有三样：一个 320px、字重 600 的大数字，数字下面一条 2px 细线，细线下面一行 120px、字重 500、行高 156px 的「次部署 · 本周」，三项间距 32px。数字（字距 -0.02em，行高 320px）、细线、单位行竖着叠成一组，组内间距 40px，整组水平垂直居中；数字框宽度 = （数字个数 × 0.6 + 逗号个数 × 0.3）× 字号（12,480 为 1056px），细线宽度等于这一组的宽度，单位行在组内居中。\n2. 数字要定宽：每个字符放进固定宽度的格子（数字 0.6em，逗号 0.3em），同时设 `font-variant-numeric: tabular-nums`。数字变化时只换内容，位置完全不动。\n3. 0.1 秒起，一个计数器从 0 到 12480，`expo.out`，1.4 秒，每帧取整、加千分位逗号再显示。第 0 帧显示「0」。同一段时间里，数字颜色从 `#8FA096` 变到 `#ECF2EE`。不要匀速，不要缩放脉冲。\n4. 1.5 秒数字落定后：细线从左向右画出（`scaleX` 0 到 1，`expo.out`，时长等于单位升起时长 + 0.1 秒，默认 0.7 秒）；1.6 秒起「次部署」「·」「本周」各套一层 `overflow: hidden` 遮罩，依次从下沿升起（`yPercent` 115 到 0，`expo.out`，0.6 秒，间隔 0.08 秒）。「·」用强调色，「次部署」用主字色，「本周」用次要字色。\n5. 约 2.4 秒到 3.5 秒完全静止，没有退场。\n\n需要替换的地方（都是场景根上的变量，在挂载处用 `data-variable-values` 传）：\n- `target`（目标数字，默认 12480）、`unit`（单位，默认「次部署」，英文 `deploys`）、`caption`（说明，默认「本周」，英文 `this week`）。\n- 颜色：`accentColor`、`bg`、`ink`、`muted`、`rule`。字号：`numberSize`（默认 320）。\n- 时间与缓动：`countStart` 0.1、`countDuration` 1.4、`countEase` expo.out、`unitDelay` 0.1、`riseDuration` 0.6、`riseEase` expo.out、`stagger` 0.08。\n- 数字块宽度和居中由脚本按位数和字号算出，不用手改。目标数字取 100 到 999999，字号取 240 到 400。\n\n## 只学手法\n数字用 `expo.out` 在约 1.4 秒里从 0 数到目标值，前 0.5 秒就走完 90%，最后 10% 慢慢停住；每个字符占固定宽度（数字 0.6em）加 `tabular-nums`，计数时位置一动不动；数字停住之后，单位和说明才依次从遮罩下沿升起（`expo.out` 0.6 秒，间隔 0.08 秒）。\n",
+    "media": {
+      "video": "/videos/motion-data-count-up/preview.mp4",
+      "poster": "/videos/motion-data-count-up/poster.jpg",
+      "zip": "/videos/motion-data-count-up/source.zip",
+      "source": "/videos/motion-data-count-up/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 5858
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 2780
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 863
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8854
+      },
+      {
+        "path": "project/claims.json",
+        "size": 194
+      },
+      {
+        "path": "project/compositions/count.html",
+        "size": 7047
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1150
+      }
+    ],
+    "publishedAt": "2026-12-02T14:25:31.411Z"
+  },
+  {
     "id": "motion-headline-settle",
     "layer": "motion",
     "status": "published",
@@ -662,6 +1025,1382 @@ export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
       }
     ],
     "publishedAt": "2026-12-02T08:35:53.877Z"
+  },
+  {
+    "id": "motion-outro-cta-lockup",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "结尾行动卡",
+      "en": "Outro CTA Lockup"
+    },
+    "summary": {
+      "zh": "结尾卡按品牌名、行动语、按钮和网址的顺序在 1.45 秒内落定，之后整张卡完全静止 2.55 秒；适合任何片子的收尾。",
+      "en": "An end card that lands brand, action line, button and address in order within 1.45 s, then stays completely still for 2.55 s; a closer for any film."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "片子最后一张结尾卡",
+        "只要观众做一件事：点一个按钮或记住一个网址",
+        "中英文文案都能用"
+      ],
+      "en": [
+        "The final end card of a film",
+        "The viewer should do exactly one thing: press one button or remember one address",
+        "Works for Chinese and English copy"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "需要两个以上行动入口的结尾",
+        "需要放二维码、社交账号列表的结尾"
+      ],
+      "en": [
+        "Endings that need two or more actions",
+        "Endings that need a QR code or a list of social accounts"
+      ]
+    },
+    "tags": [
+      "end-card",
+      "cta",
+      "outro",
+      "lockup",
+      "mask",
+      "minimal",
+      "dark"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 4
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "lockup",
+        "start": 0.1,
+        "duration": 1.35,
+        "purpose": {
+          "zh": "依次落定",
+          "en": "Land in order"
+        },
+        "visual": {
+          "zh": "品牌名、行动语、分隔线、按钮、网址每隔 0.2 秒入场一个，各 0.55 秒，expo.out；文字从遮罩下沿升起，按钮从左向右展开，分隔线从左向右拉开",
+          "en": "Brand, action line, rule, button and address enter 0.2 s apart, 0.55 s each, expo.out; text rises from a mask, the button wipes open left to right, the rule draws left to right"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "UIFino · 给 AI 照抄的设计参考 · 开始使用 · uifino.com",
+          "en": "UIFino · Design references your AI can copy · Get started · uifino.com"
+        },
+        "frame": "/videos/motion-outro-cta-lockup/beats/lockup.jpg"
+      },
+      {
+        "id": "hold",
+        "start": 1.45,
+        "duration": 2.55,
+        "purpose": {
+          "zh": "留给观众记住",
+          "en": "Time to remember"
+        },
+        "visual": {
+          "zh": "整张卡完全静止，没有缩放、漂移、呼吸，按钮不脉冲",
+          "en": "The card is fully still: no scale, drift, breathing or button pulse"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-outro-cta-lockup/beats/hold.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "brand",
+        "label": {
+          "zh": "品牌名",
+          "en": "Brand name"
+        },
+        "default": "UIFino",
+        "role": "content"
+      },
+      {
+        "id": "tagline",
+        "label": {
+          "zh": "行动语",
+          "en": "Action line"
+        },
+        "default": "给 AI 照抄的设计参考",
+        "role": "content"
+      },
+      {
+        "id": "button",
+        "label": {
+          "zh": "按钮文字",
+          "en": "Button label"
+        },
+        "default": "开始使用",
+        "role": "content"
+      },
+      {
+        "id": "url",
+        "label": {
+          "zh": "网址",
+          "en": "Web address"
+        },
+        "default": "uifino.com",
+        "role": "content"
+      },
+      {
+        "id": "accent",
+        "label": {
+          "zh": "强调色（按钮）",
+          "en": "Accent color (button)"
+        },
+        "default": "#F2B544",
+        "role": "look"
+      },
+      {
+        "id": "bg",
+        "label": {
+          "zh": "底色",
+          "en": "Background"
+        },
+        "default": "#0E0E10",
+        "role": "look"
+      },
+      {
+        "id": "ink",
+        "label": {
+          "zh": "品牌名和网址字色",
+          "en": "Brand and address text color"
+        },
+        "default": "#F4F4F2",
+        "role": "look"
+      },
+      {
+        "id": "muted",
+        "label": {
+          "zh": "次要字色",
+          "en": "Secondary text color"
+        },
+        "default": "#8A8A8E",
+        "role": "look"
+      },
+      {
+        "id": "rule",
+        "label": {
+          "zh": "分隔线色",
+          "en": "Rule color"
+        },
+        "default": "#3A3A40",
+        "role": "look"
+      },
+      {
+        "id": "step",
+        "label": {
+          "zh": "元素间隔",
+          "en": "Gap between elements"
+        },
+        "default": 0.2,
+        "min": 0.12,
+        "max": 0.28,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "riseDuration",
+        "label": {
+          "zh": "每个元素入场时长",
+          "en": "Entrance duration per element"
+        },
+        "default": 0.55,
+        "min": 0.4,
+        "max": 0.7,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "riseEase",
+        "label": {
+          "zh": "入场缓动",
+          "en": "Entrance ease"
+        },
+        "default": "expo.out",
+        "role": "motion"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "brand",
+      "tagline",
+      "button",
+      "url",
+      "accent",
+      "bg",
+      "ink",
+      "muted",
+      "rule",
+      "step",
+      "riseDuration",
+      "riseEase"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "cta-lockup",
+        "title": "CTA Lockup",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Sans SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "Schibsted Grotesk",
+        "license": "OFL-1.1"
+      }
+    ],
+    "poster": 2,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-outro-cta-lockup\n\n## LOOK\n- 色值：底 `#0E0E10`，品牌名字色 `#F4F4F2`，次要字色 `#8A8A8E`（只给行动语），分隔线 `#3A3A40`，强调色 `#F2B544`（只给按钮，面积约 1.6%）。中性色 4 个。\n- 字体：中文 Noto Sans SC，西文 Schibsted Grotesk，都是本地 `@font-face`（`assets/fonts/noto-sans-sc.woff2`、`schibsted-grotesk.woff2`，门禁按用到的字生成子集，OFL）。西文在前、中文兜底，中英文各一个族。\n- 字号三档：品牌名 120px / 行动语 64px / 按钮文字和网址 36px。品牌名字重 700、字距 -0.02em、行高 156px；行动语字重 500、行高 84px；按钮文字字重 600；网址字重 500、行高 52px、字色取 `ink`（`#F4F4F2`），和按钮并排时读得出来。\n- 圆角：只有按钮是胶囊（`border-radius: 999px`，高 104px）。其余没有圆角。分隔线是直线。\n- 阴影：无。渐变：无。\n- 版式：整张卡左对齐，左边距 240px。品牌名遮罩 top 290px（高 156）；行动语遮罩 top 462px（高 84）；分隔线 top 618px、左 240px、宽 1440px、高 2px；按钮和网址同一行，top 674px，行高 104px，按钮在左，网址在按钮右侧 48px（flex 间距），竖向居中。整块内容上下留白约 290px / 302px。\n- 按钮：高 104px，左右内边距 56px，底色强调色，字色 `#0E0E10`，直接引用变量 `bg`：改 `bg` 时按钮字色会一起变，这是有意的，保证按钮字永远和底色同色。\n\n## MOTION\n- 五个元素按固定顺序入场，每隔 `step` = 0.2 秒一个，每个时长 `riseDuration` = 0.55 秒，缓动 `riseEase` = `expo.out`，起点 0.1 秒：\n  - 品牌名 `#cta-brand`：从遮罩下沿升起，yPercent 115 到 0。起 0.10 秒，止 0.65 秒。\n  - 行动语 `#cta-line`：同样升起。起 0.30 秒，止 0.85 秒。\n  - 分隔线 `#cta-rule`：scaleX 0 到 1，从左边拉开。起 0.50 秒，止 1.05 秒。\n  - 按钮 `#cta-button`：clip-path 从 `inset(0 100% 0 0 round 999px)` 展开到 `inset(0 0% 0 0 round 999px)`，从左向右。起 0.70 秒，止 1.25 秒。\n  - 网址 `#cta-url`：从遮罩下沿升起。起 0.90 秒，止 1.45 秒。\n- 所有元素 1.45 秒内到位（要求 1.5 秒内）。1.45 到 4.00 秒共 2.55 秒，没有任何 tween：不缩放、不漂移、不呼吸，按钮不脉冲。\n- 没有退场：结尾卡直接停在最后一帧。\n- 三种入场（遮罩升起、拉线、展开）各有目的：文字升起，线和按钮横向展开，不是同一种入场套全片。没有淡入加上滑、没有弹跳、没有光圈、没有运动模糊。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| lockup | 0.10 - 1.45 | 品牌名、行动语、分隔线、按钮、网址依次落定 | 固定 | 无 | UIFino / 给 AI 照抄的设计参考 / 开始使用 / uifino.com |\n| hold | 1.45 - 4.00 | 整张卡完全静止 | 固定 | 无 | 同上 |\n\n英文版：「UIFino / Design references your AI can copy / Get started / uifino.com」。变量 `tagline`、`button` 换成英文即可：行动语在 64px 下约 1070px 宽（实测），单行放得下；网址位置由 flex 排版自动跟着按钮宽度走，不用手算。\n\n## 参数接线\n全部是 `project/compositions/cta.html` 根元素 `data-composition-variables` 里的变量，用户的 AI 在挂载处用 `data-variable-values` 覆盖：\n- 文案：brand（UIFino）、tagline（给 AI 照抄的设计参考）、button（开始使用）、url（uifino.com），用 `data-var-text` 绑定。\n- 颜色：accent（#F2B544，按钮底）、bg（#0E0E10，底色，同时是按钮字色）、ink（#F4F4F2，品牌名和网址）、muted（#8A8A8E，行动语）、rule（#3A3A40），用 CSS 变量绑定。\n- 时间和缓动：step（0.2）、riseDuration（0.55）、riseEase（expo.out），由脚本读取。\n- 五个元素的先后顺序、各字号、版式位置不是变量，要改就改 `cta.html` 里对应的样式和 tween。总时长 4 秒要改的话，同时改 `index.html` 的 `data-duration` 和宿主的 `data-duration`。\n\n## 禁用项\nLogo 贴角落、按钮呼吸或脉冲、第二个行动按钮、点击光圈、辉光、渐变、淡入加上滑、弹跳、画面上的小标签和说明字、网址以外的社交账号。\n\n## 已知取舍\n- 门禁警告 `first_frame_empty`：保留。结尾卡的内容必须依次出现，第 0 帧只有底色是这个手法本身；封面取 2 秒，此时整张卡已落定。\n- 文字面积和停留：全卡 22 个字符，静止 2.55 秒，超过「字数 × 0.25 秒」，够读完。\n- 分隔线是弱装饰：用 `#3A3A40` 拉出行动语和按钮之间的层次，没有承载信息。若评审认为多余，删掉 `#cta-rule` 和对应 tween 即可，其余位置不用动。\n",
+    "prompt": "# PROMPT：motion-outro-cta-lockup\n\n## 照抄复刻\n用 `/hyperframes` 做一个 1920×1080、30 fps、4 秒的结尾卡。底色 `#0E0E10`，整张卡左对齐，左边距 240px，只有一个行动。\n\n内容和版式（Noto Sans SC + Schibsted Grotesk，本地 `@font-face`，字号只有 120 / 64 / 36 三档）：\n1. 品牌名「UIFino」，120px、字重 700、字距 -0.02em、字色 `#F4F4F2`，遮罩 top 290px，高 156px。\n2. 行动语「给 AI 照抄的设计参考」，64px、字重 500、字色 `#8A8A8E`，遮罩 top 462px，高 84px。\n3. 分隔线：left 240px、top 618px、宽 1440px、高 2px，色 `#3A3A40`。\n4. 按钮「开始使用」：left 240px、top 674px、高 104px、左右内边距 56px、`border-radius: 999px`，底色 `#F2B544`，字 36px、字重 600、字色 `#0E0E10`。它是全片唯一的胶囊，不加阴影，不呼吸。\n5. 网址「uifino.com」：36px、字重 500、字色 `#F4F4F2`，在按钮右侧 48px，和按钮垂直居中（按钮和网址放同一个 flex 行）。\n6. 整个内容放进带 `data-endcard` 的容器。\n\n动画（只用 `fromTo`，起点 0.1 秒，每隔 0.2 秒入场一个，每个 0.55 秒，缓动 `expo.out`）：\n- 0.10 秒：品牌名从遮罩下沿升起（yPercent 115 到 0）。\n- 0.30 秒：行动语同样升起。\n- 0.50 秒：分隔线 scaleX 0 到 1，transform-origin 在左边。\n- 0.70 秒：按钮 clip-path 从 `inset(0 100% 0 0 round 999px)` 展开到 `inset(0 0% 0 0 round 999px)`。\n- 0.90 秒：网址从遮罩下沿升起。\n- 1.45 秒后一直到 4 秒：没有任何 tween，整张卡完全静止。\n\n需要替换的地方：\n- 文案变量：`brand`、`tagline`、`button`、`url`。英文版：`Design references your AI can copy`、`Get started`。\n- 颜色变量：`accent`（按钮）、`bg`、`ink`、`muted`、`rule`。\n- 时间变量：`step`（0.2）、`riseDuration`（0.55）、`riseEase`（`expo.out`）。\n- 不要联网取字体，不要加 Logo 贴角落，不要第二个按钮。\n\n## 只学手法\n结尾卡只留一个行动：品牌名、行动语、分隔线、按钮、网址每隔 0.2 秒落定一个，每个 0.55 秒 `expo.out`，全部 1.45 秒内到位，之后 2.55 秒一动不动；按钮是全片唯一的胶囊，不呼吸、不脉冲。\n",
+    "media": {
+      "video": "/videos/motion-outro-cta-lockup/preview.mp4",
+      "poster": "/videos/motion-outro-cta-lockup/poster.jpg",
+      "zip": "/videos/motion-outro-cta-lockup/source.zip",
+      "source": "/videos/motion-outro-cta-lockup/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 4868
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 2272
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 823
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8901
+      },
+      {
+        "path": "project/compositions/cta.html",
+        "size": 5145
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1140
+      }
+    ],
+    "publishedAt": "2026-12-02T14:26:00.278Z"
+  },
+  {
+    "id": "motion-text-focus-pull",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "对焦浮现",
+      "en": "Focus Pull Reveal"
+    },
+    "summary": {
+      "zh": "一句话从失焦的虚影里收束成清晰的字，模糊、缩放、字距错开 0.1 秒一起收束，清晰后静止，再快速虚化退场；适合片头主张和章节句。",
+      "en": "A line resolves out of a defocused ghost: blur, scale and tracking converge 0.1 s apart, hold dead still, then blur out fast; for an opening claim or a chapter line."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "片头或章节里的一句主张",
+        "需要安静、精致、像镜头对上焦的标题",
+        "中英文单行文案都能用（中文 7 到 12 字，英文 3 到 5 词）"
+      ],
+      "en": [
+        "A single claim at the start of a film or chapter",
+        "A quiet, refined title that feels like a lens snapping into focus",
+        "Single-line copy in Chinese or English (7 to 12 characters, or 3 to 5 words)"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "长句或多行标题",
+        "标题要和其他元素同时运动的场景"
+      ],
+      "en": [
+        "Long or multi-line headlines",
+        "Scenes where the title must keep moving with other elements"
+      ]
+    },
+    "tags": [
+      "title",
+      "text-reveal",
+      "focus-pull",
+      "blur",
+      "tracking",
+      "headline",
+      "minimal"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 3.5
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "focus",
+        "start": 0,
+        "duration": 1.4,
+        "purpose": {
+          "zh": "对焦收束",
+          "en": "Pull into focus"
+        },
+        "visual": {
+          "zh": "整行从 24px 模糊、1.06 倍、字距 0.08em 的虚影收束成清晰的字；三样起点依次错开 0.1 秒，各 0.9 秒 power3.out",
+          "en": "The whole line resolves from a 24 px blur, 1.06x scale and 0.08em tracking; the three start 0.1 s apart, 0.9 s each, power3.out"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "细节，决定质感",
+          "en": "Details make it real"
+        },
+        "frame": "/videos/motion-text-focus-pull/beats/focus.jpg"
+      },
+      {
+        "id": "hold",
+        "start": 1.4,
+        "duration": 1.55,
+        "purpose": {
+          "zh": "让观众读完",
+          "en": "Let the viewer read"
+        },
+        "visual": {
+          "zh": "完全静止，不缩放、不漂移、不呼吸，只有一个词是强调色",
+          "en": "Fully still: no scale, drift or breathing; one accent word"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-text-focus-pull/beats/hold.jpg"
+      },
+      {
+        "id": "exit",
+        "start": 2.95,
+        "duration": 0.4,
+        "purpose": {
+          "zh": "快速退场",
+          "en": "Quick exit"
+        },
+        "visual": {
+          "zh": "整行虚化到 14px 并淡出，power3.in，0.4 秒（入场的 44%）",
+          "en": "The line blurs to 14 px and fades, power3.in, 0.4 s (44% of the entrance)"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-text-focus-pull/beats/exit.jpg"
+      },
+      {
+        "id": "clear",
+        "start": 3.35,
+        "duration": 0.15,
+        "purpose": {
+          "zh": "空画面收尾",
+          "en": "Empty tail"
+        },
+        "visual": {
+          "zh": "只剩底色",
+          "en": "Background only"
+        },
+        "frame": "/videos/motion-text-focus-pull/beats/clear.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "blurFrom",
+        "label": {
+          "zh": "起始模糊",
+          "en": "Start blur"
+        },
+        "default": 24,
+        "min": 8,
+        "max": 40,
+        "unit": "px",
+        "role": "motion"
+      },
+      {
+        "id": "scaleFrom",
+        "label": {
+          "zh": "起始缩放",
+          "en": "Start scale"
+        },
+        "default": 1.06,
+        "min": 1,
+        "max": 1.2,
+        "role": "motion"
+      },
+      {
+        "id": "trackingFrom",
+        "label": {
+          "zh": "起始字距",
+          "en": "Start letter spacing"
+        },
+        "default": 0.08,
+        "min": 0,
+        "max": 0.2,
+        "unit": "em",
+        "role": "motion"
+      },
+      {
+        "id": "startAt",
+        "label": {
+          "zh": "对焦开始秒数",
+          "en": "Focus start"
+        },
+        "default": 0.3,
+        "min": 0,
+        "max": 1,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "offset",
+        "label": {
+          "zh": "三样之间的错开",
+          "en": "Lag between the three"
+        },
+        "default": 0.1,
+        "min": 0,
+        "max": 0.3,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "focusDuration",
+        "label": {
+          "zh": "收束时长",
+          "en": "Focus duration"
+        },
+        "default": 0.9,
+        "min": 0.6,
+        "max": 1.4,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "focusEase",
+        "label": {
+          "zh": "收束缓动",
+          "en": "Focus ease"
+        },
+        "default": "power3.out",
+        "role": "motion"
+      },
+      {
+        "id": "exitStart",
+        "label": {
+          "zh": "退场开始秒数",
+          "en": "Exit start"
+        },
+        "default": 2.95,
+        "min": 2,
+        "max": 3.2,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "exitDuration",
+        "label": {
+          "zh": "退场时长",
+          "en": "Exit duration"
+        },
+        "default": 0.4,
+        "min": 0.2,
+        "max": 0.5,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "exitBlur",
+        "label": {
+          "zh": "退场模糊",
+          "en": "Exit blur"
+        },
+        "default": 14,
+        "min": 4,
+        "max": 30,
+        "unit": "px",
+        "role": "motion"
+      },
+      {
+        "id": "exitEase",
+        "label": {
+          "zh": "退场缓动",
+          "en": "Exit ease"
+        },
+        "default": "power3.in",
+        "role": "motion"
+      },
+      {
+        "id": "fontSize",
+        "label": {
+          "zh": "字号",
+          "en": "Font size"
+        },
+        "default": 120,
+        "min": 64,
+        "max": 160,
+        "unit": "px",
+        "role": "look"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "headline",
+      "accentWord",
+      "accentColor",
+      "bg",
+      "ink",
+      "fontSize",
+      "blurFrom",
+      "scaleFrom",
+      "trackingFrom",
+      "startAt",
+      "offset",
+      "focusDuration",
+      "focusEase",
+      "exitStart",
+      "exitDuration",
+      "exitBlur",
+      "exitEase"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "focus-blur-resolve",
+        "title": "Focus Blur Resolve",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Serif SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "Instrument Sans",
+        "license": "OFL-1.1"
+      }
+    ],
+    "poster": 1.6,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-text-focus-pull\n\n一句话：一行字从失焦的虚影里收束成清晰的字，像镜头对上了焦；对上之后一动不动，再快速虚化退场。\n\n## LOOK\n- 画布：1920×1080，30 fps，总长 3.5 秒。\n- 色值（中性色 4 个，强调色 1 个）：\n  - 底色 `#F6F5F2`\n  - 字色 `#121212`\n  - 次要字 `#6B6966`、分隔线 `#E2DFD8`：本条目画面里没有次要信息，这两个色值保留在配色表里，不上屏\n  - 强调色 `#D4412A`：只染一个词（中文「质感」，英文 `real`），面积远小于 10%\n- 字体（2 个族，本地 `@font-face`，门禁按用到的字生成子集）：\n  - 中文：Noto Serif SC（思源宋体），`assets/fonts/noto-serif-sc.woff2`\n  - 西文：Instrument Sans，`assets/fonts/instrument-sans.woff2`\n  - 字体栈 `\"Instrument Sans\", \"Noto Serif SC\", serif`：西文字母用 Instrument Sans，汉字和全角逗号落到 Noto Serif SC\n- 字号：只有 1 档，120px，字重 600，行高 1.3，单行不换行。\n- 字距效果：从 0.08em 收到 0em（终点就是 0em，不再做负字距）。实现不改 `letter-spacing`（门禁的 hf-lint 认为它按整像素跳），改成每个字做横向偏移，见 MOTION。\n- 排版位置：单行水平居中，文字视觉中心在画面 45% 高度（486px）。每个字是一个 `inline-block` 的 span，整行以中心为缩放原点；字的偏移以整行中心对称，所以文字始终以画面中线为中心。\n- 圆角：无。阴影：无。渐变：无。\n- 画面上只有一行主张，没有标签、没有装饰线、没有产品界面。\n\n## MOTION\n全片一个主动作：对焦。三样一起收束，起点依次错开 0.1 秒，每样都是 0.9 秒、`power3.out`。\n\n| 属性 | 起点 | 终点 | 起始秒 | 时长 | 缓动 | 落定秒 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 模糊 `filter: blur()` | 24px | 0px | 0.30 | 0.9 | power3.out | 1.20 |\n| 缩放 `scale`（以中心为原点） | 1.06 | 1 | 0.40 | 0.9 | power3.out | 1.30 |\n| 字距（每个字的横向偏移 `x`） | 0.08em（即第 i 个字偏移 (i − (字数−1)/2) × 0.08 × 字号 px，字号 120 时每档 9.6px） | 0 | 0.50 | 0.9 | power3.out | 1.40 |\n\n- 不做淡入，不做位移，不逐字逐词：整行是一个整体在对焦。\n- 清晰后静止：1.40 秒到 2.95 秒共 1.55 秒（大于要求的 1.5 秒），不缩放、不漂移、不呼吸。\n- 退场：2.95 秒开始，0.4 秒，`power3.in`，模糊 0 → 14px，同时透明度 1 → 0。0.4 秒是入场 0.9 秒的 44%。\n- 3.35 秒到 3.5 秒只剩底色。\n- 转场：无（单个动效）。运动模糊开关不用，因为模糊本身就是被动画的内容。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| focus | 0 - 1.4 | 一团模糊的虚影，逐渐收束成清晰的字；虚影起点比终点大 6%、字距宽 0.08em | 固定 | 无 | 细节，决定质感 |\n| hold | 1.4 - 2.95 | 完全静止，只有「质感」是强调色 | 固定 | 无 | 细节，决定质感 |\n| exit | 2.95 - 3.35 | 整行虚化并淡出 | 固定 | 无 | 细节，决定质感 |\n| clear | 3.35 - 3.5 | 只剩底色 | 固定 | 无 | 无 |\n\n英文版文案：`Details make it real`，强调词 `real`。代码按子串找强调词，不依赖汉字数量，英文也能正确拆分和计时。\n\n## 参数接线\n全部是 `compositions/focus.html` 根元素上的 `data-composition-variables`，用 Studio 的变量面板或宿主的 `data-variable-values` 改。\n\n| 变量 id | 默认值 | 作用 |\n| --- | --- | --- |\n| `headline` | 细节，决定质感 | 整行文案 |\n| `accentWord` | 质感 | 要染强调色的子串，必须是文案里的连续一段 |\n| `accentColor` | #D4412A | 强调色 |\n| `bg` | #F6F5F2 | 底色 |\n| `ink` | #121212 | 字色 |\n| `fontSize` | 120 | 字号，px |\n| `blurFrom` | 24 | 起始模糊，px |\n| `scaleFrom` | 1.06 | 起始缩放 |\n| `trackingFrom` | 0.08 | 起始字距，em |\n| `startAt` | 0.3 | 模糊开始的秒数 |\n| `offset` | 0.1 | 缩放、字距相对前一样晚开始的秒数 |\n| `focusDuration` | 0.9 | 三样各自的收束时长 |\n| `focusEase` | power3.out | 收束缓动 |\n| `exitStart` | 2.95 | 退场开始秒数 |\n| `exitDuration` | 0.4 | 退场时长 |\n| `exitBlur` | 14 | 退场终点模糊，px |\n| `exitEase` | power3.in | 退场缓动 |\n\n`index.html` 里的底色用 CSS 变量 `--bg`，默认 `#F6F5F2`，与变量 `bg` 保持一致。总时长 3.5 秒写在 `index.html` 根元素和场景宿主的 `data-duration`，变量改不了它。\n\n## 禁用项\n- 逐字或逐词闪烁、逐字错开入场\n- 彩色光晕、辉光、渐变字\n- 淡入加上滑；任何位移\n- 落定后的呼吸、漂浮、缓慢缩放\n- 画面上任何说明文字、标签、手法解释\n- 阴影、圆角、装饰线\n\n## 已知取舍\n- 字距用每个字的 `x` 偏移实现，不用 `letter-spacing`，是为了动画不按整像素跳；效果和改字距一致，但每个字单独成块，西文字母之间失去字偶距（kerning）微调，字号 120、字距终点 0 时肉眼几乎看不出。\n- 次要字 `#6B6966` 和分隔线 `#E2DFD8` 不上屏，只保留在配色表。\n- 英文版用 Instrument Sans 写字母、Noto Serif SC 兜底汉字，所以中文是宋体、英文是无衬线，这是 BRIEF 指定的字体组合。\n- 英文版已用 `data-variable-values` 临时切到 `Details make it real` 跑过门禁看过 0.7 秒和 1.6 秒的帧，拆词和强调正确，之后已恢复。\n",
+    "prompt": "# PROMPT：motion-text-focus-pull\n\n## 照抄复刻\n用 `/hyperframes` 做一个 1920×1080、30 fps、3.5 秒的标题动效，只有一行字，底色 `#F6F5F2`，字色 `#121212`，字号 120、字重 600、行高 1.3，单行居中不换行，文字视觉中心在画面 45% 高度。中文用 Noto Serif SC，西文用 Instrument Sans（都是 `@font-face` 指向 `assets/fonts/`，不要联网取字体）。文案「细节，决定质感」，「质感」用强调色 `#D4412A`，其余是字色。\n\n做法：\n1. 把整行拆成单个字，每个字一个 `inline-block` 的 span，外面是一整行的容器（`white-space: pre`，中心为缩放原点）。\n2. 对焦 0.3–1.4 秒：三样一起收束，每样 0.9 秒、`power3.out`，起点依次错开 0.1 秒。\n   - 模糊：整行容器 `filter: blur(24px)` → `blur(0px)`，0.30 秒开始。\n   - 缩放：整行容器 `scale` 1.06 → 1，0.40 秒开始。\n   - 字距：不要动 `letter-spacing`（会按整像素跳）。给每个字一个横向偏移 `x`，从 `(序号 − (字数−1)/2) × 0.08 × 120` 像素到 0，0.50 秒开始，效果等同字距 0.08em → 0。\n   - 不做淡入，不做位移，不逐字错开。\n3. 静止 1.4–2.95 秒：什么 tween 都不加，不缩放、不漂移、不呼吸。\n4. 退场 2.95–3.35 秒：整行 `blur(0px)` → `blur(14px)`，同时 `opacity` 1 → 0，`power3.in`，0.4 秒。\n5. 3.35–3.5 秒只剩底色。\n\n需要替换的地方：\n- 文案（变量 `headline`）：中文 `细节，决定质感`，英文 `Details make it real`。\n- 强调词（`accentWord`，必须是文案里的连续子串）：中文 `质感`，英文 `real`。\n- 强调色 `accentColor`、底色 `bg`、字色 `ink`、字号 `fontSize`。\n- 起始模糊 `blurFrom`、起始缩放 `scaleFrom`、起始字距 `trackingFrom`、开始秒数 `startAt`、三样之间的错开 `offset`、收束时长 `focusDuration`、收束缓动 `focusEase`、退场 `exitStart` / `exitDuration` / `exitBlur` / `exitEase`。\n\n## 只学手法\n把整行文字当成一个被镜头对焦的东西：模糊 24px → 0、缩放 1.06 → 1、字距 0.08em → 0 三样一起收束，起点依次错开 0.1 秒，各 0.9 秒 `power3.out`，不淡入不位移；清晰后一动不动停 1.55 秒；退场反向虚化到 14px 并淡出，`power3.in` 0.4 秒（入场的 44%）。\n",
+    "media": {
+      "video": "/videos/motion-text-focus-pull/preview.mp4",
+      "poster": "/videos/motion-text-focus-pull/poster.jpg",
+      "zip": "/videos/motion-text-focus-pull/source.zip",
+      "source": "/videos/motion-text-focus-pull/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 5555
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 2358
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 836
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8859
+      },
+      {
+        "path": "project/compositions/focus.html",
+        "size": 5272
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1172
+      }
+    ],
+    "publishedAt": "2026-12-02T14:22:34.598Z"
+  },
+  {
+    "id": "motion-text-mask-slam",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "遮罩重击大字",
+      "en": "Mask Slam Headline"
+    },
+    "summary": {
+      "zh": "一句很短的话从遮罩里极快冲出，只过冲一次就稳住，落定后完全静止；适合发布片里最有冲击力的一句主张。",
+      "en": "A short line bursts out of a mask in 0.3 s, overshoots once, locks in and stays dead still; for the most forceful claim in a launch film."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "发布片或广告里最有力的一句话",
+        "5 到 7 个字的口号，或 2 到 3 个短英文词",
+        "需要冲击感但不要抖动和发光的场合"
+      ],
+      "en": [
+        "A single punchy claim in a launch film or ad",
+        "A slogan of 5 to 7 Chinese characters or 2 to 3 short English words",
+        "When you want impact without shake or glow"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "长句或多行标题",
+        "需要和其他元素同时运动的场景"
+      ],
+      "en": [
+        "Long or multi-line headlines",
+        "Scenes where the title must move with other elements"
+      ]
+    },
+    "tags": [
+      "title",
+      "text-reveal",
+      "mask",
+      "slam",
+      "overshoot",
+      "impact",
+      "headline"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 3
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "enter",
+        "start": 0,
+        "duration": 0.5,
+        "purpose": {
+          "zh": "字破出遮罩",
+          "en": "Line breaks out of the mask"
+        },
+        "visual": {
+          "zh": "0.2 秒前只有底色和细线；整行从遮罩下沿冲进来，0.3 秒，back.out(0.9)，过冲约 3% 后落定",
+          "en": "Only ground and hairlines until 0.2 s; the whole line bursts up from the mask edge in 0.3 s, back.out(0.9), about 3% overshoot, then settles"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "现在就上线",
+          "en": "Ship it today"
+        },
+        "frame": "/videos/motion-text-mask-slam/beats/enter.jpg"
+      },
+      {
+        "id": "hold",
+        "start": 0.5,
+        "duration": 2.25,
+        "purpose": {
+          "zh": "让观众读完",
+          "en": "Let the viewer read"
+        },
+        "visual": {
+          "zh": "完全静止，不缩放、不漂移、不呼吸",
+          "en": "Fully still: no scale, drift or breathing"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-text-mask-slam/beats/hold.jpg"
+      },
+      {
+        "id": "exit",
+        "start": 2.75,
+        "duration": 0.14,
+        "purpose": {
+          "zh": "干净退场",
+          "en": "Clean exit"
+        },
+        "visual": {
+          "zh": "整行继续向上钻出遮罩，power3.in，0.14 秒（入场的 47%）",
+          "en": "The line keeps rising out of the mask, power3.in, 0.14 s (47% of the entrance)"
+        },
+        "frame": "/videos/motion-text-mask-slam/beats/exit.jpg"
+      },
+      {
+        "id": "clear",
+        "start": 2.89,
+        "duration": 0.11,
+        "purpose": {
+          "zh": "空画面收尾",
+          "en": "Empty tail"
+        },
+        "visual": {
+          "zh": "只剩底色和两条细线",
+          "en": "Ground and the two hairlines only"
+        },
+        "frame": "/videos/motion-text-mask-slam/beats/clear.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "text",
+        "label": {
+          "zh": "文案",
+          "en": "Copy"
+        },
+        "default": "现在就上线",
+        "role": "content"
+      },
+      {
+        "id": "accentWord",
+        "label": {
+          "zh": "强调部分",
+          "en": "Accent part"
+        },
+        "default": "上线",
+        "role": "content"
+      },
+      {
+        "id": "accentColor",
+        "label": {
+          "zh": "强调色",
+          "en": "Accent color"
+        },
+        "default": "#F2B544",
+        "role": "look"
+      },
+      {
+        "id": "bg",
+        "label": {
+          "zh": "底色",
+          "en": "Background"
+        },
+        "default": "#0E0E10",
+        "role": "look"
+      },
+      {
+        "id": "ink",
+        "label": {
+          "zh": "字色",
+          "en": "Text color"
+        },
+        "default": "#F4F4F2",
+        "role": "look"
+      },
+      {
+        "id": "lineColor",
+        "label": {
+          "zh": "细线颜色",
+          "en": "Hairline color"
+        },
+        "default": "#26262A",
+        "role": "look"
+      },
+      {
+        "id": "fontSize",
+        "label": {
+          "zh": "最大字号",
+          "en": "Max font size"
+        },
+        "default": 260,
+        "min": 160,
+        "max": 320,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "enterAt",
+        "label": {
+          "zh": "入场起点",
+          "en": "Entrance start"
+        },
+        "default": 0.2,
+        "min": 0,
+        "max": 1,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "enterDuration",
+        "label": {
+          "zh": "入场时长",
+          "en": "Entrance duration"
+        },
+        "default": 0.3,
+        "min": 0.25,
+        "max": 0.35,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "enterEase",
+        "label": {
+          "zh": "入场缓动",
+          "en": "Entrance ease"
+        },
+        "default": "back.out(0.9)",
+        "role": "motion"
+      },
+      {
+        "id": "exitAt",
+        "label": {
+          "zh": "退场起点",
+          "en": "Exit start"
+        },
+        "default": 2.75,
+        "min": 2,
+        "max": 2.85,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "exitDuration",
+        "label": {
+          "zh": "退场时长",
+          "en": "Exit duration"
+        },
+        "default": 0.14,
+        "min": 0.1,
+        "max": 0.2,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "exitEase",
+        "label": {
+          "zh": "退场缓动",
+          "en": "Exit ease"
+        },
+        "default": "power3.in",
+        "role": "motion"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "text",
+      "accentWord",
+      "accentColor",
+      "bg",
+      "ink",
+      "lineColor",
+      "fontSize",
+      "enterAt",
+      "enterDuration",
+      "enterEase",
+      "exitAt",
+      "exitDuration",
+      "exitEase"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "headline-slam",
+        "title": "Headline Slam",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Sans SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "Schibsted Grotesk",
+        "license": "OFL-1.1"
+      }
+    ],
+    "poster": 1.5,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-text-mask-slam\n\n## LOOK\n- 色值（中性色 4 个，强调色 1 个）：底 `#0E0E10`，字 `#F4F4F2`，两条细线 `#26262A`，强调色 `#F2B544`（琥珀黄，只染「上线」两个字，面积约 4%，远小于 10%）。BRIEF 里的次要字色 `#8A8A8E` 没有用到，因为画面只有一句话，没有次要文字。\n- 字体：中文 Noto Sans SC（`assets/fonts/noto-sans-sc.woff2`），西文 Schibsted Grotesk（`assets/fonts/schibsted-grotesk.woff2`），都是本地 `@font-face`，门禁按用到的字自动生成子集，OFL 许可。西文排在前面，中文兜底，中英文各一个族。\n- 字号：只有一档，最大 260px，字重 800，字距 -0.02em，行高 1。字号会按字数自动缩小，保证整行宽度约占画面 66%–72%（见下面「自动缩字号」）。\n- 圆角：无。阴影：无。渐变：无。\n- 版式：整行单行居中。遮罩是一条横带，上沿 y = 370px，下沿 y = 710px，高 340px，通栏 1920px。带子上下各一条 2px 的细线（`#26262A`，上线 y = 370，下线 y = 708），让观众看见字是从哪里破出来的。字落定后视觉中心在 y ≈ 530px。\n- 细线是遮罩的边界，不是装饰；去掉后字像是凭空在半空被切开，所以保留。\n\n## MOTION\n- 只有一个主动作：整行字作为一个整体，从遮罩下沿外面向上冲进遮罩。\n  - 起点 `yPercent: 120`（字整体在遮罩下沿之外，第 0 帧什么字都看不到），终点 `yPercent: 0`。\n  - 起始时刻 0.20 秒，时长 0.30 秒，缓动 `back.out(0.9)`。\n  - 过冲：回弹最高点比落点高约 3.0%（总位移的 3.0%，约 3.6 个 yPercent，字号 260 时约 9 px），只过一次，然后回到落点。不超过 BRIEF 要求的 4%。\n  - 过冲只作用在位置上，没有任何透明度、缩放、模糊或颜色变化。\n- 落定后静止：0.50 – 2.75 秒，共 2.25 秒，没有任何 tween（不缩放、不漂移、不呼吸）。BRIEF 要求至少 1.5 秒。\n- 退场：2.75 秒起，整行继续向上钻出遮罩上沿，`yPercent: -120`，`power3.in`，0.14 秒（入场 0.30 秒的 47%）。入场向上、退场也向上，一股劲到底。\n- 2.89 – 3.00 秒：只剩底色和两条细线。\n- 运动模糊：根元素 `data-motion-blur=\"on\"`，`data-motion-blur-shutter=\"45\"`。入场和退场每帧位移超过 100px，模糊按真实位移拖出；快门调到 45（默认更长，90 时退场中段会拖出叠层重影），拖影短而干净，逐帧抽查 2.87 秒附近没有叠层条纹。落定帧完全清晰。\n- 自动缩字号：代码按字符估算整行宽度（中文 0.98 em，英文字母 0.56 em，空格 0.25 em），字号 = min(fontSize, floor(1382 / 估算宽度))。1382 是画面宽度的 72%。中文 5 个字估算 4.9 em，算出 282，取 260，实际宽度 1265px（约 66%）。英文 Ship it today 估算 6.66 em，算出 207px，实际宽度约 1227px（约 64%）。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| enter | 0.00 – 0.20 | 只有底色和两条细线 | 固定 | 无 | 无 |\n| enter | 0.20 – 0.50 | 整行字从遮罩下沿冲进来，过冲约 3% 后落定 | 固定 | 无 | 现在就上线 |\n| hold | 0.50 – 2.75 | 完全静止 | 固定 | 无 | 现在就上线 |\n| exit | 2.75 – 2.89 | 整行字向上钻出遮罩 | 固定 | 无 | 现在就上线 |\n| clear | 2.89 – 3.00 | 只剩底色和细线 | 固定 | 无 | 无 |\n\n英文版屏幕文案：Ship it today，强调词 today。已临时用 `data-variable-values` 传入英文和另一个强调色，在 1.5 秒截帧确认：字换成英文、强调词变色、整行宽度约 64%。\n\n## 参数接线\n全部参数都是 `project/compositions/slam.html` 根元素 `data-composition-variables` 里的变量，用户的 AI 在 `project/index.html` 里 `id=\"slam\"` 那个挂载元素上加 `data-variable-values='{\"text\":\"Ship it today\",\"accentWord\":\"today\"}'`（JSON）来覆盖：\n- text（现在就上线）：整句文案，中文 5 到 7 个字，英文 2 到 3 个短词。\n- accentWord（上线）：强调部分，必须是文案末尾的一段；找不到时整句都用字色。\n- accentColor（#F2B544）、bg（#0E0E10）、ink（#F4F4F2）、lineColor（#26262A）。\n- fontSize（260）：最大字号，实际会按字数缩小。\n- enterAt（0.2）、enterDuration（0.3）、enterEase（back.out(0.9)）。\n- exitAt（2.75）、exitDuration（0.14）、exitEase（power3.in）。\n静止时长不是变量，由 exitAt 减去入场结束时刻得到。总时长 3 秒写在 `index.html` 和 `slam.html` 的 `data-duration`，要改就一起改。`index.html` 里的底色 `#0E0E10` 是写死的兜底色，换底色时 `bg` 变量和它要一起改。运动模糊快门写在 `index.html` 根元素。\n\n## 禁用项\n抖动（三帧抖）、屏幕震动、发光、描边、渐变字、淡入淡出、缩放入场、弹跳之外的任何第二次回弹、落定后任何移动、小标签和注释、呼吸漂浮循环。\n\n## 已知取舍\n- 门禁在这版没有警告。第 0 帧只有底色和细线，这是入场的起点，封面取 1.5 秒（字已落定）。\n- 画面文字 5 个字，停留 2.25 秒，高于通则「字数 × 0.25 秒 = 1.25 秒」。\n- 运动模糊快门取 45 而不是默认值：默认值和 90 在 0.14 秒的退场上拖影过长，会出现叠层重影，像渲染错误。\n- 细线 `#26262A` 与底色对比约 1.3:1，缩略图里几乎看不见。色值是 BRIEF 指定的，保留；遮罩边界靠字被切掉的那条边来读。\n- 0 – 0.2 秒和 2.89 – 3.00 秒是空画面（只有底色和细线），是入场起点和收尾，循环播放时会有一小段空档，BRIEF 没要求无缝循环，保留。\n- 字体子集只含默认文案「现在就上线」和「Ship it today」用到的字。换成别的中文文案后必须重新跑门禁，让它按新文案生成子集，否则新字会缺字形。\n",
+    "prompt": "# PROMPT：motion-text-mask-slam\n\n## 照抄复刻\n用 `/hyperframes` 做一条 1920×1080、30 fps、3 秒的动效：深色底上一句很短的话从遮罩里极快破出，过冲一次就稳住，然后完全静止。\n\n1. 画面：底色 `#0E0E10`；中间一条通栏横带做遮罩，上沿 y=370px、下沿 y=710px，带子上下各一条 2px 细线 `#26262A`；字居中，只有一档字号 260px，字重 800，字距 -0.02em，行高 1，字色 `#F4F4F2`，末尾两个字用强调色 `#F2B544`。字号按字数自动缩：估算宽度 em = 中文每字 0.98 + 英文字母每个 0.56 + 空格每个 0.25，字号 = min(260, floor(1382 / em))，1382px 是画面宽度的 72%。字体用本地 `@font-face`：中文 Noto Sans SC，西文 Schibsted Grotesk。\n2. 遮罩：字外面套一个 `overflow: hidden`、高 340px 的容器，字在里面垂直居中。\n3. 入场：整行字作为一个整体，0.20 秒起，`yPercent` 从 120 到 0，时长 0.30 秒，缓动 `back.out(0.9)`（过冲约 3%，只过一次）。只动位置，不加透明度、缩放、模糊。\n4. 静止：0.50 到 2.75 秒完全不动。\n5. 退场：2.75 秒起 `yPercent` 到 -120，`power3.in`，0.14 秒；2.89 到 3.00 秒只剩底色和细线。\n6. 根元素加 `data-motion-blur=\"on\"` 和 `data-motion-blur-shutter=\"45\"（90 会在退场拖出叠层重影）`。\n7. 禁止：抖动、屏幕震动、发光、描边、渐变字、淡入、第二次回弹。\n\n需要替换的地方（在 `index.html` 里 `id=\"slam\"` 的挂载元素上写 `data-variable-values='{\"text\":\"Ship it today\",\"accentWord\":\"today\"}'` 传入；换中文文案后要重新生成字体子集，否则缺字）：\n- 文案 `text`（默认「现在就上线」，英文「Ship it today」）和强调部分 `accentWord`（上线 / today，必须是文案末尾的一段）。字号会按字数自动缩小，保证整行约占画面宽度 66%–72%。\n- 颜色：`accentColor`、`bg`、`ink`、`lineColor`。\n- 时间和缓动：`enterAt`、`enterDuration`、`enterEase`、`exitAt`、`exitDuration`、`exitEase`。\n- 不要加产品界面和其他文字。\n\n## 只学手法\n一整行大字从一条遮罩带的下沿外面 0.3 秒冲进来，用 `back.out(0.9)` 只过冲一次（约 3% 位移），冲击感全部来自速度和这一下过冲，过冲只改位置，不改透明度；落定后 2 秒以上一动不动，最后用 0.14 秒 `power3.in` 向上钻出。\n",
+    "media": {
+      "video": "/videos/motion-text-mask-slam/preview.mp4",
+      "poster": "/videos/motion-text-mask-slam/poster.jpg",
+      "zip": "/videos/motion-text-mask-slam/source.zip",
+      "source": "/videos/motion-text-mask-slam/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 6016
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 2433
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 799
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8901
+      },
+      {
+        "path": "project/compositions/slam.html",
+        "size": 4965
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1207
+      }
+    ],
+    "publishedAt": "2026-12-02T14:23:32.366Z"
+  },
+  {
+    "id": "motion-transition-match-cut-shape",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "形状匹配剪辑",
+      "en": "Match Cut on a Shape"
+    },
+    "summary": {
+      "zh": "画面 A 里的圆点加速移动，在速度最快的一帧硬切到完全不同配色的画面 B，同样位置同样大小的圆继续减速落定，观众感觉是同一个东西穿过了两个世界。",
+      "en": "A dot accelerates across scene A and hard-cuts at its fastest frame into a differently colored scene B, where the same dot at the same spot and size decelerates to rest, so it reads as one object crossing two worlds."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "两个配色或主题完全不同的段落之间的转场",
+        "发布片里从一个章节切到下一个章节",
+        "想要硬切的干脆感，又不想闪白或叠化"
+      ],
+      "en": [
+        "A transition between two sections with very different color or theme",
+        "Cutting from one chapter to the next in a launch film",
+        "When you want a clean hard cut without a flash or dissolve"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "慢节奏、抒情的叙事",
+        "画面里找不到可以对齐的形状",
+        "同一个场景里的状态变化"
+      ],
+      "en": [
+        "Slow, lyrical storytelling",
+        "Scenes with no shape that can be aligned across the cut",
+        "State changes inside a single scene"
+      ]
+    },
+    "tags": [
+      "transition",
+      "match-cut",
+      "hard-cut",
+      "velocity-match",
+      "motion-blur",
+      "shape"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 4
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "rest",
+        "start": 0,
+        "duration": 0.4,
+        "purpose": {
+          "zh": "让观众先看到那个点",
+          "en": "Let the viewer see the dot first"
+        },
+        "visual": {
+          "zh": "浅色底，蓝点静止在左侧一条细线上，没有字",
+          "en": "Light ground, blue dot still on a thin line at the left, no text"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-transition-match-cut-shape/beats/rest.jpg"
+      },
+      {
+        "id": "accelerate",
+        "start": 0.4,
+        "duration": 0.5,
+        "purpose": {
+          "zh": "点加速，把速度推到峰值",
+          "en": "The dot accelerates to peak speed"
+        },
+        "visual": {
+          "zh": "点向右移动 395.33px，power4.in，带运动模糊，0.9 秒速度最快（约每秒 3163px）",
+          "en": "The dot moves right 395.33 px, power4.in, with motion blur, fastest at 0.9 s (about 3163 px/s)"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-transition-match-cut-shape/beats/accelerate.jpg"
+      },
+      {
+        "id": "cut",
+        "start": 0.9,
+        "duration": 0.1,
+        "purpose": {
+          "zh": "在速度峰值硬切",
+          "en": "Hard cut at peak speed"
+        },
+        "visual": {
+          "zh": "第 27 帧换成深色底，点位置、直径、速度都和上一帧衔接，没有闪白和叠化",
+          "en": "Frame 27 is the dark scene; dot position, diameter and speed continue from the previous frame, no flash or dissolve"
+        },
+        "camera": "static",
+        "transition": "hard cut at peak velocity",
+        "frame": "/videos/motion-transition-match-cut-shape/beats/cut.jpg"
+      },
+      {
+        "id": "settle",
+        "start": 1,
+        "duration": 0.7,
+        "purpose": {
+          "zh": "同一个点减速落定",
+          "en": "The same dot decelerates to rest"
+        },
+        "visual": {
+          "zh": "深色底，圆点 expo.out 向右减速 364.67px，0.8 秒落在画面中央",
+          "en": "Dark ground, the dot decelerates 364.67 px to the right on expo.out and rests at center over 0.8 s"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-transition-match-cut-shape/beats/settle.jpg"
+      },
+      {
+        "id": "text",
+        "start": 1.3,
+        "duration": 0.67,
+        "purpose": {
+          "zh": "落点上给一句主张",
+          "en": "One line at the landing"
+        },
+        "visual": {
+          "zh": "两组字从遮罩下升起，expo.out，每组 0.6 秒，间隔 0.07 秒",
+          "en": "Two word groups rise from their masks, expo.out, 0.6 s each, 0.07 s apart"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "一样的点，不同的世界",
+          "en": "Same dot, new world"
+        },
+        "frame": "/videos/motion-transition-match-cut-shape/beats/text.jpg"
+      },
+      {
+        "id": "hold",
+        "start": 1.97,
+        "duration": 2.03,
+        "purpose": {
+          "zh": "让字停稳",
+          "en": "Let the line rest"
+        },
+        "visual": {
+          "zh": "完全静止",
+          "en": "Fully still"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-transition-match-cut-shape/beats/hold.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "dotSize",
+        "label": {
+          "zh": "点的直径",
+          "en": "Dot diameter"
+        },
+        "default": 160,
+        "min": 80,
+        "max": 280,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "dotY",
+        "label": {
+          "zh": "点的圆心高度",
+          "en": "Dot center y"
+        },
+        "default": 440,
+        "min": 300,
+        "max": 640,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "startX",
+        "label": {
+          "zh": "点的起点 x",
+          "en": "Dot start x"
+        },
+        "default": 200,
+        "min": 120,
+        "max": 600,
+        "unit": "px",
+        "role": "motion"
+      },
+      {
+        "id": "restX",
+        "label": {
+          "zh": "点落定的 x",
+          "en": "Dot resting x"
+        },
+        "default": 960,
+        "min": 760,
+        "max": 1400,
+        "unit": "px",
+        "role": "motion"
+      },
+      {
+        "id": "moveStart",
+        "label": {
+          "zh": "点开始移动的秒数（切点固定在 0.9 秒，加速段 = 0.9 − 这个值）",
+          "en": "Move start (the cut stays at 0.9 s; the accelerating move runs until then)"
+        },
+        "default": 0.4,
+        "min": 0.2,
+        "max": 0.6,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "settleDuration",
+        "label": {
+          "zh": "减速段时长（expo.out）",
+          "en": "Settling move length"
+        },
+        "default": 0.8,
+        "min": 0.5,
+        "max": 1.2,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "groundA",
+        "label": {
+          "zh": "画面 A 底色",
+          "en": "Scene A background"
+        },
+        "default": "#E8E6E1",
+        "role": "look"
+      },
+      {
+        "id": "dotColorA",
+        "label": {
+          "zh": "画面 A 点的颜色",
+          "en": "Scene A dot color"
+        },
+        "default": "#2F5BFF",
+        "role": "look"
+      },
+      {
+        "id": "lineColor",
+        "label": {
+          "zh": "画面 A 细线颜色",
+          "en": "Scene A line color"
+        },
+        "default": "#6E6C66",
+        "role": "look"
+      },
+      {
+        "id": "groundB",
+        "label": {
+          "zh": "画面 B 底色",
+          "en": "Scene B background"
+        },
+        "default": "#1C1C1A",
+        "role": "look"
+      },
+      {
+        "id": "dotColorB",
+        "label": {
+          "zh": "画面 B 点的颜色",
+          "en": "Scene B dot color"
+        },
+        "default": "#E8E6E1",
+        "role": "look"
+      },
+      {
+        "id": "ink",
+        "label": {
+          "zh": "画面 B 字色",
+          "en": "Scene B text color"
+        },
+        "default": "#E8E6E1",
+        "role": "look"
+      },
+      {
+        "id": "headline",
+        "label": {
+          "zh": "画面 B 的一句话（组间用 | 分开）",
+          "en": "Scene B line, groups separated by |"
+        },
+        "default": "一样的点，|不同的世界",
+        "role": "content"
+      },
+      {
+        "id": "textStart",
+        "label": {
+          "zh": "字在切点后多久开始升起",
+          "en": "Text start after the cut"
+        },
+        "default": 0.4,
+        "min": 0.2,
+        "max": 0.8,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "riseDuration",
+        "label": {
+          "zh": "每组字升起时长",
+          "en": "Rise duration per group"
+        },
+        "default": 0.6,
+        "min": 0.4,
+        "max": 0.9,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "stagger",
+        "label": {
+          "zh": "字组间隔",
+          "en": "Group stagger"
+        },
+        "default": 0.07,
+        "min": 0.06,
+        "max": 0.09,
+        "unit": "s",
+        "role": "timing"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "dotSize",
+      "dotY",
+      "startX",
+      "restX",
+      "moveStart",
+      "settleDuration",
+      "groundA",
+      "dotColorA",
+      "lineColor",
+      "groundB",
+      "dotColorB",
+      "ink",
+      "headline",
+      "textStart",
+      "riseDuration",
+      "stagger"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "match-cut",
+        "title": "Match Cut",
+        "url": "https://hyperframes.heygen.com/catalog/components/match-cut",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "cut-the-curve",
+        "title": "Cut the Curve",
+        "url": "https://hyperframes.heygen.com/catalog/components/cut-the-curve",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Sans SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "Schibsted Grotesk",
+        "license": "OFL-1.1"
+      }
+    ],
+    "poster": 2.5,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-transition-match-cut-shape\n\n## LOOK\n- 色值：中性色 3 个，强调色 1 个，全部来自 BRIEF 的 stone 配色。\n  - 画面 A 底 `#E8E6E1`，画面 B 底 `#1C1C1A`（B 的底就是 stone 的字色，整条片画面里用到 3 个中性色：`#E8E6E1`、`#1C1C1A`、`#6E6C66`；`#D3D0C8` 这条片不用）。\n  - A 的点用强调色 `#2F5BFF`，B 的点用 `#E8E6E1`，B 的字用 `#E8E6E1`。两个画面的点颜色不同，靠位置、大小、速度对上，不靠颜色。\n  - A 里一条贯穿画面的细线 `#6E6C66`（BRIEF 的次要字色，压在 `#E8E6E1` 底上对比度约 4.3:1，看得清），粗 2px，和点的圆心在同一高度，起止 x = 160 到 1760。\n  - 强调色只有那一个 160px 的点，面积约 0.97%（远小于 10%）。\n- 字体：中文 Noto Sans SC，西文 Schibsted Grotesk，各一个族，本地 `@font-face`，文件 `assets/fonts/noto-sans-sc.woff2`、`assets/fonts/schibsted-grotesk.woff2`（门禁按用到的字生成子集，OFL）。\n- 字号：只有一档，120px，字重 600（10 个字约 1200px 宽，手机竖看也能读），字距 -0.02em，行高 1.3。\n- 圆角：只有圆（点，160px 宽高相等）。没有别的圆角。\n- 阴影：无。\n- 点：直径 160px，两个画面完全一致，圆心 y = 440。\n- 版面：A 无字。B 的字单行居中，视觉中心 y = 700。\n\n## MOTION\n- 画布 1920×1080，30 fps，4.0 秒。全片只有两个场景，一刀硬切，没有淡入淡出，没有闪白，没有叠化。\n- 画面 A（0.0 – 0.9 秒）：点在 x = 200 静止 0.4 秒；0.4 秒起向右加速，`power4.in`，0.5 秒（= 切点 0.9 秒 − `moveStart`），到 x = 595.33（共 395.33px）。0.9 秒是整条片速度的最大值，切点就在这一刻。\n- 画面 B（0.9 – 4.0 秒）：B 的第 0 帧（0.9 秒，第 27 帧）点就在 x = 595.33，大小一样；接着 `expo.out` 向右减速 0.8 秒，落在 x = 960（共 364.67px），1.7 秒起静止。\n- 速度对接：A 末端速度 = 4 × 395.33 ÷ 0.5 = 3162.7 px/s（每帧约 105px）；B 起点速度 = 10·ln2 ÷ (1 − 2^-10) × 364.67 ÷ 0.8 = 3162.7 px/s。两边相等。代码里的切点位置不是写死的，由 `startX`、`restX`、`moveStart`、`settleDuration` 按这条等式算出来：`moveDuration = 0.9 − moveStart`，`切点距离 = (restX − startX) ÷ (1 + 4 × settleDuration ÷ (10·ln2 ÷ (1 − 2^-10) × moveDuration))`。\n- 切点帧：第 26 帧点在 x = 500.0，第 27 帧（B 的第 0 帧）在 x = 595.3，帧间位移 95px，接上了第 25 到 26 帧的 77px，没有停顿也没有跳回。\n- 运动模糊：根上 `data-motion-blur=\"on\"`，`data-motion-blur-shutter=\"180\"`，只给快速段用。\n- 字（只在 B）：「一样的点，不同的世界」拆成「一样的点，」「不同的世界」两组（逗号跟在第一组后面），各套一层 `overflow: hidden` 的遮罩，从遮罩下沿 `yPercent: 115` 升到 0，`expo.out`，每组 0.6 秒，组间隔 0.07 秒，B 的 0.4 秒（全片 1.3 秒）起，全部在 1.97 秒落定，之后完全静止；落定后再停 2.03 秒，最后一句从开始升起到片尾可见 2.7 秒。不加透明度、不加模糊。\n- 没有退场：它是转场样例，最后一帧停在落定的画面上。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| rest | 0.0 - 0.4 | A：浅色底，蓝点静止在左侧细线上 | 固定 | 无 | 无 |\n| accelerate | 0.4 - 0.9 | A：点向右加速，`power4.in`，395.33px，带运动模糊 | 固定 | 无 | 无 |\n| cut | 0.9 | 硬切一帧：浅色底换深色底，点位置、大小、速度不变 | 固定 | 硬切，在速度峰值 | 无 |\n| settle | 0.9 - 1.7 | B：深色底，点向右减速 `expo.out` 落到画面中央 | 固定 | 无 | 无 |\n| text | 1.3 - 1.97 | B：两组字从遮罩下升起 | 固定 | 无 | 一样的点，不同的世界 |\n| hold | 1.97 - 4.0 | B：全部静止 | 固定 | 无 | 同上 |\n\n英文版：「Same dot, new world」，变量写成 `Same dot,|new world`（两组），同样的参数。第 1 轮已用 `Same dot, |new world!` 加 `restX` 1100（只给 B）临时跑过 2.5 秒的画面，字和点都跟着变；西文组只要不含中日文字符，后面就补一个不换行空格，所以带 `!`、`?` 的英文也不会贴在一起；跑完已改回默认。\n\n## 参数接线\n共享变量在两个场景文件的根元素上各声明一次，默认值相同；改共享变量时，在 `index.html` 两个宿主上用同一份 `data-variable-values` 一起覆盖。\n- 两个场景都读：`dotSize`（160）、`dotY`（440）、`startX`（200）、`restX`（960）、`moveStart`（0.4，A 里点开始动的秒数，B 只用它算切点距离）、`settleDuration`（0.8）。\n- 只有 A 读：`groundA`（`#E8E6E1`）、`dotColorA`（`#2F5BFF`）、`lineColor`（`#6E6C66`）。\n- 只有 B 读：`groundB`（`#1C1C1A`）、`dotColorB`（`#E8E6E1`）、`ink`（`#E8E6E1`）、`headline`（`一样的点，|不同的世界`）、`textStart`（0.4，B 里的秒数）、`riseDuration`（0.6）、`stagger`（0.07）。\n- 切点位置由上面的等式算出，不是变量。切点时刻固定为 0.9 秒（第 27 帧，写死在两个场景的常量 `CUT` 和宿主的 `data-duration`/`data-start`），所以没有 `moveDuration` 变量：改 `moveStart` 时加速段自动变成 0.9 − `moveStart`，切点永远落在整帧上、速度永远对接。要改切点时刻，就同时改两个场景的 `CUT` 和宿主 `data-duration`（A）、`data-start`（B）。\n- 时长不是变量：总长 4 秒写在 `index.html`（根 `data-duration=\"4\"`，B 宿主和场景根 `data-duration=\"3.1\"`），改的话一起改。\n\n## 禁用项\n淡入淡出、叠化、切点闪白、第三个场景、画面上的标签和注释、点的呼吸或漂浮、点击光圈、弹跳、发光、渐变、假浏览器、产品截图。\n\n## 已知取舍\n- 门禁警告 `first_frame_empty`：保留。第 0 帧有点和细线，但没有文字，门禁只认文字；这条转场样例按设计在开头只有一个静止的点。\n- `line_unread`：第 1 轮已通过把总长拉到 4 秒消掉，字落定后停 2.03 秒，满足「字数 × 0.25 秒」和「最后一句至少 2 秒」。\n- B 里没有退场动作，最后一帧停在落定画面，这是转场样例的收尾方式。\n",
+    "prompt": "# PROMPT：motion-transition-match-cut-shape\n\n## 照抄复刻\n用 `/hyperframes` 做一个 1920×1080、30 fps、4 秒的形状匹配剪辑，只有两个场景，一刀硬切，不要淡入淡出、叠化或闪白。根元素开 `data-motion-blur=\"on\"`，`data-motion-blur-shutter=\"180\"`。\n\n画面 A（0 到 0.9 秒，宿主 `data-duration=\"0.9\"`）：底 `#E8E6E1`，一条 2px 的细线 `#6E6C66`（x 从 160 到 1760，圆心高度 y = 440），一个直径 160 的蓝点 `#2F5BFF`，圆心起点 x = 200。点静止到 0.4 秒，然后 0.5 秒内向右 `power4.in` 移动 395.33px，没有字。\n画面 B（0.9 到 4.0 秒，宿主 `data-start=\"0.9\"`、`data-duration=\"3.1\"`；根 `data-duration=\"4\"`）：底 `#1C1C1A`，一个同样直径 160 的点 `#E8E6E1`，第 0 帧圆心就在 x = 595.33、y = 440（和切点前完全重合），然后 0.8 秒内向右 `expo.out` 减速 364.67px，落在 x = 960。\n速度对接：A 末端速度 = 4 × 395.33 ÷ 0.5 = 3162.7 px/s，B 起点速度 = 10·ln2 ÷ (1 − 2^-10) × 364.67 ÷ 0.8 = 3162.7 px/s。切点距离 = (restX − startX) ÷ (1 + 4 × settleDuration ÷ (10·ln2 ÷ (1 − 2^-10) × 加速段时长，加速段时长 = 0.9 − moveStart))，让代码按这条式子算，不要手填。切点时刻 0.9 秒要落在整帧上。\n字（只在 B）：「一样的点，不同的世界」，120px、字重 600、字距 -0.02em，单行居中，视觉中心 y = 700。拆成两组，各套一层 `overflow: hidden` 的遮罩，`yPercent` 从 115 升到 0，`expo.out`，每组 0.6 秒，间隔 0.07 秒，B 开始后 0.4 秒起，1.97 秒落定，之后停到片尾（2.03 秒）完全静止。\n字体：中文思源黑体，西文 Schibsted Grotesk，本地 `@font-face`，不联网。\n\n需要替换的地方（都是场景根上的变量；两个场景共用的 `dotSize`、`dotY`、`startX`、`restX`、`moveStart`、`settleDuration` 要在两个宿主上同时覆盖；加速段时长不是变量，固定等于 0.9 − `moveStart`，切点固定 0.9 秒）：\n- 底色 `groundA`、`groundB`，点色 `dotColorA`、`dotColorB`，细线色 `lineColor`，字色 `ink`。\n- 一句话 `headline`，组间用 `|`，英文写 `Same dot,|new world`。\n- 点的大小、位置、起落点和各段时长（见上）。\n\n## 只学手法\n匹配剪辑靠三样对齐：位置、大小、速度方向。点在 A 里用 `power4.in` 加速（0.5 秒、395px），在速度最大的那一帧硬切到 B，B 里同样位置、同样 160px 的点用 `expo.out` 减速（0.8 秒、365px），两边速度都是 3163 px/s；切点前后配色可以完全不同，快速段开运动模糊。\n",
+    "media": {
+      "video": "/videos/motion-transition-match-cut-shape/preview.mp4",
+      "poster": "/videos/motion-transition-match-cut-shape/poster.jpg",
+      "zip": "/videos/motion-transition-match-cut-shape/source.zip",
+      "source": "/videos/motion-transition-match-cut-shape/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 6422
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 2640
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 848
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8901
+      },
+      {
+        "path": "project/compositions/scene-a.html",
+        "size": 3175
+      },
+      {
+        "path": "project/compositions/scene-b.html",
+        "size": 5400
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1530
+      }
+    ],
+    "publishedAt": "2026-12-02T14:24:32.559Z"
   },
   {
     "id": "motion-whip-pan",
@@ -1229,5 +2968,3484 @@ export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
       }
     ],
     "publishedAt": "2026-12-02T08:33:09.516Z"
+  }
+];
+
+export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
+  {
+    "id": "breakdown-arc-call-arc-2024",
+    "layer": "breakdown",
+    "status": "published",
+    "title": {
+      "zh": "Arc：Call Arc 功能宣传片拆解（2024）",
+      "en": "Arc: Call Arc Feature Film Breakdown (2024)"
+    },
+    "summary": {
+      "zh": "先用「拿起手机」交代用法，再连抛三个日常问题，只追踪最后一个从即时回答到详细结果，最后单独给出网址。",
+      "en": "Start with the instruction to pick up the phone, run through three everyday questions, follow only the last one from a quick answer to detailed results, and give the URL its own card."
+    },
+    "source": {
+      "brand": "Arc / The Browser Company",
+      "title": "Call Arc | For questions on the go",
+      "url": "https://www.youtube.com/watch?v=1eiRhBRVt_s",
+      "platform": "youtube",
+      "published": "2024-05-23",
+      "duration": 31.114,
+      "aspect": "16:9",
+      "views": "64,272 (2026-12-02)"
+    },
+    "structure": "interface",
+    "purposes": [
+      "launch",
+      "feature"
+    ],
+    "platforms": [
+      "youtube",
+      "website"
+    ],
+    "beats": [
+      {
+        "id": "cold-open",
+        "start": 0,
+        "duration": 1.376,
+        "purpose": {
+          "zh": "先用快切抓住注意力，不急着报产品名。",
+          "en": "Grab attention with rapid cuts before naming the product."
+        },
+        "visual": {
+          "zh": "开头是多组实拍短镜，构图、明暗和景别连续变换，有偏暗的局部和更亮的画面。",
+          "en": "A run of brief live-action shots alternates framing, brightness and scale, from dark details to a brighter image."
+        },
+        "camera": "多个短镜直接拼接，不是一次连续运镜。 / Several short shots cut together, not one continuous move.",
+        "transition": "1.376 秒硬切到纯蓝字卡。 / Hard cut to the solid-blue title card at 1.376 s.",
+        "copy": {
+          "zh": "未辨认出主文案。",
+          "en": "No main on-screen copy was legible."
+        }
+      },
+      {
+        "id": "pick-up",
+        "start": 1.376,
+        "duration": 1.168,
+        "purpose": {
+          "zh": "用一句动作指令让观众先懂怎么参与。",
+          "en": "Tell the viewer what to do with one physical instruction."
+        },
+        "visual": {
+          "zh": "蓝底白字先显示 PICK UP，约 1.752 秒补出 YOUR PHONE!。首组字留在原位。",
+          "en": "White PICK UP lands on blue; YOUR PHONE! appears at about 1.752 s while the first words stay in place."
+        },
+        "camera": "固定构图，文字分两次直接出现。 / Locked framing; the words appear in two steps.",
+        "transition": "2.544 秒直接切回实拍。 / Cut straight back to live action at 2.544 s.",
+        "copy": {
+          "zh": "拿起 → 拿起你的手机！",
+          "en": "PICK UP → PICK UP YOUR PHONE!"
+        }
+      },
+      {
+        "id": "gesture-in-context",
+        "start": 2.544,
+        "duration": 1.794,
+        "purpose": {
+          "zh": "把文字指令接回真人场景，为开口提问铺路。",
+          "en": "Bring the instruction back into a live-action context before the spoken queries."
+        },
+        "visual": {
+          "zh": "从蓝底回到实拍，经过两个不同取景；片子把这个动作放在真实场景里，而不是先打开设置页。",
+          "en": "Two live-action framings follow the blue card; the gesture is put in a real setting rather than introduced through a settings page."
+        },
+        "camera": "前一镜有明显横向位移，约 3.295 秒换到另一构图。 / The first shot moves sideways; the framing changes on a cut at about 3.295 s.",
+        "transition": "4.338 秒硬切到较暗的第一组提问镜头。 / Hard cut to the darker first query shot at 4.338 s.",
+        "copy": {
+          "zh": "未辨认出主文案。",
+          "en": "No main on-screen copy was legible."
+        }
+      },
+      {
+        "id": "three-questions",
+        "start": 4.338,
+        "duration": 7.174,
+        "purpose": {
+          "zh": "用三种生活需求展示提问范围，再让最后一问承担完整演示。",
+          "en": "Show the range of everyday queries, then make the final one carry the full demo."
+        },
+        "visual": {
+          "zh": "提问文字叠在画面里，随说话陆续补齐：先问两种葱的区别，再问白衬衫去渍，最后问威廉斯堡的素食约会地点。第三问叠在紫粉渐变的通话样式界面上。",
+          "en": "Question text builds over the image as people speak: spring onions versus scallions, removing stains from a white shirt, then a vegan date spot in Williamsburg. The third query sits over a pink-purple call-style screen."
+        },
+        "camera": "前两问取景随动作有小幅横移和转动；第三问基本固定。 / The first two framings shift and rotate slightly with the action; the third is largely fixed.",
+        "transition": "约 7.174、9.343 秒换例，11.512 秒硬切蓝底承诺字卡。 / Examples change at about 7.174 and 9.343 s; a hard cut at 11.512 s brings up the blue promise card.",
+        "copy": {
+          "zh": "小葱和青葱有什么区别？／怎么去掉白衬衫上的污渍？／给我推荐一个威廉斯堡适合约会的纯素餐厅。首问有模糊字，按可辨片段及原片自动字幕补齐。",
+          "en": "what's the difference between spring onions and scallions? / how to get stains out of a white shirt? / give me a vegan date spot in williamsburg. The first query is partly blurred; its wording is cross-checked against the original video's auto-captions."
+        }
+      },
+      {
+        "id": "benefit-cards",
+        "start": 11.512,
+        "duration": 3.795,
+        "purpose": {
+          "zh": "把一连串小问题收束成一句速度承诺。",
+          "en": "Turn the series of small questions into one promise about speed."
+        },
+        "visual": {
+          "zh": "两张同色大字卡分写一句话，中间约 0.96 秒插回实拍；第二张把 QUICKER ANSWERS! 放在下一行。",
+          "en": "Two matching blue cards split one sentence around a roughly 0.96 s live-action insert; the second card puts QUICKER ANSWERS! on its own line."
+        },
+        "camera": "两张字卡都从已经可读的大小开始，缓慢向中心放大，到剪辑点前仍在动。 / Both cards start at a readable size and slowly push toward center, still moving at the cut.",
+        "transition": "12.596 秒插入实拍，13.555 秒回字卡，15.307 秒硬切答案。 / Live action at 12.596 s, back to type at 13.555 s, then a hard cut to the answer at 15.307 s.",
+        "copy": {
+          "zh": "随口一问／现在答得更快了！",
+          "en": "QUICK QUESTIONS / JUST GOT\nQUICKER ANSWERS!"
+        },
+        "uses": [
+          "motion-camera-push-in-headline"
+        ]
+      },
+      {
+        "id": "short-answer",
+        "start": 15.307,
+        "duration": 1.835,
+        "purpose": {
+          "zh": "给最后一问一个具体答案，让上一段的承诺落地。",
+          "en": "Deliver a concrete answer to the last question and make the promise tangible."
+        },
+        "visual": {
+          "zh": "紫粉渐变上弹出浅色大卡，卡内是一段餐厅推荐和网站。",
+          "en": "A large light card appears over a pink-purple gradient with the restaurant recommendation and its website."
+        },
+        "camera": "让卡片出现，文字就位后取景基本不动。 / Bring in the card and hold the framing once the text is in place.",
+        "transition": "17.142 秒硬切到通话界面。 / Hard cut to the call interface at 17.142 s.",
+        "copy": {
+          "zh": "威廉斯堡的 The Butcher's Daughter 是家迷人的纯素餐厅，提供时令菜肴和手工鸡尾酒。／www.thebutchersdaughter.com（餐厅网址）",
+          "en": "The Butcher's Daughter in Williamsburg is a charming vegan spot with seasonal dishes and craft cocktails. / www.thebutchersdaughter.com"
+        }
+      },
+      {
+        "id": "call-controls",
+        "start": 17.142,
+        "duration": 2.294,
+        "purpose": {
+          "zh": "用熟悉的通话构图指明如何结束或继续看详情。",
+          "en": "Use a familiar call layout to show how to end the interaction or read more."
+        },
+        "visual": {
+          "zh": "先见 Arc 通话样式界面和表情元素；约 18.435 秒换构图后，End 和 Read More 可辨，中央图形放大。",
+          "en": "The Arc call-like interface and animated face appear; after a reframe at about 18.435 s, End and Read More are legible and the center graphic grows."
+        },
+        "camera": "先近乎固定，换构图后朝中央缓推。 / Framing is nearly fixed at first, then pushes gently into the center after the reframe.",
+        "transition": "19.436 秒硬切到粉底上的竖屏详情。 / Hard cut to vertical results on a pink field at 19.436 s.",
+        "copy": {
+          "zh": "Arc（品牌名）／结束／查看更多",
+          "en": "Arc / End / Read More"
+        }
+      },
+      {
+        "id": "read-more",
+        "start": 19.436,
+        "duration": 2.461,
+        "purpose": {
+          "zh": "用同一问题证明：短答之后还有可查阅的详情。",
+          "en": "Use the same query to show that more detail is available after the quick answer."
+        },
+        "visual": {
+          "zh": "横屏中央是手机竖屏结果：同一条搜索、照片、餐厅说明和条目列表；随后页面向上滚动，露出更多信息。",
+          "en": "A vertical mobile result sits inside the widescreen frame: the same query, photos, a restaurant summary and a list. The page then scrolls upward to show more."
+        },
+        "camera": "画面从略倾斜的手机界面过渡到较正的近景；随后主要由页面滚动带动。 / The slightly tilted mobile view straightens into a closer frontal view; page scrolling does most of the work after that.",
+        "transition": "21.897 秒切回纯蓝功能落款。 / Cut back to the solid-blue feature card at 21.897 s.",
+        "copy": {
+          "zh": "威廉斯堡适合约会的纯素餐厅／The Butcher's Daughter 是威廉斯堡一家很受欢迎的纯素餐厅。",
+          "en": "vegan date spot in Williamsburg / The Butcher's Daughter is a popular vegan spot in Williamsburg."
+        }
+      },
+      {
+        "id": "feature-lockup",
+        "start": 21.897,
+        "duration": 4.296,
+        "purpose": {
+          "zh": "先让观众记住功能名和它在哪个应用里。",
+          "en": "Give the feature name and the app that contains it their own reading time."
+        },
+        "visual": {
+          "zh": "纯蓝底上，小幅动态画面在上，Call Arc 和 iOS 平台说明在下；文字约停留 3.9 秒，再让出画面。",
+          "en": "On blue, a small moving inset sits above Call Arc and the iOS availability line; the text remains for about 3.9 s before clearing."
+        },
+        "camera": "落款固定，运动留在上方小窗内。 / The lockup stays fixed; the inset carries the motion.",
+        "transition": "约 25.82 秒落款退去，短暂停在蓝底，26.193 秒网址接上。 / The lockup clears at about 25.82 s, leaving a brief blue pause before the URL at 26.193 s.",
+        "copy": {
+          "zh": "Call Arc（功能名）／现已登陆 iOS 版 Arc Search",
+          "en": "Call Arc / NOW IN ARC SEARCH ON iOS"
+        }
+      },
+      {
+        "id": "url-and-smile",
+        "start": 26.193,
+        "duration": 4.921,
+        "purpose": {
+          "zh": "一屏只留一个访问入口，然后用笑脸收尾。",
+          "en": "Dedicate a card to one destination, then end with the smile."
+        },
+        "visual": {
+          "zh": "蓝底居中大网址不动约 1.63 秒；随后同色背景上只剩会动的白色笑脸。",
+          "en": "A large centered URL holds on blue for about 1.63 s, then gives way to a moving white smiley on the same background."
+        },
+        "camera": "取景固定，网址不跟着笑脸同屏运动。 / Locked framing; the URL does not share the shot with the moving face.",
+        "transition": "27.819 秒同底色硬换笑脸，保持到片尾；没有下一段。 / Hard switch to the smiley on the same background at 27.819 s; keep it through the end.",
+        "copy": {
+          "zh": "ARC.NET/CALL-ARC（访问入口；笑脸页无字）",
+          "en": "ARC.NET/CALL-ARC (no text on the smiley card)"
+        }
+      }
+    ],
+    "techniques": [
+      {
+        "name": {
+          "zh": "一秒多的快切开场",
+          "en": "A rapid-cut opening just over a second long"
+        },
+        "at": 0
+      },
+      {
+        "name": {
+          "zh": "指令前半句先出现，再补齐",
+          "en": "Reveal the first half of the instruction, then complete it"
+        },
+        "at": 1.376
+      },
+      {
+        "name": {
+          "zh": "三问连抛，文字跟进",
+          "en": "Three queries in succession with text building alongside"
+        },
+        "at": 4.338
+      },
+      {
+        "name": {
+          "zh": "大字卡用缓推增加分量，不等停稳就切",
+          "en": "Give the headline weight with a slow push, then cut before it settles"
+        },
+        "at": 11.512,
+        "uses": "motion-camera-push-in-headline"
+      },
+      {
+        "name": {
+          "zh": "把一句承诺拆成两张字卡，中间插实拍",
+          "en": "Split one promise across two cards with live action in between"
+        },
+        "at": 12.596
+      },
+      {
+        "name": {
+          "zh": "先单拎可读短答，再给通话控制",
+          "en": "Isolate the readable short answer before showing call controls"
+        },
+        "at": 15.307
+      },
+      {
+        "name": {
+          "zh": "同一问题接到能滚的详情页",
+          "en": "Carry the same question into scrollable results"
+        },
+        "at": 19.436
+      },
+      {
+        "name": {
+          "zh": "先报功能和平台，网址独占下一屏",
+          "en": "Name the feature and platform, then give the URL its own screen"
+        },
+        "at": 21.897
+      },
+      {
+        "name": {
+          "zh": "沿用底色，把网址硬换成表情符号",
+          "en": "Keep the background and hard-switch from URL to expressive icon"
+        },
+        "at": 27.819
+      }
+    ],
+    "rhythm": null,
+    "lessons": {
+      "zh": [
+        "约 1.38 秒快切后，把 4 个英文词的指令拆成两拍：前 2 个词先站住约 0.38 秒，整句再读约 0.79 秒。",
+        "约 7.17 秒抛出 3 个问题，但只追踪第 3 问；用它串起 15.31–21.90 秒的短答、通话控制和详情页。",
+        "把 6 个英文词的利益承诺分两屏，中间插约 0.96 秒实拍。标题从第一帧就读得出来，缓推只负责加重语气。",
+        "片尾把功能名和适用平台留约 3.9 秒，再给单一网址约 1.63 秒，最后约 3.29 秒只留动态表情。"
+      ],
+      "en": [
+        "After about 1.38 s of quick cuts, split a four-word instruction into two beats: let the first two words stand for about 0.38 s, then hold the full line for about 0.79 s.",
+        "Present three questions in about 7.17 s but follow only the third: it connects the short answer, call controls and details from 15.31 to 21.90 s.",
+        "Split a six-word benefit across two screens with about 0.96 s of live action in between. Keep the headline readable from the first frame and use the push only for emphasis.",
+        "Give the feature name and platform about 3.9 s, then hold one URL for about 1.63 s before spending about 3.29 s on the animated face alone."
+      ]
+    },
+    "fit": {
+      "zh": [
+        "一个身体动作或简单输入就能触发、且结果可直接展示的移动端新功能。",
+        "需要在半分钟里先讲用途，再给一个完整证据和唯一访问入口的横屏发布片。"
+      ],
+      "en": [
+        "A new mobile feature triggered by one physical gesture or simple input, with a result that can be shown directly.",
+        "A widescreen launch spot that needs to establish the use case, prove it once and leave one destination in about half a minute."
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "需要逐步教安装、授权、设置或排错的教程。",
+        "结果必须逐条读完、比较或审核的复杂工作流，不宜照抄快速滚动。"
+      ],
+      "en": [
+        "A tutorial that must teach setup, permissions, configuration or troubleshooting step by step.",
+        "A complex workflow whose results must be read, compared or audited line by line; don't copy the quick scroll."
+      ]
+    },
+    "tags": [
+      "arc",
+      "mobile",
+      "voice-search",
+      "feature-launch",
+      "kinetic-type",
+      "live-action",
+      "ui-demo",
+      "cta"
+    ],
+    "accuracy": "frame-sampled",
+    "license": "CC-BY-4.0",
+    "markdown": "# Arc：Call Arc 功能宣传片拆解（2024）\n\n先用「拿起手机」让观众知道该做什么，再连抛三个日常问题，只追踪最后一个从即时回答到详细结果，最后单独给出访问网址。\n\n- 原片：[Call Arc | For questions on the go · The Browser Company / YouTube](https://www.youtube.com/watch?v=1eiRhBRVt_s)。播放页标注 **2024-05-23** 发布，**64,272 次播放**（查询于 **2026-12-02**）。播放器显示 **0:31**；原片视频轨实测 **31.114 秒**（毫秒取整），**1920 × 1080，16:9**。\n- 精度：`frame-sampled`。FFmpeg 约每 **0.5 秒**采样一次，另以镜头变化检测找候选切点、核对切点邻帧和局部 OCR；这不是官方章节。英文转录抓主字卡、提问和关键控件，不收滚动页所有小字。时间链接跳到本段起点所在的整秒，毫秒边界以下表为准。\n- 授权：`CC-BY-4.0` 只适用于拆解文字；原片仅链接。\n\n## 结构总表\n\n| 段 | 起止秒 | 目的 | 画面 | 手法 |\n| --- | --- | --- | --- | --- |\n| 01 快切开场 | 00.000–01.376 | 抓住注意力 | 实拍短镜，构图和明暗连续变化 | 亚秒级快切 |\n| 02 动作指令 | 01.376–02.544 | 先让观众知道该做什么 | 蓝底白字「拿起你的手机」 | 固定机位，半句变整句 |\n| 03 回到真人 | 02.544–04.338 | 把操作放回现实情境 | 两组不同取景的实拍 | 从字卡硬切回人物场景 |\n| 04 连抛三问 | 04.338–11.512 | 展示提问范围，选定演示题 | 三组叠字提问，第三组带通话样式界面 | 换例硬切，问题逐渐补齐 |\n| 05 速度承诺 | 11.512–15.307 | 把三问收束为一个卖点 | 两张蓝底大字卡，中间插实拍 | 半句一屏、居中缓推 |\n| 06 即时短答 | 15.307–17.142 | 给最后一问一个具体回答 | 渐变上出现浅色餐厅推荐卡 | 把答案单拎出来 |\n| 07 通话控制 | 17.142–19.436 | 告诉观众能结束或继续看 | Arc 通话界面、笑脸、两个文字入口 | 换构图后朝中央缓推 |\n| 08 详细结果 | 19.436–21.897 | 补上同一问题的详细证据 | 粉底、竖屏、照片和餐厅详情 | 取景转正，内容向上滚 |\n| 09 功能落款 | 21.897–26.193 | 交代叫什么、在哪用 | 小窗动态画面、功能名和平台说明 | 文字固定，小窗保留运动 |\n| 10 网址与笑脸 | 26.193–31.114 | 只留一个访问入口，再收尾 | 蓝底网址，随后为白色动态笑脸 | 静止网址后，同色底硬换图形 |\n\n## 逐段说明\n\n### 01 · 快切开场（1.376 秒）\n[原片 00:00](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=0s)。头 1.38 秒直接拼接几组实拍短镜，约 0.25、0.50、0.75、1.08 秒都有明显切换。暗部细节与较亮的取景相邻，不把这些变化误写成同一个镜头推拉。1.376 秒硬切纯蓝。**屏幕文字：**未辨认出主文案。\n\n### 02 · 动作指令（1.168 秒）\n[原片 00:01](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=1s)。`PICK UP`（拿起）从字卡第一帧就在；约 1.752 秒补上 `YOUR PHONE!`，前两个词的位置不动。整句 **`PICK UP YOUR PHONE!`（拿起你的手机！）**再停约 0.79 秒，然后硬切实拍。这里是字直接出现，不是遮罩滑入或弹跳落定。\n\n### 03 · 回到真人（1.794 秒）\n[原片 00:02](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=2s)。首个实拍镜头有横向位移，约 3.295 秒换到另一构图，4.338 秒再切到较暗的提问画面。动作的产品含义由[原片简介](https://www.youtube.com/watch?v=1eiRhBRVt_s)补证：打开 Arc Search，把手机举到耳边，就能开口问。片子没有在这里先演示设置菜单。**屏幕文字：**未辨认出主文案。\n\n### 04 · 连抛三问（7.174 秒）\n[原片 00:04](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=4s)。三组问题从 **4.338、7.174、9.343 秒**起依次展开。前两组问题叠在较暗的画面里，取景有小幅横移和转动；第三组是较稳定的紫粉渐变通话样式界面。问题的词随说话陆续补齐，不把三条塞在同一屏。11.512 秒硬切承诺字卡。\n\n**屏幕文字：** `what's the difference between spring onions and scallions?`（小葱和青葱有什么区别？首问以可辨文字和原片英文自动字幕互校）；`how to get stains out of a white shirt?`（怎么去掉白衬衫上的污渍？）；`give me a vegan date spot in williamsburg`（给我推荐一个威廉斯堡适合约会的纯素餐厅）。\n\n### 05 · 速度承诺（3.795 秒）\n[原片 00:11](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=11s)。先是居中的 **`QUICK QUESTIONS`（随口一问）**，11.512–12.596 秒持续小幅放大。插约 **0.96 秒**实拍后，13.555 秒回蓝底，**`JUST GOT` / `QUICKER ANSWERS!`（现在答得更快了！）**两行同时可读，再持续放大约 1.75 秒，直接切答案。可借用 [`motion-camera-push-in-headline`](../../motions/motion-camera-push-in-headline/PROMPT.md) 的居中缓推，但原片没有模板里的推完静止，也不能确认分层视差。\n\n### 06 · 即时短答（1.835 秒）\n[原片 00:15](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=15s)。紫粉渐变上先出现小元素，再出现占画面大半宽度的浅色回答卡。卡约在 **15.72 秒**已可辨，随后取景基本固定。17.142 秒切走，比起把详细页硬塞在旁边，这里只给一个明确推荐。\n\n**屏幕文字：** `The Butcher's Daughter in Williamsburg is a charming vegan spot with seasonal dishes and craft cocktails.`（威廉斯堡的 The Butcher's Daughter 是家迷人的纯素餐厅，提供时令菜肴和手工鸡尾酒。）下方显示 `www.thebutchersdaughter.com`（餐厅网址，按画面转录）。\n\n### 07 · 通话控制（2.294 秒）\n[原片 00:17](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=17s)。先给近乎固定的通话样式界面；18.435 秒换构图，两个入口可辨，中央图形随后缓缓变大。19.436 秒硬切到结果页，不把这段剪辑当作已看到的手指点击。\n\n**屏幕文字：** `Arc`（品牌名）、`End`（结束）、`Read More`（查看更多）。\n\n### 08 · 详细结果（2.461 秒）\n[原片 00:19](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=19s)。粉色背景中放一块竖屏界面，取景从略带斜角变得较正、较近。先能看到查询、照片和推荐，再让列表向上滚动，露出更多餐厅信息。21.897 秒切回蓝底功能落款。短答和详情用的是同一家店；这里没有换到第四个案例。\n\n**屏幕文字：** `vegan date spot in Williamsburg`（威廉斯堡适合约会的纯素餐厅）；`The Butcher's Daughter is a popular vegan spot in Williamsburg.`（The Butcher's Daughter 是威廉斯堡一家很受欢迎的纯素餐厅。）。\n\n### 09 · 功能落款（4.296 秒）\n[原片 00:21](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=21s)。蓝底中上方有小幅动态画面，下方是功能名和平台说明。字留在原位约 **3.9 秒**，让小窗承担运动。约 25.82 秒落款退出，留一个很短的蓝底间隔，再出网址。**屏幕文字：** `Call Arc`（功能名）、`NOW IN ARC SEARCH ON iOS`（现已登陆 iOS 版 Arc Search）。\n\n### 10 · 网址与笑脸（4.921 秒）\n[原片 00:26](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=26s)。**`ARC.NET/CALL-ARC`（访问入口）**居中固定停约 **1.63 秒**。27.819 秒在同一蓝底上直接换成白色笑脸；不把笑脸和网址同时摆出来。笑脸继续动，直到片尾约 **31.114 秒**，此页无文字。\n\n## 值得学的手法\n\n| 原片位置 | 怎么学 | 库内复刻参考 |\n| --- | --- | --- |\n| [00.000–02.544 秒](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=0s) | 快切约 **1.38 秒**就交棒给 **4 词指令**。前半句约 **0.38 秒**后补齐，完整句约 **0.79 秒**，不抢同一瞬间的阅读量。 | 直接按两拍切字，不套遮罩或过冲。 |\n| [04.338–11.512 秒](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=4s)、[15.307–21.897 秒](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=15s) | 用 **7.17 秒**讲 **3 种用途**，只挑最后 **1 问**做完「短答 → 继续看 → 详情」；前两问不用各配答案。 | [`film-launch-30s-interface`](../../films/film-launch-30s-interface/PROMPT.md) 是半分钟编排参考，不是同一种运镜；按 schema 不写进 `uses`。 |\n| [11.512–15.307 秒](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=11s) | 将 **6 个英文词**的卖点拆成两张同色字卡，中间只留 **0.96 秒**实拍。两屏都让字第一帧可读，缓推只负责加重语气。 | [`motion-camera-push-in-headline`](../../motions/motion-camera-push-in-headline/PROMPT.md)：借用居中缓推；到本片切点就切，不照抄模板的静止尾拍。 |\n| [21.897–31.114 秒](https://www.youtube.com/watch?v=1eiRhBRVt_s&t=21s) | 功能名加平台约 **3.9 秒**，网址独占 **1.63 秒**，最后笑脸独占 **3.29 秒**。先确保读得出目的地，再让品牌符号作为最后一帧。 | 若必须把元素合并在一屏，可另用 [`motion-outro-cta-lockup`](../../motions/motion-outro-cta-lockup/PROMPT.md)；原片没有同屏按钮或整卡两秒静止，不算同款。 |\n\n**适合：** 一个动作就能触发、结果容易看懂的新功能；需要在半分钟内说明用法、给出一个可信示例并留一个入口的横屏发布片。\n\n**不适合：** 安装、授权、设置等需要逐步跟做的教程；结果必须逐项阅读、比较或审核的复杂流程。\n\n**配乐节奏：** `null`。原片英文自动字幕在开头、字卡附近和片尾有 `[Music]` 标签，但不据此推断 BPM、剪辑卡拍或把产品示例里的声音归到配乐轨。\n\n## 照这个结构写你自己的片\n\n> 你是我的产品宣传片编剧。用我给的【产品名、受众、单一触发动作、三种真实场景、一个可演示结果、唯一 CTA】写一支约 30 秒的横屏功能发布片。开头约 1.5 秒用实拍细节或操作剪辑抓住注意，然后用约 1 秒打出一条短指令；再用约 8–9 秒快速交代动作与三种真实场景。把一个利益点拆成两张可立即读清的字卡，中间插一小段实拍。只选最后一个场景，用约 6–7 秒拍完整的「触发后的短结果 → 深入入口 → 详情证据」。最后先报功能名和适用平台，再单独给 CTA 至少 1.6 秒，并用你自己的品牌符号收尾。输出连续时间表，逐段写起止秒、目的、画面、运镜、转场、屏幕文字和需要准备的素材。别照搬原品牌、字卡、配色、人物、界面或笑脸；未提供的功能和结果不要编。\n\n## 拿不准\n\n- 首问中间有字形重叠和模糊，原句结合自动字幕恢复；叠字的大小写、完整标点以及快闪镜头中的细小文字不保证逐字准确。滚动页只转录与结构有关的可辨文字。\n- 片头快切里的小道具、小窗里的具体场景，以及实拍和界面运镜背后的制作方式不作细认；读到 `Read More` 与切到详情页，不等于证实片中有点按镜头。\n- 未确认配乐曲名、BPM 或切点是否对齐主拍。时间轴描述广告中看到的示例，不验证实际查询耗时或餐厅信息。\n"
+  },
+  {
+    "id": "breakdown-dji-neo-2024",
+    "layer": "breakdown",
+    "status": "published",
+    "title": {
+      "zh": "DJI Neo《放手去飞》宣传片拆解",
+      "en": "DJI Neo Launch Film Breakdown: Let Go and Fly"
+    },
+    "summary": {
+      "zh": "前 12 秒先给城市视角，再用上手动作、功能字卡和署名样片交替证明这台掌上无人机能拍出什么。",
+      "en": "The first 12 seconds sell the city perspective, then hands-on gestures, feature labels, and credited footage show what the palm-sized drone can capture."
+    },
+    "source": {
+      "brand": "DJI 大疆创新",
+      "title": "大疆发布 DJI Neo 掌上 Vlog 无人机，放手去飞",
+      "url": "https://www.bilibili.com/video/BV1hzpMeZEC9",
+      "platform": "bilibili",
+      "published": "2024-09-05",
+      "duration": 141.354,
+      "aspect": "16:9",
+      "views": "258,393（2026-12-02；播放页显示 25.8 万）"
+    },
+    "structure": "result-first",
+    "purposes": [
+      "launch",
+      "feature",
+      "brand"
+    ],
+    "platforms": [
+      "bilibili"
+    ],
+    "beats": [
+      {
+        "id": "city-perspective-hook",
+        "start": 0,
+        "duration": 11.645,
+        "purpose": {
+          "zh": "先让观众看到有吸引力的视角，再揭晓拍摄工具。",
+          "en": "Lead with an appealing viewpoint before naming the device."
+        },
+        "visual": {
+          "zh": "水面、桥和城市建筑先出现；中间插入设备细节，再切街区、园路与行走的人。",
+          "en": "Water, a bridge, and city buildings open the film; hardware details interrupt the sequence before it moves to streets, a path, and a walker."
+        },
+        "camera": "开场广角移动；约 6.5–8.5 秒沿建筑立面推近，间插近景。 / Moving wide shot; pushes toward a facade around 6.5–8.5 s, intercut with close views.",
+        "transition": "从行走场景切到机身近景，再揭出片名。 / Cuts from the walking scene to the hardware before revealing the title.",
+        "copy": {
+          "zh": "无确认到的主字卡；底部有拍摄许可提示。",
+          "en": "No verified main title; a filming-permission notice appears at the bottom."
+        },
+        "uses": []
+      },
+      {
+        "id": "product-and-palm-launch",
+        "start": 11.645,
+        "duration": 15.282,
+        "purpose": {
+          "zh": "亮出产品名，并用手掌、起飞和机身护罩解释上手方式。",
+          "en": "Name the product and explain first use through the palm, takeoff, and propeller guards."
+        },
+        "visual": {
+          "zh": "机身掠过画面，约 13 秒打出 DJI NEO；单手托机，接起飞动作与保护罩特写。",
+          "en": "The drone passes through frame, DJI NEO appears around 13 s, and an open hand, takeoff, and a close view of the guards follow."
+        },
+        "camera": "设备近景横移，转到手掌、人物与护罩的不同景别。 / Lateral hardware close-up, then shifts in scale among hand, person, and guard details.",
+        "transition": "从护罩与功能字卡硬切到左上角带设备署名的城市画面。 / Hard cut from the guard callout to credited city footage.",
+        "copy": {
+          "zh": "DJI NEO｜掌上起飞｜掌上操控｜全包保护罩｜飞行更安全",
+          "en": "DJI NEO | Palm Takeoff | Palm Control | Full-Coverage Propeller Guards | Safer Flight"
+        },
+        "uses": []
+      },
+      {
+        "id": "city-footage-proof",
+        "start": 26.927,
+        "duration": 10.01,
+        "purpose": {
+          "zh": "用带拍摄设备署名的成片兑现开场的城市视角。",
+          "en": "Pay off the opening city perspective with footage visibly credited to the device."
+        },
+        "visual": {
+          "zh": "切换城市街道、建筑和人物动作；多处左上角标注拍摄设备。",
+          "en": "City streets, architecture, and moving people alternate, with a camera credit at upper left in several shots."
+        },
+        "camera": "移动广景与较近的人物动作镜头交替。 / Alternates moving wide views and closer action shots.",
+        "transition": "城市段硬切至户外骑行。 / Hard cut from the city sequence to outdoor cycling.",
+        "copy": {
+          "zh": "拍摄设备 / DJI NEO",
+          "en": "Filmed with / DJI NEO"
+        },
+        "uses": []
+      },
+      {
+        "id": "cycling-and-tracking",
+        "start": 36.937,
+        "duration": 27.027,
+        "purpose": {
+          "zh": "用同一场骑行串起便携、智能跟拍、操控和规格，不为每个卖点另开场。",
+          "en": "Use one cycling outing to connect portability, tracking, controls, and recording specs without restarting for each claim."
+        },
+        "visual": {
+          "zh": "骑行者穿过林间道路；穿插设备、手持操作和骑行样片。135 克、AI 智能跟拍与 4K/30fps 分开出现。",
+          "en": "A cyclist travels through wooded roads, intercut with hardware, hands-on controls, and sample footage. Weight, AI tracking, and 4K/30fps appear separately."
+        },
+        "camera": "短近景交替前后向移动的骑行镜头；有从后方沿路跟随的镜头。 / Short close-ups alternate with moving cycling views, including a follow shot down the road.",
+        "transition": "骑行短镜头过后，暗画面隔开两组场景，切入水边。 / A dark image separates the final cycling cuts from the lakeside sequence.",
+        "copy": {
+          "zh": "135克 / 轻巧便携｜AI智能跟拍｜掌上操控｜沉浸式体感操控*｜4K/30fps 视频｜拍摄设备 / DJI NEO",
+          "en": "135 g / Lightweight and Portable | AI Subject Tracking | Palm Control | Immersive Motion Control* | 4K/30fps Video | Filmed with / DJI NEO"
+        },
+        "uses": []
+      },
+      {
+        "id": "quickshots-on-water",
+        "start": 63.964,
+        "duration": 23.457,
+        "purpose": {
+          "zh": "用同一水边场景并排演示不同的自动运镜，让观众看懂差别。",
+          "en": "Demonstrate different automated camera moves in one waterside setting so the difference is easy to see."
+        },
+        "visual": {
+          "zh": "水岸、人物、手机与桨板画面交错，依次出现环绕、渐远和螺旋三种一键短片示例。",
+          "en": "Shore, people, a phone, and paddleboard views alternate across Circle, Dronie, and Helix QuickShots examples."
+        },
+        "camera": "绕主体移动、从人后拉露出水岸、再沿弧线变化；手机镜头与成片交替。 / Orbits the subject, backs away to show the shore, and shifts along an arc; phone shots alternate with results.",
+        "transition": "从桨板样片硬切到佩戴飞行眼镜的人。 / Hard cut from the paddleboard footage to a person wearing goggles.",
+        "copy": {
+          "zh": "一键短片* / 环绕｜一键短片* / 渐远｜一键短片* / 螺旋｜语音操控*｜掌上操控｜拍摄设备 / DJI NEO",
+          "en": "QuickShots* / Circle | QuickShots* / Dronie | QuickShots* / Helix | Voice Control* | Palm Control | Filmed with / DJI NEO"
+        },
+        "uses": [
+          "motion-camera-pull-back-reveal"
+        ]
+      },
+      {
+        "id": "goggles-to-water-view",
+        "start": 87.421,
+        "duration": 8.542,
+        "purpose": {
+          "zh": "把操作者和贴近水面的镜头接起来，区别于刚才标出名称的自动模式。",
+          "en": "Connect the operator to a low-over-water view, distinct from the preceding named automatic modes."
+        },
+        "visual": {
+          "zh": "飞行眼镜近景、水面与远山、船上人物以及手持设备交替出现。",
+          "en": "A goggles close-up, water and distant hills, people in a boat, and handheld hardware alternate."
+        },
+        "camera": "人物与设备近景切到低位移动广景，再切回人和设备。 / Operator and hardware close-ups cut to a low moving wide view, then back to people and gear.",
+        "transition": "手持设备镜头切到陆地运动的署名样片。 / Cuts from handheld gear to credited footage of land-based action.",
+        "copy": {
+          "zh": "无确认到的主字卡。",
+          "en": "No verified main title or callout."
+        },
+        "uses": []
+      },
+      {
+        "id": "drift-and-skating",
+        "start": 95.963,
+        "duration": 16.016,
+        "purpose": {
+          "zh": "把一个抽象操控动作放进可辨认的球场和滑板场景。",
+          "en": "Tie an abstract control move to recognizable ball-court and skate scenes."
+        },
+        "visual": {
+          "zh": "持球人物、设备或操作画面与滑板镜头交替，约 99.5 秒出现「一键180°漂移」。",
+          "en": "A person with a ball, hardware or control views, and skate shots alternate; a one-tap 180° drift callout appears around 99.5 s."
+        },
+        "camera": "从贴近人物的移动视角切到操作细节，随后用低位镜头跟滑板动作。 / Moving close to the subject gives way to a control detail and low angles on the skateboard.",
+        "transition": "室外动作与行走画面硬切至室内宽景。 / The outdoor action and walking views hard-cut to a wide interior.",
+        "copy": {
+          "zh": "一键180°漂移｜拍摄设备 / DJI NEO",
+          "en": "One-Tap 180° Drift | Filmed with / DJI NEO"
+        },
+        "uses": []
+      },
+      {
+        "id": "interior-and-controls",
+        "start": 111.979,
+        "duration": 15.281,
+        "purpose": {
+          "zh": "把操控镜头和署名样片放进新的室内环境，给最后一次长镜头做铺垫。",
+          "en": "Bring controls and credited footage into a new interior before the final, longer shot."
+        },
+        "visual": {
+          "zh": "带楼梯、柱子和车辆陈列的室内空间；人物手持设备的画面与在室内移动的样片交替。",
+          "en": "Stairs, columns, and vehicle displays establish an interior; handheld gear and moving footage through the space trade places."
+        },
+        "camera": "切换室内广景、人物及操作近景；样片在柱子与展品间移动。 / Wide interior views alternate with people and control details; credited footage moves past columns and displays.",
+        "transition": "多次短切后，切到持续更久的车辆展示镜头。 / Several short edits give way to a longer vehicle display shot.",
+        "copy": {
+          "zh": "拍摄设备 / DJI NEO｜沉浸式体感操控*｜遥控器操控*",
+          "en": "Filmed with / DJI NEO | Immersive Motion Control* | Remote Controller Control*"
+        },
+        "uses": []
+      },
+      {
+        "id": "final-interior-pass",
+        "start": 127.26,
+        "duration": 6.707,
+        "purpose": {
+          "zh": "在片尾前用一个显著更长的镜头，让观众完整看一遍空间与展车。",
+          "en": "Give the location and the display car one noticeably longer view before closing."
+        },
+        "visual": {
+          "zh": "室内展车留在画面中，柱和其他陈列物从背景经过。",
+          "en": "A display car stays visible as columns and other exhibits pass in the background."
+        },
+        "camera": "镜头沿展车侧向移动，前段还能看到构图拉开。 / Moves sideways past the display car, opening up the framing early in the shot.",
+        "transition": "转暗，进入黑底标识及片名。 / Drops into darkness and the black-background end graphics.",
+        "copy": {
+          "zh": "无确认到的主字卡。",
+          "en": "No verified main title or callout."
+        },
+        "uses": []
+      },
+      {
+        "id": "name-and-tagline-close",
+        "start": 133.967,
+        "duration": 7.387,
+        "purpose": {
+          "zh": "去掉场景信息，让观众记住产品名和一句口号。",
+          "en": "Strip away the scene so the viewer retains the name and one line."
+        },
+        "visual": {
+          "zh": "黑底标识后出现居中的 DJI NEO 和「放手去飞」，随后换成最后的标识。",
+          "en": "A mark on black gives way to centered DJI NEO and the tagline, then a final mark replaces them."
+        },
+        "camera": "产品名与口号落定后保持居中，最后切换标识。 / The name and tagline settle at center before the final mark replaces them.",
+        "transition": "片尾结束；抽样未见网址或按钮。 / End of film; no URL or button was found in the sampled frames.",
+        "copy": {
+          "zh": "DJI NEO / 放手去飞",
+          "en": "DJI NEO / Let Go and Fly"
+        },
+        "uses": []
+      }
+    ],
+    "techniques": [
+      {
+        "name": {
+          "zh": "先给一眼成片质感，再穿插设备局部",
+          "en": "Offer an opening payoff, then tease the hardware"
+        },
+        "at": 0
+      },
+      {
+        "name": {
+          "zh": "先拍手怎么用，再切保护结构",
+          "en": "Show the gesture, then show the protective hardware"
+        },
+        "at": 21.5
+      },
+      {
+        "name": {
+          "zh": "在样片角落标明拍摄设备",
+          "en": "Credit the capture device on the sample footage"
+        },
+        "at": 26.927
+      },
+      {
+        "name": {
+          "zh": "把重量数字和结果各写一行",
+          "en": "Give the number and its benefit separate lines"
+        },
+        "at": 40
+      },
+      {
+        "name": {
+          "zh": "把录制规格写在样片上",
+          "en": "Put the recording spec on the sample footage"
+        },
+        "at": 53.5
+      },
+      {
+        "name": {
+          "zh": "从主体后拉，露出它所在的环境",
+          "en": "Pull back from the subject to reveal its setting"
+        },
+        "at": 72,
+        "uses": "motion-camera-pull-back-reveal"
+      },
+      {
+        "name": {
+          "zh": "操作近景接水面移动视角",
+          "en": "Cut from the operator to movement over the water"
+        },
+        "at": 87.421
+      },
+      {
+        "name": {
+          "zh": "用一个约 6.7 秒的镜头放慢室内快切",
+          "en": "Slow the interior montage with a roughly 6.7-second shot"
+        },
+        "at": 127.26
+      },
+      {
+        "name": {
+          "zh": "黑底只留产品名和一句口号",
+          "en": "Leave just the product name and one line on black"
+        },
+        "at": 137.5
+      }
+    ],
+    "rhythm": null,
+    "lessons": {
+      "zh": [
+        "前约 12 秒先交付城市视角，约 13 秒才亮产品名；片名不必挡在第一眼有用的画面前。",
+        "约 40、42、53.5 秒分别亮重量、跟拍和规格；同一骑行场景里一次说清一个卖点。",
+        "约 69.5–79 秒示范 3 个运镜模式，每个示例给同款模式标签，观众能把名字和画面对应起来。",
+        "127.260–133.967 秒用约 6.7 秒连续看一遍室内空间，再收成名字加一句话的黑底片尾。"
+      ],
+      "en": [
+        "Spend the first roughly 12 seconds on the city perspective and show the product name around second 13; don't put the title in front of the first useful image.",
+        "Show weight, tracking, and recording specs around 40, 42, and 53.5 seconds: one claim at a time within the same cycling scene.",
+        "Around 69.5–79 seconds, give three camera moves the same style of label so each name can be matched to its visual result.",
+        "Give the interior roughly 6.7 continuous seconds from 127.260 to 133.967 before closing on a name and one line on black."
+      ]
+    },
+    "fit": {
+      "zh": [
+        "能提供真实成片、前后结果或可见动作的硬件与创作工具发布片",
+        "同一卖点可在两三个场景里用不同实拍结果验证的产品"
+      ],
+      "en": [
+        "Hardware and creative-tool launches with real samples, visible outcomes, or demonstrable gestures",
+        "Products that can prove the same promise in two or three settings with different real results"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "必须让观众逐步读清参数、限制或完整操作的教程",
+        "首屏就必须交代价格、下单理由和入口的转化广告"
+      ],
+      "en": [
+        "Tutorials that require every parameter, condition, or step to be read in order",
+        "Conversion ads that must show price, purchase rationale, and a destination immediately"
+      ]
+    },
+    "tags": [
+      "dji-neo",
+      "drone",
+      "product-launch",
+      "result-first",
+      "live-action",
+      "feature-proof"
+    ],
+    "accuracy": "frame-sampled",
+    "license": "CC-BY-4.0",
+    "markdown": "# DJI Neo《放手去飞》宣传片拆解\n\n**一句话总结：** 先用约 12 秒让人喜欢它拍出的城市视角，再把「怎么用、有什么功能、拍出来怎样」交给手部动作、短字卡和署名样片轮流证明。\n\n- **原片：** [大疆发布 DJI Neo 掌上 Vlog 无人机，放手去飞](https://www.bilibili.com/video/BV1hzpMeZEC9)，DJI 大疆创新发布，2024-09-05 21:00（北京时间），16:9；2026-12-02 查询时播放页显示 **25.8 万**，同一视频的 B 站元数据 `stat.view` 为 **258,393**。\n- **时长与精度：** [播放页](https://www.bilibili.com/video/BV1hzpMeZEC9)显示 **02:22**，B 站播放接口返回 **141.354 秒**，后者作为 JSON 时间轴终点。`frame-sampled`：每 0.5 秒抽一帧，用画面差异找剪辑点并对照邻帧定段；分段不是官方章节，也不是逐镜清单。表中的链接跳到附近整数秒，主字卡只录能读清的部分；英文为译文，非原片英文字幕。仅拆解文字采用 CC-BY-4.0，原片仅链接。\n\n## 结构总表\n\n| 段 | 起止秒 | 目的 | 画面 | 手法 |\n| --- | ---: | --- | --- | --- |\n| 01 城市钩子 | 0.000–11.645 | 先让人喜欢视角 | 水面、桥、建筑，插设备局部 | 成片感先行，延后报名字 |\n| 02 亮相与起飞 | 11.645–26.927 | 证明设备小、上手动作简单 | 机身、手掌、起飞、护罩 | 从手部动作切到对应功能 |\n| 03 城市样片 | 26.927–36.937 | 交付拍摄结果 | 街道、建筑、人物动作 | 左上角标出拍摄设备 |\n| 04 骑行与跟拍 | 36.937–63.964 | 串起便携、跟拍、操控、规格 | 骑行者、设备与成片交替 | 一个场景拆开说多个卖点 |\n| 05 水上运镜 | 63.964–87.421 | 对比自动运镜 | 水岸、手机、桨板和成片 | 同款标签区分环绕、渐远、螺旋 |\n| 06 飞行眼镜 | 87.421–95.963 | 让人看到操作者和水面视角的关系 | 眼镜、船上人物、移动水面 | 操作近景接低位广景 |\n| 07 漂移与滑板 | 95.963–111.979 | 在运动画面里示范一项操控 | 持球者、设备、滑板 | 先给运动画面，再插一个功能名 |\n| 08 室内与操控 | 111.979–127.260 | 换场景验证拍摄与操控 | 楼梯、柱子、展车和手持设备 | 室内样片与操作近景交替 |\n| 09 展车长镜头 | 127.260–133.967 | 在片尾前留时间读空间 | 展车与周围陈列 | 约 6.7 秒持续侧向移动 |\n| 10 黑底收尾 | 133.967–141.354 | 只留名字和口号 | 标识、产品名、标语 | 去掉场景干扰，两行居中 |\n\n## 逐段说明\n\n1. **城市钩子｜[0 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=0)：** 水边广角在动，中间插设备细节；约 6.5–8.5 秒朝建筑立面推近，再切到行走者，接机身近景。没有确认到主字卡，底边可见拍摄许可提示。开场先给想看的画面，不急着解释是谁拍的。\n2. **亮相与起飞｜[约 12 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=12)：** 机身从近景掠过，约 13 秒出现「DJI NEO」。手掌、人物和机身在近远景间切换，依次能读到「掌上起飞」「掌上操控」「全包保护罩 / 飞行更安全」。硬切到带设备署名的城市样片；这里的字是对动作的命名，不是先列规格再找画面。\n3. **城市样片｜[约 27 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=27)：** 城市广景和人物动作交替，左上角有「拍摄设备 / DJI NEO」。署名留在角落，主画面仍用来展示结果。下一场硬切至骑行。\n4. **骑行与跟拍｜[约 37 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=37)：** 沿路跟拍、设备和手部近景穿插。约 [40 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=40)见「135克 / 轻巧便携」，[42 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=42)见「AI智能跟拍」，[54 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=54)附近把「4K/30fps 视频」叠在样片上；中间也有操控方式和设备署名。末尾经过短暂暗场切到水岸。\n5. **水上运镜｜[约 64 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=64)：** 水岸、手机操作、桨板和样片相互印证。左下「一键短片*」下先后写「环绕」「渐远」「螺旋」；[约 72 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=72)从主体向外拉开，环境也进入构图。可借库内 [`motion-camera-pull-back-reveal`](../../motions/motion-camera-pull-back-reveal/entry.json) 的「从近处拉开，揭出整体」；原片是实景，不是大数字动画。水上样片硬切到戴飞行眼镜的人。\n6. **飞行眼镜｜[约 88 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=88)：** 眼镜、手持设备和船上人物是操作侧，水面和远山是结果侧。镜头由近到低位广，再回到操作者；没有确认到主字卡。设备画面切到陆地运动样片。\n7. **漂移与滑板｜[约 96 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=96)：** 持球人物的移动视角切到操作细节，[约 100 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=100)可见「一键180°漂移」，其后出现低位滑板跟拍和「拍摄设备 / DJI NEO」。外景动作与行走画面硬切室内。\n8. **室内与操控｜[约 112 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=112)：** 室内广角掠过楼梯、柱子和展品，人物手持设备的近景插入其间。可读标签包括「拍摄设备 / DJI NEO」「沉浸式体感操控*」「遥控器操控*」。多次短切后给一条更长的展车镜头。\n9. **展车长镜头｜[约 127 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=127)：** 沿展车侧向移动，前段构图拉开，柱子与周围陈列经过背景。没有确认到主字卡，约 6.7 秒后画面转暗。这里给观众看的时间比前一组短切长。\n10. **黑底收尾｜[约 134 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=134)：** 暗场后是标识，约 [137.5 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=137)出现居中的「DJI NEO / 放手去飞」，最后换成另一张标识画面。未见网址或按钮，不把它当成购买 CTA。\n\n## 值得学的手法\n\n1. **给结果争取前 12 秒。** [0–13 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=0)，先让城市视角和设备局部交替，约 13 秒再把产品名放到中心。亮相晚一点，第一帧却已经在交付价值。\n2. **一个场景装多个卖点，但一屏只说一个。** [40–54 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=40)沿用骑行，重量、跟拍、画质三张字卡分开出现。条件允许时，给样片角落加上真实的拍摄设备署名，让观众分清演示画面与结果。\n3. **连演 3 个模式，用相同格式方便对比。** [约 69.5–79 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=69)重复「一键短片*」这个标签，只变下面的模式名称。借「渐远」时，把镜头从一个容易识别的主体拉到能读懂的环境。\n4. **先放慢，再收字。** [127–140 秒](https://www.bilibili.com/video/BV1hzpMeZEC9?t=127)先给约 6.7 秒连续移动，再转黑底，仅用产品名和一句口号收尾。长一点的样片负责让人看清，字卡只负责让人记住。\n\n**适合：** 有真实结果可展示的硬件、创作工具；同一个承诺能在不同使用场景里被验证的新品。**不适合：** 要逐项讲清限制、参数和步骤的教程，或首屏必须给出价格和下单入口的转化广告。**配乐节奏：** BPM、是否逐拍剪辑均未确认，JSON 中为 `null`。\n\n## 照这个结构写你自己的片\n\n> 你是我的产品发布片编导。输入：产品、目标观众、一个核心承诺、三个可实拍或录屏验证的结果，以及目标片长。参考这条片的段落功能，不照搬品牌、口号、场景、音乐或素材。用前 8%–10% 的时间直接给一个观众想要的结果，再亮产品名；拍一组「人做一个动作 → 产品响应 → 结果出现」。中段选两三个可比较的使用场景，一次只打一个真实卖点，反复用同款标签；看不出结果的镜头删掉。结尾用一个比前面更长的镜头完整交付核心结果，再让产品名和原创口号落定。按时间轴输出起止秒、目的、画面、运镜、转场和屏幕文字；所有段落首尾相接，总和等于目标片长。无法实拍验证的卖点标为待验证，不编数据。\n\n## 拿不准\n\n- 擦过画面的短字、底边许可／操作说明与完整操控滚动字条未能可靠逐字抄写；正文和 JSON 只录可确认的主标签。个别标识没有足够清晰的文字确认，不点名。\n- 0.5 秒抽样能定位主字卡和动作，不能证明逐帧动效曲线、拍摄设备或合成方式。片尾以 B 站可播放时长为准，末尾码流与播放接口有零点几秒差异；不按页面的整数秒显示另补画面。\n- 只核定画面剪辑与字卡节奏，未确认配乐曲名、BPM 或是否每一刀都踩拍。\n"
+  },
+  {
+    "id": "breakdown-doubao-work-2026",
+    "layer": "breakdown",
+    "status": "published",
+    "title": {
+      "zh": "AI 新时代，我们用豆包工作｜宣传片拆解",
+      "en": "In the New AI Era, We Work with Doubao | Promo Breakdown"
+    },
+    "summary": {
+      "zh": "用品牌亮相和收尾夹住四个工作场景，每段给观众一个任务或成果，把约 15 秒用来讲工作价值，而不是演示操作步骤。",
+      "en": "Two brand beats frame four work scenes, each with a task or deliverable, so the roughly 15-second spot sells the value of the work rather than walking through the controls."
+    },
+    "source": {
+      "brand": "豆包",
+      "title": "AI 新时代，我们用豆包工作",
+      "url": "https://www.bilibili.com/video/BV1ymyDzEEyZ",
+      "platform": "bilibili",
+      "published": "2026-11-23",
+      "duration": 15.018,
+      "aspect": "16:9",
+      "views": "458,866（2026-12-02）"
+    },
+    "structure": "montage",
+    "purposes": [
+      "brand",
+      "social-ad"
+    ],
+    "platforms": [
+      "bilibili"
+    ],
+    "beats": [
+      {
+        "id": "brand-open",
+        "start": 0,
+        "duration": 2.375,
+        "purpose": {
+          "zh": "第一屏就说出品牌和工作主题。",
+          "en": "Name the brand and the work theme on the first screen."
+        },
+        "visual": {
+          "zh": "浅色背景，居中排大字和人物头像；放大时头像更突出。",
+          "en": "Large centered type and a portrait sit on a light background; the portrait becomes more prominent as the composition enlarges."
+        },
+        "camera": "先短暂停住；约 0.83 秒起快速放大，末端横向加速左移。 / Brief hold, then a fast enlargement from about 0.83 s and an accelerating move to the left near the end.",
+        "transition": "约 2.125 秒开始明显向左甩出，2.375 秒硬切到偏暖的工作场景。 / A clear leftward whip from about 2.125 s leads into a hard cut to a warmer work scene at 2.375 s.",
+        "copy": {
+          "zh": "AI 新时代，我们用\n豆包工作",
+          "en": "In the new AI era, we\nwork with Doubao"
+        },
+        "uses": [
+          "motion-whip-pan"
+        ]
+      },
+      {
+        "id": "document-result",
+        "start": 2.375,
+        "duration": 2.625,
+        "purpose": {
+          "zh": "先给出一项容易理解的工作结果：文档写好了。",
+          "en": "Start with an immediately recognizable outcome: the document is written."
+        },
+        "visual": {
+          "zh": "偏暖的工作场景里有人物，大字叠在画面上；可辨出的关键词是「文档」和「写好了」。",
+          "en": "A person appears in a warm-toned work scene under large overlaid type. The legible phrases are “document” and “written.”"
+        },
+        "camera": "入场后继续横向移动，画面内容多向左掠过，缩放不明显。 / Lateral movement continues after the cut; most scene detail travels left with little overall scaling.",
+        "transition": "末尾画面短暂变糊，5.000 秒硬切到冷色的汇报场景。 / The image briefly blurs before a hard cut to a cooler presentation scene at 5.000 s.",
+        "copy": {
+          "zh": "文档\n写好了",
+          "en": "Document\nWritten"
+        },
+        "uses": []
+      },
+      {
+        "id": "presentation-result",
+        "start": 5,
+        "duration": 1.958,
+        "purpose": {
+          "zh": "用一页有具体主题的汇报页交代第二种成果。",
+          "en": "Make the second deliverable concrete with a presentation slide on a specific subject."
+        },
+        "visual": {
+          "zh": "偏冷暗的场景中有人物，画面偏左中部可见汇报页题名与小一号的副题。",
+          "en": "People appear in a cool, dark scene, with a presentation heading and a smaller subtitle left of center."
+        },
+        "camera": "画面缓慢推近并略向右移，题名从偏左往画面中间靠。 / A gentle push-in shifts the composition slightly right, bringing the heading closer to center.",
+        "transition": "6.958 秒硬切到下一处更亮的双人画面。 / Hard cut at 6.958 s to a brighter two-person shot.",
+        "copy": {
+          "zh": "生物制药试产进展汇报\n工艺优化与规模化验证",
+          "en": "Biopharmaceutical Pilot Production Progress Report\nProcess Optimization and Scale-Up Validation"
+        },
+        "uses": []
+      },
+      {
+        "id": "order-result",
+        "start": 6.958,
+        "duration": 2.917,
+        "purpose": {
+          "zh": "把应用范围从文档和汇报扩展到订单安排。",
+          "en": "Extend the use cases beyond documents and presentations to order scheduling."
+        },
+        "visual": {
+          "zh": "亮一些的画面里有两个人物，叠有「今日订单」及「排好了」。",
+          "en": "Two people appear in a brighter shot with the overlaid phrases “today’s orders” and “scheduled.”"
+        },
+        "camera": "向右横移并略推近，人物与文字在画面中的位置持续变化。 / The view tracks right and pushes in slightly, continually shifting the people and type within the frame.",
+        "transition": "约 9.792–9.917 秒，画面变化从右往左扫过；以 9.875 秒开始可辨出下一段标题为分段点。 / From about 9.792 to 9.917 s, the visible change sweeps from right to left. The next heading starts to become legible at the 9.875 s beat boundary.",
+        "copy": {
+          "zh": "今日订单\n排好了",
+          "en": "Today’s orders\nScheduled"
+        },
+        "uses": []
+      },
+      {
+        "id": "marketing-result",
+        "start": 9.875,
+        "duration": 1.792,
+        "purpose": {
+          "zh": "把场景切到营销视频，用又一种产出结束成果串烧。",
+          "en": "End the montage with a different kind of output: a marketing video."
+        },
+        "visual": {
+          "zh": "偏暗画面中人物往左侧移动，右边出现大字「营销视频」，下方有一行状态字。",
+          "en": "Figures move toward the left of a darker shot while large type on the right reads “marketing video,” with a status line below."
+        },
+        "camera": "画面略拉远，右侧大字随画面运动，后几帧贴近右边缘。 / The view pulls back slightly; the large type travels with the image and nears the right edge in the final frames.",
+        "transition": "11.667 秒硬切，暗色场景一下回到浅色品牌画面。 / A hard cut at 11.667 s jumps from the darker scene back to the light brand composition.",
+        "copy": {
+          "zh": "营销视频\n定了",
+          "en": "Marketing video\nDecided"
+        },
+        "uses": []
+      },
+      {
+        "id": "brand-close",
+        "start": 11.667,
+        "duration": 3.351,
+        "purpose": {
+          "zh": "重复开场口号，让观众带走品牌名。",
+          "en": "Repeat the opening line so the audience leaves with the brand name."
+        },
+        "visual": {
+          "zh": "浅色背景和居中头像回归；头像由小变大，再收回到上方，下面落定品牌文案。",
+          "en": "The light background and centered portrait return. The portrait grows, then shrinks into the top position as the brand line settles below it."
+        },
+        "camera": "先放大头像，约 13.3 秒反向收小；约 14.2 秒后画面近似静止。 / The portrait first enlarges, reverses into a scale-down around 13.3 s, and the composition is nearly still from about 14.2 s.",
+        "transition": "在品牌卡上结束，不再切镜头。 / End on the brand card without a further cut.",
+        "copy": {
+          "zh": "AI 新时代，我们用\n豆包工作",
+          "en": "In the new AI era, we\nwork with Doubao"
+        },
+        "uses": []
+      }
+    ],
+    "techniques": [
+      {
+        "name": {
+          "zh": "开场大字与头像快速放大",
+          "en": "Quick enlargement of the opening type and portrait"
+        },
+        "at": 0.833
+      },
+      {
+        "name": {
+          "zh": "横向加速甩出后硬切",
+          "en": "Accelerating sideways whip into a hard cut"
+        },
+        "at": 2.125,
+        "uses": "motion-whip-pan"
+      },
+      {
+        "name": {
+          "zh": "拿大字标出任务和完成状态",
+          "en": "Large overlaid type names the task and its outcome"
+        },
+        "at": 2.583
+      },
+      {
+        "name": {
+          "zh": "用具体汇报标题给成果落地",
+          "en": "A specific presentation heading makes the deliverable concrete"
+        },
+        "at": 5
+      },
+      {
+        "name": {
+          "zh": "边横移边推近双人场景",
+          "en": "Sideways tracking and a push-in on a two-person scene"
+        },
+        "at": 6.958
+      },
+      {
+        "name": {
+          "zh": "画面从右往左扫到下一场景",
+          "en": "A right-to-left sweep into the next scene"
+        },
+        "at": 9.792
+      },
+      {
+        "name": {
+          "zh": "从暗场硬切回浅色品牌底",
+          "en": "A hard cut from the dark scene back to the light brand background"
+        },
+        "at": 11.667
+      },
+      {
+        "name": {
+          "zh": "头像收小，口号落定",
+          "en": "The portrait scales down and the brand line settles"
+        },
+        "at": 13.5
+      }
+    ],
+    "rhythm": null,
+    "lessons": {
+      "zh": [
+        "第一帧就交代品牌与主题；2.375 秒切到第一个用途，不把亮相做成独立长片头。",
+        "中间四个成果共 9.292 秒，每个约 1.8–2.9 秒。每场只安排一个观众能复述的任务或产出。",
+        "把「是什么」和「做完了」分开写：订单段可辨的「今日订单／排好了」是 4 字加 3 字。需要更具体时，用真实产出标题替代泛泛的功能名。",
+        "甩出可以只占约四分之一秒：2.125 秒开始明显加速，2.375 秒已经到新场景；不要把每次切场都做成同一个效果。",
+        "3.351 秒收尾里同时有头像动画和品牌停留；约 14.2 秒后近似静止，实际留给稳定口号的时间约 0.8 秒。"
+      ],
+      "en": [
+        "Put the brand and theme in the first frame and cut to the first use case at 2.375 s instead of giving the intro its own long sequence.",
+        "The four deliverables take 9.292 s in total, or roughly 1.8–2.9 s each. Give each scene one task or result the viewer can repeat.",
+        "Separate what the task is from whether it is done: the order beat uses four Chinese characters for “today’s orders” and three for “scheduled.” Substitute a real output title when more specificity is needed.",
+        "A whip can take just a quarter of a second: noticeable acceleration starts at 2.125 s and the new scene arrives at 2.375 s. Do not reuse the same effect for every cut.",
+        "The 3.351-second close contains both portrait motion and a brand hold. It is nearly still only after about 14.2 s, leaving roughly 0.8 s with the line settled."
+      ]
+    },
+    "fit": {
+      "zh": [
+        "约 15 秒的品牌短片；有数个容易用一句话说清的产品用途。",
+        "办公或创作工具的场景广告：观众只需先记住它能交付什么。"
+      ],
+      "en": [
+        "A roughly 15-second brand spot for a product with several one-line use cases.",
+        "A scenario-led ad for a workplace or creative tool where viewers first need to remember the deliverables."
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "需要看清按钮、点击顺序、处理前后或可核验数据的教程和功能验证。",
+        "必须让观众完整阅读网址、条款或具体行动指令的投放。"
+      ],
+      "en": [
+        "Tutorials or feature proofs that need legible controls, click sequences, before-and-after views, or verifiable data.",
+        "Placements that require viewers to read a full URL, terms, or a specific call to action."
+      ]
+    },
+    "tags": [
+      "ai",
+      "workplace",
+      "brand-spot",
+      "use-case-montage"
+    ],
+    "accuracy": "frame-sampled",
+    "license": "CC-BY-4.0",
+    "markdown": "# 《AI 新时代，我们用豆包工作》拆解\n\n**一句话总结：** 开头和结尾各说一次品牌，中间在约 9.3 秒内给出四种工作产出；观众先记住能做什么，不必跟着学怎么操作。\n\n**出处：** [B 站原片｜豆包](https://www.bilibili.com/video/BV1ymyDzEEyZ)，发布于 2026-11-23 17:26:49（北京时间），16:9。2026-12-02 查询，播放页显示 **45.9 万**，同页内嵌 `stat.view` 为 **458,866**。详情元数据标 16 秒，播放页内嵌播放器 `timelength` 为 15,018 毫秒，本拆解按 **15.018 秒**记。授权 `CC-BY-4.0` 仅适用于拆解文字，原片权属不变。\n\n**取样：** `frame-sampled`。对原片 24 fps 视频每 0.5 秒取样，另用 FFmpeg `scene > 0.10` 找候选切点，再结合逐帧帧差、特征点位移及本地 OCR 复核。下文链接均指向原片，跳播用整数秒，表内秒数为分析标记。文案只收录可辨片段，英文为译文，换行不保证和排版完全相同。配乐 BPM 和切点是否踩拍未确认，`rhythm: null`。\n\n## 结构总表\n\n| 段 | 起止秒 | 目的 | 画面 | 手法 |\n| --- | --- | --- | --- | --- |\n| 01 品牌开场 | 0.000–2.375 | 亮品牌、定主题 | 浅色底、居中大字与头像 | 快速放大、横向甩出 |\n| 02 文档 | 2.375–5.000 | 给第一个明确结果 | 暖调人物画面上叠出「文档」「写好了」 | 横移、大字写任务和状态 |\n| 03 汇报 | 5.000–6.958 | 用具体产出换场 | 冷暗场景，人物与汇报题名 | 缓推、用成品标题交代用途 |\n| 04 订单 | 6.958–9.875 | 扩展到订单安排 | 较亮的双人画面叠出「今日订单」「排好了」 | 横移加推近、横扫过场 |\n| 05 营销视频 | 9.875–11.667 | 补上另一种产出 | 人物移向画面左侧，右边是「营销视频」大字 | 侧边大字、略拉远 |\n| 06 品牌收尾 | 11.667–15.018 | 重申口号、留下品牌 | 浅底与头像回归，品牌文案落定 | 明暗硬切、头像放大再收小 |\n\n## 逐段说明\n\n### 01 品牌开场（2.375 秒） · [原片 0 秒](https://www.bilibili.com/video/BV1ymyDzEEyZ?t=0)\n\n浅底上先同时给大字和居中头像。开场约半秒几乎不动，约 0.833 秒开始明显放大，头像更突出；约 2.125 秒开始向左甩出，2.375 秒切到暖调工作场景。先给观众读字时间，再让运动承担换场。\n\n原文：`AI 新时代，我们用`／`豆包工作`。英译：*In the new AI era, we / work with Doubao*。\n\n### 02 文档（2.625 秒） · [原片 3 秒](https://www.bilibili.com/video/BV1ymyDzEEyZ?t=3)\n\n相比浅底开场，这段偏暖，人物和场景细节随横移掠过，大字把注意力拉回文档的完成状态。末尾约 4.875 秒短暂变糊，5.000 秒硬切到冷暗的汇报场景。\n\n可辨原文：`文档`／`写好了`。英译：*Document / Written*。\n\n### 03 汇报（1.958 秒） · [原片 5 秒](https://www.bilibili.com/video/BV1ymyDzEEyZ?t=5)\n\n用汇报页题名交代产出，而不是展示菜单或点击顺序。画面缓慢推近并略向右移，标题从偏左往中间靠；6.958 秒硬切到更亮的双人画面。\n\n可辨原文：`生物制药试产进展汇报`／`工艺优化与规模化验证`。英译：*Biopharmaceutical Pilot Production Progress Report / Process Optimization and Scale-Up Validation*。\n\n### 04 订单（2.917 秒） · [原片 7 秒](https://www.bilibili.com/video/BV1ymyDzEEyZ?t=7)\n\n亮一些的画面里有两个人物，镜头右移并略微推近，文字与人物在画面中的位置不断变化。约 9.792–9.917 秒变化从画面右侧扫向左侧；9.875 秒起能辨到下一场的标题片段，此处作为分界，不算硬切。\n\n可辨原文：`今日订单`／`排好了`。英译：*Today’s orders / Scheduled*。\n\n### 05 营销视频（1.792 秒） · [原片 10 秒](https://www.bilibili.com/video/BV1ymyDzEEyZ?t=10)\n\n画面转暗，人物移向左侧，右侧大字点出「营销视频」。视野稍拉远，大字随构图移动，末段靠近右缘；11.667 秒硬切回浅色底，颜色反差直接标出结尾。\n\n可辨原文：`营销视频`／`定了`（后一行只录末尾两字）。英译：*Marketing video / Decided*（片段）。\n\n### 06 品牌收尾（3.351 秒） · [原片 12 秒](https://www.bilibili.com/video/BV1ymyDzEEyZ?t=12)\n\n浅底与居中头像呼应开场。头像先放大，约 13.3 秒反向收小到上方，下面显示品牌文案；约 14.2 秒后已近似静止，停在品牌卡上结束。不要把 3.351 秒全算作可读的静止尾卡。\n\n原文：`AI 新时代，我们用`／`豆包工作`。英译：*In the new AI era, we / work with Doubao*。\n\n## 值得学的手法\n\n1. **品牌和用途之间只隔 2.375 秒。** 第一帧先让人认出是谁、讲什么，短暂停住再放大；不要另外加一段空的片头。[看 0 秒](https://www.bilibili.com/video/BV1ymyDzEEyZ?t=0)\n2. **9.292 秒展示四个产出，每段约 1.8–2.9 秒。** 每场只放一个能复述的结果。订单用「今日订单／排好了」两个短语，4 字加 3 字；汇报用具体成品标题，不用泛泛的功能名。[看 5 秒](https://www.bilibili.com/video/BV1ymyDzEEyZ?t=5) · [看 7 秒](https://www.bilibili.com/video/BV1ymyDzEEyZ?t=7)\n3. **甩镜只用约 0.25 秒。** 2.125 秒起画面明显向左加速，2.375 秒已经切到工作场景。可借 [motion-whip-pan](../../motions/motion-whip-pan/SPEC.md) 做横移加速和动感；库条目是连续横移，原片这里接了硬切，不能照搬转场参数。[看 2 秒](https://www.bilibili.com/video/BV1ymyDzEEyZ?t=2)\n4. **用明暗反差提示收尾，再给品牌字留读停。** 11.667 秒从暗场跳回浅色卡；3.351 秒收尾里约 0.8 秒近似静止。如果还要加网址或按钮，要另留阅读时间。[看 11 秒](https://www.bilibili.com/video/BV1ymyDzEEyZ?t=11)\n\n**适合：** 有多个易懂用途、想在约 15 秒内让观众记住产品与产出的办公或创作工具短片。\n\n**不适合：** 需要逐个看清控件、验证前后差异、核读数据，或必须留足时间读完网址及行动说明的片子。结尾是品牌句落定，不按有按钮、网址和长停留的 CTA 手法套用。\n\n## 照这个结构写你自己的片\n\n> 为「[品牌]」的「[产品]」写一条约 15 秒、16:9 的六段式品牌片。0–2.4 秒用自有品牌和一句产品价值开场，给文字一个读停再做短横移；2.4–11.7 秒用不同工作场景依次给出四个真实产出，每段只留一个任务名和一个结果，能展示成品就展示成品。由画面动势和明暗决定哪里硬切、哪里横扫，不给每一刀套同一个转场。11.7–15 秒回到自有品牌版式，复述价值句并明确写出可读停留时长。输出每段的起止秒、目的、画面、镜头、转场与屏幕字；时间轴首尾相接。只借结构与时长比例，别复用原品牌、头像、画面、台词或配乐，不虚构产品能做到的事。\n\n## 拿不准\n\n- `9.875` 秒是根据下一段标题开始可辨所选的分界；横扫横跨相邻数帧，不能确认具体的遮挡层或合成方式。[对照原片 9 秒](https://www.bilibili.com/video/BV1ymyDzEEyZ?t=9)\n- 画面运动中的小字未完整转录，尤其是营销段第二行「定了」前的字；不把 OCR 猜测补进原文。镜头描述仅指画面里的相对运动，不推断实拍机位或合成参数。[对照原片 10 秒](https://www.bilibili.com/video/BV1ymyDzEEyZ?t=10)\n- 未确认配乐曲目、BPM 或是否按拍切镜。[对照原片](https://www.bilibili.com/video/BV1ymyDzEEyZ)\n"
+  },
+  {
+    "id": "breakdown-figma-sites-2025",
+    "layer": "breakdown",
+    "status": "published",
+    "title": {
+      "zh": "Figma Sites 发布片拆解（Config 2025）",
+      "en": "Figma Sites launch film breakdown (Config 2025)"
+    },
+    "summary": {
+      "zh": "先给观众看做出来的网站，再拉回编辑器演示怎样搭建、加动效和协作，最后只留下一个动作：发布。",
+      "en": "Open on finished websites, pull back into the editor to show how they are built, animated, and shared, then close on a single action: publish."
+    },
+    "source": {
+      "brand": "Figma",
+      "title": "Config 2025 Figma Sites",
+      "url": "https://vimeo.com/1081993925/b47e7fb135",
+      "platform": "vimeo",
+      "published": "2025-05-06",
+      "duration": 75.36,
+      "aspect": "16:9",
+      "views": "未查到公开播放量 / No public view count found (2026-12-02)"
+    },
+    "structure": "result-first",
+    "purposes": [
+      "launch",
+      "feature"
+    ],
+    "platforms": [
+      "website",
+      "youtube",
+      "bilibili"
+    ],
+    "beats": [
+      {
+        "id": "show-finished-sites",
+        "start": 0,
+        "duration": 5.2,
+        "purpose": {
+          "zh": "先给成品，随后交代成品也在编辑器里。",
+          "en": "Show the finished work first, then place it inside the editor."
+        },
+        "visual": {
+          "zh": "黑色的 Collectiv Gallery 网站先占据画面；取景拉远后，旁边露出编辑器图层和属性栏。后半切到另一张有图文的网页。",
+          "en": "The black Collectiv Gallery site dominates at first. The pullback exposes the editor's layers and properties alongside it. A second editorial-style webpage follows."
+        },
+        "camera": "约 1.6–2.2 秒明显拉远；后半网页内容向上移动。",
+        "transition": "5.20 秒切到纯黑底上的大字。",
+        "copy": {
+          "zh": "Collectiv 画廊；展览与活动；主页；图层",
+          "en": "Collectiv Gallery; Events; Home; Layers"
+        },
+        "uses": [
+          "motion-camera-pull-back-reveal"
+        ]
+      },
+      {
+        "id": "headline-bridge",
+        "start": 5.2,
+        "duration": 1.36,
+        "purpose": {
+          "zh": "用一句带有 sites 双关的短句，把成品亮相接到功能演示。",
+          "en": "Bridge the finished-site hook and the demo with a short pun on sites and sights."
+        },
+        "visual": {
+          "zh": "黑底白字，左对齐的大标题分两行；第一行先出现，第二行随后补全。",
+          "en": "Large, left-aligned white type on black. The first line appears before the second completes the thought."
+        },
+        "camera": "取景固定；两行文字分别上移、减速落定。",
+        "transition": "标题向左退场，6.56 秒硬切到下一张网页。",
+        "copy": {
+          "zh": "把目光投向新事物。",
+          "en": "Set your sites on\nsomething new"
+        },
+        "uses": [
+          "motion-headline-settle"
+        ]
+      },
+      {
+        "id": "responsive-widths",
+        "start": 6.56,
+        "duration": 8.8,
+        "purpose": {
+          "zh": "用同一个页面的重排展示响应式，而不是介绍多个新页面。",
+          "en": "Explain responsiveness by reflowing the same page rather than introducing new pages."
+        },
+        "visual": {
+          "zh": "以 “Browse everything.” 为识别锚点；断点菜单出现，随后桌面、平板和手机三种宽度并列。后面单独摆出窄视口，标题随宽度变化重新换行。",
+          "en": "The 'Browse everything.' heading anchors the sequence. A breakpoint menu appears, then desktop, tablet, and mobile layouts sit side by side. An isolated narrow viewport then shows the heading wrapping as its width changes."
+        },
+        "camera": "先横移扫过页面；菜单弹出时压暗其余画面；再分次向左移并缩小构图，为右侧版本腾出位置。",
+        "transition": "15.36 秒从黑底窄视口硬切至绿底三列站点。",
+        "copy": {
+          "zh": "浏览全部。；桌面端 1280；平板端 800；手机端 375",
+          "en": "Browse everything.; Desktop 1280; Tablet 800; Mobile 375"
+        },
+        "uses": [
+          "shot-ui-focus-pull"
+        ]
+      },
+      {
+        "id": "assemble-with-blocks",
+        "start": 15.36,
+        "duration": 7.36,
+        "purpose": {
+          "zh": "说明可以用现成区块起步，再在多个宽度上看到内容改写后的结果。",
+          "en": "Show how a prebuilt block can be a starting point, then show the customized content across widths."
+        },
+        "visual": {
+          "zh": "Sabi 的三列站点版式旁切出 Blocks 面板和分类。回到三列后，默认标题被替换为同一句站点文案，三个宽度各自换行。",
+          "en": "The Sabi site appears at three widths before the Blocks panel and its categories come forward. Back in the three-up view, the placeholder headline becomes the same custom line, wrapped differently at each width."
+        },
+        "camera": "切近左侧区块面板，再回到三列全貌；尾部沿水平方向加速左移。",
+        "transition": "三列从画面左侧扫出，22.72 秒切进黑底的新案例。",
+        "copy": {
+          "zh": "Sabi；区块；资源库；页面；导航；首屏区块；功能区块；嵌入项；一句抓住注意力的醒目标题。；发现不完美的和谐",
+          "en": "Sabi; Blocks; Libraries; Pages; Navigation; Heroes; Features; Embeds; A bold headline that grabs attention.; Discover imperfect harmony"
+        }
+      },
+      {
+        "id": "presets-and-preview",
+        "start": 22.72,
+        "duration": 12.4,
+        "purpose": {
+          "zh": "把效果和可调参数拍在一起，再给观众看网页里实际的滚动表现。",
+          "en": "Pair each effect with its controls, then show how the page behaves when scrolled."
+        },
+        "visual": {
+          "zh": "样例画面和深色参数卡配对，Marquee、Reveal、Scroll parallax 依次横向展开。随后进入带浏览器预览工具条的网页，酒红色图文页面向上滚动。",
+          "en": "Example visuals pair with dark settings cards in a lateral sequence: Marquee, Reveal, and Scroll parallax. A browser-like preview follows, with a burgundy page scrolling upward."
+        },
+        "camera": "横移串起参数卡；约 29.52 秒转入预览，预览顶栏留在上方、内容纵向滚动。",
+        "transition": "35.12 秒硬切，由深色预览换到白底 Frame & Form 网站。",
+        "copy": {
+          "zh": "跑马灯；方向；速度；无限循环；显现；不透明度；缩放；滚动视差；我们的工作室欢迎意料之外的事。",
+          "en": "Marquee; Direction; Speed; Infinite; Reveal; Opacity; Scale; Scroll parallax; Our studio is open for the unexpected."
+        }
+      },
+      {
+        "id": "prompt-code-clock",
+        "start": 35.12,
+        "duration": 14.64,
+        "purpose": {
+          "zh": "用一个独立的小任务说明从文字指令到自定义交互，再回到同一站点验证结果。",
+          "en": "Use one small task to show the path from a text prompt to a custom interaction, then return to the same site to show its result."
+        },
+        "visual": {
+          "zh": "先露出白底的 Frame & Form 网页；37.76 秒切到深色输入界面，依次出现时钟提示词、回应、组件预览及代码；48.08 秒回到 Frame & Form 网页，可见时钟图形。",
+          "en": "The white Frame & Form page comes first. At 37.76 seconds, a dark input interface takes over: clock prompt, response, component preview, and source code. The Frame & Form page returns at 48.08 seconds with a clock graphic."
+        },
+        "camera": "从网页切到居中的输入区，随后构图下移到生成结果，切近代码；返回时横移带回网站。",
+        "transition": "49.76 秒切到偏紫色的舞蹈站点示例。",
+        "copy": {
+          "zh": "Frame & Form；你想做什么？；描述你的想法；创建一个带 1 像素边框、显示当地时间的指针时钟。；我会更新组件，让它显示一个指针时钟。我会添加可自定义的尺寸、边框颜色和指针颜色属性。；时钟",
+          "en": "Frame & Form; What do you want to make?; Describe your idea; Create an analog clock with a 1px border that tells the local time.; I'm going to update the component to display an analog clock. I'll add customizable properties for size, borderColor, and handColor.; Clock"
+        }
+      },
+      {
+        "id": "design-to-code",
+        "start": 49.76,
+        "duration": 4.88,
+        "purpose": {
+          "zh": "从第二个案例出发，补出从现成设计生成代码的入口。",
+          "en": "Use a second example to show the entry point for generating code from a design."
+        },
+        "visual": {
+          "zh": "舞蹈站点里先出现横向滚动的公告和网页素材；随后深色操作控件浮在紫底上，出现 “Create code from design”。",
+          "en": "A dance site shows a lateral announcement strip and page assets. Dark floating controls then appear on purple with the label 'Create code from design.'"
+        },
+        "camera": "网页内容纵向掠过并收出画面，取景回到中央的浮层控件。",
+        "transition": "沿用紫底，操作控件退场，画面交给带名字的协作光标。",
+        "copy": {
+          "zh": "大师课预告：客座编舞工作坊，本周六；从设计生成代码",
+          "en": "Masterclass Alert: Guest Choreographer Workshop This Saturday; Create code from design"
+        }
+      },
+      {
+        "id": "collaboration-cursors",
+        "start": 54.64,
+        "duration": 6.32,
+        "purpose": {
+          "zh": "不用讲协作菜单，直接让观众看见另一个人和反馈。",
+          "en": "Show another person and their feedback instead of explaining collaboration menus."
+        },
+        "visual": {
+          "zh": "紫色空场上有带姓名的协作光标；Robin 附近出现 “Looks good!”。",
+          "en": "Named collaboration cursors move against an otherwise sparse purple field. 'Looks good!' appears next to Robin."
+        },
+        "camera": "取景以稳定为主，由光标和短反馈在画面里移动。",
+        "transition": "同一紫底上，60.96 秒网站界面从下方入画。",
+        "copy": {
+          "zh": "Eric；Robin；看起来不错！",
+          "en": "Eric; Robin; Looks good!"
+        }
+      },
+      {
+        "id": "finished-sites-proof",
+        "start": 60.96,
+        "duration": 7.84,
+        "purpose": {
+          "zh": "再看成品的视觉表现，把前面的工具演示落回网站结果。",
+          "en": "Return to finished work so the preceding tool demos land on visible website outcomes."
+        },
+        "visual": {
+          "zh": "舞蹈站点从编辑画布变成近乎铺满画面的成品，随后异色网页层叠覆盖；其中一层出现 “Brand Guidelines”。",
+          "en": "The dance site grows from an editor canvas into a near full-frame result. Different-colored web views then stack over it, one showing 'Brand Guidelines.'"
+        },
+        "camera": "先上移让网站入画，约 62.72 秒推近至舞蹈站点铺满；后段由网页层自身移动。",
+        "transition": "层叠网页在末尾缩退、变暗，68.80 秒切到黑底行动字卡。",
+        "copy": {
+          "zh": "主页；动起来；今天；品牌指南",
+          "en": "Home; Move; Today; Brand Guidelines"
+        },
+        "uses": [
+          "motion-transition-zoom-through"
+        ]
+      },
+      {
+        "id": "publish-and-mark",
+        "start": 68.8,
+        "duration": 6.56,
+        "purpose": {
+          "zh": "用一个发布动作收口，再让品牌符号单独结束。",
+          "en": "Close on one action, publish, then let the brand mark finish on its own."
+        },
+        "visual": {
+          "zh": "黑底白字依次出现 “Push publish” 和 “with Figma Sites”。约 71.76 秒字卡退场，接居中的彩色 Figma 图标；最后约 1.4 秒只保留图标。",
+          "en": "White text on black introduces 'Push publish' and then 'with Figma Sites.' The card starts to exit around 71.76 seconds, giving way to a centered multicolor Figma mark that stays on its own for roughly the last 1.4 seconds."
+        },
+        "camera": "固定取景；两行字分次上移，随后由居中的图标动画接棒。",
+        "transition": "行动字卡后换成图标，图标落定并保持到片尾。",
+        "copy": {
+          "zh": "用 Figma Sites，按下发布。",
+          "en": "Push publish\nwith Figma Sites"
+        },
+        "uses": [
+          "motion-headline-settle"
+        ]
+      }
+    ],
+    "techniques": [
+      {
+        "name": {
+          "zh": "从网页拉远，露出编辑器",
+          "en": "Pull back from the site to reveal the editor"
+        },
+        "at": 1.6,
+        "uses": "motion-camera-pull-back-reveal"
+      },
+      {
+        "name": {
+          "zh": "两行标题分次上移落定",
+          "en": "Two headline lines rise and settle in sequence"
+        },
+        "at": 5.2,
+        "uses": "motion-headline-settle"
+      },
+      {
+        "name": {
+          "zh": "压暗周边，突出断点菜单",
+          "en": "Dim the surroundings to isolate a breakpoint menu"
+        },
+        "at": 7.44,
+        "uses": "shot-ui-focus-pull"
+      },
+      {
+        "name": {
+          "zh": "同题并排，用换行说明响应式",
+          "en": "Line up the same headline to show responsive wrapping"
+        },
+        "at": 10.64
+      },
+      {
+        "name": {
+          "zh": "打开区块面板，再回到改写后的页面",
+          "en": "Show the Blocks panel, then return to the customized site"
+        },
+        "at": 17.04
+      },
+      {
+        "name": {
+          "zh": "把效果样片和参数卡配对横排",
+          "en": "Pair each effect preview with its settings card"
+        },
+        "at": 25
+      },
+      {
+        "name": {
+          "zh": "固定预览栏，让网页内容滚动",
+          "en": "Anchor the preview toolbar while the page scrolls"
+        },
+        "at": 30
+      },
+      {
+        "name": {
+          "zh": "单条提示词到代码，再回同一个网站",
+          "en": "One prompt to code, then back to the same site"
+        },
+        "at": 37.76
+      },
+      {
+        "name": {
+          "zh": "网站退场，把生成代码的入口单拎出来",
+          "en": "Clear the page to isolate the code-generation entry point"
+        },
+        "at": 52.12
+      },
+      {
+        "name": {
+          "zh": "用具名光标和短反馈说明协作",
+          "en": "Use named cursors and a short reply to show collaboration"
+        },
+        "at": 54.64
+      },
+      {
+        "name": {
+          "zh": "把画布中的网站推到满屏",
+          "en": "Push the site from the canvas to fill the frame"
+        },
+        "at": 62.72,
+        "uses": "motion-transition-zoom-through"
+      },
+      {
+        "name": {
+          "zh": "行动字卡分行落定，再用标志收尾",
+          "en": "Settle the action line by line, then finish on the mark"
+        },
+        "at": 68.8,
+        "uses": "motion-headline-settle"
+      }
+    ],
+    "rhythm": null,
+    "lessons": {
+      "zh": [
+        "给成品约 1.6 秒独占注意力，再拉远露编辑器；观众先知道要做成什么。",
+        "把桥接字卡压到 6 个英文词、约 1.36 秒；让两行依次落定，不插一屏功能清单。",
+        "一次展示 3 种宽度（1280、800、375），保持同一句标题，让换行承担响应式说明。",
+        "用 1 条提示词、1 个时钟，约 10 秒走完输入、生成和回到网页；复杂能力也只证明一个结果。",
+        "片尾约 6.6 秒只处理一次发布动作和标志，其中约 1.4 秒留给稳定的品牌符号。"
+      ],
+      "en": [
+        "Give the finished site about 1.6 seconds of undivided attention before pulling back to reveal the editor, so the viewer understands the goal first.",
+        "Keep the bridge to six English words and about 1.36 seconds; settle the two lines in sequence instead of inserting a feature list.",
+        "Show three widths at once (1280, 800, 375) and keep the headline constant so the reflow does the explaining.",
+        "Use one prompt and one clock; take roughly ten seconds to go from input to generation to the website, proving a single outcome.",
+        "Keep the final 6.6 seconds to one publish action and a mark, with about 1.4 seconds on the settled mark."
+      ]
+    },
+    "fit": {
+      "zh": [
+        "有可展示成品的设计器、编辑器或搭建工具发布片",
+        "能用同一份素材串起操作和结果的功能介绍"
+      ],
+      "en": [
+        "Launch films for visual editors, design tools, or builders with demonstrable finished work",
+        "Feature films that can follow the same artifact from action to outcome"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "必须逐步讲清按钮和参数的教程",
+        "主要用于竖屏观看、无法重新排版三列界面的内容"
+      ],
+      "en": [
+        "Tutorials that need to explain each control and parameter step by step",
+        "Portrait-first videos where the three-up UI cannot be recomposed"
+      ]
+    },
+    "tags": [
+      "launch-film",
+      "website-builder",
+      "result-first",
+      "responsive-layout",
+      "ui-demo",
+      "code-generation"
+    ],
+    "accuracy": "frame-sampled",
+    "license": "CC-BY-4.0",
+    "markdown": "# Figma Sites 发布片拆解（Config 2025）\n\n先给观众看做出来的网站，再拉回编辑器演示怎样搭建、加动效和协作，最后只留下一个动作：发布。\n\n- 原片：[Config 2025 Figma Sites · Figma / Vimeo](https://vimeo.com/1081993925/b47e7fb135)。播放器的 `uploadDate` 为 **2025-05-06**（UTC−04:00），这里按 Vimeo 上传日记，不等同于 Config 发布会日期。\n- 时长与画幅：Vimeo 标 **75 秒**（`PT75S`），下表用原片视频轨实测 **75.36 秒**；**1920 × 1080，16:9**。播放量：**未查到公开数据**，查询于 **2026-12-02**，不记作 0。\n- 精度：`frame-sampled`。以原片约每 0.5 秒采样（25 fps 下交替间隔 0.48 / 0.52 秒），用 FFmpeg 镜头变化检测找候选点，再对照相邻帧和 OCR 核实。分段按叙事目的，不是官方章节；下文只转录足以解释各段的可辨文字。时间链接跳到相邻整秒，具体边界以下表为准。\n- 授权：`CC-BY-4.0` 仅适用于本拆解文字，原片仅链接。\n\n## 结构总表\n\n| 段 | 起止秒 | 目的 | 画面 | 手法 |\n| --- | --- | --- | --- | --- |\n| 01 成品开场 | 00.00–05.20 | 先让人看见能做出什么 | Collectiv Gallery 网站、编辑器、另一张图文网页 | 从页面拉远，露出工作区 |\n| 02 过桥字卡 | 05.20–06.56 | 从亮相接到演示 | 黑底两行大字 | 分行上移、落定 |\n| 03 响应式 | 06.56–15.36 | 用一个页面解释不同屏宽 | 断点菜单、三宽并列、窄屏标题换行 | 压暗聚焦、同文案对照 |\n| 04 区块搭建 | 15.36–22.72 | 让观众看懂如何从现成区块起步 | Sabi 三列、Blocks 面板、改写后的标题 | 先看选项，再回全貌看结果 |\n| 05 动效与预览 | 22.72–35.12 | 把可配置的动效和网页表现接起来 | 三组效果与参数卡、滚动网页预览 | 横向串卡，转纵向滚动 |\n| 06 文字到交互 | 35.12–49.76 | 用一个时钟示范自定义交互 | Frame & Form、提示词、组件与代码、回到站点 | 前后用同一网站对照 |\n| 07 设计到代码 | 49.76–54.64 | 补出从现成设计生成代码的入口 | 舞蹈站点、浮层里的命令文字 | 网页退场，把入口单拎出来 |\n| 08 协作 | 54.64–60.96 | 让人直接看到同伴和反馈 | 紫底、姓名光标、短评 | 减少背景信息，只让光标动 |\n| 09 成品验证 | 60.96–68.80 | 把功能演示落回最终网站 | 舞蹈站点由编辑视图变为满屏，随后叠入异色网页 | 推满一张网页，再叠出几个结果 |\n| 10 发布与品牌 | 68.80–75.36 | 留下一个行动和一个品牌符号 | 发布字卡、彩色 Figma 图标 | 分行上移，图标落定 |\n\n## 逐段说明\n\n### 01 · 成品开场（5.20 秒）\n[原片 00:00](https://vimeo.com/1081993925/b47e7fb135#t=0s)。黑色的 Collectiv Gallery 页面先占住画面，约 1.60 秒开始明显拉远，随后露出侧边图层和属性栏。后半换成另一张图文网页，内容向上移动；5.20 秒切黑底字卡。**屏幕文字：** `Collectiv Gallery`（Collectiv 画廊）、`Events`（展览与活动）、`Home`（主页）、`Layers`（图层）。\n\n### 02 · 过桥字卡（1.36 秒）\n[原片 00:05](https://vimeo.com/1081993925/b47e7fb135#t=5s)。取景不变，两行白字先后向上进入并减速。第一行先让人读到 `sites` 的双关，第二行补全意思。字向左退，6.56 秒硬切到网页。**屏幕文字：** `Set your sites on` / `something new`（把目光投向新事物；`sites` 借用了 `set your sights on` 的读音）。\n\n### 03 · 响应式（8.80 秒）\n[原片 00:06](https://vimeo.com/1081993925/b47e7fb135#t=6s)。画面横移进入网页，约 7.44 秒开始压暗周边、突出断点菜单。视图随后向左移并缩小，为右侧的两个版本腾位置。三版对照之后再单独摆出窄视口，让观众看到同一句随宽度重新换行。15.36 秒直接切到绿底三列。**屏幕文字：** `Browse everything.`（浏览全部。）、`Desktop 1280`（桌面端 1280）、`Tablet 800`（平板端 800）、`Mobile 375`（手机端 375）。\n\n### 04 · 区块搭建（7.36 秒）\n[原片 00:15](https://vimeo.com/1081993925/b47e7fb135#t=15s)。先交代 Sabi 站点的三种宽度，约 17.04 秒把取景换到左侧区块面板。回到三列后，默认标题变成站点自己的标题。最后三列加速左移，22.72 秒切到黑底新案例。**屏幕文字：** `Sabi`（站点名）、`Blocks`（区块）、`Libraries`（资源库）、`Pages`（页面）、`Navigation`（导航）、`Heroes`（首屏区块）、`Features`（功能区块）、`Embeds`（嵌入项）、`A bold headline that grabs attention.`（一句抓住注意力的醒目标题。）、`Discover imperfect harmony`（发现不完美的和谐）。\n\n### 05 · 动效与预览（12.40 秒）\n[原片 00:22](https://vimeo.com/1081993925/b47e7fb135#t=22s)。样例和深色参数卡配对，约 25 秒能读到第一组，再横移带出另外两组。29.52 秒附近换到网页预览，顶部工具条留在上方，页面内容向上滚。35.12 秒从深色预览硬切到白底 Frame & Form。**屏幕文字：** `Marquee`（跑马灯）、`Direction`（方向）、`Speed`（速度）、`Infinite`（无限循环）、`Reveal`（显现）、`Opacity`（不透明度）、`Scale`（缩放）、`Scroll parallax`（滚动视差）、`Our studio is open for the unexpected.`（我们的工作室欢迎意料之外的事。）。\n\n### 06 · 文字到交互（14.64 秒）\n[原片 00:35](https://vimeo.com/1081993925/b47e7fb135#t=35s)。Frame & Form 先作为成品出现；37.76 秒切到深色输入框，镜头跟着提示词、回应和组件预览，随后近看代码。48.08 秒回到同一白底网站，时钟图形回到页面语境。49.76 秒切到舞蹈站点。**屏幕文字：** `What do you want to make?`（你想做什么？）、`Describe your idea`（描述你的想法）、`Create an analog clock with a 1px border that tells the local time.`（创建一个带 1 像素边框、显示当地时间的指针时钟。）、`I'm going to update the component to display an analog clock. I'll add customizable properties for size, borderColor, and handColor.`（我会更新组件，让它显示一个指针时钟。我会添加可自定义的尺寸、边框颜色和指针颜色属性。）、`Clock`（时钟）。\n\n### 07 · 设计到代码（4.88 秒）\n[原片 00:49](https://vimeo.com/1081993925/b47e7fb135#t=49s)。舞蹈站点的公告横向滚过，页面内容纵向掠过后退场；取景回到紫底中间的深色控件，留下生成代码的入口。之后紫底不变，控件让位给协作光标。**屏幕文字：** `Masterclass Alert: Guest Choreographer Workshop This Saturday`（大师课预告：客座编舞工作坊，本周六）、`Create code from design`（从设计生成代码）。\n\n### 08 · 协作（6.32 秒）\n[原片 00:54](https://vimeo.com/1081993925/b47e7fb135#t=54s)。取景基本固定，紫色空场主要留给带名字的光标。Robin 附近出现简短反馈；60.96 秒，同一紫底上从下方带入网站。**屏幕文字：** `Eric`、`Robin`（姓名保留原文）、`Looks good!`（看起来不错！）。\n\n### 09 · 成品验证（7.84 秒）\n[原片 01:00](https://vimeo.com/1081993925/b47e7fb135#t=1m00s)。舞蹈站点从编辑画布入画，约 62.72 秒推到几乎满画面，让同一个网站从“正在编辑”变成“成品”。接着是异色网页的层叠覆盖，末尾缩退、变暗，68.80 秒切黑底字卡。**屏幕文字：** `Home`（主页）、`Move`（动起来）、`Today`（今天）、`Brand Guidelines`（品牌指南）。\n\n### 10 · 发布与品牌（6.56 秒）\n[原片 01:08](https://vimeo.com/1081993925/b47e7fb135#t=1m08s)。两行白字在固定取景里分别向上落定，先交代动作，再补产品名。约 71.76 秒字卡退场，居中的彩色 Figma 图标接棒，最后约 1.4 秒留给稳定的图标。**屏幕文字：** `Push publish` / `with Figma Sites`（用 Figma Sites，按下发布。）；片尾图标不是文字，也没有单独的按钮或网址。\n\n## 值得学的手法\n\n| 原片位置 | 怎么学 | 库内复刻参考 |\n| --- | --- | --- |\n| [01.60 秒](https://vimeo.com/1081993925/b47e7fb135#t=1s) | 成品先独占约 **1.6 秒**，再用拉远露出工作区，让观众先看到目标。 | [`motion-camera-pull-back-reveal`](../../motions/motion-camera-pull-back-reveal/PROMPT.md)，把库里的数字细节换成网页。 |\n| [05.20 秒](https://vimeo.com/1081993925/b47e7fb135#t=5s) | **6 个英文词、约 1.36 秒**完成桥接；两行错开，不在同一张字卡上加功能清单。 | [`motion-headline-settle`](../../motions/motion-headline-settle/PROMPT.md)，原片按行上移，库里按词；借用落定节奏。 |\n| [07.44–15.36 秒](https://vimeo.com/1081993925/b47e7fb135#t=7s) | 先把注意力集中到断点菜单，再给 **1280、800、375 三种宽度**；保持同一句标题，让换行替你解释。 | [`shot-ui-focus-pull`](../../shots/shot-ui-focus-pull/PROMPT.md)，借用单点聚焦；原片主要压暗周边，不是库里的白纱推近。 |\n| [37.76–48.08 秒](https://vimeo.com/1081993925/b47e7fb135#t=37s) | **1 条指令、1 个时钟、约 10 秒**。输入、生成、回到网页各给一个清楚的画面，不让代码变成第二个主题。 | 无对应条目。 |\n| [62.72 秒](https://vimeo.com/1081993925/b47e7fb135#t=1m02s)；[68.80 秒](https://vimeo.com/1081993925/b47e7fb135#t=1m08s) | 推同一张网页到满屏，让成品自己说话；最后约 **6.6 秒**只处理 **1 个动作**和品牌标志，其中约 **1.4 秒**是稳定图标。 | [`motion-transition-zoom-through`](../../motions/motion-transition-zoom-through/PROMPT.md)复刻从画布到满屏；字卡可复用前面的分行落定。 |\n\n**适合：** 有真实成品可展示的设计器、编辑器或搭建工具；也适合能用同一份样例演示操作和结果的功能片。\n\n**不适合：** 需要教会观众逐步操作的教程；也不适合原样移植到竖屏，三列界面需改成逐一展示或上下对照。\n\n**配乐节奏：** `null`。未能可靠确认 BPM 和剪辑是否卡在主拍，不把检测到的节奏候选写成结论。\n\n## 照这个结构写你自己的片\n\n> 你是我的产品发布片编剧。根据我提供的【产品名】【受众】【真实界面】【可展示的成品】【唯一 CTA】，写一条约 60–75 秒的横屏片。先用约 2 秒展示成品，再拉远让观众看到它是在产品里做出来的；用一张短字卡过桥。第一组演示用同一份素材对比 2–3 种状态，第二组示范一个清楚的操作和结果。复杂功能只选一个小任务，按「输入或操作 → 可见变化 → 回到同一成品」讲清；若有真实协作，再用一条反馈证明它，没有就省略。最后回看成品，只给一个行动句，再让自己的标志静止片刻。输出连续时间表，逐段写起止时间、目的、画面、镜头、转场和屏幕文字；同时给每段要准备的素材。借用结构和节奏，不使用 Figma 的品牌、页面、字卡或画面；不要补造我没提供的产品能力。\n\n## 拿不准\n\n- 截至 2026-12-02，原片 Vimeo 播放页及播放器元数据未显示公开播放量；上传日不是对外首发日的独立证据。\n- 横移、字卡和光标的段落边界是按相邻帧划定的，不是官方章节；遮罩、运动曲线和其他制作细节无法仅凭成片确认。\n- 小号界面字、快速滚动的片段和代码不做逐字转录。原片展示了时钟示例，但这里不验证它显示的时区或实际运行逻辑。\n- 主拍 BPM、曲名和剪辑是否卡拍均未核实。\n"
+  },
+  {
+    "id": "breakdown-kimi-code-3d-web-2026",
+    "layer": "breakdown",
+    "status": "published",
+    "title": {
+      "zh": "如何用 Kimi Code 做个 3D 网页？",
+      "en": "How Do You Build a 3D Website with Kimi Code?"
+    },
+    "summary": {
+      "zh": "先用同一个陶艺网页的前后对比让观众看懂升级，再沿着一句想法、第一版、视觉参考和滚动演示，把结果拆成可跟做的步骤。",
+      "en": "An early before-and-after for the same ceramics site makes the upgrade legible; a one-line idea, a first build, a visual reference, and a scroll demo then show how to get there."
+    },
+    "source": {
+      "brand": "Kimi",
+      "title": "如何用 Kimi Code 做个 3D 网页？",
+      "url": "https://www.bilibili.com/video/BV1aEW96AEEk",
+      "platform": "bilibili",
+      "published": "2026-11-12",
+      "duration": 205.705,
+      "aspect": "16:9",
+      "views": "37,948（2026-12-02，B 站播放页接口快照）"
+    },
+    "structure": "tutorial",
+    "purposes": [
+      "tutorial",
+      "feature"
+    ],
+    "platforms": [
+      "bilibili",
+      "website"
+    ],
+    "beats": [
+      {
+        "id": "cold-open",
+        "start": 0,
+        "duration": 7.33,
+        "purpose": {
+          "zh": "交代工具与教程主题。",
+          "en": "Name the tool and set up the tutorial."
+        },
+        "visual": {
+          "zh": "暖色实拍出镜画面与标题叠排，约 3.27 秒切到带 Kimi Code 和 Quick Guide 字样的构图。",
+          "en": "A title is layered over warm live-action footage; at about 3.27 seconds the framing changes to a composition with Kimi Code and Quick Guide."
+        },
+        "camera": "固定机位为主，切换构图；无连续推镜。 / Mostly locked-off shots with a change of framing, not a continuous push-in.",
+        "transition": "切到浅色底的网页与讲解者并排画面。 / Cut to a light layout with the website beside the presenter.",
+        "copy": {
+          "zh": "Kimi Code 快速指南",
+          "en": "Kimi Code\nQuick Guide"
+        }
+      },
+      {
+        "id": "show-the-upgrade",
+        "start": 7.33,
+        "duration": 13.64,
+        "purpose": {
+          "zh": "先看前后差别，再交代两条升级路径。",
+          "en": "Show the difference before naming the two ways to make the upgrade."
+        },
+        "visual": {
+          "zh": "左侧陶艺网页随演示换内容，右侧保留讲解者；约 13 秒出现「从这样变成这样」，随后用浅底双行字卡概括路径。",
+          "en": "The ceramics site changes on the left while the presenter stays on the right. A before-and-after subtitle appears around 13 seconds, then a two-line card summarizes the method."
+        },
+        "camera": "讲解窗基本固定；动感来自网页滚动与版面换位。 / The presenter window stays mostly fixed; motion comes from page scrolling and layout changes.",
+        "transition": "约 20.97 秒开始快速换画，进入更多示例。 / A rapid change of imagery at about 20.97 seconds leads into more examples.",
+        "copy": {
+          "zh": "从这样变成这样\n用 AI 升级 Prompt\n增加 3D 元素",
+          "en": "From this to this\nUse AI to upgrade the prompt\nAdd 3D elements"
+        }
+      },
+      {
+        "id": "show-range",
+        "start": 20.97,
+        "duration": 19.33,
+        "purpose": {
+          "zh": "用不同样例说明 3D 能力不只适用于一个网页。",
+          "en": "Show that the 3D capability extends beyond the one website."
+        },
+        "visual": {
+          "zh": "短样例连续换画，后半可辨认赛车 HUD、立体建模和第一人称游戏演示。",
+          "en": "Short examples follow one another; the latter half includes a racing HUD, 3D modeling, and a first-person game demo."
+        },
+        "camera": "示例内视角快速变化，和剪辑切换叠加。 / Fast viewpoint changes within the demos combine with edits between them.",
+        "transition": "40.30 秒硬切回暖色出镜镜头。 / Hard cut back to the warm presenter shot at 40.30 seconds.",
+        "copy": {
+          "zh": "实现更多创意和想法\n赛车名次（界面字样译文）",
+          "en": "Bring more creative ideas to life\nRACE POSITION (on-screen UI)"
+        }
+      },
+      {
+        "id": "scope-the-project",
+        "start": 40.3,
+        "duration": 15.47,
+        "purpose": {
+          "zh": "把演示收束到一间陶艺工作室，并交代哪些人能借用这套做法。",
+          "en": "Narrow the demo to one ceramics studio and identify who can reuse the approach."
+        },
+        "visual": {
+          "zh": "讲解者介绍陶艺网站案例。约 48 秒换成浅色底，左边保留讲解窗口，右边列出产品官网和个人网站两种用途。",
+          "en": "The presenter introduces the ceramics example. Around 48 seconds a light layout keeps the presenter on the left and lists product and personal websites on the right."
+        },
+        "camera": "全幅讲解转为左侧窗口，右侧留给字卡。 / The full-frame presenter gives way to a left-side window, freeing the right side for text.",
+        "transition": "清掉人像与列表，同色系章节卡入场。 / The portrait and list clear for a chapter card in the same light palette.",
+        "copy": {
+          "zh": "为自己的产品制作官网\n打造有新意的个人网站",
+          "en": "Build an official site for your product\nCreate a distinctive personal website"
+        }
+      },
+      {
+        "id": "install-kimi-code",
+        "start": 55.77,
+        "duration": 22.2,
+        "purpose": {
+          "zh": "交代跟做所需的产品入口。",
+          "en": "Show viewers where to get the tool before following along."
+        },
+        "visual": {
+          "zh": "浅底「01 / 第一部分」卡后回到出镜讲解，再展示 Kimi Code 的产品界面和官网入口。",
+          "en": "The light Part 1 card gives way to the presenter, then to the Kimi Code interface and the website entry point."
+        },
+        "camera": "讲解为固定镜头，应用或网页作为窗口展示。 / A fixed presenter shot alternates with framed application and browser views.",
+        "transition": "切到第二张同款章节卡。 / Cut to the second chapter card in the same design.",
+        "copy": {
+          "zh": "01 / 第一部分\n安装 Kimi Code",
+          "en": "01 / Part One\nInstall Kimi Code"
+        }
+      },
+      {
+        "id": "build-the-prompt",
+        "start": 77.97,
+        "duration": 36.96,
+        "purpose": {
+          "zh": "把一句模糊需求变成可用于生成网页的提示词。",
+          "en": "Turn a rough one-line request into a usable website-generation prompt."
+        },
+        "visual": {
+          "zh": "章节卡接出镜讲解，再切到输入框。一句陶瓷网站想法打完并停留，随后补上有关 3D、风格与交互的要求，最后展示扩写的回复。",
+          "en": "A chapter card leads to the presenter and then the input field. The one-line ceramics idea holds on screen before requirements for 3D, style, and interaction are added and the expanded response appears."
+        },
+        "camera": "切到大尺寸工作区；约 96.80 秒周围压暗，输入框缩小并下移，字仍清楚。追加要求时恢复到更大的亮底构图。 / Cut to a large workspace. At about 96.80 seconds its surroundings dim while the readable input box scales down and moves lower. The brighter, larger view returns for the added requirements.",
+        "transition": "硬切进浅底的应用窗口，进入执行阶段。 / Hard cut to the application window on a light background for the build step.",
+        "copy": {
+          "zh": "02 / 第二部分\n从简单的想法开始\n帮我做一个有艺术感的 3D 陶瓷网站，展示陶器从泥土到成品的制作过程。",
+          "en": "02 / Part Two\nStart with a simple idea\nHelp me make an artistic 3D ceramics website that shows how pottery goes from clay to finished piece."
+        },
+        "uses": [
+          "shot-ui-focus-pull"
+        ]
+      },
+      {
+        "id": "show-first-build",
+        "start": 114.93,
+        "duration": 22,
+        "purpose": {
+          "zh": "让观众看到提示词生成了什么，而不只看到提交动作。",
+          "en": "Show what the prompt produced, not just the act of submitting it."
+        },
+        "visual": {
+          "zh": "应用窗口里的长提示词之后出现第一版网页；预览在「大地之泥」「轮上成型」等内容间推进，页面中的 3D 造型也变了。",
+          "en": "The long prompt in the application is followed by a first browser build. The preview moves between sections including Raw Earth and Wheel Throwing as the 3D form changes."
+        },
+        "camera": "从应用窗口换到浏览器预览；外层构图较稳，变化发生在网页里面。 / The app gives way to a browser preview; the outer framing is fairly stable while the site itself changes.",
+        "transition": "回到浅底，进入「提供视觉参考」章节卡。 / Return to the light background for the visual-reference chapter card.",
+        "copy": {
+          "zh": "大地之泥\n轮上成型",
+          "en": "Raw Earth\nWheel Throwing"
+        }
+      },
+      {
+        "id": "add-visual-reference",
+        "start": 136.93,
+        "duration": 28.74,
+        "purpose": {
+          "zh": "演示怎样用视觉参考和具体反馈推动第二轮迭代。",
+          "en": "Show how a visual reference and specific feedback drive a second iteration."
+        },
+        "visual": {
+          "zh": "章节卡后出镜讲解，插入含 KILN 字样的参考画面，然后切回 Kimi Code；后续指令把滚动设为六阶段主时间线，并要求器物与灯光等随同一进度变化。",
+          "en": "The chapter card leads to the presenter, a reference image labeled KILN, and then Kimi Code. The next prompt requests a six-stage scroll timeline with the object and lighting changing on the same progress variable."
+        },
+        "camera": "讲解、参考画面、工作区靠切换画面衔接；后段让应用与讲解窗口同屏。 / Cuts connect the presenter, reference, and workspace; the app and presenter later share the frame.",
+        "transition": "切到迭代后的浏览器预览。 / Cut to the iterated site in the browser.",
+        "copy": {
+          "zh": "03 / 第三部分\n提供视觉参考\n窑（参考画面字样译文）",
+          "en": "03 / Part Three\nProvide a visual reference\nKILN (on-screen reference)"
+        }
+      },
+      {
+        "id": "show-scroll-proof",
+        "start": 165.67,
+        "duration": 14.93,
+        "purpose": {
+          "zh": "用真实滚动验证迭代后的交互和视觉变化。",
+          "en": "Use actual scrolling to demonstrate the iterated interaction and visual changes."
+        },
+        "visual": {
+          "zh": "「泥与火」网页预览从浅底开场推进到暗色工序，再回到浅色；陶器造型、页内背景和测温读数随演示发生变化。",
+          "en": "The browser preview of the ceramics site goes from a light opening through darker process stages and back to light. The vessel, background, and temperature reading change during the demo."
+        },
+        "camera": "浏览器外框相对稳定，像镜头在动的部分主要来自网页内部滚动和视角变化。 / The browser frame stays relatively stable; most apparent camera motion comes from scrolling and view changes within the site.",
+        "transition": "切出网页，回到第四张浅底章节卡。 / Cut away from the site to the fourth light chapter card.",
+        "copy": {
+          "zh": "泥与火\n成形的艺术（英文题字译文）\n一只陶器的六道工序",
+          "en": "Clay and Fire\nTHE ART OF BECOMING (on-screen title)\nSix steps in making a piece of pottery"
+        }
+      },
+      {
+        "id": "extend-with-modeling",
+        "start": 180.6,
+        "duration": 14.97,
+        "purpose": {
+          "zh": "把第三方建模工具作为可选的进阶路线。",
+          "en": "Offer a third-party modeling tool as an optional next step."
+        },
+        "visual": {
+          "zh": "第四张问题式章节卡后回到讲解者，字幕提到 Blender MCP；浅底示例把 3D 器物与工作画面分窗呈现。",
+          "en": "The fourth, question-form chapter card returns to the presenter. A subtitle mentions Blender MCP, and a light layout shows 3D objects beside work views."
+        },
+        "camera": "固定出镜接分窗演示；变化集中在示例窗口内。 / The fixed presenter shot leads to a multi-window demo, with changes concentrated inside those windows.",
+        "transition": "硬切回讲解者全幅画面。 / Hard cut back to the full-frame presenter.",
+        "copy": {
+          "zh": "04 / 第四部分\n还能更美一点吗？\nBlender MCP",
+          "en": "04 / Part Four\nCan it look even better?\nBlender MCP"
+        }
+      },
+      {
+        "id": "close",
+        "start": 195.57,
+        "duration": 10.135,
+        "purpose": {
+          "zh": "用讲解者收束，再留一个品牌落点。",
+          "en": "Let the presenter wrap up, then end on the brand."
+        },
+        "visual": {
+          "zh": "先回暖色出镜画面，203.60 秒换浅底品牌尾卡，中央字标变化后停在 Kimi。",
+          "en": "The warm presenter shot returns. At 203.60 seconds it cuts to a light end card whose centered mark changes and settles on Kimi."
+        },
+        "camera": "出镜镜头基本固定；尾卡只动中央字标，不移动镜头。 / The presenter shot stays mostly fixed; only the mark moves on the end card.",
+        "transition": "尾卡停留后结束，无下一段。 / The video ends on the held card, with no following shot.",
+        "copy": {
+          "zh": "Kimi（尾卡品牌名）",
+          "en": "Kimi"
+        }
+      }
+    ],
+    "techniques": [
+      {
+        "name": {
+          "zh": "把片名叠在实拍上",
+          "en": "Layer the title over live action"
+        },
+        "at": 3.27
+      },
+      {
+        "name": {
+          "zh": "讲解者和结果并排",
+          "en": "Put the presenter beside the result"
+        },
+        "at": 7.33
+      },
+      {
+        "name": {
+          "zh": "两行字卡交代做法",
+          "en": "Summarize the method in two lines"
+        },
+        "at": 16
+      },
+      {
+        "name": {
+          "zh": "短样例快速连切",
+          "en": "Quick-cut a run of small demos"
+        },
+        "at": 31.73
+      },
+      {
+        "name": {
+          "zh": "讲解缩成一窗，给文字让位",
+          "en": "Give the text room beside a smaller presenter window"
+        },
+        "at": 48
+      },
+      {
+        "name": {
+          "zh": "用同款编号卡分章",
+          "en": "Reuse numbered cards for chapter breaks"
+        },
+        "at": 55.77
+      },
+      {
+        "name": {
+          "zh": "大字展示一句输入，再补条件",
+          "en": "Show the one-line input large, then add constraints"
+        },
+        "at": 89.5
+      },
+      {
+        "name": {
+          "zh": "压暗周围，只保留输入框醒目",
+          "en": "Dim the surroundings to isolate the input box"
+        },
+        "at": 96.8,
+        "uses": "shot-ui-focus-pull"
+      },
+      {
+        "name": {
+          "zh": "亮出可浏览的第一版",
+          "en": "Reveal a browsable first draft"
+        },
+        "at": 122.5
+      },
+      {
+        "name": {
+          "zh": "先给参考，再切回修改界面",
+          "en": "Show the reference before returning to the edit"
+        },
+        "at": 152.4
+      },
+      {
+        "name": {
+          "zh": "用滚动串起造型、色调和读数",
+          "en": "Use scroll to connect form, color, and readouts"
+        },
+        "at": 165.67
+      },
+      {
+        "name": {
+          "zh": "同屏展示建模和产物",
+          "en": "Put the modeling work and its output on one screen"
+        },
+        "at": 187.07
+      },
+      {
+        "name": {
+          "zh": "切到干净底板，让品牌字标落定",
+          "en": "Cut to a clean background and settle the brand mark"
+        },
+        "at": 203.6
+      }
+    ],
+    "rhythm": null,
+    "lessons": {
+      "zh": [
+        "不到 8 秒就把陶艺网页摆到讲解者旁边；到约 16 秒，再用 2 行字概括升级方法。先让观众看到差别，再给做法。",
+        "4 张编号章节卡各留约 1.8–2.6 秒，只交代当前一步；讲解和操作放回下一镜。",
+        "约 89.50 秒先给一句需求，约 96.80 秒压暗周边，约 103 秒才补充条件。让观众一次读一层信息。",
+        "约 15 秒的滚动展示（165.67–180.60 秒）同时露出造型、背景和温度读数的变化，让迭代结果可以直接对着画面看。",
+        "品牌尾卡约 2.1 秒，含字标变化；别把整段算成静止 CTA。短片版可以另留可读的单一行动语。"
+      ],
+      "en": [
+        "Put the ceramics site next to the presenter in under 8 seconds, then summarize the upgrade in two lines around second 16. Show the difference before giving the method.",
+        "The four numbered chapter cards take about 1.8–2.6 seconds each and name only the current step; explanation and actions wait for the next shot.",
+        "Show a one-line request around 89.50 seconds, dim its surroundings at 96.80, and wait until around 103 to add constraints. Give viewers one layer of information at a time.",
+        "The roughly 15-second scroll demo at 165.67–180.60 shows changes in form, background, and temperature readout together, making the revision easy to inspect.",
+        "The brand end card lasts about 2.1 seconds including the mark change; this is not a 2.1-second static CTA. A short adaptation can reserve a separate, readable call to action."
+      ]
+    },
+    "fit": {
+      "zh": [
+        "有明确前后差别、可跟做步骤的工具演示。",
+        "能通过录屏验证关键交互的创作工具或 3D 网站。"
+      ],
+      "en": [
+        "Tool demos with an evident before-and-after and steps viewers can follow.",
+        "Creative tools or 3D sites whose key interaction can be verified in a screen recording."
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "只有 15–30 秒且必须保留明确 CTA 的投放片，不宜照抄安装和完整迭代。",
+        "结果差异难以直接看见，或需要解释性能指标的产品，不宜只靠样例蒙太奇。"
+      ],
+      "en": [
+        "A 15–30 second ad that needs a clear CTA should not copy the setup and full iteration sequence.",
+        "Products whose difference is difficult to see or whose value depends on performance metrics should not rely on example montages alone."
+      ]
+    },
+    "tags": [
+      "kimi-code",
+      "3d-web",
+      "ceramics",
+      "before-after",
+      "screen-recording",
+      "scroll-demo"
+    ],
+    "accuracy": "frame-sampled",
+    "license": "CC-BY-4.0",
+    "markdown": "# 拆解｜如何用 Kimi Code 做个 3D 网页？\n\n**一句话总结：** 先用同一个陶艺网页的前后对比让观众看懂升级，再用一句想法、第一版、视觉参考和滚动演示，讲清这个结果怎么做出来。\n\n**片源：** [Kimi智能助手的 B 站原片](https://www.bilibili.com/video/BV1aEW96AEEk)。B 站播放页接口：2026-11-12 13:48:53（北京时间）发布，2026-12-02 查询时 37,948 次播放；视频资料字段为 206 秒，播放器为 205.705 秒，实测媒体约 205.706 秒。横屏约 16:9，源资料报告 3836 × 2160。原片归在「Kimi 使用教程」合集；本条把其中可借给宣传片的结构单独点出来。`CC-BY-4.0` 只适用于本拆解文字，不适用于原片。\n\n**方法：** `frame-sampled`。从 B 站原片每 0.5 秒抽帧，用 FFmpeg `scdet` 和边界附近逐帧的画面差分辅助定位，以内容变化而非每一刀分段。主要字卡和界面文字用逐帧 OCR 复核、择录；链接按整秒预留一点上下文，表内秒数才是分段边界。只保留文字和链接。\n\n## 结构总表\n\n| 段 | 起止秒 | 目的 | 画面 | 手法 |\n| --- | --- | --- | --- | --- |\n| 01 亮相 | [0.00–7.33](https://www.bilibili.com/video/BV1aEW96AEEk?t=0) | 点明工具和题目 | 暖色出镜画面、指南标题 | 实拍叠标题 |\n| 02 前后对比 | [7.33–20.97](https://www.bilibili.com/video/BV1aEW96AEEk?t=7) | 先让观众看懂变化 | 网页与讲解并排，接两行字卡 | 并排对照、两行提纲 |\n| 03 能力速览 | [20.97–40.30](https://www.bilibili.com/video/BV1aEW96AEEk?t=20) | 给更多 3D 样例 | 赛车、建模及第一人称游戏画面 | 短样例连切 |\n| 04 收束案例 | [40.30–55.77](https://www.bilibili.com/video/BV1aEW96AEEk?t=40) | 定下陶艺题材和用途 | 讲解缩到左侧，右侧列出网站用途 | 讲解让位给两条短文案 |\n| 05 安装 | [55.77–77.97](https://www.bilibili.com/video/BV1aEW96AEEk?t=55) | 交代跟做入口 | 第一张编号卡、应用与官网 | 同款编号卡分章 |\n| 06 写提示词 | [77.97–114.93](https://www.bilibili.com/video/BV1aEW96AEEk?t=77) | 从一句话展开需求 | 原始输入、追加要求、扩写回复 | 大字打入、背景压暗聚焦 |\n| 07 看第一版 | [114.93–136.93](https://www.bilibili.com/video/BV1aEW96AEEk?t=114) | 证明输入变成网页 | 提交长提示词，浏览第一版 | 从操作切到可浏览产物 |\n| 08 喂参考 | [136.93–165.67](https://www.bilibili.com/video/BV1aEW96AEEk?t=136) | 给迭代一个能看见的方向 | 第三张编号卡、参考画面、修改指令 | 参考和工作界面前后相接 |\n| 09 滚动验收 | [165.67–180.60](https://www.bilibili.com/video/BV1aEW96AEEk?t=165) | 证明升级不只是换皮 | 「泥与火」页内造型、色调和读数随工序变化 | 一次滚动带动多项可见变化 |\n| 10 进阶选项 | [180.60–195.57](https://www.bilibili.com/video/BV1aEW96AEEk?t=180) | 补充外部建模路线 | 第四张编号卡、Blender MCP 字幕、3D 器物示例 | 问题字卡、分窗展示 |\n| 11 收尾 | [195.57–205.705](https://www.bilibili.com/video/BV1aEW96AEEk?t=195) | 结束讲解、落品牌 | 暖色讲解切浅底 Kimi 字标 | 硬切品牌尾卡 |\n\n## 逐段说明\n\n1. **亮相，[0.00 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=0)。** 暖色实拍先出场，靠切换构图而非连续推镜换到指南标题（约 3.27 秒），再切到网页与人同屏。可辨字样：`Kimi Code`、`Quick Guide`（快速指南）。\n2. **前后对比，[7.33 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=7)。** 右侧讲解窗口保持，左侧网页展示不同内容；约 13 秒打出「从这样变成这样」（From this to this）。到 [约 16 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=16) 换成浅底两行：「用 AI 升级 Prompt」（Use AI to upgrade the prompt）、「增加 3D 元素」（Add 3D elements），随后快速换画。\n3. **能力速览，[20.97 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=20)。** 示例内在动，示例之间也在切；[31.73 秒附近起](https://www.bilibili.com/video/BV1aEW96AEEk?t=31) 可核到赛车 HUD `RACE POSITION`（赛车名次）及后面的第一人称游戏画面。后段字幕「实现更多创意和想法」（Bring more creative ideas to life），40.30 秒硬切回出镜讲解。\n4. **收束案例，[40.30 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=40)。** 把众多样例收成一项要跟做的任务：陶艺工作室网站。[48 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=48) 换成左人右字：「为自己的产品制作官网」（Build an official site for your product）、「打造有新意的个人网站」（Create a distinctive personal website）。人像窗口给两条文案让位，随后清场换章节卡。\n5. **安装，[55.77 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=55)。** `01 / 第一部分`（Part One）、「安装 Kimi Code」（Install Kimi Code）先占屏约 2.53 秒；切回出镜，再展示应用界面和官网入口。最后硬切到下一张同款编号卡。短宣传片可以省略安装，把入口放在片尾或说明区。\n6. **写提示词，[77.97 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=77)。** `02 / 第二部分`（Part Two）、「从简单的想法开始」（Start with a simple idea）。[89.50 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=89) 切进界面，先只打「帮我做一个有艺术感的 3D 陶瓷网站，展示陶器从泥土到成品的制作过程。」（Help me make an artistic 3D ceramics website that shows how pottery goes from clay to finished piece.）。[96.80 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=96) 周边压暗，框缩小下移但仍可读；约 103 秒恢复亮底大界面再加要求，随后展示扩写回复并切到执行。这是 [界面推近聚焦](../../shots/shot-ui-focus-pull/entry.json) 的取景变体：同样隔离一个控件，原片这里不是模板里的推近加白纱。\n7. **看第一版，[114.93 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=114)。** 接上长提示词，再切到可浏览的网页，不停在提交成功。外层浏览器近似固定，网页内容和器物形态变化。可辨页内标题「大地之泥」（Raw Earth）、「轮上成型」（Wheel Throwing）；随后切到下一章。\n8. **喂参考，[136.93 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=136)。** `03 / 第三部分`（Part Three）、「提供视觉参考」（Provide a visual reference）。出镜后插入参考画面 `KILN`（窑），[约 152.40 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=152) 切回工具。后续输入明确提出六阶段、用滚动做时间线，以及器物和灯光等跟同一进度变化；下一刀交给浏览器看结果。这里是屏幕上提出的制作要求，不代表每项都已核验实现。\n9. **滚动验收，[165.67 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=165)。** 页面字样：「泥与火」（Clay and Fire）、`THE ART OF BECOMING`（成形的艺术）、「一只陶器的六道工序」（Six steps in making a piece of pottery）。画面由浅进深再回浅，滚动时器物、背景和温度读数变化；外层构图相对稳定，不把页内移动误认成摄像机甩镜。网页收出后切回编号卡。\n10. **进阶选项，[180.60 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=180)。** `04 / 第四部分`（Part Four）、「还能更美一点吗？」（Can it look even better?）。出镜字幕提到 `Blender MCP`；[187.07 秒附近](https://www.bilibili.com/video/BV1aEW96AEEk?t=187) 浅底分窗展示工作画面和器物。最后切回全幅讲解，这一段是可选路线，不混进主流程的完成证明。\n11. **收尾，[195.57 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=195)。** 固定出镜收束，[203.60 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=203) 硬切浅底卡，中央字标变化后落在 `Kimi`。到片尾约 2.1 秒，含动画；画面可辨的是品牌名，不按「品牌＋按钮＋网址」的 CTA 锁定板来记。\n\n## 值得学的手法\n\n1. **不到 8 秒就让结果入画。** [7.33 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=7) 把网页摆到讲解者旁边，[约 16 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=16) 再给两行升级方法。先让人看到差别，不必从术语开讲。\n2. **四张章卡统一格式，每张约 1.8–2.6 秒。** [55.77](https://www.bilibili.com/video/BV1aEW96AEEk?t=55)、[77.97](https://www.bilibili.com/video/BV1aEW96AEEk?t=77)、[136.93](https://www.bilibili.com/video/BV1aEW96AEEk?t=136)、[180.60](https://www.bilibili.com/video/BV1aEW96AEEk?t=180) 秒分别起卡，一卡只报当前步骤，细节等下一个镜头再讲。\n3. **一屏一次只读一层。** [约 89.50 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=89) 先展示一句需求，[96.80 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=96) 压暗输入框外侧，到 [约 103 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=103) 才追加条件。复刻时可借 [界面推近聚焦](../../shots/shot-ui-focus-pull/entry.json)，但要按自己的录屏调整推进方向。\n4. **用约 15 秒给交互证据。** [165.67–180.60 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=165) 的一段滚动同时展示器物、明暗和温度读数，不用三张形容词字卡替代实际演示。\n5. **分清品牌落点和行动指令。** [203.60 秒](https://www.bilibili.com/video/BV1aEW96AEEk?t=203) 起约 2.1 秒是有字标变化的尾卡。有转化目标的短片应另留可读的行动语，不把这 2.1 秒照算成静止 CTA。\n\n**适合：** 有鲜明前后变化、能录屏证明关键操作的工具或功能演示；要带观众跟做的长教程。**不适合：** 必须在 15–30 秒内完成转化的投放片照搬安装、样例混剪和进阶章节；要证明性能指标的产品只给漂亮画面。**配乐节奏：** BPM、是否踩拍未验证，记为 `null`。\n\n## 照这个结构写你自己的片\n\n> 给我的产品「[产品名]」写一条 30 秒演示型发布片，受众是「[目标用户]」，只证明「[一个能录屏复核的变化]」。借原片「先看见差别 → 一句输入 → 第一版 → 一次修改 → 实际操作验证 → 收尾」的顺序，不用原品牌、陶艺主题、画面或原句。0–3 秒并排亮出同一任务的前后状态；3–6 秒用两行短字报清方法；6–12 秒展示一个输入和第一版，其间最多聚焦一个控件；12–18 秒展示一条具体修改要求；18–27 秒录下最终操作和肉眼可见的结果；27–30 秒只留自己的品牌和一个 CTA。输出逐秒分镜表，每段包含起止秒、目的、画面、镜头、转场、屏幕文字和要实录验证的内容；没有证据的效果不要写成已实现。\n\n30 秒版的节奏可对照 [30 秒界面演示型发布片](../../films/film-launch-30s-interface/entry.json)；这是改编参考，不是原片的时长或模板归属。\n\n## 拿不准\n\n- BPM、曲名、剪辑是否踩拍未核实；未用镜头密度推断配乐节拍。\n- 字卡标点与空格做了常规转写；只择录可辨字样，未补齐部分口播字幕、快速示例和高密度界面小字。未确认聚焦段有独立指向标记。\n- 轻微换画和渐变处的时间是拆解用边界，不是字幕时间码；播放页的整秒标注与本条采用的播放器毫秒时长不是两个不同版本。\n"
+  },
+  {
+    "id": "breakdown-linear-for-agents-2025",
+    "layer": "breakdown",
+    "status": "published",
+    "title": {
+      "zh": "Linear for Agents（2025-05）宣传片拆解",
+      "en": "Linear for Agents (2025-05) Launch Film Breakdown"
+    },
+    "summary": {
+      "zh": "这支片先用 Codegen 的分派、状态变化和 PR 证明能交办任务，再用一次 @Devin 展示如何协作，最后只换字卡的最后一个词来扩大适用场景。",
+      "en": "The film proves delegation with a Codegen assignment, status changes and a pull request, shows collaboration with one @Devin mention, then broadens the use cases by changing only the last word of a title."
+    },
+    "source": {
+      "brand": "Linear",
+      "title": "Introducing Linear For Agents",
+      "url": "https://www.youtube.com/watch?v=sbwOQV5zY34",
+      "platform": "youtube",
+      "published": "2025-05-21",
+      "duration": 32.66,
+      "aspect": "16:9",
+      "views": "24,350（2026-12-02）"
+    },
+    "structure": "interface",
+    "purposes": [
+      "launch",
+      "feature"
+    ],
+    "platforms": [
+      "youtube"
+    ],
+    "beats": [
+      {
+        "id": "name-the-product",
+        "start": 0,
+        "duration": 1.5,
+        "purpose": {
+          "zh": "先让观众记住产品名。",
+          "en": "Put the product name first."
+        },
+        "visual": {
+          "zh": "近黑底上，居中的白色产品名从模糊变清晰，约 0.6 秒起静止。",
+          "en": "A centered white product name sharpens against a near-black background and holds from about 0.6 s."
+        },
+        "camera": "固定居中；变化发生在字形的模糊和轮廓上。 / Fixed center framing; the change is in the text blur and contours.",
+        "transition": "标题消失，短暂回到暗底，再进任务列表。 / The title disappears, leaving a brief dark frame before the backlog enters.",
+        "copy": {
+          "zh": "面向智能体的 Linear",
+          "en": "Linear for Agents"
+        },
+        "uses": [
+          "motion-text-focus-pull"
+        ]
+      },
+      {
+        "id": "open-assignment-menu",
+        "start": 1.5,
+        "duration": 3.6,
+        "purpose": {
+          "zh": "告诉观众：从现有任务列表就能分派给智能体。",
+          "en": "Show that agents can be assigned work from the existing backlog."
+        },
+        "visual": {
+          "zh": "深色工程待办列表入画；选中 6 项后展开分派菜单，Codegen 与其他智能体同列。",
+          "en": "A dark engineering backlog enters; an assignment menu opens for six selected issues, with Codegen listed alongside other agents."
+        },
+        "camera": "列表入场时纵向位移，表头很快固定；菜单打开后停住供阅读。 / The rows move vertically on entry, the header quickly anchors, and the open menu holds for reading.",
+        "transition": "菜单淡走，原列表重新显露。 / The menu fades away to reveal the same backlog again.",
+        "copy": {
+          "zh": "工程待办；6 个任务；分派给……；Codegen 应用",
+          "en": "Engineering backlog; 6 issues; Assign to...; Codegen App"
+        }
+      },
+      {
+        "id": "show-assignment-on-rows",
+        "start": 5.1,
+        "duration": 3.1,
+        "purpose": {
+          "zh": "显示分派已经反映到列表，并从多条任务里挑一条跟进。",
+          "en": "Show that the assignment appears on the backlog, then pick one issue to follow."
+        },
+        "visual": {
+          "zh": "列表右侧多行出现智能体图标；约 7.5 秒，两遍处理输入的任务行短暂变亮。",
+          "en": "Agent icons appear on the right of multiple rows; around 7.5 s, the two-pass input issue briefly brightens."
+        },
+        "camera": "列表先停住，后略放大并偏移。 / Hold on the backlog, then slightly enlarge and shift the view.",
+        "transition": "亮行恢复后，列表运动并退暗，切进任务活动。 / The highlight drops; the list moves and darkens before the activity view enters.",
+        "copy": {
+          "zh": "工程待办；在提交 API 前实现两遍输入处理",
+          "en": "Engineering backlog; Implement two-pass input handling before API submission"
+        }
+      },
+      {
+        "id": "show-agent-pickup",
+        "start": 8.2,
+        "duration": 3.5,
+        "purpose": {
+          "zh": "用活动记录证明智能体接单、改状态并开始反馈。",
+          "en": "Use the activity log to show the agent picking up the issue, changing its status and reporting back."
+        },
+        "visual": {
+          "zh": "任务活动先列出分派给 Codegen，再出现进行中状态、简短接单回复和逐步写出的处理说明。",
+          "en": "The activity log shows assignment to Codegen, then an in-progress status, a short acknowledgement and a longer update that types in."
+        },
+        "camera": "活动视图落位后基本固定，让新日志和新文字自己入画。 / The activity view settles and stays mostly fixed while new rows and text enter.",
+        "transition": "活动列向上移并略放大，把取景移向下方新记录。 / The activity column slides up and grows slightly, reframing the new entries below.",
+        "copy": {
+          "zh": "Codegen 将状态从待处理改为进行中；嘿！我来处理。；查看我的工作",
+          "en": "Codegen moved from ToDo to In Progress; Hey! I'm on it.; View my work"
+        }
+      },
+      {
+        "id": "show-pr-in-review",
+        "start": 11.7,
+        "duration": 3.1,
+        "purpose": {
+          "zh": "用可审查的产物收束第一个例子。",
+          "en": "Close the first example with a reviewable artifact."
+        },
+        "visual": {
+          "zh": "Codegen 的更新上移，下面依次露出 PR 记录、进入审查的状态变化和同名 PR 卡片。",
+          "en": "Codegen's update moves up, revealing a pull request entry, a move to review and a pull request card with the same title."
+        },
+        "camera": "活动列上移、文字略放大后停住；背景文字压暗，PR 卡片留在下方。 / The activity column moves up and the text grows slightly, then holds; surrounding text dims as the pull request card sits below.",
+        "transition": "结果视图退暗，接到 Agents 目录。 / The result view darkens before the Agents directory appears.",
+        "copy": {
+          "zh": "将输入处理拆成 2 步；Codegen 将状态从进行中改为审查中；审查中",
+          "en": "Split input handling into 2 steps; Codegen moved from In Progress to In Review; In review"
+        },
+        "uses": [
+          "shot-ui-focus-pull"
+        ]
+      },
+      {
+        "id": "browse-and-enable-agents",
+        "start": 14.8,
+        "duration": 2.7,
+        "purpose": {
+          "zh": "展示不同智能体可以在目录里启用，并为 Devin 的出场做铺垫。",
+          "en": "Show that different agents can be enabled in a directory and set up Devin's appearance."
+        },
+        "visual": {
+          "zh": "Agents 目录先出现已启用的 Codegen；列表滚到 Devin，Devin 行随后显示已启用。",
+          "en": "The Agents directory first shows Codegen enabled; the list scrolls to Devin, whose row then shows Enabled."
+        },
+        "camera": "窗口保持同一取景，列表内容快速向上滚动，在 Devin 附近停住。 / The framing stays put while the list scrolls quickly upward and stops around Devin.",
+        "transition": "画面短暂接近黑底，再换到另一条任务。 / The image briefly goes near-black before a new issue appears.",
+        "copy": {
+          "zh": "智能体；Codegen；Devin；已启用",
+          "en": "Agents; Codegen; Devin; Enabled"
+        }
+      },
+      {
+        "id": "mention-devin-in-context",
+        "start": 17.5,
+        "duration": 1.4,
+        "purpose": {
+          "zh": "展示第二种入口：直接在任务评论里请智能体帮忙。",
+          "en": "Show the second entry point: asking an agent for help in an issue comment."
+        },
+        "visual": {
+          "zh": "出现 PR 设置问题的详情；评论输入框键入 @d，出现 Devin App 候选，随后输入提问。",
+          "en": "A PR settings issue appears; typing @d in the comment composer brings up Devin App, then the request is typed."
+        },
+        "camera": "任务标题与评论输入区同框，输入时构图基本不动。 / The issue title and comment composer share one mostly static frame during typing.",
+        "transition": "内容快速向上重构图，标题让位给评论与回复。 / A fast upward reframe makes room for the comment and reply.",
+        "copy": {
+          "zh": "当所有行均可见时，禁用 PR 设置中的展开按钮；Devin 应用；@devin 能帮忙看一下吗？",
+          "en": "Disable expand button in PR settings when all rows are visible; Devin App; @devin can you take a look?"
+        }
+      },
+      {
+        "id": "show-devin-proposal",
+        "start": 18.9,
+        "duration": 5.3,
+        "purpose": {
+          "zh": "让观众看到协作的产出是一份具体建议，而不只是接单。",
+          "en": "Show collaboration producing a concrete recommendation, not just an acknowledgement."
+        },
+        "visual": {
+          "zh": "Devin 的建议逐步填入回复区，先出现方案和置信度，再出现理由与示例代码。没有展示代码已合并。",
+          "en": "Devin's reply fills in progressively, starting with the proposed solution and confidence, then adding the rationale and example code. No merge is shown."
+        },
+        "camera": "评论区上移落位后保持构图，新增文字向下展开。 / The comments settle higher in frame and hold while new text builds down the screen.",
+        "transition": "从回复硬切到近黑底白字。 / Hard cut from the reply to white type on a near-black background.",
+        "copy": {
+          "zh": "@devin 能帮忙看一下吗？；建议方案：当所有行均已可见时，禁用 TeamPullRequestSettings.tsx 中的展开／折叠按钮。置信度：高",
+          "en": "@devin can you take a look?; Proposed Solution: disable the expand/collapse button in TeamPullRequestSettings.tsx when all rows are already visible. Confidence: High"
+        }
+      },
+      {
+        "id": "cycle-use-cases",
+        "start": 24.2,
+        "duration": 2.2,
+        "purpose": {
+          "zh": "不用再加界面镜头，就能点出更多用途。",
+          "en": "Name more use cases without adding more interface footage."
+        },
+        "visual": {
+          "zh": "近黑底上固定「Agents for」，末词向上滚动，依次是 Coding、DevOps、Triage、Planning。",
+          "en": "On a near-black background, ‘Agents for’ stays fixed while the last word rolls upward through Coding, DevOps, Triage and Planning."
+        },
+        "camera": "固定机位，只有最后一个词所在的区域动。 / Fixed framing; only the final word's slot moves.",
+        "transition": "用途词列结束后，切到同风格的「Linear for」。 / The use-case list gives way to ‘Linear for’ in the same visual style.",
+        "copy": {
+          "zh": "用于编程的智能体；用于开发运维的智能体；用于问题分流的智能体；用于规划的智能体",
+          "en": "Agents for Coding; Agents for DevOps; Agents for Triage; Agents for Planning"
+        },
+        "uses": [
+          "motion-text-word-swap"
+        ]
+      },
+      {
+        "id": "repeat-product-name",
+        "start": 26.4,
+        "duration": 2.7,
+        "purpose": {
+          "zh": "从场景列表收回产品名，呼应开场。",
+          "en": "Return from the list of use cases to the product name, echoing the opening."
+        },
+        "visual": {
+          "zh": "先剩「Linear for」，约 26.9 秒「Agents」从下方进入，到 27.0 秒完整标题落定，停到切标。",
+          "en": "‘Linear for’ holds alone; ‘Agents’ enters from below around 26.9 s. The full title holds from 27.0 s until the logo cut."
+        },
+        "camera": "机位固定；前两个词不动，末词向上补齐。 / Fixed framing; the first two words stay put as the final word rises into place.",
+        "transition": "完整产品名直接切成品牌标志和字标。 / The full product name cuts directly to the brand symbol and wordmark.",
+        "copy": {
+          "zh": "面向……的 Linear（未补全）；面向智能体的 Linear",
+          "en": "Linear for; Linear for Agents"
+        }
+      },
+      {
+        "id": "hold-brand-and-fade",
+        "start": 29.1,
+        "duration": 3.56,
+        "purpose": {
+          "zh": "让品牌字标成为最后一个可记住的画面。",
+          "en": "Leave the wordmark as the last recognizable image."
+        },
+        "visual": {
+          "zh": "近黑底上居中摆放 Linear 图形标和字标；静止约 1.8 秒后淡出。片内没有按钮或网址。",
+          "en": "The Linear symbol and wordmark are centered on a near-black background, holding for about 1.8 s before fading out. No button or URL appears in-frame."
+        },
+        "camera": "固定，只有亮度淡下去。 / Fixed framing; only the brightness fades.",
+        "transition": "字标淡到近黑，留到播放器结束。 / The wordmark fades to near-black and stays there until playback ends.",
+        "copy": {
+          "zh": "Linear（品牌名）",
+          "en": "Linear"
+        }
+      }
+    ],
+    "techniques": [
+      {
+        "name": {
+          "zh": "开场标题由虚到实",
+          "en": "Opening title sharpens into focus"
+        },
+        "at": 0.1,
+        "uses": "motion-text-focus-pull"
+      },
+      {
+        "name": {
+          "zh": "菜单停留给人读",
+          "en": "Hold the menu long enough to read"
+        },
+        "at": 3
+      },
+      {
+        "name": {
+          "zh": "在原列表就地显示分派结果",
+          "en": "Show the assignment result in the same backlog"
+        },
+        "at": 5.1
+      },
+      {
+        "name": {
+          "zh": "点亮一行带出细节",
+          "en": "Highlight one row to lead into the detail"
+        },
+        "at": 7.5
+      },
+      {
+        "name": {
+          "zh": "活动记录逐条出现",
+          "en": "Reveal activity entries one at a time"
+        },
+        "at": 8.5
+      },
+      {
+        "name": {
+          "zh": "推近活动区，压暗周围突出结果",
+          "en": "Move in on the activity area and dim the surroundings to foreground the result"
+        },
+        "at": 11.7,
+        "uses": "shot-ui-focus-pull"
+      },
+      {
+        "name": {
+          "zh": "目录快滚再停在目标行",
+          "en": "Scroll the directory fast, then park on the target row"
+        },
+        "at": 15.3
+      },
+      {
+        "name": {
+          "zh": "用 @ 补全引出演示对象",
+          "en": "Introduce the agent through @-mention autocomplete"
+        },
+        "at": 17.8
+      },
+      {
+        "name": {
+          "zh": "先出结论，再逐步展开建议",
+          "en": "Reveal the recommendation first, then expand it progressively"
+        },
+        "at": 19.8
+      },
+      {
+        "name": {
+          "zh": "固定句头，只滚动末词",
+          "en": "Keep the lead-in still and roll only the final word"
+        },
+        "at": 24.6,
+        "uses": "motion-text-word-swap"
+      },
+      {
+        "name": {
+          "zh": "先留半句，再补全产品名",
+          "en": "Hold a partial phrase, then complete the product name"
+        },
+        "at": 26.4
+      },
+      {
+        "name": {
+          "zh": "字标停留再淡出",
+          "en": "Hold the wordmark, then fade it out"
+        },
+        "at": 29.1
+      }
+    ],
+    "rhythm": null,
+    "lessons": {
+      "zh": [
+        "亮相只用 1.5 秒，约 0.6 秒时标题已经落定；让第一张字卡只做报名字这一件事。",
+        "分派列表到 PR 审查约 13.3 秒。先给操作，再沿同一条任务给状态和产物，比插入一张功能宣言更能证明进展。",
+        "@ 提问段约 1.4 秒，建议段约 5.3 秒。像原片一样，把读屏时间留给答复，而不是留给开菜单。",
+        "用 2.2 秒串 4 句三词字卡，固定前 2 个词并只换末词；换句时观众只需要重新读 1 个词。",
+        "完整片名约停 2.1 秒，再给字标约 1.8 秒静止。前者收回产品名，后者留给品牌；原片没有用结尾按钮。"
+      ],
+      "en": [
+        "Spend just 1.5 s on the reveal; the title has settled by about 0.6 s. Give the first card a single job: name the product.",
+        "Allow about 13.3 s from backlog assignment to PR review. Show the action, then the state change and artifact on the same issue instead of inserting a feature claim.",
+        "The @-mention gets about 1.4 s and the proposal about 5.3 s. Budget reading time for the reply, not the menu interaction.",
+        "Fit four three-word cards into 2.2 s by fixing the first two words and swapping only the last; viewers need to reread just one word per change.",
+        "Hold the full product title for about 2.1 s, then the wordmark for about 1.8 s before fading. The title recalls the product and the wordmark leaves the brand; there is no ending button."
+      ]
+    },
+    "fit": {
+      "zh": [
+        "面向熟悉任务列表、评论和审查流程的开发团队。",
+        "可以拿 1 个可审查产物和 1 个相关协作场景来证明价值的功能发布。"
+      ],
+      "en": [
+        "Developer audiences already familiar with backlogs, comments and review workflows.",
+        "Feature launches that can prove value with one reviewable artifact and one related collaboration example."
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "需要逐步解释所有设置与权限的上手教程。",
+        "照搬后要在小屏上读整段密集代码，或必须在片尾给出明显点击入口的转化广告。"
+      ],
+      "en": [
+        "Onboarding tutorials that must explain every setting and permission step by step.",
+        "Small-screen formats that require dense code to stay legible as-is, or conversion ads needing an explicit on-screen call to action."
+      ]
+    },
+    "tags": [
+      "linear",
+      "ai-agents",
+      "saas",
+      "product-launch",
+      "interface-demo",
+      "kinetic-type"
+    ],
+    "accuracy": "frame-sampled",
+    "license": "CC-BY-4.0",
+    "markdown": "# Linear for Agents（2025-05）宣传片拆解\n\n**一句话总结：** [原片](https://www.youtube.com/watch?v=sbwOQV5zY34)先用一次分派、两次状态变化和一张 PR 卡证明能交办任务，再用一次 @ 提问证明能协作，最后只换字卡的末词来扩大适用场景。\n\n**来源：** Linear 官方 YouTube《[Introducing Linear For Agents](https://www.youtube.com/watch?v=sbwOQV5zY34)》；发布于 **2025-05-21**；**16:9**；播放器实测 **32.661 秒**（下表取 **32.66**；播放页元数据 `lengthSeconds` 为 **33**，播放器控制条显示 **0:32**）；**24,350 次播放**（**2026-12-02** 查询，播放页显示 `24K`，无障碍标签给出精确值）。CC-BY-4.0 仅适用于本文拆解文字，不适用于原片。\n\n**时间轴口径：** `frame-sampled`。从 YouTube 播放器每 0.5 秒抽样，对可疑边界每 0.1 秒复查，以相邻帧画面差和亮区变化辅助定位转场，用 OCR 交叉核对关键屏幕文字。分段按叙事动作，不等于每次剪辑；链接跳到对应段落前的整秒，精确区间以表为准。屏幕文字只摘录关键可辨部分，不是完整字幕。\n\n## 结构总表\n\n| 段 | 起止秒 | 目的 | 画面 | 手法 |\n| --- | --- | --- | --- | --- |\n| 01 [报产品名](https://www.youtube.com/watch?v=sbwOQV5zY34&t=0s) | 0.0–1.5 | 建立记忆点 | 暗底白字 `Linear for Agents` | 标题由虚到实后静止 |\n| 02 [打开分派菜单](https://www.youtube.com/watch?v=sbwOQV5zY34&t=1s) | 1.5–5.1 | 展示工作入口 | 工程待办列表、6 项选中、菜单 | 列表动、表头稳；菜单停读 |\n| 03 [回列表看结果](https://www.youtube.com/watch?v=sbwOQV5zY34&t=5s) | 5.1–8.2 | 证明分派生效，选定一个例子 | 多行出现智能体图标，一行短暂提亮 | 在原位置反馈，用亮行导向详情 |\n| 04 [Codegen 接单](https://www.youtube.com/watch?v=sbwOQV5zY34&t=8s) | 8.2–11.7 | 让接单和进展可见 | 活动记录出现进行中和接单回复 | 日志逐条出现，长回复逐步写入 |\n| 05 [给出 PR 和审查状态](https://www.youtube.com/watch?v=sbwOQV5zY34&t=11s) | 11.7–14.8 | 用具体产物结束第一例 | PR 记录、审查状态、PR 卡 | 取景移向下方，周围文字压暗 |\n| 06 [切到智能体目录](https://www.youtube.com/watch?v=sbwOQV5zY34&t=14s) | 14.8–17.5 | 给第二个智能体一个出场理由 | 目录中 Codegen 已启用，滚到 Devin 后显示已启用 | 快滚、停在目标行 |\n| 07 [评论里 @Devin](https://www.youtube.com/watch?v=sbwOQV5zY34&t=17s) | 17.5–18.9 | 展示第二种协作入口 | 另一条 PR 设置任务、@ 候选、提问 | 用熟悉的评论动作代替解释 |\n| 08 [读 Devin 的建议](https://www.youtube.com/watch?v=sbwOQV5zY34&t=18s) | 18.9–24.2 | 展示答复有具体内容 | 方案、置信度、理由、示例代码 | 评论上移，答复向下长出 |\n| 09 [四种用途换词](https://www.youtube.com/watch?v=sbwOQV5zY34&t=24s) | 24.2–26.4 | 扩大应用范围 | `Agents for` 加四个用途词 | 固定句头，只滚末词 |\n| 10 [补全片名](https://www.youtube.com/watch?v=sbwOQV5zY34&t=26s) | 26.4–29.1 | 把用途收回产品名 | `Linear for` 补上 `Agents` | 半句留白，补词后长停 |\n| 11 [品牌收尾](https://www.youtube.com/watch?v=sbwOQV5zY34&t=29s) | 29.1–32.66 | 留下品牌记忆 | Linear 图形标和字标 | 静止约 1.8 秒，淡到近黑 |\n\n## 逐段说明\n\n### 01 · 0.0–1.5 秒｜报产品名\n\n[原片 0:00](https://www.youtube.com/watch?v=sbwOQV5zY34&t=0s)。机位居中不动，标题约 **0.1 秒**开始显影，由虚变实，约 **0.6 秒**落定。标题消失后先回到暗底，再进列表。**屏幕文字：** `Linear for Agents`（面向智能体的 Linear）。\n\n### 02 · 1.5–5.1 秒｜打开分派菜单\n\n[原片 0:01](https://www.youtube.com/watch?v=sbwOQV5zY34&t=1s)。表头先成为定位点，任务行带纵向位移入画；约 **3.0 秒**，分派菜单盖在列表上，露出选中数量和候选智能体。菜单停着给观众读，然后淡走，显回原列表。**屏幕文字：** `Engineering backlog`（工程待办）、`6 issues`（6 个任务）、`Assign to...`（分派给……）、`Codegen App`（Codegen 应用）。\n\n### 03 · 5.1–8.2 秒｜回列表看结果\n\n[原片 0:05](https://www.youtube.com/watch?v=sbwOQV5zY34&t=5s)。返回同一列表后，右侧多行已经带上智能体图标；约 **7.5 秒**短暂点亮一行，告诉观众接下来跟哪条任务。列表随后略放大、偏移并退暗，切进活动页面。**屏幕文字：** `Engineering backlog`（工程待办）、`Implement two-pass input handling before API submission`（在提交 API 前实现两遍输入处理）。\n\n### 04 · 8.2–11.7 秒｜Codegen 接单\n\n[原片 0:08](https://www.youtube.com/watch?v=sbwOQV5zY34&t=8s)。取景落位后基本不动；约 **8.5 秒**已看见分派记录，接着出现进行中、接单留言和逐步写出的较长进度说明。段尾活动列上移并略放大，让下面的新节点进入视野。**屏幕文字：** `Codegen moved from ToDo to In Progress`（Codegen 将状态从待处理改为进行中）、`Hey! I'm on it.`（嘿！我来处理。）、`View my work`（查看我的工作）。\n\n### 05 · 11.7–14.8 秒｜给出 PR 和审查状态\n\n[原片 0:11](https://www.youtube.com/watch?v=sbwOQV5zY34&t=11s)。沿活动列向下取景，先读到 PR 记录，再读到状态变更，最后看到下方的同名 PR 卡。周围文字变暗，给结果腾出注意力；约 **14.6–14.7 秒**退暗，再换目录。**屏幕文字：** `Split input handling into 2 steps`（将输入处理拆成 2 步）、`Codegen moved from In Progress to In Review`（Codegen 将状态从进行中改为审查中）、`In review`（审查中）。这里证明的是**有产物可审查**，不是合并成功。\n\n### 06 · 14.8–17.5 秒｜切到智能体目录\n\n[原片 0:14](https://www.youtube.com/watch?v=sbwOQV5zY34&t=14s)。目录一开始就显示 Codegen 已启用；约 **15.3 秒**向上快滚，停在 Devin 所在区域，随后 Devin 行出现已启用状态。画面短暂接近黑底，再换到新任务。**屏幕文字：** `Agents`（智能体）、`Codegen`、`Devin`、`Enabled`（已启用）。\n\n### 07 · 17.5–18.9 秒｜评论里 @Devin\n\n[原片 0:17](https://www.youtube.com/watch?v=sbwOQV5zY34&t=17s)。详情标题和评论区先同框；约 **17.8 秒**键入 `@d` 时出现候选，随后输入向 Devin 提问。到段尾，内容快速上移，取景从「任务是什么」换到「对话里说了什么」。**屏幕文字：** `Disable expand button in PR settings when all rows are visible`（当所有行均可见时，禁用 PR 设置中的展开按钮）、`Devin App`（Devin 应用）、`@devin can you take a look?`（@devin 能帮忙看一下吗？）。\n\n### 08 · 18.9–24.2 秒｜读 Devin 的建议\n\n[原片 0:18](https://www.youtube.com/watch?v=sbwOQV5zY34&t=18s)。评论区落位后，同一取景内约从 **19.8 秒**开始逐步写出 Devin 的建议，先是结论和置信度，再是理由和代码例子。回到近黑底时是直接切换，没有把代码动效带进字卡。**屏幕文字：** `Proposed Solution: disable the expand/collapse button in TeamPullRequestSettings.tsx when all rows are already visible. Confidence: High`（建议方案：当所有行均已可见时，禁用 `TeamPullRequestSettings.tsx` 中的展开／折叠按钮。置信度：高）。这里没有执行或合并结果。\n\n### 09 · 24.2–26.4 秒｜四种用途换词\n\n[原片 0:24](https://www.youtube.com/watch?v=sbwOQV5zY34&t=24s)。机位与句头都不动；第一次滚动约从 **24.6 秒**开始，旧词向上退，新词从下方补进同一词位。用途说完后切到 `Linear for`。**屏幕文字：** `Agents for Coding`（用于编程的智能体）、`Agents for DevOps`（用于开发运维的智能体）、`Agents for Triage`（用于问题分流的智能体）、`Agents for Planning`（用于规划的智能体）。\n\n### 10 · 26.4–29.1 秒｜补全片名\n\n[原片 0:26](https://www.youtube.com/watch?v=sbwOQV5zY34&t=26s)。先让 `Linear for` 在原位留下约半秒；**26.9 秒**附近 `Agents` 从下方进入，完整标题约从 **27.0 秒**停到 **29.1 秒**，然后直接切品牌标志。**屏幕文字：** `Linear for`（面向……的 Linear，未补全）、`Linear for Agents`（面向智能体的 Linear）。\n\n### 11 · 29.1–32.66 秒｜品牌收尾\n\n[原片 0:29](https://www.youtube.com/watch?v=sbwOQV5zY34&t=29s)。Linear 图形标与字标居中出现，静止约 **1.8 秒**；约 **31.0 秒**起开始变暗，**32.0 秒**附近基本回到近黑底并留到片尾。**屏幕文字：** `Linear`（品牌名）。片内没有按钮或网址，行动链接在 YouTube 简介，不算进片尾字卡。\n\n## 值得学的手法\n\n1. [用 1.5 秒报名字](https://www.youtube.com/watch?v=sbwOQV5zY34&t=0s)。约 0.6 秒时已经读得到完整片名，开场不急着再解释功能。可借 [motion-text-focus-pull](../../motions/motion-text-focus-pull/PROMPT.md) 的由虚到实；不把原片的具体模糊曲线当成已知参数。\n2. [给操作，再给可审查的产物](https://www.youtube.com/watch?v=sbwOQV5zY34&t=1s)。约 13.3 秒里，同一条任务从分派走到 PR 审查；先看状态，再看产物。结果区的推近、压暗可借 [shot-ui-focus-pull](../../shots/shot-ui-focus-pull/PROMPT.md)，库条目的引线不是原片手法；整片的编排可对照 [film-launch-30s-interface](../../films/film-launch-30s-interface/PROMPT.md)。\n3. [把时间花在答复上](https://www.youtube.com/watch?v=sbwOQV5zY34&t=17s)。@ 提问约 1.4 秒，答复约 5.3 秒；观众更需要看清产出，而不是反复看输入过程。\n4. [2.2 秒过 4 句三词字卡](https://www.youtube.com/watch?v=sbwOQV5zY34&t=24s)。前 2 词固定，每次只需重读 1 个词；可以套用 [motion-text-word-swap](../../motions/motion-text-word-swap/PROMPT.md)，把词序和词数换成自己的。\n5. [把产品名和字标分开停留](https://www.youtube.com/watch?v=sbwOQV5zY34&t=26s)。完整片名停约 2.1 秒，字标静止约 1.8 秒后才淡出。原片不是有按钮和网址的 CTA 卡，不必为了模仿而硬加。\n\n**适合：** 观众熟悉任务列表、评论和审查的工具发布；能拿出一个可审查产物，再展示一个不同协作入口的功能。\n\n**不适合：** 要逐步交代权限和设置的教程；把密集横屏代码原样缩进竖屏、还要求读清的投放；必须在片尾突出点击入口的转化广告。\n\n**配乐节奏：** `null`。未核实曲目、BPM 或剪辑点是否对拍，不用画面的快慢反推音乐。\n\n## 照这个结构写你自己的片\n\n> 用我提供的产品名、目标观众、界面素材，以及真实的输入和输出，写一支约 33 秒、16:9 的界面发布片。先用约 1.5 秒报名字；再用约 13 秒呈现「在原界面发起操作 → 原位看见状态变化 → 跟进一条具体任务 → 给出可验证的产物」；用约 2.5–3 秒把观众带到另一个入口，再给约 1.5 秒发起第二个操作、约 5 秒看回应。最后用约 2 秒把 3–4 个额外场景做成固定句头、只换末词的字卡，再留约 6 秒给产品名、品牌和淡出。输出逐段起止秒、目的、画面、镜头、转场、双语屏幕字和可选库内手法；相邻时间必须首尾相接。可以借用原片的证据顺序和时间比例，不照搬 Linear 的品牌、界面、文案、标志、配乐或画面。若场景里只有提案，别剪成已经执行；需要转化时可另设计自己的 CTA，并把阅读时间留出来。\n\n## 拿不准\n\n- **音乐：** [原片](https://www.youtube.com/watch?v=sbwOQV5zY34)的配乐出处、BPM、是否对拍未核实；不写推测值。\n- **精确剪辑帧和实现：** 抽样边界约到 0.1 秒；活动区抬高、局部压暗与开场文字变清晰可在[原片](https://www.youtube.com/watch?v=sbwOQV5zY34)核对，但无法从成片确定原工程是镜头、合成层还是 UI 滚动实现，也不推断缓动参数。\n- **小字：** [原片界面](https://www.youtube.com/watch?v=sbwOQV5zY34&t=8s)内的时间标签、完整长回复和底部代码细节未逐字符确认，因此只转录核对得上的关键字句。\n"
+  },
+  {
+    "id": "breakdown-notion-3-agents-2025",
+    "layer": "breakdown",
+    "status": "published",
+    "title": {
+      "zh": "Notion 3.0：Agents 发布片拆解",
+      "en": "Introducing Notion 3.0: Agents — Launch Film Breakdown"
+    },
+    "summary": {
+      "zh": "用约 4 秒说清谁派活、谁执行，再让同一张缺陷看板依次长出记录、负责人和摘要，最后按会议更新状态，用可见的结果证明 Agent 能把活做完。",
+      "en": "The film takes about four seconds to say who assigns and who executes, then proves the agent's value by adding records, owners, and summaries to one bug dashboard before updating its statuses from a meeting."
+    },
+    "source": {
+      "brand": "Notion",
+      "title": "Introducing Notion 3.0: Agents",
+      "url": "https://www.youtube.com/watch?v=R1cF4T4lgI4",
+      "platform": "youtube",
+      "published": "2025-09-18",
+      "duration": 90,
+      "aspect": "16:9",
+      "views": "15,761,985（2026-12-02）"
+    },
+    "structure": "interface",
+    "purposes": [
+      "launch",
+      "feature"
+    ],
+    "platforms": [
+      "youtube",
+      "bilibili",
+      "website"
+    ],
+    "beats": [
+      {
+        "id": "split-the-work",
+        "start": 0,
+        "duration": 4.04,
+        "purpose": {
+          "zh": "一句话交代用户与 Agent 的分工。",
+          "en": "Establish the division of work between user and agent."
+        },
+        "visual": {
+          "zh": "浅底中央先出现角色图形，再分两行显示承诺；第一行说谁派活，第二行答谁执行。",
+          "en": "A character appears on a pale background, then a two-line promise states who assigns the work and who does it."
+        },
+        "camera": "固定在居中构图；动的是角色和文字。 / The composition stays centered; the character and type supply the motion.",
+        "transition": "硬切到完整工作区。 / Hard cut to the full workspace.",
+        "copy": {
+          "zh": "你分派任务。你的 Agent 负责干活。",
+          "en": "You assign the tasks.\nYour Agents do the work."
+        }
+      },
+      {
+        "id": "pick-a-real-task",
+        "start": 4.04,
+        "duration": 6,
+        "purpose": {
+          "zh": "给承诺配一项具体待办，并让观众看到 Agent 从哪里打开。",
+          "en": "Give the promise a concrete to-do and show where to open the agent."
+        },
+        "visual": {
+          "zh": "从 Andy 的工作区进入待办局部，「建缺陷看板」出现在列表首项；随后右侧出现 Agent 面板。",
+          "en": "Andy's workspace gives way to a close view of the to-dos, led by the dashboard task; the agent panel then appears on the right."
+        },
+        "camera": "先给页面全貌，约 5 秒快速推近待办，再把取景移向右侧面板。 / Establish the whole page, push into the to-dos around 5s, then reframe on the right panel.",
+        "transition": "从工作区界面硬切到浅底角色设置。 / Hard cut from the workspace to agent customization on a pale background.",
+        "copy": {
+          "zh": "Andy 的工作台；待办；搭建缺陷追踪看板；今天我能帮你做什么？",
+          "en": "Andy's OS\nTo-dos\nBuild bug tracking dashboard\nHow can I help you today?"
+        },
+        "uses": [
+          "shot-ui-focus-pull"
+        ]
+      },
+      {
+        "id": "make-it-a-teammate",
+        "start": 10.04,
+        "duration": 11.17,
+        "purpose": {
+          "zh": "在派活前展示 Agent 的外观和角色可以定制。",
+          "en": "Show that the agent's appearance and role can be customized before assigning work."
+        },
+        "visual": {
+          "zh": "并排头像选项过渡到名称和配置选择，随后出现 Bug Wrangler 角色与带口吻的问候。",
+          "en": "A row of avatar choices gives way to name and profile controls, followed by the Bug Wrangler persona and its stylized greeting."
+        },
+        "camera": "以居中角色为锚点，下面换选项和设置，再给问候一个更大的角色构图。 / Keep the character as the central anchor while the choices change below, then feature it larger for the greeting.",
+        "transition": "切回右侧 Agent 面板，准备输入任务。 / Cut back to the right-hand agent panel, ready for the prompt.",
+        "copy": {
+          "zh": "名称；配置；默认；缺陷管家；你好，伙计！",
+          "en": "Name\nProfile\nDefault\nBug Wrangler\nHowdy, Partner!"
+        }
+      },
+      {
+        "id": "type-a-real-request",
+        "start": 21.21,
+        "duration": 10.79,
+        "purpose": {
+          "zh": "给出看板和三处资料来源，让任务有明确的交付物与输入。",
+          "en": "Specify the dashboard as a deliverable and name the three sources it should draw from."
+        },
+        "visual": {
+          "zh": "Agent 面板里开始输入，切到大字和输入光标，再回界面补齐 Slack、Notion 和邮件三处来源。",
+          "en": "Typing begins in the agent panel, cuts to oversized text and a caret, and returns to the UI to finish naming Slack, Notion, and email."
+        },
+        "camera": "面板全景与打字极特写交替；完成请求时回到能读整句的面板取景。 / Alternate between the panel and an extreme typing close-up, then return to a readable full-prompt view.",
+        "transition": "完整请求留在面板后，硬切到独立的处理状态。 / After the full request is visible, hard cut to the standalone progress view.",
+        "copy": {
+          "zh": "建一个缺陷追踪看板……用 Slack、Notion 和我的邮件中的反馈填充。",
+          "en": "Create a bug tracking dashboard...populate with feedback from Slack and Notion and my emails."
+        }
+      },
+      {
+        "id": "show-the-wait",
+        "start": 32,
+        "duration": 2.46,
+        "purpose": {
+          "zh": "在输入与结果之间交代 Agent 正在工作。",
+          "en": "Make it clear the agent is working between the request and the result."
+        },
+        "visual": {
+          "zh": "浅底上只保留角色和大号状态，先 Thinking，后 Crafting。",
+          "en": "A pale background isolates the character and a large status that changes from Thinking to Crafting."
+        },
+        "camera": "固定角色和文字的相对位置，由角色和状态变化提供动势。 / Lock the character and text in place relative to each other; animate the character and status.",
+        "transition": "硬切到已出现标题的看板页面。 / Hard cut to the newly titled dashboard page.",
+        "copy": {
+          "zh": "思考中；构建中",
+          "en": "Thinking\nCrafting"
+        }
+      },
+      {
+        "id": "build-and-fill",
+        "start": 34.46,
+        "duration": 10.71,
+        "purpose": {
+          "zh": "先给看板骨架，再展示从哪里搜来资料，最后让表格出现记录。",
+          "en": "Show the dashboard skeleton, where the inputs came from, and finally the table filling with records."
+        },
+        "visual": {
+          "zh": "左侧显示看板说明和缺陷表，右侧从构建进度切到整理报告和搜索结果；再回并排全貌，表格中出现缺陷行。",
+          "en": "Dashboard instructions and a bug table sit on the left; the agent pane moves from build progress to report compilation and search results. Back in the split view, bug rows appear in the table."
+        },
+        "camera": "从双栏取景推向右侧搜索过程，再拉回让左侧表格与右侧过程同屏。 / Move from the split view into the right-hand search activity, then widen to show activity and table together.",
+        "transition": "从看板与过程同屏硬切到独立的追问框。 / Hard cut from the split dashboard to a standalone follow-up prompt.",
+        "copy": {
+          "zh": "缺陷追踪看板；正在构建你的缺陷追踪数据库；正在整理缺陷报告；已搜索“缺陷报告”；正在更新数据库。",
+          "en": "Bug Tracking Dashboard\nBuilding your bug tracking database.\nCompiling bug reports\nSearched for \"bug reports\"\nUpdating database."
+        },
+        "uses": [
+          "shot-ui-focus-pull"
+        ]
+      },
+      {
+        "id": "assign-owners",
+        "start": 45.17,
+        "duration": 6.66,
+        "purpose": {
+          "zh": "用一次追问展示 Agent 会编辑已建看板，而不只是生成新页。",
+          "en": "Use a follow-up to show the agent editing the existing dashboard, not just creating a new page."
+        },
+        "visual": {
+          "zh": "追问框要求分派给合适的工程师；回到同一张缺陷表后，负责人一列出现并逐行填入姓名。",
+          "en": "The prompt asks for the appropriate engineers to be assigned; back on the same table, an Assignee column appears and names populate the rows."
+        },
+        "camera": "从居中输入框切回整页，再切近表格，让负责人列和姓名可读。 / Cut from the centered prompt to the full page, then in to the table so the Assignee column and names can be read.",
+        "transition": "从已填的表格切回相同构图的追问框。 / Cut from the populated table back to the same follow-up layout.",
+        "copy": {
+          "zh": "把什么活交给我搞定？；并分派给合适的工程师；负责人",
+          "en": "What can I wrangle up for ya?\nand assign the appropriate engineers\nAssignee"
+        }
+      },
+      {
+        "id": "open-the-summary",
+        "start": 51.83,
+        "duration": 8.34,
+        "purpose": {
+          "zh": "再用一条追问，把交付从表格字段推进到单条缺陷详情。",
+          "en": "Use another follow-up to move from editing table fields to producing a single issue's detail."
+        },
+        "visual": {
+          "zh": "输入框要求给每条缺陷写摘要；先回表格，再露出右侧 PDF 导出故障详情及其摘要内容。",
+          "en": "The prompt asks for a summary for each bug; the film returns to the table, then reveals the PDF export issue and its detail text on the right."
+        },
+        "camera": "固定追问构图后切近表格，再把表格和右侧详情放到同一取景。 / Hold the follow-up framing, cut in on the table, then show the table and issue detail together.",
+        "transition": "从缺陷详情转到会议页，换成下一次更新所用的输入。 / Move from the issue detail to the meeting page, changing the input for the next update.",
+        "copy": {
+          "zh": "并为每条缺陷写一份摘要；PDF 导出功能生成损坏的文件；问题概述",
+          "en": "AND write a summary for each bug\nPDF export feature generates corrupted files\nIssue Overview"
+        }
+      },
+      {
+        "id": "bring-in-the-meeting",
+        "start": 60.17,
+        "duration": 5.83,
+        "purpose": {
+          "zh": "先展示会议材料是如何出现的，再让观众看懂下段引用的是什么。",
+          "en": "Show the meeting material first so the reference in the next prompt has context."
+        },
+        "visual": {
+          "zh": "会议页切到独立的音频波形，再切到转录视图，会议发言文字逐步显示。",
+          "en": "The meeting page cuts to an isolated audio waveform and then to a transcript view where the spoken text builds up."
+        },
+        "camera": "从页面切离到居中波形，再以近景取到转录标签和正文。 / Leave the page for a centered waveform, then show the transcript tabs and text in close view.",
+        "transition": "切到同一套追问框，会议标题随后作为指令引用出现。 / Cut to the recurring follow-up field, where the meeting title appears as a prompt reference.",
+        "copy": {
+          "zh": "缺陷捕手双周会；转录；缺陷捕手会议 @今天",
+          "en": "Bug Catchers Bi-Weekly Meeting\nTranscript\nBug Catchers Meeting @Today"
+        }
+      },
+      {
+        "id": "verify-status-changes",
+        "start": 66,
+        "duration": 7.17,
+        "purpose": {
+          "zh": "用同一张表的状态变化证明 Agent 能按新信息回写。",
+          "en": "Prove the agent can write back new information by changing statuses on the same table."
+        },
+        "visual": {
+          "zh": "追问要求按会议更新缺陷表；约 70.75 秒切到状态列的近景，数行状态先后变为 Complete。",
+          "en": "The follow-up requests an update from the meeting; around 70.75s a close view of the status column shows rows changing to Complete in sequence."
+        },
+        "camera": "居中输入框基本固定，随后直接切近状态列。 / Keep the prompt centered, then cut straight into the status column.",
+        "transition": "硬切到角色的直接完工反馈。 / Hard cut to the character's explicit completion response.",
+        "copy": {
+          "zh": "按缺陷捕手今天的会议更新缺陷追踪表；已完成",
+          "en": "Update bug tracker based on Bug Catchers Meeting Today\nComplete"
+        }
+      },
+      {
+        "id": "one-agent-to-many",
+        "start": 73.17,
+        "duration": 8.96,
+        "purpose": {
+          "zh": "给单一任务收尾，再把观众的想象从一个角色扩到一组 Agent。",
+          "en": "Close the single workflow, then expand the idea from one persona to a team of agents."
+        },
+        "visual": {
+          "zh": "角色先报完工，再问下一步做什么；Bug Wrangler 随后独立亮相，周围逐渐露出多个带名称的 Agent。",
+          "en": "The character confirms completion and asks what to build next; Bug Wrangler then appears alone before more named agents come into view around it."
+        },
+        "camera": "先固定角色与反馈构图；切到单个署名角色后逐步拉远，让网格扩展到画面边缘。 / Hold the character-and-response layout; cut to one labeled avatar, then pull back as the grid extends to the edges.",
+        "transition": "从密集头像网格切回浅底大字。 / Cut from the dense avatar grid to large type on a pale background.",
+        "copy": {
+          "zh": "好耶，全部完成！接下来我们做什么？；缺陷管家；代码审查员",
+          "en": "Yeehaw, all complete!\nWhat should we build next?\nBug Wrangler\nCode Reviewer"
+        }
+      },
+      {
+        "id": "promise-url-brand",
+        "start": 82.13,
+        "duration": 7.87,
+        "purpose": {
+          "zh": "把角色蒙太奇收成一句主张，给出网址，再让品牌单独落版。",
+          "en": "Consolidate the role montage into one promise, give the URL, then let the brand close on its own."
+        },
+        "visual": {
+          "zh": "先是角色与两行片尾主张，85.13 秒换成行动语和网址，86.50 秒进入独立品牌落版。",
+          "en": "Characters and a two-line closing claim give way to the action line and URL at 85.13s, then to a separate brand lockup at 86.50s."
+        },
+        "camera": "保持居中轴线，靠字卡更替与标志出现划分三步，不让网址和标志争抢同一屏。 / Keep the center axis and let the title-card changes and logo reveal define the three steps; the URL and logo do not share a card.",
+        "transition": "主张卡切到网址卡，再切入独立标志动画，停在 Notion 字标。 / Cut from the claim to the URL, then to a separate logo animation that resolves on the Notion wordmark.",
+        "copy": {
+          "zh": "你的 Agent 团队已准备好开工；前往 notion.com 开始；Notion",
+          "en": "Your team of Agents\nare ready to work\nGet started at\nnotion.com\nNotion"
+        }
+      }
+    ],
+    "techniques": [
+      {
+        "name": {
+          "zh": "短承诺分两行接力",
+          "en": "Deliver the promise in two successive lines"
+        },
+        "at": 1.17
+      },
+      {
+        "name": {
+          "zh": "从工作区推近一个待办",
+          "en": "Push from the workspace into a single to-do"
+        },
+        "at": 5,
+        "uses": "shot-ui-focus-pull"
+      },
+      {
+        "name": {
+          "zh": "角色居中，下面换设置",
+          "en": "Keep the character centered while switching settings below"
+        },
+        "at": 10.04
+      },
+      {
+        "name": {
+          "zh": "把正在输入的字和光标放大",
+          "en": "Enlarge the live typing and caret"
+        },
+        "at": 22.96
+      },
+      {
+        "name": {
+          "zh": "用两条状态词交代等待",
+          "en": "Bridge the wait with two progress labels"
+        },
+        "at": 32
+      },
+      {
+        "name": {
+          "zh": "从看板推近一处搜索过程",
+          "en": "Push in from the dashboard to one search activity"
+        },
+        "at": 37,
+        "uses": "shot-ui-focus-pull"
+      },
+      {
+        "name": {
+          "zh": "复用追问框，再切回同一张表",
+          "en": "Reuse the follow-up frame, then cut back to the same table"
+        },
+        "at": 45.17
+      },
+      {
+        "name": {
+          "zh": "从一整张表切到一条缺陷详情",
+          "en": "Go from the whole table to one issue detail"
+        },
+        "at": 57.33
+      },
+      {
+        "name": {
+          "zh": "用波形把会议页接到转录",
+          "en": "Connect the meeting page to its transcript with a waveform"
+        },
+        "at": 61.5
+      },
+      {
+        "name": {
+          "zh": "切近状态列，用逐行变化作证",
+          "en": "Cut in on the status column and let row changes prove the edit"
+        },
+        "at": 70.75
+      },
+      {
+        "name": {
+          "zh": "从一个角色拉远露出角色网格",
+          "en": "Pull back from one character to reveal a grid"
+        },
+        "at": 75.46
+      },
+      {
+        "name": {
+          "zh": "主张、网址、标志分屏收尾",
+          "en": "Close on separate promise, URL, and logo cards"
+        },
+        "at": 82.13
+      }
+    ],
+    "rhythm": null,
+    "lessons": {
+      "zh": [
+        "先用约 4 秒讲清分工：承诺只做 2 行、共 9 个英文词；4.04 秒就切到产品界面。",
+        "把原始请求留出约 11 秒，但不让一屏小字撑满全段：先切约 2 秒打字特写，再回到面板读完输入和 3 处来源。",
+        "请求与结果之间只用约 2.5 秒、2 个状态词；把解释时间用在后面的搜索过程和实际表格上。",
+        "建好看板后约 28 秒内，3 次追问都改同一张表：一次给负责人、一次给详情摘要、一次更新状态。每次只找一个可见的变化当证据。",
+        "保留约 8 秒收尾，顺序是主张、网址、标志；原片网址独占约 1.4 秒。自己的网址更长时应延长停留，不必照抄这个秒数。"
+      ],
+      "en": [
+        "Take about four seconds to establish the division of labor: two lines, nine English words, then a cut to the product UI at 4.04s.",
+        "Give the initial request about eleven seconds without making it all small type: spend roughly two seconds on the typing close-up, then return to the panel to finish the prompt and name its three sources.",
+        "Bridge the prompt and the result with about 2.5 seconds and two progress labels; let the later search view and real table explain the work.",
+        "Use one table for three follow-ups in about 28 seconds: add owners, write an issue summary, and update statuses. Give each follow-up one visible change as proof.",
+        "Reserve roughly eight seconds for the promise, URL, and logo, in that order. The original gives the URL about 1.4 seconds on its own; allow longer for a more complex address."
+      ]
+    },
+    "fit": {
+      "zh": [
+        "能创建并继续编辑同一个工作成果的 Agent、自动化或协作工具。",
+        "有可读的真实界面，可用字段、状态或内容的变化证明功能。"
+      ],
+      "en": [
+        "Agents, automation, or collaboration tools that create and then update one persistent artifact.",
+        "Products with readable real UI that can prove a feature through a change in a field, status, or content."
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "没有前后可见差异、只能用概念画面解释的功能。",
+        "必须在十几秒内传达完整操作说明，或必须同时读多个密集面板的投放。"
+      ],
+      "en": [
+        "Features without a visible before-and-after that need conceptual explanation instead.",
+        "Placements that need full operating instructions in a few seconds or require reading several dense panes at once."
+      ]
+    },
+    "tags": [
+      "product-launch",
+      "ai-agent",
+      "interface-demo",
+      "workflow",
+      "typography"
+    ],
+    "accuracy": "frame-sampled",
+    "license": "CC-BY-4.0",
+    "markdown": "# Notion 3.0：Agents 发布片拆解\n\n一句话：开头约 4 秒讲清「你派活，Agent 干活」，随后一直用同一张缺陷看板证明这件事：先建表，再分派、补摘要，最后按会议更新状态。\n\n- 原片：[Introducing Notion 3.0: Agents](https://www.youtube.com/watch?v=R1cF4T4lgI4)，Notion 官方频道，2025-09-18 发布，90 秒，16:9；播放页显示 **15,761,985 次**（2026-12-02 查询）。\n- 时间轴精度：`frame-sampled`。以 YouTube 原片为准，用 FFmpeg 每 0.5 秒抽帧，并用相邻帧变化检测复核主要切点；表中是叙事段边界，不是逐镜清单。回看链接跳到段落起点之前的整数秒。屏幕文案只摘对结构有用且清楚可辨的部分，中文为译文。\n- `CC-BY-4.0` 仅适用于拆解文字，不适用于原片及其素材。\n\n## 结构总表\n\n| 段 | 起止秒 | 目的 | 画面 | 手法 |\n| --- | ---: | --- | --- | --- |\n| [01 分工](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=0s) | 0.00–4.04 | 先说谁派活、谁执行 | 浅底角色和两行短句 | 两行接力 |\n| [02 找到任务](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=4s) | 4.04–10.04 | 用具体任务落地承诺 | Andy 工作区、待办、右侧 Agent 面板 | 全貌推到待办，再移向面板 |\n| [03 定制角色](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=10s) | 10.04–21.21 | 把工具变成可以设定角色的同事 | 头像、名称、配置与角色问候 | 中心角色不换，周围设置换 |\n| [04 输入任务](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=21s) | 21.21–32.00 | 交代交付物及三处输入来源 | 面板与打字极特写交替 | 放大字和光标，再回面板 |\n| [05 交代等待](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=32s) | 32.00–34.46 | 让观众知道 Agent 已开始工作 | 浅底角色与两条状态 | 短状态过桥 |\n| [06 建表并找资料](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=34s) | 34.46–45.17 | 证明建了东西、资料有来处 | 左侧看板，右侧搜索，回到表格填入记录 | 全貌 → 过程特写 → 全貌 |\n| [07 分派负责人](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=45s) | 45.17–51.83 | 证明能继续编辑原有成果 | 追问框、负责人列、姓名 | 重复追问构图，用一列变化作证 |\n| [08 写摘要](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=51s) | 51.83–60.17 | 证明能补单条记录的内容 | 追问、缺陷表、PDF 导出故障详情 | 从整表转向单条详情 |\n| [09 引入会议](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=60s) | 60.17–66.00 | 交代下一次更新的输入 | 会议页、音频波形、会议转录 | 以波形过桥 |\n| [10 回写状态](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=66s) | 66.00–73.17 | 证明新信息能回写表格 | 追问框与逐行变为 Complete 的状态列 | 直接切近结果 |\n| [11 从一个到一组](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=73s) | 73.17–82.13 | 给任务结案，并扩大应用想象 | 完工反馈、单个署名角色、头像网格 | 从单个角色拉远揭示一组 |\n| [12 主张、网址、品牌](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=82s) | 82.13–90.00 | 总结能做什么、去哪开始、记住谁 | 主张卡、网址卡、Notion 字标 | 三屏各传一个信息 |\n\n## 逐段说明\n\n### 01｜分工（4.04 秒）\n角色在浅底中央立住构图，短句分两行出现；第一行把任务交给用户，第二行转给 Agent。字卡不塞功能列表，硬切到第一个产品界面。\n\n**屏幕原文 → 中文：** `You assign the tasks.` / `Your Agents do the work.` →「你分派任务。／你的 Agent 负责干活。」\n\n### 02｜找到任务（6.00 秒）\n先交代整个工作区，约 5 秒推近待办，让「建缺陷看板」有足够字号；取景随后移向右侧 Agent 面板，再切到浅底的角色设置。\n\n**屏幕原文 → 中文：** `Andy's OS` / `To-dos` / `Build bug tracking dashboard` / `How can I help you today?` →「Andy 的工作台／待办／搭建缺陷追踪看板／今天我能帮你做什么？」\n\n### 03｜定制角色（11.17 秒）\n以居中的角色为视觉锚点，下方先换头像选项，再换名称和配置；选到 Bug Wrangler 后，把角色和问候放大成一屏。接着切回 Agent 面板，继续主任务。\n\n**屏幕原文 → 中文：** `Name` / `Profile` / `Default` / `Bug Wrangler` / `Howdy, Partner!` →「名称／配置／默认／缺陷管家／你好，伙计！」\n\n### 04｜输入任务（10.79 秒）\n从工作界面开始，约 22.96 秒切入字和光标的极特写，约 25.17 秒回到面板。先让观众认出要做的看板，再让原句补齐资料来源，最后硬切到处理状态。\n\n**屏幕原文 → 中文：** `Create a bug tracking dashboard...populate with feedback from Slack and Notion and my emails.` →「建一个缺陷追踪看板……用 Slack、Notion 和我的邮件中的反馈填充。」\n\n### 05｜交代等待（2.46 秒）\n画面暂时离开界面，只保留角色和大号状态词。角色和文字的相对位置固定，状态从 Thinking 换到 Crafting；下一拍就切到已出现标题的看板。\n\n**屏幕原文 → 中文：** `Thinking` / `Crafting` →「思考中／构建中」。\n\n### 06｜建表并找资料（10.71 秒）\n左看板、右过程，先让观众知道两边的关系。约 37 秒把视线导向右侧，露出对缺陷报告的整理和搜索；随后拉回双栏，看见表格开始填入记录，接着硬切到追问。\n\n**屏幕原文 → 中文：** `Bug Tracking Dashboard` / `Building your bug tracking database.` / `Compiling bug reports` / `Searched for \"bug reports\"` / `Updating database.` →「缺陷追踪看板／正在构建你的缺陷追踪数据库／正在整理缺陷报告／已搜索“缺陷报告”／正在更新数据库。」\n\n### 07｜分派负责人（6.66 秒）\n居中输入框先给指令，约 48.50 秒回看板，约 49.83 秒切近缺陷表，负责人列逐行出现名字。镜头不要求观众重读全表；看见这一列改变，就切回相同的追问构图。\n\n**屏幕原文 → 中文：** `What can I wrangle up for ya?` / `and assign the appropriate engineers` / `Assignee` →「把什么活交给我搞定？／并分派给合适的工程师／负责人」。\n\n### 08｜写摘要（8.34 秒）\n追问框的版式复用，这次只换要求。先切回缺陷表，约 57.33 秒露出右侧单条详情，标题点明是哪条缺陷；接着换到会议页，为下一次更新准备新输入。\n\n**屏幕原文 → 中文：** `AND write a summary for each bug` / `PDF export feature generates corrupted files` / `Issue Overview` →「并为每条缺陷写一份摘要／PDF 导出功能生成损坏的文件／问题概述」。\n\n### 09｜引入会议（5.83 秒）\n先看到会议页面，再于 61.50 秒切至居中波形，约 62.83 秒切向转录。最后给能读到标签及正文的近景；随后切回追问框，观众能认出新指令引用的是哪场会议。\n\n**屏幕原文 → 中文：** `Bug Catchers Bi-Weekly Meeting` / `Transcript` / `Bug Catchers Meeting @Today` →「缺陷捕手双周会／转录／缺陷捕手会议 @今天」。\n\n### 10｜回写状态（7.17 秒）\n先在居中框输入要按会议更新追踪表，70.75 秒切近状态列。数行依次变为 Complete，后面硬切到角色的完工反馈。状态列先证明做了什么，完工文案再确认。\n\n**屏幕原文 → 中文：** `Update bug tracker based on` + `Bug Catchers Meeting Today`（引用文字）/ `Complete` →「按缺陷捕手今天的会议更新缺陷追踪表／已完成」。\n\n### 11｜从一个到一组（8.96 秒）\n先在固定构图里报完工、问下一步；约 75.46 秒单独给 Bug Wrangler 一个署名镜头，再拉远，让更多带名字的角色围绕它露出来。随后从密集网格切回浅底大字。\n\n**屏幕原文 → 中文：** `Yeehaw, all complete!` / `What should we build next?` / `Bug Wrangler` / `Code Reviewer` →「好耶，全部完成！／接下来我们做什么？／缺陷管家／代码审查员」。\n\n### 12｜主张、网址、品牌（7.87 秒）\n同一居中轴线上，先用两行主张把角色网格收成一句话，85.13 秒切到行动语和网址，86.50 秒进独立品牌落版，最后停在字标。三屏先后出现，不把网址和品牌挤在一起。\n\n**屏幕原文 → 中文：** `Your team of Agents` / `are ready to work` / `Get started at` / `notion.com` / `Notion` →「你的 Agent 团队／已准备好开工／前往／notion.com 开始／Notion」。\n\n## 值得学的手法\n\n1. **4 秒内把分工讲完。** [片头](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=0s)两行共 9 个英文词，4.04 秒就给产品。让下一镜解释承诺，不用第三行再讲一遍。\n2. **不把 11 秒的输入拍成一屏小字。** [原请求](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=21s)中插约 2 秒打字极特写，并回面板让观众读到 3 处来源。想复用 [5 秒的待办推近](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=5s)和 [37 秒附近的搜索过程聚焦](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=37s)，可参照库内 [`shot-ui-focus-pull`](../../shots/shot-ui-focus-pull/entry.json) 的「先交代全貌，再选一个焦点」；不要求复刻它的白纱、虚化或指向提示。\n3. **等待只交代动作，不替结果喊口号。** [32.00–34.46 秒](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=32s)只用 2 个状态词，约 2.5 秒后就能看到看板。把解释留给后面的搜索过程和实际结果。\n4. **3 次追问，始终改同一个成果。** [45.17–73.17 秒](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=45s)共 28 秒，每次选一种能看见的变化：负责人列、单条详情、状态列。用相同的追问构图提醒观众，这是上一步的延续。\n5. **收尾分屏，每屏只承担一件事。** [82.13–90.00 秒](https://www.youtube.com/watch?v=R1cF4T4lgI4&t=82s)约 8 秒，先主张，再单独给网址约 1.4 秒，最后落品牌。自己的地址更长，就给足朗读时间，不必照抄停留时长。\n\n**适合：** 能创建并反复更新同一项成果的 Agent、自动化、协作工具；能把前后差异放进清楚可读的产品界面。\n\n**不适合：** 没有可展示的前后差异、必须靠概念可视化讲解的功能；要求十几秒讲完完整操作，或要求同时读多个密集面板的投放。\n\n**配乐节奏：** 未可靠确认 BPM 或是否按音乐节拍切镜，`rhythm` 记 `null`。上面的节奏建议来自画面切点，不是音乐测量结果。\n\n## 照这个结构写你自己的片\n\n```text\n为【产品】面向【受众】写一支约 90 秒的发布片，目标是让观众相信【用户派出的任务】会真的变成【一个可见成果】。只使用我们提供的真实界面与功能；用占位符标记尚未验证的素材，不捏造操作或结果。\n\n0–4 秒：两行写清用户做什么、产品做什么。4–21 秒：用自己的工作区找出一条具体待办；有必要才展示定制。21–34.5 秒：用实际输入说明交付物和素材来源，给一次打字近景和一个短处理反馈。34.5–45 秒：先给成果骨架，再展示一个清楚的过程和第一批可见结果。45–73 秒：复用同一个追问构图，每次只证明一个变化；如果新输入能改变原成果，先展示它，再拍回写前后。73–82 秒：给任务收尾，交代还能做哪些相关工作。最后约 8 秒：用自己的主张、行动入口和品牌落版收尾，给入口足够的阅读时间。\n\n输出：段号、起止秒、目的、画面、镜头运动、转场、屏幕文案中英版、需要的真实素材。让每个成果镜头回答“它刚刚改了什么”。只借用叙事顺序和展示方法，不照抄 Notion 的措辞、品牌、角色、配色或界面画面。\n```\n\n## 拿不准\n\n- 没有可靠确认配乐 BPM、是否踩点剪辑。会议波形是画面元素，不是配乐分析证据。\n- 只摘了可可靠辨认的字。快速切换的头像设置、小字号搜索项及表格明细不逐字列；追问框摘录不记录开头省略点、光标或引用图标。段落边界为剪辑和叙事标记，段内的动画起落或缓动没有逐帧标定。\n"
+  },
+  {
+    "id": "breakdown-raycast-for-windows-2025",
+    "layer": "breakdown",
+    "status": "published",
+    "title": {
+      "zh": "一个新的开始｜Raycast for Windows",
+      "en": "A New Start | Raycast for Windows"
+    },
+    "summary": {
+      "zh": "把新平台发布拍成一封写给旧「开始」按钮的信：先用旧电脑记忆建立共鸣，再借关机动作揭示新界面。",
+      "en": "Make a platform launch a letter to the old Start button: build recognition with PC memories, then turn a shutdown into the reveal of a new interface."
+    },
+    "source": {
+      "brand": "Raycast",
+      "title": "A New Start | Raycast for Windows",
+      "url": "https://www.youtube.com/watch?v=QTcUR5BjN2M",
+      "platform": "youtube",
+      "published": "2025-11-20",
+      "duration": 52.833,
+      "aspect": "16:9",
+      "views": "13,209（2026-12-02）"
+    },
+    "structure": "montage",
+    "purposes": [
+      "launch",
+      "brand"
+    ],
+    "platforms": [
+      "youtube",
+      "x"
+    ],
+    "beats": [
+      {
+        "id": "dear-start",
+        "start": 0,
+        "duration": 4.5,
+        "purpose": {
+          "zh": "用一个熟悉的按钮点题，把发布片设成一封信。",
+          "en": "Open on a familiar button and frame the launch as a letter."
+        },
+        "visual": {
+          "zh": "颗粒蓝天上的旧 Windows 开始按钮；黑底上逐字出现像素字，随后是带焦点虚线框的旧按钮特写。",
+          "en": "An old Windows Start button against a grainy blue sky; a pixel-font salutation types onto black, followed by a close-up of the button with a dotted focus outline."
+        },
+        "camera": "大体固定；云、逐字输入和光标承担画内运动。 / Mostly fixed; clouds, typing and the cursor provide motion in frame.",
+        "transition": "约 1.83 秒硬切到暗底称呼；4.50 秒硬切到老照片。 / Hard cut to the dark salutation at about 1.83 s, then to a vintage photo at 4.50 s.",
+        "copy": {
+          "zh": "开始；亲爱的「开始」按钮_",
+          "en": "Start; DEAR START BUTTON_"
+        }
+      },
+      {
+        "id": "pc-memories",
+        "start": 4.5,
+        "duration": 10.792,
+        "purpose": {
+          "zh": "让观众靠具体物件认出旧电脑生活，而不是靠产品口号进入故事。",
+          "en": "Build recognition through specific memories of using PCs rather than through a product slogan."
+        },
+        "visual": {
+          "zh": "旧电脑旁的人物照片、幼苗、旧开始菜单、纸牌和太空主题弹球穿插；再接游戏画面、照片、早期社交网页和 YouTube 首页。",
+          "en": "Photos of people at old computers, a seedling, the old Start menu, Solitaire and space-themed pinball are intercut with game footage, another photo, an early social webpage and an early YouTube homepage."
+        },
+        "camera": "多用固定构图；光标、发牌和游戏内运动让画面在硬切之间继续活动。 / Mostly fixed framing, with cursor motion, dealt cards and in-game motion between cuts.",
+        "transition": "约 15.29 秒从早期网页硬切到搜索框特写。 / Hard cut from an early webpage to a search-field close-up at about 15.29 s.",
+        "copy": {
+          "zh": "精选视频；会员登录",
+          "en": "Featured Videos; Member Login"
+        }
+      },
+      {
+        "id": "personal-memories",
+        "start": 15.292,
+        "duration": 9.75,
+        "purpose": {
+          "zh": "把回忆从系统菜单带到人的生活：搜索、视频通话和在电脑上创作。",
+          "en": "Move the memories from system menus to things people did: searching, video calling and making things on a computer."
+        },
+        "visual": {
+          "zh": "搜索框逐字打出一句查询；接笔记本视频、平板视频通话、旧照片。Flash 编辑器里的飞机沿路径起飞，接飞行画面、驾驶舱照片和鼠标近景。",
+          "en": "A query types into a search field, followed by video on a laptop, a tablet video call and old photos. A plane takes off along a path in a Flash editor, followed by flight footage, a cockpit photo and a mouse close-up."
+        },
+        "camera": "固定近景与静态照片为主；约 21 秒视野从编辑器收向飞机。 / Mostly fixed close-ups and still photos; around 21 s the view tightens from the editor toward the plane.",
+        "transition": "编辑器里的飞机接天空里的飞机；段末从手与鼠标硬切蓝屏。 / The plane in the editor leads into a plane in the sky; the hand and mouse cut to a blue screen.",
+        "copy": {
+          "zh": "怎么接吻；2005 年 9 月 13 日",
+          "en": "how to kiss; 9/13/2005"
+        },
+        "uses": [
+          "motion-transition-zoom-through"
+        ]
+      },
+      {
+        "id": "freeze-and-wait",
+        "start": 25.042,
+        "duration": 8.875,
+        "purpose": {
+          "zh": "打断怀旧快剪，把情绪转向卡住、等待和变化。",
+          "en": "Interrupt the nostalgia montage with a feeling of being stuck, waiting and about to move on."
+        },
+        "visual": {
+          "zh": "蓝屏报错接乱码，再接等待界面；之后橙绿管状图形在暗色网格上描线、成形并转动。",
+          "en": "A blue stop screen leads to garbled text and a wait screen; orange and green tubes then draw, assemble and rotate on a dark grid."
+        },
+        "camera": "蓝屏基本固定，乱码段的画面向下漂；后半主要是图形自身转动。 / The error screen holds, the garbled lines drift down, and the graphic itself supplies the rotation in the latter half.",
+        "transition": "约 29.75 秒由等待界面切入彩色图形，图形退暗后切到 CRT 近景。 / Cut from the wait screen to the colored graphic at about 29.75 s; the graphic darkens before the CRT close-up.",
+        "copy": {
+          "zh": "驱动程序 IRQL 不小于或等于（错误代码）；请稍候",
+          "en": "DRIVER_IRQL_NOT_LESS_OR_EQUAL; Please wait"
+        }
+      },
+      {
+        "id": "shut-down",
+        "start": 33.917,
+        "duration": 7.291,
+        "purpose": {
+          "zh": "把一连串故障收束成一个人人读得懂的动作：关机。",
+          "en": "Resolve a chain of failures into one readable system action: shut down."
+        },
+        "visual": {
+          "zh": "CRT 和键盘接重叠的灰色报错框；弹窗在云层上分层漂浮。接着鼠标进入电源菜单，关机选项高亮。",
+          "en": "A CRT and keyboard lead into stacked gray error dialogs floating at different depths over clouds. The cursor then moves into the power menu and highlights Shut down."
+        },
+        "camera": "显示器和键盘用近景；弹窗靠错层和位移制造纵深，电源菜单由光标引导视线。 / Monitor and keyboard close-ups give way to layered dialog motion; the power-menu cursor guides the eye.",
+        "transition": "约 40.67 秒离开电源菜单进入暗底，约 41.21 秒换成带暖光的粒子画面。 / Leave the power menu for a dark frame at about 40.67 s, then enter the warm-lit particle scene at about 41.21 s.",
+        "copy": {
+          "zh": "发生未知错误。；确定；睡眠；关机；重启",
+          "en": "An Unknown Error has occurred.; OK; Sleep; Shut down; Restart"
+        }
+      },
+      {
+        "id": "new-window",
+        "start": 41.208,
+        "duration": 4.042,
+        "purpose": {
+          "zh": "给关机和产品亮相之间留一次视觉重启，用窗口轮廓预告接下来的界面。",
+          "en": "Give shutdown and product reveal a visual reset, and foreshadow the interface with a window silhouette."
+        },
+        "visual": {
+          "zh": "暖光、弧线和漂浮的小点撑满画面；拉远后，雾面光带被收进黑底上的圆角矩形。",
+          "en": "Warm glow, a curved horizon and drifting points fill the view; the pullback contains the misty glow in a rounded rectangle on black."
+        },
+        "camera": "由大面积景象拉远到读得出边缘的窗口状构图。 / Pull back from an immersive view until the window-like edges are visible.",
+        "transition": "圆角构图延续，亮雾渐退、暗色搜索列表露出来。 / Keep the rounded framing as the bright mist recedes and a dark search list appears.",
+        "copy": {
+          "zh": "无可核实的主文案",
+          "en": "No verified headline"
+        },
+        "uses": [
+          "motion-camera-pull-back-reveal"
+        ]
+      },
+      {
+        "id": "raycast-reveal",
+        "start": 45.25,
+        "duration": 2.417,
+        "purpose": {
+          "zh": "短暂给出新产品的真实界面，让观众认出是一个命令启动器。",
+          "en": "Show the new product long enough to recognize it as a command launcher."
+        },
+        "visual": {
+          "zh": "雾面卡片里显出深色 Raycast 搜索窗，搜索栏下有收藏与多条命令。没有逐步演示某条命令如何完成。",
+          "en": "A dark Raycast palette appears inside the frosted card, with a search bar, favourites and multiple commands. It does not walk through a specific command to completion."
+        },
+        "camera": "以居中的窗口为焦点，画面变化主要来自雾层到界面的显现。 / Keep the window centered; the main change is the mist giving way to the interface.",
+        "transition": "约 47.67 秒从界面切向暗底，在暗景上读到片尾标题。 / Cut away from the UI at about 47.67 s, then read the end title against a dark landscape.",
+        "copy": {
+          "zh": "收藏；搜索文件；剪贴板历史；搜索快速链接；搜索片段",
+          "en": "Favourites; Search Files; Clipboard History; Search Quicklinks; Search Snippets"
+        }
+      },
+      {
+        "id": "discover-and-platform",
+        "start": 47.667,
+        "duration": 5.166,
+        "purpose": {
+          "zh": "用一句邀请和一句平台落点收口，让观众记住品牌与发布消息。",
+          "en": "Close on an invitation and platform announcement, leaving the brand and launch news in memory."
+        },
+        "visual": {
+          "zh": "暗色带颗粒的景观上，居中衬线字先写「发现 Raycast」，再换成「现已登陆 Windows」，最后只留白色标志。",
+          "en": "Centered serif type on a dark, grainy landscape reads Discover Raycast, then Now on Windows, before giving way to a white brand mark."
+        },
+        "camera": "文字和标志保持居中，不追随背景的细微变化。 / The copy and mark stay centered rather than following the subtle background motion.",
+        "transition": "同一位置更换两张短字卡，约 51.5 秒换为标志并保留到片尾。 / The two short cards replace one another in place; the mark takes over around 51.5 s and stays to the end.",
+        "copy": {
+          "zh": "发现 Raycast；现已登陆 Windows",
+          "en": "Discover Raycast; Now on Windows"
+        },
+        "uses": [
+          "motion-outro-cta-lockup"
+        ]
+      }
+    ],
+    "techniques": [
+      {
+        "name": {
+          "zh": "像打信一样逐字打出称呼",
+          "en": "Type a salutation like a letter"
+        },
+        "at": 2.25
+      },
+      {
+        "name": {
+          "zh": "旧照片与系统画面轮流硬切",
+          "en": "Intercut old photos and system screens"
+        },
+        "at": 4.5
+      },
+      {
+        "name": {
+          "zh": "用旧菜单的光标带路",
+          "en": "Let the cursor guide the eye in an old menu"
+        },
+        "at": 7.083
+      },
+      {
+        "name": {
+          "zh": "先打出搜索词，再切生活镜头",
+          "en": "Type a query, then cut into everyday life"
+        },
+        "at": 15.292
+      },
+      {
+        "name": {
+          "zh": "推近编辑器里的飞机，接飞行画面（穿越式变体）",
+          "en": "Push into the editor plane and cut to flight footage (a zoom-through variant)"
+        },
+        "at": 21.042,
+        "uses": "motion-transition-zoom-through"
+      },
+      {
+        "name": {
+          "zh": "用蓝屏和等待页突然放慢叙述",
+          "en": "Interrupt the pace with an error screen and a wait state"
+        },
+        "at": 25.042
+      },
+      {
+        "name": {
+          "zh": "让错误弹窗分层堆叠",
+          "en": "Stack error dialogs at different depths"
+        },
+        "at": 36.25
+      },
+      {
+        "name": {
+          "zh": "把关机选项当成叙事转折",
+          "en": "Use the Shut down selection as a story turn"
+        },
+        "at": 39
+      },
+      {
+        "name": {
+          "zh": "拉远，露出圆角窗口的边",
+          "en": "Pull back to reveal the edges of the rounded window"
+        },
+        "at": 42.25,
+        "uses": "motion-camera-pull-back-reveal"
+      },
+      {
+        "name": {
+          "zh": "保留圆角构图，把雾面过渡为界面",
+          "en": "Keep the rounded framing as mist turns into the UI"
+        },
+        "at": 45.25
+      },
+      {
+        "name": {
+          "zh": "两张短字卡接单独标志（无按钮版收尾）",
+          "en": "Two short lines, then the mark alone (a button-free end lockup)"
+        },
+        "at": 47.667,
+        "uses": "motion-outro-cta-lockup"
+      }
+    ],
+    "rhythm": null,
+    "lessons": {
+      "zh": [
+        "前 4.50 秒只建立一个关系：先认出按钮，再读到 3 个词的称呼。开头先给一个大家认识的物件，不急着补背景。",
+        "4.50–15.29 秒用约 10.8 秒给出一串旧电脑记忆；约 10.25 秒是纸牌，11.00 秒就进入弹球。用一眼能认出的物件承接短镜头。",
+        "从约 39 秒能读到关机菜单，到 45.25 秒能认出新界面，隔了约 6 秒。用旧操作带出转折，中间只做一次拉远，露出下一幕要用的窗口轮廓。",
+        "新界面独立占用约 2.42 秒，只承担辨认产品的任务，不同时教操作。只有观众已有场景知识时，才把亮相延迟到全片约 86% 的位置。",
+        "结尾约 5.17 秒，用 2 词邀请、3 词平台提示和单独的标志分开交代三件事；不在同一屏堆满信息。"
+      ],
+      "en": [
+        "Spend the first 4.50 seconds establishing one relationship: recognize the button, then read a three-word salutation. Start with a familiar object rather than background exposition.",
+        "Use roughly 10.8 seconds from 4.50 to 15.29 s for recognizable PC memories. Solitaire arrives around 10.25 s and pinball at 11.00 s; pick objects viewers can identify in a short shot.",
+        "About six seconds separate the readable shutdown menu around 39 s from the recognizable new UI at 45.25 s. Let the old action motivate the turn, then use one pullback to show the shape the next scene will use.",
+        "Give the UI about 2.42 seconds to identify the product, not to teach its controls. Delay the reveal to about 86% of runtime only if viewers already know the context.",
+        "In the final 5.17 seconds, separate a two-word invitation, a three-word platform cue and a standalone mark instead of stacking all three on one card."
+      ]
+    },
+    "fit": {
+      "zh": [
+        "面向熟悉旧平台的用户，发布跨平台版本或下一代产品。",
+        "能用共同经历或具象物件讲清新旧关系、主要目标是品牌记忆的横屏发布片。"
+      ],
+      "en": [
+        "Cross-platform or next-generation launches for an audience already familiar with the old platform.",
+        "Landscape brand launches that can make the old-to-new relationship clear through shared memories or recognizable objects."
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "需要前 3 秒说清产品是什么、能做什么的冷启动广告。",
+        "必须解释使用步骤、证明效率数据或提供片内明确下载入口的片子。"
+      ],
+      "en": [
+        "Cold-audience ads that must explain the product and its value in the first three seconds.",
+        "Videos that must teach a workflow, prove a performance claim or show an explicit in-video download destination."
+      ]
+    },
+    "tags": [
+      "product-launch",
+      "windows",
+      "nostalgia",
+      "montage",
+      "late-reveal",
+      "end-card"
+    ],
+    "accuracy": "frame-sampled",
+    "license": "CC-BY-4.0",
+    "markdown": "# Raycast for Windows（2025-11）宣传片拆解\n\n**一句话总结：** 把新平台发布拍成一封写给旧「开始」按钮的信：先让人认出自己的电脑记忆，再借「关机」把旧世界交给新界面。\n\n**原片：** Raycast 官方 YouTube [《A New Start | Raycast for Windows》](https://www.youtube.com/watch?v=QTcUR5BjN2M)，发布于 **2025-11-20**；16:9，播放页标 **0:53**（1920 × 1080 视频轨元数据为 **52.833 秒**）；**13,209 次播放**（查询日期 **2026-12-02**，取播放页 `viewCount`）。`CC-BY-4.0` 仅指本拆解文字，不适用于原片。\n\n**时间轴依据（`frame-sampled`）：** [Raycast 官方 X 同片](https://x.com/raycast/status/1991491994875543645) 的 1280 × 720 副本为 24 fps；每 0.5 秒取样（共 106 帧），用 FFmpeg 场景差分找候选剪辑点，再用关键帧 OCR 和 [Launchscene 逐镜拆解](https://launchscene.app/v/raycast-a-new-start) 核对镜头顺序、画面内容和主文案。分段是叙事分组，不是官方章节；叠化处以能辨认下一段主体的代表帧为界。表中小数用于复查分析副本；终点采用 YouTube 视频轨时长，跳转链接向下取整。只记录能核实的代表性屏幕文字，不把旁白或视频简介当字卡。\n\n## 结构总表\n\n| 段 | 起止秒 | 目的 | 画面 | 手法 |\n| --- | ---: | --- | --- | --- |\n| [1. 写信给「开始」](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=0s) | 0–4.500 | 给观众一个熟悉的入口 | 云幕上的旧开始按钮、像素字、带焦点框的按钮 | 熟悉物件开场；称呼逐字打出 |\n| [2. 旧电脑记忆](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=4s) | 4.500–15.292 | 用共同记忆建立共鸣 | 老照片、幼苗、开始菜单、纸牌、弹球和旧网页 | 照片与系统画面轮流硬切；光标带路 |\n| [3. 电脑里的生活](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=15s) | 15.292–25.042 | 从操作系统转到人的经历 | 搜索、视频通话、Flash 飞机、驾驶舱照和鼠标 | 输入接实景；相同题材跨镜头接力 |\n| [4. 出错与等待](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=25s) | 25.042–33.917 | 打断回忆快剪 | 蓝屏、乱码、等待提示、橙绿管状图形 | 报错蓝屏打断；等待后让图形慢慢成形 |\n| [5. 选择关机](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=33s) | 33.917–41.208 | 把故障收成一个动作 | CRT、叠报错框、电源菜单 | 弹窗分层；光标指向关机 |\n| [6. 拉出新窗口](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=41s) | 41.208–45.250 | 用窗口轮廓预告亮相 | 暖光粒子画面缩成圆角雾面卡片 | 拉远揭示；为下一拍保留构图 |\n| [7. 亮相](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=45s) | 45.250–47.667 | 让观众认出产品形态 | 圆角暗色搜索窗、收藏与命令 | 雾层退去露出界面；短展示，不做教程 |\n| [8. 发布落点](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=47s) | 47.667–52.833 | 留下平台消息和品牌 | 暗景中两张居中字卡，最后白色标志 | 同位置换字；标志单独留帧 |\n\n## 逐段说明\n\n1. **写信给「开始」｜4.500 秒。** [对看片段](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=0s)。先让旧开始按钮浮在有颗粒的蓝天上。构图大体固定，约 1.83 秒切暗底，像素字逐个打出，末尾下划线像光标；再回到受焦点虚线框圈住的开始按钮，4.50 秒切老照片。**屏幕文字：** `Start` →「开始」；`DEAR START BUTTON_` →「亲爱的『开始』按钮_」。\n2. **旧电脑记忆｜10.792 秒。** [对看片段](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=4s)。静止照片和幼苗之间插入能动的开始菜单、纸牌、弹球、游戏；再切早期社交网页和 YouTube 首页。多用固定构图，运动交给光标、发牌和游戏，不靠每镜都推拉。约 15.29 秒从网页硬切到搜索框。**屏幕文字举例：** `Featured Videos` →「精选视频」；`Member Login` →「会员登录」。\n3. **电脑里的生活｜9.750 秒。** [对看片段](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=15s)。从逐字输入的查询转到笔记本视频、平板视频通话和照片。约 [21 秒](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=21s)，视野从 Flash 编辑器收向飞机，接天空里的飞行画面；驾驶舱旧照之后，固定鼠标近景硬切蓝屏。**屏幕文字：** `how to kiss` →「怎么接吻」；`9/13/2005` →「2005 年 9 月 13 日」。\n4. **出错与等待｜8.875 秒。** [对看片段](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=25s)。蓝屏报错基本固定，之后乱码下漂、等待提示暂时占住画面。约 29.75 秒换到暗网格上的橙绿管状图形；运动来自图形描线、成形和转动，图形退暗后切 CRT。**屏幕文字：** `DRIVER_IRQL_NOT_LESS_OR_EQUAL` →「驱动程序 IRQL 不小于或等于」（错误代码）；`Please wait` →「请稍候」。\n5. **选择关机｜7.291 秒。** [对看片段](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=33s)。CRT 和键盘近景之后，灰色报错框叠起来，在云层背景上分层漂浮；切到电源图标和菜单，再约 [39 秒](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=39s) 用光标与高亮指向关机行。菜单约 40.67 秒退场进入暗底，随后切向暖光粒子画面。**屏幕文字：** `An Unknown Error has occurred.` →「发生未知错误。」；`OK` →「确定」；`Sleep` / `Shut down` / `Restart` →「睡眠」/「关机」/「重启」。\n6. **拉出新窗口｜4.042 秒。** [对看片段](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=41s)。暖光、弧线和散点先像一幅铺满屏幕的景象，约 [42.25 秒](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=42s) 的拉远让人看见它有圆角边界。雾面保留这个窗口轮廓，渐退成产品界面。**屏幕文字：** 无可核实的主文案。\n7. **亮相｜2.417 秒。** [对看片段](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=45s)。搜索窗留在画面中央，雾层变化让深色搜索栏和收藏列表显出来；没有演示选中某条命令后得到什么结果。约 47.67 秒切暗，接片尾字卡。**屏幕文字举例：** `Favourites` →「收藏」；`Search Files` →「搜索文件」；`Clipboard History` →「剪贴板历史」；`Search Quicklinks` →「搜索快速链接」；`Search Snippets` →「搜索片段」。\n8. **发布落点｜5.166 秒。** [对看片段](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=47s)。颗粒暗景上，同一中央位置先出邀请，再换平台信息，约 [51.5 秒](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=51s) 只剩白色标志，保留到结束。字和标志不追随背景的细微变化。**屏幕文字：** `Discover Raycast` →「发现 Raycast」；`Now on Windows` →「现已登陆 Windows」。\n\n## 值得学的手法\n\n1. **开场只做一件事。** [0–4.50 秒](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=0s) 用一个能认出的物件和 3 个词的称呼设定关系。可借这个信息量，不必借旧电脑外观。\n2. **短镜头选一眼就能认的物件。** [约 10.25 秒](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=10s) 给纸牌，11.00 秒就换弹球；约 10.8 秒的回忆段不必解释每个物件。[约 21 秒](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=21s) 的飞机把剪辑从界面带到现实，可以用 [`motion-transition-zoom-through`](../../motions/motion-transition-zoom-through/BRIEF.md) 复刻「推近界面内部，再让内容接管下一幕」；原片是同题材接镜，不等于样例要求的逐像素连续。\n3. **用旧动作带出新画面。** [约 39 秒](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=39s) 能读到关机菜单，到 45.25 秒才认出新界面，中间约 6 秒。过渡只需一次明确的拉远；用 [`motion-camera-pull-back-reveal`](../../motions/motion-camera-pull-back-reveal/BRIEF.md) 实作时，可以把示例的大数字换成一个局部纹理，拉远后露出完整窗口。\n4. **把「认出产品」和「学会使用」分开。** [45.25 秒](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=45s) 才到可读界面，约占全片 86% 的位置；这里只给约 2.42 秒辨认界面，不教操作。只有受众熟悉场景、主目标是品牌记忆时，才值得这么晚亮相。\n5. **把片尾信息分开给。** [末约 5.17 秒](https://www.youtube.com/watch?v=QTcUR5BjN2M&t=47s) 分成 2 词的邀请、3 词的平台提示、单独的标志。可借 [`motion-outro-cta-lockup`](../../motions/motion-outro-cta-lockup/SPEC.md) 的分层落定思路；这是结构变体，原片没有样例里的按钮和网址，也没有整张卡静止两秒以上。\n\n**适合：** 面向熟悉旧平台的人做跨平台发布、换代发布；能找到一件具体旧物讲清新旧关系的横屏品牌片。  \n**不适合：** 必须在前 3 秒讲清产品价值的冷流量广告；需要验证效率数字、示范操作步骤或在片内给明确下载入口的视频。  \n**配乐节奏：** `null`；此处只量化镜头与字卡时长，不据剪得快就断定音乐 BPM 或卡拍。\n\n## 照这个结构写你自己的片\n\n> 你是产品发布片编剧。根据我提供的产品、目标用户、发布消息和自有素材，写一条约 53 秒、16:9 的片子。先找一个这批用户确实熟悉的旧物件、旧动作或旧习惯，用 0–4.5 秒点题；4.5–15.3 秒用一眼可读的场景带出共鸣；15.3–25 秒用真人或真实任务把回忆落到具体经历；25–33.9 秒给一个清楚的摩擦点；33.9–41.2 秒用一个动作结束旧流程；41.2–45.3 秒用局部拉远露出下一幕会继承的轮廓；45.3–47.7 秒给一个真实、可读的产品界面；最后约 5 秒分开给行动语、发布信息和我自己的品牌标记。输出连续时间轴，以及每段的目的、画面、镜头动法、下一段转场、中英文屏幕字和自有素材清单。若受众不熟悉背景或目标是直接转化，把产品亮相前移。只借先共鸣、再告别、后亮相的结构及动作逻辑；不使用 Raycast 或 Windows 的字句、标志、截图、旧照片、音乐或同款视觉。\n\n## 拿不准\n\n- 未直接解码 YouTube 视频流，时间点按官方 X 同片副本抽帧。该副本视频轨约 52.792 秒，YouTube 视频轨元数据 52.833 秒，相差约一帧；无法确认两平台的逐帧差异落在哪里。叠化起落点按代表帧，不当作精确剪辑点。\n- 过渡帧、CRT 小字、游戏 HUD 和部分小号界面文字未完整转录。没有根据 OCR 或第三方描述推断人物身份、图形含义或旁白原文。\n- 未独立核定音乐 BPM、曲名或是否普遍卡拍，`rhythm` 保留 `null`。\n"
+  },
+  {
+    "id": "breakdown-tongyi-lingma-ide-2025",
+    "layer": "breakdown",
+    "status": "published",
+    "title": {
+      "zh": "通义灵码 AI IDE 发布片拆解",
+      "en": "Tongyi Lingma AI IDE Launch Film Breakdown"
+    },
+    "summary": {
+      "zh": "先用发布消息和能力字卡立题，再以 IDE 工作流与个人博客示例证明产品能力，最后给出上线和下载入口。",
+      "en": "It opens with launch news and feature labels, demonstrates the IDE through workflows and a personal-blog example, then closes with availability and a download call to action."
+    },
+    "source": {
+      "brand": "通义灵码 / Tongyi Lingma",
+      "title": "通义灵码AI IDE正式上线啦，编程效率再提升！",
+      "url": "https://www.bilibili.com/video/BV1TG7JzZEcx",
+      "platform": "bilibili",
+      "published": "2025-05-30",
+      "duration": 76.42,
+      "aspect": "16:9",
+      "views": "27,391（2026-12-02）"
+    },
+    "structure": "interface",
+    "purposes": [
+      "launch",
+      "feature"
+    ],
+    "platforms": [
+      "bilibili",
+      "youtube",
+      "website"
+    ],
+    "beats": [
+      {
+        "id": "release-hook",
+        "start": 0,
+        "duration": 7,
+        "purpose": {
+          "zh": "用发布消息和编程体验主张开场，迅速说明主题。",
+          "en": "Open with launch news and a coding-experience claim to establish the subject quickly."
+        },
+        "visual": {
+          "zh": "抽帧可辨「好消息」及「智能的编程体验」字样；开场的具体构图与字效无法从低清样本确认。",
+          "en": "The sampled frames show the phrases “Good news” and “A smarter coding experience”; the exact composition and type animation are unclear in the low-resolution sample."
+        },
+        "camera": "未确认明显镜头运动；以屏幕文案建立开场。 / No clear camera move was verified; on-screen copy establishes the opening.",
+        "transition": "约 7 秒进入产品名与能力介绍；具体转场方式未确认。 / Around 7 s the film moves into the product name and feature introduction; the transition itself is unverified.",
+        "copy": {
+          "zh": "好消息；智能的编程体验",
+          "en": "Good news; A smarter coding experience"
+        }
+      },
+      {
+        "id": "product-and-features",
+        "start": 7,
+        "duration": 13,
+        "purpose": {
+          "zh": "先亮出产品名，再用能力关键词建立接下来演示的预期。",
+          "en": "Name the product, then use feature labels to set expectations for the demonstrations that follow."
+        },
+        "visual": {
+          "zh": "通义灵码 AI IDE 品牌字样与编程智能体、MCP、inline chat、工程感知、记忆感知等标签依次出现。",
+          "en": "Tongyi Lingma AI IDE branding appears with labels including coding agent, MCP, inline chat, engineering awareness and memory awareness."
+        },
+        "camera": "产品名和能力标签为主；界面具体推拉幅度无法确认。 / Product naming and feature labels lead; exact UI push-ins cannot be verified.",
+        "transition": "能力介绍接入 MCP Server 任务演示；硬切或图形过渡未能分辨。 / The feature overview leads into an MCP Server task demo; a hard cut versus a graphic transition could not be distinguished.",
+        "copy": {
+          "zh": "通义灵码 AI IDE；编程智能体；MCP；inline chat；工程感知；记忆感知",
+          "en": "Tongyi Lingma AI IDE; coding agent; MCP; inline chat; engineering awareness; memory awareness"
+        }
+      },
+      {
+        "id": "mcp-workflow",
+        "start": 20,
+        "duration": 8,
+        "purpose": {
+          "zh": "把 MCP 能力落到可读的工程任务，而非只停留在功能名。",
+          "en": "Ground the MCP capability in readable engineering tasks instead of leaving it as a feature name."
+        },
+        "visual": {
+          "zh": "MCP Server 相关界面列出拉取仓库代码、构建环境、更新配置文件等事项；后续采样画面出现完成标记。",
+          "en": "An MCP Server screen lists tasks such as pulling repository code, setting up the environment and updating configuration files; later sampled frames show completion marks."
+        },
+        "camera": "以界面录屏与任务清单为主，未确认虚拟镜头运动。 / Primarily a UI recording and task list; no virtual camera move was verified.",
+        "transition": "任务清单之后转入 IDE 与模型能力画面；具体剪辑点按采帧估算。 / The task list gives way to IDE and model-capability screens; the boundary is estimated from sampled frames.",
+        "copy": {
+          "zh": "MCP Server；拉取仓库代码；构建环境；更新配置文件",
+          "en": "MCP Server; Pull repository code; Set up the environment; Update configuration files"
+        }
+      },
+      {
+        "id": "qwen3-claim",
+        "start": 28,
+        "duration": 7,
+        "purpose": {
+          "zh": "以模型名称和编程能力字样承接工具流程，给出技术背书。",
+          "en": "Follow the tool workflow with a model name and coding-capability label as a technical credential."
+        },
+        "visual": {
+          "zh": "IDE 画面旁出现 Qwen3 与编程能力相关文字；“全球最强”属于片中宣传表述，不作独立事实判断。",
+          "en": "Qwen3 and coding-capability copy appear alongside an IDE view; “world's strongest” is quoted as promotional copy, not independently verified fact."
+        },
+        "camera": "录屏与模型/能力文案同屏；镜头运动不明。 / The recording shares the screen with model and capability copy; camera movement is unclear.",
+        "transition": "随后进入代码分析、对话与补全示例；转场细节未确认。 / The sequence proceeds to code analysis, chat and completion examples; transition details are unverified.",
+        "copy": {
+          "zh": "全球最强开源模型 Qwen3；编程能力",
+          "en": "The world's strongest open-source model, Qwen3; Coding capability"
+        }
+      },
+      {
+        "id": "chat-and-completion",
+        "start": 35,
+        "duration": 10,
+        "purpose": {
+          "zh": "展示 IDE 内对话辅助与代码自动补全两类使用入口。",
+          "en": "Show two IDE workflows: conversational assistance and code completion."
+        },
+        "visual": {
+          "zh": "录屏中可辨文件代码分析及“通过对话和自动补全代码”一类说明；小号编辑器内容无法完整读取。",
+          "en": "The recording shows code analysis and copy about using chat and automatic code completion; small editor text is not fully legible."
+        },
+        "camera": "界面内容变化为主，光标路径和缩放动作无法可靠确认。 / UI changes carry the sequence; cursor path and zoom behavior cannot be reliably confirmed.",
+        "transition": "对话/补全演示接到智能预测与记忆设置说明。 / The chat and completion demo leads into prediction and memory settings.",
+        "copy": {
+          "zh": "分析文件代码；通过对话和自动补全代码",
+          "en": "Analyze file code; Use chat and automatic code completion"
+        }
+      },
+      {
+        "id": "prediction-and-memory",
+        "start": 45,
+        "duration": 6,
+        "purpose": {
+          "zh": "补充说明预测能力可设置，并把记忆功能关联到开发者习惯。",
+          "en": "Add that prediction can be configured and connect memory to a developer's habits."
+        },
+        "visual": {
+          "zh": "画面文字提到智能预测、支持设置，以及自动记忆开发者的编程习惯。",
+          "en": "On-screen copy mentions intelligent prediction, configurable settings and automatically remembering a developer's coding habits."
+        },
+        "camera": "功能标签与设置画面为主；具体动画未确认。 / Feature labels and settings UI lead; exact animation is unverified.",
+        "transition": "功能说明后转向个人博客示例；过渡方式未确认。 / The feature explanation gives way to a personal-blog example; the transition is unverified.",
+        "copy": {
+          "zh": "智能预测；支持设置；自动记忆开发者的编程习惯",
+          "en": "Intelligent prediction; Configurable settings; Automatically remember a developer's coding habits"
+        }
+      },
+      {
+        "id": "blog-output",
+        "start": 51,
+        "duration": 13,
+        "purpose": {
+          "zh": "把前面的 IDE 能力落到一个具体作品目标，并展示博客示例。",
+          "en": "Ground the preceding IDE capabilities in a concrete project goal and show a blog example."
+        },
+        "visual": {
+          "zh": "采样画面出现“构建个人博客网站”任务文字及代码/页面示例，随后以“通过代码实现创意”收束该段。",
+          "en": "Sampled frames show the task “Build a personal blog website” with code/page imagery, followed by “Bring ideas to life with code.”"
+        },
+        "camera": "从编辑器内容转向博客示例；具体推拉与鼠标路径未确认。 / The sequence moves from editor content to the blog example; exact zoom and cursor path are unverified.",
+        "transition": "约 64 秒从作品示例进入品牌收尾信息。 / Around 64 s the project example gives way to the closing brand message.",
+        "copy": {
+          "zh": "构建个人博客网站；通过代码实现创意",
+          "en": "Build a personal blog website; Bring ideas to life with code"
+        }
+      },
+      {
+        "id": "availability",
+        "start": 64,
+        "duration": 6,
+        "purpose": {
+          "zh": "从功能示例转向产品上线信息，交代当前可用状态。",
+          "en": "Shift from the feature example to launch information and state that the product is available."
+        },
+        "visual": {
+          "zh": "品牌与收尾字卡出现，文字说明通义灵码 AI IDE 已在灵码官网全面上线。",
+          "en": "Branding and closing copy appear, stating that Tongyi Lingma AI IDE is fully available on the Lingma website."
+        },
+        "camera": "字卡/品牌画面为主；具体运动不明。 / Primarily closing copy and branding; exact motion is unclear.",
+        "transition": "上线信息继续到下载提示与片尾品牌画面。 / Availability copy continues into the download prompt and final brand screen.",
+        "copy": {
+          "zh": "轻松玩转代码开发；通义灵码 AI IDE 目前已在灵码官网全面上线",
+          "en": "Make coding easy; Tongyi Lingma AI IDE is now fully available on the Lingma website"
+        }
+      },
+      {
+        "id": "download-close",
+        "start": 70,
+        "duration": 6.42,
+        "purpose": {
+          "zh": "用直接下载指令与品牌尾卡给观众一个明确下一步。",
+          "en": "Give viewers a clear next step with a direct download prompt and brand end card."
+        },
+        "visual": {
+          "zh": "字卡写有点击下载、试用邀请及英文品牌试用文案；最后画面细节以低清采样为限。",
+          "en": "The cards show a download prompt, an invitation to try it and an English brand trial line; the low-resolution sample limits detail on the final frame."
+        },
+        "camera": "片尾文案/品牌卡；无法确认是否有额外镜头运动。 / Closing copy and brand card; additional camera movement could not be confirmed.",
+        "transition": "以品牌尾卡结束；末帧边界取解复用视频轨时长 76.42 秒。 / Ends on the brand card; the final boundary uses the 76.42-second decoded video-track duration.",
+        "copy": {
+          "zh": "点击即可直接下载；快去试试吧；Tongyi Lingma is open for trial",
+          "en": "Click to download directly; Give it a try; Tongyi Lingma is open for trial"
+        },
+        "uses": [
+          "motion-outro-cta-lockup"
+        ]
+      }
+    ],
+    "techniques": [
+      {
+        "name": {
+          "zh": "先用发布提示立题，再揭示产品体验主张",
+          "en": "Lead with launch news, then state the product-experience promise"
+        },
+        "at": 0
+      },
+      {
+        "name": {
+          "zh": "先列能力标签，再进入具体 IDE 任务",
+          "en": "List feature labels before moving into concrete IDE tasks"
+        },
+        "at": 7
+      },
+      {
+        "name": {
+          "zh": "把 MCP 能力拆成可见的工程任务清单",
+          "en": "Translate MCP capability into a visible list of engineering tasks"
+        },
+        "at": 20
+      },
+      {
+        "name": {
+          "zh": "用模型名与编程能力字卡做技术背书",
+          "en": "Use a model name and coding-capability card as technical credentials"
+        },
+        "at": 28
+      },
+      {
+        "name": {
+          "zh": "把对话、补全、预测与记忆分成相邻短示例",
+          "en": "Separate chat, completion, prediction and memory into adjacent short examples"
+        },
+        "at": 35
+      },
+      {
+        "name": {
+          "zh": "用个人博客任务连接工具演示与作品结果",
+          "en": "Connect the tool demo to a visible outcome through a personal-blog task"
+        },
+        "at": 51
+      },
+      {
+        "name": {
+          "zh": "把上线消息与下载行动放在片尾分开交代",
+          "en": "Reserve the ending for availability news and a distinct download action"
+        },
+        "at": 64,
+        "uses": "motion-outro-cta-lockup"
+      }
+    ],
+    "rhythm": null,
+    "lessons": {
+      "zh": [
+        "0–20 秒先让观众认出产品并建立功能地图；随后用可辨任务名代替抽象功能堆叠，开场信息应服务于后续演示。",
+        "约 20–28 秒用 MCP Server 的 3 个任务名（拉取仓库、构建环境、更新配置）做一段流程证明；同一屏只保留观众需要读懂的步骤。",
+        "35–64 秒将对话/补全等能力接到一个个人博客目标，给功能介绍一个具体结果；复用时应展示真实生成结果，不把模型宣传语当性能证据。",
+        "片尾约 12.42 秒分开交代上线状态与下载行动；同一结尾只保留一个下一步，品牌字样不要与功能清单争抢注意力。"
+      ],
+      "en": [
+        "Use the first 20 seconds to identify the product and map its capabilities. Follow with readable task names rather than an abstract feature pile; the opening should set up the demo.",
+        "Around 20–28 seconds, use three MCP Server task labels (pull a repository, set up the environment, update configuration) as workflow proof. Keep each screen to the steps viewers need to understand.",
+        "Connect chat and completion features to a personal-blog goal in the 35–64 second section. When adapting the structure, show a real generated outcome and do not treat model marketing copy as performance evidence.",
+        "Use the final roughly 12.42 seconds to separate availability from the download action. Leave one next step and keep the brand from competing with a feature list."
+      ]
+    },
+    "fit": {
+      "zh": [
+        "需要在约 60–90 秒内发布新 IDE、开发工具或 AI 功能，且有可录制的真实界面。",
+        "能用一条具体任务把多个功能点串到可见作品或代码结果的产品片。",
+        "适合横屏、允许片头先介绍能力再进入录屏演示的 B 站或官网视频。"
+      ],
+      "en": [
+        "Launch videos for an IDE, developer tool or AI feature that can use roughly 60–90 seconds and has a real interface to record.",
+        "Products that can connect several features to a visible artifact or code outcome through one concrete task.",
+        "Landscape Bilibili or website videos that can introduce capabilities before moving into a screen-recorded demo."
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "需要观众跟着逐步操作、看清每行代码的完整教程；此片以快速概览为主。",
+        "没有可核验的界面或作品结果，只能依赖模型能力口号支撑的发布片。",
+        "必须在极短时间内讲清单一收益的竖屏信息流广告；本片是较长的横屏功能介绍。"
+      ],
+      "en": [
+        "Step-by-step tutorials where viewers must read every line of code; this film is a fast overview.",
+        "Launch films with no verifiable interface or output and only model-capability slogans as support.",
+        "Very short portrait-feed ads that must communicate one benefit immediately; this is a longer landscape feature overview."
+      ]
+    },
+    "tags": [
+      "product-launch",
+      "ai-ide",
+      "developer-tools",
+      "interface-demo",
+      "workflow",
+      "bilibili"
+    ],
+    "accuracy": "frame-sampled",
+    "license": "CC-BY-4.0",
+    "markdown": "# 通义灵码 AI IDE 发布片拆解（B 站，2025-05）\n\n**一句话总结：** 先用发布消息和能力字卡立题，再以 IDE 工作流与个人博客示例证明产品能力，最后给出上线和下载入口。\n\n**原片：** [通义灵码AI IDE正式上线啦，编程效率再提升！](https://www.bilibili.com/video/BV1TG7JzZEcx)，发布于 **2025-05-30**；B 站页面时长约 **77 秒**，解复用视频轨为 **76.42 秒**，16:9；**27,391 次播放**（查询日期 **2026-12-02**）。`CC-BY-4.0` 仅指本拆解文字，不适用于原片。\n\n**时间轴依据（`frame-sampled`）：** 从 B 站播放流临时取 640×360 版本，每 1 秒抽帧，并用 FFmpeg 场景差异找候选剪辑点；没有可用字幕或章节。表中段界按抽帧内容取整，视频轨尾点保留 76.42 秒。屏幕字只录入能从样本辨认的内容；镜头运动、转场形式和小号代码文字看不清处明确标为未确认。临时视频与抽帧仅用于分析，未放入仓库。\n\n## 结构总表\n\n| 段 | 起止秒 | 目的 | 画面 | 手法 |\n| --- | ---: | --- | --- | --- |\n| [1. 发布消息开场](https://www.bilibili.com/video/BV1TG7JzZEcx?t=0) | 0–7 | 立题 | 「好消息」「智能的编程体验」字样 | 用发布语和体验主张开门；具体字效未核实 |\n| [2. 产品与能力地图](https://www.bilibili.com/video/BV1TG7JzZEcx?t=7) | 7–20 | 交代产品、预告功能 | 通义灵码 AI IDE、编程智能体、MCP、inline chat、工程感知、记忆感知 | 先列能力关键词，再进入演示 |\n| [3. MCP 工作流](https://www.bilibili.com/video/BV1TG7JzZEcx?t=20) | 20–28 | 把能力落到任务 | MCP Server；拉取仓库、构建环境、更新配置，后续出现完成标记 | 三项可读任务构成流程证据 |\n| [4. Qwen3 能力背书](https://www.bilibili.com/video/BV1TG7JzZEcx?t=28) | 28–35 | 承接模型与编程能力 | IDE 画面旁出现 Qwen3 和编程能力字样 | 模型名加能力标签；不把宣传语当独立验证 |\n| [5. 对话与自动补全](https://www.bilibili.com/video/BV1TG7JzZEcx?t=35) | 35–45 | 展示 IDE 交互入口 | 文件代码分析、对话、自动补全相关画面与说明 | 以相邻短示例覆盖不同使用方式 |\n| [6. 预测与记忆](https://www.bilibili.com/video/BV1TG7JzZEcx?t=45) | 45–51 | 补充个性化能力 | 智能预测、设置、记忆开发者编程习惯 | 用设置能力解释功能边界 |\n| [7. 个人博客示例](https://www.bilibili.com/video/BV1TG7JzZEcx?t=51) | 51–64 | 展示具体目标和结果 | 「构建个人博客网站」及代码/页面示例 | 从功能清单落到一个可识别的作品目标 |\n| [8. 上线信息](https://www.bilibili.com/video/BV1TG7JzZEcx?t=64) | 64–70 | 转向产品可用状态 | 「轻松玩转代码开发」及官网上线信息 | 用上线消息承接示例与行动 |\n| [9. 下载与品牌收尾](https://www.bilibili.com/video/BV1TG7JzZEcx?t=70) | 70–76.42 | 给出下一步 | 点击下载、试用邀请及英文品牌文案 | 以直接行动和品牌尾卡收口 |\n\n## 逐段说明\n\n1. **发布消息开场｜0–7 秒。** [原片对应位置](https://www.bilibili.com/video/BV1TG7JzZEcx?t=0)。抽帧可辨「好消息」和「智能的编程体验」。这两处把发布语境与产品价值放在开场；具体背景、字效与镜头运动无法从低清抽帧确认。**屏幕文字：** `好消息`；`智能的编程体验`。\n2. **产品与能力地图｜7–20 秒。** [原片对应位置](https://www.bilibili.com/video/BV1TG7JzZEcx?t=7)。出现「通义灵码 AI IDE」及编程智能体、MCP、`inline chat`、工程感知、记忆感知等能力标签。先让观众知道接下来会看什么，再进入操作演示；标签的先后顺序按每秒采样估计。**屏幕文字：** `通义灵码 AI IDE`；`MCP`；`inline chat`；`工程感知`；`记忆感知`。\n3. **MCP 工作流｜20–28 秒。** [原片对应位置](https://www.bilibili.com/video/BV1TG7JzZEcx?t=20)。MCP Server 界面列出「拉取仓库代码」「构建环境」「更新配置文件」，后续帧能看到完成标记。相比只说支持 MCP，三个动宾任务让能力落到可理解的工程动作；界面中其他小字未完整读取。可参考库内 [film-launch-30s-interface](../../films/film-launch-30s-interface/BRIEF.md) 的「任务步骤接界面演示」结构，不照搬具体视觉。\n4. **Qwen3 能力背书｜28–35 秒。** [原片对应位置](https://www.bilibili.com/video/BV1TG7JzZEcx?t=28)。IDE 画面与「全球最强开源模型 Qwen3」「编程能力」字样相邻。前者是片中宣传主张，不是本拆解验证过的模型排名；看不清的代码细节不转录。**屏幕文字：** `全球最强开源模型 Qwen3`；`编程能力`。\n5. **对话与自动补全｜35–45 秒。** [原片对应位置](https://www.bilibili.com/video/BV1TG7JzZEcx?t=35)。画面文字涉及分析文件代码，并明确出现通过对话和自动补全代码的功能说明。功能名与 IDE 画面并列，传达方式是概览而非逐步教学；小号编辑器文字和光标的具体操作路径无法确认。**屏幕文字：** `分析文件代码`；`通过对话和自动补全代码`。\n6. **预测与记忆｜45–51 秒。** [原片对应位置](https://www.bilibili.com/video/BV1TG7JzZEcx?t=45)。接着出现「智能预测」「支持设置」「自动记忆开发者的编程习惯」等字样，把补全能力扩展到设置和个性化记忆。采样不足以确认这些字样是同一界面内的连续操作还是独立字卡。**屏幕文字：** `智能预测`；`支持设置`；`自动记忆开发者的编程习惯`。\n7. **个人博客示例｜51–64 秒。** [原片对应位置](https://www.bilibili.com/video/BV1TG7JzZEcx?t=51)。出现「构建个人博客网站」任务，并在后续画面配以代码/网页示例，再以「通过代码实现创意」收束。把前面的 IDE 功能指向一个具体作品，降低抽象度；不能从低清画面确认博客功能是否全部可交互。可参考 [film-launch-30s-interface](../../films/film-launch-30s-interface/BRIEF.md) 将任务与结果放在同一段证明，但需使用自己的真实录屏。\n8. **上线信息｜64–70 秒。** [原片对应位置](https://www.bilibili.com/video/BV1TG7JzZEcx?t=64)。功能示例之后切入品牌/文案收尾，出现「轻松玩转代码开发」及「通义灵码 AI IDE 目前已在灵码官网全面上线」。这是片中发布信息，不代表本拆解重新核验了当前官网状态。\n9. **下载与品牌收尾｜70–76.42 秒。** [原片对应位置](https://www.bilibili.com/video/BV1TG7JzZEcx?t=70)。出现「点击即可直接下载」「快去试试吧」及 `TONGYI Lingma is open for trial`。结尾把观看后的下一步说清楚；最后画面的细部受低清样本限制。复刻时可参考 [motion-outro-cta-lockup](../../motions/motion-outro-cta-lockup/BRIEF.md) 的单一行动与品牌收束，不假设原片使用了相同的进场动画。\n\n## 值得学的手法\n\n1. **先亮主题，再给功能地图。** [0–20 秒](https://www.bilibili.com/video/BV1TG7JzZEcx?t=0) 先说明发布与产品类别，再列 MCP、对话、工程感知、记忆感知等入口。借的是信息次序，不是照着一屏塞同样数量的标签。\n2. **用任务名替代抽象能力词。** [约 20–28 秒](https://www.bilibili.com/video/BV1TG7JzZEcx?t=20) 的三个 MCP 任务分别说明「拿到代码、准备环境、更新配置」；短片可挑 2–3 个真正会发生的步骤，并在后续画面给完成证据。\n3. **一个具体作品承接多项功能。** [35–64 秒](https://www.bilibili.com/video/BV1TG7JzZEcx?t=35) 先提对话/补全等能力，再落到个人博客目标。自用时让同一任务从输入延续到可运行结果，减少彼此无关的功能切片。\n4. **把宣传主张与证据分开。** [约 28–35 秒](https://www.bilibili.com/video/BV1TG7JzZEcx?t=28) 将 Qwen3 和编程能力并列。复刻时若没有独立数据，就把这类话当品牌主张，不包装成排名或效率证明。\n5. **结尾先给状态，再给行动。** [64–76.42 秒](https://www.bilibili.com/video/BV1TG7JzZEcx?t=64) 先交代上线，再给下载/试用指令；自己的片尾保留一个真实入口即可。\n\n**适合：** 有真实 IDE/开发工具界面、能展示一个工程流程和具体产物的新产品发布片；适合横屏 B 站或官网约 60–90 秒的功能概览。  \n**不适合：** 需要观众跟着逐步操作或读清每行代码的教程；没有可核验界面和结果、只能靠模型能力口号支撑的发布片；必须在数秒内讲清一个卖点的竖屏信息流广告。  \n**配乐节奏：** `null`。本次只核对画面抽帧和时长，没有独立核定 BPM、曲目或是否卡拍。\n\n## 照这个结构写你自己的片\n\n> 你是产品发布片编剧。请只依据我提供的产品事实、目标用户、真实录屏和可展示结果，写一条约 76 秒、16:9 的发布片。先用 0–7 秒点明发布消息和一句产品价值；7–20 秒用 3–5 个短标签预告能力；20–35 秒展示 2–3 个可核验的真实工程任务，并把任何模型/性能主张标成待证或删除；35–51 秒用简短界面段分别演示对话、补全、设置或记忆中确实存在的功能；51–64 秒让同一任务落到一个可运行的具体作品；64–70 秒交代实际发布状态；70–76 秒只留一个可用入口和品牌。输出连续时间轴，给每段写目的、可拍画面、镜头/界面如何变化、转场、原文屏幕字及准确英文译文。若某个功能没有真实录屏或结果，不要写成已验证；不要使用通义灵码的品牌、原句、界面截图、画面设计或未经核实的性能说法。\n\n## 拿不准\n\n- 段界依据每 1 秒抽帧取整，不是逐帧剪辑日志；播放页约 77 秒，解复用视频轨为 76.42 秒，末段按视频轨时长结束。\n- 临时流为 640×360；小号界面字、具体鼠标路径、推拉/缩放幅度及部分字效无法可靠辨认，未作细节推断。画面文本未用字幕轨核对，OCR 可能漏字或误识。\n- 片中「全球最强开源模型 Qwen3」仅照录为宣传文案，未核验其排名主张；片尾官网上线文字也只作为原片文案记录。\n- 未核实配乐曲目、BPM、剪辑是否卡拍，因此 `rhythm` 保留 `null`。\n- 任务书列出的 `film-launch-30s-interface` 不符合 schema 对 `uses` 的 `shot-`/`motion-` 正则；JSON 未填该编号，相关结构只在正文链接参考。\n"
+  },
+  {
+    "id": "breakdown-xiaomi-su7-ultra-prototype-2024",
+    "layer": "breakdown",
+    "status": "published",
+    "title": {
+      "zh": "小米 SU7 Ultra Prototype 亮相",
+      "en": "Xiaomi SU7 Ultra Prototype Unveiled"
+    },
+    "summary": {
+      "zh": "先在夜色中用远景和车房细节让观众认出车，再用夜间与日间的行驶画面展示它如何动，最后回车房拉远，再把车型名和品牌标志分开收尾。",
+      "en": "Introduce the car in night exteriors and garage details, show how it moves in night and daylight driving shots, then return to the garage for a pullback and close with separate model and brand cards."
+    },
+    "source": {
+      "brand": "小米汽车 / Xiaomi Auto",
+      "title": "小米SU7 Ultra Prototype亮相",
+      "url": "https://www.bilibili.com/video/BV1NW421R77i",
+      "platform": "bilibili",
+      "published": "2024-07-19",
+      "duration": 63.701,
+      "aspect": "16:9",
+      "views": "508,352（2026-12-02；B 站原片视频信息接口）"
+    },
+    "structure": "montage",
+    "purposes": [
+      "launch",
+      "brand"
+    ],
+    "platforms": [
+      "bilibili"
+    ],
+    "beats": [
+      {
+        "id": "night-establishing",
+        "start": 0,
+        "duration": 4.843,
+        "purpose": {
+          "zh": "先交代夜间环境，再让人发现车。",
+          "en": "Establish the nighttime setting before asking viewers to find the car."
+        },
+        "visual": {
+          "zh": "先见暗路、灯杆和点亮的建筑；约 2.04 秒后，一辆黄色车静置在带立柱与灯光的区域，车只占画面一小块。接下一段前短暂插入暗色近景。",
+          "en": "A dark road, light poles, and a lit building come first. From about 2.04 s a stationary yellow car occupies a small area among pillars and lights. A brief dark close-up precedes the next passage."
+        },
+        "camera": "约 2.2–4.2 秒，车和附近背景一起缓慢放大，车基本留在原处。 / From about 2.2 to 4.2 s, the car and nearby background enlarge together while it stays in roughly the same place in frame.",
+        "transition": "4.843 秒从暗色近景硬切到占画面更大的黄色车身。 / At 4.843 s, hard cut from a dark close-up to a much larger view of the yellow body.",
+        "copy": {
+          "zh": "未见独立字卡；不计平台水印。",
+          "en": "No standalone card observed; platform watermark excluded."
+        },
+        "uses": []
+      },
+      {
+        "id": "partial-reveal",
+        "start": 4.843,
+        "duration": 12.24,
+        "purpose": {
+          "zh": "用行驶片段和局部交替，先让车身特征被记住。",
+          "en": "Make the body recognizable by alternating brief driving views with details."
+        },
+        "visual": {
+          "zh": "黄色车身近景横过画面，随后在约 6–9.7 秒看到暗车房中的车侧和大车轮；9.683 秒切到夜路上的黄色车，12.043 秒插入暗色局部近景，13.723 秒再回夜间行驶。",
+          "en": "A close view of the yellow body sweeps across frame. Around 6–9.7 s the side and a large wheel are visible in a dark garage. At 9.683 s the yellow car is on a night road, at 12.043 s a dark detail interrupts, and at 13.723 s the film returns to night driving."
+        },
+        "camera": "4.9–5.4 秒车身在画面里向左移；6–9 秒沿车侧重新取景，车轮和车身逐渐占据更大区域。 / Around 4.9–5.4 s the body moves left in frame; from 6 to 9 s the framing shifts along the side and gives the wheel and body more room.",
+        "transition": "17.083 秒从夜间行驶硬切回部件近景。 / At 17.083 s, hard cut from night driving back to a component close-up.",
+        "copy": {
+          "zh": "未见独立字卡；车身小字未逐字确认。",
+          "en": "No standalone card observed; small body markings were not fully verified."
+        },
+        "uses": []
+      },
+      {
+        "id": "garage-details",
+        "start": 17.083,
+        "duration": 12.28,
+        "purpose": {
+          "zh": "补足实体细节，并用全车景别交代这些局部属于什么。",
+          "en": "Add tangible details, then show enough of the car to put them in context."
+        },
+        "visual": {
+          "zh": "先给带孔的金属状部件和黄色座椅状近景；20.563 秒切到有顶灯的车房，整车入画。24.043 秒再贴近车轮、轮胎和车身一角，26.123 秒回到车房内更完整的车侧。",
+          "en": "A perforated metallic-looking part and a yellow seat-like detail precede a wider view of the whole car beneath garage lights at 20.563 s. At 24.043 s the framing tightens to a wheel, tire, and body corner, then returns to a fuller garage side view at 26.123 s."
+        },
+        "camera": "局部镜头有横移和靠近感；26.123 秒后的车侧镜头中，背景横移，车身在画面里逐渐变大。 / The details shift sideways and closer; after 26.123 s the background slides laterally as the body grows in frame.",
+        "transition": "29.363 秒从车侧硬切到沿立柱排列的空间中轴取景。 / At 29.363 s, hard cut from the side view to an axial view down a space lined with pillars.",
+        "copy": {
+          "zh": "未见独立字卡；车身标记未逐字确认。",
+          "en": "No standalone card observed; body markings were not fully verified."
+        },
+        "uses": []
+      },
+      {
+        "id": "night-motion",
+        "start": 29.363,
+        "duration": 4,
+        "purpose": {
+          "zh": "把静态外形展示转成动态表现。",
+          "en": "Turn the static form showcase into a demonstration of movement."
+        },
+        "visual": {
+          "zh": "车在中轴构图里逐渐变大；31.363 秒切到夜景，车后方可见一大团烟雾；32.483 秒换到另一夜路角度，黄色车掠过。",
+          "en": "The car grows larger in the axial composition. At 31.363 s, a night view shows a large cloud behind the car; at 32.483 s another night-road angle shows the yellow car sweeping past."
+        },
+        "camera": "29.363 秒后保持车在中间、构图向它收紧；后两个镜头让车横向穿过画面。 / After 29.363 s the framing tightens with the car centered; the next two shots let it travel across the image.",
+        "transition": "33.363 秒由车掠过的暗画面切到白天的路面、草地和护栏。 / At 33.363 s the dark pass gives way to a daylight road, grass, and barriers.",
+        "copy": {
+          "zh": "未见独立字卡。",
+          "en": "No standalone card observed."
+        },
+        "uses": []
+      },
+      {
+        "id": "daylight-running",
+        "start": 33.363,
+        "duration": 6.32,
+        "purpose": {
+          "zh": "换到日光下，让车身和行驶路线同时可读。",
+          "en": "Move into daylight so the body and its path are both readable."
+        },
+        "visual": {
+          "zh": "黄色车在有护栏、草地和树木的铺装路面上行驶。34.403、37.203、38.243 秒切换角度，从有环境的宽景转入更靠近车辆的视角。",
+          "en": "The yellow car runs on paved road framed by barriers, grass, and trees. Viewpoint changes at 34.403, 37.203 and 38.243 s alternate environmental wider views with closer views of the car."
+        },
+        "camera": "有路边近乎固定的视角，也有让车保留在画面中、把路边背景带过的跟拍感。 / Some views are nearly fixed roadside views; others keep the car in view as the roadside moves past, giving a tracking feel.",
+        "transition": "39.683 秒从已经贴近车身、带运动模糊的外景切入暗车内。 / At 39.683 s the close, motion-blurred exterior cuts to the dark cabin.",
+        "copy": {
+          "zh": "未见独立字卡。",
+          "en": "No standalone card observed."
+        },
+        "uses": []
+      },
+      {
+        "id": "cabin-exterior-burst",
+        "start": 39.683,
+        "duration": 4.76,
+        "purpose": {
+          "zh": "用车内外的突然换角度，把动态段推到高点。",
+          "en": "Use abrupt shifts between cabin and exterior to lift the action passage."
+        },
+        "visual": {
+          "zh": "先见昏暗车内的人与手部，40.323 秒切回黄色车身近景，41.323 秒继续车外行驶；43.403 秒后画面甩向亮天空，车不再可读。",
+          "en": "A person and hands are visible in the dark cabin, followed by a yellow body close-up at 40.323 s and exterior driving at 41.323 s. After 43.403 s the view swings to a bright sky and the car is no longer readable."
+        },
+        "camera": "车内画面晃动；回到外景后一度维持车身比例、让背景快速滑过，随后构图迅速偏离车辆。 / The cabin view shakes; in the exterior the body briefly stays a similar size as the background moves quickly, before the framing swings off the car.",
+        "transition": "44.443 秒从亮天空硬切到深色的屏幕状画面；不把前一镜的模糊等同于甩镜转场。 / At 44.443 s, hard cut from bright sky to dark, screen-like imagery; the preceding blur alone does not establish a whip-pan transition.",
+        "copy": {
+          "zh": "未见独立字卡；画面内小字不可可靠转录。",
+          "en": "No standalone card observed; tiny in-scene lettering is not reliably legible."
+        },
+        "uses": []
+      },
+      {
+        "id": "screen-and-last-run",
+        "start": 44.443,
+        "duration": 7.56,
+        "purpose": {
+          "zh": "用异质画面打断连续外景，再让车辆回到路面上。",
+          "en": "Interrupt the exterior driving sequence with a different visual texture, then put the car back on the road."
+        },
+        "visual": {
+          "zh": "暗色、似屏幕的画面中可见车影，不能确认是何种界面。46.643 秒回到黄色车的行驶画面；随后切换车辆正面和更宽的道路视角。",
+          "en": "Car imagery is visible in a dark, screen-like insert; the type of display is unclear. At 46.643 s the yellow car is back in motion, with later views showing the front of the car and a wider stretch of road."
+        },
+        "camera": "屏幕状图像快速变大并偏移；后半段从贴车取景换成更宽的路面构图。 / The screen-like image rapidly enlarges and shifts; the latter part changes from close car framing to wider road compositions.",
+        "transition": "52.003 秒硬切到黑场（角落水印仍在）。 / At 52.003 s, hard cut to black apart from the corner watermark.",
+        "copy": {
+          "zh": "未见独立字卡；屏幕状画面的细字未辨清。",
+          "en": "No standalone card observed; fine text in the screen-like insert was not resolved."
+        },
+        "uses": []
+      },
+      {
+        "id": "garage-pullback",
+        "start": 52.003,
+        "duration": 6.52,
+        "purpose": {
+          "zh": "先用黑场断开行驶段，再把车放回稳定构图，让观众记住外形。",
+          "en": "Break from the run with black and return to a stable composition that lets the car’s shape register."
+        },
+        "visual": {
+          "zh": "约 0.4 秒黑场后短暂出现人像，53.443 秒再黑一下；随后车尾居中，红色横向尾灯和上方排布的车房顶灯逐渐清楚。",
+          "en": "About 0.4 s of black precedes a brief person insert, then black recurs at 53.443 s. The car’s rear appears centered, with a red horizontal taillight and rows of garage ceiling lights becoming clear."
+        },
+        "camera": "约 53.9–58.5 秒，居中的车尾逐渐缩小，露出更多车房；尾灯和车体一起缩小，不是车独自驶远。 / Around 53.9–58.5 s, the centered rear becomes smaller as more of the garage is revealed; taillight and body scale together in the pullback composition.",
+        "transition": "58.523 秒从车房实景直接硬切到黑底型号字卡。 / At 58.523 s, hard cut from the garage to the black model-name card.",
+        "copy": {
+          "zh": "未见独立字卡；不计平台水印。",
+          "en": "No standalone card observed; platform watermark excluded."
+        },
+        "uses": [
+          "motion-camera-pull-back-reveal"
+        ]
+      },
+      {
+        "id": "model-name-card",
+        "start": 58.523,
+        "duration": 3.24,
+        "purpose": {
+          "zh": "把刚看过的整车与准确的车型名对上。",
+          "en": "Attach a precise model name to the car the viewer just saw."
+        },
+        "visual": {
+          "zh": "黑底中央一行型号，块状大字后接手写风格的 Ultra，右上侧有较小的 PROTOTYPE。",
+          "en": "One model line on black: bold block letters, a script Ultra, and smaller PROTOTYPE at the upper right."
+        },
+        "camera": "硬切时字已完整出现；字的位置和大小在此段基本不变。 / The complete line is visible at the cut and stays nearly fixed in size and position.",
+        "transition": "约 61.763 秒起字样淡出，随后背景变亮并承接品牌标志。 / Around 61.763 s the lettering starts to fade, then the background lifts into the brand mark.",
+        "copy": {
+          "zh": "小米 SU7 Ultra 原型车（译文）",
+          "en": "XIAOMI SU7 Ultra PROTOTYPE"
+        },
+        "uses": []
+      },
+      {
+        "id": "brand-mark",
+        "start": 61.763,
+        "duration": 1.938,
+        "purpose": {
+          "zh": "最后单独留下品牌识别，不加转化信息。",
+          "en": "Let the brand sign off alone without a conversion message."
+        },
+        "visual": {
+          "zh": "型号字样退去，暗底中央显出圆角底上的小米 mi 图形标志；没有按钮、网址或行动语。",
+          "en": "The model line recedes and Xiaomi’s mi mark on a rounded tile appears centered against a dark background. There is no button, URL, or call to action."
+        },
+        "camera": "标志在中心显影，有细微光色和位置变化，不算完全静止的两秒停留。 / The mark resolves in the center with subtle changes in light and position rather than a fully static two-second hold.",
+        "transition": "标志保留到视频最后一帧；文件总时长 63.701 秒。 / The mark remains through the last video frame; the file runs to 63.701 s.",
+        "copy": {
+          "zh": "mi（小米品牌图形，无附加文案）",
+          "en": "mi (brand mark; no additional copy)"
+        },
+        "uses": []
+      }
+    ],
+    "techniques": [
+      {
+        "name": {
+          "zh": "先让观众看见场地，再在暗处找到小比例产品",
+          "en": "Establish the setting, then let viewers find the small product in the dark"
+        },
+        "at": 2.043
+      },
+      {
+        "name": {
+          "zh": "部件近景硬切整车，补足局部与整体关系",
+          "en": "Hard cut from component detail to whole car for context"
+        },
+        "at": 20.563
+      },
+      {
+        "name": {
+          "zh": "从夜间行驶直接切到日光下的行驶",
+          "en": "Cut directly from night driving to daylight driving"
+        },
+        "at": 33.363
+      },
+      {
+        "name": {
+          "zh": "车内短插一镜，马上返回外景",
+          "en": "Insert a brief cabin view, then snap back outside"
+        },
+        "at": 39.683
+      },
+      {
+        "name": {
+          "zh": "短黑场把动作段和收尾分开",
+          "en": "Use a brief black frame sequence to separate action from the close"
+        },
+        "at": 52.003
+      },
+      {
+        "name": {
+          "zh": "居中拉远，从车尾露出所在空间",
+          "en": "Pull back from the centered rear to reveal the surrounding space"
+        },
+        "at": 53.923,
+        "uses": "motion-camera-pull-back-reveal"
+      },
+      {
+        "name": {
+          "zh": "硬切到静态型号字卡，再单独给品牌标志",
+          "en": "Hard cut to a static model card, then give the brand mark its own frame"
+        },
+        "at": 58.523
+      }
+    ],
+    "rhythm": null,
+    "lessons": {
+      "zh": [
+        "让产品先小后大：约 2.04 秒已能发现车，4.84 秒才切到更近的黄色车身，不必第一帧给正面大图。",
+        "用一个短插镜改变视角：39.683–40.323 秒车内只有约 0.64 秒，随后马上回到外景。",
+        "结束动作后换节奏：52.003 秒先给约 0.4 秒黑场，随后用约 4.6 秒居中拉远交代车与环境。",
+        "给名字和标志分配不同的时间：型号完整停留约 3.24 秒，之后约 1.94 秒转入并保留品牌标志，不必叠加 CTA。"
+      ],
+      "en": [
+        "Show the product small before showing it large: it is findable around 2.04 s, but the closer yellow body shot does not arrive until 4.84 s.",
+        "Change perspective briefly: the cabin insert from 39.683 to 40.323 s lasts about 0.64 s before returning outside.",
+        "Change pace after the action: give it about 0.4 s of black from 52.003 s, then use roughly 4.6 s of centered pullback to show the product in its setting.",
+        "Give name and logo different windows: hold the complete model line about 3.24 s, then take about 1.94 s to transition to and retain the brand mark without a CTA."
+      ]
+    },
+    "fit": {
+      "zh": [
+        "适合能用外形、材质和真实运动建立辨识度的实体产品或原型亮相。",
+        "适合品牌曝光优先、可从多个景别与环境拍摄的产品。"
+      ],
+      "en": [
+        "Physical product or prototype reveals whose shape, materials, and real movement can establish recognition.",
+        "Brand-first launches with footage across multiple shot sizes and settings."
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "不适合必须逐步讲清操作、规格或测试方法的片子。",
+        "不适合需要片尾直接导向购买、注册或下载的转化广告。"
+      ],
+      "en": [
+        "Films that must explain workflows, specifications, or test methods step by step.",
+        "Conversion ads that need a clear purchase, sign-up, or download action at the end."
+      ]
+    },
+    "tags": [
+      "automotive",
+      "product-launch",
+      "prototype",
+      "montage",
+      "bilibili"
+    ],
+    "accuracy": "frame-sampled",
+    "license": "CC-BY-4.0",
+    "markdown": "# 小米 SU7 Ultra Prototype 亮相宣传片拆解\n\n**一句话总结：** 夜景先让观众找到车，局部和整车交替建立辨识度，再用从夜到昼的行驶画面交代动态，最后用一次车房拉远和两张尾卡，让观众记住外形、车型和品牌。\n\n**来源：** [B 站原片：小米汽车《小米SU7 Ultra Prototype亮相》](https://www.bilibili.com/video/BV1NW421R77i)，发布于 **2024-07-19 21:57:26（UTC+8）**。B 站视频信息接口 `x/web-interface/view` 返回 **64 秒、508,352 次播放**（查询日期 **2026-12-02**，非实时）；同一稿件播放流实测 **63.701 秒、1280 × 720、16:9、25 fps**。以下按播放流计时。`CC-BY-4.0` 仅适用于拆解文字，不适用于原片。\n\n**判读方法（`frame-sampled`）：** 全片每 0.5 秒抽帧，共 128 个采样点；用本地视觉模型识别代表帧，用分区放大和 OCR 交叉核对尾卡。转折点再比较相邻帧、场景变化分数与主体/背景位移。表中时间是拆解段落，不是官方章节；分数只用于找点，不直接当作剪辑点。下列原片时间链接取整，表格保留核对用时间。\n\n## 结构总表\n\n| 段 | 起止秒 | 目的 | 画面 | 手法 |\n| --- | ---: | --- | --- | --- |\n| 01 夜景铺垫 | 0.000–4.843 | 先立环境，再让观众找车 | 暗路、灯杆、建筑灯光，小比例黄色车 | 远景起步，慢慢收紧 |\n| 02 动静交替 | 4.843–17.083 | 让观众先认车身特征 | 黄色车身近景、车侧大轮、夜间行驶、暗色局部 | 近景与动态远景交替硬切 |\n| 03 车房细节与整车 | 17.083–29.363 | 把局部放回整车语境 | 带孔部件、座椅状近景、车房整车、轮胎、车侧 | 局部 → 整体 → 局部 → 整体 |\n| 04 夜间驶过 | 29.363–33.363 | 从外形进入动态展示 | 中轴上的车、车后烟雾、夜路掠过 | 正中收紧，接横向运动 |\n| 05 白天行驶 | 33.363–39.683 | 让车身和路线同时清楚 | 护栏、草地、树木之间的黄色车 | 昼夜直接换场；宽景和近跟切换 |\n| 06 车内外快切 | 39.683–44.443 | 把动态段推到高点 | 车内人手、黄色车身、外景行驶、亮天空 | 约 0.64 秒插入车内，再切回外景 |\n| 07 异质插镜与最后一轮行驶 | 44.443–52.003 | 短暂打断连续外景，再回到车 | 屏幕状车影、黄色车行驶、车头和路面 | 图像向前放大，硬切回路面 |\n| 08 黑场后回车房 | 52.003–58.523 | 停下动作，把注意力交回车 | 黑场、人像、居中车尾、红尾灯与顶灯 | 用黑场断开，随后居中拉远 |\n| 09 型号字卡 | 58.523–61.763 | 读清准确型号 | 黑底单行 `XIAOMI SU7 Ultra PROTOTYPE` | 硬切，全字立即到位 |\n| 10 品牌标志 | 61.763–63.701 | 只留品牌识别 | 型号退去，中央显出圆角小米 `mi` 标志 | 淡出后显标，不叠 CTA |\n\n## 逐段说明\n\n### 01 · 夜景铺垫（4.843 秒）\n[原片 00:00](https://www.bilibili.com/video/BV1NW421R77i#t=0s)。灯杆与夜景先给出空间；约 2.04 秒后黄色车在有立柱和灯光的区域静置，面积很小。2.2–4.2 秒车和旁边背景一起缓慢放大，车在画面里的位置变化不大。结尾闪过一段暗色近景，**4.843 秒硬切**到更大的黄色车身。**字卡：** 未见；水印不计。\n\n### 02 · 动静交替（12.240 秒）\n[原片 00:04](https://www.bilibili.com/video/BV1NW421R77i#t=4s)。车身在近景中向左过画面，随后在约 6–9 秒沿车侧重新取景，车轮逐渐变大。9.683 秒切夜路行驶，12.043 秒插暗色局部近景，13.723 秒再回夜间行驶；**17.083 秒硬切**到部件近景。这段靠景别跳换建立车的形状，不靠介绍性字卡。**字卡：** 未见；车身小字未确认。\n\n### 03 · 车房细节与整车（12.280 秒）\n[原片 00:17](https://www.bilibili.com/video/BV1NW421R77i#t=17s)。先看带孔的金属状部件和黄色座椅状细节；20.563 秒硬切到顶灯下的整车。24.043 秒又切到轮胎和车身一角，26.123 秒回较完整的车侧，背景横移、车身逐渐变大。**29.363 秒硬切**到沿立柱排列的空间中轴。**字卡：** 未见；贴花不作转录。\n\n### 04 · 夜间驶过（4.000 秒）\n[原片 00:29](https://www.bilibili.com/video/BV1NW421R77i#t=29s)。先在中轴上把车越拍越大；31.363 秒换到有大团烟雾的夜景，烟雾位于车后，32.483 秒再换角度看车从夜路掠过。**33.363 秒直接切换**到白天路面和护栏。**字卡：** 未见。\n\n### 05 · 白天行驶（6.320 秒）\n[原片 00:33](https://www.bilibili.com/video/BV1NW421R77i#t=33s)。黄色车在草地、护栏和树木之间的铺装路面行驶；34.403、37.203、38.243 秒换视角，有接近固定的路边视角，也有车留在画面里、背景快速后移的跟拍感。**39.683 秒**从已贴近车身、带运动模糊的外景切进暗车内。**字卡：** 未见。\n\n### 06 · 车内外快切（4.760 秒）\n[原片 00:39](https://www.bilibili.com/video/BV1NW421R77i#t=39s)。暗车内短暂出现人物和手部；车内画面晃动，40.323 秒硬切回黄色车身近景。41.323 秒后继续车外行驶，部分镜头保持车身接近同一比例、让背景快速滑过；43.403 秒后视角快速偏离车，亮天空占据画面。**44.443 秒硬切**到深色屏幕状图像，不能只凭模糊认定是甩镜转场。**字卡：** 未见；画面内细字不可可靠转录。\n\n### 07 · 异质插镜与最后一轮行驶（7.560 秒）\n[原片 00:44](https://www.bilibili.com/video/BV1NW421R77i#t=44s)。深色画面带屏幕质感，其中可见车影；构图快速放大并偏移，未确认屏幕类型。46.643 秒硬切回黄色车在路上行驶，再换到能见车头与更宽路面的角度。**52.003 秒硬切黑场**，角落水印还在。**字卡：** 未见；屏幕状画面细字未辨清。\n\n### 08 · 黑场后回车房（6.520 秒）\n[原片 00:52](https://www.bilibili.com/video/BV1NW421R77i#t=52s)。约 0.4 秒黑场后短暂插入人像，53.443 秒再黑一下，随后显出正居中的车尾、红色横向尾灯与车房顶灯。约 53.9 秒之后，车尾和周围参照物一起缩小，露出越来越多的空间。**58.523 秒硬切**到黑底型号字卡。**字卡：** 本段未见。库内可借用 [motion-camera-pull-back-reveal](../../motions/motion-camera-pull-back-reveal/PROMPT.md) 的「由局部拉远见整体」；原片拉开的是车房空间，不是数字变成句子。\n\n### 09 · 型号字卡（3.240 秒）\n[原片 00:58](https://www.bilibili.com/video/BV1NW421R77i#t=58s)。切入时整行已在中央，不逐词入场；块状大字之后是手写风格的 `Ultra`，右上侧还有小号 `PROTOTYPE`。**原文：** `XIAOMI SU7 Ultra PROTOTYPE`；**译文：**「小米 SU7 Ultra 原型车」。约 **61.763 秒起淡出**，由下一段接品牌标志。\n\n### 10 · 品牌标志（1.938 秒）\n[原片 01:01](https://www.bilibili.com/video/BV1NW421R77i#t=61s)。型号字样淡出，暗底上中央圆角标志逐渐显现，约 62.5 秒已经清楚，有细微光色和位置变化，标志一直保留到最后一帧。**原文：** `mi`（图形标志）；**中文识别：** 小米。没有行动语、按钮或网址，不标为 CTA 组合。\n\n## 值得学的手法\n\n1. **先小后大。** [约 2.04 秒](https://www.bilibili.com/video/BV1NW421R77i#t=2s)已能在夜景里找见车，约 4.84 秒才切到更近的车身；让远景负责空间，让近景负责辨识。\n2. **短插一镜就回去。** [39.683–40.323 秒](https://www.bilibili.com/video/BV1NW421R77i#t=39s)的暗车内只有约 **0.64 秒**，随后立刻回外景；插镜改变观看角度，不必另起一段解释。\n3. **给结尾留一个和动作段不同的速度。** [52.003 秒](https://www.bilibili.com/video/BV1NW421R77i#t=52s)起先黑约 **0.4 秒**；最后回车房后用约 **4.6 秒**持续拉远，让空间逐步变清楚。\n4. **名字和标志分工。** [58.523 秒](https://www.bilibili.com/video/BV1NW421R77i#t=58s)硬切上完整型号，约 **3.24 秒**后才开始淡出，尾部另用约 **1.94 秒**转入品牌标志。名称优先读清，标志不跟它抢画面。\n\n**适合：** 具备可拍外形、材质和真实运动的实体产品或原型；品牌辨识优先的亮相片。  \n**不适合：** 需要讲清操作步骤、规格、测试方法，或片尾必须引导购买、注册、下载的片子。  \n**配乐节奏：** `null`。没有可靠区分音乐拍点和其他音效，不给 BPM，也不判断卡拍。\n\n## 照这个结构写你自己的片\n\n> 根据我给的【产品】【受众】【目标】【可用素材】【品牌标识】，写一条约 64 秒的产品亮相片。约 0–5 秒用真实使用环境开场，让产品先小后大；约 5–29 秒交替给局部、短动作和完整外形；约 29–52 秒按「第一次动作 → 换环境或角度 → 插一眼操作细节 → 回到完整动作」剪辑；约 52–59 秒降速，留一次拉远或静态整景。最后先留约 3 秒给自家型号，余下约 2 秒给品牌；如果目标确实要转化，再另写清楚 CTA。逐段列连续起止秒、目的、画面、镜头、转场和中英文文案。借用信息出场顺序，不照搬小米的品牌、车型、标志、镜位和画面；动作与性能都只能来自我给的真实素材和数据。\n\n## 拿不准\n\n- 04 秒附近的暗部近景、17–20 秒的细小部件，以及 39–40 秒车内的具体手部操作不够清楚，不给部件型号、人物身份或操作名称。烟雾来源、场地及实际车速也不是这些画面能够证明的。\n- 44.443–46.643 秒只确认屏幕状画面和车影，不能确认它是什么设备、读数是什么，也不能证明切换是穿屏。车身贴花和场景细字未逐字确认。\n- 文中的「推进」「拉远」「跟拍」指画面可见的构图变化，不反推轨道、焦段、航拍或是否数码裁切。淡出段的起点按逐帧亮度变化近似标记；配乐 BPM、卡拍未确认。\n"
   }
 ];

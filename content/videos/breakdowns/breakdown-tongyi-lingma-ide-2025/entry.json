@@ -1,0 +1,311 @@
+{
+  "$schema": "../../breakdown.schema.json",
+  "id": "breakdown-tongyi-lingma-ide-2025",
+  "layer": "breakdown",
+  "status": "published",
+  "title": {
+    "zh": "通义灵码 AI IDE 发布片拆解",
+    "en": "Tongyi Lingma AI IDE Launch Film Breakdown"
+  },
+  "summary": {
+    "zh": "先用发布消息和能力字卡立题，再以 IDE 工作流与个人博客示例证明产品能力，最后给出上线和下载入口。",
+    "en": "It opens with launch news and feature labels, demonstrates the IDE through workflows and a personal-blog example, then closes with availability and a download call to action."
+  },
+  "source": {
+    "brand": "通义灵码 / Tongyi Lingma",
+    "title": "通义灵码AI IDE正式上线啦，编程效率再提升！",
+    "url": "https://www.bilibili.com/video/BV1TG7JzZEcx",
+    "platform": "bilibili",
+    "published": "2025-05-30",
+    "duration": 76.42,
+    "aspect": "16:9",
+    "views": "27,391（2026-12-02）"
+  },
+  "structure": "interface",
+  "purposes": [
+    "launch",
+    "feature"
+  ],
+  "platforms": [
+    "bilibili",
+    "youtube",
+    "website"
+  ],
+  "beats": [
+    {
+      "id": "release-hook",
+      "start": 0,
+      "duration": 7,
+      "purpose": {
+        "zh": "用发布消息和编程体验主张开场，迅速说明主题。",
+        "en": "Open with launch news and a coding-experience claim to establish the subject quickly."
+      },
+      "visual": {
+        "zh": "抽帧可辨「好消息」及「智能的编程体验」字样；开场的具体构图与字效无法从低清样本确认。",
+        "en": "The sampled frames show the phrases “Good news” and “A smarter coding experience”; the exact composition and type animation are unclear in the low-resolution sample."
+      },
+      "camera": "未确认明显镜头运动；以屏幕文案建立开场。 / No clear camera move was verified; on-screen copy establishes the opening.",
+      "transition": "约 7 秒进入产品名与能力介绍；具体转场方式未确认。 / Around 7 s the film moves into the product name and feature introduction; the transition itself is unverified.",
+      "copy": {
+        "zh": "好消息；智能的编程体验",
+        "en": "Good news; A smarter coding experience"
+      }
+    },
+    {
+      "id": "product-and-features",
+      "start": 7,
+      "duration": 13,
+      "purpose": {
+        "zh": "先亮出产品名，再用能力关键词建立接下来演示的预期。",
+        "en": "Name the product, then use feature labels to set expectations for the demonstrations that follow."
+      },
+      "visual": {
+        "zh": "通义灵码 AI IDE 品牌字样与编程智能体、MCP、inline chat、工程感知、记忆感知等标签依次出现。",
+        "en": "Tongyi Lingma AI IDE branding appears with labels including coding agent, MCP, inline chat, engineering awareness and memory awareness."
+      },
+      "camera": "产品名和能力标签为主；界面具体推拉幅度无法确认。 / Product naming and feature labels lead; exact UI push-ins cannot be verified.",
+      "transition": "能力介绍接入 MCP Server 任务演示；硬切或图形过渡未能分辨。 / The feature overview leads into an MCP Server task demo; a hard cut versus a graphic transition could not be distinguished.",
+      "copy": {
+        "zh": "通义灵码 AI IDE；编程智能体；MCP；inline chat；工程感知；记忆感知",
+        "en": "Tongyi Lingma AI IDE; coding agent; MCP; inline chat; engineering awareness; memory awareness"
+      }
+    },
+    {
+      "id": "mcp-workflow",
+      "start": 20,
+      "duration": 8,
+      "purpose": {
+        "zh": "把 MCP 能力落到可读的工程任务，而非只停留在功能名。",
+        "en": "Ground the MCP capability in readable engineering tasks instead of leaving it as a feature name."
+      },
+      "visual": {
+        "zh": "MCP Server 相关界面列出拉取仓库代码、构建环境、更新配置文件等事项；后续采样画面出现完成标记。",
+        "en": "An MCP Server screen lists tasks such as pulling repository code, setting up the environment and updating configuration files; later sampled frames show completion marks."
+      },
+      "camera": "以界面录屏与任务清单为主，未确认虚拟镜头运动。 / Primarily a UI recording and task list; no virtual camera move was verified.",
+      "transition": "任务清单之后转入 IDE 与模型能力画面；具体剪辑点按采帧估算。 / The task list gives way to IDE and model-capability screens; the boundary is estimated from sampled frames.",
+      "copy": {
+        "zh": "MCP Server；拉取仓库代码；构建环境；更新配置文件",
+        "en": "MCP Server; Pull repository code; Set up the environment; Update configuration files"
+      }
+    },
+    {
+      "id": "qwen3-claim",
+      "start": 28,
+      "duration": 7,
+      "purpose": {
+        "zh": "以模型名称和编程能力字样承接工具流程，给出技术背书。",
+        "en": "Follow the tool workflow with a model name and coding-capability label as a technical credential."
+      },
+      "visual": {
+        "zh": "IDE 画面旁出现 Qwen3 与编程能力相关文字；“全球最强”属于片中宣传表述，不作独立事实判断。",
+        "en": "Qwen3 and coding-capability copy appear alongside an IDE view; “world's strongest” is quoted as promotional copy, not independently verified fact."
+      },
+      "camera": "录屏与模型/能力文案同屏；镜头运动不明。 / The recording shares the screen with model and capability copy; camera movement is unclear.",
+      "transition": "随后进入代码分析、对话与补全示例；转场细节未确认。 / The sequence proceeds to code analysis, chat and completion examples; transition details are unverified.",
+      "copy": {
+        "zh": "全球最强开源模型 Qwen3；编程能力",
+        "en": "The world's strongest open-source model, Qwen3; Coding capability"
+      }
+    },
+    {
+      "id": "chat-and-completion",
+      "start": 35,
+      "duration": 10,
+      "purpose": {
+        "zh": "展示 IDE 内对话辅助与代码自动补全两类使用入口。",
+        "en": "Show two IDE workflows: conversational assistance and code completion."
+      },
+      "visual": {
+        "zh": "录屏中可辨文件代码分析及“通过对话和自动补全代码”一类说明；小号编辑器内容无法完整读取。",
+        "en": "The recording shows code analysis and copy about using chat and automatic code completion; small editor text is not fully legible."
+      },
+      "camera": "界面内容变化为主，光标路径和缩放动作无法可靠确认。 / UI changes carry the sequence; cursor path and zoom behavior cannot be reliably confirmed.",
+      "transition": "对话/补全演示接到智能预测与记忆设置说明。 / The chat and completion demo leads into prediction and memory settings.",
+      "copy": {
+        "zh": "分析文件代码；通过对话和自动补全代码",
+        "en": "Analyze file code; Use chat and automatic code completion"
+      }
+    },
+    {
+      "id": "prediction-and-memory",
+      "start": 45,
+      "duration": 6,
+      "purpose": {
+        "zh": "补充说明预测能力可设置，并把记忆功能关联到开发者习惯。",
+        "en": "Add that prediction can be configured and connect memory to a developer's habits."
+      },
+      "visual": {
+        "zh": "画面文字提到智能预测、支持设置，以及自动记忆开发者的编程习惯。",
+        "en": "On-screen copy mentions intelligent prediction, configurable settings and automatically remembering a developer's coding habits."
+      },
+      "camera": "功能标签与设置画面为主；具体动画未确认。 / Feature labels and settings UI lead; exact animation is unverified.",
+      "transition": "功能说明后转向个人博客示例；过渡方式未确认。 / The feature explanation gives way to a personal-blog example; the transition is unverified.",
+      "copy": {
+        "zh": "智能预测；支持设置；自动记忆开发者的编程习惯",
+        "en": "Intelligent prediction; Configurable settings; Automatically remember a developer's coding habits"
+      }
+    },
+    {
+      "id": "blog-output",
+      "start": 51,
+      "duration": 13,
+      "purpose": {
+        "zh": "把前面的 IDE 能力落到一个具体作品目标，并展示博客示例。",
+        "en": "Ground the preceding IDE capabilities in a concrete project goal and show a blog example."
+      },
+      "visual": {
+        "zh": "采样画面出现“构建个人博客网站”任务文字及代码/页面示例，随后以“通过代码实现创意”收束该段。",
+        "en": "Sampled frames show the task “Build a personal blog website” with code/page imagery, followed by “Bring ideas to life with code.”"
+      },
+      "camera": "从编辑器内容转向博客示例；具体推拉与鼠标路径未确认。 / The sequence moves from editor content to the blog example; exact zoom and cursor path are unverified.",
+      "transition": "约 64 秒从作品示例进入品牌收尾信息。 / Around 64 s the project example gives way to the closing brand message.",
+      "copy": {
+        "zh": "构建个人博客网站；通过代码实现创意",
+        "en": "Build a personal blog website; Bring ideas to life with code"
+      }
+    },
+    {
+      "id": "availability",
+      "start": 64,
+      "duration": 6,
+      "purpose": {
+        "zh": "从功能示例转向产品上线信息，交代当前可用状态。",
+        "en": "Shift from the feature example to launch information and state that the product is available."
+      },
+      "visual": {
+        "zh": "品牌与收尾字卡出现，文字说明通义灵码 AI IDE 已在灵码官网全面上线。",
+        "en": "Branding and closing copy appear, stating that Tongyi Lingma AI IDE is fully available on the Lingma website."
+      },
+      "camera": "字卡/品牌画面为主；具体运动不明。 / Primarily closing copy and branding; exact motion is unclear.",
+      "transition": "上线信息继续到下载提示与片尾品牌画面。 / Availability copy continues into the download prompt and final brand screen.",
+      "copy": {
+        "zh": "轻松玩转代码开发；通义灵码 AI IDE 目前已在灵码官网全面上线",
+        "en": "Make coding easy; Tongyi Lingma AI IDE is now fully available on the Lingma website"
+      }
+    },
+    {
+      "id": "download-close",
+      "start": 70,
+      "duration": 6.42,
+      "purpose": {
+        "zh": "用直接下载指令与品牌尾卡给观众一个明确下一步。",
+        "en": "Give viewers a clear next step with a direct download prompt and brand end card."
+      },
+      "visual": {
+        "zh": "字卡写有点击下载、试用邀请及英文品牌试用文案；最后画面细节以低清采样为限。",
+        "en": "The cards show a download prompt, an invitation to try it and an English brand trial line; the low-resolution sample limits detail on the final frame."
+      },
+      "camera": "片尾文案/品牌卡；无法确认是否有额外镜头运动。 / Closing copy and brand card; additional camera movement could not be confirmed.",
+      "transition": "以品牌尾卡结束；末帧边界取解复用视频轨时长 76.42 秒。 / Ends on the brand card; the final boundary uses the 76.42-second decoded video-track duration.",
+      "copy": {
+        "zh": "点击即可直接下载；快去试试吧；Tongyi Lingma is open for trial",
+        "en": "Click to download directly; Give it a try; Tongyi Lingma is open for trial"
+      },
+      "uses": [
+        "motion-outro-cta-lockup"
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "name": {
+        "zh": "先用发布提示立题，再揭示产品体验主张",
+        "en": "Lead with launch news, then state the product-experience promise"
+      },
+      "at": 0
+    },
+    {
+      "name": {
+        "zh": "先列能力标签，再进入具体 IDE 任务",
+        "en": "List feature labels before moving into concrete IDE tasks"
+      },
+      "at": 7
+    },
+    {
+      "name": {
+        "zh": "把 MCP 能力拆成可见的工程任务清单",
+        "en": "Translate MCP capability into a visible list of engineering tasks"
+      },
+      "at": 20
+    },
+    {
+      "name": {
+        "zh": "用模型名与编程能力字卡做技术背书",
+        "en": "Use a model name and coding-capability card as technical credentials"
+      },
+      "at": 28
+    },
+    {
+      "name": {
+        "zh": "把对话、补全、预测与记忆分成相邻短示例",
+        "en": "Separate chat, completion, prediction and memory into adjacent short examples"
+      },
+      "at": 35
+    },
+    {
+      "name": {
+        "zh": "用个人博客任务连接工具演示与作品结果",
+        "en": "Connect the tool demo to a visible outcome through a personal-blog task"
+      },
+      "at": 51
+    },
+    {
+      "name": {
+        "zh": "把上线消息与下载行动放在片尾分开交代",
+        "en": "Reserve the ending for availability news and a distinct download action"
+      },
+      "at": 64,
+      "uses": "motion-outro-cta-lockup"
+    }
+  ],
+  "rhythm": null,
+  "lessons": {
+    "zh": [
+      "0–20 秒先让观众认出产品并建立功能地图；随后用可辨任务名代替抽象功能堆叠，开场信息应服务于后续演示。",
+      "约 20–28 秒用 MCP Server 的 3 个任务名（拉取仓库、构建环境、更新配置）做一段流程证明；同一屏只保留观众需要读懂的步骤。",
+      "35–64 秒将对话/补全等能力接到一个个人博客目标，给功能介绍一个具体结果；复用时应展示真实生成结果，不把模型宣传语当性能证据。",
+      "片尾约 12.42 秒分开交代上线状态与下载行动；同一结尾只保留一个下一步，品牌字样不要与功能清单争抢注意力。"
+    ],
+    "en": [
+      "Use the first 20 seconds to identify the product and map its capabilities. Follow with readable task names rather than an abstract feature pile; the opening should set up the demo.",
+      "Around 20–28 seconds, use three MCP Server task labels (pull a repository, set up the environment, update configuration) as workflow proof. Keep each screen to the steps viewers need to understand.",
+      "Connect chat and completion features to a personal-blog goal in the 35–64 second section. When adapting the structure, show a real generated outcome and do not treat model marketing copy as performance evidence.",
+      "Use the final roughly 12.42 seconds to separate availability from the download action. Leave one next step and keep the brand from competing with a feature list."
+    ]
+  },
+  "fit": {
+    "zh": [
+      "需要在约 60–90 秒内发布新 IDE、开发工具或 AI 功能，且有可录制的真实界面。",
+      "能用一条具体任务把多个功能点串到可见作品或代码结果的产品片。",
+      "适合横屏、允许片头先介绍能力再进入录屏演示的 B 站或官网视频。"
+    ],
+    "en": [
+      "Launch videos for an IDE, developer tool or AI feature that can use roughly 60–90 seconds and has a real interface to record.",
+      "Products that can connect several features to a visible artifact or code outcome through one concrete task.",
+      "Landscape Bilibili or website videos that can introduce capabilities before moving into a screen-recorded demo."
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要观众跟着逐步操作、看清每行代码的完整教程；此片以快速概览为主。",
+      "没有可核验的界面或作品结果，只能依赖模型能力口号支撑的发布片。",
+      "必须在极短时间内讲清单一收益的竖屏信息流广告；本片是较长的横屏功能介绍。"
+    ],
+    "en": [
+      "Step-by-step tutorials where viewers must read every line of code; this film is a fast overview.",
+      "Launch films with no verifiable interface or output and only model-capability slogans as support.",
+      "Very short portrait-feed ads that must communicate one benefit immediately; this is a longer landscape feature overview."
+    ]
+  },
+  "tags": [
+    "product-launch",
+    "ai-ide",
+    "developer-tools",
+    "interface-demo",
+    "workflow",
+    "bilibili"
+  ],
+  "accuracy": "frame-sampled",
+  "license": "CC-BY-4.0"
+}

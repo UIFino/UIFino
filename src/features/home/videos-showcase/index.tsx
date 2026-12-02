@@ -6,11 +6,14 @@ import { VIDEO_CARD_ITEMS } from "@/registry/videos";
 
 const SHOWCASE_LIMIT = 6;
 
+/** Only entries that ship a rendered film: breakdowns have nothing to play. */
+const SHOWCASE_ITEMS = VIDEO_CARD_ITEMS.filter((v) => v.video !== undefined);
+
 /** Published videos from the library, hover to play. Renders nothing until there is one. */
 export async function HomeVideosShowcase() {
-  if (VIDEO_CARD_ITEMS.length === 0) return null;
+  if (SHOWCASE_ITEMS.length === 0) return null;
   const t = await getTranslations("home");
-  const items = VIDEO_CARD_ITEMS.slice(0, SHOWCASE_LIMIT);
+  const items = SHOWCASE_ITEMS.slice(0, SHOWCASE_LIMIT);
 
   return (
     <>

@@ -1,0 +1,318 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-data-count-up",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "数字计数落定",
+    "en": "Data Count-Up Settle"
+  },
+  "summary": {
+    "zh": "一个大数字用长尾缓出从 0 数到目标值，最后几位慢慢停住，数字落定后单位和说明才升起；适合展示一个关键数据。",
+    "en": "One big number counts from 0 to its target on a long ease-out, slows into the last digits, and only after it lands do the unit and caption rise in; for showing one key figure."
+  },
+  "purposes": [
+    "launch",
+    "changelog",
+    "brand",
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "一屏只讲一个关键数字，如部署次数、用户数、完成量",
+      "数字之后紧跟一句单位和时间范围",
+      "中英文都能用，数字 3 到 6 位"
+    ],
+    "en": [
+      "A single key figure per screen, such as deploys, users or completions",
+      "A unit and time range right after the number",
+      "Works in Chinese and English, numbers of 3 to 6 digits"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "多个数字同时计数的对比画面",
+      "需要图表、进度环或仪表盘的数据页"
+    ],
+    "en": [
+      "Comparison screens where several numbers count at once",
+      "Data pages that need charts, progress rings or gauges"
+    ]
+  },
+  "tags": [
+    "data",
+    "counter",
+    "number",
+    "ease-out",
+    "tabular",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 3.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "count",
+      "start": 0,
+      "duration": 1.5,
+      "purpose": {
+        "zh": "数字从 0 数到目标值",
+        "en": "The number counts from 0 to the target"
+      },
+      "visual": {
+        "zh": "0.1 秒起，12,480 用 expo.out 计数 1.4 秒；每位占固定宽度，整体位置不动；数字颜色从次要字色变到主字色",
+        "en": "From 0.1 s, 12,480 counts for 1.4 s on expo.out; every character has a fixed width so nothing shifts; the color goes from secondary to primary"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "12,480",
+        "en": "12,480"
+      }
+    },
+    {
+      "id": "unit",
+      "start": 1.5,
+      "duration": 0.9,
+      "purpose": {
+        "zh": "数字停住后出现单位和说明",
+        "en": "Unit and caption appear once the number stops"
+      },
+      "visual": {
+        "zh": "细线从左画出（线色 #3A4A40）；「次部署」「·」「本周」依次从遮罩下沿升起，expo.out 0.6 秒，间隔 0.08 秒",
+        "en": "A hairline (#3A4A40) draws from the left; unit, dot and caption rise out of masks, expo.out 0.6 s, 0.08 s apart"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "次部署 · 本周",
+        "en": "deploys · this week"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 2.4,
+      "duration": 1.1,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "完全静止，不缩放、不漂移、不呼吸",
+        "en": "Fully still: no scale, drift or breathing"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "target",
+      "label": {
+        "zh": "目标数字",
+        "en": "Target number"
+      },
+      "default": 12480,
+      "min": 100,
+      "max": 999999,
+      "role": "content"
+    },
+    {
+      "id": "unit",
+      "label": {
+        "zh": "单位文字",
+        "en": "Unit text"
+      },
+      "default": "次部署",
+      "role": "content"
+    },
+    {
+      "id": "caption",
+      "label": {
+        "zh": "说明文字",
+        "en": "Caption"
+      },
+      "default": "本周",
+      "role": "content"
+    },
+    {
+      "id": "numberSize",
+      "label": {
+        "zh": "数字字号",
+        "en": "Number font size"
+      },
+      "default": 320,
+      "min": 240,
+      "max": 400,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "countStart",
+      "label": {
+        "zh": "计数起点",
+        "en": "Count start"
+      },
+      "default": 0.1,
+      "min": 0,
+      "max": 0.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "countDuration",
+      "label": {
+        "zh": "计数时长",
+        "en": "Count duration"
+      },
+      "default": 1.4,
+      "min": 1,
+      "max": 2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "countEase",
+      "label": {
+        "zh": "计数缓动",
+        "en": "Count ease"
+      },
+      "default": "expo.out",
+      "role": "motion"
+    },
+    {
+      "id": "unitDelay",
+      "label": {
+        "zh": "落定到单位出现的间隔",
+        "en": "Delay from landing to unit"
+      },
+      "default": 0.1,
+      "min": 0.05,
+      "max": 0.4,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "riseDuration",
+      "label": {
+        "zh": "单位升起时长",
+        "en": "Unit rise duration"
+      },
+      "default": 0.6,
+      "min": 0.4,
+      "max": 0.9,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "riseEase",
+      "label": {
+        "zh": "单位升起缓动",
+        "en": "Unit rise ease"
+      },
+      "default": "expo.out",
+      "role": "motion"
+    },
+    {
+      "id": "stagger",
+      "label": {
+        "zh": "单位错开间隔",
+        "en": "Unit stagger"
+      },
+      "default": 0.08,
+      "min": 0.05,
+      "max": 0.12,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "强调色",
+        "en": "Accent color"
+      },
+      "default": "#7FD99A",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#0F1712",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "主字色",
+        "en": "Text color"
+      },
+      "default": "#ECF2EE",
+      "role": "look"
+    },
+    {
+      "id": "muted",
+      "label": {
+        "zh": "次要字色",
+        "en": "Secondary text color"
+      },
+      "default": "#8FA096",
+      "role": "look"
+    },
+    {
+      "id": "rule",
+      "label": {
+        "zh": "细线颜色",
+        "en": "Hairline color"
+      },
+      "default": "#3A4A40",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "target",
+    "unit",
+    "caption",
+    "numberSize",
+    "countStart",
+    "countDuration",
+    "countEase",
+    "unitDelay",
+    "riseDuration",
+    "riseEase",
+    "stagger",
+    "accentColor",
+    "bg",
+    "ink",
+    "muted",
+    "rule"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "count-up",
+      "title": "Count Up",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 2.6,
+  "license": "Apache-2.0"
+}

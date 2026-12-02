@@ -1,0 +1,107 @@
+<!-- 来源：HyperFrames match-cut、cut-the-curve（只取技法），Apache-2.0，已修改 -->
+<template id="scene-b-template">
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("assets/fonts/schibsted-grotesk.woff2");
+      font-weight: 400 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--groundB, #1C1C1A);
+      overflow: hidden;
+      font-family: "Schibsted Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #b-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--dotColorB, #E8E6E1);
+      will-change: transform;
+    }
+    #b-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 700px;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: center;
+      white-space: nowrap;
+      font-size: 120px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--ink, #E8E6E1);
+    }
+    .b-mask { display: inline-block; overflow: hidden; }
+    .b-word { display: inline-block; will-change: transform; }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"dotSize","type":"number","label":"Dot diameter (same in both scenes)","default":160,"min":80,"max":280,"step":4,"unit":"px"},
+      {"id":"dotY","type":"number","label":"Dot center y (same in both scenes)","default":440,"min":300,"max":640,"step":4,"unit":"px"},
+      {"id":"startX","type":"number","label":"Dot start x (same in both scenes)","default":200,"min":120,"max":600,"step":4,"unit":"px"},
+      {"id":"restX","type":"number","label":"Dot resting x after the cut (same in both scenes)","default":960,"min":760,"max":1400,"step":4,"unit":"px"},
+      {"id":"moveStart","type":"number","label":"Dot starts moving (s, same in both scenes)","default":0.4,"min":0.2,"max":0.6,"step":0.0333,"unit":"s"},
+      {"id":"settleDuration","type":"number","label":"Settling move length, expo.out (s, same in both scenes)","default":0.8,"min":0.5,"max":1.2,"step":0.05,"unit":"s"},
+      {"id":"groundB","type":"color","label":"Scene B background","default":"#1C1C1A"},
+      {"id":"dotColorB","type":"color","label":"Scene B dot color","default":"#E8E6E1"},
+      {"id":"ink","type":"color","label":"Scene B text color","default":"#E8E6E1"},
+      {"id":"headline","type":"string","label":"Scene B line, groups separated by | (English: Same dot,|new world)","default":"一样的点，|不同的世界"},
+      {"id":"textStart","type":"number","label":"Text starts, seconds after the cut","default":0.4,"min":0.2,"max":0.8,"step":0.05,"unit":"s"},
+      {"id":"riseDuration","type":"number","label":"Text rise duration per group","default":0.6,"min":0.4,"max":0.9,"step":0.05,"unit":"s"},
+      {"id":"stagger","type":"number","label":"Text group stagger","default":0.07,"min":0.06,"max":0.09,"step":0.01,"unit":"s"}
+    ]' data-composition-id="scene-b" data-width="1920" data-height="1080" data-duration="3.1">
+    <div id="b-dot"></div>
+    <h1 id="b-line">
+      <span class="b-mask"><span class="b-word">一样的点，</span></span>
+      <span class="b-mask"><span class="b-word">不同的世界</span></span>
+    </h1>
+  </div>
+  <script>
+    (function () {
+      var CUT = 0.9;
+      var D = { dotSize: 160, dotY: 440, startX: 200, restX: 960, moveStart: 0.4, settleDuration: 0.8,
+        headline: "一样的点，|不同的世界", textStart: 0.4, riseDuration: 0.6, stagger: 0.07 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var moveDuration = CUT - get("moveStart");
+      var K = 10 * Math.LN2 / (1 - Math.pow(2, -10));
+      var total = get("restX") - get("startX");
+      var dA = total / (1 + 4 * get("settleDuration") / (K * moveDuration));
+      var dB = total - dA;
+      var r = get("dotSize") / 2;
+      var dot = document.querySelector("#b-dot");
+      dot.style.width = get("dotSize") + "px";
+      dot.style.height = get("dotSize") + "px";
+      dot.style.left = (get("startX") + dA - r) + "px";
+      dot.style.top = (get("dotY") - r) + "px";
+      var line = document.querySelector("#b-line");
+      if (get("headline") !== D.headline) {
+        line.innerHTML = "";
+        var groups = String(get("headline")).split("|");
+        groups.forEach(function (w, i) {
+          var m = document.createElement("span");
+          m.className = "b-mask";
+          var s = document.createElement("span");
+          s.className = "b-word";
+          s.textContent = w + (i < groups.length - 1 && !/[　-鿿＀-￯]/.test(w) ? String.fromCharCode(160) : "");
+          m.appendChild(s);
+          line.appendChild(m);
+        });
+      }
+      var words = line.querySelectorAll(".b-word");
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(dot, { x: 0 }, { x: dB, duration: get("settleDuration"), ease: "expo.out" }, 0);
+      tl.fromTo(words, { yPercent: 115 }, { yPercent: 0, duration: get("riseDuration"), ease: "expo.out", stagger: get("stagger") }, get("textStart"));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-b"] = tl;
+    })();
+  </script>
+</template>

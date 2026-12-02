@@ -3,8 +3,8 @@
  * Do not import this from client components: it would ship every entry's text to the browser.
  * Client code uses the slim cards from `@/registry/videos` instead.
  */
-import { VIDEO_LIBRARY } from "./library.generated";
-import type { VideoLibraryEntry } from "./types";
+import { BREAKDOWN_LIBRARY, VIDEO_LIBRARY } from "./library.generated";
+import type { BreakdownEntry, VideoLibraryEntry } from "./types";
 
 export const VIDEO_ITEMS: readonly VideoLibraryEntry[] = VIDEO_LIBRARY;
 
@@ -61,4 +61,30 @@ export function splitVideoPrompt(markdown: string): VideoPromptSections {
     else if (/手法|technique|learn/i.test(heading)) learn = body;
   }
   return { copy, learn };
+}
+
+export const BREAKDOWN_ITEMS: readonly BreakdownEntry[] = BREAKDOWN_LIBRARY;
+
+export function findBreakdownById(id: string): BreakdownEntry | undefined {
+  return BREAKDOWN_ITEMS.find((b) => b.id === id);
+}
+
+/** Breakdowns that point at `id` from a beat or a technique. */
+export function findBreakdownsUsing(id: string): readonly BreakdownEntry[] {
+  return BREAKDOWN_ITEMS.filter(
+    (b) => b.beats.some((beat) => beat.uses?.includes(id)) || b.techniques.some((t) => t.uses === id)
+  );
+}
+
+/** Previous / next breakdown, wrapping around. */
+export function getBreakdownNeighbors(id: string): {
+  readonly prev: BreakdownEntry | undefined;
+  readonly next: BreakdownEntry | undefined;
+} {
+  const idx = BREAKDOWN_ITEMS.findIndex((v) => v.id === id);
+  if (idx < 0 || BREAKDOWN_ITEMS.length < 2) return { prev: undefined, next: undefined };
+  return {
+    prev: BREAKDOWN_ITEMS[(idx - 1 + BREAKDOWN_ITEMS.length) % BREAKDOWN_ITEMS.length],
+    next: BREAKDOWN_ITEMS[(idx + 1) % BREAKDOWN_ITEMS.length]
+  };
 }

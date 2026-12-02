@@ -7,11 +7,15 @@ import {
   type I18nText,
   type VideoLibraryEntry
 } from "@/registry/videos";
+import { pickBilingual } from "@/registry/videos";
 import { formatSeconds } from "../shared/format";
 
 interface LocaleProps {
   readonly isZh: boolean;
 }
+
+/** The part of an entry a previous / next link needs; works for videos and breakdowns. */
+export type NeighborEntry = Pick<VideoLibraryEntry, "id" | "title">;
 
 const pick = (text: I18nText, isZh: boolean) => (isZh ? text.zh : text.en);
 
@@ -49,14 +53,15 @@ const CINEMA_TERMS_ZH: Readonly<Record<string, string>> = {
   wipe: "划像"
 };
 
-function localizeTerm(value: string | undefined, isZh: boolean): string {
-  if (!value) return "—";
-  if (!isZh) return value;
-  return CINEMA_TERMS_ZH[value.trim().toLowerCase()] ?? value;
+export function localizeTerm(value: string | undefined, isZh: boolean): string {
+  const text = pickBilingual(value, isZh);
+  if (!text) return "—";
+  if (!isZh) return text;
+  return CINEMA_TERMS_ZH[text.trim().toLowerCase()] ?? text;
 }
 
-const th = "border-b border-hairline px-3 py-2 text-left text-[11.5px] font-semibold whitespace-nowrap text-muted";
-const td = "border-b border-hairline px-3 py-2.5 align-top text-[12.5px] leading-[1.55] text-ink";
+export const th = "border-b border-hairline px-3 py-2 text-left text-[11.5px] font-semibold whitespace-nowrap text-muted";
+export const td = "border-b border-hairline px-3 py-2.5 align-top text-[12.5px] leading-[1.55] text-ink";
 
 export async function BeatsTable({
   beats,
@@ -137,7 +142,7 @@ export async function ParamsTable({
 export async function FitLists({
   entry,
   isZh
-}: { readonly entry: VideoLibraryEntry } & LocaleProps) {
+}: { readonly entry: Pick<VideoLibraryEntry, "fit" | "notFit"> } & LocaleProps) {
   const t = await getTranslations("videos");
   const cols = [
     { key: "fit", title: t("fit"), items: isZh ? entry.fit.zh : entry.fit.en },
@@ -197,8 +202,8 @@ export async function NeighborNav({
   next,
   isZh
 }: {
-  readonly prev: VideoLibraryEntry | undefined;
-  readonly next: VideoLibraryEntry | undefined;
+  readonly prev: NeighborEntry | undefined;
+  readonly next: NeighborEntry | undefined;
 } & LocaleProps) {
   const t = await getTranslations("videos");
   if (!prev && !next) return null;

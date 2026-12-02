@@ -3,7 +3,11 @@
  * the data itself lives in `library.generated.ts` (written by `vindex.mjs`, never by hand).
  */
 
-export type VideoLayer = "film" | "shot" | "motion";
+/** Layers that ship a rendered film and a project to copy. */
+export type ReferenceLayer = "film" | "shot" | "motion";
+
+/** Every layer on the channel; `breakdown` analyses someone else's film and only links to it. */
+export type VideoLayer = ReferenceLayer | "breakdown";
 
 export type VideoPurpose =
   | "launch"
@@ -113,13 +117,23 @@ export interface VideoCardData {
   readonly duration: number;
   readonly width: number;
   readonly height: number;
-  readonly poster: string;
-  readonly video: string;
+  /** Absent on breakdown cards: we never host the analysed film or its frames. */
+  readonly poster?: string;
+  readonly video?: string;
+  readonly breakdown?: BreakdownCardInfo;
+}
+
+export interface BreakdownCardInfo {
+  readonly brand: string;
+  readonly platform: BreakdownPlatform;
+  readonly structure: BreakdownStructure;
+  /** Beat spans for the mini timeline bar. */
+  readonly beats: readonly { readonly start: number; readonly duration: number }[];
 }
 
 export interface VideoLibraryEntry {
   readonly id: string;
-  readonly layer: VideoLayer;
+  readonly layer: ReferenceLayer;
   readonly status: "published";
   readonly title: I18nText;
   readonly summary: I18nText;
@@ -144,4 +158,83 @@ export interface VideoLibraryEntry {
   readonly media: VideoMedia;
   readonly files: readonly VideoSourceFile[];
   readonly publishedAt: string;
+}
+
+export type BreakdownPlatform =
+  | "youtube"
+  | "bilibili"
+  | "douyin"
+  | "xiaohongshu"
+  | "x"
+  | "vimeo"
+  | "website"
+  | "other";
+
+export type BreakdownStructure =
+  | "interface"
+  | "context-hook"
+  | "result-first"
+  | "montage"
+  | "talking-head"
+  | "tutorial"
+  | "other";
+
+export interface BreakdownSource {
+  readonly brand: string;
+  readonly title: string;
+  readonly url: string;
+  readonly platform: BreakdownPlatform;
+  readonly published: string;
+  /** Seconds. */
+  readonly duration: number;
+  readonly aspect: string;
+  readonly views?: string;
+}
+
+export interface BreakdownBeat {
+  readonly id: string;
+  readonly start: number;
+  readonly duration: number;
+  readonly purpose: I18nText;
+  readonly visual: I18nText;
+  /** Free text, often "中文 / English" in one string. */
+  readonly camera?: string;
+  readonly transition?: string;
+  readonly copy?: I18nText;
+  readonly uses?: readonly string[];
+}
+
+export interface BreakdownTechnique {
+  readonly name: I18nText;
+  /** Seconds into the source film. */
+  readonly at: number;
+  /** Our entry that teaches this technique. */
+  readonly uses?: string;
+}
+
+export interface BreakdownEntry {
+  readonly id: string;
+  readonly layer: "breakdown";
+  readonly status: "published";
+  readonly title: I18nText;
+  readonly summary: I18nText;
+  readonly source: BreakdownSource;
+  readonly structure: BreakdownStructure;
+  readonly purposes: readonly VideoPurpose[];
+  readonly platforms: readonly VideoPlatform[];
+  readonly beats: readonly BreakdownBeat[];
+  readonly techniques: readonly BreakdownTechnique[];
+  readonly rhythm?: {
+    readonly bpm: number | null;
+    readonly cutOnBeat: boolean | null;
+    readonly music?: I18nText;
+  } | null;
+  readonly lessons: I18nList;
+  readonly fit: I18nList;
+  readonly notFit: I18nList;
+  readonly tags: readonly string[];
+  readonly accuracy: "frame-sampled" | "official-chapters" | "estimated";
+  readonly license: "CC-BY-4.0";
+  /** Raw text of BREAKDOWN.md. */
+  readonly markdown: string;
 }

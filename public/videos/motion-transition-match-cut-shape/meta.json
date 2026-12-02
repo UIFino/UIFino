@@ -1,0 +1,55 @@
+{
+  "id": "motion-transition-match-cut-shape",
+  "publishedAt": "2026-12-02T14:24:32.559Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 59193,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 33996,
+    "at": 2.5
+  },
+  "beats": [
+    {
+      "id": "rest",
+      "file": "beats/rest.jpg",
+      "bytes": 18172,
+      "at": 0.2
+    },
+    {
+      "id": "accelerate",
+      "file": "beats/accelerate.jpg",
+      "bytes": 17523,
+      "at": 0.65
+    },
+    {
+      "id": "cut",
+      "file": "beats/cut.jpg",
+      "bytes": 13801,
+      "at": 0.95
+    },
+    {
+      "id": "settle",
+      "file": "beats/settle.jpg",
+      "bytes": 18425,
+      "at": 1.35
+    },
+    {
+      "id": "text",
+      "file": "beats/text.jpg",
+      "bytes": 35384,
+      "at": 1.635
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 33984,
+      "at": 2.985
+    }
+  ]
+}

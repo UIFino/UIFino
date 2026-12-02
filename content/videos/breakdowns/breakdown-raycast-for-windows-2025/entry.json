@@ -1,0 +1,325 @@
+{
+  "$schema": "../../breakdown.schema.json",
+  "id": "breakdown-raycast-for-windows-2025",
+  "layer": "breakdown",
+  "status": "published",
+  "title": {
+    "zh": "一个新的开始｜Raycast for Windows",
+    "en": "A New Start | Raycast for Windows"
+  },
+  "summary": {
+    "zh": "把新平台发布拍成一封写给旧「开始」按钮的信：先用旧电脑记忆建立共鸣，再借关机动作揭示新界面。",
+    "en": "Make a platform launch a letter to the old Start button: build recognition with PC memories, then turn a shutdown into the reveal of a new interface."
+  },
+  "source": {
+    "brand": "Raycast",
+    "title": "A New Start | Raycast for Windows",
+    "url": "https://www.youtube.com/watch?v=QTcUR5BjN2M",
+    "platform": "youtube",
+    "published": "2025-11-20",
+    "duration": 52.833,
+    "aspect": "16:9",
+    "views": "13,209（2026-12-02）"
+  },
+  "structure": "montage",
+  "purposes": [
+    "launch",
+    "brand"
+  ],
+  "platforms": [
+    "youtube",
+    "x"
+  ],
+  "beats": [
+    {
+      "id": "dear-start",
+      "start": 0,
+      "duration": 4.5,
+      "purpose": {
+        "zh": "用一个熟悉的按钮点题，把发布片设成一封信。",
+        "en": "Open on a familiar button and frame the launch as a letter."
+      },
+      "visual": {
+        "zh": "颗粒蓝天上的旧 Windows 开始按钮；黑底上逐字出现像素字，随后是带焦点虚线框的旧按钮特写。",
+        "en": "An old Windows Start button against a grainy blue sky; a pixel-font salutation types onto black, followed by a close-up of the button with a dotted focus outline."
+      },
+      "camera": "大体固定；云、逐字输入和光标承担画内运动。 / Mostly fixed; clouds, typing and the cursor provide motion in frame.",
+      "transition": "约 1.83 秒硬切到暗底称呼；4.50 秒硬切到老照片。 / Hard cut to the dark salutation at about 1.83 s, then to a vintage photo at 4.50 s.",
+      "copy": {
+        "zh": "开始；亲爱的「开始」按钮_",
+        "en": "Start; DEAR START BUTTON_"
+      }
+    },
+    {
+      "id": "pc-memories",
+      "start": 4.5,
+      "duration": 10.792,
+      "purpose": {
+        "zh": "让观众靠具体物件认出旧电脑生活，而不是靠产品口号进入故事。",
+        "en": "Build recognition through specific memories of using PCs rather than through a product slogan."
+      },
+      "visual": {
+        "zh": "旧电脑旁的人物照片、幼苗、旧开始菜单、纸牌和太空主题弹球穿插；再接游戏画面、照片、早期社交网页和 YouTube 首页。",
+        "en": "Photos of people at old computers, a seedling, the old Start menu, Solitaire and space-themed pinball are intercut with game footage, another photo, an early social webpage and an early YouTube homepage."
+      },
+      "camera": "多用固定构图；光标、发牌和游戏内运动让画面在硬切之间继续活动。 / Mostly fixed framing, with cursor motion, dealt cards and in-game motion between cuts.",
+      "transition": "约 15.29 秒从早期网页硬切到搜索框特写。 / Hard cut from an early webpage to a search-field close-up at about 15.29 s.",
+      "copy": {
+        "zh": "精选视频；会员登录",
+        "en": "Featured Videos; Member Login"
+      }
+    },
+    {
+      "id": "personal-memories",
+      "start": 15.292,
+      "duration": 9.75,
+      "purpose": {
+        "zh": "把回忆从系统菜单带到人的生活：搜索、视频通话和在电脑上创作。",
+        "en": "Move the memories from system menus to things people did: searching, video calling and making things on a computer."
+      },
+      "visual": {
+        "zh": "搜索框逐字打出一句查询；接笔记本视频、平板视频通话、旧照片。Flash 编辑器里的飞机沿路径起飞，接飞行画面、驾驶舱照片和鼠标近景。",
+        "en": "A query types into a search field, followed by video on a laptop, a tablet video call and old photos. A plane takes off along a path in a Flash editor, followed by flight footage, a cockpit photo and a mouse close-up."
+      },
+      "camera": "固定近景与静态照片为主；约 21 秒视野从编辑器收向飞机。 / Mostly fixed close-ups and still photos; around 21 s the view tightens from the editor toward the plane.",
+      "transition": "编辑器里的飞机接天空里的飞机；段末从手与鼠标硬切蓝屏。 / The plane in the editor leads into a plane in the sky; the hand and mouse cut to a blue screen.",
+      "copy": {
+        "zh": "怎么接吻；2005 年 9 月 13 日",
+        "en": "how to kiss; 9/13/2005"
+      },
+      "uses": [
+        "motion-transition-zoom-through"
+      ]
+    },
+    {
+      "id": "freeze-and-wait",
+      "start": 25.042,
+      "duration": 8.875,
+      "purpose": {
+        "zh": "打断怀旧快剪，把情绪转向卡住、等待和变化。",
+        "en": "Interrupt the nostalgia montage with a feeling of being stuck, waiting and about to move on."
+      },
+      "visual": {
+        "zh": "蓝屏报错接乱码，再接等待界面；之后橙绿管状图形在暗色网格上描线、成形并转动。",
+        "en": "A blue stop screen leads to garbled text and a wait screen; orange and green tubes then draw, assemble and rotate on a dark grid."
+      },
+      "camera": "蓝屏基本固定，乱码段的画面向下漂；后半主要是图形自身转动。 / The error screen holds, the garbled lines drift down, and the graphic itself supplies the rotation in the latter half.",
+      "transition": "约 29.75 秒由等待界面切入彩色图形，图形退暗后切到 CRT 近景。 / Cut from the wait screen to the colored graphic at about 29.75 s; the graphic darkens before the CRT close-up.",
+      "copy": {
+        "zh": "驱动程序 IRQL 不小于或等于（错误代码）；请稍候",
+        "en": "DRIVER_IRQL_NOT_LESS_OR_EQUAL; Please wait"
+      }
+    },
+    {
+      "id": "shut-down",
+      "start": 33.917,
+      "duration": 7.291,
+      "purpose": {
+        "zh": "把一连串故障收束成一个人人读得懂的动作：关机。",
+        "en": "Resolve a chain of failures into one readable system action: shut down."
+      },
+      "visual": {
+        "zh": "CRT 和键盘接重叠的灰色报错框；弹窗在云层上分层漂浮。接着鼠标进入电源菜单，关机选项高亮。",
+        "en": "A CRT and keyboard lead into stacked gray error dialogs floating at different depths over clouds. The cursor then moves into the power menu and highlights Shut down."
+      },
+      "camera": "显示器和键盘用近景；弹窗靠错层和位移制造纵深，电源菜单由光标引导视线。 / Monitor and keyboard close-ups give way to layered dialog motion; the power-menu cursor guides the eye.",
+      "transition": "约 40.67 秒离开电源菜单进入暗底，约 41.21 秒换成带暖光的粒子画面。 / Leave the power menu for a dark frame at about 40.67 s, then enter the warm-lit particle scene at about 41.21 s.",
+      "copy": {
+        "zh": "发生未知错误。；确定；睡眠；关机；重启",
+        "en": "An Unknown Error has occurred.; OK; Sleep; Shut down; Restart"
+      }
+    },
+    {
+      "id": "new-window",
+      "start": 41.208,
+      "duration": 4.042,
+      "purpose": {
+        "zh": "给关机和产品亮相之间留一次视觉重启，用窗口轮廓预告接下来的界面。",
+        "en": "Give shutdown and product reveal a visual reset, and foreshadow the interface with a window silhouette."
+      },
+      "visual": {
+        "zh": "暖光、弧线和漂浮的小点撑满画面；拉远后，雾面光带被收进黑底上的圆角矩形。",
+        "en": "Warm glow, a curved horizon and drifting points fill the view; the pullback contains the misty glow in a rounded rectangle on black."
+      },
+      "camera": "由大面积景象拉远到读得出边缘的窗口状构图。 / Pull back from an immersive view until the window-like edges are visible.",
+      "transition": "圆角构图延续，亮雾渐退、暗色搜索列表露出来。 / Keep the rounded framing as the bright mist recedes and a dark search list appears.",
+      "copy": {
+        "zh": "无可核实的主文案",
+        "en": "No verified headline"
+      },
+      "uses": [
+        "motion-camera-pull-back-reveal"
+      ]
+    },
+    {
+      "id": "raycast-reveal",
+      "start": 45.25,
+      "duration": 2.417,
+      "purpose": {
+        "zh": "短暂给出新产品的真实界面，让观众认出是一个命令启动器。",
+        "en": "Show the new product long enough to recognize it as a command launcher."
+      },
+      "visual": {
+        "zh": "雾面卡片里显出深色 Raycast 搜索窗，搜索栏下有收藏与多条命令。没有逐步演示某条命令如何完成。",
+        "en": "A dark Raycast palette appears inside the frosted card, with a search bar, favourites and multiple commands. It does not walk through a specific command to completion."
+      },
+      "camera": "以居中的窗口为焦点，画面变化主要来自雾层到界面的显现。 / Keep the window centered; the main change is the mist giving way to the interface.",
+      "transition": "约 47.67 秒从界面切向暗底，在暗景上读到片尾标题。 / Cut away from the UI at about 47.67 s, then read the end title against a dark landscape.",
+      "copy": {
+        "zh": "收藏；搜索文件；剪贴板历史；搜索快速链接；搜索片段",
+        "en": "Favourites; Search Files; Clipboard History; Search Quicklinks; Search Snippets"
+      }
+    },
+    {
+      "id": "discover-and-platform",
+      "start": 47.667,
+      "duration": 5.166,
+      "purpose": {
+        "zh": "用一句邀请和一句平台落点收口，让观众记住品牌与发布消息。",
+        "en": "Close on an invitation and platform announcement, leaving the brand and launch news in memory."
+      },
+      "visual": {
+        "zh": "暗色带颗粒的景观上，居中衬线字先写「发现 Raycast」，再换成「现已登陆 Windows」，最后只留白色标志。",
+        "en": "Centered serif type on a dark, grainy landscape reads Discover Raycast, then Now on Windows, before giving way to a white brand mark."
+      },
+      "camera": "文字和标志保持居中，不追随背景的细微变化。 / The copy and mark stay centered rather than following the subtle background motion.",
+      "transition": "同一位置更换两张短字卡，约 51.5 秒换为标志并保留到片尾。 / The two short cards replace one another in place; the mark takes over around 51.5 s and stays to the end.",
+      "copy": {
+        "zh": "发现 Raycast；现已登陆 Windows",
+        "en": "Discover Raycast; Now on Windows"
+      },
+      "uses": [
+        "motion-outro-cta-lockup"
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "name": {
+        "zh": "像打信一样逐字打出称呼",
+        "en": "Type a salutation like a letter"
+      },
+      "at": 2.25
+    },
+    {
+      "name": {
+        "zh": "旧照片与系统画面轮流硬切",
+        "en": "Intercut old photos and system screens"
+      },
+      "at": 4.5
+    },
+    {
+      "name": {
+        "zh": "用旧菜单的光标带路",
+        "en": "Let the cursor guide the eye in an old menu"
+      },
+      "at": 7.083
+    },
+    {
+      "name": {
+        "zh": "先打出搜索词，再切生活镜头",
+        "en": "Type a query, then cut into everyday life"
+      },
+      "at": 15.292
+    },
+    {
+      "name": {
+        "zh": "推近编辑器里的飞机，接飞行画面（穿越式变体）",
+        "en": "Push into the editor plane and cut to flight footage (a zoom-through variant)"
+      },
+      "at": 21.042,
+      "uses": "motion-transition-zoom-through"
+    },
+    {
+      "name": {
+        "zh": "用蓝屏和等待页突然放慢叙述",
+        "en": "Interrupt the pace with an error screen and a wait state"
+      },
+      "at": 25.042
+    },
+    {
+      "name": {
+        "zh": "让错误弹窗分层堆叠",
+        "en": "Stack error dialogs at different depths"
+      },
+      "at": 36.25
+    },
+    {
+      "name": {
+        "zh": "把关机选项当成叙事转折",
+        "en": "Use the Shut down selection as a story turn"
+      },
+      "at": 39
+    },
+    {
+      "name": {
+        "zh": "拉远，露出圆角窗口的边",
+        "en": "Pull back to reveal the edges of the rounded window"
+      },
+      "at": 42.25,
+      "uses": "motion-camera-pull-back-reveal"
+    },
+    {
+      "name": {
+        "zh": "保留圆角构图，把雾面过渡为界面",
+        "en": "Keep the rounded framing as mist turns into the UI"
+      },
+      "at": 45.25
+    },
+    {
+      "name": {
+        "zh": "两张短字卡接单独标志（无按钮版收尾）",
+        "en": "Two short lines, then the mark alone (a button-free end lockup)"
+      },
+      "at": 47.667,
+      "uses": "motion-outro-cta-lockup"
+    }
+  ],
+  "rhythm": null,
+  "lessons": {
+    "zh": [
+      "前 4.50 秒只建立一个关系：先认出按钮，再读到 3 个词的称呼。开头先给一个大家认识的物件，不急着补背景。",
+      "4.50–15.29 秒用约 10.8 秒给出一串旧电脑记忆；约 10.25 秒是纸牌，11.00 秒就进入弹球。用一眼能认出的物件承接短镜头。",
+      "从约 39 秒能读到关机菜单，到 45.25 秒能认出新界面，隔了约 6 秒。用旧操作带出转折，中间只做一次拉远，露出下一幕要用的窗口轮廓。",
+      "新界面独立占用约 2.42 秒，只承担辨认产品的任务，不同时教操作。只有观众已有场景知识时，才把亮相延迟到全片约 86% 的位置。",
+      "结尾约 5.17 秒，用 2 词邀请、3 词平台提示和单独的标志分开交代三件事；不在同一屏堆满信息。"
+    ],
+    "en": [
+      "Spend the first 4.50 seconds establishing one relationship: recognize the button, then read a three-word salutation. Start with a familiar object rather than background exposition.",
+      "Use roughly 10.8 seconds from 4.50 to 15.29 s for recognizable PC memories. Solitaire arrives around 10.25 s and pinball at 11.00 s; pick objects viewers can identify in a short shot.",
+      "About six seconds separate the readable shutdown menu around 39 s from the recognizable new UI at 45.25 s. Let the old action motivate the turn, then use one pullback to show the shape the next scene will use.",
+      "Give the UI about 2.42 seconds to identify the product, not to teach its controls. Delay the reveal to about 86% of runtime only if viewers already know the context.",
+      "In the final 5.17 seconds, separate a two-word invitation, a three-word platform cue and a standalone mark instead of stacking all three on one card."
+    ]
+  },
+  "fit": {
+    "zh": [
+      "面向熟悉旧平台的用户，发布跨平台版本或下一代产品。",
+      "能用共同经历或具象物件讲清新旧关系、主要目标是品牌记忆的横屏发布片。"
+    ],
+    "en": [
+      "Cross-platform or next-generation launches for an audience already familiar with the old platform.",
+      "Landscape brand launches that can make the old-to-new relationship clear through shared memories or recognizable objects."
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要前 3 秒说清产品是什么、能做什么的冷启动广告。",
+      "必须解释使用步骤、证明效率数据或提供片内明确下载入口的片子。"
+    ],
+    "en": [
+      "Cold-audience ads that must explain the product and its value in the first three seconds.",
+      "Videos that must teach a workflow, prove a performance claim or show an explicit in-video download destination."
+    ]
+  },
+  "tags": [
+    "product-launch",
+    "windows",
+    "nostalgia",
+    "montage",
+    "late-reveal",
+    "end-card"
+  ],
+  "accuracy": "frame-sampled",
+  "license": "CC-BY-4.0"
+}

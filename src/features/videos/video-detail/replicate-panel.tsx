@@ -6,13 +6,13 @@ import { buttonVariants } from "@/components/primitives/button";
 import { useClipboard } from "@/hooks/use-clipboard";
 import { cn } from "@/lib/cn";
 
-interface CopyBlockProps {
+export interface CopyBlockProps {
   readonly label: string;
   readonly text: string;
   readonly toastLabel: string;
 }
 
-function CopyBlock({ label, text, toastLabel }: CopyBlockProps) {
+export function CopyBlock({ label, text, toastLabel }: CopyBlockProps) {
   const t = useTranslations("videos");
   const { copy, copiedKey } = useClipboard();
   const copied = copiedKey === text;

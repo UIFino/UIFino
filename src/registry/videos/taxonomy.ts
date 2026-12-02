@@ -1,12 +1,43 @@
-import type { I18nText, VideoLayer, VideoPlatform, VideoPurpose } from "./types";
+import type {
+  BreakdownPlatform,
+  BreakdownStructure,
+  I18nText,
+  VideoLayer,
+  VideoPlatform,
+  VideoPurpose
+} from "./types";
 
-/** Display order of the three layers. */
-export const VIDEO_LAYERS: readonly VideoLayer[] = ["film", "shot", "motion"];
+/** Display order of the layers. */
+export const VIDEO_LAYERS: readonly VideoLayer[] = ["film", "shot", "motion", "breakdown"];
 
 export const VIDEO_LAYER_LABELS: Readonly<Record<VideoLayer, I18nText>> = {
   film: { zh: "剧本", en: "Film" },
   shot: { zh: "分镜", en: "Shot" },
-  motion: { zh: "动效", en: "Motion" }
+  motion: { zh: "动效", en: "Motion" },
+  breakdown: { zh: "拆解", en: "Breakdown" }
+};
+
+/** Platform of the analysed source film, as shown on breakdown cards. */
+export const BREAKDOWN_PLATFORM_LABELS: Readonly<Record<BreakdownPlatform, string>> = {
+  youtube: "YouTube",
+  bilibili: "Bilibili",
+  douyin: "Douyin",
+  xiaohongshu: "Xiaohongshu",
+  x: "X",
+  vimeo: "Vimeo",
+  website: "Website",
+  other: "Web"
+};
+
+/** How the analysed film is built, as shown on breakdown cards and pages. */
+export const BREAKDOWN_STRUCTURE_LABELS: Readonly<Record<BreakdownStructure, I18nText>> = {
+  interface: { zh: "界面演示", en: "Interface-led" },
+  "context-hook": { zh: "场景钩子", en: "Context hook" },
+  "result-first": { zh: "结果先行", en: "Result first" },
+  montage: { zh: "蒙太奇", en: "Montage" },
+  "talking-head": { zh: "真人出镜", en: "Talking head" },
+  tutorial: { zh: "教程", en: "Tutorial" },
+  other: { zh: "其他", en: "Other" }
 };
 
 /** Purposes offered as filters ("any" is a wildcard on entries, never a filter). */
@@ -53,7 +84,7 @@ export const VIDEO_PLATFORM_LABELS: Readonly<Record<Exclude<VideoPlatform, "any"
 };
 
 export function isVideoLayer(value: string | null | undefined): value is VideoLayer {
-  return value === "film" || value === "shot" || value === "motion";
+  return value === "film" || value === "shot" || value === "motion" || value === "breakdown";
 }
 
 export function isVideoPurpose(

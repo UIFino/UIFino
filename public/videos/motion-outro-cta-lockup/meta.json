@@ -1,0 +1,31 @@
+{
+  "id": "motion-outro-cta-lockup",
+  "publishedAt": "2026-12-02T14:26:00.278Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 38980,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 38503,
+    "at": 2
+  },
+  "beats": [
+    {
+      "id": "lockup",
+      "file": "beats/lockup.jpg",
+      "bytes": 35046,
+      "at": 0.775
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 38503,
+      "at": 2.725
+    }
+  ]
+}

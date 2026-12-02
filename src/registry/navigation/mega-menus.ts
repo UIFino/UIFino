@@ -221,7 +221,7 @@ export function getGlobalNavFlyouts(
         heading: isZh ? "探索" : "Explore",
         elevatedLinks: [
           { label: isZh ? "全部" : "All", href: "/videos" },
-          ...(["film", "shot", "motion"] as const satisfies readonly VideoLayer[]).map((l) => ({
+          ...(["film", "shot", "motion", "breakdown"] as const satisfies readonly VideoLayer[]).map((l) => ({
             label: isZh ? VIDEO_LAYER_LABELS[l].zh : VIDEO_LAYER_LABELS[l].en,
             href: `/videos?layer=${l}`
           }))

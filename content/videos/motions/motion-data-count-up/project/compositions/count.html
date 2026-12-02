@@ -1,0 +1,144 @@
+<!-- 来源：HyperFrames count-up（只取「缓动计数、落定后再出说明」技法），Apache-2.0，已修改 -->
+<template id="count-template">
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/ibm-plex-sans.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #0F1712);
+      font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+    }
+    #ct-stack {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #ct-box {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 40px;
+    }
+    #ct-num {
+      align-self: center;
+      white-space: nowrap;
+      font-size: 320px;
+      font-weight: 600;
+      line-height: 320px;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted, #8FA096);
+    }
+    #ct-num .ct-d { display: inline-block; width: 0.6em; text-align: center; }
+    #ct-num .ct-k { display: inline-block; width: 0.3em; text-align: center; }
+    #ct-rule {
+      height: 2px;
+      background: var(--rule, #3A4A40);
+      transform-origin: 0 50%;
+    }
+    #ct-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      white-space: nowrap;
+      font-size: 120px;
+      font-weight: 500;
+      line-height: 156px;
+    }
+    .ct-mask { display: inline-block; overflow: hidden; }
+    .ct-word { display: inline-block; will-change: transform; }
+    #ct-unit { color: var(--ink, #ECF2EE); }
+    #ct-dot { color: var(--accentColor, #7FD99A); }
+    #ct-cap { color: var(--muted, #8FA096); }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"target","type":"number","label":"Target number","default":12480,"min":100,"max":999999,"step":1},
+      {"id":"unit","type":"string","label":"Unit text (English: deploys)","default":"次部署"},
+      {"id":"caption","type":"string","label":"Caption (English: this week)","default":"本周"},
+      {"id":"accentColor","type":"color","label":"Accent color","default":"#7FD99A"},
+      {"id":"bg","type":"color","label":"Background","default":"#0F1712"},
+      {"id":"ink","type":"color","label":"Text color","default":"#ECF2EE"},
+      {"id":"muted","type":"color","label":"Secondary text color","default":"#8FA096"},
+      {"id":"rule","type":"color","label":"Hairline color","default":"#3A4A40"},
+      {"id":"numberSize","type":"number","label":"Number font size","default":320,"min":240,"max":400,"step":8,"unit":"px"},
+      {"id":"countStart","type":"number","label":"Count start","default":0.1,"min":0,"max":0.5,"step":0.05,"unit":"s"},
+      {"id":"countDuration","type":"number","label":"Count duration","default":1.4,"min":1,"max":2,"step":0.05,"unit":"s"},
+      {"id":"countEase","type":"string","label":"Count ease","default":"expo.out"},
+      {"id":"unitDelay","type":"number","label":"Delay from landing to unit","default":0.1,"min":0.05,"max":0.4,"step":0.05,"unit":"s"},
+      {"id":"riseDuration","type":"number","label":"Unit rise duration","default":0.6,"min":0.4,"max":0.9,"step":0.05,"unit":"s"},
+      {"id":"riseEase","type":"string","label":"Unit rise ease","default":"expo.out"},
+      {"id":"stagger","type":"number","label":"Unit stagger","default":0.08,"min":0.05,"max":0.12,"step":0.01,"unit":"s"}
+    ]' data-composition-id="count" data-width="1920" data-height="1080">
+    <div id="ct-stack"><div id="ct-box">
+      <div id="ct-num" aria-label="count"></div>
+      <div id="ct-rule"></div>
+      <div id="ct-row">
+        <span class="ct-mask" data-layout-allow-overflow><span class="ct-word" id="ct-unit">次部署</span></span>
+        <span class="ct-mask" data-layout-allow-overflow><span class="ct-word" id="ct-dot">·</span></span>
+        <span class="ct-mask" data-layout-allow-overflow><span class="ct-word" id="ct-cap">本周</span></span>
+      </div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      var D = { target: 12480, unit: "次部署", caption: "本周", accentColor: "#7FD99A", bg: "#0F1712", ink: "#ECF2EE",
+        muted: "#8FA096", rule: "#3A4A40", numberSize: 320, countStart: 0.1, countDuration: 1.4, countEase: "expo.out",
+        unitDelay: 0.1, riseDuration: 0.6, riseEase: "expo.out", stagger: 0.08 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var root = document.querySelector("#root");
+      root.style.background = get("bg");
+      var num = document.querySelector("#ct-num");
+      var rule = document.querySelector("#ct-rule");
+      num.style.fontSize = get("numberSize") + "px";
+      num.style.lineHeight = get("numberSize") + "px";
+      num.style.color = get("muted");
+      rule.style.background = get("rule");
+      document.querySelector("#ct-unit").textContent = get("unit");
+      document.querySelector("#ct-unit").style.color = get("ink");
+      document.querySelector("#ct-dot").style.color = get("accentColor");
+      document.querySelector("#ct-cap").textContent = get("caption");
+      document.querySelector("#ct-cap").style.color = get("muted");
+      var target = Number(get("target"));
+      function render(n) {
+        var s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        var h = "";
+        for (var i = 0; i < s.length; i++) {
+          h += '<span class="' + (s.charAt(i) === "," ? "ct-k" : "ct-d") + '">' + s.charAt(i) + "</span>";
+        }
+        num.innerHTML = h;
+      }
+      var finalText = String(Math.round(target)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      var cells = 0;
+      for (var j = 0; j < finalText.length; j++) { cells += finalText.charAt(j) === "," ? 0.3 : 0.6; }
+      num.style.width = Math.round(cells * Number(get("numberSize"))) + "px";
+      render(0);
+      var counter = { n: 0 };
+      var start = Number(get("countStart"));
+      var dur = Number(get("countDuration"));
+      var landed = start + dur;
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(counter, { n: 0 }, { n: target, duration: dur, ease: get("countEase"),
+        onUpdate: function () { render(Math.round(counter.n)); } }, start);
+      tl.fromTo(num, { color: get("muted") }, { color: get("ink"), duration: dur, ease: get("countEase") }, start);
+      tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: Number(get("riseDuration")) + 0.1, ease: get("riseEase") }, landed);
+      tl.fromTo(".ct-word", { yPercent: 115 }, { yPercent: 0, duration: Number(get("riseDuration")),
+        ease: get("riseEase"), stagger: Number(get("stagger")) }, landed + Number(get("unitDelay")));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["count"] = tl;
+    })();
+  </script>
+</template>

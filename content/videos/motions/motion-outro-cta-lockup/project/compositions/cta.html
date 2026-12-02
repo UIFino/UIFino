@@ -1,0 +1,119 @@
+<!-- 来源：HyperFrames cta-lockup（只取「行动语加按钮依次落定后静止」的技法），Apache-2.0，已修改 -->
+<template id="cta-template">
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("assets/fonts/schibsted-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #0E0E10);
+      font-family: "Schibsted Grotesk", "Noto Sans SC", sans-serif;
+    }
+    .cta-mask { position: absolute; left: 240px; overflow: hidden; white-space: nowrap; }
+    .cta-inner { display: block; will-change: transform; }
+    #cta-brand-mask { top: 290px; height: 156px; }
+    #cta-brand {
+      font-size: 120px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 156px;
+      color: var(--ink, #F4F4F2);
+    }
+    #cta-line-mask { top: 462px; height: 84px; }
+    #cta-line {
+      font-size: 64px;
+      font-weight: 500;
+      line-height: 84px;
+      color: var(--muted, #8A8A8E);
+    }
+    #cta-rule {
+      position: absolute;
+      left: 240px;
+      top: 618px;
+      width: 1440px;
+      height: 2px;
+      background: var(--rule, #3A3A40);
+      transform-origin: 0 50%;
+    }
+    #cta-row {
+      position: absolute;
+      left: 240px;
+      top: 674px;
+      height: 104px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+    #cta-button {
+      height: 104px;
+      padding: 0 56px;
+      display: flex;
+      align-items: center;
+      border-radius: 999px;
+      background: var(--accent, #F2B544);
+      color: var(--bg, #0E0E10);
+      font-size: 36px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    #cta-url-mask { position: relative; left: 0; height: 52px; }
+    #cta-url {
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 52px;
+      color: var(--ink, #F4F4F2);
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"brand","type":"string","label":"Brand name","default":"UIFino"},
+      {"id":"tagline","type":"string","label":"Action line","default":"给 AI 照抄的设计参考"},
+      {"id":"button","type":"string","label":"Button label","default":"开始使用"},
+      {"id":"url","type":"string","label":"Web address","default":"uifino.com"},
+      {"id":"accent","type":"color","label":"Accent color (button)","default":"#F2B544"},
+      {"id":"bg","type":"color","label":"Background","default":"#0E0E10"},
+      {"id":"ink","type":"color","label":"Brand and address text color","default":"#F4F4F2"},
+      {"id":"muted","type":"color","label":"Secondary text color","default":"#8A8A8E"},
+      {"id":"rule","type":"color","label":"Rule color","default":"#3A3A40"},
+      {"id":"step","type":"number","label":"Gap between elements","default":0.2,"min":0.12,"max":0.28,"step":0.01,"unit":"s"},
+      {"id":"riseDuration","type":"number","label":"Entrance duration per element","default":0.55,"min":0.4,"max":0.7,"step":0.01,"unit":"s"},
+      {"id":"riseEase","type":"string","label":"Entrance ease","default":"expo.out"}
+    ]' data-composition-id="cta" data-width="1920" data-height="1080">
+    <div data-endcard>
+      <div class="cta-mask" id="cta-brand-mask" data-layout-allow-overflow><span class="cta-inner" id="cta-brand" data-var-text="brand">UIFino</span></div>
+      <div class="cta-mask" id="cta-line-mask" data-layout-allow-overflow><span class="cta-inner" id="cta-line" data-var-text="tagline">给 AI 照抄的设计参考</span></div>
+      <div id="cta-rule"></div>
+      <div id="cta-row">
+        <div id="cta-button"><span data-var-text="button">开始使用</span></div>
+        <div class="cta-mask" id="cta-url-mask" data-layout-allow-overflow><span class="cta-inner" id="cta-url" data-var-text="url">uifino.com</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = { step: 0.2, riseDuration: 0.55, riseEase: "expo.out" };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var step = Number(get("step"));
+      var dur = Number(get("riseDuration"));
+      var ease = get("riseEase");
+      var t0 = 0.1;
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cta-brand", { yPercent: 115 }, { yPercent: 0, duration: dur, ease: ease }, t0);
+      tl.fromTo("#cta-line", { yPercent: 115 }, { yPercent: 0, duration: dur, ease: ease }, t0 + step);
+      tl.fromTo("#cta-rule", { scaleX: 0 }, { scaleX: 1, duration: dur, ease: ease }, t0 + step * 2);
+      tl.fromTo("#cta-button", { clipPath: "inset(0 100% 0 0 round 999px)" }, { clipPath: "inset(0 0% 0 0 round 999px)", duration: dur, ease: ease }, t0 + step * 3);
+      tl.fromTo("#cta-url", { yPercent: 115 }, { yPercent: 0, duration: dur, ease: ease }, t0 + step * 4);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>

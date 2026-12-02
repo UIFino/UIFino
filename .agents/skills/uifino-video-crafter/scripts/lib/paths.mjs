@@ -13,6 +13,8 @@ export const INDEX_FILE = join(VIDEOS_DIR, 'index.json');
 export const LIBRARY_FILE = join(REPO_ROOT, 'src', 'registry', 'videos', 'library.generated.ts');
 export const CARDS_FILE = join(REPO_ROOT, 'src', 'registry', 'videos', 'cards.generated.ts');
 export const PUBLIC_VIDEOS_DIR = join(REPO_ROOT, 'public', 'videos');
+export const BREAKDOWNS_DIR = join(VIDEOS_DIR, 'breakdowns');
+export const BREAKDOWN_SCHEMA_FILE = join(VIDEOS_DIR, 'breakdown.schema.json');
 export const LAYERS = ['film', 'shot', 'motion'];
 export const layerDir = (layer) => join(VIDEOS_DIR, `${layer}s`);
 
@@ -48,6 +50,15 @@ export function listEntryDirs() {
     }
   }
   return out;
+}
+
+/** All breakdown directories under content/videos/breakdowns (entry.json + BREAKDOWN.md, no project). */
+export function listBreakdownDirs() {
+  if (!existsSync(BREAKDOWNS_DIR)) return [];
+  return readdirSync(BREAKDOWNS_DIR)
+    .sort()
+    .map((n) => join(BREAKDOWNS_DIR, n))
+    .filter((p) => statSync(p).isDirectory() && existsSync(join(p, 'entry.json')));
 }
 
 /** Tiny argv parser: positional args plus --flag booleans. */

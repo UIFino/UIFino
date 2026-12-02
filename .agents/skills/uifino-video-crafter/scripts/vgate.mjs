@@ -1,20 +1,21 @@
 #!/usr/bin/env node
-// vgate <entryDir> [--no-render] [--at=1.0,1.15]: schema + look locally, then lint / check / snapshot /
-// draft render on the cicd mac. Results land in <entryDir>/.gate/.
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, copyFileSync, statSync } from 'node:fs';
+// vgate <entryDir> [--no-render] [--at=1.0,1.15]: schema + look in this process, then fonts / impeccable /
+// lint / check / snapshot / draft render in the toolchain (lib/runner: this machine by default, one heavy
+// job at a time). Results land in <entryDir>/.gate/.
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { resolveEntryDir, parseArgs, isMain, entryId, writeJson } from './lib/paths.mjs';
 import { checkEntry } from './lib/entry.mjs';
 import { runLook } from './vlook.mjs';
-import { pushDir, pullDir, sshRun, ENV_HEADER, REMOTE_ROOT } from './lib/remote.mjs';
+import { runner, envHeader } from './lib/runner/index.mjs';
 import { fontStepScript } from './lib/fonts.mjs';
 import { impeccableStep, impeccableFindings } from './lib/impeccable.mjs';
 import { collectHfFindings, stage, buildMarkdown } from './lib/gate-report.mjs';
 
 const now = () => Date.now() / 1000;
 
-function remoteScript(id, render, at) {
-  const W = `${REMOTE_ROOT}/work/${id}`;
+function stepScript(id, render, at) {
+  const W = `${runner.root}/work/${id}`;
   // --at t1,t2,...: extra stills at exact seconds, for checking seams and motion peaks
   // that the evenly spaced review sheet can miss.
   const atStep = at
@@ -23,7 +24,7 @@ da=$(ls -t .hyperframes/artifacts/snapshots 2>/dev/null | head -1)
 if [ -n "$da" ]; then cp .hyperframes/artifacts/snapshots/$da/*.png ../out/sheets/at/ 2>/dev/null; fi
 `
     : '';
-  return `${ENV_HEADER}
+  return `${envHeader()}
 cd ${W}/project || exit 90
 rm -rf .hyperframes ../out && mkdir -p ../out/raw
 ${fontStepScript('../out/raw/fontstep.json')}st() { # st <name> <cmd...>: run one stage, record seconds and exit code
@@ -54,7 +55,7 @@ export async function gate(dir, { render = true, at = "" } = {}) {
   const id = entryId(dir);
   const gateDir = join(dir, '.gate');
   const raw = join(gateDir, 'raw');
-  rmSync(gateDir, { recursive: true, force: true });
+  rmSync(gateDir, { recursive: true, force: true, maxRetries: 8, retryDelay: 500 });
   mkdirSync(gateDir, { recursive: true });
   const stages = [];
 
@@ -70,20 +71,18 @@ export async function gate(dir, { render = true, at = "" } = {}) {
     notes: look.waivers.map((w) => `waiver ${w.rule} at ${w.file}:${w.line}: ${w.reason}`),
   }));
 
-  // ---- remote stages ----
-  let remoteOk = true;
-  const localFail = stages.some((s) => s.status === 'fail');
+  // ---- toolchain stages ----
   try {
-    const W = `${REMOTE_ROOT}/work/${id}`;
+    const W = `work/${id}`;
     t = now();
-    await pushDir(dir, W, ['.gate', 'node_modules', '.hyperframes', 'renders']);
-    const r = await sshRun(remoteScript(id, render, at));
-    if (r.code !== 0 || !/done/.test(r.out)) throw new Error(`remote script failed (${r.code}): ${r.err.trim() || r.out.trim()}`);
-    await pullDir(`${W}/out`, gateDir);
+    await runner.push(dir, W, ['.gate', 'node_modules', '.hyperframes', 'renders']);
+    const r = await runner.run(stepScript(id, render, at), `gate ${id}`);
+    if (r.code !== 0 || !/done/.test(r.out)) throw new Error(`${runner.name} step script failed (${r.code}): ${r.err.trim() || r.out.trim()}`);
+    await runner.pull(`${W}/out`, gateDir);
     const xfer = now() - t;
 
     const fontStep = readJsonSafe(join(raw, 'fontstep.json'));
-    if (fontStep?.hash) await pullDir(`${W}/project/assets/fonts`, join(dir, 'project', 'assets', 'fonts'));
+    if (fontStep?.hash) await runner.pull(`${W}/project/assets/fonts`, join(dir, 'project', 'assets', 'fonts'));
     stages.push(stage('fonts', { seconds: 0, skipped: !fontStep?.hash, notes: [fontStep?.generated ? `subset fonts written to project/assets/fonts: ${Object.entries(fontStep.generated).map(([k, v]) => `${k} ${(v / 1024).toFixed(0)} KB`).join(', ')} (${fontStep.chars} characters)` : fontStep?.skipped ?? 'no font step output'] }));
     const is = readStat(raw, 'impeccable');
     const imp = readJsonSafe(join(raw, 'impeccable.json'));
@@ -93,7 +92,7 @@ export async function gate(dir, { render = true, at = "" } = {}) {
       findings: imp ? impeccableFindings(imp) : [],
       extraErrors: impMissing || imp ? [] : [`impeccable detector produced no JSON (exit ${is.code}): ${tail(join(raw, 'impeccable.err'))}`],
       seconds: is.seconds,
-      notes: impMissing ? ['detector not installed on the mac (toolchain/impeccable); stage skipped'] : [],
+      notes: impMissing ? [`detector not installed in the ${runner.name} toolchain (toolchain/impeccable); stage skipped`] : [],
     }));
     const lint = readJsonSafe(join(raw, 'lint.json'));
     const ls = readStat(raw, 'lint');
@@ -128,13 +127,10 @@ export async function gate(dir, { render = true, at = "" } = {}) {
         notes: ok ? [`draft.mp4 ${(statSync(draft).size / 1024).toFixed(0)} KB`] : [],
       }));
     }
-    stages.find((s) => s.name === 'hf-lint').notes.push(`upload + remote round trip ${Math.round(xfer)}s in total`);
-    remoteOk = true;
+    stages.find((s) => s.name === 'hf-lint').notes.push(`${runner.name} toolchain round trip ${Math.round(xfer)}s in total, including any wait for the heavy-job lock`);
   } catch (e) {
-    remoteOk = false;
-    stages.push(stage('mac', { extraErrors: [e.message] }));
+    stages.push(stage(runner.name, { extraErrors: [e.message] }));
   }
-  void localFail; void remoteOk;
 
   const total = Math.round((now() - t0) * 10) / 10;
   const report = {

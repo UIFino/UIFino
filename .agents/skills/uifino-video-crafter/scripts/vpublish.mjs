@@ -1,16 +1,18 @@
 #!/usr/bin/env node
+// vpublish <breakdownDir>: validate a breakdown and mark it published (nothing to render).
 // vpublish <entryDir> --repack: only rebuild source/, files.json and source.zip of a published entry.
-// vpublish <entryDir>: final render on the mac (--quality looks), web preview MP4, poster,
+// vpublish <entryDir>: final render in the toolchain (--quality looks), web preview MP4, poster,
 // one JPG per beat; copies them to public/videos/<id>/, marks the entry published, rebuilds the index.
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, copyFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, rmSync, statSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { resolveEntryDir, parseArgs, isMain, entryId, readJson, writeJson, PUBLIC_VIDEOS_DIR } from './lib/paths.mjs';
 import { checkEntry } from './lib/entry.mjs';
-import { pushDir, pullDir, sshRun, ENV_HEADER, REMOTE_ROOT } from './lib/remote.mjs';
+import { runner, envHeader } from './lib/runner/index.mjs';
 import { fontStepScript } from './lib/fonts.mjs';
 import { readText } from './lib/text.mjs';
 import { writeIndex } from './lib/index-build.mjs';
 import { packSource } from './lib/source-pack.mjs';
+import { isBreakdownDir, publishBreakdown } from './lib/breakdown.mjs';
 
 const now = () => Date.now() / 1000;
 
@@ -25,12 +27,12 @@ export function reviewVerdict(text) {
 
 const clampT = (t, dur) => Math.max(0, Math.min(t, dur - 0.05));
 
-export function remoteScript(id, entry) {
-  const W = `${REMOTE_ROOT}/work/${id}`;
+export function stepScript(id, entry) {
+  const W = `${runner.root}/work/${id}`;
   const dur = entry.canvas.duration;
   const frames = [['poster.jpg', clampT(entry.poster, dur)], ...entry.beats.map((b) => [`beats/${b.id}.jpg`, clampT(b.start + b.duration / 2, dur)])];
   const frameCmds = frames.map(([f, t]) => `"$HYPERFRAMES_FFMPEG_PATH" -nostdin -v error -y -ss ${t.toFixed(3)} -i ../publish/final.mp4 -frames:v 1 -q:v 3 ../publish/out/${f} || exit 41`).join('\n');
-  return `${ENV_HEADER}
+  return `${envHeader()}
 cd ${W}/project || exit 90
 rm -rf .hyperframes ../publish && mkdir -p ../publish/out/beats
 ${fontStepScript('../publish/fontstep.json')}hyperframes render --quality looks --output ../publish/final.mp4 < /dev/null > ../publish/render.txt 2>&1 || { tail -30 ../publish/render.txt; exit 40; }
@@ -52,17 +54,17 @@ export async function publish(dir) {
   const v = reviewVerdict(readText(reviewFile));
   if (!v.pass) throw new Error(v.why);
 
-  const W = `${REMOTE_ROOT}/work/${id}`;
-  console.log('uploading entry to the mac ...');
-  await pushDir(dir, W, ['.gate', 'node_modules', '.hyperframes', 'renders']);
-  console.log('rendering (looks) and encoding on the mac ...');
-  const r = await sshRun(remoteScript(id, entry));
-  if (r.code !== 0 || !/done/.test(r.out)) throw new Error(`remote publish step failed (${r.code}):\n${r.out.trim()}\n${r.err.trim()}`);
+  const W = `work/${id}`;
+  console.log(`copying entry to the ${runner.name} toolchain ...`);
+  await runner.push(dir, W, ['.gate', 'node_modules', '.hyperframes', 'renders']);
+  console.log(`rendering (looks) and encoding on ${runner.name} ...`);
+  const r = await runner.run(stepScript(id, entry), `publish ${id}`);
+  if (r.code !== 0 || !/done/.test(r.out)) throw new Error(`${runner.name} publish step failed (${r.code}):\n${r.out.trim()}\n${r.err.trim()}`);
 
   const stage = join(dir, '.gate', 'publish');
-  try { await pullDir(`${W}/project/assets/fonts`, join(dir, 'project', 'assets', 'fonts')); } catch { /* entry uses no local fonts */ }
-  rmSync(stage, { recursive: true, force: true });
-  await pullDir(`${W}/publish/out`, stage);
+  try { await runner.pull(`${W}/project/assets/fonts`, join(dir, 'project', 'assets', 'fonts')); } catch { /* entry uses no local fonts */ }
+  rmSync(stage, { recursive: true, force: true, maxRetries: 8, retryDelay: 500 });
+  await runner.pull(`${W}/publish/out`, stage);
   const out = join(PUBLIC_VIDEOS_DIR, id);
   rmSync(out, { recursive: true, force: true });
   mkdirSync(join(out, 'beats'), { recursive: true });
@@ -104,6 +106,13 @@ export function repack(dir) {
 if (isMain(import.meta.url)) {
   try {
     const { pos, flags } = parseArgs(process.argv.slice(2));
+    if (isBreakdownDir(resolveEntryDir(pos[0]))) {
+      const r = publishBreakdown(resolveEntryDir(pos[0]));
+      for (const w of r.warnings) console.log(`WARN   ${w}`);
+      const idx = writeIndex();
+      console.log(`published breakdown ${r.entry.id}; index lists ${idx.count} entries`);
+      process.exit(0);
+    }
     if (flags.has('repack')) {
       const r = repack(resolveEntryDir(pos[0]));
       console.log(`repacked ${r.out}: ${r.files} text files, source.zip ${r.zipBytes} bytes; index lists ${r.count} entries`);

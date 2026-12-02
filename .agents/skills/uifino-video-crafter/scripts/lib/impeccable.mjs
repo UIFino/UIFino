@@ -1,6 +1,6 @@
-import { REMOTE_ROOT } from './remote.mjs';
+import { runner } from './runner/index.mjs';
 
-const DETECT = `${REMOTE_ROOT}/toolchain/impeccable/scripts/detect.mjs`;
+const DETECT = `${runner.root}/toolchain/impeccable/scripts/detect.mjs`;
 
 export const impeccableStep = `if [ -f ${DETECT} ]; then
   rm -rf ../imp && cp -R . ../imp
@@ -16,7 +16,7 @@ export function impeccableFindings(json) {
   const seen = new Set();
   const out = [];
   for (const f of list) {
-    const file = String(f.file || '').replace(/^.*\/work\/[^/]+\/imp\//, '').replace(/^\.\//, '');
+    const file = String(f.file || '').replace(/\\/g, '/').replace(/^.*\/work\/[^/]+\/imp\//, '').replace(/^\.\//, '');
     const key = `${f.antipattern}|${file}|${f.line}|${f.snippet}`;
     if (seen.has(key)) continue;
     seen.add(key);

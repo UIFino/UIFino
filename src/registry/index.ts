@@ -4,7 +4,7 @@ import { getAllComponentsFlat } from "./components";
 import { STYLE_ITEMS } from "./styles";
 import { TEMPLATE_ITEMS } from "./templates";
 import { BG_PRESETS, SHADOW_PRESETS } from "./tools";
-import { VIDEO_ITEMS } from "./videos";
+import { VIDEO_CARD_ITEMS } from "./videos";
 
 export function getMcpRegistrySnapshot(): McpRegistrySnapshot {
   return {
@@ -34,6 +34,12 @@ export function getAllSearchableItems() {
     getAllComponentsFlat(),
     TEMPLATE_ITEMS,
     STYLE_ITEMS,
-    VIDEO_ITEMS
+    VIDEO_CARD_ITEMS.map((v) => ({
+      id: v.id,
+      layer: v.layer,
+      title: v.title,
+      tags: v.tags,
+      duration: v.duration
+    }))
   );
 }

@@ -89,16 +89,16 @@ export const SEO_CHANNELS: readonly SeoChannelEntry[] = [
   {
     id: "videos",
     nameZh: "视频",
-    nameEn: "Code Videos",
-    titleZh: "纯代码产品宣发视频模板（Remotion 兼容）",
-    titleEn: "Code-Driven Product Launch Video Templates (Remotion Compatible)",
+    nameEn: "Videos",
+    titleZh: "产品视频参考库：剧本、分镜、动效，AI 可直接照抄",
+    titleEn: "Product Video Reference Library: Films, Shots and Motions for AI to Copy",
     descZh:
-      "MIT 确定性帧引擎驱动的 60 帧产品宣发视频模板，支持三画幅重排、全站换肤、文案快填，导出 MP4 或 Remotion 工程。",
+      "每条都有渲染好的成片、逐拍节拍表、可调参数、复刻提示词和 HyperFrames 源码，交给你的 AI 照着做出好看的产品视频。",
     descEn:
-      "60fps product launch videos written in code on an MIT frame engine, with 3-aspect reflow, full-catalog skinning, editable copy slots and MP4 or Remotion export.",
+      "Every entry ships a rendered video, a beat-by-beat sheet, parameters, a copy-ready prompt and HyperFrames source, so your AI can reproduce a good product video instead of inventing one.",
     detailTitle: {
-      zh: "{name} — 代码驱动产品视频模板",
-      en: "{name} — Code-Driven Product Video Template"
+      zh: "{name} — 产品视频参考",
+      en: "{name} — Product Video Reference"
     },
     detailSchema: "SoftwareSourceCode"
   },

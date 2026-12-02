@@ -79,7 +79,7 @@ export function SiteFooter() {
               Starter Templates
             </Link>
             <Link href="/videos" className="hover:text-ink">
-              Code Videos (60fps)
+              Videos
             </Link>
             <Link href="/tools/background" className="hover:text-ink">
               Background Generator

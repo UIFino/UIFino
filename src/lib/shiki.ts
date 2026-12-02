@@ -2,6 +2,8 @@ import { createHighlighterCore, type HighlighterCore } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import langBash from "shiki/langs/bash.mjs";
 import langCss from "shiki/langs/css.mjs";
+import langHtml from "shiki/langs/html.mjs";
+import langJavascript from "shiki/langs/javascript.mjs";
 import langJson from "shiki/langs/json.mjs";
 import langMarkdown from "shiki/langs/markdown.mjs";
 import langSvelte from "shiki/langs/svelte.mjs";
@@ -13,6 +15,8 @@ import themeLight from "shiki/themes/github-light-default.mjs";
 
 export type SupportedCodeLang =
   | "tsx"
+  | "html"
+  | "javascript"
   | "vue"
   | "svelte"
   | "css"
@@ -27,7 +31,7 @@ function getHighlighter(): Promise<HighlighterCore> {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighterCore({
       themes: [themeDark, themeLight],
-      langs: [langTsx, langVue, langSvelte, langCss, langMarkdown, langJson, langToml, langBash],
+      langs: [langTsx, langHtml, langJavascript, langVue, langSvelte, langCss, langMarkdown, langJson, langToml, langBash],
       engine: createJavaScriptRegexEngine()
     });
   }

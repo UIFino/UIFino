@@ -66,14 +66,13 @@ export function buildGlobalSearchItems(
   }
 
   for (const vid of videos) {
-    const secs = Math.round(vid.totalFrames / Math.max(1, vid.fps));
     entries.push({
       id: `vid-${vid.id}`,
       group: "videos",
       badge: "VIDEO",
-      label: `${vid.nameZh} · ${vid.name}`,
-      keywords: `${vid.id} ${vid.category} video mp4 cinema storyboard hyperframes remotion`,
-      meta: `${secs}s · ${vid.fps}fps`,
+      label: `${vid.title.zh} · ${vid.title.en}`,
+      keywords: `${vid.id} ${vid.layer} ${vid.tags.join(" ")} video film shot motion`,
+      meta: `${vid.layer} · ${Math.round(vid.duration)}s`,
       href: `/videos/${vid.id}`
     });
   }

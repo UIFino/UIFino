@@ -1,0 +1,231 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-headline-settle",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "标题逐词升起落定",
+    "en": "Headline Settle"
+  },
+  "summary": {
+    "zh": "一句标题逐词从遮罩里升起，长尾减速落定后完全静止，只染一个强调词；适合任何片子的开场主张。",
+    "en": "A headline rises word by word out of a mask, settles on a long ease-out, then stays dead still with one accent word; an opener for any film."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "开场或章节里的一句主张",
+      "需要干净、克制、像发布片的标题",
+      "中英文标题都能用，词数 3–6 段"
+    ],
+    "en": [
+      "A single claim at the start of a film or chapter",
+      "A clean, restrained, launch-film style title",
+      "Works for Chinese and English, 3 to 6 word groups"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "长句或多行标题",
+      "需要和画面其他元素同时运动的场景"
+    ],
+    "en": [
+      "Long or multi-line headlines",
+      "Scenes where the title must keep moving with other elements"
+    ]
+  },
+  "tags": [
+    "title",
+    "text-reveal",
+    "mask",
+    "per-word",
+    "headline",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 3
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "rise",
+      "start": 0,
+      "duration": 0.9,
+      "purpose": {
+        "zh": "标题入场",
+        "en": "Headline enters"
+      },
+      "visual": {
+        "zh": "4 组字依次从遮罩下沿升起，expo.out，间隔 0.07 秒，0.9 秒落定",
+        "en": "4 word groups rise from the mask edge, expo.out, 0.07 s apart"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "把想法变成能跑的页面",
+        "en": "Turn ideas into pages that run"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 0.9,
+      "duration": 1.5,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "完全静止，不缩放、不漂移、不呼吸",
+        "en": "Fully still: no scale, drift or breathing"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "exit",
+      "start": 2.4,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "干净退场",
+        "en": "Clean exit"
+      },
+      "visual": {
+        "zh": "每组继续向上钻出遮罩，power3.in，共 0.4 秒（入场的 44%）",
+        "en": "Each group keeps rising out of the mask, power3.in, 0.4 s in total (44% of the entrance)"
+      }
+    },
+    {
+      "id": "clear",
+      "start": 2.8,
+      "duration": 0.2,
+      "purpose": {
+        "zh": "空画面收尾",
+        "en": "Empty tail"
+      },
+      "visual": {
+        "zh": "只剩底色",
+        "en": "Background only"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "stagger",
+      "label": {
+        "zh": "词间隔",
+        "en": "Word stagger"
+      },
+      "default": 0.07,
+      "min": 0.06,
+      "max": 0.09,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "riseDuration",
+      "label": {
+        "zh": "每词入场时长",
+        "en": "Rise duration per word"
+      },
+      "default": 0.69,
+      "min": 0.5,
+      "max": 0.9,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "riseEase",
+      "label": {
+        "zh": "入场缓动",
+        "en": "Rise ease"
+      },
+      "default": "expo.out",
+      "role": "motion"
+    },
+    {
+      "id": "exitDuration",
+      "label": {
+        "zh": "每词退场时长",
+        "en": "Exit duration per word"
+      },
+      "default": 0.28,
+      "min": 0.2,
+      "max": 0.4,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "exitEase",
+      "label": {
+        "zh": "退场缓动",
+        "en": "Exit ease"
+      },
+      "default": "power3.in",
+      "role": "motion"
+    },
+    {
+      "id": "exitStagger",
+      "label": {
+        "zh": "退场词间隔",
+        "en": "Exit stagger"
+      },
+      "default": 0.04,
+      "min": 0.02,
+      "max": 0.08,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "default": 120,
+      "unit": "px",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "headline",
+    "accentWord",
+    "accentColor",
+    "bg",
+    "ink",
+    "stagger",
+    "riseDuration",
+    "riseEase",
+    "exitDuration",
+    "exitEase",
+    "exitStagger",
+    "fontSize"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "per-word-rise",
+      "title": "Per Word Rise",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "inspiration",
+      "title": "Linear for Agents opening",
+      "url": "https://www.youtube.com/watch?v=sbwOQV5zY34"
+    }
+  ],
+  "poster": 1.5,
+  "license": "Apache-2.0"
+}

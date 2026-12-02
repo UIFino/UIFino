@@ -1,0 +1,43 @@
+{
+  "id": "motion-headline-settle",
+  "publishedAt": "2026-12-02T08:35:53.877Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 68065,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 3
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 45776,
+    "at": 1.5
+  },
+  "beats": [
+    {
+      "id": "rise",
+      "file": "beats/rise.jpg",
+      "bytes": 46775,
+      "at": 0.45
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 45797,
+      "at": 1.65
+    },
+    {
+      "id": "exit",
+      "file": "beats/exit.jpg",
+      "bytes": 44933,
+      "at": 2.6
+    },
+    {
+      "id": "clear",
+      "file": "beats/clear.jpg",
+      "bytes": 12462,
+      "at": 2.9
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { SCRIPTS_DIR, writeJson } from './paths.mjs';
+import { readText } from './text.mjs';
 import { buildZip } from './zip.mjs';
 
 const SKIP_DIRS = new Set(['node_modules', '.hyperframes', 'renders', '.git', '.gate']);
@@ -26,8 +27,7 @@ const isThirdParty = (rel) => /(^|\/)vendor\//.test(rel) || /\.min\.(js|css)$/.t
 const isText = (rel) => TEXT_EXTS.some((e) => rel.toLowerCase().endsWith(e));
 /** Text is delivered with LF line endings whatever the working copy uses; binaries pass through. */
 const readOut = (file, rel) => {
-  const data = readFileSync(file);
-  return isText(rel) ? Buffer.from(data.toString('utf8').replaceAll('\r\n', '\n')) : data;
+  return isText(rel) ? Buffer.from(readText(file)) : readFileSync(file);
 };
 
 /** Paths are relative to the entry folder: project/..., SPEC.md, PROMPT.md, NOTICE.md. */

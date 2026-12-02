@@ -10,10 +10,9 @@ interface CopyBlockProps {
   readonly label: string;
   readonly text: string;
   readonly toastLabel: string;
-  readonly tall?: boolean;
 }
 
-function CopyBlock({ label, text, toastLabel, tall = true }: CopyBlockProps) {
+function CopyBlock({ label, text, toastLabel }: CopyBlockProps) {
   const t = useTranslations("videos");
   const { copy, copiedKey } = useClipboard();
   const copied = copiedKey === text;
@@ -31,10 +30,7 @@ function CopyBlock({ label, text, toastLabel, tall = true }: CopyBlockProps) {
         </button>
       </div>
       <pre
-        className={cn(
-          "m-0 overflow-auto px-3 py-2.5 font-mono text-[12px] leading-[1.6] break-words whitespace-pre-wrap text-body",
-          tall ? "max-h-[168px]" : "max-h-[96px]"
-        )}
+        className="m-0 px-3 py-2.5 font-mono text-[12px] leading-[1.6] break-words whitespace-pre-wrap text-body"
       >
         {text}
       </pre>
@@ -63,10 +59,9 @@ export function ReplicatePanel({ id, copyPrompt, learnPrompt, zipHref }: Replica
           label={t("learnPrompt")}
           text={learnPrompt}
           toastLabel={t("copiedToast")}
-          tall={false}
         />
       ) : null}
-      <CopyBlock label={t("mcpExample")} text={mcpExample} toastLabel={t("copiedToast")} tall={false} />
+      <CopyBlock label={t("mcpExample")} text={mcpExample} toastLabel={t("copiedToast")} />
       <a
         href={zipHref}
         download

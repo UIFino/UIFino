@@ -4,6 +4,37 @@ import type { VideoCardData } from "./types";
 
 export const VIDEO_CARDS: readonly VideoCardData[] = [
   {
+    "id": "motion-headline-settle",
+    "layer": "motion",
+    "title": {
+      "zh": "标题逐词升起落定",
+      "en": "Headline Settle"
+    },
+    "summary": {
+      "zh": "一句标题逐词从遮罩里升起，长尾减速落定后完全静止，只染一个强调词；适合任何片子的开场主张。",
+      "en": "A headline rises word by word out of a mask, settles on a long ease-out, then stays dead still with one accent word; an opener for any film."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "title",
+      "text-reveal",
+      "mask",
+      "per-word",
+      "headline",
+      "minimal"
+    ],
+    "duration": 3,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-headline-settle/poster.jpg",
+    "video": "/videos/motion-headline-settle/preview.mp4"
+  },
+  {
     "id": "motion-whip-pan",
     "layer": "motion",
     "title": {

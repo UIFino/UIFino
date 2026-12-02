@@ -1,5 +1,3 @@
-import type { AssetType, ComponentAssetMeta } from "@/core/codegen";
-
 export type CmdkFilterGroup =
   | "all"
   | "catalog"
@@ -20,11 +18,16 @@ export interface VideoSummaryEntry {
   readonly totalFrames: number;
 }
 
-export interface FlattenedComponentEntry extends ComponentAssetMeta {
+/** What site search needs to know about a component block. */
+export interface FlattenedComponentEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly nameZh?: string;
+  readonly tags: readonly string[];
   readonly categoryId: string;
   readonly categoryName: string;
   readonly categoryNameZh: string;
-  readonly assetType: AssetType;
+  readonly assetType: "section" | "block" | "motion";
 }
 
 export interface StyleSummaryEntry {

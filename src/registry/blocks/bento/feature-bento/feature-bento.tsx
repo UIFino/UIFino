@@ -238,7 +238,7 @@ export function FeatureBento({ title, description, retention, query, funnel, ale
   return (
     <section className="@container bg-background text-foreground">
       <div className="mx-auto w-full max-w-6xl px-4 py-16 @3xl:px-8 @3xl:py-24">
-        <h2 className="max-w-2xl text-3xl font-medium tracking-tight text-balance @3xl:text-5xl">{title}</h2>
+        <h2 className="font-heading max-w-2xl text-3xl font-medium tracking-tight text-balance @3xl:text-5xl">{title}</h2>
         <p className="mt-4 max-w-xl text-base text-muted-foreground @3xl:text-lg">{description}</p>
         <div className="mt-12 grid gap-px overflow-hidden rounded-xl border bg-border @3xl:mt-16 @3xl:grid-cols-6">
           <RetentionTile retention={retention} />

@@ -54,6 +54,7 @@ const MODULE_PATHS = [
   "src/core/tokens",
   "src/styles/blocks.css",
   "src/lib/utils.ts",
+  "src/hooks/use-mobile.ts",
   "public/r/blocks",
   "public/blocks",
   "scripts/blocks",

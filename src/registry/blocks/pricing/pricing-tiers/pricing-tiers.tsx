@@ -62,7 +62,7 @@ export function PricingTiers({
     <section className="@container bg-background text-foreground">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 py-16 @3xl:px-8 @3xl:py-24">
         <div className="flex max-w-xl flex-col items-center gap-3 text-center">
-          <h2 className="text-4xl font-semibold tracking-tight text-balance @3xl:text-5xl">{title}</h2>
+          <h2 className="font-heading text-4xl font-semibold tracking-tight text-balance @3xl:text-5xl">{title}</h2>
           {description ? <p className="text-muted-foreground text-balance">{description}</p> : null}
         </div>
 

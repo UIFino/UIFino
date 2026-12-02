@@ -52,15 +52,10 @@ const MOCK_SNAPSHOT: {
   ],
   assets: [
     {
-      id: "hero-telemetry-counter",
-      name: "Telemetry Counter Hero",
-      subcat: "Stats",
-      layout: "split-hero",
-      archetype: "telemetry-hero",
+      id: "hero-live-metrics",
+      name: "Hero with live metrics",
+      nameZh: "实时指标首屏",
       tags: ["hero", "dark", "counter"],
-      descEn: "Telemetry counter hero",
-      descZh: "遥测计数器首屏",
-      contract: ["tabular-nums"],
       categoryId: "hero",
       categoryName: "Hero Sections",
       categoryNameZh: "首屏区块",

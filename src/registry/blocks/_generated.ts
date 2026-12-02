@@ -5,10 +5,18 @@ import { meta as passkeySignInMeta } from "./auth/passkey-sign-in/meta";
 import { meta as featureBentoMeta } from "./bento/feature-bento/meta";
 import { meta as commandPaletteMeta } from "./command/command-palette/meta";
 import { meta as rollingNumberMeta } from "./counters/rolling-number/meta";
+import { meta as ctaClosingMeta } from "./cta/cta-closing/meta";
+import { meta as learningEmptyMeta } from "./empty/learning-empty/meta";
+import { meta as faqSplitMeta } from "./faq/faq-split/meta";
+import { meta as siteFooterMeta } from "./footers/site-footer/meta";
+import { meta as storeSettingsMeta } from "./forms/store-settings/meta";
 import { meta as heroLiveMetricsMeta } from "./hero/hero-live-metrics/meta";
 import { meta as heroProductPanelMeta } from "./hero/hero-product-panel/meta";
 import { meta as heroTiltedPanelsMeta } from "./hero/hero-tilted-panels/meta";
+import { meta as siteHeaderMeta } from "./navbars/site-header/meta";
 import { meta as pricingTiersMeta } from "./pricing/pricing-tiers/meta";
+import { meta as testimonialWallMeta } from "./reviews/testimonial-wall/meta";
+import { meta as workspaceSidebarMeta } from "./sidebars/workspace-sidebar/meta";
 import { meta as kpiStripMeta } from "./stats/kpi-strip/meta";
 import { meta as serviceDirectoryMeta } from "./tables/service-directory/meta";
 
@@ -54,6 +62,44 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
     }
   },
   {
+    meta: ctaClosingMeta,
+    examples: {
+      "default": () => import("./cta/cta-closing/examples/default"),
+      "compact": () => import("./cta/cta-closing/examples/compact")
+    }
+  },
+  {
+    meta: learningEmptyMeta,
+    examples: {
+      "default": () => import("./empty/learning-empty/examples/default"),
+      "no-results": () => import("./empty/learning-empty/examples/no-results"),
+      "offline": () => import("./empty/learning-empty/examples/offline")
+    }
+  },
+  {
+    meta: faqSplitMeta,
+    examples: {
+      "default": () => import("./faq/faq-split/examples/default"),
+      "grouped": () => import("./faq/faq-split/examples/grouped")
+    }
+  },
+  {
+    meta: siteFooterMeta,
+    examples: {
+      "default": () => import("./footers/site-footer/examples/default"),
+      "subscribed": () => import("./footers/site-footer/examples/subscribed")
+    }
+  },
+  {
+    meta: storeSettingsMeta,
+    examples: {
+      "default": () => import("./forms/store-settings/examples/default"),
+      "error": () => import("./forms/store-settings/examples/error"),
+      "loading": () => import("./forms/store-settings/examples/loading"),
+      "saving": () => import("./forms/store-settings/examples/saving")
+    }
+  },
+  {
     meta: heroLiveMetricsMeta,
     examples: {
       "default": () => import("./hero/hero-live-metrics/examples/default")
@@ -72,9 +118,30 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
     }
   },
   {
+    meta: siteHeaderMeta,
+    examples: {
+      "default": () => import("./navbars/site-header/examples/default"),
+      "menu-open": () => import("./navbars/site-header/examples/menu-open")
+    }
+  },
+  {
     meta: pricingTiersMeta,
     examples: {
       "default": () => import("./pricing/pricing-tiers/examples/default")
+    }
+  },
+  {
+    meta: testimonialWallMeta,
+    examples: {
+      "default": () => import("./reviews/testimonial-wall/examples/default"),
+      "featured": () => import("./reviews/testimonial-wall/examples/featured")
+    }
+  },
+  {
+    meta: workspaceSidebarMeta,
+    examples: {
+      "default": () => import("./sidebars/workspace-sidebar/examples/default"),
+      "collapsed": () => import("./sidebars/workspace-sidebar/examples/collapsed")
     }
   },
   {

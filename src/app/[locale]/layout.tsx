@@ -5,13 +5,19 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { routing } from "@/i18n/routing";
 import { fontVariablesClass } from "@/lib/fonts";
+import { buildRootMetadata } from "@/lib/seo/metadata";
+import { getSeoPage } from "@/registry/seo";
 import { AppClientProviders } from "./providers";
 
-export const metadata: Metadata = {
-  title: "uifino — Design System Protocols & Progressive UI Registry",
-  description:
-    "DESIGN.md protocols, tunable multi-framework UI components, starter templates, and MCP integration for AI coding agents."
-};
+export async function generateMetadata({
+  params
+}: {
+  readonly params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const home = getSeoPage(locale, []);
+  return home ? buildRootMetadata(home) : {};
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

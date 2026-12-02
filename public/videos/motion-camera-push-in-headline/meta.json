@@ -1,0 +1,31 @@
+{
+  "id": "motion-camera-push-in-headline",
+  "publishedAt": "2026-12-02T15:36:35.235Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 321300,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 76496,
+    "at": 2
+  },
+  "beats": [
+    {
+      "id": "push",
+      "file": "beats/push.jpg",
+      "bytes": 74649,
+      "at": 1.8
+    },
+    {
+      "id": "settle",
+      "file": "beats/settle.jpg",
+      "bytes": 79433,
+      "at": 3.8
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+<!-- 来源：HyperFrames pull-back-reveal（只取「特写停住后一次减速拉远」技法），Apache-2.0，已修改 -->
+<template id="pull-template">
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/ibm-plex-sans.woff2");
+      font-weight: 100 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg, #0E0E10);
+    }
+    #pb-pan {
+      position: absolute;
+      inset: 0;
+      --k: 8.5;
+      --ax: 0px;
+      --ay: 0px;
+      translate: calc(var(--k) * var(--ax)) calc(var(--k) * var(--ay));
+    }
+    #pb-world {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #pb-line {
+      white-space: pre;
+      font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+      font-size: 120px;
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--ink, #F4F4F2);
+    }
+    #pb-num {
+      margin: 0 0.06em;
+      font-weight: 600;
+      color: var(--accent, #F2B544);
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"before","type":"string","label":"Text before the number (English: First paint in )","default":"首屏只要 "},
+      {"id":"number","type":"string","label":"The number the camera starts on (English: 0.8s)","default":"0.8"},
+      {"id":"after","type":"string","label":"Text after the number (English: empty)","default":" 秒"},
+      {"id":"accent","type":"color","label":"Number color","default":"#F2B544"},
+      {"id":"bg","type":"color","label":"Background","default":"#0E0E10"},
+      {"id":"ink","type":"color","label":"Text color","default":"#F4F4F2"},
+      {"id":"fontSize","type":"number","label":"Sentence font size","default":120,"min":96,"max":144,"step":4,"unit":"px"},
+      {"id":"closeScale","type":"number","label":"Close-up scale (number fills the frame, neighbours stay outside)","default":8.5,"min":4,"max":12,"step":0.5},
+      {"id":"pullStart","type":"number","label":"Close-up hold, when the pull-back starts","default":1.3,"min":1,"max":2,"step":0.1,"unit":"s"},
+      {"id":"pullDuration","type":"number","label":"Pull-back duration","default":1.2,"min":0.8,"max":1.8,"step":0.1,"unit":"s"},
+      {"id":"pullEase","type":"string","label":"Pull-back ease (any GSAP ease name; power3.out default)","default":"power3.out"}
+    ]' data-composition-id="pull" data-width="1920" data-height="1080">
+    <div id="pb-pan" data-layout-allow-overflow>
+      <div id="pb-world" data-layout-allow-overflow><p id="pb-line" data-layout-allow-overflow><span id="pb-before" data-layout-allow-overflow>首屏只要 </span><span id="pb-num" data-layout-allow-overflow data-lint-ignore="F3:0.8 是句子里的小数，不是编号或时间码">0.8</span><span id="pb-after" data-layout-allow-overflow> 秒</span></p></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = { before: "首屏只要 ", number: "0.8", after: " 秒", fontSize: 120, closeScale: 8.5,
+        pullStart: 1.3, pullDuration: 1.2, pullEase: "power3.out" };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var pan = document.querySelector("#pb-pan");
+      var world = document.querySelector("#pb-world");
+      var line = document.querySelector("#pb-line");
+      var num = document.querySelector("#pb-num");
+      document.querySelector("#pb-before").textContent = v.before !== undefined ? String(v.before) : D.before;
+      num.textContent = v.number !== undefined && v.number !== "" ? String(v.number) : D.number;
+      document.querySelector("#pb-after").textContent = v.after !== undefined ? String(v.after) : D.after;
+      line.style.fontSize = get("fontSize") + "px";
+
+      var S = Math.max(2, Number(get("closeScale")));
+      pan.style.setProperty("--k", String(S));
+      function aim() {
+        var cx = num.offsetLeft + num.offsetWidth / 2;
+        var cy = num.offsetTop + num.offsetHeight / 2 + parseFloat(line.style.fontSize) * 0.025;
+        pan.style.setProperty("--ax", (960 - cx) + "px");
+        pan.style.setProperty("--ay", (540 - cy) + "px");
+      }
+      aim();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(aim);
+        document.fonts.addEventListener("loadingdone", aim);
+      }
+      document.body.getBoundingClientRect();
+
+      var tl = gsap.timeline({ paused: true });
+      var t0 = Number(get("pullStart"));
+      var dur = Number(get("pullDuration"));
+      var ease = get("pullEase");
+      tl.fromTo(world, { scale: S }, { scale: 1, duration: dur, force3D: false, ease: ease }, t0);
+      tl.fromTo(pan, { "--k": S }, { "--k": 0, duration: dur, ease: ease }, t0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["pull"] = tl;
+    })();
+  </script>
+</template>

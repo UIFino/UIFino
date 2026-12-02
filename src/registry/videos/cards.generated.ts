@@ -41,6 +41,138 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/film-launch-30s-interface/preview.mp4"
   },
   {
+    "id": "motion-camera-pull-back-reveal",
+    "layer": "motion",
+    "title": {
+      "zh": "拉远揭示",
+      "en": "Pull-Back Reveal"
+    },
+    "summary": {
+      "zh": "镜头先贴着一个大数字停住，再用一次减速拉远，让整句话在拉远结束时刚好完整入画并停住；适合先给悬念再给答案的一句话。",
+      "en": "The camera holds tight on one big number, then makes a single decelerating pull-back that lands exactly on the full sentence; a suspense-then-answer beat for one line."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "camera",
+      "pull-back",
+      "reveal",
+      "suspense",
+      "headline",
+      "minimal"
+    ],
+    "duration": 4.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-camera-pull-back-reveal/poster.jpg",
+    "video": "/videos/motion-camera-pull-back-reveal/preview.mp4"
+  },
+  {
+    "id": "motion-camera-push-in-headline",
+    "layer": "motion",
+    "title": {
+      "zh": "缓推聚焦标题",
+      "en": "Slow Push-In Headline"
+    },
+    "summary": {
+      "zh": "一句居中的标题在一次不停顿的缓慢镜头推进里获得分量，标题层推得比背景层多，推完静止；适合任何片子里一句要被看清的主张。",
+      "en": "A centered headline gains weight in one slow, unbroken camera push; the headline layer pushes further than the background for a touch of depth, then holds still."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "camera",
+      "push-in",
+      "headline",
+      "parallax",
+      "title",
+      "minimal"
+    ],
+    "duration": 4,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-camera-push-in-headline/poster.jpg",
+    "video": "/videos/motion-camera-push-in-headline/preview.mp4"
+  },
+  {
+    "id": "motion-caption-word-highlight",
+    "layer": "motion",
+    "title": {
+      "zh": "逐词高亮字幕",
+      "en": "Word-by-Word Highlight Captions"
+    },
+    "summary": {
+      "zh": "画面下方一行字幕跟着语速逐词变亮，一个半透明底色块在词与词之间滑动，两句之间整句切换；适合 B 站、抖音的口播和讲解片。",
+      "en": "A caption line at the bottom brightens word by word at speaking pace while one soft block slides from word to word, and whole lines swap; for talking-head and explainer videos."
+    },
+    "purposes": [
+      "tutorial",
+      "feature",
+      "brand"
+    ],
+    "platforms": [
+      "bilibili",
+      "douyin",
+      "xiaohongshu",
+      "wechat-channels"
+    ],
+    "tags": [
+      "captions",
+      "subtitle",
+      "word-highlight",
+      "karaoke",
+      "text",
+      "voiceover"
+    ],
+    "duration": 5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-caption-word-highlight/poster.jpg",
+    "video": "/videos/motion-caption-word-highlight/preview.mp4"
+  },
+  {
+    "id": "motion-data-chart-story",
+    "layer": "motion",
+    "title": {
+      "zh": "按阅读顺序长出的柱状图",
+      "en": "Bar Chart Told in Reading Order"
+    },
+    "summary": {
+      "zh": "六根柱子从左到右依次长出，只有最后一根用强调色并标出数值，把图表变成一句结论；适合讲一个增长或对比的结论。",
+      "en": "Six bars grow left to right in reading order; only the last one takes the accent color and carries its value, so the chart makes one point."
+    },
+    "purposes": [
+      "launch",
+      "changelog",
+      "brand",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "data",
+      "chart",
+      "bars",
+      "stagger",
+      "power3-out",
+      "minimal"
+    ],
+    "duration": 5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-data-chart-story/poster.jpg",
+    "video": "/videos/motion-data-chart-story/preview.mp4"
+  },
+  {
     "id": "motion-data-count-up",
     "layer": "motion",
     "title": {
@@ -170,6 +302,37 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/motion-text-focus-pull/preview.mp4"
   },
   {
+    "id": "motion-text-marker-highlight",
+    "layer": "motion",
+    "title": {
+      "zh": "记号笔划重点",
+      "en": "Marker Highlight"
+    },
+    "summary": {
+      "zh": "标题落定后停 0.4 秒，一笔半透明记号笔从左到右划过一个关键词，起笔收笔慢、中间快；适合在片中强调一句话里最重要的那个词。",
+      "en": "After the headline settles and rests 0.4 s, one semi-transparent marker stroke runs across a single key word, slow at both ends and fast in the middle; for stressing the one word that matters."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "title",
+      "emphasis",
+      "marker",
+      "svg-stroke",
+      "highlight",
+      "minimal"
+    ],
+    "duration": 4,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-marker-highlight/poster.jpg",
+    "video": "/videos/motion-text-marker-highlight/preview.mp4"
+  },
+  {
     "id": "motion-text-mask-slam",
     "layer": "motion",
     "title": {
@@ -202,6 +365,40 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/motion-text-mask-slam/preview.mp4"
   },
   {
+    "id": "motion-text-word-swap",
+    "layer": "motion",
+    "title": {
+      "zh": "句中换词",
+      "en": "Word Swap in a Sentence"
+    },
+    "summary": {
+      "zh": "一句话固定不动，只有中间一个词像老虎机一样纵向滚动换成下一个，词槽宽度同步过渡；适合一句话讲三类人群、三种场景的发布片段。",
+      "en": "A sentence stays put while one word rolls vertically like a slot machine into the next, the slot width easing along; for naming three audiences or use cases in one line."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "brand"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "text",
+      "kinetic-type",
+      "word-swap",
+      "slot-roll",
+      "mask",
+      "headline",
+      "accent"
+    ],
+    "duration": 5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-word-swap/poster.jpg",
+    "video": "/videos/motion-text-word-swap/preview.mp4"
+  },
+  {
     "id": "motion-transition-match-cut-shape",
     "layer": "motion",
     "title": {
@@ -231,6 +428,37 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-transition-match-cut-shape/poster.jpg",
     "video": "/videos/motion-transition-match-cut-shape/preview.mp4"
+  },
+  {
+    "id": "motion-transition-zoom-through",
+    "layer": "motion",
+    "title": {
+      "zh": "穿卡转场",
+      "en": "Zoom Through the Card"
+    },
+    "summary": {
+      "zh": "镜头冲进牌墙中央的一张卡，卡窗口里的画面撑满屏幕就是下一幕，全程没有切换；适合从一个界面或一句话进入下一段。",
+      "en": "The camera dives into one card on a wall of cards; the scene sitting in its window fills the screen and becomes the next scene, with no cut."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "transition",
+      "zoom-through",
+      "card",
+      "camera",
+      "match-cut",
+      "minimal"
+    ],
+    "duration": 3.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-transition-zoom-through/poster.jpg",
+    "video": "/videos/motion-transition-zoom-through/preview.mp4"
   },
   {
     "id": "motion-whip-pan",

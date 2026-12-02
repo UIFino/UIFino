@@ -1,0 +1,37 @@
+{
+  "id": "motion-camera-pull-back-reveal",
+  "publishedAt": "2026-12-02T15:34:03.073Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 157506,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 32612,
+    "at": 3.2
+  },
+  "beats": [
+    {
+      "id": "close-up",
+      "file": "beats/close-up.jpg",
+      "bytes": 58558,
+      "at": 0.65
+    },
+    {
+      "id": "pull-back",
+      "file": "beats/pull-back.jpg",
+      "bytes": 41447,
+      "at": 1.9
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 32622,
+      "at": 3.5
+    }
+  ]
+}

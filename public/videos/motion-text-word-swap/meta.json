@@ -1,0 +1,49 @@
+{
+  "id": "motion-text-word-swap",
+  "publishedAt": "2026-12-02T15:31:44.948Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 106692,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 41218,
+    "at": 2
+  },
+  "beats": [
+    {
+      "id": "hold-1",
+      "file": "beats/hold-1.jpg",
+      "bytes": 43665,
+      "at": 0.55
+    },
+    {
+      "id": "swap-1",
+      "file": "beats/swap-1.jpg",
+      "bytes": 37158,
+      "at": 1.3
+    },
+    {
+      "id": "hold-2",
+      "file": "beats/hold-2.jpg",
+      "bytes": 41218,
+      "at": 2.05
+    },
+    {
+      "id": "swap-2",
+      "file": "beats/swap-2.jpg",
+      "bytes": 38652,
+      "at": 2.8
+    },
+    {
+      "id": "hold-3",
+      "file": "beats/hold-3.jpg",
+      "bytes": 49219,
+      "at": 4
+    }
+  ]
+}

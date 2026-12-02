@@ -1,0 +1,271 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-caption-word-highlight",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "逐词高亮字幕",
+    "en": "Word-by-Word Highlight Captions"
+  },
+  "summary": {
+    "zh": "画面下方一行字幕跟着语速逐词变亮，一个半透明底色块在词与词之间滑动，两句之间整句切换；适合 B 站、抖音的口播和讲解片。",
+    "en": "A caption line at the bottom brightens word by word at speaking pace while one soft block slides from word to word, and whole lines swap; for talking-head and explainer videos."
+  },
+  "purposes": [
+    "tutorial",
+    "feature",
+    "brand"
+  ],
+  "platforms": [
+    "bilibili",
+    "douyin",
+    "xiaohongshu",
+    "wechat-channels"
+  ],
+  "fit": {
+    "zh": [
+      "口播、讲解、教程里的旁白字幕",
+      "每句 8 到 12 个汉字，或 4 到 6 个英文词",
+      "需要避开平台底部按钮和弹幕区的横屏片"
+    ],
+    "en": [
+      "Subtitles for voiceover, explainer and tutorial videos",
+      "Lines of 8 to 12 Chinese characters or 4 to 6 English words",
+      "Landscape videos that must keep clear of the platform bottom bar and danmaku"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要整段滚动的长字幕",
+      "语速超过每秒 9 个字的快嘴片段",
+      "歌词类需要逐字蹦跳的卡拉 OK 效果"
+    ],
+    "en": [
+      "Long scrolling subtitles",
+      "Speech faster than 9 characters per second",
+      "Karaoke lyrics with per-letter bounce"
+    ]
+  },
+  "tags": [
+    "captions",
+    "subtitle",
+    "word-highlight",
+    "karaoke",
+    "text",
+    "voiceover"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "line-1",
+      "start": 0,
+      "duration": 2.58,
+      "purpose": {
+        "zh": "第一句逐词读完并整句收走",
+        "en": "Read the first line word by word, then clear it as a whole"
+      },
+      "visual": {
+        "zh": "字幕在下方，未读的词是灰绿色，读到的词变亮，半透明绿色底块跟着滑；读完停 0.2 秒整句模糊淡出",
+        "en": "Caption at the bottom, unspoken words dim, spoken words bright, a soft green block follows; after 0.2 s the whole line blurs out"
+      },
+      "camera": "static",
+      "transition": "blur swap on one stage",
+      "copy": {
+        "zh": "我们把好看的宣传片",
+        "en": "We turned great launch videos"
+      }
+    },
+    {
+      "id": "line-2",
+      "start": 2.58,
+      "duration": 2.42,
+      "purpose": {
+        "zh": "第二句同样逐词读完，停到片尾",
+        "en": "Read the second line the same way and hold to the end"
+      },
+      "visual": {
+        "zh": "第二句整句模糊淡入，底块逐词滑动，读完后底块淡掉，字幕保持静止",
+        "en": "Second line blurs in as a whole, the block slides word by word, then fades and the caption stays still"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "拆成了能照抄的剧本",
+        "en": "into scripts you can copy"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "line1",
+      "label": {
+        "zh": "第一句，词之间用 | 分隔",
+        "en": "First line, words split by |"
+      },
+      "default": "我们|把|好看的|宣传片",
+      "role": "content"
+    },
+    {
+      "id": "line2",
+      "label": {
+        "zh": "第二句，词之间用 | 分隔",
+        "en": "Second line, words split by |"
+      },
+      "default": "拆成了|能|照抄的|剧本",
+      "role": "content"
+    },
+    {
+      "id": "line1At",
+      "label": {
+        "zh": "第一句开始读的时间",
+        "en": "Start of the first line"
+      },
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "charsPerSecond",
+      "label": {
+        "zh": "语速（每秒字数，不超过 9）",
+        "en": "Speech pace, characters per second"
+      },
+      "default": 5.2,
+      "min": 3,
+      "max": 9,
+      "unit": "chars/s",
+      "role": "timing"
+    },
+    {
+      "id": "finishBy",
+      "label": {
+        "zh": "最后一个词最晚读完的时间，语速不够会自动加快",
+        "en": "Latest end of the last word; the pace speeds up to fit"
+      },
+      "default": 4.7,
+      "min": 3.5,
+      "max": 4.8,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "shiftDuration",
+      "label": {
+        "zh": "底块在词间滑动的时长",
+        "en": "Block slide time between words"
+      },
+      "default": 0.14,
+      "min": 0.08,
+      "max": 0.25,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "blockOpacity",
+      "label": {
+        "zh": "底块不透明度",
+        "en": "Block opacity"
+      },
+      "default": 0.22,
+      "min": 0.12,
+      "max": 0.35,
+      "role": "look"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "字幕最大字号，过宽会自动缩小",
+        "en": "Max caption size, shrinks when too wide"
+      },
+      "default": 72,
+      "min": 44,
+      "max": 96,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "底块颜色",
+        "en": "Block color"
+      },
+      "default": "#7FD99A",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "已读和当前词的文字颜色",
+        "en": "Spoken and current word color"
+      },
+      "default": "#ECF2EE",
+      "role": "look"
+    },
+    {
+      "id": "dimInk",
+      "label": {
+        "zh": "未读词的文字颜色",
+        "en": "Unspoken word color"
+      },
+      "default": "#8FA096",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "背景色",
+        "en": "Background color"
+      },
+      "default": "#0F1712",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "line1",
+    "line2",
+    "line1At",
+    "charsPerSecond",
+    "finishBy",
+    "shiftDuration",
+    "blockOpacity",
+    "fontSize",
+    "accentColor",
+    "ink",
+    "dimInk",
+    "bg"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "caption-highlight",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "caption-pill-karaoke",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Hanken Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 1.5,
+  "license": "Apache-2.0"
+}

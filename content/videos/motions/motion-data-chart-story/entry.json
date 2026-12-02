@@ -1,0 +1,310 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-data-chart-story",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "按阅读顺序长出的柱状图",
+    "en": "Bar Chart Told in Reading Order"
+  },
+  "summary": {
+    "zh": "六根柱子从左到右依次长出，只有最后一根用强调色并标出数值，把图表变成一句结论；适合讲一个增长或对比的结论。",
+    "en": "Six bars grow left to right in reading order; only the last one takes the accent color and carries its value, so the chart makes one point."
+  },
+  "purposes": [
+    "launch",
+    "changelog",
+    "brand",
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "一张图只讲一个结论，如最近一周增长最快",
+      "五到八个同类数据，其中一个是重点",
+      "中英文标题都能用"
+    ],
+    "en": [
+      "One chart making one point, such as fastest growth last week",
+      "Five to eight like values with one that matters",
+      "Headline works in Chinese and English"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要精确读数的多系列图表",
+      "折线、饼图、堆叠或带图例的复杂图表"
+    ],
+    "en": [
+      "Multi-series charts that need exact readings",
+      "Line, pie, stacked or legend-heavy charts"
+    ]
+  },
+  "tags": [
+    "data",
+    "chart",
+    "bars",
+    "stagger",
+    "power3-out",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "title",
+      "start": 0,
+      "duration": 1,
+      "purpose": {
+        "zh": "先给结论",
+        "en": "State the point first"
+      },
+      "visual": {
+        "zh": "0.1 秒起底线从左画出；0.2 秒起标题两行从遮罩升起，expo.out 0.9 秒，行间隔 0.1 秒",
+        "en": "Baseline draws from the left at 0.1 s; at 0.2 s the two headline lines rise from masks, expo.out 0.9 s, 0.1 s apart"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "最近一周，增长最快",
+        "en": "Fastest growth: last week"
+      }
+    },
+    {
+      "id": "bars",
+      "start": 1,
+      "duration": 1.4,
+      "purpose": {
+        "zh": "按阅读顺序长出六根柱子",
+        "en": "Six bars grow in reading order"
+      },
+      "visual": {
+        "zh": "1.0 秒起每隔 0.1 秒一根，scaleY 0 到 1，power3.out 0.9 秒；前五根 #B4B1A8，最后一根 #2F5BFF",
+        "en": "From 1.0 s one bar every 0.1 s, scaleY 0 to 1, power3.out 0.9 s; first five #B4B1A8, the last #2F5BFF"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "value",
+      "start": 2.1,
+      "duration": 0.6,
+      "purpose": {
+        "zh": "只给结论那根标出数值",
+        "en": "Label only the bar that matters"
+      },
+      "visual": {
+        "zh": "2.1 秒起数值 3,600 从遮罩升起，expo.out 0.6 秒，64px",
+        "en": "At 2.1 s the value 3,600 rises from a mask, expo.out 0.6 s, 64px"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "3,600",
+        "en": "3,600"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 2.7,
+      "duration": 2.3,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "完全静止，不缩放、不漂移、不呼吸",
+        "en": "Fully still: no scale, drift or breathing"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "title",
+      "label": {
+        "zh": "标题（| 分行）",
+        "en": "Headline (| splits lines)"
+      },
+      "default": "最近一周，|增长最快",
+      "role": "content"
+    },
+    {
+      "id": "values",
+      "label": {
+        "zh": "六个数值（逗号分隔，最后一个是强调项）",
+        "en": "Six values, comma separated; the last is highlighted"
+      },
+      "default": "1180,1420,1330,1690,1980,3600",
+      "role": "content"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "强调色",
+        "en": "Accent color"
+      },
+      "default": "#2F5BFF",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#E8E6E1",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "主字色",
+        "en": "Text color"
+      },
+      "default": "#1C1C1A",
+      "role": "look"
+    },
+    {
+      "id": "rule",
+      "label": {
+        "zh": "底线颜色",
+        "en": "Baseline color"
+      },
+      "default": "#A8A59C",
+      "role": "look"
+    },
+    {
+      "id": "bar",
+      "label": {
+        "zh": "普通柱子颜色",
+        "en": "Neutral bar color"
+      },
+      "default": "#B4B1A8",
+      "role": "look"
+    },
+    {
+      "id": "titleStart",
+      "label": {
+        "zh": "标题起点",
+        "en": "Headline start"
+      },
+      "default": 0.2,
+      "min": 0,
+      "max": 0.6,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "titleDuration",
+      "label": {
+        "zh": "标题升起时长",
+        "en": "Headline rise duration"
+      },
+      "default": 0.9,
+      "min": 0.5,
+      "max": 1.4,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "barStart",
+      "label": {
+        "zh": "第一根柱子起点",
+        "en": "First bar start"
+      },
+      "default": 1,
+      "min": 0.6,
+      "max": 1.6,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "barStagger",
+      "label": {
+        "zh": "柱子间隔",
+        "en": "Gap between bars"
+      },
+      "default": 0.1,
+      "min": 0.08,
+      "max": 0.12,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "barDuration",
+      "label": {
+        "zh": "柱子长出时长",
+        "en": "Bar grow duration"
+      },
+      "default": 0.9,
+      "min": 0.6,
+      "max": 1.3,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "barEase",
+      "label": {
+        "zh": "柱子缓动",
+        "en": "Bar ease"
+      },
+      "default": "power3.out",
+      "role": "motion"
+    },
+    {
+      "id": "valueDelay",
+      "label": {
+        "zh": "数值晚于最后一根柱子的间隔",
+        "en": "Value delay after the last bar starts"
+      },
+      "default": 0.6,
+      "min": 0.3,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "title",
+    "values",
+    "accentColor",
+    "bg",
+    "ink",
+    "rule",
+    "bar",
+    "titleStart",
+    "titleDuration",
+    "barStart",
+    "barStagger",
+    "barDuration",
+    "barEase",
+    "valueDelay"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "chart-story",
+      "title": "Chart Story",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 3.2,
+  "license": "Apache-2.0"
+}

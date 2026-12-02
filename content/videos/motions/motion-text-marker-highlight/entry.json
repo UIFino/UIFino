@@ -1,0 +1,309 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-marker-highlight",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "记号笔划重点",
+    "en": "Marker Highlight"
+  },
+  "summary": {
+    "zh": "标题落定后停 0.4 秒，一笔半透明记号笔从左到右划过一个关键词，起笔收笔慢、中间快；适合在片中强调一句话里最重要的那个词。",
+    "en": "After the headline settles and rests 0.4 s, one semi-transparent marker stroke runs across a single key word, slow at both ends and fast in the middle; for stressing the one word that matters."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "一句主张里要强调一个词",
+      "需要像手写批注一样的轻松重点",
+      "中英文标题都能用，强调词是整句里的连续片段"
+    ],
+    "en": [
+      "One word in a one-line claim needs stressing",
+      "A relaxed, hand-annotated emphasis",
+      "Works for Chinese and English; the word is a continuous part of the line"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "整句或多个词都要强调",
+      "需要正式、冷峻的品牌气质",
+      "强调词跨两行"
+    ],
+    "en": [
+      "Stressing a whole sentence or several words",
+      "A formal, cold brand tone",
+      "A word that wraps across two lines"
+    ]
+  },
+  "tags": [
+    "title",
+    "emphasis",
+    "marker",
+    "svg-stroke",
+    "highlight",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "enter",
+      "start": 0,
+      "duration": 0.7,
+      "purpose": {
+        "zh": "标题入场",
+        "en": "Headline enters"
+      },
+      "visual": {
+        "zh": "整句从 8px 模糊和透明变清楚，power4.out，0.7 秒落定",
+        "en": "The whole line sharpens from 8 px blur and zero opacity, power4.out, settled at 0.7 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "上线前，先把细节做对",
+        "en": "Get the details right before you ship"
+      }
+    },
+    {
+      "id": "wait",
+      "start": 0.7,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "完全静止 0.4 秒",
+        "en": "Fully still for 0.4 s"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "mark",
+      "start": 1.1,
+      "duration": 0.6,
+      "purpose": {
+        "zh": "划出重点",
+        "en": "Mark the key word"
+      },
+      "visual": {
+        "zh": "一笔半透明记号笔划过「细节」，描边动画 power2.inOut，起笔慢、中间快、收笔慢",
+        "en": "One semi-transparent stroke over the key word, stroke-draw power2.inOut, slow-fast-slow"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "hold",
+      "start": 1.7,
+      "duration": 2.3,
+      "purpose": {
+        "zh": "收尾静止",
+        "en": "Still tail"
+      },
+      "visual": {
+        "zh": "画面完全静止，不闪不退场",
+        "en": "Fully still, no flash, no exit"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "headline",
+      "label": {
+        "zh": "整句文案",
+        "en": "Headline"
+      },
+      "default": "上线前，先把细节做对",
+      "role": "content"
+    },
+    {
+      "id": "accentWord",
+      "label": {
+        "zh": "要划的词",
+        "en": "Word to mark"
+      },
+      "default": "细节",
+      "role": "content"
+    },
+    {
+      "id": "markerColor",
+      "label": {
+        "zh": "记号笔颜色",
+        "en": "Marker color"
+      },
+      "default": "#D4412A",
+      "role": "look"
+    },
+    {
+      "id": "markerOpacity",
+      "label": {
+        "zh": "记号笔透明度",
+        "en": "Marker opacity"
+      },
+      "default": 0.46,
+      "min": 0.2,
+      "max": 0.6,
+      "role": "look"
+    },
+    {
+      "id": "markerThickness",
+      "label": {
+        "zh": "笔触线宽（240×64 坐标框）",
+        "en": "Stroke width (240x64 box)"
+      },
+      "default": 56,
+      "min": 32,
+      "max": 64,
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#F6F5F2",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "字色",
+        "en": "Text color"
+      },
+      "default": "#121212",
+      "role": "look"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "default": 120,
+      "min": 64,
+      "max": 160,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "enterAt",
+      "label": {
+        "zh": "标题开始",
+        "en": "Headline start"
+      },
+      "default": 0.1,
+      "min": 0,
+      "max": 0.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "enterDuration",
+      "label": {
+        "zh": "标题入场时长",
+        "en": "Headline entrance"
+      },
+      "default": 0.6,
+      "min": 0.3,
+      "max": 1,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "enterBlur",
+      "label": {
+        "zh": "入场起始模糊",
+        "en": "Start blur"
+      },
+      "default": 8,
+      "min": 0,
+      "max": 16,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "gap",
+      "label": {
+        "zh": "落定后等待",
+        "en": "Wait before stroke"
+      },
+      "default": 0.4,
+      "min": 0.3,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "strokeDuration",
+      "label": {
+        "zh": "划线时长",
+        "en": "Stroke duration"
+      },
+      "default": 0.6,
+      "min": 0.4,
+      "max": 1,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "strokeEase",
+      "label": {
+        "zh": "划线缓动",
+        "en": "Stroke ease"
+      },
+      "default": "power2.inOut",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "headline",
+    "accentWord",
+    "bg",
+    "ink",
+    "markerColor",
+    "markerOpacity",
+    "markerThickness",
+    "fontSize",
+    "enterAt",
+    "enterDuration",
+    "enterBlur",
+    "gap",
+    "strokeDuration",
+    "strokeEase"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "marker-highlight",
+      "title": "Marker Highlight",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Hanken Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 2.2,
+  "license": "Apache-2.0"
+}

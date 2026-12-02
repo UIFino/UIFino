@@ -1,0 +1,151 @@
+<!-- 来源：HyperFrames chart-story（只取「按阅读顺序错开长出、强调项最后落值」技法），Apache-2.0，已修改 -->
+<template id="chart-template">
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/ibm-plex-sans.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #E8E6E1);
+      font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+      overflow: hidden;
+    }
+    #ch-title {
+      position: absolute;
+      left: 160px;
+      bottom: 180px;
+      width: 720px;
+      color: var(--ink, #1C1C1A);
+      font-size: 120px;
+      font-weight: 600;
+      line-height: 144px;
+      letter-spacing: -0.02em;
+    }
+    .ch-mask { display: block; overflow: hidden; white-space: nowrap; }
+    .ch-line { display: block; will-change: transform; }
+    #ch-base {
+      position: absolute;
+      left: 920px;
+      top: 900px;
+      width: 840px;
+      height: 2px;
+      background: var(--rule, #A8A59C);
+      transform-origin: 0 50%;
+    }
+    .ch-bar {
+      position: absolute;
+      bottom: 180px;
+      width: 100px;
+      height: 0;
+      background: var(--bar, #B4B1A8);
+      transform-origin: 50% 100%;
+    }
+    #ch-b5 { background: var(--accentColor, #2F5BFF); }
+    #ch-val {
+      position: absolute;
+      width: 300px;
+      text-align: center;
+      font-size: 64px;
+      font-weight: 600;
+      line-height: 80px;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--accentColor, #2F5BFF);
+    }
+    #ch-val .ch-mask { display: block; }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"title","type":"string","label":"Headline, lines split by | (English: Fastest|growth:|last week)","default":"最近一周，|增长最快"},
+      {"id":"values","type":"string","label":"Six values, comma separated; the last one is highlighted","default":"1180,1420,1330,1690,1980,3600"},
+      {"id":"accentColor","type":"color","label":"Accent color","default":"#2F5BFF"},
+      {"id":"bg","type":"color","label":"Background","default":"#E8E6E1"},
+      {"id":"ink","type":"color","label":"Text color","default":"#1C1C1A"},
+      {"id":"rule","type":"color","label":"Baseline color","default":"#A8A59C"},
+      {"id":"bar","type":"color","label":"Neutral bar color","default":"#B4B1A8"},
+      {"id":"titleStart","type":"number","label":"Headline start","default":0.2,"min":0,"max":0.6,"step":0.05,"unit":"s"},
+      {"id":"titleDuration","type":"number","label":"Headline rise duration","default":0.9,"min":0.5,"max":1.4,"step":0.05,"unit":"s"},
+      {"id":"barStart","type":"number","label":"First bar start","default":1,"min":0.6,"max":1.6,"step":0.05,"unit":"s"},
+      {"id":"barStagger","type":"number","label":"Gap between bars","default":0.1,"min":0.08,"max":0.12,"step":0.01,"unit":"s"},
+      {"id":"barDuration","type":"number","label":"Bar grow duration","default":0.9,"min":0.6,"max":1.3,"step":0.05,"unit":"s"},
+      {"id":"barEase","type":"string","label":"Bar ease","default":"power3.out"},
+      {"id":"valueDelay","type":"number","label":"Value label delay after the last bar starts","default":0.6,"min":0.3,"max":1,"step":0.05,"unit":"s"}
+    ]' data-composition-id="chart" data-width="1920" data-height="1080">
+    <div id="ch-title"></div>
+    <div id="ch-base"></div>
+    <div class="ch-bar" id="ch-b0"></div>
+    <div class="ch-bar" id="ch-b1"></div>
+    <div class="ch-bar" id="ch-b2"></div>
+    <div class="ch-bar" id="ch-b3"></div>
+    <div class="ch-bar" id="ch-b4"></div>
+    <div class="ch-bar" id="ch-b5"></div>
+    <div id="ch-val"><span class="ch-mask" data-layout-allow-overflow><span class="ch-line" id="ch-valtext"></span></span></div>
+  </div>
+  <script>
+    (function () {
+      var D = { title: "最近一周，|增长最快", values: "1180,1420,1330,1690,1980,3600", accentColor: "#2F5BFF",
+        bg: "#E8E6E1", ink: "#1C1C1A", rule: "#A8A59C", bar: "#B4B1A8", titleStart: 0.2, titleDuration: 0.9,
+        barStart: 1, barStagger: 0.1, barDuration: 0.9, barEase: "power3.out", valueDelay: 0.6 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var root = document.querySelector("#root");
+      root.style.background = get("bg");
+      root.style.setProperty("--ink", get("ink"));
+      root.style.setProperty("--rule", get("rule"));
+      root.style.setProperty("--bar", get("bar"));
+      root.style.setProperty("--accentColor", get("accentColor"));
+
+      var titleEl = document.querySelector("#ch-title");
+      String(get("title")).split("|").forEach(function (text) {
+        var m = document.createElement("span");
+        m.className = "ch-mask";
+        m.setAttribute("data-layout-allow-overflow", "");
+        var l = document.createElement("span");
+        l.className = "ch-line";
+        l.textContent = text.trim();
+        m.appendChild(l);
+        titleEl.appendChild(m);
+      });
+
+      var nums = String(get("values")).split(",").map(Number).filter(function (n) { return isFinite(n) && n > 0; }).slice(0, 6);
+      if (!nums.length) nums = String(D.values).split(",").map(Number);
+      while (nums.length < 6) nums.push(nums[nums.length - 1]);
+      var maxV = Math.max.apply(null, nums);
+      var CHART_H = 640, BASE_X = 920, STEP = 148, BASE_Y = 900;
+      nums.forEach(function (n, i) {
+        var b = document.querySelector("#ch-b" + i);
+        b.style.left = BASE_X + i * STEP + "px";
+        b.style.height = Math.round((n / maxV) * CHART_H) + "px";
+      });
+      var last = nums[nums.length - 1];
+      var lastH = Math.round((last / maxV) * CHART_H);
+      var val = document.querySelector("#ch-val");
+      val.style.left = BASE_X + (nums.length - 1) * STEP + 50 - 150 + "px";
+      val.style.top = BASE_Y - lastH - 16 - 80 + "px";
+      document.querySelector("#ch-valtext").textContent = String(last).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ch-base", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "expo.out" }, 0.1);
+      tl.fromTo("#ch-title .ch-line", { yPercent: 115 }, { yPercent: 0, duration: Number(get("titleDuration")),
+        ease: "expo.out", stagger: 0.1 }, Number(get("titleStart")));
+      var t0 = Number(get("barStart"));
+      var gap = Number(get("barStagger"));
+      var dur = Number(get("barDuration"));
+      for (var i = 0; i < nums.length; i++) {
+        tl.fromTo("#ch-b" + i, { scaleY: 0 }, { scaleY: 1, duration: dur, ease: get("barEase") }, t0 + i * gap);
+      }
+      tl.fromTo("#ch-valtext", { yPercent: 115 }, { yPercent: 0, duration: 0.6, ease: "expo.out" },
+        t0 + (nums.length - 1) * gap + Number(get("valueDelay")));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["chart"] = tl;
+    })();
+  </script>
+</template>

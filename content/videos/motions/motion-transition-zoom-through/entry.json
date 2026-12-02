@@ -1,0 +1,216 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-transition-zoom-through",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "穿卡转场",
+    "en": "Zoom Through the Card"
+  },
+  "summary": {
+    "zh": "镜头冲进牌墙中央的一张卡，卡窗口里的画面撑满屏幕就是下一幕，全程没有切换；适合从一个界面或一句话进入下一段。",
+    "en": "The camera dives into one card on a wall of cards; the scene sitting in its window fills the screen and becomes the next scene, with no cut."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "章节之间需要一个有因果的转场",
+      "上一幕里有一张卡片、一个窗口或一个按钮可以当入口",
+      "下一幕提前在卡里露出一角，观众能预期它"
+    ],
+    "en": [
+      "A caused transition between two chapters",
+      "The outgoing scene has a card, window or button that can act as the doorway",
+      "The next scene is previewed inside the card so the viewer can expect it"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "没有明确入口元素的画面",
+      "下一幕不是 16:9 满屏画面（窗口比例要和画布一致）",
+      "需要旋转、白闪或交叉淡化的转场"
+    ],
+    "en": [
+      "Scenes with no clear doorway element",
+      "A next scene that is not a full 16:9 frame (the window must match the canvas ratio)",
+      "Transitions that need rotation, a white flash or a crossfade"
+    ]
+  },
+  "tags": [
+    "transition",
+    "zoom-through",
+    "card",
+    "camera",
+    "match-cut",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 3.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "hold",
+      "start": 0,
+      "duration": 0.8,
+      "purpose": {
+        "zh": "让观众看清入口和窗口里的预告",
+        "en": "Show the doorway and the preview in its window"
+      },
+      "visual": {
+        "zh": "3×3 牌墙，中央一张卡，标题「下一步」，窗口里是缩小到 30% 的下一幕；完全静止",
+        "en": "A 3x3 wall of cards; the centre card is titled Next and its window holds the next scene at 30%; fully still"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "下一步；从这里开始",
+        "en": "Next; Start here"
+      }
+    },
+    {
+      "id": "dive",
+      "start": 0.8,
+      "duration": 0.7,
+      "purpose": {
+        "zh": "穿过卡片进入下一幕",
+        "en": "Pass through the card into the next scene"
+      },
+      "visual": {
+        "zh": "镜头放大 3.33 倍：0.4 秒 power3.in 加速，0.3 秒 expo.out 落定，窗口圆角 8px 随进度减到 0，窗口正好撑满画面",
+        "en": "Zoom of 3.33x: 0.4 s power3.in then 0.3 s expo.out; the window radius goes from 8 px to 0 and the window ends exactly full-frame"
+      },
+      "camera": "zoom-in",
+      "transition": "zoom-through"
+    },
+    {
+      "id": "land",
+      "start": 1.5,
+      "duration": 2,
+      "purpose": {
+        "zh": "下一幕接管画面",
+        "en": "The next scene takes over"
+      },
+      "visual": {
+        "zh": "下一幕铺满画面，和窗口里的画面逐像素一致，完全静止",
+        "en": "The next scene fills the frame, pixel-identical to what was in the window; fully still"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "从这里开始",
+        "en": "Start here"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "diveStart",
+      "label": {
+        "zh": "冲入开始时间",
+        "en": "Dive start"
+      },
+      "default": 0.8,
+      "min": 0.3,
+      "max": 1.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "inDuration",
+      "label": {
+        "zh": "加速段时长",
+        "en": "Accelerating part duration"
+      },
+      "default": 0.4,
+      "min": 0.25,
+      "max": 0.6,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "inEase",
+      "label": {
+        "zh": "加速段缓动",
+        "en": "Accelerating part ease"
+      },
+      "default": "power3.in",
+      "role": "motion"
+    },
+    {
+      "id": "outDuration",
+      "label": {
+        "zh": "落定段时长",
+        "en": "Landing part duration"
+      },
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "outEase",
+      "label": {
+        "zh": "落定段缓动",
+        "en": "Landing part ease"
+      },
+      "default": "expo.out",
+      "role": "motion"
+    },
+    {
+      "id": "inShare",
+      "label": {
+        "zh": "加速段走完时的放大进度",
+        "en": "Zoom progress at the end of the accelerating part"
+      },
+      "default": 0.755,
+      "min": 0.6,
+      "max": 0.9,
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "cardTitle",
+    "nextText",
+    "bg",
+    "ink",
+    "nextInk",
+    "line",
+    "accentColor",
+    "diveStart",
+    "inDuration",
+    "inEase",
+    "outDuration",
+    "outEase",
+    "inShare"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "zoom-through-transition",
+      "title": "Zoom Through Transition",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Hanken Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 0.7,
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "motion-data-chart-story",
+  "publishedAt": "2026-12-02T15:36:03.685Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 55744,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 42690,
+    "at": 3.2
+  },
+  "beats": [
+    {
+      "id": "title",
+      "file": "beats/title.jpg",
+      "bytes": 32892,
+      "at": 0.5
+    },
+    {
+      "id": "bars",
+      "file": "beats/bars.jpg",
+      "bytes": 37845,
+      "at": 1.7
+    },
+    {
+      "id": "value",
+      "file": "beats/value.jpg",
+      "bytes": 42371,
+      "at": 2.4
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 42690,
+      "at": 3.85
+    }
+  ]
+}

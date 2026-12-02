@@ -4,6 +4,393 @@ import type { VideoLibraryEntry } from "./types";
 
 export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
   {
+    "id": "film-launch-30s-interface",
+    "layer": "film",
+    "status": "published",
+    "title": {
+      "zh": "界面演示型 30 秒发布片",
+      "en": "30-Second Interface-Led Launch Film"
+    },
+    "summary": {
+      "zh": "浅色真实录屏：先亮运行记录和主张，窗口展开后三个功能依次点击演示，用真实的已批准状态收束，点击处翻开深色结尾卡；120 BPM。",
+      "en": "Real light-theme recordings: a run log and a claim, the window opens into three clicked demos, a real approved state closes it, and the click opens a dark end card; 120 BPM."
+    },
+    "purposes": [
+      "launch"
+    ],
+    "platforms": [
+      "x",
+      "youtube",
+      "producthunt",
+      "website",
+      "bilibili"
+    ],
+    "fit": {
+      "zh": [
+        "产品有清晰、可放大的真实界面",
+        "需要在 30 秒内讲清一个核心操作",
+        "想要稳妥的发布片结构：亮相、演示、证明、收尾"
+      ],
+      "en": [
+        "Products with a clear interface that holds up when enlarged",
+        "One core action to explain in 30 seconds",
+        "A safe launch structure: reveal, demo, proof, close"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "没有真实界面截图的产品",
+        "需要真人出镜或情绪叙事的片子",
+        "竖屏短视频（版式按横屏做的）"
+      ],
+      "en": [
+        "Products with no real screenshots",
+        "Films that need people on camera or an emotional story",
+        "Vertical short video (the layout is landscape)"
+      ]
+    },
+    "tags": [
+      "interface-led",
+      "launch",
+      "real-recording",
+      "cursor-overlay",
+      "whip-pan",
+      "iris",
+      "end-card",
+      "120bpm"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 30
+    },
+    "rhythm": {
+      "bpm": 120,
+      "cutOnBeat": true,
+      "music": {
+        "zh": "无自带音乐；用户加音乐时鼓点落在 3.5 / 10.0 / 12.0–13.5 / 17.5 / 25.3 秒",
+        "en": "No bundled music; put drum hits at 3.5 / 10.0 / 12.0-13.5 / 17.5 / 25.3 s"
+      }
+    },
+    "beats": [
+      {
+        "id": "hook",
+        "start": 0,
+        "duration": 4,
+        "purpose": {
+          "zh": "真实结果先露一眼，一句主张落定",
+          "en": "Show a real result and land the claim"
+        },
+        "visual": {
+          "zh": "浅底上两行主张，下方窗口里是真实运行记录",
+          "en": "Two-line claim on light ground, a window with a real run log below"
+        },
+        "camera": "window 2x, opens to full screen at 3.5s",
+        "transition": "window opens into the world",
+        "copy": {
+          "zh": "Delegate the work. Keep the final say.",
+          "en": "Delegate the work. Keep the final say."
+        },
+        "uses": [
+          "motion-headline-settle"
+        ],
+        "frame": "/videos/film-launch-30s-interface/beats/hook.jpg"
+      },
+      {
+        "id": "guardrail",
+        "start": 4,
+        "duration": 6,
+        "purpose": {
+          "zh": "推近到可读，点三条护栏规则",
+          "en": "Push in until readable, click three guardrail rules"
+        },
+        "visual": {
+          "zh": "整屏推到规则标签行，光标按日志点击，下方卡片真实切换",
+          "en": "Full screen pushed to the rule tabs, cursor from the log, the card below really switches"
+        },
+        "camera": "1.5x, offset (-945,-300)",
+        "transition": "whip pan out at 9.6s",
+        "uses": [
+          "shot-ui-focus-pull",
+          "motion-whip-pan"
+        ],
+        "frame": "/videos/film-launch-30s-interface/beats/guardrail.jpg"
+      },
+      {
+        "id": "steps",
+        "start": 10,
+        "duration": 7,
+        "purpose": {
+          "zh": "第二个功能：点三个工作流步骤",
+          "en": "Second feature: click three workflow steps"
+        },
+        "visual": {
+          "zh": "放大到步骤卡，光标逐个点击",
+          "en": "Enlarged to the step card, cursor clicks one by one"
+        },
+        "camera": "2x, offset (-96,-780)",
+        "transition": "whip pan in and out",
+        "uses": [
+          "motion-whip-pan"
+        ],
+        "frame": "/videos/film-launch-30s-interface/beats/steps.jpg"
+      },
+      {
+        "id": "approval",
+        "start": 17,
+        "duration": 4,
+        "purpose": {
+          "zh": "点下 Approved",
+          "en": "Click Approved"
+        },
+        "visual": {
+          "zh": "光标入画点击，徽标亮起绿光",
+          "en": "Cursor enters and clicks, the badge glows green"
+        },
+        "camera": "2.2x, offset (-184,-868)",
+        "transition": "whip pan in, hard cut at 21.0s on identical frame",
+        "uses": [
+          "motion-whip-pan"
+        ],
+        "frame": "/videos/film-launch-30s-interface/beats/approval.jpg"
+      },
+      {
+        "id": "proof",
+        "start": 21,
+        "duration": 5,
+        "purpose": {
+          "zh": "停在真实的已批准状态，一句话说出结果",
+          "en": "Hold on the real approved state and say the result"
+        },
+        "visual": {
+          "zh": "窗口收到右半屏，左边落结论；25.5 秒圆形翻页",
+          "en": "Window shrinks to the right half, result line on the left; iris at 25.5s"
+        },
+        "camera": "2.2x to 2x",
+        "transition": "iris from the clicked element",
+        "copy": {
+          "zh": "Nothing ships without your yes.",
+          "en": "Nothing ships without your yes."
+        },
+        "frame": "/videos/film-launch-30s-interface/beats/proof.jpg"
+      },
+      {
+        "id": "endcard",
+        "start": 26,
+        "duration": 4,
+        "purpose": {
+          "zh": "只留一个行动",
+          "en": "Leave one action"
+        },
+        "visual": {
+          "zh": "深底居中：标志、品牌名、网址、一个按钮",
+          "en": "Dark centered lockup, address, one button"
+        },
+        "camera": "still",
+        "copy": {
+          "zh": "Kestrel / kestrel.dev / Start your free trial",
+          "en": "Kestrel / kestrel.dev / Start your free trial"
+        },
+        "frame": "/videos/film-launch-30s-interface/beats/endcard.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "whipOutDistance",
+        "label": {
+          "zh": "甩出位移",
+          "en": "Whip-out distance"
+        },
+        "default": 1246,
+        "role": "motion",
+        "min": 900,
+        "max": 1400,
+        "unit": "px"
+      },
+      {
+        "id": "whipInDistance",
+        "label": {
+          "zh": "甩入起点距离（1920 减甩出位移）",
+          "en": "Whip-in offset (1920 minus whip-out)"
+        },
+        "default": 674,
+        "role": "motion",
+        "min": 520,
+        "max": 1020,
+        "unit": "px"
+      },
+      {
+        "id": "whipBlur",
+        "label": {
+          "zh": "甩镜横向模糊",
+          "en": "Whip blur"
+        },
+        "default": 40,
+        "role": "look",
+        "min": 20,
+        "max": 60,
+        "unit": "px"
+      },
+      {
+        "id": "demoScale",
+        "label": {
+          "zh": "演示推近倍数",
+          "en": "Demo push scale"
+        },
+        "default": 1.5,
+        "role": "motion",
+        "min": 1.3,
+        "max": 2.2
+      },
+      {
+        "id": "irisSeconds",
+        "label": {
+          "zh": "圆形翻页时长",
+          "en": "Iris duration"
+        },
+        "default": 0.5,
+        "role": "timing",
+        "min": 0.3,
+        "max": 0.8,
+        "unit": "s"
+      },
+      {
+        "id": "proofWindowLeft",
+        "label": {
+          "zh": "结论窗口左边界",
+          "en": "Proof window left edge"
+        },
+        "default": 960,
+        "role": "look",
+        "min": 800,
+        "max": 1100,
+        "unit": "px"
+      },
+      {
+        "id": "accentColor",
+        "label": {
+          "zh": "强调色",
+          "en": "Accent color"
+        },
+        "default": "#0F8F4A",
+        "role": "look"
+      }
+    ],
+    "uses": [
+      "motion-headline-settle",
+      "shot-ui-focus-pull",
+      "motion-whip-pan"
+    ],
+    "variables": [
+      "color-ground",
+      "color-ink",
+      "color-accent",
+      "url",
+      "cta",
+      "proof-line-1",
+      "proof-line-2"
+    ],
+    "sources": [
+      {
+        "kind": "asset",
+        "name": "guardrail-rules-light.mp4",
+        "license": "Apache-2.0"
+      },
+      {
+        "kind": "asset",
+        "name": "studio-steps-light.mp4",
+        "license": "Apache-2.0"
+      },
+      {
+        "kind": "asset",
+        "name": "approval-signoff-light.mp4",
+        "license": "Apache-2.0"
+      },
+      {
+        "kind": "asset",
+        "name": "approval-signoff-light-end.png",
+        "license": "Apache-2.0"
+      },
+      {
+        "kind": "font",
+        "name": "Hanken Grotesk",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "inspiration",
+        "title": "Linear for Agents",
+        "url": "https://www.youtube.com/watch?v=sbwOQV5zY34"
+      },
+      {
+        "kind": "inspiration",
+        "title": "Notion 3.0",
+        "url": "https://www.youtube.com/watch?v=R1cF4T4lgI4"
+      }
+    ],
+    "poster": 6,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：film-launch-30s-interface\n\n1920×1080，30 fps，30 秒，120 BPM（1 拍 = 0.5 秒 = 15 帧），无旁白、无字幕、无音频。界面全部是 Kestrel 的真实操作录屏（`assets/*.mp4`）和同一次录制的结束静帧。\n\n## 故事\n先亮一块真实的运行记录和一句主张；窗口展开成整屏，依次点三条护栏规则；甩镜到工作流编排，点三个步骤；甩镜到审批队列，点「Approved」；停在真实的已批准状态，落一句结论；点击处翻开深色结尾卡。\n\n## LOOK\n- 中性色 4 个：浅底 `#F3F2EF`；字与结尾卡底 `#0A0A0B`；产品页白（来自录屏，片子自己只在窗口底色用 `#FFFFFF`）；结尾按钮白 `#FFFFFF`。\n- 强调色 1 个：`#0F8F4A`（取自产品界面的绿色徽标），只染主张里的「final say.」、结论第二行、结尾网址。\n- 字体：Hanken Grotesk 一个族（`assets/fonts/hanken-grotesk.woff2`，门禁自动生成子集）。字号三档：`120`（主张、品牌名）、`64`（结论、网址）、`36`（按钮）。字重 700 / 500 / 600。字距 `-0.02em`，行高 1.2。\n- 圆角：窗口左上角 24px（亮相窗口）、结论窗口左侧两角 24px、结尾按钮药丸（全片唯一的药丸，在 `data-endcard` 内）。产品界面自带圆角不算。\n- 阴影、渐变、辉光：无。\n- 光标：深色箭头，白描边，高 66px；路径平滑，点击只有缩放 1→0.86→1（0.1 s + 0.15 s），没有圆圈或光晕。\n\n## MOTION\n全片缓动三种：到达 `expo.out`；镜头、光标、窗口形变 `power2.inOut`；退场与加速 `power3.in`。\n\n| 动作 | 缓动 | 时长 |\n| --- | --- | --- |\n| 主张逐词升起（motion-headline-settle） | `expo.out` | 每词 0.69 s，词间隔 0.07 s，0.35 s 起 |\n| 主张退场 | `power3.in` | 每词 0.28 s，词间隔 0.04 s，3.15 s 起 |\n| 窗口升起 | `expo.out` | 1.0 s，从下沿 616px 升到 536px |\n| 窗口展开为整屏，镜头同时移到演示位（shot-ui-focus-pull 的推近） | `power2.inOut` | 0.5 s，3.5–4.0 s |\n| 光标移动 | `power2.inOut` | 到点击点，点击时刻到达 |\n| 甩镜出（motion-whip-pan） | `power3.in` | 0.4 s，整层左移 1246px，横向模糊 0→40 |\n| 甩镜入 | `expo.out` | 0.5 s，从右 674px 回位，模糊 40→0；接缝速度 3×1246/0.4 ≈ 6.93×674/0.5 ≈ 9300 px/s |\n| 结论窗口收到右半屏 | `power2.inOut` | 1.0 s，21.3 s 起 |\n| 结论逐行模糊落定 | `expo.out` | 0.2 s，第二行晚 0.1 s，21.8 s 起 |\n| 翻页（圆形展开，圆心在「Approved」） | `power3.in` | 0.5 s，25.5 s 起 |\n| 标志自下而上擦出 | `expo.out` | 0.5 s，26.2 s 起 |\n| 品牌名逐字母 | `expo.out` | 每字 0.25 s，间隔 0.08 s，26.5 s 起 |\n| 网址、按钮 | `expo.out` | 0.2 s，27.2 s、27.5 s |\n\n镜头 = 对包裹视频的容器做 `x / y / scale`，原点左上角，画布坐标 = 倍数 × 录屏坐标 + 偏移。视频元素本身不动。\n\n## 逐拍节拍表\n| 段 | 起止秒（拍） | 画面 | 镜头 | 转场 | 屏幕文案 |\n| --- | --- | --- | --- | --- | --- |\n| 亮相 | 0–4（0–8） | 浅底上两行主张；下方窗口里是真实的智能体运行记录（RUNNING / FAILED），第 0 帧就有内容 | 窗口 2 倍，3.5 s 起展开 | 窗口展开成整屏（物体变世界） | `Delegate the work.` / `Keep the final say.` |\n| 护栏规则 | 4–10（8–20） | 整屏推到规则标签行，光标依次点 Compliance（4.81 s）、Content Safety（7.21 s）、Output Quality（9.61 s），下方卡片随之切换 | 1.5 倍，偏移 (−945, −300) | 9.6 s 起甩镜 | 无 |\n| 工作流步骤 | 10–17（20–34） | 光标点 Trigger Rules（11.21 s）、Route Approvals（13.63 s）、Connect Data（16.01 s），卡片逐个切换 | 2 倍，偏移 (−96, −780) | 甩镜入，16.6 s 起甩镜出 | 无 |\n| 审批 | 17–21（34–42） | 光标从右上入画，点 Approved（18.0 s），徽标亮起绿光 | 2.2 倍，偏移 (−184, −868) | 甩镜入；21.0 s 与证明段同帧硬切 | 无 |\n| 证明 | 21–26（42–52） | 窗口收到右半屏，里面是同一次录制的结束静帧（Approved 已亮）；左边落结论；25.5 s 圆形翻页 | 2.2 倍收到 2 倍，偏移 (360, −790) | 圆形翻页（圆心 1666, 544） | `Nothing ships` / `without your yes.` |\n| 收尾 | 26–30（52–60） | 深底居中：标志 + 品牌名（宽约 29%），网址，一个白色药丸按钮 | 静止 | 无 | `Kestrel` / `kestrel.dev` / `Start your free trial` |\n\n画面文字共 18 个词。静止收尾 2.2 s（27.8–30 s）。\n\n## 节奏\n剪辑点：3.5（展开）、10.0（甩镜接缝）、17.0（甩镜接缝）、21.0（同帧硬切）、25.5（翻页），全部落在拍上。点击时刻跟随录屏（4.81、7.21、9.61、11.21、13.63、16.01、18.0 s），不强求在拍上。用户加音乐时，鼓点放在 3.5 / 10.0 / 17.0 / 21.0 / 25.5 s。\n\n## 参数接线表\n每个 `<script>` 开头的常量 `P` 就是参数；entry.json 的 params 一一对应。\n\n| 参数 | 文件和常量 | 默认 |\n| --- | --- | --- |\n| whipOutDistance | guardrail.html、steps.html 的 `P.whipOut` | 1246 |\n| whipInDistance | steps.html、approval.html 的 `P.whipIn`（= 1920 − 甩出位移） | 674 |\n| whipBlur | 同上 `P.whipBlur` | 40 |\n| demoScale / demoX / demoY | guardrail.html `P.cam`；hook.html `P.demoCam` 必须同值 | 1.5 / −945 / −300 |\n| hookWindowLeft、hookWindowTop | hook.html 里 `#hk-window` 的 `clip-path` 和 `P.hookCam` | 420 / 536 |\n| irisSeconds | endcard.html `P.irisSec` | 0.5 |\n| irisCenter | endcard.html `P.irisAt`、`P.irisAtY`；proof.html 的 `P.endCam` 决定它 | 1666 / 544 |\n| proofWindowLeft | proof.html `P.windowLeft` | 960 |\n| accentColor、groundColor、inkColor | index.html 的 `color-accent` / `color-ground` / `color-ink` 变量 | #0F8F4A / #F3F2EF / #0A0A0B |\n\n换成别的录屏时：先用日志里的点击坐标算每个场景的 `P.cam`（让目标区域放大 1.5–2.2 倍、文字不小于 26px），光标 `P.clicks` 填「场景内时刻、画布 x、画布 y」，其中画布坐标 = 倍数 × 录屏坐标 + 偏移。\n\n## 禁用项\n开场往输入框打字；功能做成三张并排的卡；Logo 贴角落；标题压在调暗的截图上（主张与结论都落在干净底色上）；假浏览器外壳；编号小标签；呼吸、漂浮、脉冲；点击光圈；渐变字；彩色辉光；营销插图当证据；整屏压暗。\n\n## 已知取舍\n- `film_silent`：没有音频文件，原因同前一版，用户自己配乐。\n- 亮相窗口和结论窗口里的视频被放大到 2–2.2 倍，字仍不小于 26px，但比原生像素软一些；结论段用 2880 宽的静帧，比录屏清晰。\n- 亮相窗口的视频以 0.1 倍速播放前 0.4 s，只为让 4.0 s 展开时的画面和下一场景的视频同帧（窗口里的运行记录本身是静止的）。\n- 点击时刻来自录屏，不全在拍上。\n",
+    "prompt": "# PROMPT：film-launch-30s-interface\n\n## 照抄复刻\n> 复制给你的 AI。\n\n用 `/hyperframes` 做一条 30 秒、1920×1080、30 fps 的界面演示型发布片，120 BPM。先读 `SPEC.md`，节拍、参数、坐标全部以它和 `project/` 为准。结构：\n\n1. 0–4 秒：浅底，两行 120px 主张逐词升起；下方窗口（左上角 24px 圆角，右、下出血）里是真实产品录屏的一块，3.5 秒起窗口展开成整屏，镜头同时移到演示位。\n2. 4–10 秒：整屏推到第一个功能，光标按录屏日志的坐标依次点三次，每次界面真实变化；9.6 秒起整层向左甩出。\n3. 10–17 秒：第二个功能同样点三次；16.6 秒起甩出。\n4. 17–21 秒：第三个功能，点一次，出现真实的结果状态。\n5. 21–26 秒：窗口收到右半屏，里面是同一录制的结束静帧；左边 64px 两行结论；25.5 秒圆形翻页，圆心在被点击的元素上。\n6. 26–30 秒：深底居中结尾卡：标志加品牌名，网址，一个药丸按钮，静止至少 2 秒。\n\n规则：缓动只用 `expo.out`（到达）、`power2.inOut`（镜头、光标）、`power3.in`（退场、加速）；视频只当素材，镜头动画加在外面的容器上，视频静音；光标自己叠，路径平滑，点击只缩放，没有圆圈；不画浏览器外壳，不压暗界面，不在代码里写解释性注释；每帧底边和四周都不能露底。\n\n需要替换的地方：\n- 录屏：`assets/` 下三段 mp4 和结束静帧；每段对应的 `P.clicks`（场景内时刻、画布 x、画布 y）和 `P.cam`（倍数、偏移）按你的日志重算，算法见 SPEC「参数接线表」。\n- 主张：`compositions/hook.html` 里每个词的 `.hk-w`；强调词加 `hk-acc`。\n- 结论：变量 `proof-line-1`、`proof-line-2`；网址、按钮：变量 `url`、`cta`；品牌名：`compositions/endcard.html` 的逐字母 `.ec-l`；标志：`#ec-mark` 里的 path。\n- 颜色：变量 `color-ground`、`color-ink`、`color-accent`；字体：换 `assets/fonts/` 里的字体文件名即可。\n- 翻页圆心：`endcard.html` 的 `P.irisAt`、`P.irisAtY`，必须落在结论窗口里被点击元素的位置。\n\n## 只学手法\n窗口里先亮一块真实结果，再展开成整屏、按录屏日志点击并推近到可读；两个功能之间用同速度的甩镜（出 0.4 s `power3.in`，入 0.5 s `expo.out`，两画面首尾相接）；结果用真实状态收束；用被点击的元素做圆形翻页进入结尾卡。\n",
+    "media": {
+      "video": "/videos/film-launch-30s-interface/preview.mp4",
+      "poster": "/videos/film-launch-30s-interface/poster.jpg",
+      "zip": "/videos/film-launch-30s-interface/source.zip",
+      "source": "/videos/film-launch-30s-interface/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 6959
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 2525
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 698
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 4454
+      },
+      {
+        "path": "project/compositions/approval.html",
+        "size": 2643
+      },
+      {
+        "path": "project/compositions/endcard.html",
+        "size": 3231
+      },
+      {
+        "path": "project/compositions/guardrail.html",
+        "size": 2680
+      },
+      {
+        "path": "project/compositions/hook.html",
+        "size": 3305
+      },
+      {
+        "path": "project/compositions/proof.html",
+        "size": 2710
+      },
+      {
+        "path": "project/compositions/steps.html",
+        "size": 3073
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 2996
+      }
+    ],
+    "publishedAt": "2026-12-02T08:47:43.062Z"
+  },
+  {
     "id": "motion-headline-settle",
     "layer": "motion",
     "status": "published",

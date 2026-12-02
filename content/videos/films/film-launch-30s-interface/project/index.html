@@ -1,0 +1,40 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Light ground","default":"#F3F2EF"},
+    {"id":"color-ink","type":"color","label":"Ink and end-card ground","default":"#0A0A0B"},
+    {"id":"color-accent","type":"color","label":"Accent","default":"#0F8F4A"},
+    {"id":"url","type":"string","label":"URL","default":"kestrel.dev"},
+    {"id":"cta","type":"string","label":"End-card action","default":"Start your free trial"},
+    {"id":"proof-line-1","type":"string","label":"Proof line, first row","default":"Nothing ships"},
+    {"id":"proof-line-2","type":"string","label":"Proof line, second row","default":"without your yes."}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      :root { --color-ground: #f3f2ef; --color-ink: #0a0a0b; --color-accent: #0f8f4a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--color-ground); }
+      #root { position: relative; width: 100%; height: 100%; }
+      #endcard { z-index: 2; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-fps="30">
+      <div id="hook" class="clip" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="guardrail" class="clip" data-composition-id="guardrail" data-composition-src="compositions/guardrail.html" data-start="4" data-duration="6" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="steps" class="clip" data-composition-id="steps" data-composition-src="compositions/steps.html" data-start="10" data-duration="7" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="approval" class="clip" data-composition-id="approval" data-composition-src="compositions/approval.html" data-start="17" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="proof" class="clip" data-composition-id="proof" data-composition-src="compositions/proof.html" data-start="21" data-duration="5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="endcard" class="clip" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="25.5" data-duration="4.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

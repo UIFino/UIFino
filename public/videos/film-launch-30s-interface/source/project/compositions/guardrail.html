@@ -1,0 +1,39 @@
+<template id="guardrail-template">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #fff; }
+    #gr-rig { position: absolute; inset: 0; }
+    #gr-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #gr-video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #gr-cursor { position: absolute; left: 0; top: 0; width: 48px; height: 66px; }
+  </style>
+  <div id="root" data-composition-id="guardrail" data-width="1920" data-height="1080">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="gr-hblur" x="-10%" y="0%" width="120%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur id="gr-hblur-sd" stdDeviation="0.01 0" /></filter>
+    </svg>
+    <div id="gr-rig">
+      <div id="gr-cam" data-product-ui data-layout-allow-overflow>
+        <video id="gr-video" class="clip" src="assets/guardrail-rules-light.mp4" muted playsinline data-start="0" data-duration="6" data-media-start="0.4"></video>
+      </div>
+      <svg id="gr-cursor" viewBox="0 0 24 33" aria-hidden="true"><path d="M2 1 L2 26 L8.5 20.5 L13 31 L17 29 L12.5 19 L21 19 Z" fill="#0a0a0b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" /></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const P = {"cam":{"s":1.5,"x":-945,"y":-300},"enter":[2000,420],"firstMoveAt":0.2,"moveGap":0.5,"clicks":[[0.81,957,598],[3.21,1269,598],[5.61,1135,667]],"whipAt":5.6,"whipOut":1246,"whipSec":0.4,"whipBlur":40};
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#gr-cam", { transformOrigin: "0 0", scale: P.cam.s, x: P.cam.x, y: P.cam.y }, 0);
+      tl.set("#gr-cursor", { x: P.enter[0] - 4, y: P.enter[1] - 2, transformOrigin: "4px 2px" }, 0);
+      P.clicks.forEach((c, i) => {
+        const t0 = i === 0 ? P.firstMoveAt : P.clicks[i - 1][0] + P.moveGap;
+        tl.to("#gr-cursor", { x: c[1] - 4, y: c[2] - 2, duration: c[0] - t0, ease: "power2.inOut" }, t0);
+        tl.to("#gr-cursor", { scale: 0.86, duration: 0.1, ease: "power3.in" }, c[0]);
+        tl.to("#gr-cursor", { scale: 1, duration: 0.15, ease: "expo.out" }, c[0] + 0.1);
+      });
+      tl.set("#gr-rig", { filter: "url(#gr-hblur)" }, P.whipAt);
+      tl.to("#gr-rig", { x: -P.whipOut, duration: P.whipSec, ease: "power3.in", immediateRender: false }, P.whipAt);
+      tl.fromTo("#gr-hblur-sd", { attr: { stdDeviation: "0.01 0" } }, { attr: { stdDeviation: P.whipBlur + " 0" }, duration: P.whipSec, ease: "power3.in", immediateRender: false }, P.whipAt);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["guardrail"] = tl;
+    })();
+  </script>
+</template>

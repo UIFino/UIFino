@@ -1,0 +1,50 @@
+[
+  {
+    "path": "SPEC.md",
+    "size": 6959
+  },
+  {
+    "path": "PROMPT.md",
+    "size": 2525
+  },
+  {
+    "path": "NOTICE.md",
+    "size": 698
+  },
+  {
+    "path": "project/assets/fonts/OFL.txt",
+    "size": 4454
+  },
+  {
+    "path": "project/compositions/approval.html",
+    "size": 2643
+  },
+  {
+    "path": "project/compositions/endcard.html",
+    "size": 3231
+  },
+  {
+    "path": "project/compositions/guardrail.html",
+    "size": 2680
+  },
+  {
+    "path": "project/compositions/hook.html",
+    "size": 3305
+  },
+  {
+    "path": "project/compositions/proof.html",
+    "size": 2710
+  },
+  {
+    "path": "project/compositions/steps.html",
+    "size": 3073
+  },
+  {
+    "path": "project/hyperframes.json",
+    "size": 318
+  },
+  {
+    "path": "project/index.html",
+    "size": 2996
+  }
+]

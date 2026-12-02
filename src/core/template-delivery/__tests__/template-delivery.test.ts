@@ -1,6 +1,6 @@
 import { inflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { buildShadcnRegistryIndex, buildShadcnRegistryItem } from "@/core/ai-delivery";
+import { buildShadcnRegistryIndex, buildShadcnRegistryItem } from "@/registry/ai/shadcn-registry";
 import { ALL_WORKBENCH_SKINS } from "@/registry/skins";
 import { kestrelAgentMarketing } from "@/registry/templates/kestrel-agent-marketing/meta";
 import { ledgerTelemetryAdmin } from "@/registry/templates/ledger-telemetry-admin/meta";

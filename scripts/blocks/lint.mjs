@@ -65,6 +65,12 @@ const TEXT_RULES = [
     message: "Gradient text is an AI-slop tell."
   },
   {
+    id: "font-family",
+    level: "error",
+    pattern: /\bfont-(?:serif|sans)\b|\bfont-\[|fontFamily/g,
+    message: "Hard-coded font family. Use font-heading for headings; the skin decides serif or sans."
+  },
+  {
     id: "transition-all",
     level: "warn",
     pattern: /\btransition-all\b/g,

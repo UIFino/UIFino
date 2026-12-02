@@ -1,37 +1,34 @@
-import { buildGlobalSearchItems, type McpRegistrySnapshot } from "@/core/search";
+import { buildGlobalSearchItems } from "@/core/search";
 import { CATALOG_ITEMS } from "./catalog";
-import { getAllComponentsFlat } from "./components";
+import { BLOCK_ENTRIES, findBlockCategory } from "./blocks";
 import { STYLE_ITEMS } from "./styles";
 import { TEMPLATE_ITEMS } from "./templates";
-import { BG_PRESETS, SHADOW_PRESETS } from "./tools";
 import { VIDEO_CARD_ITEMS } from "./videos";
 
-export function getMcpRegistrySnapshot(): McpRegistrySnapshot {
-  return {
-    brands: CATALOG_ITEMS,
-    assets: getAllComponentsFlat(),
-    templates: TEMPLATE_ITEMS.map((tpl) => ({
-      id: tpl.id,
-      kind: tpl.kind,
-      scene: tpl.scene,
-      category: tpl.category,
-      name: tpl.name,
-      nameZh: tpl.nameZh,
-      skinId: tpl.skinId,
-      compatibleSkinIds: tpl.compatibleSkinIds,
-      routes: tpl.routes,
-      descEn: tpl.descEn,
-      descZh: tpl.descZh
-    })),
-    bgPresets: BG_PRESETS,
-    shadowPresets: SHADOW_PRESETS
-  };
+function blockSearchEntries() {
+  return BLOCK_ENTRIES.flatMap(({ meta }) => {
+    const category = findBlockCategory(meta.category);
+    return category
+      ? [
+          {
+            id: meta.name,
+            name: meta.title.en,
+            nameZh: meta.title.zh,
+            tags: meta.tags,
+            categoryId: category.id,
+            categoryName: category.title.en,
+            categoryNameZh: category.title.zh,
+            assetType: category.kind
+          }
+        ]
+      : [];
+  });
 }
 
 export function getAllSearchableItems() {
   return buildGlobalSearchItems(
     CATALOG_ITEMS,
-    getAllComponentsFlat(),
+    blockSearchEntries(),
     TEMPLATE_ITEMS,
     STYLE_ITEMS,
     VIDEO_CARD_ITEMS.map((v) => ({

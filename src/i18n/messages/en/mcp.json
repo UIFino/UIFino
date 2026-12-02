@@ -1,5 +1,92 @@
 {
-  "bannerTitle": "Four-ring AI agent delivery without API keys.",
-  "bannerDesc": "Connect via Streamable HTTP MCP, shadcn-compatible /r registry, installable UI & video Skill guardrails, and a live transparent prompt sandbox.",
-  "sandboxTitle": "Live Transparent Retrieval Sandbox"
+  "bannerTitle": "Connect UIFino to your AI coding tool",
+  "bannerDesc": "No account, no API key. Once connected, your agent looks here for design specs and ready-made components before it writes UI.",
+  "copy": "Copy",
+  "copied": "Copied",
+  "quickStart": {
+    "agentTitle": "Let your agent do it",
+    "agentHint": "Paste it into any coding agent.",
+    "terminalTitle": "From a terminal",
+    "terminalHint": "Pick your tools; it writes the config, the skill and the rules pointer."
+  },
+  "setup": {
+    "title": "Set up by hand",
+    "clientLabel": "Choose a tool",
+    "formerName": "formerly {name}",
+    "kinds": {
+      "terminal": "Terminal",
+      "editor": "Editors",
+      "chat": "Chat apps"
+    },
+    "serverUrl": "Server URL",
+    "addTo": "Add to {name}",
+    "scope": {
+      "project": "Project",
+      "user": "User"
+    },
+    "verifyTitle": "Check it works",
+    "verifyHint": "Ask this in a chat. The answer should name ten styles.",
+    "docs": "Vendor docs"
+  },
+  "tools": {
+    "title": "What your agent can do",
+    "search_assets": "Finds brand specs, styles, components, templates and videos from a plain sentence. Returns summaries only.",
+    "get_asset": "Fetches one asset: the full DESIGN.md for brands and styles, source for components, a file manifest for templates and videos.",
+    "get_asset_files": "Reads single files out of a template or video project.",
+    "get_preview_image": "Hands the agent a real screenshot to look at.",
+    "compute_tokens": "Computes color scales, type scales, shadows and backgrounds as CSS variables.",
+    "get_design_rules": "The pre-delivery checklist, each rule with its reason and exception."
+  },
+  "sandbox": {
+    "title": "Try it",
+    "toolLabel": "Tool",
+    "queryLabel": "Query",
+    "queryPlaceholder": "dark fintech dashboard",
+    "kindLabel": "Kind",
+    "kindAll": "All",
+    "kinds": {
+      "brand": "Brands",
+      "style": "Styles",
+      "component": "Components",
+      "template": "Templates",
+      "video": "Videos"
+    },
+    "refLabel": "Asset ref",
+    "run": "Run",
+    "running": "Running",
+    "idle": "Run it to see exactly what the agent receives.",
+    "rateLimited": "Too many requests. Try again in a minute.",
+    "networkError": "The request did not go through.",
+    "previewAlt": "Preview of {ref}",
+    "result": "Result"
+  },
+  "rulePacks": {
+    "title": "Rule packs",
+    "both": "Installs both files",
+    "skillOnly": "Skill only"
+  },
+  "plain": {
+    "title": "Without MCP",
+    "index": "Site index",
+    "markdown": "Markdown of any asset",
+    "shadcn": "Install with shadcn",
+    "shadcnNames": "shadcn short names (add to registries in components.json)",
+    "cliAdd": "Fetch from a terminal",
+    "cliCreate": "Start from a template"
+  },
+  "trouble": {
+    "title": "Not working?",
+    "missingQ": "uifino is missing from the tool list",
+    "missingA": "Restart the client after editing the config, and check you edited the file it actually reads.",
+    "limitQ": "It answers 429",
+    "limitA": "Each caller gets {limit} requests a minute. Wait a minute.",
+    "networkQ": "Blocked on a company network",
+    "networkA": "Only port 443 of uifino.com has to be reachable.",
+    "authQ": "The client asks me to sign in",
+    "authA": "No sign-in is needed. Choose \"No sign-in\" or \"No authentication\".",
+    "oldQ": "My client is old",
+    "oldA": "MCP revisions from 2025-03-26 on are supported. Older SSE-only clients cannot connect.",
+    "privacyQ": "Do you log what I ask?",
+    "privacyA": "No. Each request records the tool name, the asset id, the client type, the response size and the duration. Search text and conversation content are not logged."
+  }
 }

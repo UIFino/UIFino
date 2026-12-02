@@ -1,6 +1,6 @@
 {
   "bannerTitle": "面向 AI 工作流的现成组件与区块",
-  "bannerDesc": "点击任意分类卡片浏览视觉画廊，打开具体组件即可进入左侧目录树工作台实时换肤并复制源码。",
+  "bannerDesc": "基于 shadcn 构建。选一套品牌皮肤，一条命令装进你的项目。",
   "searchPlaceholder": "搜索分类或组件…",
   "wbBack": "返回分类",
   "wbFilterTree": "筛选分类或组件…",

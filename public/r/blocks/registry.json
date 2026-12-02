@@ -112,6 +112,43 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "feature-bento",
+      "type": "registry:block",
+      "title": "Feature bento with live product tiles",
+      "description": "A left-aligned heading above a two-over-three grid of hairline tiles. Each tile is a small working piece of an analytics product (retention chart, plain-language query, funnel, alert rules, saved cohorts) with its title and one line underneath.",
+      "categories": [
+        "bento"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "progress",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/bento/feature-bento/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/feature-bento/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/bento/feature-bento/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/feature-bento/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/bento/feature-bento/feature-bento.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/feature-bento/feature-bento.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "command-palette",
       "type": "registry:block",
       "title": "Command palette",
@@ -164,6 +201,304 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "rolling-number",
+      "type": "registry:block",
+      "title": "Rolling number",
+      "description": "A number whose digits roll like an odometer when the value changes, formatted with Intl for any locale or currency, with reduced-motion and screen reader support.",
+      "categories": [
+        "counters"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/counters/rolling-number/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/rolling-number/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/counters/rolling-number/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/rolling-number/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/counters/rolling-number/examples/regions.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/rolling-number/examples/regions.tsx"
+        },
+        {
+          "path": "src/registry/blocks/counters/rolling-number/rolling-number.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/rolling-number/rolling-number.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "cta-closing",
+      "type": "registry:block",
+      "title": "Closing call to action with a share panel",
+      "description": "A large centered headline, one line and two actions, with a single piece of product UI below: a share-deck panel with slide thumbnails, a copy-link field and viewer avatars. A compact variant fits a band at the end of a blog post.",
+      "categories": [
+        "cta"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/cta/cta-closing/cta-closing.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/cta-closing/cta-closing.tsx"
+        },
+        {
+          "path": "src/registry/blocks/cta/cta-closing/examples/compact.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/cta-closing/examples/compact.tsx"
+        },
+        {
+          "path": "src/registry/blocks/cta/cta-closing/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/cta-closing/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/cta/cta-closing/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/cta-closing/examples/default.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "learning-empty",
+      "type": "registry:block",
+      "title": "Course library empty states",
+      "description": "First-run, no-results and offline views for a craft-learning course library, each with a next step.",
+      "categories": [
+        "empty"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "empty"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/empty/learning-empty/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/learning-empty/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/empty/learning-empty/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/learning-empty/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/empty/learning-empty/examples/no-results.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/learning-empty/examples/no-results.tsx"
+        },
+        {
+          "path": "src/registry/blocks/empty/learning-empty/examples/offline.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/learning-empty/examples/offline.tsx"
+        },
+        {
+          "path": "src/registry/blocks/empty/learning-empty/learning-empty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/learning-empty/learning-empty.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "faq-split",
+      "type": "registry:block",
+      "title": "Split FAQ with a contact card",
+      "description": "Business banking FAQ: heading and a human contact card stay on the left while an accordion of questions scrolls on the right. Supports optional topic groups.",
+      "categories": [
+        "faq"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "accordion",
+        "button",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/faq/faq-split/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/faq-split/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/faq/faq-split/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/faq-split/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/faq/faq-split/examples/grouped.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/faq-split/examples/grouped.tsx"
+        },
+        {
+          "path": "src/registry/blocks/faq/faq-split/faq-split.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/faq-split/faq-split.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "site-footer",
+      "type": "registry:block",
+      "title": "Magazine footer with newsletter signup",
+      "description": "An editorial footer for an independent architecture magazine: masthead, a working newsletter form with invalid, failed and subscribed states, three link columns and a legal row with the issue line.",
+      "categories": [
+        "footers"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/footers/site-footer/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/site-footer/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/footers/site-footer/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/site-footer/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/footers/site-footer/examples/subscribed.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/site-footer/examples/subscribed.tsx"
+        },
+        {
+          "path": "src/registry/blocks/footers/site-footer/site-footer.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/site-footer/site-footer.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "store-settings",
+      "type": "registry:block",
+      "title": "Store settings",
+      "description": "Settings page for a small online shop: store details, currency and tax, shipping zones and order notifications, with a save bar that appears on change.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "field",
+        "input",
+        "radio-group",
+        "select",
+        "separator",
+        "skeleton",
+        "spinner",
+        "switch",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/forms/store-settings/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/store-settings/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/forms/store-settings/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/store-settings/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/forms/store-settings/examples/error.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/store-settings/examples/error.tsx"
+        },
+        {
+          "path": "src/registry/blocks/forms/store-settings/examples/loading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/store-settings/examples/loading.tsx"
+        },
+        {
+          "path": "src/registry/blocks/forms/store-settings/examples/saving.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/store-settings/examples/saving.tsx"
+        },
+        {
+          "path": "src/registry/blocks/forms/store-settings/store-settings.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/store-settings/store-settings.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hero-live-metrics",
+      "type": "registry:block",
+      "title": "Hero with live metrics",
+      "description": "Centered hero for an infrastructure product. Below the headline a wide panel carries four headline numbers that tick up once on view, and a per-region latency table.",
+      "categories": [
+        "hero"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/hero/hero-live-metrics/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/hero-live-metrics/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/hero/hero-live-metrics/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-live-metrics/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/hero/hero-live-metrics/hero-live-metrics.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-live-metrics/hero-live-metrics.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "hero-product-panel",
       "type": "registry:block",
       "title": "Hero with deployment panel",
@@ -194,6 +529,220 @@
           "path": "src/registry/blocks/hero/hero-product-panel/hero-product-panel.tsx",
           "type": "registry:component",
           "target": "components/blocks/hero-product-panel/hero-product-panel.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hero-tilted-panels",
+      "type": "registry:block",
+      "title": "Hero with tilted layered panels",
+      "description": "Left-aligned hero with two product panels in perspective: a ticket inbox behind and an AI reply draft in front, fading out at the right and bottom edges. Flat and stacked on narrow containers.",
+      "categories": [
+        "hero"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/hero/hero-tilted-panels/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/hero-tilted-panels/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/hero/hero-tilted-panels/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-tilted-panels/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/hero/hero-tilted-panels/hero-tilted-panels.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-tilted-panels/hero-tilted-panels.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "site-header",
+      "type": "registry:block",
+      "title": "Site header with destination menu",
+      "description": "Navigation bar for a boutique hotel booking site: logo, a two-column dropdown with regions and a featured stay, plain links, sign-in and a booking action. Collapses to a sheet menu on narrow containers.",
+      "categories": [
+        "navbars"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "navigation-menu",
+        "separator",
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/navbars/site-header/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/site-header/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/navbars/site-header/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/site-header/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/navbars/site-header/examples/menu-open.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/site-header/examples/menu-open.tsx"
+        },
+        {
+          "path": "src/registry/blocks/navbars/site-header/site-header.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/site-header/site-header.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pricing-tiers",
+      "type": "registry:block",
+      "title": "Pricing tiers with billing switch",
+      "description": "Four plan cards for an email API: monthly or annual switch with computed annual prices, a ringed highlighted plan, volume and overage lines, and a feature list that differs per plan.",
+      "categories": [
+        "pricing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "separator",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/pricing/pricing-tiers/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/pricing-tiers/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/pricing/pricing-tiers/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pricing-tiers/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/pricing/pricing-tiers/pricing-tiers.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pricing-tiers/pricing-tiers.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "testimonial-wall",
+      "type": "registry:block",
+      "title": "Testimonial wall of real life changes",
+      "description": "A centered heading, one large featured quote, and a staggered wall of short quotes. Each quote names one concrete change in someone's life, with initials avatars and a role or city. No photos, star rows or rating totals.",
+      "categories": [
+        "reviews"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/reviews/testimonial-wall/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/testimonial-wall/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/reviews/testimonial-wall/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/testimonial-wall/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/reviews/testimonial-wall/examples/featured.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/testimonial-wall/examples/featured.tsx"
+        },
+        {
+          "path": "src/registry/blocks/reviews/testimonial-wall/testimonial-wall.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/testimonial-wall/testimonial-wall.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "workspace-sidebar",
+      "type": "registry:block",
+      "title": "Workspace sidebar",
+      "description": "Document-first app sidebar for a notes workspace: workspace switcher, search, favorites, a collapsible page tree and a user menu, with an icon-rail mode and a document header.",
+      "categories": [
+        "sidebars"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "breadcrumb",
+        "checkbox",
+        "collapsible",
+        "dropdown-menu",
+        "kbd",
+        "separator",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/sidebars/workspace-sidebar/examples/collapsed.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/workspace-sidebar/examples/collapsed.tsx"
+        },
+        {
+          "path": "src/registry/blocks/sidebars/workspace-sidebar/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/workspace-sidebar/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/sidebars/workspace-sidebar/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/workspace-sidebar/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/sidebars/workspace-sidebar/page-tree.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/workspace-sidebar/page-tree.tsx"
+        },
+        {
+          "path": "src/registry/blocks/sidebars/workspace-sidebar/types.ts",
+          "type": "registry:component",
+          "target": "components/blocks/workspace-sidebar/types.ts"
+        },
+        {
+          "path": "src/registry/blocks/sidebars/workspace-sidebar/user-menu.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/workspace-sidebar/user-menu.tsx"
+        },
+        {
+          "path": "src/registry/blocks/sidebars/workspace-sidebar/workspace-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/workspace-sidebar/workspace-sidebar.tsx"
+        },
+        {
+          "path": "src/registry/blocks/sidebars/workspace-sidebar/workspace-switcher.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/workspace-sidebar/workspace-switcher.tsx"
         }
       ]
     },

@@ -8,8 +8,9 @@ import {
   type SeoPageDescriptor
 } from "@/core/seo";
 import { compileStyleDesignMd } from "@/core/styles";
+import { buildAiMarkdownPath } from "../ai/shared";
 import { CATALOG_ITEMS, findCatalogBrandById } from "../catalog";
-import { COMPONENT_CATEGORIES } from "../components";
+import { listBlockCategoryGroups } from "../blocks";
 import { findUiStyleBySlug, STYLE_ITEMS } from "../styles";
 import { TEMPLATE_ITEMS } from "../templates";
 import { TOOL_STUDIOS } from "../tools";
@@ -58,19 +59,20 @@ function buildIndex(): SeoContentIndex {
     keywords: [style.name, "UI style", "DESIGN.md", ...style.tags]
   }));
 
-  const components: SeoComponentCategoryEntry[] = COMPONENT_CATEGORIES.map((category) => ({
+  const components: SeoComponentCategoryEntry[] = listBlockCategoryGroups().map(({ category, blocks }) => ({
     id: category.id,
-    nameZh: category.nameZh,
-    nameEn: category.name,
-    summaryZh: category.descZh,
-    summaryEn: category.descEn,
-    items: category.items.map((item) => ({
-      id: item.id,
-      nameZh: item.nameZh ?? item.name,
-      nameEn: item.name,
-      summaryZh: item.descZh,
-      summaryEn: item.descEn,
-      keywords: [category.name, "React", "Tailwind CSS", ...item.tags]
+    nameZh: category.title.zh,
+    nameEn: category.title.en,
+    summaryZh: category.description.zh,
+    summaryEn: category.description.en,
+    items: blocks.map((block) => ({
+      id: block.name,
+      nameZh: block.title.zh,
+      nameEn: block.title.en,
+      summaryZh: block.description.zh,
+      summaryEn: block.description.en,
+      markdownPath: buildAiMarkdownPath("components", block.name),
+      keywords: [category.title.en, "React", "Tailwind CSS", "shadcn", ...block.tags]
     }))
   }));
 
@@ -83,6 +85,7 @@ function buildIndex(): SeoContentIndex {
     ...optional("coverZh", tpl.covers?.dark),
     ...optional("coverEn", tpl.covers?.enDark ?? tpl.covers?.dark),
     ...optional("accent", hexOrUndefined(tpl.accent)),
+    markdownPath: buildAiMarkdownPath("templates", tpl.id),
     keywords: [tpl.stack, "website template", tpl.category]
   }));
 
@@ -92,6 +95,7 @@ function buildIndex(): SeoContentIndex {
     nameEn: video.title.en,
     summaryZh: video.summary.zh,
     summaryEn: video.summary.en,
+    markdownPath: buildAiMarkdownPath("videos", video.id),
     keywords: ["product video reference", "HyperFrames", video.layer, ...video.tags]
   }));
 

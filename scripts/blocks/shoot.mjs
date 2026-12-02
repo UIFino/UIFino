@@ -40,8 +40,8 @@ function viewUrl(base, name, params) {
   return `${base}/view/${name}?${q}`;
 }
 
-/** Fonts come from the user's project, not from the block, so font findings are not the block's fault. */
-const IGNORED_RULES = new Set(["overused-font"]);
+/** Fonts and palettes come from the skin or the user's project; a block can only use tokens (lint enforces it). */
+const IGNORED_RULES = new Set(["overused-font", "cream-palette", "ai-color-palette"]);
 const IMPECCABLE_DIR = process.env.IMPECCABLE_DIR ?? path.join(process.env.HOME ?? "", "remote-work/uifino-tools");
 
 /** impeccable's detector (59 anti-pattern rules) against a live URL; [] means clean. */
@@ -71,10 +71,14 @@ async function shootExample(browser, opts, block, example) {
         if (msg.type() === "error") problems.push(`console: ${msg.text().slice(0, 200)}`);
       });
       await page.setViewport({ width, height: width < 600 ? 844 : 900, deviceScaleFactor: 2 });
+      await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
       const url = viewUrl(opts.base, block.name, { example, mode, skin: opts.skin, lang: "en" });
       const response = await page.goto(url, { waitUntil: "networkidle0", timeout: 60_000 });
       if (!response || !response.ok()) problems.push(`http ${response?.status() ?? "no response"}`);
-      await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
+      await page.addStyleTag({
+        content:
+          "nextjs-portal{display:none!important}*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important}"
+      });
       await page.evaluate(() => document.fonts.ready);
       await new Promise((r) => setTimeout(r, 400));
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

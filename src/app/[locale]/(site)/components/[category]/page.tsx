@@ -4,14 +4,12 @@ import { notFound } from "next/navigation";
 import { PageBanner } from "@/components/patterns/page-banner";
 import { PageJsonLd } from "@/components/seo/json-ld";
 import { BlockGallery } from "@/features/blocks";
-import { LibraryCategoryView } from "@/features/library/category";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { blocksInCategory } from "@/registry/blocks";
-import { COMPONENT_CATEGORIES, findComponentCategoryById } from "@/registry/components";
+import { blocksInCategory, findBlockCategory, listBlockCategoryGroups } from "@/registry/blocks";
 import { getSeoPage } from "@/registry/seo";
 
 export function generateStaticParams() {
-  return COMPONENT_CATEGORIES.map((cat) => ({ category: cat.id }));
+  return listBlockCategoryGroups().map(({ category }) => ({ category: category.id }));
 }
 
 interface CategoryPageProps {
@@ -26,8 +24,9 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 export default async function ComponentsCategoryPage({ params }: CategoryPageProps) {
   const { locale, category: categoryId } = await params;
   setRequestLocale(locale);
-  const category = findComponentCategoryById(categoryId);
-  if (!category) {
+  const category = findBlockCategory(categoryId);
+  const blocks = blocksInCategory(categoryId).map((entry) => entry.meta);
+  if (!category || blocks.length === 0) {
     notFound();
   }
 
@@ -41,17 +40,16 @@ export default async function ComponentsCategoryPage({ params }: CategoryPagePro
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: tCommon("navComponents"), href: "/components" },
-          { label: isZh ? category.nameZh : category.name }
+          { label: isZh ? category.title.zh : category.title.en }
         ]}
-        title={isZh ? category.nameZh : category.name}
-        description={isZh ? category.descZh : category.descEn}
+        title={isZh ? category.title.zh : category.title.en}
+        description={isZh ? category.description.zh : category.description.en}
       />
       <div className="band-full">
-        <section className="shell-wrap py-6">
-          <BlockGallery blocks={blocksInCategory(category.id).map((entry) => entry.meta)} />
+        <section className="shell-wrap px-6 py-6">
+          <BlockGallery blocks={blocks} />
         </section>
       </div>
-      <LibraryCategoryView category={category} />
     </div>
   );
 }

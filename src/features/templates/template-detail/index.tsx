@@ -22,6 +22,7 @@ import { SearchInput } from "@/components/primitives/input";
 import { SegmentedControl } from "@/components/primitives/segmented";
 import { SITE_ORIGIN } from "@/core/site";
 import type { ThemeMode } from "@/core/tokens";
+import { AiActions } from "@/features/ai-actions";
 import { useClipboard } from "@/hooks/use-clipboard";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -423,6 +424,7 @@ export function TemplateDetailView({ templateId }: { readonly templateId: string
                   </Link>
                 </div>
               ) : null}
+              <AiActions kind="template" id={template.id} name={template.name} />
             </div>
           </div>
 

@@ -11,6 +11,7 @@ import {
   compileBrandTokensCss
 } from "@/core/design-md";
 import type { ThemeMode } from "@/core/tokens";
+import { AiActions } from "@/features/ai-actions";
 import { useClipboard } from "@/hooks/use-clipboard";
 import { useDownload } from "@/hooks/use-download";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -384,6 +385,7 @@ export function CatalogDetailView({ item }: { readonly item: CatalogBrandSpec })
                   <ChevronRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
+              <AiActions kind="brand" id={item.id} name={item.name} />
             </div>
           </div>
 

@@ -14,8 +14,8 @@ export const neonSpec: CatalogBrandSpec = {
   platformLabel: "Web · Serverless Postgres",
   category: "DevTools",
   tags: ["devtools", "dark", "postgres", "emerald", "minimal"],
-  shortTagsZh: ["桌面网站", "开发工具", "纯黑薄荷", "章节编号"],
-  shortTagsEn: ["Website", "DevTools", "Black & Mint", "Indexed Sections"],
+  shortTagsZh: ["纯黑薄荷", "章节编号", "架构反色", "无服务器"],
+  shortTagsEn: ["Black & Mint", "Indexed Sections", "Mint Paper", "Serverless DB"],
   goodForZh: ["云数据库", "后端平台", "代理架构", "用量定价"],
   goodForEn: ["Cloud Databases", "Backend Platforms", "Agent Infra", "Usage Pricing"],
   notForZh: ["暖色电商", "娱乐社交", "图文杂志"],
@@ -45,7 +45,7 @@ export const neonSpec: CatalogBrandSpec = {
     ink: "#000000",
     muted: "#494B50",
     accent: "#16A372",
-    accentFg: "#FFFFFF"
+    accentFg: "#000000"
   },
   dark: {
     canvas: "#000000",

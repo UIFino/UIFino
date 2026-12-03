@@ -96,10 +96,10 @@ export function getGlobalNavFlyouts(
         {
           heading: isZh ? "应用精选" : "Apps",
           links: [
-            { label: "Arc", href: "/catalog/arc-search" },
-            { label: "Flighty", href: "/catalog/flighty" },
-            { label: "Luma", href: "/catalog/luma-app" },
-            { label: "Mercury", href: "/catalog/mercury-app" }
+            { label: "Things 3", href: "/catalog/things-3-app" },
+            { label: "Oura", href: "/catalog/oura-app" },
+            { label: "Strava", href: "/catalog/strava-app" },
+            { label: "Luma", href: "/catalog/luma-app" }
           ]
         }
       ]

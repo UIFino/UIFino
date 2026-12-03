@@ -922,6 +922,470 @@
           "at": 13.5
         }
       ]
+    },
+    {
+      "layer": "motion",
+      "wave": 3,
+      "needsProductUI": false,
+      "id": "motion-text-prompt-then-conditions",
+      "category": "text",
+      "duration": 5.5,
+      "implements": [
+        {
+          "breakdown": "breakdown-kimi-code-3d-web-2026",
+          "at": 89.5
+        }
+      ],
+      "title": "一句需求再补条件",
+      "oneLiner": "一句需求整句落在画面上，停稳后三条条件逐条补在下面，整组每补一条都重新居中，最后像一张写好的任务单。来自 Kimi「大字展示一句输入，再补条件」。",
+      "learn": "先整句、后条件的层级：需求整句出现后停 1.0 秒；每补一条，已有内容一起上移让位，整组始终垂直居中（0.4 秒 power2.out）；新条件从左 24px 滑入，条件之间隔 0.5 秒；最后整组静止 1.5 秒以上。",
+      "catalog": [
+        "typed-prompt",
+        "line-by-line-slide",
+        "stagger-cascade"
+      ],
+      "copy": {
+        "zh": "给新品做一支 30 秒发布片 / 竖版 9:16 / 中英双字幕 / 结尾停在网址",
+        "en": "Make a 30-second launch film / Vertical 9:16 / Chinese and English captions / End on the URL"
+      },
+      "palette": "ink",
+      "font": "noto-sans-sc + ibm-plex-sans",
+      "must": [
+        "需求整句一次出现（遮罩上移或淡入，0.5 秒），停 1.0 秒后才补第一条",
+        "每补一条，已有内容和新行同时开始移动，整组始终在画面垂直居中，0.4 秒 power2.out",
+        "条件行比需求小两档、用次要字色，行首一根 2px 短竖线；最后整组静止至少 1.5 秒"
+      ],
+      "mustNot": [
+        "逐字打字（这一条学的是整句和补充之间的层级）",
+        "条件行前加勾选框、表情或编号",
+        "补行时已有内容瞬间跳位"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 3,
+      "needsProductUI": false,
+      "id": "motion-text-responsive-reflow",
+      "category": "text",
+      "duration": 6,
+      "implements": [
+        {
+          "breakdown": "breakdown-figma-sites-2025",
+          "at": 10.64
+        }
+      ],
+      "title": "同一标题在不同宽度换行",
+      "oneLiner": "一个只有细线框的版面从桌面宽度连续收窄到手机宽度，标题跟着真实重新换行、字号在断点处降一档，最后两种宽度并排对照。来自 Figma Sites「同题并排，用换行说明响应式」。",
+      "learn": "用真实换行讲响应式：框宽 1440→390（画布 1:1 显示）用 1.6 秒 power2.inOut 连续收窄，文字由浏览器按当前宽度真实换行；跨过 768 时字号从 72px 降到 48px（0.2 秒过渡）；最后桌面版和手机版并排，各自标注宽度。",
+      "catalog": [
+        "card-resize",
+        "comparison-split",
+        "kinetic-center-build"
+      ],
+      "copy": {
+        "zh": "把设计参考交给 AI，它就能照着做出来",
+        "en": "Give your AI the design reference and it builds the same thing"
+      },
+      "palette": "stone",
+      "font": "noto-sans-sc + schibsted-grotesk",
+      "must": [
+        "框只用 1px 线色细线，没有浏览器顶栏、圆点或地址栏；框下方用小号等宽数字标宽度，在 1440、768、390 三处切换",
+        "换行必须是浏览器真实排版的结果，任何一帧都不能有一行只剩一个字或一个标点",
+        "最后并排对照至少停 2 秒，两边标题完整可读"
+      ],
+      "mustNot": [
+        "两张预先排好的图交叉淡化，假装在换行",
+        "手机外形的机身、刘海或圆角边框",
+        "收窄过程中文字被裁切或溢出框外"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 3,
+      "needsProductUI": false,
+      "id": "motion-text-multiplayer-edit",
+      "category": "text",
+      "duration": 6,
+      "implements": [
+        {
+          "breakdown": "breakdown-figma-sites-2025",
+          "at": 54.64
+        }
+      ],
+      "title": "两个光标一起改一句话",
+      "oneLiner": "两个带名字的光标从不同方向进场，一个选中标题里的一个词，另一个在旁边留一句短评，第一个光标把词改掉，两人离场。来自 Figma Sites「用具名光标和短反馈说明协作」。",
+      "learn": "光标要像人手：走弧线、到点前减速、停 0.2 秒再点；名字标签挂在光标右下、比光标晚 2 帧到；选区用该光标的颜色、30% 透明度；改词是整词替换，不逐字。",
+      "catalog": [
+        "multiplayer-cursors",
+        "cursor-text-select",
+        "strikethrough-replace"
+      ],
+      "copy": {
+        "zh": "开场三秒内讲清楚卖点（Lin 选中「三秒」，Mo 留言「改成两秒」，改完是「两秒」）",
+        "en": "Make the point in the first three seconds (Lin selects \"three\", Mo comments \"make it two\", it becomes \"two\")"
+      },
+      "palette": "paper",
+      "font": "noto-sans-sc + instrument-sans",
+      "must": [
+        "两个光标各有颜色和名字标签（Lin 用强调色，Mo 用字色），移动走弧线，到点前 0.3 秒减速，停 0.2 秒再动作",
+        "拖选从词头到词尾 0.35 秒；留言气泡停留至少 1.2 秒；改词后新词保持选中 0.4 秒再取消",
+        "两个光标离场后，改好的整句静止至少 1 秒"
+      ],
+      "mustNot": [
+        "产品界面外框、工具栏或头像列表",
+        "光标直线匀速移动或瞬移",
+        "留言气泡带表情、点赞或回复按钮"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 3,
+      "needsProductUI": false,
+      "id": "motion-list-activity-feed",
+      "category": "list",
+      "duration": 5,
+      "implements": [
+        {
+          "breakdown": "breakdown-linear-for-agents-2025",
+          "at": 8.5
+        }
+      ],
+      "title": "活动记录逐条出现",
+      "oneLiner": "一列带时间的活动记录从上往下逐条出现，最新一条最亮、旧的逐级变暗，左侧细线跟着往下长，最后一条停在等你确认。来自 Linear「活动记录逐条出现」。",
+      "learn": "节奏要像真事件：五条记录的间隔不等（0.45、0.7、0.4、0.9 秒），每条 0.3 秒上移 12px 淡入；新一条出现时旧条目各降一级亮度；左侧 2px 时间线和圆点与条目同步生长。",
+      "catalog": [
+        "notification-stack",
+        "stagger-cascade",
+        "tracing-beam"
+      ],
+      "copy": {
+        "zh": "09:12 收到需求 / 09:13 拆成三个分镜 / 09:15 渲染出第一版 / 09:16 自检通过 / 09:16 等你确认",
+        "en": "09:12 Brief received / 09:13 Split into three shots / 09:15 First render done / 09:16 Self-check passed / 09:16 Waiting for you"
+      },
+      "palette": "forest",
+      "font": "noto-sans-sc + ibm-plex-sans",
+      "must": [
+        "时间用等宽数字、次要字色；最新一条为字色，往前每条降一级，最旧的一条和底色对比度仍不低于 4.5:1",
+        "时间线圆点与条目同时出现，竖线 0.3 秒 power2.out 长到当前条目，不超出最后一条",
+        "最后一条「等你确认」用强调色，出现后整列静止至少 1.5 秒"
+      ],
+      "mustNot": [
+        "头像、图标或卡片底色",
+        "所有条目等间隔出现",
+        "整列滚动或新条目把旧条目挤出画面"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 3,
+      "needsProductUI": false,
+      "id": "motion-list-status-cascade",
+      "category": "list",
+      "duration": 5.5,
+      "implements": [
+        {
+          "breakdown": "breakdown-notion-3-agents-2025",
+          "at": 70.75
+        }
+      ],
+      "title": "状态列逐行翻成完成",
+      "oneLiner": "一张六行的任务表，镜头推近到状态那一列，六个状态词从上到下依次由「排队中」翻成「完成」，像一行行盖章作证。来自 Notion「切近状态列，用逐行变化作证」。",
+      "learn": "先给全貌再推近：整表停 1.0 秒，推近 0.8 秒（power2.inOut）到状态列占画面右半；状态翻转用上下滚动的遮罩，每行 0.3 秒、行间错开 0.18 秒；全部翻完后停 1.5 秒。",
+      "catalog": [
+        "state-chip-rail",
+        "text-state-swap",
+        "push-in"
+      ],
+      "copy": {
+        "zh": "开场字幕 / 产品镜头 / 数据动画 / 转场 / 结尾字标 / 配乐对齐；状态：排队中 → 完成",
+        "en": "Opening titles / Product shots / Data animation / Transitions / End wordmark / Music sync; status: Queued → Done"
+      },
+      "palette": "stone",
+      "font": "noto-sans-sc + ibm-plex-sans",
+      "must": [
+        "表格只用 1px 行线和文字；状态词前一个 8px 圆点，排队中为次要字色，完成为强调色",
+        "推近后文字清晰不糊，最终状态词等效字号不低于 40px",
+        "翻转严格从上到下，最后一行翻完后整表静止至少 1.5 秒"
+      ],
+      "mustNot": [
+        "勾选框、进度条或头像",
+        "六行同时翻转",
+        "推近时画面晃动或回弹"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 3,
+      "needsProductUI": false,
+      "id": "motion-list-tags-then-focus",
+      "category": "list",
+      "duration": 5,
+      "implements": [
+        {
+          "breakdown": "breakdown-tongyi-lingma-ide-2025",
+          "at": 7
+        }
+      ],
+      "title": "能力标签展开成卡片",
+      "oneLiner": "一排能力标签依次弹出，停稳后其中一个标签自己长成一整张卡片，其余标签退开，卡片里写出这项能力的一句说明。来自通义灵码「先列能力标签，再进入具体 IDE 任务」。",
+      "learn": "共享元素展开：被选中的标签本身的底色和圆角直接长成卡片（0.7 秒 power3.inOut，圆角 999px→24px），不另起一张卡；其他标签同时淡出并外移 40px；卡片文字在展开结束前 0.1 秒开始出现。",
+      "catalog": [
+        "modal-morph",
+        "badge-pop",
+        "grid-card-assemble"
+      ],
+      "copy": {
+        "zh": "对话 / 补全 / 预测 / 记忆 / 工具调用（展开「预测」：你还没写完，它已经猜到下一行）",
+        "en": "Chat / Completion / Prediction / Memory / Tool use (opens \"Prediction\": It guesses the next line before you finish)"
+      },
+      "palette": "paper",
+      "font": "noto-sans-sc + hanken-grotesk",
+      "must": [
+        "五个标签 0.12 秒错开出现（缩放 0.9→1 加淡入，不过冲），全部停稳 0.8 秒后才展开",
+        "展开的卡片就是那个标签本身，位置和尺寸连续变化，圆角从全圆角过渡到 24px",
+        "卡片说明完整显示后静止至少 1.8 秒"
+      ],
+      "mustNot": [
+        "标签带图标或表情",
+        "展开时闪白、换色，或另起一张卡淡入",
+        "弹簧过冲或抖动"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 3,
+      "needsProductUI": false,
+      "id": "motion-transition-rapid-montage",
+      "category": "transition",
+      "duration": 4,
+      "implements": [
+        {
+          "breakdown": "breakdown-arc-call-arc-2024",
+          "at": 0
+        },
+        {
+          "breakdown": "breakdown-kimi-code-3d-web-2026",
+          "at": 31.73
+        }
+      ],
+      "title": "一秒多的快切开场",
+      "oneLiner": "开场 1.3 秒内硬切过八个词，每个词换位置、字号和字重，切点卡在固定帧上，最后停在片名上。来自 Arc「一秒多的快切开场」。",
+      "learn": "快切靠节拍和变化，不靠特效：每镜正好 5 帧（30 fps），全部硬切；相邻两镜的位置、字号、字重至少变两样；底色全程不变，避免闪烁；片名出现后停 2 秒以上。",
+      "catalog": [
+        "beat-freeze-cut",
+        "kinetic-type-swap",
+        "stop-motion-cadence"
+      ],
+      "copy": {
+        "zh": "剧本 / 分镜 / 动效 / 字幕 / 转场 / 数据 / 收尾 / 拆解 → UIFino 视频参考库",
+        "en": "Scripts / Shots / Motion / Captions / Transitions / Data / Endings / Breakdowns → UIFino Video Library"
+      },
+      "palette": "ink",
+      "font": "noto-sans-sc + schibsted-grotesk",
+      "must": [
+        "八个词每个正好 5 帧、硬切、镜内静止；切点写成帧号表放进 SPEC",
+        "底色全程不变，大面积亮度不许交替闪动（每秒最多 3 次明显明暗变化）",
+        "片名直接切入或 0.3 秒淡入，之后静止至少 2 秒"
+      ],
+      "mustNot": [
+        "故障、RGB 分离或抖动效果",
+        "词在镜内有任何动画",
+        "黑白反色交替"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 3,
+      "needsProductUI": false,
+      "id": "motion-transition-detail-to-whole",
+      "category": "transition",
+      "duration": 4.5,
+      "implements": [
+        {
+          "breakdown": "breakdown-xiaomi-su7-ultra-prototype-2024",
+          "at": 20.563
+        }
+      ],
+      "title": "局部特写硬切全貌",
+      "oneLiner": "先给一个汉字笔画的大特写并缓慢推近，硬切到完整的一句话，再用细线框指出刚才那一角在句子里的位置。来自小米「部件近景硬切整车，补足局部与整体关系」。",
+      "learn": "特写要停够才有悬念：特写 1.6 秒、缓推 1.00→1.04，切点放在推进途中；切后全貌静止；全貌出现后用细线框在对应的字上停 0.6 秒再淡出，帮观众对上位置。",
+      "catalog": [
+        "match-cut",
+        "cinematic-zoom",
+        "focus-swap"
+      ],
+      "copy": {
+        "zh": "每一支片子，都从一个细节开始（特写的是「片」字的笔画）",
+        "en": "Every film starts with one detail (the close-up shows strokes of the character 片)"
+      },
+      "palette": "forest",
+      "font": "noto-serif-sc + instrument-sans",
+      "must": [
+        "特写只露出「片」字的一两笔，认不出是哪个字，铺满画面四边",
+        "硬切，不许叠化或缩放过渡；切后全貌静止至少 2 秒",
+        "1px 强调色细线框框住句中的「片」字，出现 0.6 秒后 0.3 秒淡出"
+      ],
+      "mustNot": [
+        "特写阶段加模糊或假景深",
+        "全貌用缩放动画从特写拉出来（这一条学的是硬切）",
+        "文字带渐变、描边或发光"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 3,
+      "needsProductUI": false,
+      "id": "motion-camera-shrink-to-window",
+      "category": "camera",
+      "duration": 5,
+      "implements": [
+        {
+          "breakdown": "breakdown-kimi-code-3d-web-2026",
+          "at": 48
+        }
+      ],
+      "title": "全屏画面缩成小窗让位",
+      "oneLiner": "占满全屏的主画面缩成右下角的小窗，空出来的左侧随即进来两行说明，小窗保持比例和圆角停在角落。来自 Kimi「讲解缩成一窗，给文字让位」。",
+      "learn": "让位的时序：主画面先停 1.2 秒；缩小 0.8 秒 power3.inOut，全程 16:9，圆角从 0 长到 20px；文字在缩小进行到 40% 时从左进入，两行间隔 0.15 秒；最后小窗和文字一起静止。",
+      "catalog": [
+        "card-resize",
+        "panel-reveal",
+        "sticky-mock-swap"
+      ],
+      "copy": {
+        "zh": "接下来拆开讲 / 剧本、分镜、渲染，一步一步来（主画面不放字）",
+        "en": "Now let's take it apart / Script, shots, render, one step at a time (no text on the main picture)"
+      },
+      "palette": "forest",
+      "font": "noto-sans-sc + hanken-grotesk",
+      "must": [
+        "主画面用本库已发布条目 motion-data-chart-story 的封面 public/videos/motion-data-chart-story/poster.jpg（复制进 project/assets，NOTICE 写明来源），全屏阶段铺满四边并 1.00→1.02 缓推",
+        "缩小全程 16:9 不拉伸；小窗最终宽 640px，距右边和下边各 64px，圆角 20px",
+        "文字左对齐在左侧 120px 处，缩小进行到 40% 时开始进入；最后静止至少 1.8 秒"
+      ],
+      "mustNot": [
+        "小窗加阴影、发光描边或玻璃效果",
+        "缩小过程中换成另一张画面",
+        "小窗缩到画面正中或左侧"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 3,
+      "needsProductUI": false,
+      "id": "motion-camera-follow-caret",
+      "category": "camera",
+      "duration": 6,
+      "implements": [
+        {
+          "breakdown": "breakdown-notion-3-agents-2025",
+          "at": 22.96
+        }
+      ],
+      "title": "镜头跟着光标打字",
+      "oneLiner": "一句话用超大字号逐字打出，镜头只框住光标附近几个字并跟着往右走，打完后镜头拉远，露出整句。来自 Notion「把正在输入的字和光标放大」。",
+      "learn": "跟拍要稳：镜头位置写成时间线上的补间（每个字一段 0.2 秒 power2.out），让光标始终停在画面右三分之一线附近；打完停 0.4 秒，拉远 1.0 秒（power3.inOut）把整句收进画面；拉远后光标闪两下再收起。",
+      "catalog": [
+        "cursor-zoom-follow",
+        "caption-camera-follow",
+        "typewriter"
+      ],
+      "copy": {
+        "zh": "今天把开场改短一点",
+        "en": "Make the opening shorter today"
+      },
+      "palette": "paper",
+      "font": "noto-serif-sc + instrument-sans",
+      "must": [
+        "打字时字号约 360px，画面里同时只看得到 4～5 个字；每字间隔 0.2 秒 ±0.05（固定种子）",
+        "镜头位置必须是时间线上的补间，不能在 onUpdate 或回调里跟随计算（渲染跳帧时回调不执行）",
+        "拉远后整句完整居中，等效字号约 96px，静止至少 1.5 秒"
+      ],
+      "mustNot": [
+        "镜头晃动或模拟手持",
+        "拉远时文字重新排版或换行跳动",
+        "彩色或发光的光标"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 3,
+      "needsProductUI": false,
+      "id": "motion-caption-spec-overlay",
+      "category": "caption",
+      "duration": 5,
+      "implements": [
+        {
+          "breakdown": "breakdown-dji-neo-2024",
+          "at": 26.927
+        },
+        {
+          "breakdown": "breakdown-dji-neo-2024",
+          "at": 53.5
+        }
+      ],
+      "title": "样片角落的制作说明",
+      "oneLiner": "一段样片缓慢推进，左下角先长出一根细线，再用遮罩依次显出两行说明：用什么做的、什么规格，停够后原路收回。来自大疆「在样片角落标明拍摄设备」。",
+      "learn": "角标说明要轻：细线 0.3 秒从 0 长到 96px，两行字从左遮罩显出、间隔 0.12 秒；停留 2.4 秒，收回 0.4 秒、顺序相反；样片全程 1.00→1.03 缓推，让静帧像在动。",
+      "catalog": [
+        "lt-side-rule",
+        "lt-mask-reveal",
+        "lower-third-bild"
+      ],
+      "copy": {
+        "zh": "用 UIFino 参考库渲染 / 1920×1080 · 30 fps",
+        "en": "Rendered with the UIFino library / 1920×1080 · 30 fps"
+      },
+      "palette": "ink",
+      "font": "noto-sans-sc + ibm-plex-sans",
+      "must": [
+        "样片用本库另一条已发布动效成片里构图完整、文字没被裁断的一帧（ffmpeg 从 public/videos/<条目>/preview.mp4 取，放进 project/assets），不要用 motion-data-chart-story；SPEC 和 NOTICE 写明来自哪一条哪一秒",
+        "说明在左下，距左边 96px、下边 88px；第一行 28px 字色，第二行 22px 等宽、次要字色",
+        "文字下面如需压暗，只许很淡、成片里看不出色带，说明文字和背景对比度不低于 4.5:1"
+      ],
+      "mustNot": [
+        "实色底框、圆角标签或毛玻璃",
+        "说明文字逐字打出",
+        "取景框、REC 红点这类假录像界面"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 3,
+      "needsProductUI": false,
+      "id": "motion-data-ease-compare",
+      "category": "data",
+      "duration": 6,
+      "implements": [
+        {
+          "breakdown": "breakdown-figma-sites-2025",
+          "at": 25
+        }
+      ],
+      "title": "三种减速并排对照",
+      "oneLiner": "三条一样长的轨道并排，三个点同时出发、用同样的 1.2 秒到终点，只是减速曲线不同；每条下面配参数卡和曲线图，曲线上的点跟着时间走。来自 Figma Sites「把效果样片和参数卡配对横排」。",
+      "learn": "把效果和参数配成对：效果在上、参数在下，同一列对齐；曲线图用真实缓动函数采样画出，曲线上的进度点和轨道上的点每帧对应；跑两遍，中间停 0.6 秒。",
+      "catalog": [
+        "cut-the-curve",
+        "keyframe-scrub-stack",
+        "mk-specs-list"
+      ],
+      "copy": {
+        "zh": "同样 1.2 秒，三种减速 / power1.out / power3.out / expo.out",
+        "en": "Same 1.2 s, three ways to slow down / power1.out / power3.out / expo.out"
+      },
+      "palette": "stone",
+      "font": "noto-sans-sc + ibm-plex-sans",
+      "must": [
+        "三条轨道都是 480px，三点同一帧出发、同一帧到达；跑两遍、中间停 0.6 秒，最后停在终点至少 1.2 秒",
+        "每张参数卡写缓动名和时长两项，下面是 160×100 的曲线图，用对应缓动函数至少采样 60 点画成",
+        "曲线上的进度点和轨道上的点由同一条时间线驱动，不许用回调同步"
+      ],
+      "mustNot": [
+        "弹簧或回弹类曲线",
+        "每条轨道用不同颜色的渐变",
+        "卡片阴影或玻璃效果"
+      ]
     }
   ]
 }

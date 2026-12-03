@@ -121,7 +121,7 @@ description: >-
 - 整台机器同一时间只跑一个重活（浏览器检查或渲染）。多路写手撞上时，后来的会打印「waiting for …」排队等，不用重试；等待时间不算门禁超时。
 - 门禁一次大约 30–90 秒（看片长），排队时更久。
 - `.gate/` 里有 `report.md`、`report.json`、联系表（`review-beats.jpg`、`review-phone.jpg`、每拍一张 png）、`draft.mp4` 和原始输出 `raw/`。
-- 设 `UIFINO_VIDEO_RUNNER=mac` 可以改回在 cicd mac 上跑（工具目录 `~/remote-work/UIFino-video/toolchain`），只在用户同意时用。
+- 不在 cicd mac 上跑任何东西（2026-12-02 用户叫停，mac 上的旧副本已清空）。
 
 ## 10. 试产里反复出现的问题（写之前看一遍）
 

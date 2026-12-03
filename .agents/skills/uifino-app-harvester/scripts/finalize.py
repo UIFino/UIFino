@@ -30,6 +30,8 @@ SNAP_WINDOW = 0.025
 EDGE_STRENGTH = 14.0
 EDGE_CONTINUITY = 0.55
 DEFAULT_CORNER_PCT = 15.0
+VIDEO_PT_WIDTH = 430
+MOCKUP_PT_WIDTH = 393
 
 U8 = NDArray[np.uint8]
 
@@ -44,6 +46,7 @@ class Pick(TypedDict, total=False):
     cornerPct: float
     cutBottomPct: float
     cutTopPct: float
+    theme: str
 
 
 def load_rgb(path: Path) -> U8:
@@ -112,6 +115,14 @@ def apply_cuts(img: U8, pick: Pick) -> tuple[U8, bool]:
         img = img[top:bottom]
         truncated = True
     return img, truncated
+
+
+def pt_width(cand: dict[str, object], pick: Pick, width: int) -> int:
+    if cand["source"] == "video":
+        return VIDEO_PT_WIDTH
+    if cand["kind"] == "crop" or "cropPct" in pick:
+        return MOCKUP_PT_WIDTH
+    return round(width / 3)
 
 
 def luma(img: U8) -> float:
@@ -216,14 +227,13 @@ def finalize(app_id: str) -> list[str]:
                 "type": stype,
                 "titleZh": title_zh,
                 "titleEn": title_en,
-                "theme": "dark" if luma(img) < DARK_LUMA else "light",
+                "theme": pick.get("theme") or ("dark" if luma(img) < DARK_LUMA else "light"),
                 "source": cand["source"],
                 "origin": cand["origin"],
                 "partial": inherited or truncated,
                 "width": w,
                 "height": h,
-                "pxPerPt": cand["px_per_pt"],
-                "pxPerPtAssumed": cand["px_per_pt_assumed"],
+                "ptWidth": pt_width(cand, pick, w),
             }
         )
 

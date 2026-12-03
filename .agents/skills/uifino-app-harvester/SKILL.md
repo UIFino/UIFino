@@ -19,7 +19,12 @@ description: >-
 | 4 定稿 | `python scripts/finalize.py <id>` | `final/*.jpg`、`final/manifest.json`、`sheet-final.jpg`；检查不过时退出码为 1 |
 | 5 验收页 | `node scripts/build-review.mjs` | `.local/app-catalog/review/index.html` |
 
-脚本路径都相对 `.agents/skills/uifino-app-harvester/`。批量名单在 `targets.json`。
+| 6 测量 | `python scripts/measure.py <id>` | `measure.json`（按主题分的实测颜色簇和自动分好的角色）、`measure/*-grid.jpg`（叠了 8pt 网格的截图） |
+| 7 发布 | `python scripts/publish.py <id>` | `public/catalog/apps/<id>-app/`（750 宽截图、图标）、`src/registry/catalog/apps/<id>-app/screens.ts`（生成的，不要手改） |
+| 8 写条目 | 照下面「写条目规则」写 `src/registry/catalog/apps/<id>-app/index.ts` | 条目 |
+| 9 校验 | `node scripts/validate-app.mjs <id>-app`，再跑 `node .agents/skills/uifino-catalog-harvester/scripts/sync-catalog-index.mjs` 挂进注册表 | |
+
+脚本路径都相对 `.agents/skills/uifino-app-harvester/`。批量名单在 `targets.json`。改脚本只用编辑工具，不要用 Python 或 `sed -i` 改写 `.py` 文件（会被磁盘加密写坏）。
 
 第 2 步会自动做两件事：
 - 商店图里如果是正放、深色边框的手机，自动裁出屏幕。在 `sheet-store.jpg` 上，绿框就是认出来的屏幕。
@@ -63,6 +68,8 @@ description: >-
 
 **封面：** `cover` 填最能代表这个 app 的一张，尽量选整屏。
 
+**主题：** 脚本按整张图的平均亮度判断深浅色。大面积彩色渐变、照片会让它判错，看着不对就在那一项写 `"theme": "dark"` 或 `"light"` 纠正。
+
 ### picks.json 格式
 
 ```json
@@ -91,3 +98,33 @@ description: >-
 - 屏幕里没有营销文字。
 
 `cropPct` 吸附错了的，把框往屏幕内收 1～2 个百分点再试。实在裁不干净的，那张就不要了。
+
+## 写条目规则（第 8 步）
+
+样板：`src/registry/catalog/apps/things-3-app/index.ts`。字段含义和网站条目一样，类型见 `src/core/design-md/types.ts` 的 `CatalogBrandSpec`、`CatalogAppCapture`。
+
+先看 `sheet-final.jpg` 认识这个 app，再看 `measure.json`，挑 2～3 张 `measure/*-grid.jpg` 量尺寸。
+
+**固定写法**
+- 导出名 `<驼峰>AppSpec`；`id` 是 `<id>-app`；`kind: "app"`；`slug` 写 `<名字>.ios`；`logoUrl: "/catalog/apps/<id>-app/icon.png"`；`defaultTheme` 用 `measure.json` 里的值。
+- `appCapture` 写成 `{ ...<驼峰>AppScreens, ptWidth, measuredThemes, measuredColors, measuredTypography, measuredGeometry }`，`ptWidth` 用 `measure.json` 里的值。`screens.ts` 是生成的，不要改。
+- `measuredThemes` 只写截图里真出现过的主题。
+
+**颜色不准编**
+- 实拍到的主题，8 个色值都从 `measure.json` 这个主题的 `roles` 和 `top` 里挑，挑哪个按截图判断。自动分角色常出错，比如把地图浅绿当成强调色，要对着截图改。
+- `accentFg` 只能是 `#FFFFFF` 或接近黑的颜色，选截图里按钮字实际用的那个，对比度要够 3:1。
+- 没拍到的那个主题按规则推：强调色沿用；深色画布取和亮色画布同色调、亮度约 8% 的颜色；字色反过来；保证对比度过校验。DESIGN.md 会自动标注「推导，非实拍」。
+- `measuredColors` 至少 5 行，只写实拍主题里的颜色，`share` 用 `measure.json` 的百分比。
+
+**尺寸按网格量**
+- 网格每格 8pt，粗线每 40pt。`measuredTypography` 至少 3 级，`size` 写 pt（如 `"17pt"`），`freeAlternative` 写一个字体（白名单见 `.agents/skills/uifino-catalog-harvester/references/font-alternatives.md`；磁盘上是加密的，用 `git show HEAD:<路径>` 读）。
+- 认不出专有字体时写 SF Pro Text / SF Pro Display。认得出才写品牌字体，比如 Airbnb Cereal。
+- `measuredGeometry` 至少 2 条，写最有辨识度的部件：卡片、按钮、底栏、复选框之类，圆角、描边、阴影都写 pt。
+- `radiusScale`、`defaultRadius` 用 px（iOS 的 1pt 等于 CSS 的 1px）。
+
+**文字**
+- `summaryZh/En` 一句话，带关键色值和最有辨识度的版式特征。
+- `rules` / `rulesZh` / `antiAiRulesEn` / `antiAiRulesZh` 各至少 4 条，每条都要能在截图里找到依据，带数字。
+- `shortTagsZh`、`goodForZh`、`notForZh` 各至少 3 项，每项 2～6 个字。
+
+写完跑 `validate-app.mjs`，不过就改，直到 ok。

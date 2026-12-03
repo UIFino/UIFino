@@ -27,7 +27,7 @@ const PINNED_WEBSITE_ORDER = [
   "resend"
 ];
 
-const PINNED_APP_ORDER = ["arc-search", "flighty", "luma-app", "mercury-app"];
+const PINNED_APP_ORDER = ["things-3-app", "oura-app", "strava-app", "luma-app"];
 
 function discoverSpecs(subDir, pinnedOrder) {
   const fullDir = path.join(catalogDir, subDir);

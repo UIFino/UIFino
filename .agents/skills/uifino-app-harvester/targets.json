@@ -1,0 +1,22 @@
+[
+  { "id": "things-3", "name": "Things 3", "term": "Things 3", "category": "Productivity" },
+  { "id": "flighty", "name": "Flighty", "term": "Flighty Live Flight Tracker", "category": "Consumer & Travel" },
+  { "id": "arc-search", "name": "Arc Search", "term": "Arc Search Find it Faster", "category": "AI & LLM" },
+  { "id": "luma", "name": "Luma", "term": "Luma Events Invites", "category": "Consumer & Travel" },
+  { "id": "mercury", "name": "Mercury", "term": "Mercury Bank Differently", "category": "Fintech" },
+  { "id": "duolingo", "name": "Duolingo", "term": "Duolingo", "category": "Education" },
+  { "id": "structured", "name": "Structured", "term": "Structured Daily Planner", "category": "Productivity" },
+  { "id": "revolut", "name": "Revolut", "term": "Revolut", "category": "Fintech" },
+  { "id": "copilot-money", "name": "Copilot Money", "term": "Copilot Track Budget Money", "category": "Fintech" },
+  { "id": "oura", "name": "Oura", "term": "Oura", "category": "Health" },
+  { "id": "strava", "name": "Strava", "term": "Strava Run Bike Hike", "category": "Health" },
+  { "id": "headspace", "name": "Headspace", "term": "Headspace Meditation Sleep", "category": "Health" },
+  { "id": "airbnb", "name": "Airbnb", "term": "Airbnb", "category": "Consumer & Travel" },
+  { "id": "threads", "name": "Threads", "term": "Threads", "category": "Content & Community" },
+  { "id": "chatgpt", "name": "ChatGPT", "term": "ChatGPT", "category": "AI & LLM" },
+  { "id": "perplexity", "name": "Perplexity", "term": "Perplexity Ask Anything", "category": "AI & LLM" },
+  { "id": "halide", "name": "Halide", "term": "Halide Mark II Pro Camera", "category": "Design" },
+  { "id": "partiful", "name": "Partiful", "term": "Partiful", "category": "Content & Community" },
+  { "id": "bear", "name": "Bear", "term": "Bear Markdown Notes", "category": "Productivity" },
+  { "id": "gentler-streak", "name": "Gentler Streak", "term": "Gentler Streak Fitness Tracker", "category": "Health" }
+]

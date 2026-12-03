@@ -1,8 +1,34 @@
 import {
   CATALOG_DOMAIN_CATEGORIES,
+  type CatalogAppScreenType,
   type CatalogDomainCategory,
   filterActiveCatalogDomains
 } from "@/core/design-md";
+
+export const APP_SCREEN_TYPE_LABELS: Record<
+  CatalogAppScreenType,
+  { readonly zh: string; readonly en: string }
+> = {
+  onboarding: { zh: "引导", en: "Onboarding" },
+  auth: { zh: "登录", en: "Sign in" },
+  home: { zh: "首页", en: "Home" },
+  dashboard: { zh: "数据", en: "Dashboard" },
+  list: { zh: "列表", en: "List" },
+  calendar: { zh: "日程", en: "Calendar" },
+  detail: { zh: "详情", en: "Detail" },
+  map: { zh: "地图", en: "Map" },
+  chat: { zh: "对话", en: "Chat" },
+  activity: { zh: "进行中", en: "In progress" },
+  media: { zh: "媒体", en: "Media" },
+  compose: { zh: "新建编辑", en: "Compose" },
+  sheet: { zh: "弹层", en: "Sheet" },
+  search: { zh: "搜索", en: "Search" },
+  profile: { zh: "个人页", en: "Profile" },
+  settings: { zh: "设置", en: "Settings" },
+  paywall: { zh: "付费", en: "Paywall" },
+  empty: { zh: "空状态", en: "Empty" },
+  widget: { zh: "小组件", en: "Widget" }
+};
 
 export type CatalogCategoryFilter = "All" | CatalogDomainCategory;
 

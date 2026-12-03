@@ -61,7 +61,8 @@ export function CatalogTokensCssTab({
   const { copy } = useClipboard();
 
   const pal = (item.defaultTheme ?? "dark") === "light" ? item.light : item.dark;
-  const colors: readonly CatalogMeasuredColor[] = item.scraped?.measuredColors ?? [
+  const measured = item.scraped ?? item.appCapture;
+  const colors: readonly CatalogMeasuredColor[] = measured?.measuredColors ?? [
     { roleZh: "主画布底色", roleEn: "Primary Canvas", cssVar: "--brand-canvas", hex: pal.canvas, share: "66%" },
     { roleZh: "卡片表面色", roleEn: "Card Surface", cssVar: "--brand-surface", hex: pal.surface, share: "18%" },
     { roleZh: "悬浮层底色", roleEn: "Elevated Layer", cssVar: "--brand-elevated", hex: pal.elevated, share: "6%" },
@@ -72,7 +73,7 @@ export function CatalogTokensCssTab({
   ];
 
   const openAlt = item.openFontAlt ?? "Inter + JetBrains Mono";
-  const typeRows: readonly CatalogMeasuredType[] = item.scraped?.measuredTypography ?? [
+  const typeRows: readonly CatalogMeasuredType[] = measured?.measuredTypography ?? [
     {
       level: "H1 Display",
       detectedFamily: item.fonts.display,
@@ -115,7 +116,7 @@ export function CatalogTokensCssTab({
     }
   ];
 
-  const geometries: readonly CatalogMeasuredGeometry[] = item.scraped?.measuredGeometry ?? [
+  const geometries: readonly CatalogMeasuredGeometry[] = measured?.measuredGeometry ?? [
     {
       targetZh: "主操作按钮",
       targetEn: "Primary Button",
@@ -290,6 +291,7 @@ export function CatalogTokensCssTab({
           </div>
         </div>
 
+        {item.kind === "app" ? null : (
         <div className="border border-hairline bg-surface p-5">
           <div className="eyebrow-mono mb-3.5">{t("hoverDiffTitle")}</div>
           <div className="grid gap-2.5">
@@ -319,6 +321,7 @@ export function CatalogTokensCssTab({
             ))}
           </div>
         </div>
+        )}
       </div>
 
       {/* 05 Full Copy-Paste CSS Variables */}

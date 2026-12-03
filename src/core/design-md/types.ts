@@ -145,6 +145,82 @@ export interface CatalogScrapedData {
   readonly hoverDiffs: readonly CatalogHoverDiff[];
 }
 
+export type CatalogAppScreenType =
+  | "home"
+  | "list"
+  | "detail"
+  | "search"
+  | "compose"
+  | "sheet"
+  | "dashboard"
+  | "calendar"
+  | "map"
+  | "chat"
+  | "activity"
+  | "media"
+  | "profile"
+  | "settings"
+  | "onboarding"
+  | "auth"
+  | "paywall"
+  | "empty"
+  | "widget";
+
+/** Ordered the way a person moves through an app, so grouped screens read as a journey. */
+export const CATALOG_APP_SCREEN_TYPES: readonly CatalogAppScreenType[] = [
+  "onboarding",
+  "auth",
+  "home",
+  "dashboard",
+  "list",
+  "calendar",
+  "detail",
+  "map",
+  "chat",
+  "activity",
+  "media",
+  "compose",
+  "sheet",
+  "search",
+  "profile",
+  "settings",
+  "paywall",
+  "empty",
+  "widget"
+];
+
+export interface CatalogAppScreen {
+  readonly id: string;
+  readonly type: CatalogAppScreenType;
+  readonly titleZh: string;
+  readonly titleEn: string;
+  readonly img: string;
+  readonly width: number;
+  readonly height: number;
+  readonly theme: ThemeMode;
+  /** The store asset cut the screen off, so only the top part is shown. */
+  readonly partial: boolean;
+  readonly source: "store-screenshot" | "store-preview-video";
+}
+
+export interface CatalogAppScreenSet {
+  readonly capturedAt: string;
+  readonly storeUrl: string;
+  readonly developer: string;
+  readonly coverScreenId: string;
+  readonly screens: readonly CatalogAppScreen[];
+}
+
+export interface CatalogAppCapture extends CatalogAppScreenSet {
+  /** Device width in points that pixel measurements were converted against. */
+  readonly ptWidth: number;
+  /** Themes seen in the screens; the other palette is derived, not measured. */
+  readonly measuredThemes: readonly ThemeMode[];
+  readonly measuredColors: readonly CatalogMeasuredColor[];
+  readonly measuredTypography: readonly CatalogMeasuredType[];
+  readonly measuredGeometry: readonly CatalogMeasuredGeometry[];
+}
+
 export interface CatalogBrandSpec extends BrandSkinContract {
   readonly slug: string;
   readonly siteUrl?: string;
@@ -175,4 +251,5 @@ export interface CatalogBrandSpec extends BrandSkinContract {
   readonly antiAiRulesEn?: readonly string[];
   readonly antiAiRulesZh?: readonly string[];
   readonly scraped?: CatalogScrapedData;
+  readonly appCapture?: CatalogAppCapture;
 }

@@ -29,10 +29,11 @@ import { getFallbackBlueprintPages } from "./blueprint-preview";
 import { CatalogRightInspector } from "./right-inspector";
 import { CatalogGuardrailsTab } from "./tab-guardrails";
 import { type CaptureViewport, CatalogPagesTab } from "./tab-pages";
+import { CatalogScreensTab } from "./tab-screens";
 import { CatalogSectionsTab } from "./tab-sections";
 import { CatalogTokensCssTab } from "./tab-tokens";
 
-type CatalogDetailTab = "pages" | "sections" | "tokens" | "guardrails";
+type CatalogDetailTab = "screens" | "pages" | "sections" | "tokens" | "guardrails";
 
 export function CatalogDetailView({ item }: { readonly item: CatalogBrandSpec }) {
   const t = useTranslations("catalog");
@@ -47,7 +48,8 @@ export function CatalogDetailView({ item }: { readonly item: CatalogBrandSpec })
   const fallbackPages = getFallbackBlueprintPages(item);
   const pageTabs = scrapedPages.length > 0 ? scrapedPages : fallbackPages;
 
-  const [tab, setTab] = useState<CatalogDetailTab>("pages");
+  const capture = item.appCapture;
+  const [tab, setTab] = useState<CatalogDetailTab>(capture ? "screens" : "pages");
   const [activePageId, setActivePageId] = useState<string>(pageTabs[0]?.id ?? "home");
   const [vp, setVp] = useState<CaptureViewport>("desktop");
   const [blueprintMode, setBlueprintMode] = useState<ThemeMode>(item.defaultTheme ?? "dark");
@@ -64,6 +66,7 @@ export function CatalogDetailView({ item }: { readonly item: CatalogBrandSpec })
   });
 
   useEffect(() => {
+    setTab(item.appCapture ? "screens" : "pages");
     setActivePageId(pageTabs[0]?.id ?? "home");
     setBlueprintMode(item.defaultTheme ?? "dark");
     setSelectedIdx(null);
@@ -117,12 +120,18 @@ export function CatalogDetailView({ item }: { readonly item: CatalogBrandSpec })
   const filteredWeb = WEBSITE_CATALOG_ITEMS.filter(matchesRail);
   const filteredApps = APP_CATALOG_ITEMS.filter(matchesRail);
 
-  const viewTabs: readonly { readonly id: CatalogDetailTab; readonly label: string }[] = [
-    { id: "pages", label: t("tabPages") },
-    { id: "sections", label: t("tabSections") },
-    { id: "tokens", label: t("tabTokens") },
-    { id: "guardrails", label: t("tabGuardrails") }
-  ];
+  const viewTabs: readonly { readonly id: CatalogDetailTab; readonly label: string }[] = capture
+    ? [
+        { id: "screens", label: t("tabScreens") },
+        { id: "tokens", label: t("tabTokens") },
+        { id: "guardrails", label: t("tabGuardrails") }
+      ]
+    : [
+        { id: "pages", label: t("tabPages") },
+        { id: "sections", label: t("tabSections") },
+        { id: "tokens", label: t("tabTokens") },
+        { id: "guardrails", label: t("tabGuardrails") }
+      ];
 
   return (
     <div className="band-full">
@@ -392,7 +401,9 @@ export function CatalogDetailView({ item }: { readonly item: CatalogBrandSpec })
           {/* 100% Edge-to-Edge Visual Stage (with Floating Right-Edge Directory) + Concise Sticky Inspector */}
           <div className="grid grid-cols-1 items-start xl:grid-cols-[minmax(0,1fr)_340px]">
             <div className="min-w-0">
-              {tab === "pages" ? (
+              {tab === "screens" && capture ? (
+                <CatalogScreensTab capture={capture} isZh={isZh} />
+              ) : tab === "pages" ? (
                 <CatalogPagesTab
                   item={item}
                   isZh={isZh}

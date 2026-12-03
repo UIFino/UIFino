@@ -41,7 +41,9 @@ export function CatalogRightInspector({
 
   const activePalette = paletteMode === "light" ? item.light : item.dark;
   const siteHref =
-    item.siteUrl ?? (item.kind === "website" ? `https://${item.slug}` : undefined);
+    item.siteUrl ??
+    item.appCapture?.storeUrl ??
+    (item.kind === "website" ? `https://${item.slug}` : undefined);
   const catLabel = isZh
     ? CATALOG_CATEGORY_LABELS[item.category].zh
     : CATALOG_CATEGORY_LABELS[item.category].en;

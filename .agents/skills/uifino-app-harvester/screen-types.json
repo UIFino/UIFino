@@ -1,0 +1,21 @@
+{
+  "home": { "zh": "首页", "en": "Home" },
+  "list": { "zh": "列表", "en": "List" },
+  "detail": { "zh": "详情", "en": "Detail" },
+  "search": { "zh": "搜索", "en": "Search" },
+  "compose": { "zh": "新建编辑", "en": "Compose" },
+  "sheet": { "zh": "弹层", "en": "Sheet" },
+  "dashboard": { "zh": "数据", "en": "Dashboard" },
+  "calendar": { "zh": "日程", "en": "Calendar" },
+  "map": { "zh": "地图", "en": "Map" },
+  "chat": { "zh": "对话", "en": "Chat" },
+  "activity": { "zh": "进行中", "en": "In progress" },
+  "media": { "zh": "媒体", "en": "Media" },
+  "profile": { "zh": "个人页", "en": "Profile" },
+  "settings": { "zh": "设置", "en": "Settings" },
+  "onboarding": { "zh": "引导", "en": "Onboarding" },
+  "auth": { "zh": "登录", "en": "Sign in" },
+  "paywall": { "zh": "付费", "en": "Paywall" },
+  "empty": { "zh": "空状态", "en": "Empty" },
+  "widget": { "zh": "小组件", "en": "Widget" }
+}

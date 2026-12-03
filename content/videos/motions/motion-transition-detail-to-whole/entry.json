@@ -1,0 +1,285 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-transition-detail-to-whole",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "局部特写硬切全貌",
+    "en": "Detail Hard-Cut to Whole"
+  },
+  "summary": {
+    "zh": "先给一个汉字笔画的大特写并缓慢推近，推进途中硬切成完整的一句话，再用 2px 线框在对应的字上停一下，把局部和整体对上；适合「从一个细节讲起」的开场。",
+    "en": "A huge close-up of a character stroke drifts in slowly, hard-cuts mid-push to the full sentence, then a 2px frame rests on the matching word to tie the detail to the whole; for openers that start from one detail."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "想先给悬念再揭晓整体（局部是什么、放在整体哪里）",
+      "一句话的开场或章节头",
+      "特写能是文字、图形等纯矢量内容，不依赖截图",
+      "默认 4.5 秒：特写 1.6 秒、整句静止 2.9 秒"
+    ],
+    "en": [
+      "A tease first, then the reveal of the whole and where the detail sits",
+      "An opening line or a chapter head",
+      "Close-ups that are vector text or shapes, no screenshot needed",
+      "Defaults to 4.5 s: close-up 1.6 s, whole line still for 2.9 s"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要叠化或缩放拉出的过渡",
+      "特写本身要有景深或模糊",
+      "整片只有这一个切换、没有后续内容"
+    ],
+    "en": [
+      "Dissolves or zoom-out reveals",
+      "Close-ups that need blur or depth of field",
+      "A film whose only content is this cut"
+    ]
+  },
+  "tags": [
+    "transition",
+    "hard-cut",
+    "close-up",
+    "detail",
+    "typography",
+    "forest"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "detail",
+      "start": 0,
+      "duration": 1.6,
+      "purpose": {
+        "zh": "给局部，留悬念",
+        "en": "Show the detail and hold the mystery"
+      },
+      "visual": {
+        "zh": "「片」字笔画满屏特写，scale 1.00 向 1.04 缓推（tween 2.4 秒、power1.inOut，只播 1.6 秒）",
+        "en": "Full-bleed close-up of strokes of the character 片, scale 1.00 toward 1.04 (2.4 s tween, power1.inOut, played for 1.6 s)"
+      },
+      "camera": "push-in"
+    },
+    {
+      "id": "whole",
+      "start": 1.6,
+      "duration": 2.9,
+      "purpose": {
+        "zh": "揭晓整体，再指出局部的位置",
+        "en": "Reveal the whole, then point out where the detail sits"
+      },
+      "visual": {
+        "zh": "整句静止，2.2 秒起 2px 强调色线框在「片」字上出现、停 0.6 秒、0.3 秒淡出",
+        "en": "The line holds still; from 2.2 s a 2px accent frame appears on 片, rests 0.6 s, fades out in 0.3 s"
+      },
+      "camera": "static",
+      "transition": "hard-cut",
+      "copy": {
+        "zh": "每一支片子，都从一个细节开始",
+        "en": "Every film starts with one detail"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "line",
+      "label": {
+        "zh": "整句",
+        "en": "Sentence"
+      },
+      "default": "每一支片子，都从一个细节开始",
+      "role": "content"
+    },
+    {
+      "id": "focusText",
+      "label": {
+        "zh": "要框住的字",
+        "en": "Text to frame"
+      },
+      "default": "片",
+      "role": "content"
+    },
+    {
+      "id": "glyph",
+      "label": {
+        "zh": "特写的字",
+        "en": "Close-up character"
+      },
+      "default": "片",
+      "role": "content"
+    },
+    {
+      "id": "glyphSize",
+      "label": {
+        "zh": "特写字大小",
+        "en": "Close-up glyph size"
+      },
+      "default": 3600,
+      "min": 1200,
+      "max": 6000,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "glyphX",
+      "label": {
+        "zh": "特写取景横向偏移",
+        "en": "Close-up offset X"
+      },
+      "default": 500,
+      "min": -2400,
+      "max": 2400,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "glyphY",
+      "label": {
+        "zh": "特写取景纵向偏移",
+        "en": "Close-up offset Y"
+      },
+      "default": -210,
+      "min": -2400,
+      "max": 1200,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "pushTo",
+      "label": {
+        "zh": "缓推终点倍率",
+        "en": "Push end scale"
+      },
+      "default": 1.04,
+      "min": 1,
+      "max": 1.2,
+      "role": "motion"
+    },
+    {
+      "id": "pushDuration",
+      "label": {
+        "zh": "缓推 tween 时长",
+        "en": "Push tween duration"
+      },
+      "default": 2.4,
+      "min": 1,
+      "max": 4,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "boxDelay",
+      "label": {
+        "zh": "线框出现时间（切后）",
+        "en": "Frame delay after the cut"
+      },
+      "default": 0.6,
+      "min": 0.2,
+      "max": 1.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "boxHold",
+      "label": {
+        "zh": "线框停留",
+        "en": "Frame hold"
+      },
+      "default": 0.6,
+      "min": 0.2,
+      "max": 1.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "boxFade",
+      "label": {
+        "zh": "线框淡出",
+        "en": "Frame fade-out"
+      },
+      "default": 0.3,
+      "min": 0.1,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "ground",
+      "label": {
+        "zh": "底色",
+        "en": "Ground"
+      },
+      "default": "#0F1712",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "字色",
+        "en": "Ink"
+      },
+      "default": "#ECF2EE",
+      "role": "look"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "线框色",
+        "en": "Frame color"
+      },
+      "default": "#7FD99A",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "line",
+    "focusText",
+    "glyph",
+    "glyphSize",
+    "glyphX",
+    "glyphY",
+    "pushTo",
+    "pushDuration",
+    "boxDelay",
+    "boxHold",
+    "boxFade",
+    "ground",
+    "ink",
+    "accentColor"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "match-cut",
+      "title": "Match Cut",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Serif SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Instrument Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 2.4,
+  "license": "Apache-2.0"
+}

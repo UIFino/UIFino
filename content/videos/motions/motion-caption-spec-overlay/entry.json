@@ -1,0 +1,392 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-caption-spec-overlay",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "样片角落的制作说明",
+    "en": "Spec Caption on a Sample"
+  },
+  "summary": {
+    "zh": "样片缓慢推近，左下角先长出一根细线，再用遮罩依次显出两行制作说明，停留后原路收回；适合在样片角落标明用什么做的、什么规格。",
+    "en": "A sample drifts in slowly while a thin rule grows in the lower left and two spec lines mask-reveal beside it, hold, then retract; for noting the tool and specs on a sample clip."
+  },
+  "purposes": [
+    "feature",
+    "brand",
+    "any"
+  ],
+  "platforms": [
+    "website",
+    "youtube",
+    "bilibili",
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "样片、作品展示角落的制作信息",
+      "说明只有两行，一行说用什么、一行说规格",
+      "中英文都能用，整行遮罩显出，不按字拆"
+    ],
+    "en": [
+      "A credit or spec note in the corner of a sample or showreel",
+      "Two lines only: what it was made with and its specs",
+      "Works in Chinese and English; the whole line is revealed, not split by character"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要长段文字说明",
+      "需要强调的主标题",
+      "说明要盖在亮色或杂乱的画面上（对比度会不够）"
+    ],
+    "en": [
+      "Long text explanations",
+      "A headline that must be the focus",
+      "Captions over bright or busy footage, where contrast falls short"
+    ]
+  },
+  "tags": [
+    "caption",
+    "lower-third",
+    "mask-reveal",
+    "rule",
+    "push-in",
+    "minimal",
+    "overlay"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "rule",
+      "start": 0.6,
+      "duration": 0.3,
+      "purpose": {
+        "zh": "先画一根线定位置",
+        "en": "A rule marks the spot"
+      },
+      "visual": {
+        "zh": "左下角细线从左长到 96px，强调色，expo.out，0.3 秒",
+        "en": "Thin rule in the lower left grows to 96px in the accent color, expo.out, 0.3 s"
+      },
+      "camera": "push-in"
+    },
+    {
+      "id": "lines",
+      "start": 0.9,
+      "duration": 0.72,
+      "purpose": {
+        "zh": "说明依次显出",
+        "en": "The lines reveal in turn"
+      },
+      "visual": {
+        "zh": "两行字从左用遮罩显出，间隔 0.12 秒，每行 0.6 秒，expo.out",
+        "en": "Two lines mask-reveal from the left, 0.12 s apart, 0.6 s each, expo.out"
+      },
+      "camera": "push-in",
+      "copy": {
+        "zh": "用 UIFino 参考库渲染 / 1920×1080 · 30 fps",
+        "en": "Rendered with the UIFino library / 1920×1080 · 30 fps"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 1.62,
+      "duration": 2.4,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "说明完全不动，只有样片缓推",
+        "en": "Caption stays still; only the sample keeps drifting"
+      },
+      "camera": "push-in",
+      "copy": {
+        "zh": "用 UIFino 参考库渲染 / 1920×1080 · 30 fps",
+        "en": "Rendered with the UIFino library / 1920×1080 · 30 fps"
+      }
+    },
+    {
+      "id": "retract",
+      "start": 4.02,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "原路收回",
+        "en": "Retract the same way"
+      },
+      "visual": {
+        "zh": "第二行、第一行、细线依次收回，power3.in，每项 0.28 秒，起点相隔 0.06 秒",
+        "en": "Second line, first line, rule retract in turn, power3.in, 0.28 s each, starts 0.06 s apart"
+      },
+      "camera": "push-in",
+      "copy": {
+        "zh": "用 UIFino 参考库渲染 / 1920×1080 · 30 fps",
+        "en": "Rendered with the UIFino library / 1920×1080 · 30 fps"
+      }
+    },
+    {
+      "id": "tail",
+      "start": 4.42,
+      "duration": 0.58,
+      "purpose": {
+        "zh": "只留样片",
+        "en": "Sample only"
+      },
+      "visual": {
+        "zh": "画面只剩样片，缓推到 1.03",
+        "en": "Only the sample remains, finishing its push to 1.03"
+      },
+      "camera": "push-in"
+    }
+  ],
+  "params": [
+    {
+      "id": "startAt",
+      "label": {
+        "zh": "细线起点",
+        "en": "Rule start"
+      },
+      "default": 0.6,
+      "role": "timing",
+      "min": 0,
+      "max": 1.5,
+      "unit": "s"
+    },
+    {
+      "id": "ruleDuration",
+      "label": {
+        "zh": "细线生长时长",
+        "en": "Rule grow duration"
+      },
+      "default": 0.3,
+      "role": "timing",
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "s"
+    },
+    {
+      "id": "ruleLength",
+      "label": {
+        "zh": "细线长度",
+        "en": "Rule length"
+      },
+      "default": 96,
+      "role": "look",
+      "min": 48,
+      "max": 160,
+      "unit": "px"
+    },
+    {
+      "id": "revealDuration",
+      "label": {
+        "zh": "每行显出时长",
+        "en": "Reveal duration per line"
+      },
+      "default": 0.6,
+      "role": "timing",
+      "min": 0.4,
+      "max": 0.9,
+      "unit": "s"
+    },
+    {
+      "id": "textStagger",
+      "label": {
+        "zh": "两行显出间隔",
+        "en": "Gap between line reveals"
+      },
+      "default": 0.12,
+      "role": "timing",
+      "min": 0.08,
+      "max": 0.25,
+      "unit": "s"
+    },
+    {
+      "id": "holdDuration",
+      "label": {
+        "zh": "停留时长",
+        "en": "Hold duration"
+      },
+      "default": 2.4,
+      "role": "timing",
+      "min": 1.5,
+      "max": 3,
+      "unit": "s"
+    },
+    {
+      "id": "retractDuration",
+      "label": {
+        "zh": "收回总时长",
+        "en": "Retract duration"
+      },
+      "default": 0.4,
+      "role": "timing",
+      "min": 0.3,
+      "max": 0.6,
+      "unit": "s"
+    },
+    {
+      "id": "retractStagger",
+      "label": {
+        "zh": "收回起点间隔",
+        "en": "Gap between retract starts"
+      },
+      "default": 0.06,
+      "role": "timing",
+      "min": 0.04,
+      "max": 0.12,
+      "unit": "s"
+    },
+    {
+      "id": "zoomEnd",
+      "label": {
+        "zh": "样片最终缩放",
+        "en": "Sample scale at the end"
+      },
+      "default": 1.03,
+      "role": "motion",
+      "min": 1,
+      "max": 1.08
+    },
+    {
+      "id": "marginLeft",
+      "label": {
+        "zh": "距左边",
+        "en": "Distance from left"
+      },
+      "default": 96,
+      "role": "look",
+      "min": 64,
+      "max": 160,
+      "unit": "px"
+    },
+    {
+      "id": "marginBottom",
+      "label": {
+        "zh": "距下边",
+        "en": "Distance from bottom"
+      },
+      "default": 88,
+      "role": "look",
+      "min": 64,
+      "max": 160,
+      "unit": "px"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "细线颜色",
+        "en": "Rule color"
+      },
+      "default": "#F2B544",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "第一行字色",
+        "en": "Line 1 color"
+      },
+      "default": "#F4F4F2",
+      "role": "look"
+    },
+    {
+      "id": "muted",
+      "label": {
+        "zh": "第二行字色",
+        "en": "Line 2 color"
+      },
+      "default": "#8A8A8E",
+      "role": "look"
+    },
+    {
+      "id": "line1",
+      "label": {
+        "zh": "第一行文字",
+        "en": "Line 1"
+      },
+      "default": "用 UIFino 参考库渲染",
+      "role": "content"
+    },
+    {
+      "id": "line2",
+      "label": {
+        "zh": "第二行文字",
+        "en": "Line 2"
+      },
+      "default": "1920×1080 · 30 fps",
+      "role": "content"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "line1",
+    "line2",
+    "sample",
+    "accentColor",
+    "ink",
+    "muted",
+    "marginLeft",
+    "marginBottom",
+    "ruleLength",
+    "startAt",
+    "ruleDuration",
+    "revealDuration",
+    "textStagger",
+    "holdDuration",
+    "retractDuration",
+    "retractStagger",
+    "zoomEnd"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "lt-side-rule",
+      "title": "Lower Third — Side Rule",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "lt-mask-reveal",
+      "title": "Lower Third — Mask Reveal",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "lower-third-bild",
+      "title": "Lower Third — BILD Style",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "asset",
+      "name": "motion-data-count-up preview frame at 3.2 s",
+      "license": "Apache-2.0"
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "JetBrains Mono",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 3,
+  "license": "Apache-2.0"
+}

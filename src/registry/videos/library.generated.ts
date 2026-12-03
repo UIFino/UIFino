@@ -391,6 +391,402 @@ export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
     "publishedAt": "2026-12-02T08:47:43.062Z"
   },
   {
+    "id": "motion-camera-follow-caret",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "镜头跟着光标打字",
+      "en": "Camera Follows the Caret"
+    },
+    "summary": {
+      "zh": "一句话用 360px 超大字号逐字打出，镜头只框住光标附近四五个字并跟着往右走，打完停 0.4 秒后用 1 秒拉远，整句收进画面正中，光标闪两下再收起；适合产品里「正在输入」的那一刻。",
+      "en": "One sentence types out at 360 px while the camera frames only the last four or five characters and follows the caret to the right; after a 0.4 s stop it pulls back over 1 s to settle the whole sentence in the middle of the frame, the caret blinks twice and retracts."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "brand"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "发布片、功能介绍里「正在输入」的那一刻",
+        "一句短话（中文 10 个字以内，英文 5 个词上下）",
+        "想让观众先盯住光标、最后一眼读到整句的场景"
+      ],
+      "en": [
+        "The moment a feature is typing in a launch or feature film",
+        "One short sentence (about 10 Chinese characters or 5 English words)",
+        "Making the viewer watch the caret first and read the whole sentence last"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "需要多行、多段文字的场景",
+        "需要整句淡入或打错再删改的演示",
+        "要在画面里同时看到整句的场景（打字阶段只看得到最近几个字）"
+      ],
+      "en": [
+        "Multi-line or multi-paragraph copy",
+        "Whole-sentence fades or typo-and-backspace demos",
+        "Showing the whole sentence during typing (only the last four or five characters are visible)"
+      ]
+    },
+    "tags": [
+      "camera",
+      "follow",
+      "typewriter",
+      "cursor",
+      "pull-back",
+      "text",
+      "seeded-random"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 6
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "wait",
+        "start": 0,
+        "duration": 0.6,
+        "purpose": {
+          "zh": "让光标先出现，告诉观众这里要写东西",
+          "en": "Show the caret first so the viewer knows something will be written"
+        },
+        "visual": {
+          "zh": "纸色底，一根光标停在 x = 1440px，灭一次再亮",
+          "en": "Paper ground, one caret resting at x = 1440 px, blinking off and on once"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-camera-follow-caret/beats/wait.jpg"
+      },
+      {
+        "id": "type",
+        "start": 0.6,
+        "duration": 1.738,
+        "purpose": {
+          "zh": "镜头盯着光标逐字跟拍",
+          "en": "The camera stays on the caret and follows it character by character"
+        },
+        "visual": {
+          "zh": "每字间隔 0.15 到 0.25 秒（固定种子），世界层每字一段 power2.out 平移把光标拉回 1440px，画面里同时有 4 到 5 个字，带水平拖影，每字落定后有一小段清晰",
+          "en": "One character every 0.15 to 0.25 s (fixed seed); each character gets one power2.out move that pulls the caret back to 1440 px; 4 to 5 characters are in frame, with a horizontal smear that settles after each landing"
+        },
+        "camera": "follow",
+        "copy": {
+          "zh": "今天把开场改短一点",
+          "en": "Make the opening shorter today"
+        },
+        "frame": "/videos/motion-camera-follow-caret/beats/type.jpg"
+      },
+      {
+        "id": "hold",
+        "start": 2.338,
+        "duration": 0.4,
+        "purpose": {
+          "zh": "打完停一下，让人意识到句子写完了",
+          "en": "A short stop so the viewer feels the sentence is done"
+        },
+        "visual": {
+          "zh": "镜头和光标完全静止 0.4 秒",
+          "en": "Camera and caret fully still for 0.4 s"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-camera-follow-caret/beats/hold.jpg"
+      },
+      {
+        "id": "pull",
+        "start": 2.738,
+        "duration": 1,
+        "purpose": {
+          "zh": "拉远，把整句交到观众眼前",
+          "en": "Pull back and hand the whole sentence to the viewer"
+        },
+        "visual": {
+          "zh": "power3.inOut 1 秒，平移和缩放同一段补间，整句缩到等效 96px 落在正中，不重排",
+          "en": "One second of power3.inOut, move and scale in the same tween; the sentence lands centered at an effective 96 px without reflowing"
+        },
+        "camera": "pull-back",
+        "copy": {
+          "zh": "今天把开场改短一点",
+          "en": "Make the opening shorter today"
+        },
+        "frame": "/videos/motion-camera-follow-caret/beats/pull.jpg"
+      },
+      {
+        "id": "blink",
+        "start": 3.738,
+        "duration": 1.3,
+        "purpose": {
+          "zh": "光标闪两下再收起，给整句一个收尾",
+          "en": "Two blinks and a retract close the line"
+        },
+        "visual": {
+          "zh": "拉远后 0.1 秒起灭 0.25 秒亮 0.25 秒，共两次，再 0.2 秒从中心向内收没",
+          "en": "From 0.1 s after the pull: off 0.25 s, on 0.25 s, twice, then a 0.2 s collapse to its center"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-camera-follow-caret/beats/blink.jpg"
+      },
+      {
+        "id": "rest",
+        "start": 5.038,
+        "duration": 0.962,
+        "purpose": {
+          "zh": "让整句被读完",
+          "en": "Let the sentence be read"
+        },
+        "visual": {
+          "zh": "整句完全静止，没有光标",
+          "en": "The sentence stays fully still, no caret"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "今天把开场改短一点",
+          "en": "Make the opening shorter today"
+        },
+        "frame": "/videos/motion-camera-follow-caret/beats/rest.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "text",
+        "label": {
+          "zh": "要打的句子",
+          "en": "Sentence to type"
+        },
+        "default": "今天把开场改短一点",
+        "role": "content"
+      },
+      {
+        "id": "fontSize",
+        "label": {
+          "zh": "打字时的字号",
+          "en": "Font size while typing"
+        },
+        "default": 360,
+        "min": 240,
+        "max": 420,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "startAt",
+        "label": {
+          "zh": "第一个字出现的时间",
+          "en": "First unit time"
+        },
+        "default": 0.6,
+        "min": 0.3,
+        "max": 1.5,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "seed",
+        "label": {
+          "zh": "随机种子",
+          "en": "Random seed"
+        },
+        "default": 7,
+        "min": 1,
+        "max": 999,
+        "role": "motion"
+      },
+      {
+        "id": "gap",
+        "label": {
+          "zh": "平均字间隔",
+          "en": "Average gap"
+        },
+        "default": 0.2,
+        "min": 0.12,
+        "max": 0.4,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "jitter",
+        "label": {
+          "zh": "间隔上下浮动",
+          "en": "Gap spread"
+        },
+        "default": 0.05,
+        "min": 0,
+        "max": 0.1,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "caretX",
+        "label": {
+          "zh": "打字时光标停靠的屏幕位置",
+          "en": "Screen x of the resting caret"
+        },
+        "default": 1440,
+        "min": 1280,
+        "max": 1600,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "hold",
+        "label": {
+          "zh": "打完后的停顿",
+          "en": "Stop after the last unit"
+        },
+        "default": 0.4,
+        "min": 0.2,
+        "max": 1,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "pullDuration",
+        "label": {
+          "zh": "拉远时长",
+          "en": "Pull back duration"
+        },
+        "default": 1,
+        "min": 0.6,
+        "max": 1.6,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "endSize",
+        "label": {
+          "zh": "拉远后的等效字号",
+          "en": "Equivalent font size after the pull"
+        },
+        "default": 96,
+        "min": 64,
+        "max": 140,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "blinkHalf",
+        "label": {
+          "zh": "拉远后光标闪烁的半周期",
+          "en": "Half period of the blinks"
+        },
+        "default": 0.25,
+        "min": 0.15,
+        "max": 0.4,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "ink",
+        "label": {
+          "zh": "字和光标颜色",
+          "en": "Text and caret color"
+        },
+        "default": "#121212",
+        "role": "look"
+      },
+      {
+        "id": "bg",
+        "label": {
+          "zh": "底色",
+          "en": "Background"
+        },
+        "default": "#F6F5F2",
+        "role": "look"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "text",
+      "fontSize",
+      "startAt",
+      "seed",
+      "gap",
+      "jitter",
+      "caretX",
+      "hold",
+      "pullDuration",
+      "endSize",
+      "blinkHalf",
+      "ink",
+      "bg"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "typewriter",
+        "title": "Typewriter",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "cursor-zoom-follow",
+        "title": "Zoom Follow Cursor",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Serif SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "Instrument Sans",
+        "license": "OFL-1.1"
+      }
+    ],
+    "poster": 5.5,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-camera-follow-caret\n\n## LOOK\n- 色值：底 `#F6F5F2`，字和光标 `#121212`。次要字 `#6B6966`、线 `#E2DFD8`、强调色 `#D4412A` 这条片不用：画面只有一句话和一根光标，多一种颜色就是装饰。中性色 2 个，强调色 0 个。\n- 字体：中文 Noto Serif SC（字重 500），西文 Instrument Sans（字重 500），本地 `@font-face`，`assets/fonts/noto-serif-sc.woff2`、`assets/fonts/instrument-sans.woff2`。两个族都声明，默认中文文案只会用到 Noto Serif SC，换成英文文案才用 Instrument Sans。\n- 字号：只有 1 档，360px（打字时的真实字号，行高 468px = round(360 × 1.3)，字距 0）。拉远后靠整体缩放变小，没有第二个字号：缩放倍率 = min(96 / 360, 1536 / 整句宽 3240) = 0.2667，等效字号 96px，整句宽 864px（9 个字 × 96px）。\n- 光标：宽 16px（round(360 × 0.045)），高 378px（round(360 × 1.05)），纯色 `#121212`，圆角 0，没有阴影和发光。光标放在刚出现的字右边缘外 11px（round(360 × 0.03)）。光标在世界层里，随镜头一起缩放：拉远后宽约 4px、高约 101px。\n- 版式：整句单行，打字前就按完整句子排好，世界层宽 3240px（9 个汉字 × 360px），行中线固定在世界坐标 y = 540px。出字不推动版面。\n- 圆角：无。阴影：无。渐变：无。背景纯色。\n\n## MOTION\n- 世界层：`#fc-world` 装整行字和光标，宽 3240px，`transform-origin: 0 0`。镜头就是这一层的 `x`、`y`、`scale`，屏幕位置 = x + scale × 世界坐标。全部是时间线上的补间，没有回调。\n- 出字：每个字在自己的时间点瞬间出现（opacity 0 到 1，0.001 秒），光标同一时刻瞬移到它右边。\n- 字间隔：固定种子 7（mulberry32），间隔 = 0.2 + (随机数 × 2 − 1) × 0.05 秒，范围 0.15 到 0.25 秒。第一个字在 0.6 秒。\n- 跟拍：每个字一段补间，世界层 `x` 从上一个字的位置移到「光标落在屏幕 x = 1440px」的位置，`power2.out`，时长 min(0.2 秒, 到下一个字的间隔)。间隔小于 0.2 秒时补间缩短，避免两段补间重叠抢同一个属性；间隔大于 0.2 秒时补间走完后镜头静止一小会儿。光标落点 1440px 在右三分之一线（1280px）之内，每个字出现的一瞬间光标比 1440px 靠右 360px（最右到 1800px，仍在画面内），随后被镜头拉回。\n- 运动模糊：不用 `data-motion-blur`（实测它会把几千像素宽的世界层裁掉，字消失）。改用 SVG 滤镜 `#fc-mb`（`feGaussianBlur`，只在水平方向模糊），模糊量按镜头速度补间：每个字的跟拍从 σ 10 线性降到 0.01（`ease: none`），只占跟拍补间的前半段（时长 = 补间时长 ÷ 2，约 0.075–0.1 秒），后半段画面清晰，每个字落定后有一小段清楚的停留；拉远前半段 σ 0.01 升到 16（`power2.in`），后半段降回 0.01（`power2.out`）。σ 单位是世界坐标。\n- 打完停：最后一个字（2.138 秒）出现后，跟拍补间 0.2 秒走完，再静止 `hold` 0.4 秒。\n- 拉远：1.0 秒，`power3.inOut`，同一段补间里 `x`、`y`、`scale` 一起变。终点 scale = 0.2667，x = 960 − scale × 3240 / 2 = 528px，y = 540 × (1 − scale) = 396px，整句落在画面正中。三个量用同一条缓动，所以每个字走的是直线，字不会重新排版或换行。\n- 光标闪：拉远结束后 0.1 秒开始，灭 0.25 秒、亮 0.25 秒，共两次；之后亮着的光标 `scaleY` 1 到 0，0.2 秒，`power3.in`，从中心向内收没。开场 0.2–0.4 秒灭一次。\n- 缓动只用：瞬时（出字、光标跳位、闪烁）、`power2.out`（跟拍）、`power3.inOut`（拉远）、`power3.in`（光标收起）、模糊用 `none`、`power2.in`、`power2.out`。\n\n## 逐拍节拍表\n默认中文文案，9 个字。字出现时间（秒），按种子 7 算出：\n\n0.600 今 / 0.751 天 / 0.907 把 / 1.155 开 / 1.375 场 / 1.577 改 / 1.768 短 / 1.964 一 / 2.138 点\n\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| wait | 0.00 – 0.60 | 纸色底，一根光标停在 x = 1440px，0.2 秒灭到 0.4 秒再亮 | 固定 | 无 | |\n| type | 0.60 – 2.338 | 逐字打出，每字一段 0.15–0.25 秒的跟拍，光标停靠时画面里 4 个字，新字出现的一瞬间是 5 个字 | 跟着光标往右走 | 无 | 今天把开场改短一点（逐字） |\n| hold | 2.338 – 2.738 | 整句已打完，镜头静止，光标常亮 | 固定 | 无 | 今天把开场改短一点 |\n| pull | 2.738 – 3.738 | 镜头拉远，整句收进画面正中，带水平拖影 | 拉远 1.0 秒 | 无 | 同上 |\n| blink | 3.738 – 5.038 | 光标灭亮两次（3.838–4.838），4.838 起 0.2 秒收起 | 固定 | 无 | 同上 |\n| rest | 5.038 – 6.00 | 整句完全静止，没有光标 | 固定 | 无 | 同上 |\n\n拉远结束后整句静止（含光标闪）从 3.738 秒到 6.0 秒，共 2.262 秒，其中光标消失后的纯静止 0.962 秒。\n\n## 参数接线\n全部是 `project/compositions/follow.html` 根元素 `data-composition-variables` 里的变量。用户的 AI 在 `project/index.html` 里 `id=\"follow\"` 的挂载元素上写 `data-variable-values='{\"text\":\"Make the opening shorter today\"}'` 覆盖。\n- text（今天把开场改短一点）：要打的句子。没有空格的按字拆，有空格的按词拆（每个词带前导空格，一个词一段跟拍）。英文「Make the opening shorter today」5 个词，只有 1 到 2 个词同时出现在画面里，这是 360px 下的必然结果。换了新汉字要重跑门禁生成字体子集。\n- fontSize（360）：打字时的字号。\n- startAt（0.6）：第一个字出现的秒。\n- seed（7）：字间隔的随机种子。\n- gap（0.2）、jitter（0.05）：平均间隔和上下浮动，秒。\n- caretX（1440）：打字时光标停在屏幕 x 多少像素。\n- hold（0.4）：最后一个字的跟拍走完后到开始拉远的静止时间，秒。\n- pullDuration（1.0）：拉远时长，秒。\n- endSize（96）：拉远后的等效字号，px。整句宽超过 1536px 时自动缩到 1536px。\n- blinkHalf（0.25）：拉远后光标闪烁的半个周期，秒。\n- ink（#121212）、bg（#F6F5F2）：字和光标色、底色。`index.html` 里的 `#F6F5F2` 是兜底底色，换底色时一起改。\n没做成变量、要改代码常量的：跟拍补间最长 0.2 秒（`stepDur`）、跟拍模糊 σ 10（及其占补间一半时长）、拉远模糊 σ 16，都在 `follow.html` 的 `build` 函数里。总时长 6 秒写在 `index.html` 和 `follow.html` 的 `data-duration`，要改就一起改（总时长不够长时，打字或拉远会被截断）。\n\n## 禁用项\n镜头晃动或模拟手持、拉远时重排版或换行、彩色或发光的光标、光标滑动、整句淡入、字位移或缩放入场、下划线和装饰线、第二行文字、标签、产品截图。\n\n## 已知取舍\n- first_frame_empty 警告保留：第 0 帧只有一根光标（大块内容检查不认），这条本来就是先光标、后打字的入场。poster 取 5.5 秒（整句静止、光标已收）。\n- 没有用 HyperFrames 自带的 `data-motion-blur`：它在这条片上会把宽 3240px 的世界层裁掉，字在跟拍和拉远时整行消失。换成 SVG 水平模糊，成片里确认有拖影。\n- 间隔小于 0.2 秒的字，跟拍补间缩短到间隔长度，不是整 0.2 秒：否则相邻两段补间重叠。\n- 光标不在严格的 1280px 线上，而是 1440px：360px 的字宽下，1280px 只能看到 3.5 个字，1440px 刚好 4 个字，新字出现的一瞬间画面里有 5 个字，对上 BRIEF 的「4～5 个字」。caretX 不再往上提：1600px 时新字出现瞬间光标到 1960px，出画。\n- 英文版已实测：把 `follow.html` 里 text 声明的 default 临时改成 Make the opening shorter today 跑 `--no-render --at=`（1.0、1.6、2.3、2.6、3.6、5.5 秒），按词拆分正确，打字阶段画面里 1 到 2 个词，拉远后整句居中，测完已改回中文。覆盖在宿主 `data-variable-values` 上的写法没有单独跑过。\n- 时间线要等字体加载完才注册（先量字宽、排版），代码里用了 document.fonts.load 的 Promise。\n",
+    "prompt": "# PROMPT：motion-camera-follow-caret\n\n## 照抄复刻\n用 `/hyperframes` 复刻一条 6 秒、1920×1080、30 fps 的镜头跟拍打字片。纸色底 `#F6F5F2`，字和光标都是 `#121212`，画面上只有一句话和一根光标，没有别的东西。\n\n- 做一个「世界层」（宽 = 整句宽，`transform-origin: 0 0`），里面放整行字（Noto Serif SC，字重 500，360px，行高 468px，行中线在 y = 540px）和一根光标（宽 16px，高 378px，纯色，圆角 0）。镜头就是这个世界层的 `x`、`y`、`scale`。\n- 每个字在自己的时间点瞬间出现，光标瞬移到它右边 11px。第一个字在 0.6 秒，之后每字间隔 0.2 秒上下浮动 0.05 秒，用固定种子的随机数（种子 7），每次渲染一样。\n- 每出一个字，世界层 `x` 做一段补间，让光标落回屏幕 x = 1440px，`power2.out`，最长 0.2 秒（间隔不足 0.2 秒时缩到间隔长度）。镜头位置只能是时间线上的补间，不能在回调里跟随计算。光标停靠时画面里 4 个字，新字出现的一瞬间是 5 个字。\n- 最后一个字出现后，等跟拍走完，再静止 0.4 秒。\n- 然后 1.0 秒、`power3.inOut`，在同一段补间里把 `x`、`y`、`scale` 一起变到：scale = 96 / 360 = 0.2667（等效字号 96px），整句落在画面正中，不重新排版。\n- 拉远结束 0.1 秒后光标灭 0.25 秒、亮 0.25 秒，共两次，然后 0.2 秒 `power3.in` 从中心向内收没。整句静止到结束。\n- 快速移动加水平运动模糊：每个字的跟拍从 σ 10 线性降到 0（只占跟拍补间的前半段），拉远时 σ 0 升到 16 再降回 0。用 SVG `feGaussianBlur` 配合补间做，不要依赖 `data-motion-blur`。\n- 字体用本地 `@font-face`（assets/fonts/noto-serif-sc.woff2，英文用 instrument-sans.woff2）；时间线要等 `document.fonts.load` 完成、量完字宽后再注册。\n\n需要替换的地方：\n- 句子（默认「今天把开场改短一点」；没有空格按字拆，有空格按词拆，英文如 Make the opening shorter today）\n- 字号 360px、光标停靠位置 1440px、打字起点 0.6 秒、字间隔 0.2 秒、浮动 0.05 秒、随机种子 7\n- 打完后的停顿 0.4 秒、拉远时长 1.0 秒、拉远后的等效字号 96px、光标闪烁半周期 0.25 秒\n- 字和光标颜色 `#121212`、底色 `#F6F5F2`\n\n## 只学手法\n把整句排成一行放进可缩放的世界层，打字时镜头用每字一段 0.2 秒 `power2.out` 的补间把光标拉回右侧 1440px，画面始终只框住最近的 4 到 5 个字；打完停 0.4 秒，再用 1.0 秒 `power3.inOut` 同时缩放加平移拉远，整句收进画面正中，光标闪两下后收起。\n",
+    "media": {
+      "video": "/videos/motion-camera-follow-caret/preview.mp4",
+      "poster": "/videos/motion-camera-follow-caret/poster.jpg",
+      "zip": "/videos/motion-camera-follow-caret/source.zip",
+      "source": "/videos/motion-camera-follow-caret/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 8354
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 2718
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 857
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8859
+      },
+      {
+        "path": "project/compositions/follow.html",
+        "size": 8828
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1149
+      }
+    ],
+    "publishedAt": "2026-12-03T03:26:57.596Z"
+  },
+  {
     "id": "motion-camera-pull-back-reveal",
     "layer": "motion",
     "status": "published",
@@ -861,6 +1257,365 @@ export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
     "publishedAt": "2026-12-02T15:36:35.235Z"
   },
   {
+    "id": "motion-camera-shrink-to-window",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "全屏画面缩成小窗让位",
+      "en": "Shrink to Corner Window"
+    },
+    "summary": {
+      "zh": "全屏主画面先停 1.2 秒，再缩成右下角的小窗，左侧随即进来两行说明，最后小窗和文字一起静止；适合从「看画面」转到「听讲解」的过渡。",
+      "en": "A full-screen picture holds 1.2 s, shrinks into a bottom-right window, two lines slide in on the freed left side, then everything settles; for moving from showing the picture to explaining it."
+    },
+    "purposes": [
+      "tutorial",
+      "feature",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "讲解视频里从演示画面转入文字说明",
+        "需要给文字让出半个屏幕，但画面还要留着",
+        "中英文两行说明都能用"
+      ],
+      "en": [
+        "Moving from a demo picture into a text explanation",
+        "Making room for text while keeping the picture on screen",
+        "Works with two-line Chinese or English copy"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "画面本身要一直占满全屏的片段",
+        "需要多于两行文字或列表的说明"
+      ],
+      "en": [
+        "Pieces where the picture must stay full screen",
+        "Explanations with more than two lines or a list"
+      ]
+    },
+    "tags": [
+      "camera",
+      "shrink",
+      "window",
+      "corner",
+      "make-room",
+      "text-enter",
+      "layout",
+      "kimi-style"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 5
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "hold",
+        "start": 0,
+        "duration": 1.2,
+        "purpose": {
+          "zh": "先让观众看清主画面",
+          "en": "Let the picture be seen"
+        },
+        "visual": {
+          "zh": "主画面全屏，图 1.00 → 1.02 缓推，没有文字",
+          "en": "Picture full screen, image eases 1.00 to 1.02, no text"
+        },
+        "camera": "slow push-in",
+        "frame": "/videos/motion-camera-shrink-to-window/beats/hold.jpg"
+      },
+      {
+        "id": "shrink",
+        "start": 1.2,
+        "duration": 0.8,
+        "purpose": {
+          "zh": "给文字让位",
+          "en": "Make room for text"
+        },
+        "visual": {
+          "zh": "整块缩成 640×360 停到右下角（距右下各 64px），圆角 0 → 20px，power3.inOut；1.52 秒起两行文字从左进入，间隔 0.15 秒",
+          "en": "The whole picture shrinks to 640x360 in the bottom-right corner (64 px from the edges), radius 0 to 20 px, power3.inOut; two lines slide in from the left from 1.52 s, 0.15 s apart"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "接下来拆开讲 / 剧本、分镜、渲染，一步一步来",
+          "en": "Now let's take it apart / Script, shots, render, one step at a time"
+        },
+        "frame": "/videos/motion-camera-shrink-to-window/beats/shrink.jpg"
+      },
+      {
+        "id": "settle",
+        "start": 2,
+        "duration": 0.5,
+        "purpose": {
+          "zh": "文字落定",
+          "en": "Text lands"
+        },
+        "visual": {
+          "zh": "小窗到位，两行 expo.out 收尾，2.47 秒全部落定",
+          "en": "Window in place, both lines finish on expo.out by 2.47 s"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-camera-shrink-to-window/beats/settle.jpg"
+      },
+      {
+        "id": "end",
+        "start": 2.5,
+        "duration": 2.5,
+        "purpose": {
+          "zh": "静止收尾",
+          "en": "Still end"
+        },
+        "visual": {
+          "zh": "左文右窗，完全静止",
+          "en": "Text left, window right, dead still"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-camera-shrink-to-window/beats/end.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "hold",
+        "label": {
+          "zh": "主画面先停",
+          "en": "Hold before shrinking"
+        },
+        "default": 1.2,
+        "min": 0.6,
+        "max": 2,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "shrinkDuration",
+        "label": {
+          "zh": "缩小用时",
+          "en": "Shrink duration"
+        },
+        "default": 0.8,
+        "min": 0.5,
+        "max": 1.4,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "shrinkEase",
+        "label": {
+          "zh": "缩小缓动",
+          "en": "Shrink ease"
+        },
+        "default": "power3.inOut",
+        "role": "motion"
+      },
+      {
+        "id": "pushTo",
+        "label": {
+          "zh": "全屏阶段推近倍率",
+          "en": "Push-in scale"
+        },
+        "default": 1.02,
+        "min": 1,
+        "max": 1.06,
+        "role": "motion"
+      },
+      {
+        "id": "windowWidth",
+        "label": {
+          "zh": "小窗最终宽度",
+          "en": "Final window width"
+        },
+        "default": 640,
+        "min": 480,
+        "max": 800,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "margin",
+        "label": {
+          "zh": "小窗距右、下边距",
+          "en": "Window edge distance"
+        },
+        "default": 64,
+        "min": 32,
+        "max": 96,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "radius",
+        "label": {
+          "zh": "小窗最终圆角",
+          "en": "Final window radius"
+        },
+        "default": 20,
+        "min": 8,
+        "max": 24,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "textAt",
+        "label": {
+          "zh": "文字进入时机（占缩小进度）",
+          "en": "Text start (share of the shrink)"
+        },
+        "default": 0.4,
+        "min": 0.2,
+        "max": 0.7,
+        "role": "timing"
+      },
+      {
+        "id": "textGap",
+        "label": {
+          "zh": "两行间隔",
+          "en": "Delay between lines"
+        },
+        "default": 0.15,
+        "min": 0.1,
+        "max": 0.3,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "textDuration",
+        "label": {
+          "zh": "文字进入用时",
+          "en": "Text entrance duration"
+        },
+        "default": 0.8,
+        "min": 0.5,
+        "max": 1.2,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "textEase",
+        "label": {
+          "zh": "文字缓动",
+          "en": "Text ease"
+        },
+        "default": "expo.out",
+        "role": "motion"
+      },
+      {
+        "id": "textShift",
+        "label": {
+          "zh": "文字从左滑入距离",
+          "en": "Text slide distance"
+        },
+        "default": 60,
+        "min": 24,
+        "max": 120,
+        "unit": "px",
+        "role": "motion"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "title",
+      "subtitle",
+      "accentWord",
+      "picture",
+      "bg",
+      "ink",
+      "muted",
+      "accent",
+      "hold",
+      "shrinkDuration",
+      "shrinkEase",
+      "pushTo",
+      "windowWidth",
+      "margin",
+      "radius",
+      "textAt",
+      "textGap",
+      "textDuration",
+      "textEase",
+      "textShift"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "card-resize",
+        "title": "Card Resize",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "panel-reveal",
+        "title": "Panel Reveal",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Hanken Grotesk",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "Noto Sans SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "asset",
+        "name": "chart-story.jpg (motion-data-chart-story poster)",
+        "license": "Apache-2.0"
+      }
+    ],
+    "poster": 3.5,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-camera-shrink-to-window\n\n## LOOK\n- 色值（中性色 4 个，强调色 1 个）：底 `#0F1712`，一级字 `#ECF2EE`，次要字 `#8FA096`，线 `#1F2B24`（变量里不留，本条画面不画线、不描边），强调色 `#7FD99A`（只染标题里的「拆开」两个字，面积远小于 1%）。主画面是已发布条目 motion-data-chart-story 的封面（浅灰底、深字、蓝柱），是真实素材，放在深绿底上形成明暗反差，不另做调色。\n- 字体：标题和次要句的西文用 Hanken Grotesk（`assets/fonts/hanken-grotesk.woff2`），中文用 Noto Sans SC（`assets/fonts/noto-sans-sc.woff2`）。两个族，子集由门禁生成。\n- 字号：两档。标题 120px（字重 700，字距 -0.02em，行高 136px，`text-wrap: balance`）；次要句 64px（字重 500，行高 80px，`text-wrap: balance`）。\n- 圆角：只有小窗一处，最终 20px（BRIEF 指定，不在 0/8/16/24 一把尺里，见「已知取舍」）。全屏时是 0。\n- 阴影、描边、玻璃、渐变、辉光：全部没有。\n- 层叠：小窗 `z-index: 2`，文字块 `z-index: 1`（文字在窗下面，缩小时被窗盖住再露出）。\n- 位置：\n  - 文字块左边 120px，下边 64px（块底边落在 y = 1016），宽 1000px；左对齐。中文版标题单行 136px + 间距 24px + 次要句单行 80px = 240px，占 y 776–1016。英文版每句在 1000px 宽里折成两行，块向上长，最高到 y = 560，不会碰到小窗。\n  - 小窗最终宽 640px、高 360px（16:9），距右边 64px、距下边 64px，占 x 1216–1856、y 656–1016。文字块右边（x = 1120）离小窗左边（x = 1216）96px。\n- 主画面：1920×1080 的图 `assets/images/chart-story.jpg`，全屏时铺满四边。\n\n## MOTION\n- 0.0–1.2 秒：主画面全屏，里面的图 `scale` 1.00 → 1.02（`power1.inOut`，1.2 秒），缓推。以画面中心为原点，放大后仍铺满四边。其余全部静止，文字还没出现。\n- 1.2–2.0 秒：小窗整体缩小，一个 tween：`scale` 1 → 1/3（640 / 1920）、`x` 0 → 1216、`y` 0 → 656、`borderRadius` 0 → 60px（窗口自身坐标，缩小后看到的是 20px），`power3.inOut`，0.8 秒。变换原点在左上角，全程 16:9 不拉伸，图不换。图内的推近停在 1.02，不回弹。\n- 文字：缩小进行到 40% 时（1.2 + 0.8 × 0.4 = 1.52 秒）开始进入。标题 1.52 秒，次要句 1.67 秒（间隔 0.15 秒）。每句 `x` -60 → 0、`opacity` 0 → 1，`expo.out`，0.8 秒；整句一起出现，不逐字。标题 2.32 秒落定，次要句 2.47 秒落定。\n- 2.47–5.0 秒：小窗和文字完全静止，共 2.53 秒，不呼吸、不漂浮、不再推近。\n- 不加运动模糊：缩放 0.8 秒，速度不快，也没有高速横移。\n- 不退场，最后一帧就是静止画面。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| hold | 0.0 - 1.2 | 主画面全屏，图 1.00 → 1.02 缓推 | 缓推 | 无 | 无（主画面不放字） |\n| shrink | 1.2 - 2.0 | 主画面缩到右下角 640×360，圆角 0 → 20px；1.52 秒起文字从左进入 | 固定 | 无 | 接下来拆开讲 / 剧本、分镜、渲染，一步一步来 |\n| settle | 2.0 - 2.5 | 小窗到位，两行文字 expo.out 收尾 | 固定 | 无 | 同上 |\n| end | 2.5 - 5.0 | 左文右窗，完全静止 | 固定 | 无 | 同上 |\n\n英文版（已临时切到英文跑过 `--at=3.5`）：标题「Now let's take it apart」，次要句「Script, shots, render, one step at a time」，`accentWord` 填 `apart`。英文在 1000px 宽里自动折行，文字块底边仍对齐小窗底边（y = 1016）。变量声明里的单引号要写成 `&#39;`，否则属性 JSON 会断。\n\n## 参数接线\n全部是 `project/compositions/shrink.html` 根元素上的 `data-composition-variables`；用户的 AI 在 `index.html` 的挂载处用 `data-variable-values` 覆盖。\n\n| 变量 | 默认 | 范围 | 改了哪里变 |\n| --- | --- | --- | --- |\n| title | 接下来拆开讲 | 文本 | 标题文字 |\n| subtitle | 剧本、分镜、渲染，一步一步来 | 文本 | 次要句文字 |\n| accentWord | 拆开 | 必须是标题里出现的一段文字 | 标题里染强调色的词，找不到就不染 |\n| picture | assets/images/chart-story.jpg | 1920×1080 图片路径 | 主画面 |\n| bg / ink / muted / accent | #0F1712 / #ECF2EE / #8FA096 / #7FD99A | 颜色 | 底色、标题色、次要句色、强调词色 |\n| hold | 1.2 | 0.6–2 秒 | 主画面先停多久（同时是推近用时），缩小和文字的起点跟着移 |\n| shrinkDuration | 0.8 | 0.5–1.4 秒 | 缩小用时 |\n| shrinkEase | power3.inOut | GSAP 缓动名 | 缩小的缓动 |\n| pushTo | 1.02 | 1–1.06 | 停留阶段图的推近终点倍率 |\n| windowWidth | 640 | px | 小窗最终宽度，高度按 16:9 自动算，缩放倍率 = 宽 / 1920 |\n| margin | 64 | px | 小窗距右边和下边的距离 |\n| radius | 20 | px | 小窗最终圆角（缩小后实际看到的值） |\n| textAt | 0.4 | 0.2–0.7 | 文字在缩小进度的几分之几进入 |\n| textGap | 0.15 | 0.1–0.3 秒 | 两行进入的间隔 |\n| textDuration | 0.8 | 0.5–1.2 秒 | 每行进入用时 |\n| textEase | expo.out | GSAP 缓动名 | 文字缓动 |\n| textShift | 60 | px | 文字从左边多远处进入 |\n\n文字块的位置（左 120px、下 64px、宽 1000px）写在 `shrink.html` 的样式里，不是变量；它的底边和小窗底边对齐，改了 `margin` 要同步改文字块的 `bottom`。总时长 5 秒由 `index.html` 和 `shrink.html` 的 `data-duration` 决定，不是变量。\n\n## 禁用项\n小窗加阴影、描边、发光或玻璃；缩小过程中换画面；小窗缩到正中或左侧；画面上写手法说明、编号、时间码；文字逐字出现；落定后任何缩放、漂移、呼吸；点击光圈；浏览器外壳。\n\n## 已知取舍\n- 小窗圆角 20px：BRIEF 明确要求，不在 0/8/16/24 里。全片只有这一个非圆形圆角，加上全屏时的 0，不超过 3 档。小窗上用 `data-lint-ignore` 标注。\n- 全屏阶段 1.00 → 1.02 缓推：BRIEF 明确要求，手册说「慢推」有生成感，这里只有 1.2 秒、2%，缩小一开始就停，不属于落定后继续漂。\n- 主画面里的图自带文字和蓝色柱子，这是已发布条目的真实封面，所在容器标了 `data-product-ui`；蓝色不属于本条的强调色，本条自己的强调色只有 `#7FD99A`。\n- 入场动效第一帧文字为空会触发 `first_frame_empty`；`poster` 取 3.5 秒，此时画面完整。\n- 1.52–2.0 秒文字和还没缩完的主画面在同一块区域：BRIEF 定死「缩小进行到 40% 时进入」。做法是文字块 `z-index: 1`、小窗 `z-index: 2`，文字先被窗盖住，窗往右下缩开后才露出来，不再有半透明字叠在图上的情况。1.7 秒起窗口左缘已过 x≈1020，次要句右端约 x=1016，两者不挤。\n- 图放大到 1.02 倍会超出容器边缘（被 `overflow: hidden` 裁掉），图片元素上写了 `data-layout-allow-overflow`，否则 hf-check 报 container_overflow。\n",
+    "prompt": "# PROMPT：motion-camera-shrink-to-window\n\n## 照抄复刻\n用 `/hyperframes` 做一个 1920×1080、30 fps、5 秒的「全屏画面缩成小窗让位」动效，底色 `#0F1712`，只有一张主画面和两行字，没有任何其他元素。\n\n做法：\n1. 主画面是一张 1920×1080 的图（本条用 `assets/images/chart-story.jpg`），放进一个 1920×1080 的容器 `#shrink-window`（`overflow: hidden`，`transform-origin: 0 0`），图在容器里铺满四边，没有阴影、描边、发光。容器层级高于文字块（`z-index` 2 对 1），这样文字进入时先被缩小中的窗口盖住，不会叠在图上。\n2. 文字块：左边 120px、下边 64px、宽 1000px，左对齐。标题 120px / 字重 700 / 行高 136px / 字距 -0.02em，色 `#ECF2EE`，其中「拆开」染 `#7FD99A`；次要句 64px / 字重 500 / 行高 80px，色 `#8FA096`，和标题间距 24px。中文用 Noto Sans SC，西文用 Hanken Grotesk，本地 `@font-face` 指向 `assets/fonts/`。\n3. 0.0–1.2 秒：容器全屏，圆角 0；容器里的图 `scale` 1.00 → 1.02，`power1.inOut`，1.2 秒。文字还不可见。\n4. 1.2–2.0 秒：容器一个 tween 缩小：`scale` 1 → 1/3、`x` 0 → 1216、`y` 0 → 656、`borderRadius` 0 → 60px（缩小后看到 20px），`power3.inOut`，0.8 秒。最终小窗 640×360，距右边和下边各 64px。全程 16:9，不拉伸，不换画面，不加阴影。\n5. 1.52 秒（缩小进行到 40%）：标题开始进入；1.67 秒次要句进入（间隔 0.15 秒）。每句 `x` -60 → 0、`opacity` 0 → 1，`expo.out`，0.8 秒，整句一起，不逐字。\n6. 2.47–5.0 秒：小窗和文字完全静止，共 2.53 秒，不呼吸、不漂浮、不再缩放。\n\n需要替换的地方：\n- 文案 `title`、`subtitle`、标题里要染色的词 `accentWord`（必须出现在标题里）。英文：`Now let's take it apart` / `Script, shots, render, one step at a time`，强调词 `apart`；英文会在 1000px 宽里自动折行，文字块底边仍对齐小窗底边。\n- 主画面 `picture`（1920×1080 图片路径）。它通过 `<img>` 上的 `data-var-src=\"picture\"` 生效，只改 `src` 不行，要改变量。\n- 颜色：`bg`、`ink`、`muted`、`accent`。\n- 数字：`hold`（1.2）、`shrinkDuration`（0.8）、`shrinkEase`（power3.inOut）、`pushTo`（1.02）、`windowWidth`（640）、`margin`（64）、`radius`（20）、`textAt`（0.4）、`textGap`（0.15）、`textDuration`（0.8）、`textEase`（expo.out）、`textShift`（60）。小窗位置和缩放倍率由代码按这些数字重算；文字块的 `bottom: 64px` 写在样式里，改了 `margin` 要一起改。\n- 字体用本地 `@font-face`，不要联网取字体。\n\n## 只学手法\n主画面先全屏停 1.2 秒（图缓推到 1.02），再用 0.8 秒（power3.inOut）整块缩成 640×360 的右下角小窗（距右下各 64px，全程 16:9，圆角 0 → 20px）；缩小进行到 40% 时，左侧两行字从左 60px 处依次进入（间隔 0.15 秒，expo.out，0.8 秒）；最后小窗和文字一起静止 2.5 秒。小窗不加阴影，缩小中不换画面。\n",
+    "media": {
+      "video": "/videos/motion-camera-shrink-to-window/preview.mp4",
+      "poster": "/videos/motion-camera-shrink-to-window/poster.jpg",
+      "zip": "/videos/motion-camera-shrink-to-window/source.zip",
+      "source": "/videos/motion-camera-shrink-to-window/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 7170
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 3136
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 1150
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8894
+      },
+      {
+        "path": "project/compositions/shrink.html",
+        "size": 6953
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1149
+      }
+    ],
+    "publishedAt": "2026-12-03T03:21:56.999Z"
+  },
+  {
     "id": "motion-camera-truck-push",
     "layer": "motion",
     "status": "published",
@@ -1089,6 +1844,445 @@ export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
       }
     ],
     "publishedAt": "2026-12-02T17:19:20.875Z"
+  },
+  {
+    "id": "motion-caption-spec-overlay",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "样片角落的制作说明",
+      "en": "Spec Caption on a Sample"
+    },
+    "summary": {
+      "zh": "样片缓慢推近，左下角先长出一根细线，再用遮罩依次显出两行制作说明，停留后原路收回；适合在样片角落标明用什么做的、什么规格。",
+      "en": "A sample drifts in slowly while a thin rule grows in the lower left and two spec lines mask-reveal beside it, hold, then retract; for noting the tool and specs on a sample clip."
+    },
+    "purposes": [
+      "feature",
+      "brand",
+      "any"
+    ],
+    "platforms": [
+      "website",
+      "youtube",
+      "bilibili",
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "样片、作品展示角落的制作信息",
+        "说明只有两行，一行说用什么、一行说规格",
+        "中英文都能用，整行遮罩显出，不按字拆"
+      ],
+      "en": [
+        "A credit or spec note in the corner of a sample or showreel",
+        "Two lines only: what it was made with and its specs",
+        "Works in Chinese and English; the whole line is revealed, not split by character"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "需要长段文字说明",
+        "需要强调的主标题",
+        "说明要盖在亮色或杂乱的画面上（对比度会不够）"
+      ],
+      "en": [
+        "Long text explanations",
+        "A headline that must be the focus",
+        "Captions over bright or busy footage, where contrast falls short"
+      ]
+    },
+    "tags": [
+      "caption",
+      "lower-third",
+      "mask-reveal",
+      "rule",
+      "push-in",
+      "minimal",
+      "overlay"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 5
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "rule",
+        "start": 0.6,
+        "duration": 0.3,
+        "purpose": {
+          "zh": "先画一根线定位置",
+          "en": "A rule marks the spot"
+        },
+        "visual": {
+          "zh": "左下角细线从左长到 96px，强调色，expo.out，0.3 秒",
+          "en": "Thin rule in the lower left grows to 96px in the accent color, expo.out, 0.3 s"
+        },
+        "camera": "push-in",
+        "frame": "/videos/motion-caption-spec-overlay/beats/rule.jpg"
+      },
+      {
+        "id": "lines",
+        "start": 0.9,
+        "duration": 0.72,
+        "purpose": {
+          "zh": "说明依次显出",
+          "en": "The lines reveal in turn"
+        },
+        "visual": {
+          "zh": "两行字从左用遮罩显出，间隔 0.12 秒，每行 0.6 秒，expo.out",
+          "en": "Two lines mask-reveal from the left, 0.12 s apart, 0.6 s each, expo.out"
+        },
+        "camera": "push-in",
+        "copy": {
+          "zh": "用 UIFino 参考库渲染 / 1920×1080 · 30 fps",
+          "en": "Rendered with the UIFino library / 1920×1080 · 30 fps"
+        },
+        "frame": "/videos/motion-caption-spec-overlay/beats/lines.jpg"
+      },
+      {
+        "id": "hold",
+        "start": 1.62,
+        "duration": 2.4,
+        "purpose": {
+          "zh": "让观众读完",
+          "en": "Let the viewer read"
+        },
+        "visual": {
+          "zh": "说明完全不动，只有样片缓推",
+          "en": "Caption stays still; only the sample keeps drifting"
+        },
+        "camera": "push-in",
+        "copy": {
+          "zh": "用 UIFino 参考库渲染 / 1920×1080 · 30 fps",
+          "en": "Rendered with the UIFino library / 1920×1080 · 30 fps"
+        },
+        "frame": "/videos/motion-caption-spec-overlay/beats/hold.jpg"
+      },
+      {
+        "id": "retract",
+        "start": 4.02,
+        "duration": 0.4,
+        "purpose": {
+          "zh": "原路收回",
+          "en": "Retract the same way"
+        },
+        "visual": {
+          "zh": "第二行、第一行、细线依次收回，power3.in，每项 0.28 秒，起点相隔 0.06 秒",
+          "en": "Second line, first line, rule retract in turn, power3.in, 0.28 s each, starts 0.06 s apart"
+        },
+        "camera": "push-in",
+        "copy": {
+          "zh": "用 UIFino 参考库渲染 / 1920×1080 · 30 fps",
+          "en": "Rendered with the UIFino library / 1920×1080 · 30 fps"
+        },
+        "frame": "/videos/motion-caption-spec-overlay/beats/retract.jpg"
+      },
+      {
+        "id": "tail",
+        "start": 4.42,
+        "duration": 0.58,
+        "purpose": {
+          "zh": "只留样片",
+          "en": "Sample only"
+        },
+        "visual": {
+          "zh": "画面只剩样片，缓推到 1.03",
+          "en": "Only the sample remains, finishing its push to 1.03"
+        },
+        "camera": "push-in",
+        "frame": "/videos/motion-caption-spec-overlay/beats/tail.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "startAt",
+        "label": {
+          "zh": "细线起点",
+          "en": "Rule start"
+        },
+        "default": 0.6,
+        "role": "timing",
+        "min": 0,
+        "max": 1.5,
+        "unit": "s"
+      },
+      {
+        "id": "ruleDuration",
+        "label": {
+          "zh": "细线生长时长",
+          "en": "Rule grow duration"
+        },
+        "default": 0.3,
+        "role": "timing",
+        "min": 0.2,
+        "max": 0.6,
+        "unit": "s"
+      },
+      {
+        "id": "ruleLength",
+        "label": {
+          "zh": "细线长度",
+          "en": "Rule length"
+        },
+        "default": 96,
+        "role": "look",
+        "min": 48,
+        "max": 160,
+        "unit": "px"
+      },
+      {
+        "id": "revealDuration",
+        "label": {
+          "zh": "每行显出时长",
+          "en": "Reveal duration per line"
+        },
+        "default": 0.6,
+        "role": "timing",
+        "min": 0.4,
+        "max": 0.9,
+        "unit": "s"
+      },
+      {
+        "id": "textStagger",
+        "label": {
+          "zh": "两行显出间隔",
+          "en": "Gap between line reveals"
+        },
+        "default": 0.12,
+        "role": "timing",
+        "min": 0.08,
+        "max": 0.25,
+        "unit": "s"
+      },
+      {
+        "id": "holdDuration",
+        "label": {
+          "zh": "停留时长",
+          "en": "Hold duration"
+        },
+        "default": 2.4,
+        "role": "timing",
+        "min": 1.5,
+        "max": 3,
+        "unit": "s"
+      },
+      {
+        "id": "retractDuration",
+        "label": {
+          "zh": "收回总时长",
+          "en": "Retract duration"
+        },
+        "default": 0.4,
+        "role": "timing",
+        "min": 0.3,
+        "max": 0.6,
+        "unit": "s"
+      },
+      {
+        "id": "retractStagger",
+        "label": {
+          "zh": "收回起点间隔",
+          "en": "Gap between retract starts"
+        },
+        "default": 0.06,
+        "role": "timing",
+        "min": 0.04,
+        "max": 0.12,
+        "unit": "s"
+      },
+      {
+        "id": "zoomEnd",
+        "label": {
+          "zh": "样片最终缩放",
+          "en": "Sample scale at the end"
+        },
+        "default": 1.03,
+        "role": "motion",
+        "min": 1,
+        "max": 1.08
+      },
+      {
+        "id": "marginLeft",
+        "label": {
+          "zh": "距左边",
+          "en": "Distance from left"
+        },
+        "default": 96,
+        "role": "look",
+        "min": 64,
+        "max": 160,
+        "unit": "px"
+      },
+      {
+        "id": "marginBottom",
+        "label": {
+          "zh": "距下边",
+          "en": "Distance from bottom"
+        },
+        "default": 88,
+        "role": "look",
+        "min": 64,
+        "max": 160,
+        "unit": "px"
+      },
+      {
+        "id": "accentColor",
+        "label": {
+          "zh": "细线颜色",
+          "en": "Rule color"
+        },
+        "default": "#F2B544",
+        "role": "look"
+      },
+      {
+        "id": "ink",
+        "label": {
+          "zh": "第一行字色",
+          "en": "Line 1 color"
+        },
+        "default": "#F4F4F2",
+        "role": "look"
+      },
+      {
+        "id": "muted",
+        "label": {
+          "zh": "第二行字色",
+          "en": "Line 2 color"
+        },
+        "default": "#8A8A8E",
+        "role": "look"
+      },
+      {
+        "id": "line1",
+        "label": {
+          "zh": "第一行文字",
+          "en": "Line 1"
+        },
+        "default": "用 UIFino 参考库渲染",
+        "role": "content"
+      },
+      {
+        "id": "line2",
+        "label": {
+          "zh": "第二行文字",
+          "en": "Line 2"
+        },
+        "default": "1920×1080 · 30 fps",
+        "role": "content"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "line1",
+      "line2",
+      "sample",
+      "accentColor",
+      "ink",
+      "muted",
+      "marginLeft",
+      "marginBottom",
+      "ruleLength",
+      "startAt",
+      "ruleDuration",
+      "revealDuration",
+      "textStagger",
+      "holdDuration",
+      "retractDuration",
+      "retractStagger",
+      "zoomEnd"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "lt-side-rule",
+        "title": "Lower Third — Side Rule",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "lt-mask-reveal",
+        "title": "Lower Third — Mask Reveal",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "lower-third-bild",
+        "title": "Lower Third — BILD Style",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "asset",
+        "name": "motion-data-count-up preview frame at 3.2 s",
+        "license": "Apache-2.0"
+      },
+      {
+        "kind": "font",
+        "name": "Noto Sans SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "IBM Plex Sans",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "JetBrains Mono",
+        "license": "OFL-1.1"
+      }
+    ],
+    "poster": 3,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-caption-spec-overlay\n\n## LOOK\n- 色值：中性色 3 个，强调色 1 个。底 `#0E0E10`（只在样片没加载时露出，平时被样片盖住）；说明第一行 `#F4F4F2`；说明第二行 `#8A8A8E`；细线用强调色 `#F2B544`（面积 96×2px，远小于 10%）。BRIEF 里的线色 `#26262A` 压在样片的深绿底上看不见，所以细线改用强调色，这是有意的取舍。\n- 样片：`project/assets/media/sample.jpg`，1920×1080，取自本库已发布条目 `motion-data-count-up` 的 `public/videos/motion-data-count-up/preview.mp4` 第 3.2 秒（数字「12,480」和「次部署 · 本周」都完整、没被裁断，左下角是空的）。铺满整个画布（`object-fit: cover`，0,0 起，1920×1080），四边都到头。\n- 字体：第一行 IBM Plex Sans（西文）加 Noto Sans SC（中文），文件 `assets/fonts/ibm-plex-sans.woff2`、`assets/fonts/noto-sans-sc.woff2`，由门禁按用到的字生成子集；第二行用等宽字体 JetBrains Mono 400（OFL-1.1，取自 hyperframes 的 code-editorial 预设，未做子集），文件 `assets/fonts/JetBrainsMono-400.woff2`，许可文本 `assets/fonts/OFL-jetbrains-mono.txt`。全部本地 `@font-face`，两个正文字体族加一个等宽字体，符合手册规则 6。\n- 字号两档：第一行 28px（字重 500，行高 40px，颜色 `#F4F4F2`）；第二行 22px（JetBrains Mono，字重 400，行高 32px，颜色 `#8A8A8E`，不加字距）。\n- 对比度：说明字压在样片的深绿底（约 `#101A14`）上，第一行约 17:1，第二行约 5:1，都不低于 4.5:1。所以文字下面不加任何压暗层，也就没有色带风险。\n- 圆角：无。阴影：无。没有底框、标签、毛玻璃。\n- 位置：说明块左边距画布左边 96px，块底边距画布下边 88px，竖着排：细线（高 2px，下面空 24px）、第一行、空 8px、第二行，左对齐。\n\n## MOTION\n- 样片缓推：整段 5 秒，`scale` 从 1 到 1.03，`power2.inOut`，缩放中心在画面正中。静帧靠它显得在动。\n- 细线：0.60 秒起，`scaleX` 从 0 长到 1，对应宽度从 0 到 96px，起点在左端，`expo.out`，0.3 秒，到 0.90 秒长完。\n- 两行字：用 `clip-path` 从左向右遮罩显出（`inset(0 100% 0 0)` 到 `inset(0 0% 0 0)`），同时从左偏 20px 滑到位，`expo.out`，每行 0.6 秒。第一行 0.90 秒起，第二行晚 0.12 秒，1.02 秒起，1.62 秒全部落定。文字整行一起被遮罩带出，不逐字。\n- 停留：1.62 到 4.02 秒共 2.4 秒，说明块完全不动（只有样片在缓推）。\n- 收回：顺序相反，`clip-path` 从右向左收（反向），同时滑回左偏 20px，`power3.in`，每项 0.28 秒，三项起点相隔 0.06 秒：第二行 4.02 秒起、第一行 4.08 秒起、细线 4.14 秒起（`scaleX` 1 到 0）。到 4.42 秒收完，整个收回用时 0.4 秒。\n- 4.42 到 5.0 秒只剩样片继续缓推。\n- 缓动只用三种：`expo.out`（到达）、`power3.in`（退场）、`power2.inOut`（样片缓推）。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| rule | 0.60 - 0.90 | 左下角一根细线从左长到 96px | 样片缓推 | 无 | 无 |\n| lines | 0.90 - 1.62 | 两行说明依次从左遮罩显出，间隔 0.12 秒 | 样片缓推 | 无 | 用 UIFino 参考库渲染 / 1920×1080 · 30 fps |\n| hold | 1.62 - 4.02 | 说明完全不动 | 样片缓推 | 无 | 同上 |\n| retract | 4.02 - 4.42 | 第二行、第一行、细线依次收回 | 样片缓推 | 无 | 同上 |\n| tail | 4.42 - 5.00 | 只剩样片 | 样片缓推到 1.03 | 无 | 无 |\n\n英文版：「Rendered with the UIFino library / 1920×1080 · 30 fps」，改变量 `line1`、`line2` 即可。文字是整行遮罩，不按字拆，所以中英文计时完全一样。英文第一行在 28px 下约 420px 宽，放得下。\n\n## 参数接线\n全部参数都是 `project/compositions/caption.html` 根元素 `data-composition-variables` 里的变量，默认值与脚本里常量表 `D` 一致；用户的 AI 在 `index.html` 挂载处用 `data-variable-values` 覆盖。\n- 内容：`line1`「用 UIFino 参考库渲染」、`line2`「1920×1080 · 30 fps」、`sample`（样片路径，1920×1080 图片，默认 `assets/media/sample.jpg`）。\n- 外观：`accentColor` #F2B544（细线）、`ink` #F4F4F2、`muted` #8A8A8E、`marginLeft` 96、`marginBottom` 88、`ruleLength` 96。\n- 时间与动作：`startAt` 0.6、`ruleDuration` 0.3、`revealDuration` 0.6、`textStagger` 0.12、`holdDuration` 2.4、`retractDuration` 0.4、`retractStagger` 0.06、`zoomEnd` 1.03。每项收回的时长不是变量，等于 `retractDuration − 2 × retractStagger`（默认 0.28 秒）。\n- 不是变量的常量（在 `caption.html` 里改）：左滑 20px（脚本里的 `slideX`）、缓动名称、字号 28 和 22、行高 40 和 32、细线高 2px、细线与文字间距 24px、两行间距 8px、样片缓推总时长 5 秒。\n- 范围：默认值下 `startAt + ruleDuration + textStagger + revealDuration + holdDuration + retractDuration` 必须不超过 5 秒，改大停留或起点时要同步想想会不会超出片长；各变量取值范围见 entry.json。\n\n## 禁用项\n实色底框、圆角标签、毛玻璃、文字逐字打出、取景框、REC 红点这类假录像界面、说明文字下面的压暗渐变、细线之外的装饰、点击光圈、弹跳、呼吸或漂浮循环、说明块淡入加上滑。\n\n## 已知取舍\n- 门禁规则 F7（字号底线 28px）：第二行按 BRIEF 定死 22px，已在元素上写 `data-lint-ignore=\"F7:...\"`；HyperFrames 的 `text_below_floor` 警告同源，保留不修。主说明在第一行 28px，第二行是规格附注。\n- 第二行等宽字体 JetBrains Mono 不在门禁的精选字体里，所以文件是从 hyperframes 预设里直接拷来的完整拉丁字形（约 21 KB），不走门禁的子集生成；文件名用大小写混合，门禁不会把它当成精选字体去查。西文和 × · 符号都在这个字体里，中文不会出现在第二行。\n- BRIEF 线色 `#26262A` 在样片上不可见，改用强调色 `#F2B544`（见 LOOK）。\n- 样片最大放大到 1.03 倍，源图正好是 1920×1080，推近后会比原图多放大 3%，缓推中肉眼看不出发虚；要更锐就换更大的样片图。\n- 样片本身含「12,480」数字，是被引用条目里的画面内容，不是本条的屏幕文案。画面中央的大字比左下角的说明抢眼，这是样片的内容决定的：库里已发布的动效成片都是居中大字，没有一帧是留白的。本条只示范说明块的做法，换成自己的样片图时这个问题不存在。\n- 入场第一帧只有样片，说明块是空的（`first_frame_empty` 类提示不用修）；`poster` 取 3.0 秒，说明块完整的一帧。\n",
+    "prompt": "# PROMPT：motion-caption-spec-overlay\n\n## 照抄复刻\n用 `/hyperframes` 复刻一段 5 秒、1920×1080、30 fps 的「样片角落说明」：一张样片铺满画布，缓慢推近，左下角先长出一根细线，再用遮罩依次显出两行说明，停留后原路收回。样片全程不动手脚，只做缓推。\n\n数字照抄：\n- 样片：全出血，`scale` 从 1 到 1.03，整段 5 秒，`power2.inOut`，中心缩放。\n- 说明块：左边距 96px，底边距 88px，竖排：细线、间距 24px、第一行、间距 8px、第二行，左对齐。无底框、无标签、无毛玻璃，文字下面不加压暗。\n- 细线：2px 高，强调色 `#F2B544`，0.60 秒起从左端 `scaleX` 0 到 1，宽度 0 到 96px，0.3 秒，`expo.out`。\n- 第一行：28px，字重 500，`#F4F4F2`；0.90 秒起，`clip-path: inset(0 100% 0 0)` 到 `inset(0 0% 0 0)`，同时从左偏 20px 滑到位，0.6 秒，`expo.out`。整行显出，不逐字。\n- 第二行：22px，字重 400，等宽字体（JetBrains Mono），`#8A8A8E`；动作和第一行一样，晚 0.12 秒（1.02 秒起）。\n- 停留：1.62 到 4.02 秒共 2.4 秒，说明不动。\n- 收回：顺序相反，`clip-path` 从右向左收，同时滑回左偏 20px，`power3.in`，每项 0.28 秒：第二行 4.02 秒起、第一行 4.08 秒起、细线 4.14 秒起（`scaleX` 1 到 0），4.42 秒收完，整段 0.4 秒。\n- 字体：第一行 IBM Plex Sans 加 Noto Sans SC，第二行 JetBrains Mono，都是本地 `@font-face`，不联网取字体。底色 `#0E0E10`，说明字压在样片的暗色区域上，对比度不低于 4.5:1。\n\n需要替换的地方：\n- 第一行文字、第二行文字（英文例：Rendered with the UIFino library / 1920×1080 · 30 fps）。\n- 样片图（1920×1080，选构图完整、左下角留空的一帧）。\n- 强调色（细线）、两行字色。\n- 左边距、下边距、细线长度。\n- 停留时长、收回时长、样片最终缩放倍数。\n\n## 只学手法\n角标说明要轻：左下角细线 0.3 秒从 0 长到 96px，两行字从左遮罩显出、间隔 0.12 秒；停留 2.4 秒，再用 0.4 秒顺序相反地收回；样片全程 1.00 到 1.03 缓推，让静帧像在动。\n",
+    "media": {
+      "video": "/videos/motion-caption-spec-overlay/preview.mp4",
+      "poster": "/videos/motion-caption-spec-overlay/poster.jpg",
+      "zip": "/videos/motion-caption-spec-overlay/source.zip",
+      "source": "/videos/motion-caption-spec-overlay/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 6901
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 2220
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 1424
+      },
+      {
+        "path": "project/assets/fonts/OFL-jetbrains-mono.txt",
+        "size": 4524
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8854
+      },
+      {
+        "path": "project/compositions/caption.html",
+        "size": 7085
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1228
+      }
+    ],
+    "publishedAt": "2026-12-03T03:22:29.212Z"
   },
   {
     "id": "motion-caption-word-highlight",
@@ -2480,6 +3674,374 @@ export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
     "publishedAt": "2026-12-02T14:25:31.411Z"
   },
   {
+    "id": "motion-data-ease-compare",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "三种减速并排对照",
+      "en": "Three Eases Side by Side"
+    },
+    "summary": {
+      "zh": "三个点同时出发、用同样的 1.2 秒跑完同一段轨道，只是减速曲线不同；每条轨道下面配参数卡和用真实缓动函数画出的曲线图，曲线上的点和轨道上的点逐帧对应；适合讲清缓动差别或展示动效参数。",
+      "en": "Three dots leave on the same frame and cover the same track in the same 1.2 s, only the deceleration curve differs; each has a spec card with a curve sampled from the real easing function, and the dot on the curve tracks the dot on the track frame by frame; for explaining eases or showing motion specs."
+    },
+    "purposes": [
+      "feature",
+      "tutorial",
+      "brand",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "要把几种效果和它们的参数配成对，一眼比出差别",
+        "讲缓动、时长这类可以用数字描述的动效参数",
+        "中英文都能用，三列对照"
+      ],
+      "en": [
+        "Pairing several effects with their parameters so differences read at a glance",
+        "Explaining eases or durations that can be described in numbers",
+        "Works in Chinese and English, three columns"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "只讲一个效果的画面",
+        "需要弹簧、回弹这类带过冲曲线的对比",
+        "超过四列的对照"
+      ],
+      "en": [
+        "A screen about one effect only",
+        "Comparisons of springs or overshooting curves",
+        "More than four columns"
+      ]
+    },
+    "tags": [
+      "data",
+      "ease",
+      "comparison",
+      "curve",
+      "side-by-side",
+      "spec-card",
+      "minimal"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 6
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "in",
+        "start": 0,
+        "duration": 1.2,
+        "purpose": {
+          "zh": "标题落定，轨道和参数卡出现",
+          "en": "Title lands, tracks and spec cards appear"
+        },
+        "visual": {
+          "zh": "标题模糊 10px 到 0（0.25 秒）；三条轨道线从左画出（0.7 秒 expo.out，错开 0.1 秒）；参数卡晚 0.15 秒从上往下揭开",
+          "en": "Title blurs 10 px to 0 (0.25 s); three track lines draw from the left (0.7 s expo.out, 0.1 s apart); spec cards reveal top-down 0.15 s later"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "同样 1.2 秒，三种减速",
+          "en": "Same 1.2 s, three ways to slow down"
+        },
+        "frame": "/videos/motion-data-ease-compare/beats/in.jpg"
+      },
+      {
+        "id": "run1",
+        "start": 1.2,
+        "duration": 1.2,
+        "purpose": {
+          "zh": "第一遍：三个点同时出发同时到达",
+          "en": "First run: three dots leave and arrive together"
+        },
+        "visual": {
+          "zh": "轨道点 x 0 到 480px，缓动分别为 power1.out、power3.out、expo.out；曲线点横向匀速、纵向走同一缓动；走过的曲线同步画出",
+          "en": "Track dots move 0 to 480 px on power1.out, power3.out, expo.out; curve dots go linear across and on the same ease up; the traveled curve is drawn in step"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "power1.out / power3.out / expo.out",
+          "en": "power1.out / power3.out / expo.out"
+        },
+        "frame": "/videos/motion-data-ease-compare/beats/run1.jpg"
+      },
+      {
+        "id": "rest",
+        "start": 2.4,
+        "duration": 0.6,
+        "purpose": {
+          "zh": "停 0.6 秒，点回到起点",
+          "en": "Pause 0.6 s, dots reset"
+        },
+        "visual": {
+          "zh": "点停在终点 0.3 秒；2.7 到 2.82 秒淡出，回起点后 2.82 到 2.94 秒淡入",
+          "en": "Dots rest at the end 0.3 s; fade out 2.7 to 2.82 s, return and fade in 2.82 to 2.94 s"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-data-ease-compare/beats/rest.jpg"
+      },
+      {
+        "id": "run2",
+        "start": 3,
+        "duration": 1.2,
+        "purpose": {
+          "zh": "第二遍：和第一遍逐帧相同",
+          "en": "Second run: frame-identical to the first"
+        },
+        "visual": {
+          "zh": "同样的补间再跑一次，1.2 秒",
+          "en": "The same tweens run again, 1.2 s"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-data-ease-compare/beats/run2.jpg"
+      },
+      {
+        "id": "hold",
+        "start": 4.2,
+        "duration": 1.8,
+        "purpose": {
+          "zh": "停在终点，让观众读完",
+          "en": "Rest at the end so it can be read"
+        },
+        "visual": {
+          "zh": "完全静止，点停在终点",
+          "en": "Fully still, dots at the end"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-data-ease-compare/beats/hold.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "title",
+        "label": {
+          "zh": "标题",
+          "en": "Title"
+        },
+        "default": "同样 1.2 秒，三种减速",
+        "role": "content"
+      },
+      {
+        "id": "durationUnit",
+        "label": {
+          "zh": "时长单位",
+          "en": "Duration unit"
+        },
+        "default": "秒",
+        "role": "content"
+      },
+      {
+        "id": "easeA",
+        "label": {
+          "zh": "第一列缓动",
+          "en": "Ease A"
+        },
+        "default": "power1.out",
+        "role": "motion"
+      },
+      {
+        "id": "easeB",
+        "label": {
+          "zh": "第二列缓动",
+          "en": "Ease B"
+        },
+        "default": "power3.out",
+        "role": "motion"
+      },
+      {
+        "id": "easeC",
+        "label": {
+          "zh": "第三列缓动",
+          "en": "Ease C"
+        },
+        "default": "expo.out",
+        "role": "motion"
+      },
+      {
+        "id": "runDuration",
+        "label": {
+          "zh": "每遍时长",
+          "en": "Run duration"
+        },
+        "default": 1.2,
+        "min": 0.8,
+        "max": 1.5,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "firstRun",
+        "label": {
+          "zh": "第一遍起点",
+          "en": "First run start"
+        },
+        "default": 1.2,
+        "min": 1,
+        "max": 1.2,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "pause",
+        "label": {
+          "zh": "两遍之间的停顿",
+          "en": "Pause between runs"
+        },
+        "default": 0.6,
+        "min": 0.5,
+        "max": 1,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "accentColor",
+        "label": {
+          "zh": "强调色",
+          "en": "Accent color"
+        },
+        "default": "#2F5BFF",
+        "role": "look"
+      },
+      {
+        "id": "bg",
+        "label": {
+          "zh": "底色",
+          "en": "Background"
+        },
+        "default": "#E8E6E1",
+        "role": "look"
+      },
+      {
+        "id": "ink",
+        "label": {
+          "zh": "主字色",
+          "en": "Text color"
+        },
+        "default": "#1C1C1A",
+        "role": "look"
+      },
+      {
+        "id": "muted",
+        "label": {
+          "zh": "次要字色",
+          "en": "Secondary text color"
+        },
+        "default": "#6E6C66",
+        "role": "look"
+      },
+      {
+        "id": "rule",
+        "label": {
+          "zh": "线色",
+          "en": "Line color"
+        },
+        "default": "#D3D0C8",
+        "role": "look"
+      },
+      {
+        "id": "card",
+        "label": {
+          "zh": "卡片底色",
+          "en": "Card fill"
+        },
+        "default": "#F2F0EB",
+        "role": "look"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "title",
+      "durationUnit",
+      "easeA",
+      "easeB",
+      "easeC",
+      "runDuration",
+      "firstRun",
+      "pause",
+      "accentColor",
+      "bg",
+      "ink",
+      "muted",
+      "rule",
+      "card"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "keyframe-scrub-stack",
+        "title": "Keyframe Scrub Stack",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "mk-specs-list",
+        "title": "Specs Checklist",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Sans SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "IBM Plex Sans",
+        "license": "OFL-1.1"
+      }
+    ],
+    "poster": 3.3,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-data-ease-compare\n\n## LOOK\n- 色值（中性色 5 个，强调色 1 个）：底 `#E8E6E1`；主字、曲线走过的部分、终点刻度 `#1C1C1A`；次要字、完整曲线 `#6E6C66`；线 `#D3D0C8`（轨道、起点刻度、卡片边、对角参考线）；卡片底 `#F2F0EB`；强调色 `#2F5BFF`（只染三个轨道点和三个曲线点，面积远小于 10%，三条轨道同一个颜色，没有渐变）。\n- 字体：数字和西文 IBM Plex Sans（`assets/fonts/ibm-plex-sans.woff2`），中文 Noto Sans SC（`assets/fonts/noto-sans-sc.woff2`），都是门禁按用到的字生成的本地子集，OFL。\n- 字号三档：标题 120px（字重 600，字距 -0.02em，行高 140px；标题超过 14 个字符时改用 64px，英文版走这条）；缓动名 36px（字重 600，行高 44px）；时长 28px（字重 400，行高 36px）。\n- 圆角只有一档：卡片 16px；点是圆形。阴影：无。没有玻璃、渐变、辉光。\n- 版面（1920×1080）：三列，列宽 528px，列间距 48px，左边距 120px，三列左边缘 x = 120 / 696 / 1272，右边缘 1800px。\n  - 标题：左 120px，上 150px，宽 1680px。\n  - 轨道：线长 480px、高 4px，左端 x = 列左 + 24px，纵向中心 y = 530px；起点刻度（`#D3D0C8`）和终点刻度（`#1C1C1A`）都是 2×32px。\n  - 轨道点：直径 32px，起点圆心压在起点刻度上，终点圆心压在终点刻度上，圆心走过 480px。\n  - 参数卡：宽 528px、高 240px，上边 y = 610px，边 2px `#D3D0C8`，圆角 16px。缓动名在左（左内边距 24px，卡内 y = 22px），时长在右（右内边距 24px，卡内 y = 26px）。\n  - 曲线图：160×100px，水平居中；位置从卡片边框内侧起算：左 184px、上 94px（边框 2px，所以比卡片几何中心偏右、偏下 2px）。里面三样：对角参考线（匀速，2px，`#D3D0C8`）、完整曲线（2px，`#6E6C66`）、已走过的曲线（4px，`#1C1C1A`，圆头）。曲线点直径 16px。\n- 曲线用 `gsap.parseEase(缓动名)` 拿到真实缓动函数，在 0 到 1 上均匀采 64 段共 65 个点连成折线（≥ 60 点），横轴是时间，纵轴是进度，原点在左下。\n- 屏幕文案只有三类：标题、三个缓动名、三个时长，没有任何标签和注释。\n\n## MOTION\n- 同一条时间线驱动，没有任何回调。每一遍里每列四个补间同一帧开始、同一时长 1.2 秒：\n  - 轨道点：`x` 0 到 480px，缓动 = 该列的缓动；\n  - 曲线点横向：`x` 0 到 160px，匀速；\n  - 曲线点纵向：`y` 100px 到 0，缓动 = 该列的缓动；\n  - 已走过的曲线：遮罩 `clip-path: inset(-6px 160px -6px -6px)` 到 `inset(-6px 0px -6px -6px)`，匀速，右边缘始终等于曲线点的横坐标。\n  - 所以任何一帧里，轨道点的位置 = 480 × 缓动(进度)，曲线点 = (160 × 进度，100 × (1 − 缓动(进度)))，两边逐帧对应。\n- 三列缓动：`power1.out`、`power3.out`、`expo.out`（都是减速，没有弹簧和回弹）。\n- 入场（0.1 到 1.2 秒）：标题模糊 10px 到 0 加透明度，0.25 秒 `power4.out`，0.1 秒起；轨道线从左画出（`scaleX` 0 到 1，0.7 秒 `expo.out`），三列起点 0.2 / 0.3 / 0.4 秒；刻度和轨道点透明度 0.2 秒，比轨道线晚 0.25 秒开始（线画出约一半时才出现，避免端点先于线）；参数卡从上往下揭开（`clip-path` 0.7 秒 `expo.out`），比轨道晚 0.15 秒。\n- 第一遍 1.2 到 2.4 秒；停在终点，0.3 秒不动；2.7 到 2.82 秒轨道点、曲线点、走过的曲线一起淡出（0.12 秒 `power3.in`），2.82 秒回到起点并在 2.82 到 2.94 秒淡入；3.0 秒第二遍开始，到 4.2 秒。「中间停 0.6 秒」指 2.4 到 3.0 秒没有任何点在跑。\n- 4.2 到 6.0 秒完全静止，共 1.8 秒（≥ 1.2 秒），点停在终点。\n- 运动模糊：`index.html` 根上 `data-motion-blur=\"on\"`，成片里最快的几帧（第二遍起跑、expo.out 约每帧 90px）有明显横向拖影，已在 `draft.mp4` 上看过。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| in | 0.0 - 1.2 | 标题模糊落定；三条轨道从左画出；三张参数卡从上往下揭开 | 固定 | 无 | 同样 1.2 秒，三种减速 / power1.out / power3.out / expo.out / 1.2 秒 |\n| run1 | 1.2 - 2.4 | 三个点同一帧出发，1.2 秒同时到达，曲线上的点同步走 | 固定 | 无 | 同上 |\n| rest | 2.4 - 3.0 | 点停在终点；2.7 - 2.94 秒淡出回起点再淡入 | 固定 | 无 | 同上 |\n| run2 | 3.0 - 4.2 | 第二遍，和第一遍逐帧相同 | 固定 | 无 | 同上 |\n| hold | 4.2 - 6.0 | 完全静止 | 固定 | 无 | 同上 |\n\n英文版：「Same 1.2 s, three ways to slow down」，时长单位变量填 `s`。已临时用英文跑过门禁的截图确认标题自动用 64px、不换行不溢出。\n\n## 参数接线\n全部参数都是 `project/compositions/ease.html` 根元素 `data-composition-variables` 里的变量，用户的 AI 在 `index.html` 挂载处用 `data-variable-values` 覆盖。默认值与脚本里的 `D` 表一致：\n- 内容：`title`（同样 1.2 秒，三种减速）、`durationUnit`（秒，英文 `s`）、`easeA` power1.out、`easeB` power3.out、`easeC` expo.out。缓动名既显示在卡上，也决定曲线和点的运动，换成别的 GSAP 减速缓动（如 `power2.out`、`circ.out`）整条自动跟着变。\n- 时间：`runDuration` 1.2（0.8 到 1.5）、`firstRun` 1.2（1 到 1.2）、`pause` 0.6（0.5 到 1）。第二遍起点 = `firstRun` + `runDuration` + `pause`，淡出起点 = 第一遍结束 + `pause` − 0.3 秒。范围内最后一遍仍有 ≥ 1.2 秒的静止。\n- 外观：`accentColor` `#2F5BFF`、`bg` `#E8E6E1`、`ink` `#1C1C1A`、`muted` `#6E6C66`、`rule` `#D3D0C8`、`card` `#F2F0EB`。\n- `title` 是普通字符串：标题里的「1.2」不会跟着 `runDuration` 变，改时长时要手动改标题。\n- 不是变量的常量（在 `ease.html` 脚本顶部 `TRACK`、`GW`、`GH`、`STEPS`、`CLIP_Y` 和样式里改）：轨道长 `TRACK` 480、曲线图 `GW`×`GH` 160×100、采样段数 `STEPS` 64、遮罩外扩 `CLIP_Y` −6px、版面数字、淡出 0.12 秒、入场时间。`index.html` 和场景的 `data-duration` 6 也不是变量。\n- 换成英文或新字符后重跑一次门禁，字体子集才会补上新字。\n\n## 禁用项\n弹簧、回弹、elastic、back 类曲线；每条轨道不同颜色或渐变；卡片阴影、玻璃；点击光圈；标签、编号、画面上的说明；用回调同步点的位置；呼吸、漂浮；曲线图以外的装饰。\n\n## 已知取舍\n- 门禁警告 `cream-palette`：底色 `#E8E6E1` 是任务书定死的 stone 暖灰，按手册第 10 节第 16 条写在这里即可。\n- 淡出的 0.12 秒里，终点刻度会从半透明的点后面透出来。只有 4 帧，不再为它加遮挡。\n- 3 个轨道点同色同大小，要看清「谁先到」靠它们的位置，不靠颜色，这是任务书的要求。\n- 曲线图只有 160×100，这是任务书定的尺寸，所以放在 528px 的卡里左右有空白，曲线居中。\n- 入场动效第一帧为空，`poster` 取 3.3 秒：第二遍跑到 0.3 秒，三个点分得最开。\n",
+    "prompt": "# PROMPT：motion-data-ease-compare\n\n## 照抄复刻\n用 `/hyperframes` 做一个 1920×1080、30 fps、6 秒的「三种减速并排对照」动效。底色 `#E8E6E1`，主字 `#1C1C1A`，次要字 `#6E6C66`，线 `#D3D0C8`，卡片底 `#F2F0EB`，强调色 `#2F5BFF`（只给点用）。字体用本地 `@font-face`：西文 IBM Plex Sans，中文思源黑体，不要联网取字体。根上加 `data-motion-blur=\"on\"`。\n\n做法：\n1. 标题「同样 1.2 秒，三种减速」，120px、字重 600、字距 -0.02em，左 120px、上 150px，一句话，之后不再动。\n2. 三列，每列宽 528px，列间距 48px，左边缘 x = 120 / 696 / 1272。每列上面是轨道：一条 480px 长、4px 高的线（`#D3D0C8`），纵向中心 y = 530px，左端 x = 列左 + 24px，两端各一个 2×32px 的刻度（起点 `#D3D0C8`、终点 `#1C1C1A`），一个直径 32px 的圆点，圆心从起点刻度走到终点刻度，共 480px。\n3. 每列下面是参数卡：宽 528px、高 240px、上边 y = 610px，2px `#D3D0C8` 边、16px 圆角、底 `#F2F0EB`，无阴影。左上写缓动名（36px、字重 600、行高 44px、左内边距 24px、距边框内侧上 22px），右上写时长「1.2 秒」（28px、字重 400、行高 36px、次要字色、右内边距 24px、上 26px）。标题行高 140px。曲线图 160×100 放在卡内：距边框内侧左 184px、上 94px（比卡片几何中心偏右、偏下 2px）：用 `gsap.parseEase(缓动名)` 在 0 到 1 上采 64 段（65 个点）连成折线，横轴时间、纵轴进度、原点在左下；叠三层：对角匀速线（2px，`#D3D0C8`）、完整曲线（2px，`#6E6C66`）、走过的曲线（4px，`#1C1C1A`，圆头）；再加一个直径 16px 的强调色点。\n4. 三列缓动依次是 `power1.out`、`power3.out`、`expo.out`，不要弹簧和回弹。\n5. 全部用一条 GSAP 时间线，不用回调同步。每一遍里每列四个补间同一帧开始、同样 1.2 秒：轨道点 `x` 0 到 480（该列缓动）；曲线点 `x` 0 到 160（匀速）；曲线点 `y` 100 到 0（该列缓动）；走过的曲线用 `clip-path: inset(-6px 160px -6px -6px)` 到 `inset(-6px 0px -6px -6px)`（匀速）。这样两个点每帧对应。\n6. 节拍：刻度和轨道点比轨道线晚 0.25 秒开始淡入（0.2 秒）；0.1 秒标题模糊 10px 到 0（0.25 秒 `power4.out`）；0.2 / 0.3 / 0.4 秒三条轨道线从左画出（`scaleX`，0.7 秒 `expo.out`）；比轨道晚 0.15 秒三张卡从上往下揭开（`clip-path`，0.7 秒 `expo.out`）；1.2 到 2.4 秒第一遍；停在终点 0.3 秒，2.7 到 2.82 秒点和走过的曲线淡出，2.82 秒回起点再淡入（各 0.12 秒）；3.0 到 4.2 秒第二遍；4.2 到 6.0 秒完全静止，点停在终点。\n7. 不要加任何标签、编号、阴影、玻璃、渐变。\n\n需要替换的地方（都是场景根上的变量，在挂载处用 `data-variable-values` 传）：\n- 文案：`title`、`durationUnit`（秒，英文 `s`）；缓动：`easeA`、`easeB`、`easeC`（换成别的减速缓动，曲线和点自动跟着变）。\n- 时间：`runDuration` 1.2、`firstRun` 1.2、`pause` 0.6。\n- 颜色：`accentColor`、`bg`、`ink`、`muted`、`rule`、`card`。\n- 标题里的「1.2」是普通文字，改 `runDuration` 时要一起改。标题超过 14 个字符时字号自动改成 64px（英文）。\n\n## 只学手法\n把效果和参数配成对：三个点用同一条时间线、同样 1.2 秒跑同一段 480px，只换缓动（`power1.out` / `power3.out` / `expo.out`）；每个点下面的参数卡里放用真实缓动函数采样 64 段画出的 160×100 曲线，曲线上的点横向匀速、纵向走同一个缓动，和轨道上的点每帧对应；跑两遍，中间停 0.6 秒，最后停在终点 1.8 秒。\n",
+    "media": {
+      "video": "/videos/motion-data-ease-compare/preview.mp4",
+      "poster": "/videos/motion-data-ease-compare/poster.jpg",
+      "zip": "/videos/motion-data-ease-compare/source.zip",
+      "source": "/videos/motion-data-ease-compare/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 7298
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 3790
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 1001
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8854
+      },
+      {
+        "path": "project/compositions/ease.html",
+        "size": 11351
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1171
+      }
+    ],
+    "publishedAt": "2026-12-03T03:23:32.632Z"
+  },
+  {
     "id": "motion-headline-settle",
     "layer": "motion",
     "status": "published",
@@ -2751,6 +4313,427 @@ export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
       }
     ],
     "publishedAt": "2026-12-02T08:35:53.877Z"
+  },
+  {
+    "id": "motion-list-activity-feed",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "活动记录逐条出现",
+      "en": "Activity Feed Build-up"
+    },
+    "summary": {
+      "zh": "一列带时间的活动记录按不等间隔逐条出现，旧条目逐级变暗，左侧细线和圆点同步生长，最后一条用强调色停住等你确认；适合讲「AI 在替你干活」的进展。",
+      "en": "A timestamped activity log appears one entry at a time on uneven gaps, older entries step down in brightness, a thin timeline grows with them, and the last entry stops in the accent color waiting for you; for showing an AI working on your behalf."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "changelog",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "展示一件事被一步步做完的过程",
+        "需要克制、像产品更新片的文字列表",
+        "中英文文案都能用，5 条左右"
+      ],
+      "en": [
+        "Showing a task being done step by step",
+        "A restrained text list in a product-update style",
+        "Works for Chinese and English copy, about 5 entries"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "每条都要停很久、逐条细读的长列表",
+        "需要头像、图标或卡片的活动流"
+      ],
+      "en": [
+        "Long lists where every entry needs a long read",
+        "Activity streams that need avatars, icons or cards"
+      ]
+    },
+    "tags": [
+      "list",
+      "timeline",
+      "activity",
+      "stagger",
+      "dim",
+      "minimal"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 5
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "first",
+        "start": 0,
+        "duration": 0.85,
+        "purpose": {
+          "zh": "开场留白后第一条出现",
+          "en": "First entry after a short empty start"
+        },
+        "visual": {
+          "zh": "0.4 秒空底，第一条上移 12px 淡入，圆点同时出现",
+          "en": "0.4 s of empty ground, then the first entry rises 12 px and fades in with its dot"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "09:12 收到需求",
+          "en": "09:12 Brief received"
+        },
+        "frame": "/videos/motion-list-activity-feed/beats/first.jpg"
+      },
+      {
+        "id": "second",
+        "start": 0.85,
+        "duration": 0.7,
+        "purpose": {
+          "zh": "第二条出现，第一条降一级",
+          "en": "Second entry, first steps down"
+        },
+        "visual": {
+          "zh": "第二条入场，竖线 0.3 秒长到它，第一条降到 82%",
+          "en": "Second entry arrives, the line grows to it in 0.3 s, the first drops to 82%"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "09:13 拆成三个分镜",
+          "en": "09:13 Split into three shots"
+        },
+        "frame": "/videos/motion-list-activity-feed/beats/second.jpg"
+      },
+      {
+        "id": "third",
+        "start": 1.55,
+        "duration": 0.4,
+        "purpose": {
+          "zh": "间隔变短，节奏加快",
+          "en": "A shorter gap speeds up the rhythm"
+        },
+        "visual": {
+          "zh": "第三条入场，前两条各降一级",
+          "en": "Third entry arrives, the two before step down"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "09:15 渲染出第一版",
+          "en": "09:15 First render done"
+        },
+        "frame": "/videos/motion-list-activity-feed/beats/third.jpg"
+      },
+      {
+        "id": "fourth",
+        "start": 1.95,
+        "duration": 0.9,
+        "purpose": {
+          "zh": "第四条出现后留出一段等待",
+          "en": "A long wait after the fourth"
+        },
+        "visual": {
+          "zh": "第四条入场，之后停 0.6 秒",
+          "en": "Fourth entry arrives, then 0.6 s of stillness"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "09:16 自检通过",
+          "en": "09:16 Self-check passed"
+        },
+        "frame": "/videos/motion-list-activity-feed/beats/fourth.jpg"
+      },
+      {
+        "id": "last",
+        "start": 2.85,
+        "duration": 0.3,
+        "purpose": {
+          "zh": "最后一条出现，用强调色",
+          "en": "The last entry appears in the accent color"
+        },
+        "visual": {
+          "zh": "最后一条和绿色圆点入场，竖线长到它，前四条各降一级",
+          "en": "The last entry and a green dot arrive, the line grows to it, the four before step down"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "09:16 等你确认",
+          "en": "09:16 Waiting for you"
+        },
+        "frame": "/videos/motion-list-activity-feed/beats/last.jpg"
+      },
+      {
+        "id": "rest",
+        "start": 3.15,
+        "duration": 1.85,
+        "purpose": {
+          "zh": "整列静止，让人读完",
+          "en": "Everything still so it can be read"
+        },
+        "visual": {
+          "zh": "完全静止 1.85 秒",
+          "en": "Fully still for 1.85 s"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-list-activity-feed/beats/rest.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "times",
+        "label": {
+          "zh": "时间（| 分隔）",
+          "en": "Times (separated by |)"
+        },
+        "default": "09:12|09:13|09:15|09:16|09:16",
+        "role": "content"
+      },
+      {
+        "id": "texts",
+        "label": {
+          "zh": "事件（| 分隔）",
+          "en": "Events (separated by |)"
+        },
+        "default": "收到需求|拆成三个分镜|渲染出第一版|自检通过|等你确认",
+        "role": "content"
+      },
+      {
+        "id": "accentColor",
+        "label": {
+          "zh": "最后一条强调色",
+          "en": "Accent of the last entry"
+        },
+        "default": "#7FD99A",
+        "role": "look"
+      },
+      {
+        "id": "bg",
+        "label": {
+          "zh": "底色",
+          "en": "Background"
+        },
+        "default": "#0F1712",
+        "role": "look"
+      },
+      {
+        "id": "ink",
+        "label": {
+          "zh": "字色",
+          "en": "Text color"
+        },
+        "default": "#ECF2EE",
+        "role": "look"
+      },
+      {
+        "id": "mutedColor",
+        "label": {
+          "zh": "时间的次要字色",
+          "en": "Muted color of the times"
+        },
+        "default": "#8FA096",
+        "role": "look"
+      },
+      {
+        "id": "lineColor",
+        "label": {
+          "zh": "时间线颜色",
+          "en": "Timeline color"
+        },
+        "default": "#44554A",
+        "role": "look"
+      },
+      {
+        "id": "firstAt",
+        "label": {
+          "zh": "第一条出现的时间",
+          "en": "First entry appears at"
+        },
+        "default": 0.4,
+        "role": "timing",
+        "unit": "s",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": "gaps",
+        "label": {
+          "zh": "相邻两条的间隔（| 分隔，秒）",
+          "en": "Seconds between entries (separated by |)"
+        },
+        "default": "0.45|0.7|0.4|0.9",
+        "role": "timing"
+      },
+      {
+        "id": "enterDuration",
+        "label": {
+          "zh": "入场和变暗时长",
+          "en": "Entrance and dimming duration"
+        },
+        "default": 0.3,
+        "role": "motion",
+        "unit": "s",
+        "min": 0.2,
+        "max": 0.4
+      },
+      {
+        "id": "rise",
+        "label": {
+          "zh": "入场上移距离",
+          "en": "Entrance rise"
+        },
+        "default": 12,
+        "role": "motion",
+        "unit": "px",
+        "min": 0,
+        "max": 40
+      },
+      {
+        "id": "lineDuration",
+        "label": {
+          "zh": "竖线生长时长",
+          "en": "Timeline growth duration"
+        },
+        "default": 0.3,
+        "role": "motion",
+        "unit": "s",
+        "min": 0.2,
+        "max": 0.4
+      },
+      {
+        "id": "levels",
+        "label": {
+          "zh": "亮度档位（| 分隔，从新到旧）",
+          "en": "Opacity levels (newest to oldest, separated by |)"
+        },
+        "default": "1|0.82|0.68|0.58|0.5",
+        "role": "look"
+      },
+      {
+        "id": "timeDim",
+        "label": {
+          "zh": "时间跟着变暗的比例",
+          "en": "Share of the dimming applied to the times"
+        },
+        "default": 0.35,
+        "role": "look",
+        "min": 0,
+        "max": 1
+      },
+      {
+        "id": "pitch",
+        "label": {
+          "zh": "行距",
+          "en": "Row distance"
+        },
+        "default": 140,
+        "role": "look",
+        "unit": "px",
+        "min": 110,
+        "max": 180
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "times",
+      "texts",
+      "accentColor",
+      "bg",
+      "ink",
+      "mutedColor",
+      "lineColor",
+      "firstAt",
+      "gaps",
+      "enterDuration",
+      "rise",
+      "lineDuration",
+      "levels",
+      "timeDim",
+      "pitch"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "notification-stack",
+        "title": "Notification Stack",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "stagger-cascade",
+        "title": "Stagger Cascade",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "tracing-beam",
+        "title": "Tracing Beam",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Sans SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "IBM Plex Sans",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "inspiration",
+        "title": "Linear 活动记录逐条出现"
+      }
+    ],
+    "poster": 4,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-list-activity-feed\n\n## LOOK\n- 色值：底 `#0F1712`，字 `#ECF2EE`，次要字（时间）`#8FA096`，时间线 `#44554A`，强调色 `#7FD99A`。中性色 4 个，强调色只给最后一条的字和圆点，面积远小于 10%。\n- 时间线颜色和任务书不同：任务书给的 `#1F2B24` 对底色的对比度只有 1.24:1，2px 的细线在画面上几乎看不见，所以改成 `#44554A`（约 2.3:1），变量 `lineColor` 可改回。\n- 字体：中文 Noto Sans SC，西文和数字 IBM Plex Sans，都是门禁按用到的字生成的子集，OFL，本地 `@font-face`。两个族。\n- 字号：事件文字 64px、字重 500、字距 -0.01em；时间 36px、字重 400、`font-variant-numeric: tabular-nums`（等宽数字）。两档。\n- 亮度：新条在 `#ECF2EE`，旧条用不透明度降级：从新到旧 100% / 82% / 68% / 58% / 50%。最旧一条文字在底色上的对比度约 4.8:1（不低于 4.5:1）。时间的次要字色不能降那么多，只跟着降 35%：最旧一条的时间不透明度 = 1 - (1 - 0.5) × 0.35 = 82.5%，对比度约 4.9:1。\n- 圆点：直径 16px 的圆，颜色和所在条的文字同色（最后一条是强调色），跟着文字同档变暗。时间线 2px 宽，没有圆角（矩形）。\n- 圆角：只有圆点的圆形。阴影：无。没有头像、图标、卡片底色。\n- 版式：5 条，行距 140px，整列在画面竖直方向居中（第 1 条中心 y = 260，第 5 条中心 y = 820）。时间线中心 x = 660（线宽 2px，左边 659），圆点中心 x = 660（左边 652）。时间从 x = 700 起，占 170px；事件文字从 x = 870 起。每行高 80px，行内按文字基线对齐。\n\n## MOTION\n- 条目入场：每条 0.3 秒，上移 12px（`y` 12 → 0）加淡入（不透明度 0 → 1），`expo.out`。圆点同一时刻淡入（不移动）。\n- 时间线：第 2 条起，每条入场的同一时刻，竖线（从上一个圆点到这一个圆点，长 140px）`scaleY` 0 → 1，原点在上端，0.3 秒 `power2.out`，所以线始终只到当前最后一条，不会超出。\n- 变暗：新条入场的同一时刻，已有的每一条按「比新条早几位」降到对应档位，0.3 秒 `power2.out`。第 5 条入场时，第 4 条从 100% 降到 82%，第 1 条从 58% 降到 50%。\n- 缓动只有两种：`expo.out`（入场）、`power2.out`（变暗和竖线）。\n- 间隔不等：5 条的出现时间 0.40、0.85、1.55、1.95、2.85 秒，相邻间隔 0.45、0.70、0.40、0.90 秒。\n- 最后一条 2.85 秒入场，3.15 秒完成，之后到 5.0 秒整列完全静止，共 1.85 秒。没有退场，没有呼吸、漂浮。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| first | 0 – 0.85 | 0.4 秒空底，第一条入场 | 固定 | 无 | 09:12 收到需求 |\n| second | 0.85 – 1.55 | 第二条入场，竖线长到它，第一条降到 82% | 固定 | 无 | 09:13 拆成三个分镜 |\n| third | 1.55 – 1.95 | 第三条入场，前两条各降一级 | 固定 | 无 | 09:15 渲染出第一版 |\n| fourth | 1.95 – 2.85 | 第四条入场，之后停 0.6 秒 | 固定 | 无 | 09:16 自检通过 |\n| last | 2.85 – 3.15 | 最后一条用强调色入场，前四条各降一级 | 固定 | 无 | 09:16 等你确认 |\n| rest | 3.15 – 5.0 | 整列静止 | 固定 | 无 | 同上 |\n\n英文版：`09:12 Brief received / 09:13 Split into three shots / 09:15 First render done / 09:16 Self-check passed / 09:16 Waiting for you`。代码按文案条数自动排版。已把 `texts` 的默认值临时换成英文，用 `--no-render --at=3.0,4.5` 截图确认：最长一条 Split into three shots 右端约 x = 1465，在画面内，五条都不折行、不重叠，数字仍是 IBM Plex Sans 字形；验完已改回中文。\n\n## 参数接线\n全部是 `project/compositions/feed.html` 根元素 `data-composition-variables` 里的变量，用户的 AI 在挂载处用 `data-variable-values` 覆盖：\n- `times`、`texts`（`|` 分隔，条数以较短的一个为准）；\n- `accentColor`（`#7FD99A`）、`bg`（`#0F1712`）、`ink`（`#ECF2EE`）、`mutedColor`（`#8FA096`）、`lineColor`（`#44554A`）；\n- `firstAt`（0.4）、`gaps`（`0.45|0.7|0.4|0.9`，条数减 1 个）、`enterDuration`（0.3，入场和变暗共用）、`rise`（12）、`lineDuration`（0.3）；\n- `levels`（`1|0.82|0.68|0.58|0.5`，从新到旧，个数不够时用最后一个）、`timeDim`（0.35）、`pitch`（140，整列按它在竖直方向居中）。\n- 不是变量的常量，改 `feed.html` 样式：字号 64 / 36、时间线中心 x = 660（`.af-seg` 的 `left`、`.af-dot` 的 `left`、`.af-row` 的 `left`）、时间列宽 170px。改 `gaps` 时相邻间隔不要小于 `enterDuration`，否则上一条还没落定下一条就来了。\n- 总时长 5 秒不是变量：改 `index.html` 的 `data-duration` 和 `feed` 宿主的 `data-duration`。\n\n## 禁用项\n头像、图标、卡片底色；等间隔出现；整列滚动或新条目把旧条目挤出画面；时间线超出最后一条；点击光圈、呼吸漂浮、辉光、渐变；画面上的标签、编号、说明字；落定后任何位移。\n\n## 已知取舍\n- `first_frame_empty`：开头 0.4 秒是空底，条目逐条出现本来就从空开始。`poster` 取 4.0 秒，画面完整。\n- 时间线颜色改为 `#44554A`，理由见 LOOK。\n- 最后一条用强调色而不是「字色」，这是任务书要求；这样第 4 条是画面里唯一一条字色最亮的条，最后一条靠颜色而不是亮度被看见。\n- 圆点圆心对齐的是大字的行中心，时间数字按基线对齐，所以时间的视觉中心比圆点低约 10px，看着自然，不再调整。\n- 第 5 条入场的 0.3 秒里同时有 4 处在变（新条淡入上移、竖线长、圆点出现、第 4 条降亮度）。这是任务书要求的同步，落点靠强调色和之后 1.85 秒静止，不再加长入场时长。\n",
+    "prompt": "# PROMPT：motion-list-activity-feed\n\n## 照抄复刻\n用 `/hyperframes` 做一个 1920×1080、30 fps、5 秒的活动记录动效：纯色底 `#0F1712`，没有头像、图标、卡片底色，只有一根竖线、五个圆点和五行字。\n\n做法：\n1. 五行，行距 140px，整列在竖直方向居中（第 1 行中心 y = 260，第 5 行中心 y = 820）。竖线中心 x = 660，宽 2px，颜色 `#44554A`；每行一个直径 16px 的圆点，圆心在竖线上。每行高 80px，时间从 x = 700 起、宽 170px，36px、字重 400、等宽数字、颜色 `#8FA096`；事件文字从 x = 870 起，64px、字重 500、字距 -0.01em、颜色 `#ECF2EE`，和时间按基线对齐。中文用思源黑体子集，数字和英文用 IBM Plex Sans 子集（`@font-face` 指向 `assets/fonts/`）。\n2. 五条文案：`09:12 收到需求`、`09:13 拆成三个分镜`、`09:15 渲染出第一版`、`09:16 自检通过`、`09:16 等你确认`。第 5 条的字和圆点用强调色 `#7FD99A`，其余圆点和文字用 `#ECF2EE`。\n3. 出现时间 0.40、0.85、1.55、1.95、2.85 秒（间隔 0.45、0.70、0.40、0.90 秒，故意不等）。每条：0.3 秒 `expo.out`，上移 12px（y 12 → 0）加淡入，圆点同时淡入。\n4. 第 2 条起，每条入场的同时，从上一个圆点到这一个圆点的竖线段（140px）`scaleY` 0 → 1，原点在上端，0.3 秒 `power2.out`，所以线只到当前最后一条。\n5. 每条入场的同时，已有的每一条降一级，0.3 秒 `power2.out`：文字和圆点不透明度按「比新条早几位」取 100% / 82% / 68% / 58% / 50%；时间只降 35% 的幅度（最旧一条的时间 = 82.5%），保证对比度不低于 4.5:1。\n6. 2.85 秒最后一条入场，3.15 秒起整列完全静止到 5.0 秒，共 1.85 秒。不滚动，不挤掉旧条。\n\n需要替换的地方：\n- 文案：`times`、`texts`（`|` 分隔）。英文：`Brief received|Split into three shots|First render done|Self-check passed|Waiting for you`。\n- 颜色：`accentColor`、`bg`、`ink`、`mutedColor`、`lineColor`。\n- 节奏：`firstAt`、`gaps`（`0.45|0.7|0.4|0.9`）、`enterDuration`、`rise`、`lineDuration`、`levels`、`timeDim`、`pitch`。\n- 不要联网取字体，不要加头像或图标。\n\n## 只学手法\n一列记录按不等间隔（0.45 / 0.7 / 0.4 / 0.9 秒）逐条出现，每条 0.3 秒上移 12px 淡入；新条每来一次，旧条各降一级亮度（100 / 82 / 68 / 58 / 50%，最旧仍不低于 4.5:1 对比度），左侧 2px 竖线和圆点同时长到新条，最后一条换强调色，之后整列静止 1.85 秒。\n",
+    "media": {
+      "video": "/videos/motion-list-activity-feed/preview.mp4",
+      "poster": "/videos/motion-list-activity-feed/poster.jpg",
+      "zip": "/videos/motion-list-activity-feed/source.zip",
+      "source": "/videos/motion-list-activity-feed/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 6009
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 2614
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 840
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8854
+      },
+      {
+        "path": "project/compositions/feed.html",
+        "size": 7504
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1143
+      }
+    ],
+    "publishedAt": "2026-12-03T03:16:56.924Z"
   },
   {
     "id": "motion-list-scroll-settle",
@@ -3460,6 +5443,817 @@ export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
       }
     ],
     "publishedAt": "2026-12-02T17:18:51.916Z"
+  },
+  {
+    "id": "motion-list-status-cascade",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "状态列逐行翻成完成",
+      "en": "Status Column Cascade"
+    },
+    "summary": {
+      "zh": "先给六行任务表的全貌，镜头推近到状态列，六个状态词从上到下逐行翻成「完成」，像一行行盖章作证；适合用变化本身证明「事情办完了」的片段。",
+      "en": "Show a six-row task table whole, push the camera onto the status column, then flip six status words from Queued to Done one row at a time, top to bottom; for proving progress through the change itself."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "changelog",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "用一列状态的逐行变化证明「任务一件件做完」",
+        "先给全貌再推近细节的产品演示",
+        "中英文行名都能用，6 行左右"
+      ],
+      "en": [
+        "Proving that tasks finish one by one through a column of status changes",
+        "Product demos that show the whole first, then push in on a detail",
+        "Works for Chinese and English row names, about 6 rows"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "需要展示每行详细信息的画面",
+        "行数很多、推近后装不下的长表"
+      ],
+      "en": [
+        "Scenes that need to show detailed info per row",
+        "Long tables that cannot fit after the push-in"
+      ]
+    },
+    "tags": [
+      "list",
+      "table",
+      "status",
+      "push-in",
+      "mask-roll",
+      "stagger",
+      "minimal"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 5.5
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "hold",
+        "start": 0,
+        "duration": 1,
+        "purpose": {
+          "zh": "先给全貌",
+          "en": "Show the whole table first"
+        },
+        "visual": {
+          "zh": "六行任务表，状态全是排队中，一动不动",
+          "en": "Six-row task table, every status Queued, fully still"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "开场字幕 / 产品镜头 / 数据动画 / 转场 / 结尾字标 / 配乐对齐；排队中",
+          "en": "Opening titles / Product shots / Data animation / Transitions / End wordmark / Music sync; Queued"
+        },
+        "frame": "/videos/motion-list-status-cascade/beats/hold.jpg"
+      },
+      {
+        "id": "push",
+        "start": 1,
+        "duration": 1.1,
+        "purpose": {
+          "zh": "推近到状态列",
+          "en": "Push in on the status column"
+        },
+        "visual": {
+          "zh": "1.0 – 1.8 秒缩放 1.2 倍，power2.inOut，状态列落在画面右侧，行名完整留在左侧、距左缘 120px；1.8 – 2.1 秒停稳",
+          "en": "1.0 to 1.8 s scale 1.2x, power2.inOut, status column lands on the right, the row names stay complete on the left, 120 px from the edge; settle 1.8 to 2.1 s"
+        },
+        "camera": "push-in 1 to 1.2",
+        "frame": "/videos/motion-list-status-cascade/beats/push.jpg"
+      },
+      {
+        "id": "cascade",
+        "start": 2.1,
+        "duration": 1.2,
+        "purpose": {
+          "zh": "逐行翻成完成",
+          "en": "Flip row by row to Done"
+        },
+        "visual": {
+          "zh": "6 个状态词从上到下翻转，每行 0.3 秒 power3.out，行间错开 0.18 秒，竖直模糊峰值 4px",
+          "en": "Six status words flip top to bottom, 0.3 s power3.out each, 0.18 s apart, vertical blur peaking at 4 px"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "完成",
+          "en": "Done"
+        },
+        "frame": "/videos/motion-list-status-cascade/beats/cascade.jpg"
+      },
+      {
+        "id": "rest",
+        "start": 3.3,
+        "duration": 2.2,
+        "purpose": {
+          "zh": "让观众读完",
+          "en": "Let the viewer read"
+        },
+        "visual": {
+          "zh": "六个完成，一动不动 2.2 秒",
+          "en": "Six Done, fully still for 2.2 s"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-list-status-cascade/beats/rest.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "names",
+        "label": {
+          "zh": "行名（| 分隔）",
+          "en": "Row names (separated by |)"
+        },
+        "default": "开场字幕|产品镜头|数据动画|转场|结尾字标|配乐对齐",
+        "role": "content"
+      },
+      {
+        "id": "fromText",
+        "label": {
+          "zh": "翻转前状态词",
+          "en": "Status before"
+        },
+        "default": "排队中",
+        "role": "content"
+      },
+      {
+        "id": "toText",
+        "label": {
+          "zh": "翻转后状态词",
+          "en": "Status after"
+        },
+        "default": "完成",
+        "role": "content"
+      },
+      {
+        "id": "bg",
+        "label": {
+          "zh": "底色",
+          "en": "Background"
+        },
+        "default": "#E8E6E1",
+        "role": "look"
+      },
+      {
+        "id": "ink",
+        "label": {
+          "zh": "行名颜色",
+          "en": "Row name color"
+        },
+        "default": "#1C1C1A",
+        "role": "look"
+      },
+      {
+        "id": "muted",
+        "label": {
+          "zh": "翻转前状态颜色",
+          "en": "Status color before"
+        },
+        "default": "#6E6C66",
+        "role": "look"
+      },
+      {
+        "id": "line",
+        "label": {
+          "zh": "行线颜色",
+          "en": "Row line color"
+        },
+        "default": "#D3D0C8",
+        "role": "look"
+      },
+      {
+        "id": "accent",
+        "label": {
+          "zh": "翻转后状态颜色",
+          "en": "Status color after"
+        },
+        "default": "#2F5BFF",
+        "role": "look"
+      },
+      {
+        "id": "fontSize",
+        "label": {
+          "zh": "字号",
+          "en": "Font size"
+        },
+        "default": 44,
+        "min": 36,
+        "max": 56,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "holdIn",
+        "label": {
+          "zh": "全貌停留",
+          "en": "Hold on the whole table"
+        },
+        "default": 1,
+        "min": 0.5,
+        "max": 2,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "pushDuration",
+        "label": {
+          "zh": "推近时长",
+          "en": "Push-in duration"
+        },
+        "default": 0.8,
+        "min": 0.5,
+        "max": 1.4,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "pushEase",
+        "label": {
+          "zh": "推近缓动",
+          "en": "Push-in ease"
+        },
+        "default": "power2.inOut",
+        "role": "motion"
+      },
+      {
+        "id": "pushScale",
+        "label": {
+          "zh": "推近倍率",
+          "en": "Push-in scale"
+        },
+        "default": 1.2,
+        "min": 1.2,
+        "max": 1.5,
+        "role": "motion"
+      },
+      {
+        "id": "landX",
+        "label": {
+          "zh": "状态列落点（屏幕 x）",
+          "en": "Screen x where the status column lands"
+        },
+        "default": 1440,
+        "min": 1100,
+        "max": 1440,
+        "unit": "px",
+        "role": "motion"
+      },
+      {
+        "id": "flipGap",
+        "label": {
+          "zh": "推近后到首行翻转的间隔",
+          "en": "Wait after the push before the first flip"
+        },
+        "default": 0.3,
+        "min": 0,
+        "max": 0.6,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "flipDuration",
+        "label": {
+          "zh": "每行翻转时长",
+          "en": "Flip duration per row"
+        },
+        "default": 0.3,
+        "min": 0.2,
+        "max": 0.5,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "flipStagger",
+        "label": {
+          "zh": "行间错开",
+          "en": "Delay between rows"
+        },
+        "default": 0.18,
+        "min": 0.1,
+        "max": 0.3,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "flipEase",
+        "label": {
+          "zh": "翻转缓动",
+          "en": "Flip ease"
+        },
+        "default": "power3.out",
+        "role": "motion"
+      },
+      {
+        "id": "blurPeak",
+        "label": {
+          "zh": "翻转最快时的竖直模糊",
+          "en": "Vertical blur at the fastest frame of a flip"
+        },
+        "default": 4,
+        "min": 0,
+        "max": 12,
+        "unit": "px",
+        "role": "motion"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "names",
+      "fromText",
+      "toText",
+      "bg",
+      "ink",
+      "muted",
+      "line",
+      "accent",
+      "fontSize",
+      "holdIn",
+      "pushDuration",
+      "pushEase",
+      "pushScale",
+      "landX",
+      "flipGap",
+      "flipDuration",
+      "flipStagger",
+      "flipEase",
+      "blurPeak"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "state-chip-rail",
+        "title": "State Chip Rail",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "text-state-swap",
+        "title": "Text State Swap",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "push-in",
+        "title": "Push In",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Sans SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "IBM Plex Sans",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "inspiration",
+        "title": "Notion 切近状态列，用逐行变化作证"
+      }
+    ],
+    "poster": 4,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-list-status-cascade\n\n## LOOK\n- 色值：底 `#E8E6E1`，行名 `#1C1C1A`，翻转前的状态词和圆点 `#6E6C66`，行线 `#D3D0C8`，强调色 `#2F5BFF`（只给翻转后的「完成」和它前面的圆点，面积远小于 10%）。中性色 4 个。\n- 字体：中文 Noto Sans SC（`assets/fonts/noto-sans-sc.woff2`），西文 IBM Plex Sans（`assets/fonts/ibm-plex-sans.woff2`），都是门禁按用到的字生成的子集，OFL，本地 `@font-face`。两个族。\n- 字号：只有一档，44px，字距 -0.01em。字重三档：行名 500，翻转前状态词 400，翻转后状态词 600（变粗，让「完成」比「排队中」重）。\n- 表格：6 行，行高 112px，整表高 672px，上下各留 204px，垂直居中。行线 1px，共 7 条（顶、行间、底），横向 x = 200 到 1830。行名左对齐在 x = 200。状态列左边在 x = 1300。\n- 状态词：圆点 8px × 8px（圆形），点和字间距 20px，点与字垂直居中。\n- 圆角：只有圆点的 50%。阴影：无。没有勾选框、进度条、头像、图标。\n- 画面上没有任何标题、列头、标签，只有 6 个行名和状态词。\n\n## MOTION\n- 0.0 – 1.0 秒（`holdIn`）：整表全貌，6 行全是「排队中」，一动不动。第 0 帧就是完整画面。\n- 1.0 – 1.8 秒（`pushDuration` 0.8 秒，`pushEase` = `power2.inOut`）：镜头推近。整张表放在一个 `transform-origin: 0 0` 的层里，缩放到 1.2 倍（`pushScale`），平移到 x = -120px、y = -108px。算法：x = `landX` − `pushScale` × 1300，`landX` 默认 1440，即状态列左边停在屏幕 x = 1440；y = 540 × (1 − `pushScale`)，表的垂直中心留在 540。推近后行高约 134px，整表约 806px 高，上下各留约 137px，6 行全部还在画面里。状态词等效字号 44 × 1.2 = 52.8px。倍率取 1.2、状态列左边 STATUS_X 取 1300：推近后行名第一个字距左缘 120px，整行完整，观众认得出每一行是什么事。约束是 1.2 × 200 + `landX` − `pushScale` × 1300 ≥ 96，调 `pushScale` 或 `landX` 后要核对。不回弹、不过冲、不晃，不加运动模糊（0.8 秒的慢推没有需要）。\n- 推近后：行名整体完整留在画面左侧，第一个字左缘在屏幕 x = 1.2 × 200 − 120 = 120，距左边 120px（要求不少于 96px），推近中途行名可以部分出画，停稳后和之后的翻转、静止阶段一直完整（中文四字行名最右到 x = 376 → 屏幕 331，两字行名「转场」最右 x = 288 → 屏幕 226；英文最长行名约 x = 540 → 屏幕约 528，仍远离状态列）。行线左端在屏幕 x = 120，右端停在屏幕 x = 1830 × 1.2 − 120 = 2076，超出画面，右边缘不留空带。\n- 1.8 – 2.1 秒（`flipGap` 0.3 秒）：停稳，不动。\n- 2.1 – 3.3 秒：6 个状态词从上到下依次翻转。第 i 行（0 到 5）的起点 = 2.1 + i × 0.18 秒（`flipStagger`），每行 0.3 秒（`flipDuration`）。起点分别是 2.10、2.28、2.46、2.64、2.82、3.00，最后一行 3.30 结束。\n- 翻转方式：每行状态格是一个 300 × 112px、`overflow: hidden` 的窗口，里面有一个 224px 高的上下两段叠放的条：上段「排队中」（灰字、灰点），下段「完成」（蓝字、蓝点）。条向上移动 112px（一行高），`power3.out`（`flipEase`），0.3 秒：上段被窗口上沿切掉，下段从窗口下沿升进来，停在原位。点和字一起走。\n- 翻转时的运动模糊：每行的条套一个只在竖直方向模糊的 SVG 滤镜（`feGaussianBlur`，`stdDeviation=\"0 b\"`），每行一个独立滤镜。b 在翻转开始后 0.06 秒内从 0 升到 4px（`blurPeak`，`power1.out`），之后 0.24 秒从 4px 降到 0（`power2.out`）。停稳时 b = 0，字是清楚的。\n- 3.3 – 5.5 秒：一动不动，2.2 秒（要求至少 1.5 秒）。最后一帧停在 6 个「完成」。\n- 没有退场。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| hold | 0.0 – 1.0 | 整表全貌，6 行都是排队中 | 固定 | 无 | 开场字幕 / 产品镜头 / 数据动画 / 转场 / 结尾字标 / 配乐对齐；排队中 |\n| push | 1.0 – 1.8 | 镜头推近到状态列，状态列落在画面右侧，行名完整留在左侧、距左缘 120px | 缩放 1 → 1.2，power2.inOut | 无 | 同上 |\n| cascade | 2.1 – 3.3 | 6 个状态词从上到下逐行翻成完成，每行 0.3 秒、间隔 0.18 秒 | 固定 | 无 | 完成 |\n| rest | 3.3 – 5.5 | 6 个完成，一动不动 | 固定 | 无 | 完成 |\n\n1.8 – 2.1 秒是 push 和 cascade 之间的 0.3 秒停顿，归在 push 拍的尾部。\n\n英文版：行名 `Opening titles|Product shots|Data animation|Transitions|End wordmark|Music sync`，状态 `Queued` → `Done`。行数、行高、位移完全不变，代码按行名个数自动算表顶（`(1080 - 行数 × 112) / 2`）；行数不是 6 时，镜头 y 方向仍按表垂直居中算，行数超过 7 整表推近后会超出画面，要降低 `pushScale`。\n\n## 参数接线\n全部是 `project/compositions/table.html` 根元素 `data-composition-variables` 里的变量，用户的 AI 在挂载处用 `data-variable-values` 覆盖：\n- 内容：`names`（行名，`|` 分隔，默认中文 6 个）、`fromText`（排队中）、`toText`（完成）。\n- 颜色：`bg`（`#E8E6E1`）、`ink`（`#1C1C1A`）、`muted`（`#6E6C66`）、`line`（`#D3D0C8`）、`accent`（`#2F5BFF`）；在样式里以 CSS 变量读取。\n- `fontSize`（44，行名和状态词共用）。\n- 推近：`holdIn`（1.0）、`pushDuration`（0.8）、`pushEase`（`power2.inOut`）、`pushScale`（1.2，上限 1.5 是 6 行高 672 × 1.5 = 1008 刚好放得下；倍率越大行名越先出画）、`landX`（1440，下限 1100、上限 1440）。\n- 翻转：`flipGap`（0.3）、`flipDuration`（0.3）、`flipStagger`（0.18）、`flipEase`（`power3.out`）、`blurPeak`（4）。\n- 不是变量，要改 `table.html` 脚本顶部和样式里的常量：行高 112px（脚本常量 `ROW`，同时改样式里 `.st-name`、`.st-win`、`.st-line` 的 `height` 与 `.st-stack` 的 `height`，后者是两倍）、状态列左边 1300px（脚本常量 `STATUS_X`，同时改样式里 `.st-win` 的 `left`）、行名左边 200px 和行线 200 – 1830（`.st-name`、`.st-rule` 的 `left` 与 `width`，后者宽 1630）、圆点 8px 和间距 20px（`.st-dot`、`.st-line`）、模糊升起时间 0.06 秒（脚本常量 `rise`）。\n- 总时长 5.5 秒也不是变量：改 `index.html` 的 `data-duration` 和 `table` 宿主的 `data-duration`。改了推近或翻转的时间后要保证最后一行翻完到片尾至少 1.5 秒。\n\n## 禁用项\n勾选框、进度条、头像、图标；六行同时翻转；推近时晃动、回弹、过冲；翻转时的弹跳、缩放、光圈、发光；行名跟着变色；画面上的列头、标题、标签、编号、说明字；落定后任何位移或缩放；背景渐变和装饰网格。\n\n## 已知取舍\n- 推近用的是普通缩放平移，没有加运动模糊：0.8 秒的 `power2.inOut` 慢推，成片里文字应该保持清晰，这是任务书要求的「推近后文字清晰不糊」。\n- 翻转没有用引擎自带的 `data-motion-blur`，用每行一个竖直 SVG 滤镜，每行直接 tween `stdDeviation` 属性，不靠回调，跳帧截图和渲染都生效。\n- 状态列左边停在屏幕 75% 处（x = 1440），比「占画面右半」更靠右，这样行名才能完整留在左侧；BRIEF 里「占画面右半」按「状态列在右半」理解。\n- 状态窗口上下各 12px 做透明渐隐遮罩（`mask-image`，12 / 100 / 112px 三个位置），翻转中旧词和新词在窗口边缘渐隐而不是被硬切；静止时字在窗口中段 12 – 100px 之内，不受遮罩影响。遮罩是线性透明度渐隐，不是色彩渐变。\n- 全貌画面（0 – 1.0 秒）左右留白较大，行名和状态词相距约 1100px（发布后修改：状态列左边从 1410 收到 1300，原为 1200px）；这是为了让推近后行名完整留在左侧、状态列落在右半。\n- 门禁 impeccable 的 `cream-palette` 警告：底色 `#E8E6E1` 是任务书指定的 stone 暖灰，不改。\n",
+    "prompt": "# PROMPT：motion-list-status-cascade\n\n## 照抄复刻\n用 `/hyperframes` 做一个 1920×1080、30 fps、5.5 秒的动效：一张六行的表，镜头推近到状态列，六个状态词从上到下依次由「排队中」翻成「完成」。底色 `#E8E6E1`，只有一档字号 44px、字距 -0.01em，不要标题、列头、勾选框、进度条、头像。\n\n做法：\n1. 表：6 行，行高 112px，整表 672px 高，上下各留 204px。1px 行线 `#D3D0C8` 共 7 条，x 从 200 到 1830。行名放在 x = 200，字重 500，颜色 `#1C1C1A`：开场字幕、产品镜头、数据动画、转场、结尾字标、配乐对齐。状态列放在 x = 1300：一个 8px 圆点（圆形）、20px 间距、状态词，初始是「排队中」，灰色 `#6E6C66`、字重 400，点也是灰色。\n2. 把整张表放进一个 `transform-origin: 0 0` 的层，0.0 – 1.0 秒完全不动，让观众看到全貌。\n3. 1.0 – 1.8 秒：这个层缩放到 1.2 倍并平移到 x = -120、y = -108（状态列左边落在屏幕 x = 1440，表的垂直中心留在 540；行名完整留在左侧，第一个字距左缘 120px）。用 `fromTo` 写，起点显式给 x = 0、y = 0、scale = 1，`power2.inOut`，0.8 秒；不加运动模糊，不晃、不回弹。tween 加 `force3D: false`，推近后文字才是清晰的。\n4. 每行的状态格做成 300 × 112px、`overflow: hidden` 的窗口，窗口上下各 12px 用透明渐隐遮罩（`mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 100px, transparent 112px)`），翻转中字形在边缘渐隐而不是被硬切；里面放一个 224px 高的条，上段是「排队中」，下段是「完成」（强调色 `#2F5BFF`、字重 600、点也是强调色）。\n5. 2.1 秒起，第 i 行（从上到下，i = 0 到 5）在 2.1 + i × 0.18 秒让条向上移动 112px，`power3.out`，0.3 秒：旧词被切掉、新词升进来。条用 `fromTo`（起点 y = 0）写：`to` 在跳帧或第 0 帧会拿到翻转后的值。严格从上到下，最后一行 3.30 秒结束；六行不能同时翻。\n6. 每行的条套一个独立的竖直 SVG 模糊滤镜（`feGaussianBlur`，`stdDeviation=\"0 b\"`）：翻转开始后 0.06 秒内 b 从 0 升到 4（`power1.out`），之后 0.24 秒降回 0（`power2.out`）；直接 tween 滤镜的 `stdDeviation` 属性，后一个 tween 加 `immediateRender: false`。\n7. 3.3 – 5.5 秒一动不动，最后一帧是 6 个「完成」。\n\n需要替换的地方：\n- 行名（变量 `names`，`|` 分隔）、翻转前后的状态词（`fromText`、`toText`）：英文用 `Opening titles|Product shots|Data animation|Transitions|End wordmark|Music sync` 和 `Queued` → `Done`。\n- 颜色：`bg`、`ink`、`muted`、`line`、`accent`；字号 `fontSize`。\n- 时间和缓动：`holdIn`、`pushDuration`、`pushEase`、`pushScale`、`landX`、`flipGap`、`flipDuration`、`flipStagger`、`flipEase`、`blurPeak`。改行数或字号后，要核对推近后行名第一个字距左缘不少于 96px（1.2 × 200 + landX − pushScale × 1300 ≥ 96）。\n- 中文用思源黑体子集，英文用 IBM Plex Sans（`@font-face` 指向 `assets/fonts/`）；不要联网取字体。\n\n## 只学手法\n先给全貌：整表停 1.0 秒；再用 0.8 秒 `power2.inOut` 把镜头推近 1.2 倍，让状态列落在画面右侧、行名完整留在左侧；然后每行状态用上下滚动的遮罩翻转，每行 0.3 秒（`power3.out`，带峰值 4px 的竖直模糊）、行间错开 0.18 秒、严格从上到下；全部翻完后整表静止 2.2 秒。\n",
+    "media": {
+      "video": "/videos/motion-list-status-cascade/preview.mp4",
+      "poster": "/videos/motion-list-status-cascade/poster.jpg",
+      "zip": "/videos/motion-list-status-cascade/source.zip",
+      "source": "/videos/motion-list-status-cascade/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 8303
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 3569
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 905
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8854
+      },
+      {
+        "path": "project/compositions/table.html",
+        "size": 7934
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1150
+      }
+    ],
+    "publishedAt": "2026-12-03T03:31:06.249Z"
+  },
+  {
+    "id": "motion-list-tags-then-focus",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "能力标签展开成卡片",
+      "en": "Tags Expand Into a Card"
+    },
+    "summary": {
+      "zh": "一排标签依次放大出现，停稳后其中一个自己长成一张卡片，其余淡出外移，卡里写出一句说明；适合先列能力、再讲其中一项。",
+      "en": "A row of tags pops in one by one, then one of them grows into a card while the rest fade outward, and a one-line description appears. For listing capabilities, then zooming into one."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "先列出三到六项能力，再展开讲其中一项",
+        "每项只有一个词的短标签",
+        "中英文都能用，英文会自动缩小标签字号"
+      ],
+      "en": [
+        "Listing three to six capabilities, then opening one",
+        "Short one-word tags",
+        "Works in Chinese and English; tag size shrinks to fit"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "标签需要图标或配图",
+        "要连续展开多个标签",
+        "说明超过一句话"
+      ],
+      "en": [
+        "Tags that need icons or pictures",
+        "Opening several tags in turn",
+        "Descriptions longer than one line"
+      ]
+    },
+    "tags": [
+      "list",
+      "shared-element",
+      "expand",
+      "stagger",
+      "tags",
+      "minimal"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 6
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "tags",
+        "start": 0.4,
+        "duration": 0.98,
+        "purpose": {
+          "zh": "列出能力",
+          "en": "List the capabilities"
+        },
+        "visual": {
+          "zh": "五个标签依次放大淡入，间隔 0.12 秒，power3.out 0.5 秒，不过冲",
+          "en": "Five tags scale 0.9 to 1 and fade in 0.12 s apart, power3.out 0.5 s, no overshoot"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "对话 / 补全 / 预测 / 记忆 / 工具调用",
+          "en": "Chat / Completion / Prediction / Memory / Tool use"
+        },
+        "frame": "/videos/motion-list-tags-then-focus/beats/tags.jpg"
+      },
+      {
+        "id": "settle",
+        "start": 1.38,
+        "duration": 0.82,
+        "purpose": {
+          "zh": "让观众看清有哪些",
+          "en": "Let the viewer read the row"
+        },
+        "visual": {
+          "zh": "完全静止 0.82 秒",
+          "en": "Fully still for 0.82 s"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-list-tags-then-focus/beats/settle.jpg"
+      },
+      {
+        "id": "expand",
+        "start": 2.2,
+        "duration": 0.7,
+        "purpose": {
+          "zh": "选中一项",
+          "en": "Pick one"
+        },
+        "visual": {
+          "zh": "「预测」标签自己长成 840×264 的卡片，圆角 64→24px，power3.inOut 0.7 秒；其余四个淡出并外移 40px",
+          "en": "The Prediction tag itself grows into a 840x264 card, radius 64 to 24 px, power3.inOut 0.7 s; the other four fade out and move 40 px outward"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "预测",
+          "en": "Prediction"
+        },
+        "frame": "/videos/motion-list-tags-then-focus/beats/expand.jpg"
+      },
+      {
+        "id": "reveal",
+        "start": 2.8,
+        "duration": 0.35,
+        "purpose": {
+          "zh": "给出说明",
+          "en": "Give the description"
+        },
+        "visual": {
+          "zh": "说明句在展开结束前 0.1 秒开始淡入，上移 12px 落定",
+          "en": "The description starts fading in 0.1 s before the expansion ends and settles up 12 px"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "你还没写完，它已经猜到下一行",
+          "en": "It guesses the next line before you finish"
+        },
+        "frame": "/videos/motion-list-tags-then-focus/beats/reveal.jpg"
+      },
+      {
+        "id": "hold",
+        "start": 3.15,
+        "duration": 2.85,
+        "purpose": {
+          "zh": "让观众读完",
+          "en": "Let the viewer read"
+        },
+        "visual": {
+          "zh": "完全静止 2.85 秒",
+          "en": "Fully still for 2.85 s"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-list-tags-then-focus/beats/hold.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "focusIndex",
+        "label": {
+          "zh": "展开第几个标签",
+          "en": "Which tag opens"
+        },
+        "default": 3,
+        "role": "look",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "startAt",
+        "label": {
+          "zh": "第一个标签出现",
+          "en": "First tag enters"
+        },
+        "default": 0.4,
+        "role": "timing",
+        "min": 0,
+        "max": 1,
+        "unit": "s"
+      },
+      {
+        "id": "stagger",
+        "label": {
+          "zh": "标签出现间隔",
+          "en": "Gap between tag entrances"
+        },
+        "default": 0.12,
+        "role": "timing",
+        "min": 0.08,
+        "max": 0.25,
+        "unit": "s"
+      },
+      {
+        "id": "popDuration",
+        "label": {
+          "zh": "每个标签入场时长",
+          "en": "Entrance duration per tag"
+        },
+        "default": 0.5,
+        "role": "motion",
+        "min": 0.3,
+        "max": 0.8,
+        "unit": "s"
+      },
+      {
+        "id": "expandAt",
+        "label": {
+          "zh": "展开开始",
+          "en": "Expansion start"
+        },
+        "default": 2.2,
+        "role": "timing",
+        "min": 1.8,
+        "max": 3,
+        "unit": "s"
+      },
+      {
+        "id": "expandDuration",
+        "label": {
+          "zh": "展开时长",
+          "en": "Expansion duration"
+        },
+        "default": 0.7,
+        "role": "motion",
+        "min": 0.5,
+        "max": 1,
+        "unit": "s"
+      },
+      {
+        "id": "expandEase",
+        "label": {
+          "zh": "展开缓动",
+          "en": "Expansion ease"
+        },
+        "default": "power3.inOut",
+        "role": "motion"
+      },
+      {
+        "id": "shift",
+        "label": {
+          "zh": "其他标签外移距离",
+          "en": "Outward shift of the other tags"
+        },
+        "default": 40,
+        "role": "motion",
+        "min": 16,
+        "max": 80,
+        "unit": "px"
+      },
+      {
+        "id": "cardRadius",
+        "label": {
+          "zh": "卡片圆角",
+          "en": "Card corner radius"
+        },
+        "default": 24,
+        "role": "look",
+        "min": 8,
+        "max": 24,
+        "unit": "px"
+      },
+      {
+        "id": "cardW",
+        "label": {
+          "zh": "卡片宽",
+          "en": "Card width"
+        },
+        "default": 840,
+        "role": "look",
+        "min": 800,
+        "max": 1200,
+        "unit": "px"
+      },
+      {
+        "id": "cardH",
+        "label": {
+          "zh": "卡片高",
+          "en": "Card height"
+        },
+        "default": 264,
+        "role": "look",
+        "min": 240,
+        "max": 360,
+        "unit": "px"
+      },
+      {
+        "id": "textLead",
+        "label": {
+          "zh": "说明提前出现",
+          "en": "Description lead time"
+        },
+        "default": 0.1,
+        "role": "timing",
+        "min": 0,
+        "max": 0.3,
+        "unit": "s"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "tag1",
+      "tag2",
+      "tag3",
+      "tag4",
+      "tag5",
+      "detail",
+      "focusIndex",
+      "bg",
+      "surface",
+      "ink",
+      "muted",
+      "line",
+      "startAt",
+      "stagger",
+      "popDuration",
+      "expandAt",
+      "expandDuration",
+      "expandEase",
+      "shift",
+      "cardRadius",
+      "cardW",
+      "cardH",
+      "textLead"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "modal-morph",
+        "title": "Modal Morph",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "badge-pop",
+        "title": "Badge Pop",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Sans SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "Hanken Grotesk",
+        "license": "OFL-1.1"
+      }
+    ],
+    "poster": 4,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-list-tags-then-focus\n\n## LOOK\n- 色值（中性色 5 个，无强调色出镜）：底 `#F6F5F2`，标签和卡片填充 `#FFFFFF`，字 `#121212`，次要字 `#6B6966`，描边 `#E2DFD8`。BRIEF 给的强调色 `#D4412A` 没有用上：展开时不许换色，画面上也没有需要强调的字，不硬塞。\n- 字体：西文 Hanken Grotesk（`assets/fonts/hanken-grotesk.woff2`），中文 Noto Sans SC（`assets/fonts/noto-sans-sc.woff2`），门禁按用到的字生成子集，OFL。字体栈先西文后中文。\n- 字号：两档。标签字和卡片里的标题字同一档 64px、字重 600、字距 -0.01em、行高 80px；说明句 36px、字重 400、行高 54px、色 `#6B6966`。英文版标签一排放不下时，标签字号自动缩小，缩到刚好让整排宽度不超过 1600px（英文默认约 54px），标签的高度、内边距、间距按字号等比缩。\n- 圆角：两档。标签是全圆角（圆角 = 高度的一半，64px，视觉上等于 999px，用 999 会让缓动前半段什么都看不出来），展开后卡片 24px。BRIEF 点名要这个胶囊到 24px 的过渡，所以标签上写了 `data-lint-ignore`。\n- 阴影：一档。标签和卡片都有 `0 0 0 2px #E2DFD8`（描边）加 `0 8px 24px rgba(18,18,18,0.08)`（近影），光从上方来，展开前后不变。\n- 版式：五个标签 1440px 宽一排，水平居中，垂直中心 y = 540。标签高 128px，左右内边距 56px，相邻间距 28px，宽度跟字走（对话/补全/预测/记忆 各 240px，工具调用 368px）。展开后的卡片 840 × 264px，居中（left 540，top 408），内边距：标题左 64px、上 56px；说明句在标题下 12px，左对齐在同一条左边线上。没有图标、表情、编号。\n\n## MOTION\n- 标签入场：每个标签 scale 0.9 到 1 加透明度 0 到 1，`power3.out`，0.5 秒，不过冲。依次错开 0.12 秒：起点 0.40 / 0.52 / 0.64 / 0.76 / 0.88 秒，全部落定在 1.38 秒。\n- 停稳：1.38 到 2.20 秒完全不动，共 0.82 秒（BRIEF 要求至少 0.8 秒）。\n- 展开：2.20 到 2.90 秒，`power3.inOut`，0.7 秒。「预测」那个标签自己变形，没有另起一张卡：位置 left 776→540、top 476→408，宽 240→840、高 128→264，圆角 64→24px；标题字从标签正中间同步移到卡片左上（x 56→64，y 24→56）。填充、描边、阴影、字色全程不变。\n  - 标签起点位置由代码按字宽算出：五个标签总宽 1440，从 x = 240 起，预测左边是 240 + 2 × (240 + 28) = 776。\n- 其他四个标签：同一时刻起，向外移 40px（左边两个向左，右边两个向右），`power3.inOut` 0.7 秒；透明度 1→0，`power2.out`，0.42 秒（展开时长的 0.6）。淡出比移动先结束，避免被长大的卡片压住时还半透明地露着。\n- 说明句：从 2.80 秒开始（展开结束前 0.1 秒），透明度 0→1 加向上 12px 落定，`power2.out`，0.35 秒，3.15 秒完全显示。\n- 3.15 到 6.00 秒完全静止，2.85 秒（BRIEF 要求说明完整显示后至少静止 2.8 秒）。没有退场、呼吸、漂浮。\n- 没有快速移动，不开运动模糊。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| tags | 0.40 - 1.38 | 五个标签依次放大淡入 | 固定 | 无 | 对话 / 补全 / 预测 / 记忆 / 工具调用 |\n| settle | 1.38 - 2.20 | 五个标签停稳 | 固定 | 无 | 同上 |\n| expand | 2.20 - 2.90 | 「预测」长成卡片，其余四个淡出外移 | 固定 | 共享元素展开 | 预测 |\n| reveal | 2.80 - 3.15 | 说明句淡入落定 | 固定 | 无 | 你还没写完，它已经猜到下一行 |\n| hold | 3.15 - 6.00 | 完全静止 | 固定 | 无 | 同上 |\n\n英文版：「Chat / Completion / Prediction / Memory / Tool use」，展开「Prediction」，说明「It guesses the next line before you finish」。标签字号自动缩到适合宽度，动效数字不变。\n\n## 参数接线\n全部是 `project/compositions/tags.html` 根元素 `data-composition-variables` 里的变量，用户的 AI 在挂载处用 `data-variable-values` 覆盖：\n- 文案：`tag1` 到 `tag5`、`detail`。\n- `focusIndex`（3，1–5）：第几个标签展开，其余四个向它的两侧外移。\n- 颜色：`bg`（`#F6F5F2`）、`surface`（`#FFFFFF`）、`ink`（`#121212`）、`muted`（`#6B6966`）、`line`（`#E2DFD8`）。\n- 入场：`startAt`（0.4）、`stagger`（0.12）、`popDuration`（0.5）。\n- 展开：`expandAt`（2.2）、`expandDuration`（0.7）、`expandEase`（`power3.inOut`）、`shift`（40）、`cardRadius`（24）、`cardW`（840）、`cardH`（264）、`textLead`（0.1）。\n不是变量的常量（都在同一个文件的脚本里）：标签入场起始缩放 0.9 和 `power3.out`；淡出的 `power2.out` 和 0.6 倍时长；说明句 0.35 秒、12px、`power2.out`；字号 64、标签高度 = 字号 × 2、内边距 = 字号 × 0.875、间距 = 字号 × 0.4375；卡片内边距 64 / 56 / 12，说明句宽 = cardW − 128，top = 卡片 top + 56 + 行高 80 + 12（改标题字号 64 要同步）；整排宽度上限 1600。总时长 6 秒由 `index.html` 的 `data-duration` 决定。`index.html` 和 `#root` 的底色 `#F6F5F2` 写死在 `index.html` 的样式里，换 `bg` 时那里也要改。\n\n## 禁用项\n标签上的图标和表情、展开时闪白或换色、另起一张卡淡入、弹簧过冲和抖动、点击光圈、标签的呼吸和漂浮、光效和渐变、编号和注释、说明句之外的小字。\n\n## 已知取舍\n- `W6`（同一阴影用在 5 个元素上）：五个标签和展开后的卡片是同一种东西，同一档阴影是有意的。\n- `F8`（画面文字 25 个汉字，限 24）：五个标签加一句说明是任务书逐字指定的屏幕文案，展开时另四个标签已淡出，同一时刻画面上最多 5 个标签字或「预测」加说明句共 16 字。\n- 英文版（已临时换成英文变量跑过门禁和截帧）：标签字号自动缩到 54px，整排落在 1600px 内，卡片内说明一行放得下，动效数字不变。字体子集只含中文默认文案用到的字，换英文文案后要重跑一次门禁补子集。\n- `first_frame_empty`：标签 0.4 秒才开始入场，第 0 帧只有底色。入场动效第一帧本来就是空的，封面（`poster`）取 4.0 秒，卡片和说明都已落定。\n",
+    "prompt": "# PROMPT：motion-list-tags-then-focus\n\n## 照抄复刻\n用 `/hyperframes` 做一个 1920×1080、30 fps、6 秒的「标签展开成卡片」动效。底色 `#F6F5F2`，标签和卡片填充 `#FFFFFF`，字色 `#121212`，说明句色 `#6B6966`，描边 `#E2DFD8`。字体：中文思源黑体、西文 Hanken Grotesk，用 `@font-face` 指向 `assets/fonts/`，不联网。\n\n版式：五个标签一排，水平居中，垂直中心 y = 540。标签高 128px，左右内边距 56px，间距 28px，宽度跟字走，全圆角（圆角 64px）；字 64px、字重 600、字距 -0.01em。填充白色，外加 `0 0 0 2px #E2DFD8` 描边和 `0 8px 24px rgba(18,18,18,0.08)` 近影。没有图标和表情。\n\n文案：「对话」「补全」「预测」「记忆」「工具调用」，展开第三个「预测」，说明句「你还没写完，它已经猜到下一行」，36px、字重 400、色 `#6B6966`。\n\n动作：\n1. 标签入场：scale 0.9→1 加透明度 0→1，`power3.out`，0.5 秒，不过冲；起点 0.40 / 0.52 / 0.64 / 0.76 / 0.88 秒，间隔 0.12 秒。1.38 到 2.20 秒完全静止。\n2. 展开（2.20 到 2.90 秒，`power3.inOut`，0.7 秒）：「预测」这个标签自己变形，不另起一张卡。位置移到画面正中（卡片 840×264，left 540，top 408），宽 240→840、高 128→264，圆角 64→24px；标题字从标签正中同步移到卡片左上（距左 64px、距上 56px）。填充、描边、阴影、字色全程不变。宽高用 `width`、`height`，位置用 `x`、`y`。\n3. 同一时刻，其余四个标签向外移 40px（左边两个向左、右边两个向右），`power3.inOut` 0.7 秒；透明度 1→0，`power2.out`，0.42 秒。\n4. 说明句 2.80 秒开始（展开结束前 0.1 秒）：透明度 0→1 加上移 12px 落定，`power2.out`，0.35 秒；位置在标题下 12px、与标题左对齐。\n5. 3.15 到 6.00 秒完全静止，不呼吸、不漂浮。\n\n需要替换的地方：\n- 文案：变量 `tag1` 到 `tag5`、`detail`（英文例：Chat / Completion / Prediction / Memory / Tool use，说明 It guesses the next line before you finish）；英文时标签字号会自动缩小到整排不超过 1600px。\n- 展开哪一个：`focusIndex`（1 到 5）。\n- 颜色：`bg`、`surface`、`ink`、`muted`、`line`。\n- 时间和尺寸：`startAt`、`stagger`、`popDuration`、`expandAt`、`expandDuration`、`expandEase`、`shift`、`cardRadius`、`cardW`、`cardH`、`textLead`。\n- 标签数量固定为 5；要增减，复制或删除一个标签元素并同步改脚本里的列表。\n\n## 只学手法\n被选中的标签自己长成卡片，不另起一张：0.7 秒 `power3.inOut` 里它的位置、宽高和圆角（全圆角 64px→24px）连续变化，字从中间移到左上，底色和阴影不变；其余标签同时淡出并外移 40px；说明句在展开结束前 0.1 秒开始淡入。展开前标签依次入场，间隔 0.12 秒，全部停稳 0.8 秒后才展开。\n",
+    "media": {
+      "video": "/videos/motion-list-tags-then-focus/preview.mp4",
+      "poster": "/videos/motion-list-tags-then-focus/poster.jpg",
+      "zip": "/videos/motion-list-tags-then-focus/source.zip",
+      "source": "/videos/motion-list-tags-then-focus/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 6438
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 2976
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 712
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8894
+      },
+      {
+        "path": "project/compositions/tags.html",
+        "size": 9727
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1219
+      }
+    ],
+    "publishedAt": "2026-12-03T03:26:02.722Z"
   },
   {
     "id": "motion-outro-cta-lockup",
@@ -5713,6 +8507,847 @@ export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
     "publishedAt": "2026-12-02T14:23:32.366Z"
   },
   {
+    "id": "motion-text-multiplayer-edit",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "两个光标一起改一句话",
+      "en": "Two Cursors Edit One Line"
+    },
+    "summary": {
+      "zh": "两个带名字的光标从不同方向进场，一个拖选标题里的一个词，另一个留一句短评，第一个光标把整词换掉，两人离场；适合表现多人协作、评审改稿。",
+      "en": "Two named cursors come in from different sides: one drags a selection over a word in the headline, the other leaves a short comment, the first swaps the whole word and both leave. For collaboration and review stories."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "协作、评审、改稿类产品的发布片",
+        "一句 10 到 15 个字的标题里换掉一个词",
+        "需要说明多人同时在场的一小段"
+      ],
+      "en": [
+        "Launch films for collaboration, review or editing products",
+        "Swapping one word in a headline of about 6 to 8 words",
+        "A short beat that shows several people present at once"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "整句都要重写或逐字打出来的场合",
+        "三个以上光标同时出现",
+        "需要展示完整产品界面的场合"
+      ],
+      "en": [
+        "When the whole line is rewritten or typed out letter by letter",
+        "Three or more cursors at once",
+        "When the full product interface has to be shown"
+      ]
+    },
+    "tags": [
+      "cursor",
+      "collaboration",
+      "text-edit",
+      "selection",
+      "comment",
+      "multiplayer"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 6
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "arrive",
+        "start": 0,
+        "duration": 1.3,
+        "purpose": {
+          "zh": "第一个光标走到词头",
+          "en": "The first cursor reaches the word start"
+        },
+        "visual": {
+          "zh": "整句从第 0 帧就在，静止；Lin 的光标从左下角出画外走弧线进来，0.9 秒，到点前自然减速，名字标签同时出发、晚 2 帧到点，在 1.1 秒停住",
+          "en": "The line is there from frame 0 and never moves; Lin's cursor curves in from outside the bottom left in 0.9 s, slows into the target, its name tag leaves with it and lands 2 frames later and it stops at 1.1 s"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "开场三秒内讲清楚卖点",
+          "en": "Make the point in the first three seconds"
+        },
+        "frame": "/videos/motion-text-multiplayer-edit/beats/arrive.jpg"
+      },
+      {
+        "id": "select",
+        "start": 1.3,
+        "duration": 0.35,
+        "purpose": {
+          "zh": "拖选一个词",
+          "en": "Drag-select a word"
+        },
+        "visual": {
+          "zh": "停 0.2 秒后按下，选区用强调色 30% 透明度从词头拖到词尾，0.35 秒，光标和选区边缘同步",
+          "en": "After a 0.2 s stop it presses; a 30% accent selection is dragged from word start to word end in 0.35 s, cursor and selection edge in step"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "开场三秒内讲清楚卖点",
+          "en": "Make the point in the first three seconds"
+        },
+        "frame": "/videos/motion-text-multiplayer-edit/beats/select.jpg"
+      },
+      {
+        "id": "comment",
+        "start": 1.65,
+        "duration": 1.45,
+        "purpose": {
+          "zh": "第二个光标留一句短评",
+          "en": "The second cursor leaves a short comment"
+        },
+        "visual": {
+          "zh": "Mo 的光标从右上角出画外走弧线进来，1.9 秒停在词的右上方，停 0.2 秒后点一下，2.15 秒起气泡 0.25 秒浮现并一直停留",
+          "en": "Mo's cursor curves in from outside the top right and stops above the word at 1.9 s, pauses 0.2 s, clicks, and from 2.15 s the bubble comes up in 0.25 s and stays"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "改成两秒",
+          "en": "make it two"
+        },
+        "frame": "/videos/motion-text-multiplayer-edit/beats/comment.jpg"
+      },
+      {
+        "id": "replace",
+        "start": 3.1,
+        "duration": 0.7,
+        "purpose": {
+          "zh": "整词替换",
+          "en": "Whole-word swap"
+        },
+        "visual": {
+          "zh": "旧词模糊淡出、新词模糊淡入，0.15 秒，一次完成不逐字；新词保持选中 0.4 秒后选区 0.15 秒淡掉",
+          "en": "The old word blurs out and the new one blurs in over 0.15 s, in one go and not letter by letter; the new word stays selected 0.4 s, then the selection fades in 0.15 s"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "开场两秒内讲清楚卖点",
+          "en": "Make the point in the first two seconds"
+        },
+        "frame": "/videos/motion-text-multiplayer-edit/beats/replace.jpg"
+      },
+      {
+        "id": "leave",
+        "start": 3.8,
+        "duration": 0.55,
+        "purpose": {
+          "zh": "两人离场",
+          "en": "Both leave"
+        },
+        "visual": {
+          "zh": "Lin 向左下、Mo 向右上加速出画，0.5 秒，power3.in；气泡 0.13 秒淡出",
+          "en": "Lin exits bottom left and Mo top right, accelerating, 0.5 s, power3.in; the bubble fades in 0.13 s"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-text-multiplayer-edit/beats/leave.jpg"
+      },
+      {
+        "id": "rest",
+        "start": 4.35,
+        "duration": 1.65,
+        "purpose": {
+          "zh": "让观众读完",
+          "en": "Let the viewer read"
+        },
+        "visual": {
+          "zh": "整句静止 1.65 秒，画面上没有光标",
+          "en": "The finished line stays still for 1.65 s with no cursor on screen"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "开场两秒内讲清楚卖点",
+          "en": "Make the point in the first two seconds"
+        },
+        "frame": "/videos/motion-text-multiplayer-edit/beats/rest.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "textBefore",
+        "label": {
+          "zh": "选中词前面的字",
+          "en": "Text before the word"
+        },
+        "default": "开场",
+        "role": "content"
+      },
+      {
+        "id": "selectedWord",
+        "label": {
+          "zh": "被选中的词",
+          "en": "Selected word"
+        },
+        "default": "三秒",
+        "role": "content"
+      },
+      {
+        "id": "newWord",
+        "label": {
+          "zh": "替换后的词",
+          "en": "Replacement word"
+        },
+        "default": "两秒",
+        "role": "content"
+      },
+      {
+        "id": "textAfter",
+        "label": {
+          "zh": "选中词后面的字",
+          "en": "Text after the word"
+        },
+        "default": "内讲清楚卖点",
+        "role": "content"
+      },
+      {
+        "id": "comment",
+        "label": {
+          "zh": "留言内容",
+          "en": "Comment text"
+        },
+        "default": "改成两秒",
+        "role": "content"
+      },
+      {
+        "id": "nameA",
+        "label": {
+          "zh": "选词光标的名字",
+          "en": "Name on the editing cursor"
+        },
+        "default": "Lin",
+        "role": "content"
+      },
+      {
+        "id": "nameB",
+        "label": {
+          "zh": "留言光标的名字",
+          "en": "Name on the commenting cursor"
+        },
+        "default": "Mo",
+        "role": "content"
+      },
+      {
+        "id": "accentColor",
+        "label": {
+          "zh": "强调色（第一个光标和选区）",
+          "en": "Accent color (first cursor and selection)"
+        },
+        "default": "#D4412A",
+        "role": "look"
+      },
+      {
+        "id": "bg",
+        "label": {
+          "zh": "底色",
+          "en": "Background"
+        },
+        "default": "#F6F5F2",
+        "role": "look"
+      },
+      {
+        "id": "ink",
+        "label": {
+          "zh": "字色和第二个光标色",
+          "en": "Text and second cursor color"
+        },
+        "default": "#121212",
+        "role": "look"
+      },
+      {
+        "id": "fontSize",
+        "label": {
+          "zh": "标题字号上限",
+          "en": "Headline size"
+        },
+        "default": 120,
+        "role": "look",
+        "min": 64,
+        "max": 160,
+        "unit": "px"
+      },
+      {
+        "id": "arriveDuration",
+        "label": {
+          "zh": "光标进场时长",
+          "en": "Cursor travel time"
+        },
+        "default": 0.9,
+        "role": "motion",
+        "min": 0.6,
+        "max": 1.2,
+        "unit": "s"
+      },
+      {
+        "id": "settleDuration",
+        "label": {
+          "zh": "到点后停顿",
+          "en": "Stop before acting"
+        },
+        "default": 0.2,
+        "role": "timing",
+        "min": 0.2,
+        "max": 0.4,
+        "unit": "s"
+      },
+      {
+        "id": "dragDuration",
+        "label": {
+          "zh": "拖选时长",
+          "en": "Drag duration"
+        },
+        "default": 0.35,
+        "role": "timing",
+        "min": 0.3,
+        "max": 0.5,
+        "unit": "s"
+      },
+      {
+        "id": "replaceDelay",
+        "label": {
+          "zh": "从点留言到改词的间隔",
+          "en": "Comment click to word swap"
+        },
+        "default": 1,
+        "role": "timing",
+        "min": 1,
+        "max": 1.4,
+        "unit": "s"
+      },
+      {
+        "id": "selHold",
+        "label": {
+          "zh": "改词后保持选中",
+          "en": "Selection hold after swap"
+        },
+        "default": 0.4,
+        "role": "timing",
+        "min": 0.4,
+        "max": 0.8,
+        "unit": "s"
+      },
+      {
+        "id": "exitDuration",
+        "label": {
+          "zh": "光标离场时长",
+          "en": "Cursor exit duration"
+        },
+        "default": 0.5,
+        "role": "motion",
+        "min": 0.4,
+        "max": 0.7,
+        "unit": "s"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "textBefore",
+      "selectedWord",
+      "newWord",
+      "textAfter",
+      "comment",
+      "nameA",
+      "nameB",
+      "accentColor",
+      "bg",
+      "ink",
+      "fontSize",
+      "arriveDuration",
+      "settleDuration",
+      "dragDuration",
+      "replaceDelay",
+      "selHold",
+      "exitDuration"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "multiplayer-cursors",
+        "title": "Multiplayer Cursors",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "cursor-text-select",
+        "title": "Text Select Cursor",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "strikethrough-replace",
+        "title": "Strikethrough Replace",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Sans SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "Instrument Sans",
+        "license": "OFL-1.1"
+      }
+    ],
+    "poster": 5,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-text-multiplayer-edit\n\n## LOOK\n- 色值：底 `#F6F5F2`，字和 Mo 的光标 `#121212`，线和气泡边 `#E2DFD8`，气泡底 `#FFFFFF`；强调色 `#D4412A` 只给 Lin 的光标、名字标签和选区（面积远小于 10%）。BRIEF 里的次要字 `#6B6966` 画面里没有次要文字，没用。中性色共 4 个。\n- 字体：西文 Instrument Sans（`assets/fonts/instrument-sans.woff2`），中文 Noto Sans SC（`assets/fonts/noto-sans-sc.woff2`），本地 `@font-face`，门禁按用到的字生成子集。\n- 字号三档：标题 120px 字重 600、字距 -0.02em、行高 144px；留言气泡 36px 字重 500；名字标签 28px 字重 600。英文句子在 120px 下超过 1560px 宽，自动降到 64px 这一档（见参数接线 fontSize），不新增字号。\n- 圆角两档：8px（名字标签）、16px（留言气泡）。选区 0 圆角（和真实编辑器的选区一样），光标是矢量箭头。\n- 阴影一档：气泡 `0 8px 24px rgba(18,18,18,0.10)`，光源在上。光标不带阴影。\n- 版式：整句单行水平居中，行盒 `top 468px`、高 144px，字落在 y=540 附近，从第 0 帧起就在，全程不平移（只在改词时因新旧词宽度不同做一次 0.15 秒的居中修正，中文版两个词宽度相同，修正量为 0）。\n- 光标：矢量箭头，尺寸 42×56px，箭头尖在元素坐标原点（用 `left -6px / top -3px` 偏出），边是 2px 底色描边，填色 Lin 是 `#D4412A`、Mo 是 `#121212`。名字标签挂在光标尖右下 (30px, 46px)，高 44px，左右内边距 14px，字色是底色。\n- 选区：`#D4412A` 在 30% 不透明度，高 = 字号×1.2（120px 时 144px），竖向以 y=540 居中，宽 = 被选词宽，左缘贴词头。\n- 留言气泡：高 76px，左右内边距 24px，2px `#E2DFD8` 边，白底。位置：左缘 = Mo 光标尖 x + 14px，下缘 = Mo 光标尖 y − 14px。\n\n## MOTION\n- 光标走位：x 和 y 用两条不同缓动，路径自然弯成弧线，不是直线。Lin 进场 x `power3.out`、y `power2.inOut`，Mo 进场 x `power2.inOut`、y `power3.out`，时长 0.9 秒，缓动尾巴使到点前约 0.3 秒明显减速。离场 x、y 都用 `power3.in`，0.5 秒（入场的 55%）。\n- 名字标签：进场和拖选时与光标同一时刻出发、同样的缓动，时长比光标长 2 帧（2/30 秒），所以快速段紧跟光标，落点比光标晚 2 帧到；离场时标签与光标完全同步（同起点、同时长）。名字标签元素带 `data-motion-blur=\"off\"`，不被运动模糊拉成色块，名字全程读得清。\n- 停顿：到点后停 0.2 秒（`settleDuration`），再动作。\n- 按下：光标箭头缩到 0.86 倍再弹回，0.07 秒压下加 0.14 秒回弹（`power2.out` / `power3.out`），没有光圈。\n- 拖选：Lin 按下后 0.35 秒内，选区 `scaleX` 0 到 1（原点在左缘）、光标 x 从词头到词尾，同缓动 `power1.inOut`，两者同步；标签同起点、时长长 2 帧，终点晚 2 帧。\n- 留言：气泡 0.25 秒浮现，`opacity` 0 到 1、`scale` 0.94 到 1、模糊 6px 到 0，`power3.out`，原点左下；Mo 点击后 0.05 秒出现。\n- 改词：整词替换，旧词 0.15 秒 `power2.in` 淡出加 6px 模糊，新词同时 0.15 秒 `power3.out` 淡入加模糊消去，不逐字。新词落定后保持选中 0.4 秒，选区再 0.15 秒 `power2.in` 淡掉。\n- 离场：选区淡掉结束后 Lin 先走；Mo 晚 0.05 秒走，气泡同时 0.13 秒淡出加模糊。\n- 运动模糊：`index.html` 根上 `data-motion-blur=\"on\"`，快速位移（入场末段、离场）带拖影。\n- 时间表默认值（秒）：Lin 起 0.2，到词头 1.1，按下 1.3，拖完 1.65；Mo 起 1.0，到点 1.9，点击 2.1，气泡 2.15 到 2.4；换词 3.1 到 3.25；选区淡掉 3.65 到 3.8；Lin 离场 3.8 到 4.3，Mo 离场 3.85 到 4.35（标签与各自光标同时到）；4.35 之后整句静止到 6.0，共约 1.65 秒。气泡停留 2.15 到 3.98，约 1.83 秒。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| arrive | 0 - 1.3 | 整句已在；Lin 光标走弧线进来，到点前减速，停住 | 固定 | 无 | 开场三秒内讲清楚卖点 |\n| select | 1.3 - 1.65 | Lin 按下，选区拖过「三秒」 | 固定 | 无 | 开场三秒内讲清楚卖点 |\n| comment | 1.65 - 3.1 | Mo 光标走弧线到词的右上方，停 0.2 秒点击，气泡浮现 | 固定 | 无 | 改成两秒 |\n| replace | 3.1 - 3.8 | 「三秒」换成「两秒」，新词保持选中 0.4 秒后取消 | 固定 | 无 | 开场两秒内讲清楚卖点 |\n| leave | 3.8 - 4.35 | 两个光标加速出画，气泡淡出 | 固定 | 无 | 无新文案 |\n| rest | 4.35 - 6 | 整句静止，没有光标 | 固定 | 无 | 开场两秒内讲清楚卖点 |\n\n英文版：`Make the point in the first three seconds`，选中 `three`，留言 `make it two`，换成 `two`。变量写法：textBefore `Make the point in the first `（末尾带空格）、selectedWord `three`、newWord `two`、textAfter ` seconds`（开头带空格）、comment `make it two`。已临时改成英文跑过门禁截帧（测完改回）。\n\n## 参数接线\n全部参数都是 `project/compositions/edit.html` 根元素 `data-composition-variables` 里的变量，用户的 AI 在 `project/index.html` 里 `id=\"edit\"` 的挂载元素上写 `data-variable-values='{...}'`（JSON）覆盖：\n- textBefore、selectedWord、newWord、textAfter：整句拆成三段加一个被换的词，前后段的空格要自己带上。\n- comment：气泡文字；nameA、nameB：两个名字标签。\n- accentColor（#D4412A）、bg（#F6F5F2）、ink（#121212）。气泡底 `#FFFFFF` 和气泡边 `#E2DFD8` 写在 `edit.html` 的样式里，换底色时同改。`index.html` 里 `#F6F5F2` 是兜底底色，`bg` 变量和它一起改。\n- fontSize（120）：标题字号；整句在这个字号下超过 1560px 宽，就先降到 64px；64px 下仍超过 1560px，再按 `floor(64 × 1560 ÷ 64px 下的宽度)` 缩。宽度是字体加载完后用隐藏元素量出来的，中文版 120px 下约 1320px，英文版 120px 下约 2160px，降到 64px 后约 1150px。\n- arriveDuration（0.9）：两个光标的进场时长。\n- settleDuration（0.2）：到点后停顿；dragDuration（0.35）：拖选时长。\n- replaceDelay（1）：从 Mo 点击到换词的间隔，最小 1，保证气泡在换词时已出现 0.75 秒以上、离场时已停留超过 1.2 秒。\n- selHold（0.4）：换词后保持选中的时间。\n- exitDuration（0.5）：离场时长。\n- 总时长 6 秒写在 `index.html` 和 `edit.html` 的 `data-duration`；改了 replaceDelay、selHold 等会推迟离场，要保证 4.35 秒之后的静止时间仍有至少 1 秒。\n- 写死在代码里的常量（改 `edit.html` 的 `build()`）：Lin 起点 0.2 秒、Mo 起点 1.0 秒（`aStart`、`bStart`）；光标起点终点（`aX0/aY0`、`bX0/bY0` 为画外，`aX1/aY1`、`bX1/bY1` 为离场终点）；Mo 停靠点 `bX = 词尾 + 24`、`bY = 372`；Lin 落点 `lineY = 548`；标签偏移 `TX 30 / TY 46`；标签落点延迟 `LAG = 2/30`（进场和拖选时加在标签时长上）；换词时长 0.15。\n\n## 禁用项\n产品界面外框、工具栏、头像列表；光标直线匀速或瞬移；气泡带表情、点赞、回复按钮；点击光圈；呼吸漂浮循环；逐字替换；光标一直乱动；标题在光标走后还在动。\n\n## 已知取舍\n- `first_frame_empty` 不会出现：整句从第 0 帧就在。封面取 5 秒（整句完成、光标已离开）。\n- 光标尖盖在字上：Lin 落点在选区左缘和右缘的字线中下部，是真实编辑器里光标的样子，不是遗漏。\n- Lin 在 1.65 到 3.8 秒之间不动，是在等 Mo 的留言，视觉上是一个静止光标。\n- 名字标签关掉了运动模糊（`data-motion-blur=\"off\"`），光标箭头本身在成片里没有明显拖影，进场和离场的速度感靠缓动。\n- 换词的 0.15 秒里新旧词会叠在一起，是 BRIEF 要求的同时淡入淡出。\n",
+    "prompt": "# PROMPT：motion-text-multiplayer-edit\n\n## 照抄复刻\n用 `/hyperframes` 做一条 1920×1080、30 fps、6 秒的动效：浅色底上一句话，两个带名字的光标一起改它。\n\n1. 画面：底 `#F6F5F2`，字 `#121212`，强调色 `#D4412A`。整句「开场三秒内讲清楚卖点」单行居中，120px、字重 600、字距 -0.02em，行盒 top 468px、高 144px，从第 0 帧起就在，全程不动。字体本地 `@font-face`：西文 Instrument Sans，中文 Noto Sans SC。字号只有三档：标题 120、气泡 36、名字标签 28。\n2. 光标：矢量箭头 42×56px，边是 2px 底色描边；Lin 填 `#D4412A`，Mo 填 `#121212`。名字标签挂在光标尖右下 (30, 46)，高 44px，圆角 8px，字 28px，字色用底色；标签与光标同起点、同缓动，时长长 2 帧（2/30 秒），所以紧跟光标、落点晚 2 帧到；离场时标签与光标同步；名字标签元素加 `data-motion-blur=\"off\"`。\n3. 走位必须像人手：x 和 y 用两条不同的缓动，路径是弧线。Lin 从画外左下进场，x `power3.out`、y `power2.inOut`，0.9 秒，到点前自然减速；Mo 从画外右上进场，x `power2.inOut`、y `power3.out`，0.9 秒。到点后停 0.2 秒再动作。\n4. 时间：Lin 0.2 秒起走，1.1 秒到「三」的左缘，1.3 秒按下（光标缩到 0.86 再弹回，不要光圈），选区 `#D4412A` 30% 不透明度，从词头拖到词尾，0.35 秒 `power1.inOut`，光标和选区边缘同步。Mo 1.0 秒起走，停在词的右上方，1.9 秒到，2.1 秒点击，2.15 秒起留言气泡 0.25 秒浮现（透明度、缩放 0.94 到 1、6px 模糊到 0，`power3.out`），一直停到 3.98 秒。\n5. 气泡：白底，2px `#E2DFD8` 边，圆角 16px，高 76px，字「改成两秒」36px，阴影 `0 8px 24px rgba(18,18,18,0.10)`；左缘在 Mo 光标尖右 14px，下缘在尖上 14px。不要表情、点赞、回复按钮。\n6. 改词：3.1 秒整词替换，「三秒」0.15 秒淡出加 6px 模糊，「两秒」同时淡入，不逐字；新词保持选中 0.4 秒，3.65 秒起选区 0.15 秒淡掉。\n7. 离场：3.8 秒 Lin 向左下、3.85 秒 Mo 向右上，加速出画，0.5 秒 `power3.in`；气泡 0.13 秒淡出。4.35 秒后整句静止到 6 秒，画面里没有光标。\n8. 根元素加 `data-motion-blur=\"on\"`。\n9. 禁止：产品界面外框、工具栏、头像列表，光标直线匀速或瞬移，气泡带表情和点赞，点击光圈。\n\n需要替换的地方（在 `index.html` 里 `id=\"edit\"` 的挂载元素上写 `data-variable-values` 传入）：\n- 整句拆成 `textBefore`、`selectedWord`、`newWord`、`textAfter`（英文版要带空格：`Make the point in the first ` / `three` / `two` / ` seconds`），留言 `comment`，两个名字 `nameA`、`nameB`。\n- 颜色 `accentColor`、`bg`、`ink`；字号上限 `fontSize`（整句超过 1560px 宽时先降到 64px，仍超再按比例缩）。\n- 节奏 `arriveDuration`、`settleDuration`、`dragDuration`、`replaceDelay`、`selHold`、`exitDuration`。\n- 换了文字要重新生成字体子集，否则缺字。不要加产品界面和其他文字。\n\n## 只学手法\n光标要像人手：走弧线（x、y 用不同缓动）、到点前 0.3 秒减速、停 0.2 秒再动作；名字标签与光标同时出发、晚 2 帧到点；选区是该光标颜色的 30% 透明度，0.35 秒拖完；改词是整词一次替换，新词保持选中 0.4 秒再取消；两个光标离场后整句静止至少 1 秒。\n",
+    "media": {
+      "video": "/videos/motion-text-multiplayer-edit/preview.mp4",
+      "poster": "/videos/motion-text-multiplayer-edit/poster.jpg",
+      "zip": "/videos/motion-text-multiplayer-edit/source.zip",
+      "source": "/videos/motion-text-multiplayer-edit/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 8100
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 3497
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 905
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8896
+      },
+      {
+        "path": "project/compositions/edit.html",
+        "size": 13785
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1171
+      }
+    ],
+    "publishedAt": "2026-12-03T03:15:52.746Z"
+  },
+  {
+    "id": "motion-text-prompt-then-conditions",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "一句需求再补条件",
+      "en": "Prompt Then Conditions"
+    },
+    "summary": {
+      "zh": "需求整句从遮罩下沿升入并停 1.0 秒，三条小一档的条件每隔 0.5 秒从左滑入，整组每补一条都重新垂直居中；适合发布片里展示「一句话任务加几条要求」。",
+      "en": "A request line rises in whole and holds 1.0 s, then three smaller conditions slide in from the left 0.5 s apart while the whole group re-centres on every addition. For showing a one-line task with a few requirements in a launch film."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "展示一句话需求加几条补充要求",
+        "需求中文 12 字内或英文 6 个词内，条件各 3 到 8 个字",
+        "AI 产品里用户输入后再追加限定条件的叙事"
+      ],
+      "en": [
+        "Showing a one-line task with a few extra requirements",
+        "A request within about 12 Chinese characters or 6 English words, conditions of 3 to 8 characters each",
+        "AI-product stories where the user adds constraints after the first line"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "需要逐字打出的输入场景",
+        "超过三条的长清单",
+        "条件需要勾选、编号或状态变化的场合"
+      ],
+      "en": [
+        "Typed-in-character input scenes",
+        "Lists longer than three lines",
+        "Conditions that need checkboxes, numbers or status changes"
+      ]
+    },
+    "tags": [
+      "title",
+      "text-reveal",
+      "list",
+      "prompt",
+      "hierarchy",
+      "recentre"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 5.5
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "prompt",
+        "start": 0,
+        "duration": 1.8,
+        "purpose": {
+          "zh": "整句落下，停稳",
+          "en": "Land the whole request and let it rest"
+        },
+        "visual": {
+          "zh": "0.30 秒前只有底色；整句从遮罩下沿升入，0.80 秒落定，再停 1.0 秒",
+          "en": "Ground only until 0.30 s; the line rises from the mask edge, lands at 0.80 s, then rests 1.0 s"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "给新品做一支 30 秒发布片",
+          "en": "Make a 30-second launch film"
+        },
+        "frame": "/videos/motion-text-prompt-then-conditions/beats/prompt.jpg"
+      },
+      {
+        "id": "cond1",
+        "start": 1.8,
+        "duration": 0.5,
+        "purpose": {
+          "zh": "补第一条条件",
+          "en": "Add the first condition"
+        },
+        "visual": {
+          "zh": "第一条从左 24px 滑入，整组上移 54px 保持居中",
+          "en": "Condition one slides in 24 px from the left; the group moves up 54 px to stay centred"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "竖版 9:16",
+          "en": "Vertical 9:16"
+        },
+        "frame": "/videos/motion-text-prompt-then-conditions/beats/cond1.jpg"
+      },
+      {
+        "id": "cond2",
+        "start": 2.3,
+        "duration": 0.5,
+        "purpose": {
+          "zh": "补第二条条件",
+          "en": "Add the second condition"
+        },
+        "visual": {
+          "zh": "第二条滑入，整组上移 36px",
+          "en": "Condition two slides in; the group moves up 36 px"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "中英双字幕",
+          "en": "Chinese and English captions"
+        },
+        "frame": "/videos/motion-text-prompt-then-conditions/beats/cond2.jpg"
+      },
+      {
+        "id": "cond3",
+        "start": 2.8,
+        "duration": 0.4,
+        "purpose": {
+          "zh": "补第三条条件",
+          "en": "Add the third condition"
+        },
+        "visual": {
+          "zh": "第三条滑入，整组上移 36px，3.20 秒落定",
+          "en": "Condition three slides in; the group moves up 36 px and lands at 3.20 s"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "结尾停在网址",
+          "en": "End on the URL"
+        },
+        "frame": "/videos/motion-text-prompt-then-conditions/beats/cond3.jpg"
+      },
+      {
+        "id": "rest",
+        "start": 3.2,
+        "duration": 2.3,
+        "purpose": {
+          "zh": "让观众读完任务单",
+          "en": "Let the viewer read the finished brief"
+        },
+        "visual": {
+          "zh": "四行完全静止 2.3 秒",
+          "en": "All four lines stay still for 2.3 s"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-text-prompt-then-conditions/beats/rest.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "prompt",
+        "label": {
+          "zh": "需求整句",
+          "en": "Request line"
+        },
+        "default": "给新品做一支 30 秒发布片",
+        "role": "content"
+      },
+      {
+        "id": "cond1",
+        "label": {
+          "zh": "条件一",
+          "en": "Condition 1"
+        },
+        "default": "竖版 9:16",
+        "role": "content"
+      },
+      {
+        "id": "cond2",
+        "label": {
+          "zh": "条件二",
+          "en": "Condition 2"
+        },
+        "default": "中英双字幕",
+        "role": "content"
+      },
+      {
+        "id": "cond3",
+        "label": {
+          "zh": "条件三",
+          "en": "Condition 3"
+        },
+        "default": "结尾停在网址",
+        "role": "content"
+      },
+      {
+        "id": "bg",
+        "label": {
+          "zh": "底色",
+          "en": "Background"
+        },
+        "default": "#0E0E10",
+        "role": "look"
+      },
+      {
+        "id": "ink",
+        "label": {
+          "zh": "需求字色",
+          "en": "Request text color"
+        },
+        "default": "#F4F4F2",
+        "role": "look"
+      },
+      {
+        "id": "muted",
+        "label": {
+          "zh": "条件字色",
+          "en": "Condition text color"
+        },
+        "default": "#8A8A8E",
+        "role": "look"
+      },
+      {
+        "id": "accent",
+        "label": {
+          "zh": "短竖线颜色",
+          "en": "Short bar color"
+        },
+        "default": "#F2B544",
+        "role": "look"
+      },
+      {
+        "id": "fontSize",
+        "label": {
+          "zh": "需求最大字号",
+          "en": "Max request font size"
+        },
+        "default": 120,
+        "min": 64,
+        "max": 160,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "firstAt",
+        "label": {
+          "zh": "整句入场起点",
+          "en": "Request start"
+        },
+        "default": 0.3,
+        "min": 0,
+        "max": 1,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "promptDuration",
+        "label": {
+          "zh": "整句入场时长",
+          "en": "Request entrance duration"
+        },
+        "default": 0.5,
+        "min": 0.3,
+        "max": 1,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "hold",
+        "label": {
+          "zh": "整句落定后的停顿",
+          "en": "Pause after the request lands"
+        },
+        "default": 1,
+        "min": 0.5,
+        "max": 2,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "gap",
+        "label": {
+          "zh": "条件间隔",
+          "en": "Interval between conditions"
+        },
+        "default": 0.5,
+        "min": 0.4,
+        "max": 1,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "slide",
+        "label": {
+          "zh": "条件滑入距离",
+          "en": "Condition slide distance"
+        },
+        "default": 24,
+        "min": 8,
+        "max": 64,
+        "unit": "px",
+        "role": "motion"
+      },
+      {
+        "id": "shiftDuration",
+        "label": {
+          "zh": "滑入与让位时长",
+          "en": "Slide and shift duration"
+        },
+        "default": 0.4,
+        "min": 0.2,
+        "max": 0.8,
+        "unit": "s",
+        "role": "motion"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "prompt",
+      "cond1",
+      "cond2",
+      "cond3",
+      "bg",
+      "ink",
+      "muted",
+      "accent",
+      "fontSize",
+      "firstAt",
+      "promptDuration",
+      "hold",
+      "gap",
+      "slide",
+      "shiftDuration"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "typed-prompt",
+        "title": "Typed Prompt",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "line-by-line-slide",
+        "title": "Line-by-Line Slide",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "stagger-cascade",
+        "title": "Stagger Cascade",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Sans SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "IBM Plex Sans",
+        "license": "OFL-1.1"
+      }
+    ],
+    "poster": 4,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-text-prompt-then-conditions\n\n## LOOK\n- 色值（中性色 3 个，强调色 1 个）：底 `#0E0E10`，需求整句字色 `#F4F4F2`，条件行字色 `#8A8A8E`，强调色 `#F2B544` 只给三根行首短竖线（面积远小于 1%）。BRIEF 里的线色 `#26262A` 没有用到：画面不画分隔线。背景纯色，没有渐变、光晕、网格。\n- 字体：西文 IBM Plex Sans（`assets/fonts/ibm-plex-sans.woff2`），中文 Noto Sans SC（`assets/fonts/noto-sans-sc.woff2`），本地 `@font-face`，门禁按用到的字生成子集，OFL 许可。西文排前，中文兜底。\n- 字号（两档）：需求整句 120px，字重 600，字距 -0.01em，行高固定 150px；条件行 36px，字重 400，行高 52px。两档在手册推荐的 120 / 64 / 36 / 28 阶梯上相隔两档（120 → 64 → 36）。需求整句按长度自动缩小，保证不超过 1440px 宽：估算宽度 em = 中文字和全角标点每个 1 + 英文字母每个 0.56 + 空格每个 0.25，字号 = min(120, floor(1440 / em))。中文版约 11.6 em，取 120px；英文版约 14.8 em，算出 97px。缩小只改字号，行高仍是 150px，所以整组版式不变。\n- 圆角、阴影、图标、编号、勾选框：全部没有。短竖线是 2px 宽、36px 高的直角矩形。\n- 版式：左边距 240px，整组左对齐。竖向排布（单位 px，相对整组顶端）：需求整句 0–150，间距 56，条件行 1 为 206–258，条件行之间间距 20，条件行 2 为 278–330，条件行 3 为 350–402。整组最终高 402，容器 `top` 固定 339（= (1080 − 402) / 2）。条件行里短竖线在左，竖线与文字间距 20px，文字从 x = 262 起。\n\n## MOTION\n- 需求整句入场：整句放进 150px 高的遮罩框（`overflow: hidden`），文字从框的下沿升到原位（`yPercent` 100 → 0），0.5 秒，`power2.out`，0.30 秒开始，0.80 秒落定。\n- 停顿：整句落定后停 1.0 秒，1.80 秒才补第一条。\n- 补条件：每条条件从左 24px 滑到原位，同时不透明度 0 → 1，0.4 秒，`power2.out`。条件开始时间 1.80、2.30、2.80 秒（间隔 0.5 秒，0.4 秒动完后留 0.1 秒空当）。\n- 整组让位：每条条件开始滑入的同一时刻，整组容器一起上移，0.4 秒，`power2.out`，整组始终垂直居中。容器纵向偏移（相对最终位置，向下为正）：0 条 126px、1 条 72px、2 条 36px、3 条 0px。即三步分别上移 54px、36px、36px，都是新增高度的一半。\n- 最后静止：3.20 秒第三条落定，到 5.50 秒完全静止，共 2.30 秒。\n- 没有退场、没有运动模糊（最快的移动是 54px 在 0.4 秒内，不需要拖影）、没有逐字打字。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| prompt | 0.00 – 1.80 | 0.30 秒前只有底色；需求整句从遮罩下沿升入，0.80 秒落定，停 1.0 秒 | 固定 | 无 | 给新品做一支 30 秒发布片 |\n| cond1 | 1.80 – 2.30 | 第一条从左滑入，整组上移 54px 保持居中 | 固定 | 无 | 竖版 9:16 |\n| cond2 | 2.30 – 2.80 | 第二条滑入，整组上移 36px | 固定 | 无 | 中英双字幕 |\n| cond3 | 2.80 – 3.20 | 第三条滑入，整组上移 36px，3.20 秒落定 | 固定 | 无 | 结尾停在网址 |\n| rest | 3.20 – 5.50 | 整组完全静止 2.30 秒 | 固定 | 无 | 四行全部在画面上 |\n\n英文版屏幕文案：Make a 30-second launch film / Vertical 9:16 / Chinese and English captions / End on the URL。已临时用 `data-variable-values` 传入英文跑过，需求整句缩到 97px，右端约 1580px（不超过 1680px），条件行 36px 不会溢出；测完已改回。\n\n## 参数接线\n全部参数都是 `project/compositions/conditions.html` 根元素 `data-composition-variables` 里的变量。用户的 AI 在 `project/index.html` 里 `id=\"conditions\"` 的挂载元素上写 `data-variable-values='{\"prompt\":\"Make a 30-second launch film\",\"cond1\":\"Vertical 9:16\",\"cond2\":\"Chinese and English captions\",\"cond3\":\"End on the URL\"}'`（JSON）来覆盖：\n- prompt、cond1、cond2、cond3：四行文案。换成别的汉字后要重跑门禁，字体子集才会补上新字。\n- bg（#0E0E10）：底色。`index.html` 里的 `#0E0E10` 是写死的兜底色，换底色时一起改。\n- ink（#F4F4F2）：需求整句字色。muted（#8A8A8E）：条件行字色。accent（#F2B544）：短竖线颜色。\n- fontSize（120）：需求整句字号上限，实际字号见 LOOK。\n- firstAt（0.3）：需求整句入场起点。promptDuration（0.5）：整句入场时长（缓动固定 `power2.out`）。\n- hold（1.0）：整句落定后到第一条条件之间的停顿。\n- gap（0.5）：条件与条件之间的开始间隔。\n- slide（24）：条件从左滑入的距离，px。shiftDuration（0.4）：条件滑入和整组让位的时长（缓动固定 `power2.out`，写在脚本里）。\n- 写在脚本顶部常量里、没有做成变量的：整组每步让位距离（54 / 36 / 36px，由版式常量算出）、行高和行距。要改行数或行高，就在 `conditions.html` 脚本里改 `ROW`、`ROW_GAP`、`PROMPT_GAP`，容器 `top` 和偏移会自动重算。\n总时长 5.5 秒写在 `index.html` 和宿主元素的 `data-duration`，变量改不了它。\n\n## 禁用项\n逐字打字、勾选框、表情、编号、已有内容瞬间跳位、条件行比需求还亮、行首短竖线用强调色以外的颜色、阴影、渐变、光晕、小标签和注释、呼吸漂浮循环、点击光圈。\n\n## 已知取舍\n- `first_frame_empty`：第 0 帧只有底色，这是整句入场的起点（0.30 秒前）；封面取 4 秒，四行都在。\n- 画面朴素：整条只有四行字和三根短竖线，是这个手法本身的样子，用来放进有产品界面的片子里当需求卡。\n- 整句升入用 `power2.out`（不用 `power3.out`）：0.5 秒内 150px 的升幅用更陡的曲线会在前 0.2 秒走完大半，肉眼抓不到升入的动作；`power2.out` 让上升过程更看得清。想更明显可把 `promptDuration` 提到 0.7（BRIEF 规定 0.5，默认不动）。\n- 条件行 36px 在 1080p 整屏里偏小，是 BRIEF「比需求小两档」的直接结果。手机上看时可把条件行字号提到 44px 以上：同步改 `conditions.html` 里 `.pc-text` 的 `font-size` 和脚本里的 `ROW`（行高随之加大，如 64），容器 `top` 和偏移自动重算，SPEC 里的 402 等高度数字要一起按公式重算。\n",
+    "prompt": "# PROMPT：motion-text-prompt-then-conditions\n\n## 照抄复刻\n用 `/hyperframes` 做一条 1920×1080、30 fps、5.5 秒的动效：深色底上先整句落下一句需求，停稳后三条条件逐条补在下面，整组每补一条都重新垂直居中。\n\n1. 画面：底色 `#0E0E10`，需求整句字色 `#F4F4F2`，条件行字色 `#8A8A8E`，行首短竖线颜色 `#F2B544`。纯色背景，没有任何其他元素。字体用本地 `@font-face`：西文 IBM Plex Sans，中文 Noto Sans SC。\n2. 字号：需求整句 120px，字重 600，字距 -0.01em，行高 150px；条件行 36px，字重 400，行高 52px。整句按长度缩：估算宽度 em = 中文字和全角标点每个 1 + 英文字母每个 0.56 + 空格每个 0.25，字号 = min(120, floor(1440 / em))，行高不变。\n3. 版式：左边距 240px、左对齐。整组竖向（相对整组顶端）：整句 0–150，间距 56，条件行 206–258、278–330、350–402（行高 52，行距 20）。整组最终高 402，容器 `top` = 339。条件行最左是 2px 宽、36px 高的直角短竖线，与文字相隔 20px。\n4. 整句入场：放进 150px 高、`overflow: hidden` 的遮罩框里，从框的下沿升到原位，0.5 秒，`power2.out`，0.30 秒开始，0.80 秒落定。0.30 秒之前画面只有底色，整句不能提前露出。落定后停 1.0 秒。\n5. 补条件：1.80、2.30、2.80 秒各补一条（间隔 0.5 秒）。每条从左 24px 滑到原位，同时不透明度 0 到 1，0.4 秒，`power2.out`。\n6. 整组让位：每条开始滑入的同一时刻，整组一起上移，0.4 秒，`power2.out`。整组纵向偏移（向下为正）依次是 126、72、36、0px（补 0、1、2、3 条时），即每步上移 54、36、36px，保证整组始终垂直居中，已有内容不瞬间跳位。\n7. 3.20 秒第三条落定，之后整组完全静止到 5.5 秒。\n8. 禁止：逐字打字、勾选框、表情、编号、阴影、渐变、光晕、小标签。\n\n需要替换的地方（在 `index.html` 里 `id=\"conditions\"` 的挂载元素上写 `data-variable-values='{\"prompt\":\"Make a 30-second launch film\",\"cond1\":\"Vertical 9:16\",\"cond2\":\"Chinese and English captions\",\"cond3\":\"End on the URL\"}'` 传入；换成别的汉字后要重新生成字体子集，否则缺字）：\n- 四行文案 `prompt`、`cond1`、`cond2`、`cond3`（默认「给新品做一支 30 秒发布片」「竖版 9:16」「中英双字幕」「结尾停在网址」）。\n- 颜色：`bg`、`ink`、`muted`、`accent`。\n- 字号上限 `fontSize`（120）。\n- 时间：`firstAt`（0.3）、`promptDuration`（0.5）、`hold`（1.0）、`gap`（0.5）。\n- 动作：`slide`（24）、`shiftDuration`（0.4）。\n- 不要加产品界面和其他文字。\n\n## 只学手法\n需求整句先从遮罩下沿升入（0.5 秒，`power2.out`）并停 1.0 秒，再每隔 0.5 秒从左 24px 补一条小两档的次要色条件；每补一条，整组在同样的 0.4 秒（`power2.out`）里上移新增高度的一半，始终垂直居中，最后静止 2.3 秒。\n",
+    "media": {
+      "video": "/videos/motion-text-prompt-then-conditions/preview.mp4",
+      "poster": "/videos/motion-text-prompt-then-conditions/poster.jpg",
+      "zip": "/videos/motion-text-prompt-then-conditions/source.zip",
+      "source": "/videos/motion-text-prompt-then-conditions/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 6547
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 3052
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 890
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8854
+      },
+      {
+        "path": "project/compositions/conditions.html",
+        "size": 6804
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1165
+      }
+    ],
+    "publishedAt": "2026-12-03T03:14:36.738Z"
+  },
+  {
     "id": "motion-text-question-stack",
     "layer": "motion",
     "status": "published",
@@ -6078,6 +9713,399 @@ export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
       }
     ],
     "publishedAt": "2026-12-02T17:16:26.511Z"
+  },
+  {
+    "id": "motion-text-responsive-reflow",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "同一标题在不同宽度换行",
+      "en": "One Headline Reflowing Across Widths"
+    },
+    "summary": {
+      "zh": "一个细线框从 1440 连续收窄到 390，标题由浏览器按当前宽度真实重新换行，断点处字号降一档，最后桌面版和手机版并排对照；适合用一个画面讲清响应式。",
+      "en": "A hairline frame narrows from 1440 to 390 while the headline genuinely rewraps, drops one size at the breakpoint, and ends beside the desktop version; explains responsive layout in one scene."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "tutorial"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "讲网页或设计工具的响应式、自适应排版",
+        "发布片、官网里需要「同一内容适配不同屏幕」的一段",
+        "标题 15 到 25 个汉字或 8 到 14 个英文词"
+      ],
+      "en": [
+        "Explaining responsive or adaptive layout of a site or design tool",
+        "A launch or site segment that shows one content fitting several screens",
+        "Headlines of 15 to 25 Chinese characters or 8 to 14 English words"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "需要展示真实产品界面的场景",
+        "要展示多于两种宽度并排的场景",
+        "标题很长（超过 4 行）的场景"
+      ],
+      "en": [
+        "Showing a real product interface",
+        "More than two widths side by side",
+        "Headlines longer than 4 lines"
+      ]
+    },
+    "tags": [
+      "text",
+      "responsive",
+      "reflow",
+      "layout",
+      "breakpoint",
+      "comparison",
+      "headline",
+      "hairline"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 6
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "desktop",
+        "start": 0,
+        "duration": 0.5,
+        "purpose": {
+          "zh": "让观众看到桌面宽度下的标题",
+          "en": "Show the headline at desktop width"
+        },
+        "visual": {
+          "zh": "1440 宽的线框，标题 72px 单行，量尺写 1440",
+          "en": "A 1440 px hairline frame, one 72 px line, ruler reads 1440"
+        },
+        "camera": "static",
+        "copy": {
+          "zh": "把设计参考交给 AI，它就能照着做出来",
+          "en": "Give your AI the design reference and it builds the same thing"
+        },
+        "frame": "/videos/motion-text-responsive-reflow/beats/desktop.jpg"
+      },
+      {
+        "id": "narrow",
+        "start": 0.5,
+        "duration": 1.6,
+        "purpose": {
+          "zh": "用连续收窄说明换行是真实排版",
+          "en": "Show that rewrapping is real layout by narrowing continuously"
+        },
+        "visual": {
+          "zh": "框宽 1440 到 390，power2.inOut；标题真实换行；1.421 秒宽度过 768，字号 72 到 48px（0.2 秒），量尺数字随框宽实时变化",
+          "en": "Frame 1440 to 390 on power2.inOut with real rewrapping; at 1.421 s it crosses 768 and the size drops 72 to 48 px over 0.2 s; ruler number follows the live width"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-text-responsive-reflow/beats/narrow.jpg"
+      },
+      {
+        "id": "phone",
+        "start": 2.1,
+        "duration": 0.5,
+        "purpose": {
+          "zh": "读一遍手机宽度下的三行标题",
+          "en": "Read the three-line phone headline"
+        },
+        "visual": {
+          "zh": "390 宽，标题三行，完全静止",
+          "en": "390 px wide, three lines, fully still"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-text-responsive-reflow/beats/phone.jpg"
+      },
+      {
+        "id": "compare",
+        "start": 2.6,
+        "duration": 1.1,
+        "purpose": {
+          "zh": "把两种宽度放到一起",
+          "en": "Bring both widths into one view"
+        },
+        "visual": {
+          "zh": "舞台缩到 0.8 倍，手机框右移 780px，3.1 秒起左边桌面框用 clip-path 从左往右展开，power2.inOut 与 power3.out",
+          "en": "The stage scales to 0.8 and the phone frame moves right 780 px; from 3.1 s the desktop frame wipes open left to right with clip-path"
+        },
+        "camera": "zoom out",
+        "transition": "scale and slide",
+        "frame": "/videos/motion-text-responsive-reflow/beats/compare.jpg"
+      },
+      {
+        "id": "hold",
+        "start": 3.7,
+        "duration": 2.3,
+        "purpose": {
+          "zh": "并排对照停留",
+          "en": "Hold the side-by-side comparison"
+        },
+        "visual": {
+          "zh": "桌面 1440 单行与手机 390 三行并排，各标宽度，完全静止 2.3 秒",
+          "en": "Desktop 1440 on one line beside phone 390 on three, each labelled, still for 2.3 s"
+        },
+        "camera": "static",
+        "frame": "/videos/motion-text-responsive-reflow/beats/hold.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "headline",
+        "label": {
+          "zh": "标题文案",
+          "en": "Headline"
+        },
+        "default": "把设计参考交给 AI，它就能照着做出来",
+        "role": "content"
+      },
+      {
+        "id": "accentColor",
+        "label": {
+          "zh": "宽度数字颜色",
+          "en": "Width number color"
+        },
+        "default": "#2F5BFF",
+        "role": "look"
+      },
+      {
+        "id": "ink",
+        "label": {
+          "zh": "标题颜色",
+          "en": "Headline color"
+        },
+        "default": "#1C1C1A",
+        "role": "look"
+      },
+      {
+        "id": "muted",
+        "label": {
+          "zh": "量尺线颜色",
+          "en": "Ruler color"
+        },
+        "default": "#6E6C66",
+        "role": "look"
+      },
+      {
+        "id": "line",
+        "label": {
+          "zh": "框线颜色",
+          "en": "Frame line color"
+        },
+        "default": "#BDB9AE",
+        "role": "look"
+      },
+      {
+        "id": "bg",
+        "label": {
+          "zh": "底色",
+          "en": "Background"
+        },
+        "default": "#E8E6E1",
+        "role": "look"
+      },
+      {
+        "id": "startWidth",
+        "label": {
+          "zh": "起始宽度",
+          "en": "Start width"
+        },
+        "default": 1440,
+        "min": 1200,
+        "max": 1600,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "endWidth",
+        "label": {
+          "zh": "终点宽度",
+          "en": "End width"
+        },
+        "default": 390,
+        "min": 320,
+        "max": 480,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "breakpoint",
+        "label": {
+          "zh": "降字号的断点",
+          "en": "Breakpoint for the size drop"
+        },
+        "default": 768,
+        "min": 500,
+        "max": 1000,
+        "unit": "px",
+        "role": "motion"
+      },
+      {
+        "id": "bigSize",
+        "label": {
+          "zh": "断点以上字号",
+          "en": "Size above the breakpoint"
+        },
+        "default": 72,
+        "min": 56,
+        "max": 88,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "smallSize",
+        "label": {
+          "zh": "断点以下字号",
+          "en": "Size below the breakpoint"
+        },
+        "default": 48,
+        "min": 32,
+        "max": 64,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "narrowAt",
+        "label": {
+          "zh": "收窄起点",
+          "en": "Narrowing start"
+        },
+        "default": 0.5,
+        "min": 0.3,
+        "max": 1,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "narrowDuration",
+        "label": {
+          "zh": "收窄时长",
+          "en": "Narrowing duration"
+        },
+        "default": 1.6,
+        "min": 1,
+        "max": 2.2,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "sizeSwapDuration",
+        "label": {
+          "zh": "字号过渡时长",
+          "en": "Size drop duration"
+        },
+        "default": 0.2,
+        "min": 0.1,
+        "max": 0.4,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "compareAt",
+        "label": {
+          "zh": "并排动作起点",
+          "en": "Side-by-side start"
+        },
+        "default": 2.6,
+        "min": 2.4,
+        "max": 3.1,
+        "unit": "s",
+        "role": "timing"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "headline",
+      "accentColor",
+      "ink",
+      "muted",
+      "line",
+      "bg",
+      "startWidth",
+      "endWidth",
+      "breakpoint",
+      "bigSize",
+      "smallSize",
+      "narrowAt",
+      "narrowDuration",
+      "sizeSwapDuration",
+      "compareAt"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "card-resize",
+        "title": "Card Resize",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "comparison-split",
+        "title": "Comparison Split",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Sans SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "Schibsted Grotesk",
+        "license": "OFL-1.1"
+      }
+    ],
+    "poster": 4.5,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-text-responsive-reflow\n\n## LOOK\n- 色值（中性色 4 个，强调色 1 个）：底 `#E8E6E1`，标题字 `#1C1C1A`，量尺线 `#6E6C66`，框线 `#BDB9AE`（比 BRIEF 的 `#D3D0C8` 略深，对底 `#E8E6E1` 约 1.7:1，仍是淡线，但手机上看得清框在收窄），强调色 `#2F5BFF`（只染宽度数字，面积不到 1%）。\n- 字体：中文 Noto Sans SC，西文和数字 Schibsted Grotesk，本地 `@font-face`（`assets/fonts/noto-sans-sc.woff2`、`schibsted-grotesk.woff2`），门禁按用到的字生成子集，OFL 许可。西文排在前，中文兜底。BRIEF 要求「小号等宽数字」，手册的精选字体里没有等宽字体，改用 Schibsted Grotesk 的 `tabular-nums`（等宽数字），字距 0.04em。\n- 字号（3 档）：标题 72px（宽度高于 768 时）和 48px（低于 768 时），字重 600，字距 -0.01em，行高 1.25；宽度数字 36px，字重 500。最后并排时整体缩到 0.8 倍，数字实际约 29px，标题 57.6px 和 38.4px，都不低于 28px。\n- 圆角：只有一档 8px，给框内的空白占位块；框本身 0 圆角，没有机身、刘海、顶栏和圆点。\n- 线：全部 1px。框和占位块用 `#BDB9AE`，量尺线和两端 17px 高的刻度用 `#6E6C66`。没有阴影，没有渐变，没有填充色。\n- 版式（画布坐标）：框顶 y = 200，框高 640，框内边距上 56 左右 48。标题顶对齐框内上沿。占位块贴框内底：左右各 48，底 48，高 160。量尺线在框底下 32px，数字在量尺线下 20px，高 44px。\n- 动的框是 `#rf-live`，水平居中在 x = 960（`xPercent: -50`），宽度由 `startWidth` 1440 连续变到 `endWidth` 390，画布 1:1 显示。\n\n## MOTION\n- 主动作只有一个：框宽 1440 到 390，0.5 – 2.1 秒，1.6 秒 `power2.inOut`，一条补间。标题是浏览器按当前框宽真实排版换行，字不裁切不溢出；`text-wrap: balance` 让每一行长度接近。\n- 断点：宽度跨过 768 时标题字号 72px 到 48px，0.2 秒 `power2.inOut`。跨过时刻用代码按 `power2.inOut` 曲线反推：768 对应进度 (1440 - 768) / (1440 - 390) = 0.64，反推出补间的 0.5757，所以起点 = 0.5 + 1.6 × 0.5757 = 1.421 秒，到 1.621 秒结束。字号用 CSS 变量 `--fs` 做补间（不直接补间 `fontSize`，门禁会因为字号补间会按整数像素跳而报错；这里一共 6 帧，每帧 4px 左右，不影响观感）。\n- 宽度数字：量尺上只有一个数字，是框宽的实时读数。CSS 变量 `--w` 和框宽放在同一条补间里（`startWidth` 到 `endWidth`，同样 1.6 秒 `power2.inOut`），用 CSS 计数器 `counter(w)` 配 `round(var(--w))` 显示成整数，所以任何一帧数字都等于框的实际宽度，跳帧渲染也成立。桌面框的数字由同一个机制驱动，值固定为 `startWidth`。起点和终点读变量，不再写死。\n- 并排：2.6 – 3.5 秒，0.9 秒 `power2.inOut`，整个舞台缩到 0.8 倍（`#rf-stage`，原点 960,540），同时手机框（`#rf-live`）右移 780px（画布坐标，缩放前）到最终位置；桌面框 `#rf-desk` 在左边，3.1 – 3.7 秒用 `clip-path` 从左往右展开（0.6 秒 `power3.out`），展开的是真实排好的 1440 宽标题，不是图片淡化。从左往右、并且晚到 3.1 秒才开始，是为了等手机框先从桌面框的位置挪开，两个标题不会叠在一起；它的量尺 3.4 – 3.7 秒淡入。\n- 并排后的画面（屏幕坐标）：桌面框 x 180 – 1332，手机框 x 1428 – 1740，间隔 96，上下边距一致。\n- 停留：开头 0 – 0.5 秒桌面单行；手机宽停留 2.1 – 2.6 秒（0.5 秒）；并排停留 3.7 – 6.0 秒（2.3 秒，不少于 2 秒）。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| desktop | 0.00 – 0.50 | 1440 宽的框，标题 72px 单行，量尺写 1440 | 固定 | 无 | 把设计参考交给 AI，它就能照着做出来 |\n| narrow | 0.50 – 2.10 | 框连续收窄到 390，标题真实重新换行；1.421 秒起字号降到 48px，量尺数字随框宽实时变化 | 固定 | 无 | 同上 |\n| phone | 2.10 – 2.60 | 390 宽，标题三行，量尺 390 | 固定 | 无 | 同上 |\n| compare | 2.60 – 3.70 | 舞台缩到 0.8，手机框移到右侧，桌面框从左往右展开 | 缩放 + 平移 | 无 | 同上（两个框各一份） |\n| hold | 3.70 – 6.00 | 桌面和手机并排，各标宽度 1440 和 390 | 固定 | 无 | 同上 |\n\n英文版：Give your AI the design reference and it builds the same thing，用 `headline` 变量传入，代码照常换行（72px 下 2 行，48px 下 3 到 5 行）。\n\n## 换行检查\n把标题放进同样的字体和样式，宽度从 1440 到 390 每 2px 一档扫了一遍（768 以上 72px，768 以下 72/60/48px 都扫）。中文和英文两句，没有出现一行只剩 1 到 2 个字符的情况。中文断点附近的换行：1330px 以上单行，之后「把设计参考交给 AI，」「它就能照着做出来」两行，约 760px 以下三行，390 宽时是「把设计参考交」「给 AI，它就」「能照着做出来」。\n\n## 参数接线\n全部参数是 `project/compositions/reflow.html` 根元素 `data-composition-variables` 里的变量，用户的 AI 在 `project/index.html` 里 `id=\"reflow\"` 的挂载元素上加 `data-variable-values='{\"headline\":\"Give your AI the design reference and it builds the same thing\"}'`（JSON）覆盖：\n- headline（把设计参考交给 AI，它就能照着做出来）：标题文案。\n- accentColor（#2F5BFF）、ink（#1C1C1A）、muted（#6E6C66）、line（#BDB9AE）、bg（#E8E6E1）：颜色。`index.html` 里的底色 `#E8E6E1` 是兜底色，换 bg 时一起改。\n- startWidth（1440）、endWidth（390）、breakpoint（768）：起始宽度、终点宽度、降字号的断点。量尺数字由 `--w` 驱动，自动跟随，不用手改。\n- bigSize（72）、smallSize（48）：断点上下的标题字号。\n- narrowAt（0.5）、narrowDuration（1.6）：收窄起点和时长，秒。\n- sizeSwapDuration（0.2）：断点处字号过渡时长，秒。\n- compareAt（2.6）：并排动作起点，秒；桌面框展开在它之后 0.5 秒，并排停留要保证不少于 2 秒。\n并排缩放 0.8、间隔 120（画布坐标，缩放后 96）、动作时长 0.9 秒、展开时长 0.6 秒、框高 640 等版式数字是 `reflow.html` 里写死的数，不是变量。总时长 6 秒写在 `index.html` 和 `reflow.html` 的 `data-duration`。换成别的中文文案后必须重新跑门禁生成字体子集。\n\n## 禁用项\n两张预排好的图交叉淡化假装换行；手机机身、刘海、圆角边框；浏览器顶栏、圆点、地址栏；框内再画产品界面；收窄时文字被裁切或溢出；标签、步骤号、阶段名；弹跳、呼吸、漂浮；第二种强调色。\n\n## 已知取舍\n- impeccable 的奶油色底警告（cream-palette）：stone 底 #E8E6E1 是 BRIEF 指定，保留，用深色字和单一蓝色强调。\n- `F8` 字数警告：画面上同一句话出现了两遍（桌面一份、手机一份），单句本身只有 18 个汉字加 2 个英文字，没有多余文字。\n- 量尺数字是实时读数，不是断点档：用补间 `--w` 加 CSS 计数器实现，不靠时间线回调。\n- 3.1 – 3.7 秒桌面框用 `clip-path` 从左往右展开，展开线会把标题从某个字中间切开，这是擦除效果本身；「文字不裁切不溢出」只约束收窄过程，那一段没有任何裁切。\n- 框线色 `#BDB9AE` 比 BRIEF 的 `#D3D0C8` 深一档（评审指出原色对底只有约 1.3:1）；仍是细淡线，英文版换行没有在成片上跑过，英文行数只是扫描结果。\n- 并排时手机框与桌面框都是真实排版后整体缩到 0.8 倍，字号 38px 和 58px 是缩放后的视觉大小。\n- 收窄是补间 `width`，会让门禁提示布局属性动画：它是本条要展示的东西（真实换行），不能换成缩放。\n- 桌面框那句话在 3.1 秒才出现，门禁会按它算出「最后一句停留 2.9 秒」的 line_unread 警告；同一句话从 0 秒起就在画面上，手机框一直在读，所以不修。\n- 第一帧就是完整桌面框，不是空画面；`poster` 取 4.5 秒的并排画面。\n- 成片验收：已从 `draft.mp4` 抽 1.0、1.45、3.25、5 秒四帧，背景铺满到四边，并排展开时桌面框没有压在手机框上。本条没有快速位移（最快的是 0.9 秒的整体缩放），不加运动模糊。\n",
+    "prompt": "# PROMPT：motion-text-responsive-reflow\n\n## 照抄复刻\n用 `/hyperframes` 做一条 1920×1080、30 fps、6 秒的动效：一个只有细线框的版面从桌面宽度连续收窄到手机宽度，标题由浏览器按当前宽度真实重新换行，最后桌面版和手机版并排。\n\n1. 画面：底色 `#E8E6E1`；标题 `#1C1C1A`，字重 600、字距 -0.01em、行高 1.25、`text-wrap: balance`；中文用 Noto Sans SC，西文和数字用 Schibsted Grotesk，本地 `@font-face`。字号只有 72px 和 48px 两档，量尺数字 36px。没有手机机身、刘海、浏览器顶栏和圆点，没有阴影和渐变。\n2. 框：高 640，1px `#BDB9AE` 线，内边距上 56、左右 48，0 圆角；框内标题贴上沿，贴底有一个高 160、左右各 48、1px 线、8px 圆角的空占位块。框顶 y=200，水平居中在 x=960。框下 32px 处是 1px `#6E6C66` 量尺线，两端各一条 17px 高的刻度，量尺线下 20px 居中写宽度数字，强调色 `#2F5BFF`。\n3. 文案：「把设计参考交给 AI，它就能照着做出来」。英文：Give your AI the design reference and it builds the same thing。\n4. 节拍：0 – 0.5 秒 1440 宽，标题单行；0.5 – 2.1 秒框宽 1440 到 390，一条补间，1.6 秒 `power2.inOut`，直接补间容器 `width`，标题让浏览器真实换行（不要做两张图交叉淡化，不要把标题裁切或溢出框外）；2.1 – 2.6 秒停在 390；2.6 – 3.5 秒并排移动；3.7 – 6.0 秒并排停留 2.3 秒。\n5. 断点：框宽跨过 768 的时刻（用补间曲线反推：进度 0.64，补间 0.5757，起点 1.421 秒）字号 72px 到 48px，0.2 秒 `power2.inOut`。字号用 CSS 变量 `--fs` 做补间，不要补间 `fontSize`。\n6. 量尺数字：只有一个，是框宽的实时读数。把 CSS 变量 `--w`（数值）和 `width` 放在同一条补间里（1440 到 390），数字用 `counter-reset: w round(var(--w))` 加 `::after { content: counter(w) }` 显示。\n7. 并排：同一个舞台（原点 960,540）0.9 秒 `power2.inOut` 缩到 0.8 倍，手机框同时右移 780px；左边那个桌面框（宽 1440、标题 72px 单行，也是真实排版）3.1 – 3.7 秒用 `clip-path` 从左往右展开（0.6 秒 `power3.out`；要等手机框挪开再展开，否则两个标题叠在一起），它的量尺 3.4 – 3.7 秒淡入。最终桌面框屏幕坐标 x 180 – 1332，手机框 x 1428 – 1740。\n8. 禁止：标签、步骤号、弹跳、呼吸漂浮、第二种强调色。\n\n需要替换的地方（在 `index.html` 里 `id=\"reflow\"` 的挂载元素上写 `data-variable-values` 传入，换别的中文文案后要重新生成字体子集）：\n- 文案：`headline`。\n- 颜色：`accentColor`、`ink`、`muted`、`line`、`bg`。\n- 宽度和字号：`startWidth`（1440）、`endWidth`（390）、`breakpoint`（768）、`bigSize`（72）、`smallSize`（48）；量尺数字自动跟随框宽。\n- 时间：`narrowAt`（0.5）、`narrowDuration`（1.6）、`sizeSwapDuration`（0.2）、`compareAt`（2.6）。\n\n## 只学手法\n让容器宽度连续变化，用浏览器真实排版换行说明响应式，不要用图片交叉淡化：容器 1440 到 390，1.6 秒 `power2.inOut`，宽度每过一个断点字号降一档（768 处 72px 到 48px，0.2 秒），最后用同一份文案并排两种宽度，各自标注宽度，并排停留不少于 2 秒。\n",
+    "media": {
+      "video": "/videos/motion-text-responsive-reflow/preview.mp4",
+      "poster": "/videos/motion-text-responsive-reflow/poster.jpg",
+      "zip": "/videos/motion-text-responsive-reflow/source.zip",
+      "source": "/videos/motion-text-responsive-reflow/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 8602
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 3399
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 886
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8901
+      },
+      {
+        "path": "project/compositions/reflow.html",
+        "size": 9312
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1149
+      }
+    ],
+    "publishedAt": "2026-12-03T03:15:15.387Z"
   },
   {
     "id": "motion-text-status-flip",
@@ -7559,6 +11587,335 @@ export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
     "publishedAt": "2026-12-02T15:31:44.948Z"
   },
   {
+    "id": "motion-transition-detail-to-whole",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "局部特写硬切全貌",
+      "en": "Detail Hard-Cut to Whole"
+    },
+    "summary": {
+      "zh": "先给一个汉字笔画的大特写并缓慢推近，推进途中硬切成完整的一句话，再用 2px 线框在对应的字上停一下，把局部和整体对上；适合「从一个细节讲起」的开场。",
+      "en": "A huge close-up of a character stroke drifts in slowly, hard-cuts mid-push to the full sentence, then a 2px frame rests on the matching word to tie the detail to the whole; for openers that start from one detail."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "想先给悬念再揭晓整体（局部是什么、放在整体哪里）",
+        "一句话的开场或章节头",
+        "特写能是文字、图形等纯矢量内容，不依赖截图",
+        "默认 4.5 秒：特写 1.6 秒、整句静止 2.9 秒"
+      ],
+      "en": [
+        "A tease first, then the reveal of the whole and where the detail sits",
+        "An opening line or a chapter head",
+        "Close-ups that are vector text or shapes, no screenshot needed",
+        "Defaults to 4.5 s: close-up 1.6 s, whole line still for 2.9 s"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "需要叠化或缩放拉出的过渡",
+        "特写本身要有景深或模糊",
+        "整片只有这一个切换、没有后续内容"
+      ],
+      "en": [
+        "Dissolves or zoom-out reveals",
+        "Close-ups that need blur or depth of field",
+        "A film whose only content is this cut"
+      ]
+    },
+    "tags": [
+      "transition",
+      "hard-cut",
+      "close-up",
+      "detail",
+      "typography",
+      "forest"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 4.5
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "detail",
+        "start": 0,
+        "duration": 1.6,
+        "purpose": {
+          "zh": "给局部，留悬念",
+          "en": "Show the detail and hold the mystery"
+        },
+        "visual": {
+          "zh": "「片」字笔画满屏特写，scale 1.00 向 1.04 缓推（tween 2.4 秒、power1.inOut，只播 1.6 秒）",
+          "en": "Full-bleed close-up of strokes of the character 片, scale 1.00 toward 1.04 (2.4 s tween, power1.inOut, played for 1.6 s)"
+        },
+        "camera": "push-in",
+        "frame": "/videos/motion-transition-detail-to-whole/beats/detail.jpg"
+      },
+      {
+        "id": "whole",
+        "start": 1.6,
+        "duration": 2.9,
+        "purpose": {
+          "zh": "揭晓整体，再指出局部的位置",
+          "en": "Reveal the whole, then point out where the detail sits"
+        },
+        "visual": {
+          "zh": "整句静止，2.2 秒起 2px 强调色线框在「片」字上出现、停 0.6 秒、0.3 秒淡出",
+          "en": "The line holds still; from 2.2 s a 2px accent frame appears on 片, rests 0.6 s, fades out in 0.3 s"
+        },
+        "camera": "static",
+        "transition": "hard-cut",
+        "copy": {
+          "zh": "每一支片子，都从一个细节开始",
+          "en": "Every film starts with one detail"
+        },
+        "frame": "/videos/motion-transition-detail-to-whole/beats/whole.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "line",
+        "label": {
+          "zh": "整句",
+          "en": "Sentence"
+        },
+        "default": "每一支片子，都从一个细节开始",
+        "role": "content"
+      },
+      {
+        "id": "focusText",
+        "label": {
+          "zh": "要框住的字",
+          "en": "Text to frame"
+        },
+        "default": "片",
+        "role": "content"
+      },
+      {
+        "id": "glyph",
+        "label": {
+          "zh": "特写的字",
+          "en": "Close-up character"
+        },
+        "default": "片",
+        "role": "content"
+      },
+      {
+        "id": "glyphSize",
+        "label": {
+          "zh": "特写字大小",
+          "en": "Close-up glyph size"
+        },
+        "default": 3600,
+        "min": 1200,
+        "max": 6000,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "glyphX",
+        "label": {
+          "zh": "特写取景横向偏移",
+          "en": "Close-up offset X"
+        },
+        "default": 500,
+        "min": -2400,
+        "max": 2400,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "glyphY",
+        "label": {
+          "zh": "特写取景纵向偏移",
+          "en": "Close-up offset Y"
+        },
+        "default": -210,
+        "min": -2400,
+        "max": 1200,
+        "unit": "px",
+        "role": "look"
+      },
+      {
+        "id": "pushTo",
+        "label": {
+          "zh": "缓推终点倍率",
+          "en": "Push end scale"
+        },
+        "default": 1.04,
+        "min": 1,
+        "max": 1.2,
+        "role": "motion"
+      },
+      {
+        "id": "pushDuration",
+        "label": {
+          "zh": "缓推 tween 时长",
+          "en": "Push tween duration"
+        },
+        "default": 2.4,
+        "min": 1,
+        "max": 4,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "boxDelay",
+        "label": {
+          "zh": "线框出现时间（切后）",
+          "en": "Frame delay after the cut"
+        },
+        "default": 0.6,
+        "min": 0.2,
+        "max": 1.5,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "boxHold",
+        "label": {
+          "zh": "线框停留",
+          "en": "Frame hold"
+        },
+        "default": 0.6,
+        "min": 0.2,
+        "max": 1.5,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "boxFade",
+        "label": {
+          "zh": "线框淡出",
+          "en": "Frame fade-out"
+        },
+        "default": 0.3,
+        "min": 0.1,
+        "max": 1,
+        "unit": "s",
+        "role": "timing"
+      },
+      {
+        "id": "ground",
+        "label": {
+          "zh": "底色",
+          "en": "Ground"
+        },
+        "default": "#0F1712",
+        "role": "look"
+      },
+      {
+        "id": "ink",
+        "label": {
+          "zh": "字色",
+          "en": "Ink"
+        },
+        "default": "#ECF2EE",
+        "role": "look"
+      },
+      {
+        "id": "accentColor",
+        "label": {
+          "zh": "线框色",
+          "en": "Frame color"
+        },
+        "default": "#7FD99A",
+        "role": "look"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "line",
+      "focusText",
+      "glyph",
+      "glyphSize",
+      "glyphX",
+      "glyphY",
+      "pushTo",
+      "pushDuration",
+      "boxDelay",
+      "boxHold",
+      "boxFade",
+      "ground",
+      "ink",
+      "accentColor"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "match-cut",
+        "title": "Match Cut",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Serif SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "Instrument Sans",
+        "license": "OFL-1.1"
+      }
+    ],
+    "poster": 2.4,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-transition-detail-to-whole\n\n## 一句话\n先给「片」字笔画的大特写，缓慢推近；推到一半硬切成完整的一句话；全貌静止，一条 2px 强调色细线框在「片」字上停一下再淡掉，让观众对上刚才那个角落在哪。手法来自小米「部件近景硬切整车」：先给局部，悬念够了再给整体。\n\n## LOOK\n- 色值（中性色 2 个，强调色 1 个，取自 forest 配色）：\n  - 底 `#0F1712`\n  - 字 `#ECF2EE`\n  - 强调色 `#7FD99A`：只用在那条 2px 线框上，面积小于画面 0.1%\n  - 配色里的次要字 `#8FA096`、线 `#1F2B24`：本条用不到，没有使用\n- 字体（本地 @font-face，`assets/fonts/`）：中文 Noto Serif SC（`noto-serif-sc.woff2`），西文 Instrument Sans（`instrument-sans.woff2`）。整句 font-family 顺序 `\"Instrument Sans\", \"Noto Serif SC\"`，但 Instrument Sans 的 @font-face 用 `unicode-range: U+0020-007E, U+00A0-024F` 限定只管西文字符；汉字和全角标点（含「，」U+FF0C）落到 Noto Serif SC，所以逗号是全角宋体样式，不会被西文字体抢走。\n- 字号：全貌整句 120px，字重 700，字距 -0.02em，行高 156px；特写的「片」字 3600px，字重 900。共 2 档字号，字重 2 档。\n- 圆角：无（全部 0）。阴影：无。渐变、辉光、描边、模糊：都没有。\n\n### 画面几何（1920×1080）\n- 特写：`#cu-glyph` 是一个 3600×3600 的方块，里面放一个「片」字，字体 3600px。方块左上角在 `((1920-3600)/2 + glyphX, (1080-3600)/2 + glyphY)`，默认 glyphX=500、glyphY=-210，即左上角 (-340, -1470)。取景结果：一根贯穿上下的粗竖（约 x 310-840，略带弧）、右边一根细横（约 y 600-700）、右下角露出另一笔的一角。认不出是哪个字，四边都被笔画或底色铺满。\n- 全貌：整屏 flex 容器，左右内边距 192px，文字垂直居中、左对齐。中文以逗号分行：第一行「每一支片子，」，第二行「都从一个细节开始」。「片」字所在的行内方块（`.wh-focus`）高 120px，不加任何外边距，句子字距处处一致（全句都是 -0.02em）。\n- 线框：2px 实线，`#7FD99A`，直角，画在「片」字自己的字框上：左边贴字框左缘（left: 0），右边 right: -0.02em（抵消字距，正好是 120px 见方的字框），上下各外扩 6px（top/bottom: -6px，框高 132px）。它是「片」字外框（`display:inline-block`、`position:relative`、行高 120px）的绝对定位子元素，随文字一起排，不改任何字距或外边距，不需要测量。\n\n## MOTION\n- 特写阶段 0 - 1.6 秒：只有一个动作，缓推。`#cu-zoom` 的 scale 从 1.00 走向 1.04，tween 时长 2.4 秒、缓动 `power1.inOut`，变换原点在画面中心 (960, 540)。因为 1.6 秒就切走，实际只推到 1.6/2.4 = 0.667 的进度，这时缓动值约 0.78，scale ≈ 1.031，镜头还在走（速度还没降下来），切点落在推进途中。\n- 1.6 秒硬切：特写场景的宿主 `data-duration` 到 1.6 秒结束，全貌场景的宿主 `data-start` 是 1.6 秒，同一帧换画面。没有叠化、没有缩放、没有模糊。\n- 全貌阶段 1.6 - 4.5 秒（共 2.9 秒）：文字第一帧就在，全程完全静止。只有细线框动：\n  - 全貌场景本地 0.6 秒（全片 2.2 秒）：线框 opacity 0→1，0.12 秒，`power2.out`。\n  - 保持 0.6 秒（全片 2.32 - 2.92 秒）。\n  - 淡出：opacity 1→0，0.3 秒，`power2.in`（全片 2.92 - 3.22 秒）。\n  - 之后静止到 4.5 秒，约 1.3 秒。\n- 没有运动模糊：没有快速移动，缓推每帧位移不到 1px 级别。\n\n## 逐拍节拍表\n| 拍 | 起止秒 | 画面 | 镜头 | 转场 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- |\n| detail | 0.0 - 1.6 | 「片」字笔画特写，铺满画面 | 缓推 1.00→1.04（tween 2.4 秒，只播 1.6 秒，约推到 1.031） | 无 | 无 |\n| whole | 1.6 - 4.5 | 整句静止，2.2 秒起「片」字上出现细线框，保持后 3.22 秒前淡掉 | 固定 | 1.6 秒硬切 | 每一支片子，都从一个细节开始 |\n\n英文版：「Every film starts with one detail」，线框框住 `film`。改法见下面的参数接线。已用英文跑过一次门禁并看过截图（线框紧贴 `film`，句子自动折成两行），再改回中文。\n\n## 参数接线\n所有参数都是场景根元素 `data-composition-variables` 里的变量，换值在 `index.html` 对应宿主上写 `data-variable-values`（`#closeup` 或 `#whole`）。\n特写场景 `closeup`（`project/compositions/closeup.html`）：\n- `glyph`：特写的字，默认「片」\n- `glyphSize`：字的大小，默认 3600px\n- `glyphX`、`glyphY`：取景偏移，默认 500、-210px\n- `pushTo`：缓推终点倍率，默认 1.04\n- `pushDuration`：缓推 tween 时长，默认 2.4 秒（切点在 1.6 秒，所以实际只推到约 1.031）\n- `ground`、`ink`：底色、字色\n全貌场景 `whole`（`project/compositions/whole.html`）：\n- `line`：整句，逗号处另起一行，没有逗号时按宽度平衡折行\n- `focusText`：要框住的那段字，必须出现在整句里，默认「片」；英文版用 `film`\n- `ground`、`ink`、`accentColor`：底色、字色、线框色\n- `boxDelay`：线框在硬切后多久出现，默认 0.6 秒\n- `boxHold`：线框出现后停多久，默认 0.6 秒\n- `boxFade`：线框淡出时长，默认 0.3 秒\n不是变量的，要改文件：\n- 硬切时间 1.6 秒：`index.html` 里 `#closeup` 的 `data-duration`（1.6）和 `#whole` 的 `data-start`（1.6）、`data-duration`（2.9）；总长 4.5 秒要和 `index.html` 根、`entry.json` 的 `canvas.duration` 一起改。\n- 全貌字号 120px、内边距 192px、线框线宽 2px、上下外扩 6px、左右贴字框（0 / -0.02em）：写在 `whole.html` 的样式里。\n- 特写的字重 900：`closeup.html` 的 `#cu-glyph`。\n- 换了特写的字，要重新调 glyphX、glyphY 取景，不同的字笔画位置不同。\n\n## 禁用项\n特写阶段加模糊或假景深；全貌用缩放从特写拉出来；叠化过渡；文字带渐变、描边、发光；画面上写手法说明；线框带圆角或辉光；全貌阶段文字再有任何动作。\n\n## 已知取舍\n- 线宽按任务书是 2px（原 1px 压缩后偏淡）；颜色 `#7FD99A` 全不透明。线框左右贴字框，不为它留空档，所以框的左右边会挨到邻字笔画的尖端，只在 0.6 秒内出现，换来整句字距全程均匀。它只是辅助指向，不当主视觉。\n- 缓推每帧位移约 0.7px，整段只推 3%，肉眼接近静态；倍率 1.00→1.04 是任务书定死的，保留，用来让切点发生在镜头还在走的时候。\n- 特写阶段的缓推是任务书要求，手册把「缓慢爬升的缩放」列为生成感特征。这里的缓推有用：推进中硬切才有悬念，所以保留；幅度只有 4%，且 1.6 秒就切走。\n- 特写第 0 帧就是满的笔画，`first_frame_empty` 不适用。`poster` 取 2.4 秒，画面是完整的整句加线框。\n- 特写四边由笔画和底色铺满，不是一整块实心；这是任务书的「只露一两笔」，底色就是留白。\n- 整句是单一字号一个层级，线框只在「片」字停 0.6 秒，是任务书定死的节拍，没有额外装饰。\n- 特写的字有 3600px，大于画布，所以加了 `data-layout-allow-overflow`。\n",
+    "prompt": "# PROMPT：motion-transition-detail-to-whole\n\n## 照抄复刻\n用 `/hyperframes` 做一个 1920×1080、30 fps、4.5 秒的「局部特写硬切全貌」。两个场景文件（特写、全貌），不用图片，不开运动模糊，全片底色 `#0F1712`、字色 `#ECF2EE`、强调色 `#7FD99A`。字体用本地 `@font-face`：中文 Noto Serif SC，英文 Instrument Sans。整句 font-family 写 `\"Instrument Sans\", \"Noto Serif SC\"`，并给 Instrument Sans 的 @font-face 加 `unicode-range: U+0020-007E, U+00A0-024F`，这样全角逗号「，」和汉字都落到宋体。\n\n特写场景（0 - 1.6 秒）：\n1. 一个 3600×3600 的方块，里面一个「片」字，字号 3600px、字重 900、行高 3600px、居中，字色 `#ECF2EE`。方块左上角放在 (-340, -1470)，即居中后再偏移 X=500、Y=-210。画面里应只看到一根贯穿上下的粗竖、右边一根细横、右下角一点点另一笔，认不出是哪个字，四边都被笔画或底色铺满。\n2. 外面套一个全屏容器，变换原点 (960, 540)。tween 它的 scale：1.00 → 1.04，时长 2.4 秒，缓动 `power1.inOut`，从 0 秒开始。场景只播 1.6 秒就被切走，所以只推到约 1.031，镜头在移动中被切。\n3. 特写阶段不加模糊、不加景深、不加任何别的东西。\n\n硬切（1.6 秒）：特写宿主 `data-duration=\"1.6\"`，全貌宿主 `data-start=\"1.6\"`、`data-duration=\"2.9\"`。没有叠化，没有缩放。\n\n全貌场景（1.6 - 4.5 秒）：\n1. 整屏 flex 容器，左右内边距 192px，垂直居中、左对齐。文字「每一支片子，都从一个细节开始」，逗号处分两行（「每一支片子，」/「都从一个细节开始」），120px、字重 700、字距 -0.02em、行高 156px、色 `#ECF2EE`。第一帧就完整在，不做任何入场，全程不动。\n2. 给「片」字包一个行内方块（`display: inline-block`、`position: relative`、行高 120px，所以高 120px），不加任何外边距、不改字距；里面放一个绝对定位的线框，画在「片」字自己的字框上：left: 0，right: -0.02em（抵消字距，宽 120px），top/bottom 各 -6px（框高 132px），`border: 2px solid #7FD99A`，无圆角、无阴影，初始 opacity 0。\n3. 线框动画（场景本地时间）：0.6 秒 opacity 0→1，0.12 秒 `power2.out`；保持 0.6 秒；再 opacity 1→0，0.3 秒 `power2.in`。之后到 4.5 秒完全静止（约 1.3 秒）。\n\n需要替换的地方：\n- 整句 `line`（中文默认「每一支片子，都从一个细节开始」，英文 `Every film starts with one detail`）。\n- 要框住的字 `focusText`（中文「片」，英文 `film`，必须出现在整句里）。\n- 特写的字 `glyph`（默认「片」）；换字后要调 `glyphX`、`glyphY`（默认 500、-210）重新取景，字的大小 `glyphSize` 默认 3600。\n- 颜色 `ground`、`ink`、`accentColor`。\n- 时间：`pushTo`（1.04）、`pushDuration`（2.4）、`boxDelay`（0.6）、`boxHold`（0.6）、`boxFade`（0.3）。\n- 变量声明在各场景根元素的 `data-composition-variables` 上，换值时在对应宿主上写 `data-variable-values`。\n- 不是变量的：硬切时间 1.6 秒（两个宿主的 `data-start`、`data-duration`）、总长 4.5 秒（`index.html` 的 `data-duration`）、全貌字号 120px 和内边距 192px。\n\n## 只学手法\n先给一个大特写并缓推（1.00→1.04，只播 1.6 秒，切点落在镜头还在动的时候），1.6 秒处硬切到完整的一句话并保持静止；切后 0.6 秒，用 2px 强调色线框在对应的字上停 0.6 秒再 0.3 秒淡出，把局部和整体对上位置，全程没有叠化、模糊和缩放。\n",
+    "media": {
+      "video": "/videos/motion-transition-detail-to-whole/preview.mp4",
+      "poster": "/videos/motion-transition-detail-to-whole/poster.jpg",
+      "zip": "/videos/motion-transition-detail-to-whole/source.zip",
+      "source": "/videos/motion-transition-detail-to-whole/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 7440
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 3692
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 961
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8859
+      },
+      {
+        "path": "project/compositions/closeup.html",
+        "size": 2944
+      },
+      {
+        "path": "project/compositions/whole.html",
+        "size": 4419
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1482
+      }
+    ],
+    "publishedAt": "2026-12-03T03:25:25.239Z"
+  },
+  {
     "id": "motion-transition-dip-to-black",
     "layer": "motion",
     "status": "published",
@@ -8543,6 +12900,237 @@ export const VIDEO_LIBRARY: readonly VideoLibraryEntry[] = [
       }
     ],
     "publishedAt": "2026-12-02T14:24:32.559Z"
+  },
+  {
+    "id": "motion-transition-rapid-montage",
+    "layer": "motion",
+    "status": "published",
+    "title": {
+      "zh": "一秒多的快切开场",
+      "en": "Rapid Montage Open"
+    },
+    "summary": {
+      "zh": "开场 1.3 秒内硬切过八个词，每个词只停 5 帧、换位置字号字重，最后停在片名上；适合想让开头密、快、有信息量的发布片。",
+      "en": "Eight words hard-cut in 1.3 seconds, five frames each, changing position, size and weight every cut, then landing on the title; an opener that feels dense and fast."
+    },
+    "purposes": [
+      "launch",
+      "brand",
+      "social-ad"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "fit": {
+      "zh": [
+        "发布片或品牌片的开场，想在一秒多里扫过一排关键词",
+        "需要快，但不想用故障、抖动和特效",
+        "中英文词表都能用，最多 8 个词"
+      ],
+      "en": [
+        "The opening of a launch or brand film that sweeps through keywords in about a second",
+        "Fast without glitch, shake or effects",
+        "Works for Chinese and English word lists, up to 8 words"
+      ]
+    },
+    "notFit": {
+      "zh": [
+        "每个词都需要读完的内容，单词只停 0.17 秒",
+        "只有 3 个词以内的开场，快切的密度出不来",
+        "需要和产品界面同时出现的场景"
+      ],
+      "en": [
+        "Words the viewer must fully read; each stays only 0.17 s",
+        "Openers with fewer than 4 words, the density is lost",
+        "Scenes that must show a product UI at the same time"
+      ]
+    },
+    "tags": [
+      "montage",
+      "hard-cut",
+      "kinetic-type",
+      "opener",
+      "title",
+      "beat-driven"
+    ],
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration": 4
+    },
+    "rhythm": null,
+    "beats": [
+      {
+        "id": "montage",
+        "start": 0,
+        "duration": 1.333,
+        "purpose": {
+          "zh": "快速扫过八个关键词，建立密度",
+          "en": "Sweep eight keywords to set the density"
+        },
+        "visual": {
+          "zh": "每词正好 5 帧（30 fps），全部硬切；相邻两镜的位置、字号、字重三样全不同；镜内静止，底色不变",
+          "en": "Five frames per word at 30 fps, all hard cuts; position, size and weight all differ between neighbors; still inside each shot, ground never changes"
+        },
+        "camera": "static",
+        "transition": "hard cut",
+        "copy": {
+          "zh": "剧本 / 分镜 / 动效 / 字幕 / 转场 / 数据 / 收尾 / 拆解",
+          "en": "Scripts / Shots / Motion / Captions / Transitions / Data / Endings / Breakdowns"
+        },
+        "frame": "/videos/motion-transition-rapid-montage/beats/montage.jpg"
+      },
+      {
+        "id": "title",
+        "start": 1.333,
+        "duration": 2.667,
+        "purpose": {
+          "zh": "落在片名上，让观众读完",
+          "en": "Land on the title and let it be read"
+        },
+        "visual": {
+          "zh": "第 40 帧硬切进片名，居中两行，之后完全静止 2.67 秒；只有第一行用强调色",
+          "en": "Hard cut to the title at frame 40, centered on two lines, then dead still for 2.67 s; only line one uses the accent color"
+        },
+        "camera": "static",
+        "transition": "hard cut",
+        "copy": {
+          "zh": "UIFino 视频参考库",
+          "en": "UIFino Video Library"
+        },
+        "frame": "/videos/motion-transition-rapid-montage/beats/title.jpg"
+      }
+    ],
+    "params": [
+      {
+        "id": "wordFrames",
+        "label": {
+          "zh": "每词停留帧数",
+          "en": "Frames per word"
+        },
+        "default": 5,
+        "min": 4,
+        "max": 6,
+        "unit": "frames",
+        "role": "timing"
+      },
+      {
+        "id": "titleFade",
+        "label": {
+          "zh": "片名淡入时长（0 为硬切）",
+          "en": "Title fade-in (0 is a hard cut)"
+        },
+        "default": 0,
+        "min": 0,
+        "max": 0.3,
+        "unit": "s",
+        "role": "motion"
+      },
+      {
+        "id": "fitWidth",
+        "label": {
+          "zh": "词宽上限，超过就降一档字号",
+          "en": "Max word width before stepping down one size"
+        },
+        "default": 1536,
+        "min": 1200,
+        "max": 1728,
+        "unit": "px",
+        "role": "look"
+      }
+    ],
+    "uses": [],
+    "variables": [
+      "words",
+      "brand",
+      "titleName",
+      "wordFrames",
+      "titleFade",
+      "fitWidth",
+      "accentColor",
+      "bg",
+      "ink",
+      "muted"
+    ],
+    "sources": [
+      {
+        "kind": "hyperframes-catalog",
+        "name": "beat-freeze-cut",
+        "title": "Beat Freeze Cut",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "kinetic-type-swap",
+        "title": "Kinetic Type Swap",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "hyperframes-catalog",
+        "name": "stop-motion-cadence",
+        "title": "Stop Motion Cadence",
+        "license": "Apache-2.0",
+        "modified": true
+      },
+      {
+        "kind": "font",
+        "name": "Noto Sans SC",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "font",
+        "name": "Schibsted Grotesk",
+        "license": "OFL-1.1"
+      },
+      {
+        "kind": "inspiration",
+        "title": "Arc 一秒多的快切开场"
+      }
+    ],
+    "poster": 2.5,
+    "license": "Apache-2.0",
+    "spec": "# SPEC：motion-transition-rapid-montage\n\n一句话：8 个词每个只亮 5 帧，全部硬切，一镜一个位置、字号、字重，切完停在片名上 2.67 秒。快靠的是节拍和变化，不靠特效。\n\n## LOOK\n- 色值：底 `#0E0E10`（全程不变，整条片没有任何一帧改底色）；字 `#F4F4F2`；次要字 `#8A8A8E`；强调色 `#F2B544`，只染片名第一行「UIFino」，面积约 5%。中性色 3 个（底、字、次要字），线条色 `#26262A` 没有用到。\n- 字体：中文 Noto Sans SC（`assets/fonts/noto-sans-sc.woff2`），西文 Schibsted Grotesk（`assets/fonts/schibsted-grotesk.woff2`），都由门禁按片中用到的字生成子集。两个族。\n- 字号：4 档，360 / 200 / 120 / 64（px）。词用其中一档，片名第一行 200，第二行 120。比手册推荐的 120/64/36/28 大，因为快切的画面靠一个大字撑住，且 28 到 36 的档在 5 帧里读不清。\n- 字重：3 档，400 / 600 / 800。字距 -0.02em，行高 1.1。\n- 圆角、阴影：无。画面上只有字，没有线、没有框、没有标签、没有装饰。\n- 边距：每个词所在的整屏容器内边距 120px（上下）× 144px（左右），文字贴着九宫格的某个位置。\n\n## MOTION\n- 镜内：词完全静止，没有缓动、没有透明度变化、没有位移。\n- 切换：用时间线在固定帧上把上一个词的透明度直接设为 0、下一个词设为 1，同一帧完成，硬切。切点比整数帧提前 0.002 秒（防止浮点误差多放一帧），渲染时每个词正好 5 帧。\n- 片名：第 40 帧硬切进来（变量 `titleFade` 默认 0）；设为 0.3 以内的值时改成 `power1.out` 淡入。之后静止到片尾。\n- 没有缓动曲线，没有运动模糊，没有转场特效。\n\n## 逐拍节拍表\n30 fps，每词 5 帧 = 0.1667 秒，8 个词共 40 帧 = 1.333 秒。片名从第 40 帧到第 120 帧，共 80 帧 = 2.667 秒。\n\n| 词 | 帧 | 起止秒 | 位置（横 × 竖） | 字号 | 字重 | 颜色 | 屏幕文案原文 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | 0–4 | 0.000–0.167 | 中 × 中 | 360 | 800 | 字 | 剧本 |\n| 2 | 5–9 | 0.167–0.333 | 左 × 下 | 120 | 400 | 次要 | 分镜 |\n| 3 | 10–14 | 0.333–0.500 | 右 × 上 | 200 | 600 | 字 | 动效 |\n| 4 | 15–19 | 0.500–0.667 | 中 × 下 | 64 | 800 | 字 | 字幕 |\n| 5 | 20–24 | 0.667–0.833 | 右 × 中 | 360 | 400 | 次要 | 转场 |\n| 6 | 25–29 | 0.833–1.000 | 左 × 上 | 120 | 800 | 字 | 数据 |\n| 7 | 30–34 | 1.000–1.167 | 中 × 中 | 200 | 400 | 次要 | 收尾 |\n| 8 | 35–39 | 1.167–1.333 | 左 × 中 | 360 | 600 | 字 | 拆解 |\n| 片名 | 40–119 | 1.333–4.000 | 居中两行 | 200 / 120 | 800 / 600 | 强调 / 字 | UIFino（第一行）视频参考库（第二行） |\n\n切点帧号：0、5、10、15、20、25、30、35、40。\n\n相邻两镜的变化：每一对相邻镜的位置、字号、字重三样全部不同（比任务书要求的至少两样多一样）。\n英文版（Scripts / Shots / Motion / Captions / Transitions / Data / Endings / Breakdowns → UIFino / Video Library）：词宽超过 1536px 时自动降一档字号，位置和字重不变，所以相邻两镜仍至少有位置、字重两样不同。已临时把默认值换成英文词表跑过门禁：Scripts 留在 360 档，Transitions 和 Breakdowns 从 360 降到 200，其余按原档，片名第二行为 Video Library。\n\n## 参数接线\n全部写在 `project/compositions/montage.html` 根元素的 `data-composition-variables` 里，用户的 AI 在挂载处用 `data-variable-values` 覆盖。\n\n| 参数 / 变量 | 默认 | 范围 | 改了画面哪里变 |\n| --- | --- | --- | --- |\n| `words` | 剧本\\|分镜\\|动效\\|字幕\\|转场\\|数据\\|收尾\\|拆解 | 1–8 组，用 \\| 分开 | 8 个词的文字；少于 8 组时多出的位置和字号档位不用 |\n| `brand` | UIFino | 文字 | 片名第一行（强调色） |\n| `titleName` | 视频参考库 | 文字 | 片名第二行 |\n| `wordFrames` | 5 | 4–6 帧 | 每个词停几帧；片名切入时间跟着变（8 × 帧数 ÷ 30 秒）；总长 4 秒不变 |\n| `titleFade` | 0 | 0–0.3 秒 | 0 是硬切；大于 0 是片名淡入 |\n| `fitWidth` | 1536 | 1200–1728 px | 词宽超过它就降一档字号（360→200→120→64） |\n| `accentColor` | #F2B544 | 颜色 | 片名第一行颜色 |\n| `bg` | #0E0E10 | 颜色 | 底色 |\n| `ink` | #F4F4F2 | 颜色 | 主字色和片名第二行 |\n| `muted` | #8A8A8E | 颜色 | 次要字色 |\n\n没做成变量的：每个词的位置、字号档、字重档，写在 `montage.html` 里每个词容器的 class 上（`hl/hc/hr`、`vt/vc/vb` 是位置，`s0–s3` 是字号档，`w4/w6/w8` 是字重，`ci/cm` 是颜色），对应上面的表。四档字号的像素值在同一个文件的 `.s0–.s3` 里。\n\n## 禁用项\n故障、RGB 分离、抖动；词在镜内有任何动画；黑白反色交替；底色改变；运动模糊；淡入加上滑；画面上的编号、时间码、标签；任何装饰线框。\n\n## 已知取舍\n- 每个词只停 5 帧（0.167 秒），低于手册「字数 × 0.25 秒」。这是任务书写死的快切节拍，会触发 `line_unread` 一类警告，保留；这条动效的目的就是学这个节拍。\n",
+    "prompt": "# PROMPT：motion-transition-rapid-montage\n\n## 照抄复刻\n用 `/hyperframes` 做一个 1920×1080、30 fps、4 秒的快切开场：底色 `#0E0E10` 全程不变，画面上只有字，没有任何线框、标签和装饰。\n\n做法：\n1. 8 个词，每个词正好 5 帧（0.1667 秒），全部硬切，镜内完全静止，不加缓动、不加透明度动画、不加模糊。用时间线在固定帧上把上一个词的透明度设为 0、下一个词设为 1；切点写成「帧号 ÷ 30 再减 0.002 秒」，防止浮点误差多放一帧。切点帧号：0、5、10、15、20、25、30、35，片名在第 40 帧。\n2. 每个词一个整屏容器（内边距 上下 120px、左右 144px），文字贴着九宫格的一个位置。字体中文 Noto Sans SC，西文 Schibsted Grotesk，字距 -0.02em，行高 1.1。字号只有 360 / 200 / 120 / 64 四档，字重只有 400 / 600 / 800 三档。逐个词的设定（横 × 竖，字号，字重，颜色）：\n   - 剧本：中 × 中，360，800，字色 `#F4F4F2`\n   - 分镜：左 × 下，120，400，次要色 `#8A8A8E`\n   - 动效：右 × 上，200，600，字色\n   - 字幕：中 × 下，64，800，字色\n   - 转场：右 × 中，360，400，次要色\n   - 数据：左 × 上，120，800，字色\n   - 收尾：中 × 中，200，400，次要色\n   - 拆解：左 × 中，360，600，字色\n   相邻两镜的位置、字号、字重三样都要不一样。\n3. 片名第 40 帧直接硬切进来，居中两行：第一行「UIFino」200px、字重 800、强调色 `#F2B544`；第二行「视频参考库」120px、字重 600、字色。之后一直静止到第 4 秒，共 2.67 秒。\n4. 词的宽度超过 1536px 就降一档字号（360→200→120→64），先等字体加载完再量宽度、再建时间线。\n\n需要替换的地方：\n- 词表（变量 `words`，8 组，用 `|` 分开）：中文 `剧本|分镜|动效|字幕|转场|数据|收尾|拆解`，英文 `Scripts|Shots|Motion|Captions|Transitions|Data|Endings|Breakdowns`。\n- 片名两行（变量 `brand`、`titleName`）：中文 `UIFino` / `视频参考库`，英文 `UIFino` / `Video Library`。\n- 颜色：`accentColor`、`bg`、`ink`、`muted`。\n- 节拍：`wordFrames`（每词帧数，默认 5，范围 4–6）、`titleFade`（片名淡入秒数，默认 0 即硬切，最大 0.3）、`fitWidth`（词宽上限，默认 1536）。\n- 不要加：故障、RGB 分离、抖动、词在镜内的动画、黑白反色交替、底色变化。\n\n## 只学手法\n快切靠节拍和变化，不靠特效：每个词正好 5 帧（30 fps），全部硬切，镜内静止；相邻两镜的位置、字号、字重至少变两样（这里三样全变）；底色全程不变，避免闪烁；8 个词 1.33 秒扫完，片名硬切进来后静止至少 2 秒。\n",
+    "media": {
+      "video": "/videos/motion-transition-rapid-montage/preview.mp4",
+      "poster": "/videos/motion-transition-rapid-montage/poster.jpg",
+      "zip": "/videos/motion-transition-rapid-montage/source.zip",
+      "source": "/videos/motion-transition-rapid-montage/source"
+    },
+    "files": [
+      {
+        "path": "SPEC.md",
+        "size": 5289
+      },
+      {
+        "path": "PROMPT.md",
+        "size": 2808
+      },
+      {
+        "path": "NOTICE.md",
+        "size": 921
+      },
+      {
+        "path": "project/assets/fonts/OFL.txt",
+        "size": 8901
+      },
+      {
+        "path": "project/compositions/montage.html",
+        "size": 6301
+      },
+      {
+        "path": "project/hyperframes.json",
+        "size": 318
+      },
+      {
+        "path": "project/index.html",
+        "size": 1152
+      }
+    ],
+    "publishedAt": "2026-12-03T03:20:46.500Z"
   },
   {
     "id": "motion-transition-waveform-to-text",
@@ -9925,7 +14513,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "一秒多的快切开场",
           "en": "A rapid-cut opening just over a second long"
         },
-        "at": 0
+        "at": 0,
+        "uses": "motion-transition-rapid-montage"
       },
       {
         "name": {
@@ -10292,7 +14881,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "在样片角落标明拍摄设备",
           "en": "Credit the capture device on the sample footage"
         },
-        "at": 26.927
+        "at": 26.927,
+        "uses": "motion-caption-spec-overlay"
       },
       {
         "name": {
@@ -10307,7 +14897,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "把录制规格写在样片上",
           "en": "Put the recording spec on the sample footage"
         },
-        "at": 53.5
+        "at": 53.5,
+        "uses": "motion-caption-spec-overlay"
       },
       {
         "name": {
@@ -10920,7 +15511,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "同题并排，用换行说明响应式",
           "en": "Line up the same headline to show responsive wrapping"
         },
-        "at": 10.64
+        "at": 10.64,
+        "uses": "motion-text-responsive-reflow"
       },
       {
         "name": {
@@ -10934,7 +15526,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "把效果样片和参数卡配对横排",
           "en": "Pair each effect preview with its settings card"
         },
-        "at": 25
+        "at": 25,
+        "uses": "motion-data-ease-compare"
       },
       {
         "name": {
@@ -10962,7 +15555,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "用具名光标和短反馈说明协作",
           "en": "Use named cursors and a short reply to show collaboration"
         },
-        "at": 54.64
+        "at": 54.64,
+        "uses": "motion-text-multiplayer-edit"
       },
       {
         "name": {
@@ -11302,14 +15896,16 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "短样例快速连切",
           "en": "Quick-cut a run of small demos"
         },
-        "at": 31.73
+        "at": 31.73,
+        "uses": "motion-transition-rapid-montage"
       },
       {
         "name": {
           "zh": "讲解缩成一窗，给文字让位",
           "en": "Give the text room beside a smaller presenter window"
         },
-        "at": 48
+        "at": 48,
+        "uses": "motion-camera-shrink-to-window"
       },
       {
         "name": {
@@ -11323,7 +15919,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "大字展示一句输入，再补条件",
           "en": "Show the one-line input large, then add constraints"
         },
-        "at": 89.5
+        "at": 89.5,
+        "uses": "motion-text-prompt-then-conditions"
       },
       {
         "name": {
@@ -11703,7 +16300,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "活动记录逐条出现",
           "en": "Reveal activity entries one at a time"
         },
-        "at": 8.5
+        "at": 8.5,
+        "uses": "motion-list-activity-feed"
       },
       {
         "name": {
@@ -12104,7 +16702,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "把正在输入的字和光标放大",
           "en": "Enlarge the live typing and caret"
         },
-        "at": 22.96
+        "at": 22.96,
+        "uses": "motion-camera-follow-caret"
       },
       {
         "name": {
@@ -12149,7 +16748,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "切近状态列，用逐行变化作证",
           "en": "Cut in on the status column and let row changes prove the edit"
         },
-        "at": 70.75
+        "at": 70.75,
+        "uses": "motion-list-status-cascade"
       },
       {
         "name": {
@@ -12763,7 +17363,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "先列能力标签，再进入具体 IDE 任务",
           "en": "List feature labels before moving into concrete IDE tasks"
         },
-        "at": 7
+        "at": 7,
+        "uses": "motion-list-tags-then-focus"
       },
       {
         "name": {
@@ -13100,7 +17701,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "部件近景硬切整车，补足局部与整体关系",
           "en": "Hard cut from component detail to whole car for context"
         },
-        "at": 20.563
+        "at": 20.563,
+        "uses": "motion-transition-detail-to-whole"
       },
       {
         "name": {

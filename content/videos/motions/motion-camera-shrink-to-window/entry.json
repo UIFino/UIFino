@@ -1,0 +1,317 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-camera-shrink-to-window",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "全屏画面缩成小窗让位",
+    "en": "Shrink to Corner Window"
+  },
+  "summary": {
+    "zh": "全屏主画面先停 1.2 秒，再缩成右下角的小窗，左侧随即进来两行说明，最后小窗和文字一起静止；适合从「看画面」转到「听讲解」的过渡。",
+    "en": "A full-screen picture holds 1.2 s, shrinks into a bottom-right window, two lines slide in on the freed left side, then everything settles; for moving from showing the picture to explaining it."
+  },
+  "purposes": [
+    "tutorial",
+    "feature",
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "讲解视频里从演示画面转入文字说明",
+      "需要给文字让出半个屏幕，但画面还要留着",
+      "中英文两行说明都能用"
+    ],
+    "en": [
+      "Moving from a demo picture into a text explanation",
+      "Making room for text while keeping the picture on screen",
+      "Works with two-line Chinese or English copy"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "画面本身要一直占满全屏的片段",
+      "需要多于两行文字或列表的说明"
+    ],
+    "en": [
+      "Pieces where the picture must stay full screen",
+      "Explanations with more than two lines or a list"
+    ]
+  },
+  "tags": [
+    "camera",
+    "shrink",
+    "window",
+    "corner",
+    "make-room",
+    "text-enter",
+    "layout",
+    "kimi-style"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "hold",
+      "start": 0,
+      "duration": 1.2,
+      "purpose": {
+        "zh": "先让观众看清主画面",
+        "en": "Let the picture be seen"
+      },
+      "visual": {
+        "zh": "主画面全屏，图 1.00 → 1.02 缓推，没有文字",
+        "en": "Picture full screen, image eases 1.00 to 1.02, no text"
+      },
+      "camera": "slow push-in"
+    },
+    {
+      "id": "shrink",
+      "start": 1.2,
+      "duration": 0.8,
+      "purpose": {
+        "zh": "给文字让位",
+        "en": "Make room for text"
+      },
+      "visual": {
+        "zh": "整块缩成 640×360 停到右下角（距右下各 64px），圆角 0 → 20px，power3.inOut；1.52 秒起两行文字从左进入，间隔 0.15 秒",
+        "en": "The whole picture shrinks to 640x360 in the bottom-right corner (64 px from the edges), radius 0 to 20 px, power3.inOut; two lines slide in from the left from 1.52 s, 0.15 s apart"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "接下来拆开讲 / 剧本、分镜、渲染，一步一步来",
+        "en": "Now let's take it apart / Script, shots, render, one step at a time"
+      }
+    },
+    {
+      "id": "settle",
+      "start": 2,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "文字落定",
+        "en": "Text lands"
+      },
+      "visual": {
+        "zh": "小窗到位，两行 expo.out 收尾，2.47 秒全部落定",
+        "en": "Window in place, both lines finish on expo.out by 2.47 s"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "end",
+      "start": 2.5,
+      "duration": 2.5,
+      "purpose": {
+        "zh": "静止收尾",
+        "en": "Still end"
+      },
+      "visual": {
+        "zh": "左文右窗，完全静止",
+        "en": "Text left, window right, dead still"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "hold",
+      "label": {
+        "zh": "主画面先停",
+        "en": "Hold before shrinking"
+      },
+      "default": 1.2,
+      "min": 0.6,
+      "max": 2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "shrinkDuration",
+      "label": {
+        "zh": "缩小用时",
+        "en": "Shrink duration"
+      },
+      "default": 0.8,
+      "min": 0.5,
+      "max": 1.4,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "shrinkEase",
+      "label": {
+        "zh": "缩小缓动",
+        "en": "Shrink ease"
+      },
+      "default": "power3.inOut",
+      "role": "motion"
+    },
+    {
+      "id": "pushTo",
+      "label": {
+        "zh": "全屏阶段推近倍率",
+        "en": "Push-in scale"
+      },
+      "default": 1.02,
+      "min": 1,
+      "max": 1.06,
+      "role": "motion"
+    },
+    {
+      "id": "windowWidth",
+      "label": {
+        "zh": "小窗最终宽度",
+        "en": "Final window width"
+      },
+      "default": 640,
+      "min": 480,
+      "max": 800,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "margin",
+      "label": {
+        "zh": "小窗距右、下边距",
+        "en": "Window edge distance"
+      },
+      "default": 64,
+      "min": 32,
+      "max": 96,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "radius",
+      "label": {
+        "zh": "小窗最终圆角",
+        "en": "Final window radius"
+      },
+      "default": 20,
+      "min": 8,
+      "max": 24,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "textAt",
+      "label": {
+        "zh": "文字进入时机（占缩小进度）",
+        "en": "Text start (share of the shrink)"
+      },
+      "default": 0.4,
+      "min": 0.2,
+      "max": 0.7,
+      "role": "timing"
+    },
+    {
+      "id": "textGap",
+      "label": {
+        "zh": "两行间隔",
+        "en": "Delay between lines"
+      },
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "textDuration",
+      "label": {
+        "zh": "文字进入用时",
+        "en": "Text entrance duration"
+      },
+      "default": 0.8,
+      "min": 0.5,
+      "max": 1.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "textEase",
+      "label": {
+        "zh": "文字缓动",
+        "en": "Text ease"
+      },
+      "default": "expo.out",
+      "role": "motion"
+    },
+    {
+      "id": "textShift",
+      "label": {
+        "zh": "文字从左滑入距离",
+        "en": "Text slide distance"
+      },
+      "default": 60,
+      "min": 24,
+      "max": 120,
+      "unit": "px",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "title",
+    "subtitle",
+    "accentWord",
+    "picture",
+    "bg",
+    "ink",
+    "muted",
+    "accent",
+    "hold",
+    "shrinkDuration",
+    "shrinkEase",
+    "pushTo",
+    "windowWidth",
+    "margin",
+    "radius",
+    "textAt",
+    "textGap",
+    "textDuration",
+    "textEase",
+    "textShift"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "card-resize",
+      "title": "Card Resize",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "panel-reveal",
+      "title": "Panel Reveal",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Hanken Grotesk",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "asset",
+      "name": "chart-story.jpg (motion-data-chart-story poster)",
+      "license": "Apache-2.0"
+    }
+  ],
+  "poster": 3.5,
+  "license": "Apache-2.0"
+}

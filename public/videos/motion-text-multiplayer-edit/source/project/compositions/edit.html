@@ -1,0 +1,240 @@
+<!-- 来源：HyperFrames multiplayer-cursors、cursor-text-select、strikethrough-replace（只取带名字光标、拖选、整词替换的思路），Apache-2.0，已修改 -->
+<template id="edit-template">
+  <style>
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2");
+      font-weight: 400 700;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #F6F5F2);
+      font-family: "Instrument Sans", "Noto Sans SC", sans-serif;
+    }
+    #mp-line {
+      position: absolute;
+      left: 0;
+      top: 468px;
+      width: 1920px;
+      height: 144px;
+      line-height: 144px;
+      text-align: center;
+      white-space: pre;
+      font-size: 120px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink, #121212);
+    }
+    .mp-part { display: inline-block; white-space: pre; }
+    #mp-word { position: relative; display: inline-block; height: 144px; vertical-align: top; }
+    #mp-old, #mp-new { position: absolute; left: 0; top: 0; white-space: pre; }
+    #mp-sel {
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: var(--accentColor, #D4412A);
+      opacity: 0.3;
+      transform-origin: 0 50%;
+    }
+    .mp-cur { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    .mp-cur svg { position: absolute; left: -6px; top: -3px; width: 42px; height: 56px; overflow: visible; transform-origin: 6px 3px; }
+    .mp-cur path { stroke: var(--bg, #F6F5F2); stroke-width: 2; stroke-linejoin: round; }
+    #mp-cur-a path { fill: var(--accentColor, #D4412A); }
+    #mp-cur-b path { fill: var(--ink, #121212); }
+    .mp-tag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      line-height: 44px;
+      font-size: 28px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--bg, #F6F5F2);
+    }
+    #mp-tag-a { background: var(--accentColor, #D4412A); }
+    #mp-tag-b { background: var(--ink, #121212); }
+    #mp-bubble {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 76px;
+      padding: 0 24px;
+      border-radius: 16px;
+      border: 2px solid #E2DFD8;
+      background: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(18, 18, 18, 0.1);
+      line-height: 72px;
+      font-size: 36px;
+      font-weight: 500;
+      white-space: nowrap;
+      color: var(--ink, #121212);
+      transform-origin: 0 100%;
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"textBefore","type":"string","label":"Text before the selected word (English: Make the point in the first )","default":"开场"},
+      {"id":"selectedWord","type":"string","label":"The word that gets selected (English: three)","default":"三秒"},
+      {"id":"newWord","type":"string","label":"The word that replaces it (English: two)","default":"两秒"},
+      {"id":"textAfter","type":"string","label":"Text after the selected word (English:  seconds)","default":"内讲清楚卖点"},
+      {"id":"comment","type":"string","label":"The comment in the bubble (English: make it two)","default":"改成两秒"},
+      {"id":"nameA","type":"string","label":"Name on the cursor that selects and edits","default":"Lin"},
+      {"id":"nameB","type":"string","label":"Name on the cursor that comments","default":"Mo"},
+      {"id":"accentColor","type":"color","label":"Accent color, first cursor and its selection","default":"#D4412A"},
+      {"id":"bg","type":"color","label":"Background","default":"#F6F5F2"},
+      {"id":"ink","type":"color","label":"Text and second cursor color","default":"#121212"},
+      {"id":"fontSize","type":"number","label":"Headline size, drops to 64 when the line is wider than 1560px","default":120,"min":64,"max":160,"step":4,"unit":"px"},
+      {"id":"arriveDuration","type":"number","label":"Cursor travel time from off screen to its target","default":0.9,"min":0.6,"max":1.2,"step":0.05,"unit":"s"},
+      {"id":"settleDuration","type":"number","label":"Pause on the target before the action","default":0.2,"min":0.2,"max":0.4,"step":0.05,"unit":"s"},
+      {"id":"dragDuration","type":"number","label":"Drag selection from word start to word end","default":0.35,"min":0.3,"max":0.5,"step":0.05,"unit":"s"},
+      {"id":"replaceDelay","type":"number","label":"Time from the comment click to the word swap","default":1,"min":1,"max":1.4,"step":0.05,"unit":"s"},
+      {"id":"selHold","type":"number","label":"New word stays selected this long before deselecting","default":0.4,"min":0.4,"max":0.8,"step":0.05,"unit":"s"},
+      {"id":"exitDuration","type":"number","label":"Cursor exit duration","default":0.5,"min":0.4,"max":0.7,"step":0.05,"unit":"s"}
+    ]' data-composition-id="edit" data-width="1920" data-height="1080">
+    <div id="mp-sel" data-layout-allow-overflow></div>
+    <h1 id="mp-line"><span id="mp-before" class="mp-part">开场</span><span id="mp-word"><span id="mp-old">三秒</span><span id="mp-new">两秒</span></span><span id="mp-after" class="mp-part">内讲清楚卖点</span></h1>
+    <div id="mp-bubble" data-layout-allow-overflow>改成两秒</div>
+    <div id="mp-cur-a" class="mp-cur" data-layout-allow-overflow><svg viewBox="0 0 30 40"><path d="M4 2 L4 30 L11 23 L17 36 L22 34 L16 22 L26 22 Z"/></svg></div>
+    <div id="mp-tag-a" class="mp-tag" data-motion-blur="off" data-layout-allow-overflow>Lin</div>
+    <div id="mp-cur-b" class="mp-cur" data-layout-allow-overflow><svg viewBox="0 0 30 40"><path d="M4 2 L4 30 L11 23 L17 36 L22 34 L16 22 L26 22 Z"/></svg></div>
+    <div id="mp-tag-b" class="mp-tag" data-motion-blur="off" data-layout-allow-overflow>Mo</div>
+  </div>
+  <script>
+    (function () {
+      var D = { textBefore: "开场", selectedWord: "三秒", newWord: "两秒", textAfter: "内讲清楚卖点", comment: "改成两秒",
+        nameA: "Lin", nameB: "Mo", fontSize: 120, arriveDuration: 0.9, settleDuration: 0.2, dragDuration: 0.35,
+        replaceDelay: 1, selHold: 0.4, exitDuration: 0.5 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== null && v[k] !== "" ? v[k] : D[k]; }
+      function q(s) { return document.querySelector(s); }
+      var before = String(get("textBefore"));
+      var oldWord = String(get("selectedWord"));
+      var newWord = String(get("newWord"));
+      var after = String(get("textAfter"));
+      q("#mp-before").textContent = before;
+      q("#mp-old").textContent = oldWord;
+      q("#mp-new").textContent = newWord;
+      q("#mp-after").textContent = after;
+      q("#mp-bubble").textContent = String(get("comment"));
+      q("#mp-tag-a").textContent = String(get("nameA"));
+      q("#mp-tag-b").textContent = String(get("nameB"));
+
+      function width(text, size) {
+        var m = document.createElement("span");
+        m.style.cssText = "position:absolute;visibility:hidden;white-space:pre;font-weight:600;letter-spacing:-0.02em;font-size:" + size + "px";
+        m.textContent = text;
+        q("#root").appendChild(m);
+        var w = m.getBoundingClientRect().width;
+        m.parentNode.removeChild(m);
+        return w;
+      }
+
+      function build() {
+        var fs = Number(get("fontSize"));
+        var total = width(before + oldWord + after, fs);
+        if (total > 1560) {
+          fs = 64;
+          var total64 = width(before + oldWord + after, fs);
+          if (total64 > 1560) fs = Math.floor(fs * 1560 / total64);
+        }
+        var line = q("#mp-line");
+        line.style.fontSize = fs + "px";
+        var oldW = width(oldWord, fs);
+        var newW = width(newWord, fs);
+        var delta = newW - oldW;
+        q("#mp-word").style.width = oldW + "px";
+
+        var wordLeft = q("#mp-word").getBoundingClientRect().left;
+        var selH = Math.round(fs * 1.2);
+        var sel = q("#mp-sel");
+        sel.style.left = wordLeft + "px";
+        sel.style.top = (540 - selH / 2) + "px";
+        sel.style.width = oldW + "px";
+        sel.style.height = selH + "px";
+
+        var headX = wordLeft, tailX = wordLeft + oldW, lineY = 548;
+        var bX = tailX + 24, bY = 372;
+        var bubble = q("#mp-bubble");
+        bubble.style.left = (bX + 14) + "px";
+        bubble.style.top = (bY - 14 - 76) + "px";
+
+        var TX = 30, TY = 46, LAG = 2 / 30;
+        var arrive = Number(get("arriveDuration"));
+        var settle = Number(get("settleDuration"));
+        var drag = Number(get("dragDuration"));
+        var exitD = Number(get("exitDuration"));
+        var aStart = 0.2, bStart = 1.0;
+        var dragAt = aStart + arrive + settle;
+        var clickAt = bStart + arrive + settle;
+        var swapAt = clickAt + Number(get("replaceDelay"));
+        var swapD = 0.15;
+        var offAt = swapAt + swapD + Number(get("selHold"));
+        var aX0 = -90, aY0 = 1030, aX1 = -120, aY1 = 1140;
+        var bX0 = 2010, bY0 = -80, bX1 = 2040, bY1 = -120;
+
+        var tl = gsap.timeline({ paused: true });
+        function track(id, tagId, x0, y0, x1, y1, xe, ye, t, d, easeX, easeY, first) {
+          tl.fromTo(id, { x: x0 }, { x: x1, duration: d, ease: easeX, immediateRender: first }, t);
+          tl.fromTo(id, { y: y0 }, { y: y1, duration: d, ease: easeY, immediateRender: first }, t);
+          tl.fromTo(tagId, { x: x0 + TX }, { x: x1 + TX, duration: d + LAG, ease: easeX, immediateRender: first }, t);
+          tl.fromTo(tagId, { y: y0 + TY }, { y: y1 + TY, duration: d + LAG, ease: easeY, immediateRender: first }, t);
+        }
+        track("#mp-cur-a", "#mp-tag-a", aX0, aY0, headX, lineY, 0, 0, aStart, arrive, "power3.out", "power2.inOut", true);
+        track("#mp-cur-b", "#mp-tag-b", bX0, bY0, bX, bY, 0, 0, bStart, arrive, "power2.inOut", "power3.out", true);
+
+        tl.fromTo("#mp-sel", { scaleX: 0 }, { scaleX: 1, duration: drag, ease: "power1.inOut" }, dragAt);
+        tl.fromTo("#mp-cur-a", { x: headX }, { x: tailX, duration: drag, ease: "power1.inOut", immediateRender: false }, dragAt);
+        tl.fromTo("#mp-tag-a", { x: headX + TX }, { x: tailX + TX, duration: drag + LAG, ease: "power1.inOut", immediateRender: false }, dragAt);
+
+        tl.fromTo("#mp-cur-a svg", { scale: 1 }, { scale: 0.86, duration: 0.07, ease: "power2.out" }, dragAt - 0.07);
+        tl.to("#mp-cur-a svg", { scale: 1, duration: 0.14, ease: "power3.out" }, dragAt);
+        tl.fromTo("#mp-cur-b svg", { scale: 1 }, { scale: 0.86, duration: 0.07, ease: "power2.out" }, clickAt - 0.07);
+        tl.to("#mp-cur-b svg", { scale: 1, duration: 0.14, ease: "power3.out" }, clickAt);
+
+        tl.fromTo("#mp-bubble", { opacity: 0, scale: 0.94, filter: "blur(6px)" },
+          { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, clickAt + 0.05);
+
+        tl.fromTo("#mp-old", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(6px)", duration: swapD, ease: "power2.in" }, swapAt);
+        tl.fromTo("#mp-new", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: swapD, ease: "power3.out" }, swapAt);
+        tl.fromTo("#mp-before", { x: 0 }, { x: -delta / 2, duration: swapD, ease: "power3.out", immediateRender: false }, swapAt);
+        tl.fromTo("#mp-word", { x: 0 }, { x: -delta / 2, duration: swapD, ease: "power3.out", immediateRender: false }, swapAt);
+        tl.fromTo("#mp-after", { x: 0 }, { x: delta / 2, duration: swapD, ease: "power3.out", immediateRender: false }, swapAt);
+        tl.fromTo("#mp-sel", { x: 0 }, { x: -delta / 2, duration: swapD, ease: "power3.out", immediateRender: false }, swapAt);
+        tl.fromTo("#mp-sel", { scaleX: 1 }, { scaleX: newW / oldW, duration: swapD, ease: "power3.out", immediateRender: false }, swapAt);
+        tl.fromTo("#mp-sel", { opacity: 0.3 }, { opacity: 0, duration: 0.15, ease: "power2.in", immediateRender: false }, offAt);
+
+        var aExit = offAt + 0.15;
+        tl.fromTo("#mp-cur-a", { x: tailX }, { x: aX1, duration: exitD, ease: "power3.in", immediateRender: false }, aExit);
+        tl.fromTo("#mp-cur-a", { y: lineY }, { y: aY1, duration: exitD, ease: "power3.in", immediateRender: false }, aExit);
+        tl.fromTo("#mp-tag-a", { x: tailX + TX }, { x: aX1 + TX, duration: exitD, ease: "power3.in", immediateRender: false }, aExit);
+        tl.fromTo("#mp-tag-a", { y: lineY + TY }, { y: aY1 + TY, duration: exitD, ease: "power3.in", immediateRender: false }, aExit);
+
+        var bExit = aExit + 0.05;
+        tl.fromTo("#mp-bubble", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(6px)", duration: 0.13, ease: "power2.in", immediateRender: false }, bExit);
+        tl.fromTo("#mp-cur-b", { x: bX }, { x: bX1, duration: exitD, ease: "power3.in", immediateRender: false }, bExit);
+        tl.fromTo("#mp-cur-b", { y: bY }, { y: bY1, duration: exitD, ease: "power3.in", immediateRender: false }, bExit);
+        tl.fromTo("#mp-tag-b", { x: bX + TX }, { x: bX1 + TX, duration: exitD, ease: "power3.in", immediateRender: false }, bExit);
+        tl.fromTo("#mp-tag-b", { y: bY + TY }, { y: bY1 + TY, duration: exitD, ease: "power3.in", immediateRender: false }, bExit);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["edit"] = tl;
+      }
+
+      var loads = [];
+      try {
+        var sample = before + oldWord + newWord + after + String(get("comment")) + String(get("nameA")) + String(get("nameB"));
+        loads = ["Instrument Sans", "Noto Sans SC"].map(function (f) { return document.fonts.load("600 100px \"" + f + "\"", sample); });
+      } catch (e) {}
+      Promise.all(loads).then(build, build);
+    })();
+  </script>
+</template>

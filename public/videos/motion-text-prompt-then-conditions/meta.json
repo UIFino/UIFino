@@ -1,0 +1,49 @@
+{
+  "id": "motion-text-prompt-then-conditions",
+  "publishedAt": "2026-12-03T03:14:36.738Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 73841,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 53412,
+    "at": 4
+  },
+  "beats": [
+    {
+      "id": "prompt",
+      "file": "beats/prompt.jpg",
+      "bytes": 44501,
+      "at": 0.9
+    },
+    {
+      "id": "cond1",
+      "file": "beats/cond1.jpg",
+      "bytes": 46331,
+      "at": 2.05
+    },
+    {
+      "id": "cond2",
+      "file": "beats/cond2.jpg",
+      "bytes": 49264,
+      "at": 2.55
+    },
+    {
+      "id": "cond3",
+      "file": "beats/cond3.jpg",
+      "bytes": 52351,
+      "at": 3
+    },
+    {
+      "id": "rest",
+      "file": "beats/rest.jpg",
+      "bytes": 53415,
+      "at": 4.35
+    }
+  ]
+}

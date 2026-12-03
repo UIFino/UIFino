@@ -1,0 +1,183 @@
+<!-- 来源：HyperFrames modal-morph、badge-pop（只取共享元素展开和标签入场的技法），Apache-2.0，已修改 -->
+<template id="tags-template">
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("assets/fonts/hanken-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #F6F5F2);
+      font-family: "Hanken Grotesk", "Noto Sans SC", sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .tg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 240px;
+      height: 128px;
+      overflow: hidden;
+      background: var(--surface, #FFFFFF);
+      border-radius: 64px;
+      box-shadow: 0 0 0 2px var(--line, #E2DFD8), 0 8px 24px rgba(18, 18, 18, 0.08);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .tl {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: block;
+      white-space: nowrap;
+      font-size: 64px;
+      line-height: 80px;
+      color: var(--ink, #121212);
+    }
+    #tg-detail {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 712px;
+      font-size: 36px;
+      line-height: 54px;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--muted, #6B6966);
+      opacity: 0;
+      z-index: 3;
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"tag1","type":"string","label":"Tag 1 (English: Chat)","default":"对话"},
+      {"id":"tag2","type":"string","label":"Tag 2 (English: Completion)","default":"补全"},
+      {"id":"tag3","type":"string","label":"Tag 3 (English: Prediction)","default":"预测"},
+      {"id":"tag4","type":"string","label":"Tag 4 (English: Memory)","default":"记忆"},
+      {"id":"tag5","type":"string","label":"Tag 5 (English: Tool use)","default":"工具调用"},
+      {"id":"detail","type":"string","label":"One-line description of the opened tag (English: It guesses the next line before you finish)","default":"你还没写完，它已经猜到下一行"},
+      {"id":"focusIndex","type":"number","label":"Which tag opens, 1 to 5","default":3,"min":1,"max":5,"step":1},
+      {"id":"bg","type":"color","label":"Background","default":"#F6F5F2"},
+      {"id":"surface","type":"color","label":"Tag and card fill","default":"#FFFFFF"},
+      {"id":"ink","type":"color","label":"Tag text color","default":"#121212"},
+      {"id":"muted","type":"color","label":"Description color","default":"#6B6966"},
+      {"id":"line","type":"color","label":"Outline color","default":"#E2DFD8"},
+      {"id":"startAt","type":"number","label":"First tag enters","default":0.4,"min":0,"max":1,"step":0.05,"unit":"s"},
+      {"id":"stagger","type":"number","label":"Gap between tag entrances","default":0.12,"min":0.08,"max":0.25,"step":0.01,"unit":"s"},
+      {"id":"popDuration","type":"number","label":"Entrance duration per tag","default":0.5,"min":0.3,"max":0.8,"step":0.05,"unit":"s"},
+      {"id":"expandAt","type":"number","label":"Expansion start, keep at least 0.8 s after the last tag settles","default":2.2,"min":1.8,"max":3,"step":0.05,"unit":"s"},
+      {"id":"expandDuration","type":"number","label":"Expansion duration","default":0.7,"min":0.5,"max":1,"step":0.05,"unit":"s"},
+      {"id":"expandEase","type":"string","label":"Expansion ease","default":"power3.inOut"},
+      {"id":"shift","type":"number","label":"Outward shift of the other tags","default":40,"min":16,"max":80,"step":4,"unit":"px"},
+      {"id":"cardRadius","type":"number","label":"Card corner radius","default":24,"min":8,"max":24,"step":8,"unit":"px"},
+      {"id":"cardW","type":"number","label":"Card width","default":840,"min":800,"max":1200,"step":20,"unit":"px"},
+      {"id":"cardH","type":"number","label":"Card height","default":264,"min":240,"max":360,"step":4,"unit":"px"},
+      {"id":"textLead","type":"number","label":"Description starts this long before the expansion ends","default":0.1,"min":0,"max":0.3,"step":0.05,"unit":"s"}
+    ]' data-composition-id="tags" data-width="1920" data-height="1080">
+    <div id="tg-1" class="tg" data-lint-ignore="F1:BRIEF 指定标签是全圆角，展开时圆角过渡到 24px"><span class="tl">对话</span></div>
+    <div id="tg-2" class="tg" data-lint-ignore="F1:BRIEF 指定标签是全圆角，展开时圆角过渡到 24px"><span class="tl">补全</span></div>
+    <div id="tg-3" class="tg" data-lint-ignore="F1:BRIEF 指定标签是全圆角，展开时圆角过渡到 24px"><span class="tl">预测</span></div>
+    <div id="tg-4" class="tg" data-lint-ignore="F1:BRIEF 指定标签是全圆角，展开时圆角过渡到 24px"><span class="tl">记忆</span></div>
+    <div id="tg-5" class="tg" data-lint-ignore="F1:BRIEF 指定标签是全圆角，展开时圆角过渡到 24px"><span class="tl">工具调用</span></div>
+    <div id="tg-detail">你还没写完，它已经猜到下一行</div>
+  </div>
+  <script>
+    (function () {
+      var D = { tag1: "对话", tag2: "补全", tag3: "预测", tag4: "记忆", tag5: "工具调用",
+        detail: "你还没写完，它已经猜到下一行", focusIndex: 3, startAt: 0.4, stagger: 0.12, popDuration: 0.5,
+        expandAt: 2.2, expandDuration: 0.7, expandEase: "power3.inOut", shift: 40, cardRadius: 24,
+        cardW: 840, cardH: 264, textLead: 0.1 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== null && v[k] !== "" ? v[k] : D[k]; }
+      var tags = [1, 2, 3, 4, 5].map(function (n) { return document.querySelector("#tg-" + n); });
+      var labels = tags.map(function (el, i) {
+        var l = el.querySelector(".tl");
+        l.textContent = String(get("tag" + (i + 1)));
+        return l;
+      });
+      var detail = document.querySelector("#tg-detail");
+      detail.textContent = String(get("detail"));
+
+      function build() {
+        var w100 = 0;
+        labels.forEach(function (l) { l.style.fontSize = "100px"; w100 += l.offsetWidth; });
+        var fs = Math.min(64, Math.floor(1600 / (w100 / 100 + 10 * 0.875 + 4 * 0.4375)));
+        var padX = Math.round(fs * 0.875);
+        var gap = Math.round(fs * 0.4375);
+        var h = fs * 2;
+        var lh = Math.round(fs * 1.25);
+        var widths = labels.map(function (l) {
+          l.style.fontSize = fs + "px";
+          l.style.lineHeight = lh + "px";
+          return Math.ceil(l.offsetWidth);
+        });
+        var total = widths.reduce(function (a, w) { return a + w + 2 * padX; }, 0) + 4 * gap;
+        var cardW = Number(get("cardW")), cardH = Number(get("cardH"));
+        var cardLeft = (1920 - cardW) / 2, cardTop = (1080 - cardH) / 2;
+        var focus = Math.max(0, Math.min(4, Math.round(Number(get("focusIndex"))) - 1));
+        var shift = Number(get("shift"));
+        var pop = Number(get("popDuration"));
+        var expandAt = Number(get("expandAt"));
+        var expandD = Number(get("expandDuration"));
+        var ease = String(get("expandEase"));
+        var top0 = (1080 - h) / 2;
+
+        var tl = gsap.timeline({ paused: true });
+        var x = (1920 - total) / 2;
+        var box0 = null;
+        tags.forEach(function (el, i) {
+          var w = widths[i] + 2 * padX;
+          el.style.left = x + "px";
+          el.style.top = top0 + "px";
+          el.style.width = w + "px";
+          el.style.height = h + "px";
+          el.style.borderRadius = h / 2 + "px";
+          gsap.set(labels[i], { x: padX, y: (h - lh) / 2 });
+          if (i === focus) { box0 = { left: x, w: w }; el.style.zIndex = 2; }
+          x += w + gap;
+        });
+        tags.forEach(function (el, i) {
+          tl.fromTo(el, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: pop, ease: "power3.out" },
+            Number(get("startAt")) + i * Number(get("stagger")));
+        });
+
+        tl.fromTo(tags[focus],
+          { x: 0, y: 0, width: box0.w, height: h, borderRadius: h / 2 },
+          { x: cardLeft - box0.left, y: cardTop - top0, width: cardW, height: cardH, borderRadius: Number(get("cardRadius")),
+            duration: expandD, ease: ease, immediateRender: false }, expandAt);
+        tl.fromTo(labels[focus], { x: padX, y: (h - lh) / 2 },
+          { x: 64, y: 56, duration: expandD, ease: ease, immediateRender: false }, expandAt);
+        tags.forEach(function (el, i) {
+          if (i === focus) return;
+          var dir = i < focus ? -1 : 1;
+          tl.fromTo(el, { x: 0 }, { x: dir * shift, duration: expandD, ease: ease, immediateRender: false }, expandAt);
+          tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: expandD * 0.6, ease: "power2.out", immediateRender: false }, expandAt);
+        });
+
+        detail.style.left = cardLeft + 64 + "px";
+        detail.style.width = cardW - 128 + "px";
+        detail.style.top = cardTop + 56 + lh + 12 + "px";
+        var textAt = expandAt + expandD - Number(get("textLead"));
+        tl.fromTo(detail, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, textAt);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["tags"] = tl;
+      }
+
+      var loads = [];
+      try {
+        var sample = [1, 2, 3, 4, 5].map(function (n) { return String(get("tag" + n)); }).join("") + String(get("detail"));
+        loads = ["Hanken Grotesk", "Noto Sans SC"].map(function (f) { return document.fonts.load("600 100px \"" + f + "\"", sample); });
+      } catch (e) {}
+      Promise.all(loads).then(build, build);
+    })();
+  </script>
+</template>

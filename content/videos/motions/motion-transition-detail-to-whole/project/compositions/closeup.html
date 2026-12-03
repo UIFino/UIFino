@@ -1,0 +1,71 @@
+<template id="closeup-template">
+  <style>
+    @font-face {
+      font-family: "Noto Serif SC";
+      src: url("assets/fonts/noto-serif-sc.woff2");
+      font-weight: 200 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--ground, #0F1712);
+    }
+    #cu-zoom {
+      position: absolute;
+      inset: 0;
+      transform-origin: 960px 540px;
+    }
+    #cu-glyph {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3600px;
+      height: 3600px;
+      font-family: "Noto Serif SC", serif;
+      font-size: 3600px;
+      font-weight: 900;
+      line-height: 3600px;
+      text-align: center;
+      color: var(--ink, #ECF2EE);
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"glyph","type":"string","label":"Close-up character","default":"片"},
+      {"id":"glyphSize","type":"number","label":"Glyph size","default":3600,"min":1200,"max":6000,"step":100,"unit":"px"},
+      {"id":"glyphX","type":"number","label":"Glyph offset X","default":500,"min":-2400,"max":2400,"step":10,"unit":"px"},
+      {"id":"glyphY","type":"number","label":"Glyph offset Y","default":-210,"min":-2400,"max":1200,"step":10,"unit":"px"},
+      {"id":"pushTo","type":"number","label":"Push scale at end of the push","default":1.04,"min":1,"max":1.2,"step":0.01},
+      {"id":"pushDuration","type":"number","label":"Push duration","default":2.4,"min":1,"max":4,"step":0.1,"unit":"s"},
+      {"id":"ground","type":"color","label":"Ground","default":"#0F1712"},
+      {"id":"ink","type":"color","label":"Ink","default":"#ECF2EE"}
+    ]' data-composition-id="closeup" data-width="1920" data-height="1080">
+    <div id="cu-zoom"><div id="cu-glyph" data-layout-allow-overflow>片</div></div>
+  </div>
+  <script>
+    (function () {
+      var D = { glyph: "片", glyphSize: 3600, glyphX: 500, glyphY: -210, pushTo: 1.04, pushDuration: 2.4 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var glyph = document.querySelector("#cu-glyph");
+      glyph.textContent = get("glyph");
+      var size = Number(get("glyphSize"));
+      glyph.style.width = size + "px";
+      glyph.style.height = size + "px";
+      glyph.style.fontSize = size + "px";
+      glyph.style.lineHeight = size + "px";
+      glyph.style.left = ((1920 - size) / 2 + Number(get("glyphX"))) + "px";
+      glyph.style.top = ((1080 - size) / 2 + Number(get("glyphY"))) + "px";
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cu-zoom", { scale: 1 }, {
+        scale: Number(get("pushTo")),
+        duration: Number(get("pushDuration")),
+        ease: "power1.inOut"
+      }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["closeup"] = tl;
+    })();
+  </script>
+</template>

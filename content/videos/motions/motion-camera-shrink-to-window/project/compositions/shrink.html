@@ -1,0 +1,146 @@
+<!-- 来源：HyperFrames card-resize、panel-reveal（只取「整块缩放加内容随后进入」的思路），Apache-2.0，已修改 -->
+<template id="shrink-template">
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("assets/fonts/hanken-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg, #0F1712);
+      font-family: "Hanken Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #shrink-window {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: 0 0;
+      z-index: 2;
+      background: var(--bg, #0F1712);
+    }
+    #shrink-picture {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 50% 50%;
+    }
+    #shrink-text {
+      position: absolute;
+      left: 120px;
+      bottom: 64px;
+      width: 1000px;
+      z-index: 1;
+    }
+    #shrink-title {
+      font-size: 120px;
+      font-weight: 700;
+      line-height: 136px;
+      letter-spacing: -0.02em;
+      color: var(--ink, #ECF2EE);
+      text-wrap: balance;
+    }
+    #shrink-title .accent { color: var(--accent, #7FD99A); }
+    #shrink-sub {
+      margin-top: 24px;
+      font-size: 64px;
+      font-weight: 500;
+      line-height: 80px;
+      color: var(--muted, #8FA096);
+      text-wrap: balance;
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"title","type":"string","label":"Title","default":"接下来拆开讲"},
+      {"id":"subtitle","type":"string","label":"Subtitle","default":"剧本、分镜、渲染，一步一步来"},
+      {"id":"accentWord","type":"string","label":"Accent word inside the title (must appear in it)","default":"拆开"},
+      {"id":"picture","type":"string","label":"Main picture (1920x1080)","default":"assets/images/chart-story.jpg"},
+      {"id":"bg","type":"color","label":"Background","default":"#0F1712"},
+      {"id":"ink","type":"color","label":"Title color","default":"#ECF2EE"},
+      {"id":"muted","type":"color","label":"Subtitle color","default":"#8FA096"},
+      {"id":"accent","type":"color","label":"Accent color","default":"#7FD99A"},
+      {"id":"hold","type":"number","label":"Hold before shrinking","default":1.2,"min":0.6,"max":2,"step":0.1,"unit":"s"},
+      {"id":"shrinkDuration","type":"number","label":"Shrink duration","default":0.8,"min":0.5,"max":1.4,"step":0.1,"unit":"s"},
+      {"id":"shrinkEase","type":"string","label":"Shrink ease","default":"power3.inOut"},
+      {"id":"pushTo","type":"number","label":"Push-in scale at the end of the hold","default":1.02,"min":1,"max":1.06,"step":0.01},
+      {"id":"windowWidth","type":"number","label":"Final window width","default":640,"min":480,"max":800,"step":16,"unit":"px"},
+      {"id":"margin","type":"number","label":"Window distance to the right and bottom edges","default":64,"min":32,"max":96,"step":8,"unit":"px"},
+      {"id":"radius","type":"number","label":"Final window corner radius","default":20,"min":8,"max":24,"step":4,"unit":"px"},
+      {"id":"textAt","type":"number","label":"Text starts at this share of the shrink","default":0.4,"min":0.2,"max":0.7,"step":0.05},
+      {"id":"textGap","type":"number","label":"Delay between the two lines","default":0.15,"min":0.1,"max":0.3,"step":0.05,"unit":"s"},
+      {"id":"textDuration","type":"number","label":"Text entrance duration","default":0.8,"min":0.5,"max":1.2,"step":0.1,"unit":"s"},
+      {"id":"textEase","type":"string","label":"Text ease","default":"expo.out"},
+      {"id":"textShift","type":"number","label":"Text slide distance from the left","default":60,"min":24,"max":120,"step":4,"unit":"px"}
+    ]' data-composition-id="shrink" data-width="1920" data-height="1080">
+    <div id="shrink-window" data-product-ui>
+      <img id="shrink-picture" data-layout-allow-overflow src="assets/images/chart-story.jpg" data-var-src="picture" alt="" />
+    </div>
+    <div id="shrink-text">
+      <div id="shrink-title" class="shrink-line">接下来拆开讲</div>
+      <div id="shrink-sub" class="shrink-line">剧本、分镜、渲染，一步一步来</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = { title: "接下来拆开讲", subtitle: "剧本、分镜、渲染，一步一步来", accentWord: "拆开",
+        hold: 1.2, shrinkDuration: 0.8, shrinkEase: "power3.inOut", pushTo: 1.02, windowWidth: 640, margin: 64,
+        radius: 20, textAt: 0.4, textGap: 0.15, textDuration: 0.8, textEase: "expo.out", textShift: 60 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      function num(k) { return Number(get(k)); }
+      var win = document.querySelector("#shrink-window");
+      var pic = document.querySelector("#shrink-picture");
+      var title = document.querySelector("#shrink-title");
+      var sub = document.querySelector("#shrink-sub");
+      var text = String(get("title"));
+      var word = String(get("accentWord"));
+      var at = word ? text.indexOf(word) : -1;
+      title.textContent = "";
+      if (at < 0) {
+        title.appendChild(document.createTextNode(text));
+      } else {
+        var mark = document.createElement("span");
+        mark.className = "accent";
+        mark.textContent = word;
+        title.appendChild(document.createTextNode(text.slice(0, at)));
+        title.appendChild(mark);
+        title.appendChild(document.createTextNode(text.slice(at + word.length)));
+      }
+      sub.textContent = String(get("subtitle"));
+      var hold = num("hold");
+      var shrink = num("shrinkDuration");
+      var scale = num("windowWidth") / 1920;
+      var endX = 1920 - num("margin") - num("windowWidth");
+      var endY = 1080 - num("margin") - (num("windowWidth") * 9) / 16;
+      var textStart = hold + shrink * num("textAt");
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(pic, { scale: 1 }, { scale: num("pushTo"), duration: hold, ease: "power1.inOut" }, 0);
+      tl.fromTo(win,
+        { x: 0, y: 0, scale: 1, borderRadius: 0 },
+        { x: endX, y: endY, scale: scale, borderRadius: num("radius") / scale, duration: shrink, ease: get("shrinkEase"), immediateRender: false },
+        hold);
+      var lines = [title, sub];
+      lines.forEach(function (el, i) {
+        tl.fromTo(el,
+          { x: -num("textShift"), opacity: 0 },
+          { x: 0, opacity: 1, duration: num("textDuration"), ease: get("textEase") },
+          textStart + i * num("textGap"));
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["shrink"] = tl;
+    })();
+  </script>
+</template>

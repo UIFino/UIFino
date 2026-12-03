@@ -1,0 +1,339 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-list-tags-then-focus",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "能力标签展开成卡片",
+    "en": "Tags Expand Into a Card"
+  },
+  "summary": {
+    "zh": "一排标签依次放大出现，停稳后其中一个自己长成一张卡片，其余淡出外移，卡里写出一句说明；适合先列能力、再讲其中一项。",
+    "en": "A row of tags pops in one by one, then one of them grows into a card while the rest fade outward, and a one-line description appears. For listing capabilities, then zooming into one."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "先列出三到六项能力，再展开讲其中一项",
+      "每项只有一个词的短标签",
+      "中英文都能用，英文会自动缩小标签字号"
+    ],
+    "en": [
+      "Listing three to six capabilities, then opening one",
+      "Short one-word tags",
+      "Works in Chinese and English; tag size shrinks to fit"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "标签需要图标或配图",
+      "要连续展开多个标签",
+      "说明超过一句话"
+    ],
+    "en": [
+      "Tags that need icons or pictures",
+      "Opening several tags in turn",
+      "Descriptions longer than one line"
+    ]
+  },
+  "tags": [
+    "list",
+    "shared-element",
+    "expand",
+    "stagger",
+    "tags",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 6
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "tags",
+      "start": 0.4,
+      "duration": 0.98,
+      "purpose": {
+        "zh": "列出能力",
+        "en": "List the capabilities"
+      },
+      "visual": {
+        "zh": "五个标签依次放大淡入，间隔 0.12 秒，power3.out 0.5 秒，不过冲",
+        "en": "Five tags scale 0.9 to 1 and fade in 0.12 s apart, power3.out 0.5 s, no overshoot"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "对话 / 补全 / 预测 / 记忆 / 工具调用",
+        "en": "Chat / Completion / Prediction / Memory / Tool use"
+      }
+    },
+    {
+      "id": "settle",
+      "start": 1.38,
+      "duration": 0.82,
+      "purpose": {
+        "zh": "让观众看清有哪些",
+        "en": "Let the viewer read the row"
+      },
+      "visual": {
+        "zh": "完全静止 0.82 秒",
+        "en": "Fully still for 0.82 s"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "expand",
+      "start": 2.2,
+      "duration": 0.7,
+      "purpose": {
+        "zh": "选中一项",
+        "en": "Pick one"
+      },
+      "visual": {
+        "zh": "「预测」标签自己长成 840×264 的卡片，圆角 64→24px，power3.inOut 0.7 秒；其余四个淡出并外移 40px",
+        "en": "The Prediction tag itself grows into a 840x264 card, radius 64 to 24 px, power3.inOut 0.7 s; the other four fade out and move 40 px outward"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "预测",
+        "en": "Prediction"
+      }
+    },
+    {
+      "id": "reveal",
+      "start": 2.8,
+      "duration": 0.35,
+      "purpose": {
+        "zh": "给出说明",
+        "en": "Give the description"
+      },
+      "visual": {
+        "zh": "说明句在展开结束前 0.1 秒开始淡入，上移 12px 落定",
+        "en": "The description starts fading in 0.1 s before the expansion ends and settles up 12 px"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "你还没写完，它已经猜到下一行",
+        "en": "It guesses the next line before you finish"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 3.15,
+      "duration": 2.85,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "完全静止 2.85 秒",
+        "en": "Fully still for 2.85 s"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "focusIndex",
+      "label": {
+        "zh": "展开第几个标签",
+        "en": "Which tag opens"
+      },
+      "default": 3,
+      "role": "look",
+      "min": 1,
+      "max": 5
+    },
+    {
+      "id": "startAt",
+      "label": {
+        "zh": "第一个标签出现",
+        "en": "First tag enters"
+      },
+      "default": 0.4,
+      "role": "timing",
+      "min": 0,
+      "max": 1,
+      "unit": "s"
+    },
+    {
+      "id": "stagger",
+      "label": {
+        "zh": "标签出现间隔",
+        "en": "Gap between tag entrances"
+      },
+      "default": 0.12,
+      "role": "timing",
+      "min": 0.08,
+      "max": 0.25,
+      "unit": "s"
+    },
+    {
+      "id": "popDuration",
+      "label": {
+        "zh": "每个标签入场时长",
+        "en": "Entrance duration per tag"
+      },
+      "default": 0.5,
+      "role": "motion",
+      "min": 0.3,
+      "max": 0.8,
+      "unit": "s"
+    },
+    {
+      "id": "expandAt",
+      "label": {
+        "zh": "展开开始",
+        "en": "Expansion start"
+      },
+      "default": 2.2,
+      "role": "timing",
+      "min": 1.8,
+      "max": 3,
+      "unit": "s"
+    },
+    {
+      "id": "expandDuration",
+      "label": {
+        "zh": "展开时长",
+        "en": "Expansion duration"
+      },
+      "default": 0.7,
+      "role": "motion",
+      "min": 0.5,
+      "max": 1,
+      "unit": "s"
+    },
+    {
+      "id": "expandEase",
+      "label": {
+        "zh": "展开缓动",
+        "en": "Expansion ease"
+      },
+      "default": "power3.inOut",
+      "role": "motion"
+    },
+    {
+      "id": "shift",
+      "label": {
+        "zh": "其他标签外移距离",
+        "en": "Outward shift of the other tags"
+      },
+      "default": 40,
+      "role": "motion",
+      "min": 16,
+      "max": 80,
+      "unit": "px"
+    },
+    {
+      "id": "cardRadius",
+      "label": {
+        "zh": "卡片圆角",
+        "en": "Card corner radius"
+      },
+      "default": 24,
+      "role": "look",
+      "min": 8,
+      "max": 24,
+      "unit": "px"
+    },
+    {
+      "id": "cardW",
+      "label": {
+        "zh": "卡片宽",
+        "en": "Card width"
+      },
+      "default": 840,
+      "role": "look",
+      "min": 800,
+      "max": 1200,
+      "unit": "px"
+    },
+    {
+      "id": "cardH",
+      "label": {
+        "zh": "卡片高",
+        "en": "Card height"
+      },
+      "default": 264,
+      "role": "look",
+      "min": 240,
+      "max": 360,
+      "unit": "px"
+    },
+    {
+      "id": "textLead",
+      "label": {
+        "zh": "说明提前出现",
+        "en": "Description lead time"
+      },
+      "default": 0.1,
+      "role": "timing",
+      "min": 0,
+      "max": 0.3,
+      "unit": "s"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "tag1",
+    "tag2",
+    "tag3",
+    "tag4",
+    "tag5",
+    "detail",
+    "focusIndex",
+    "bg",
+    "surface",
+    "ink",
+    "muted",
+    "line",
+    "startAt",
+    "stagger",
+    "popDuration",
+    "expandAt",
+    "expandDuration",
+    "expandEase",
+    "shift",
+    "cardRadius",
+    "cardW",
+    "cardH",
+    "textLead"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "modal-morph",
+      "title": "Modal Morph",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "badge-pop",
+      "title": "Badge Pop",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Hanken Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 4,
+  "license": "Apache-2.0"
+}

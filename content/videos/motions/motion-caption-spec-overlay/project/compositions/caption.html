@@ -1,0 +1,140 @@
+<!-- 来源：HyperFrames lt-side-rule、lt-mask-reveal（只取细线加遮罩显字的技法），Apache-2.0，已修改；JetBrains Mono 为 OFL-1.1 -->
+<template id="caption-template">
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/ibm-plex-sans.woff2");
+      font-weight: 100 700;
+    }
+    #cap-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0E0E10;
+      font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/JetBrainsMono-400.woff2");
+      font-weight: 400;
+    }
+    #cap-sample {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+    #cap-block {
+      position: absolute;
+      left: 96px;
+      bottom: 88px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    #cap-rule {
+      width: 96px;
+      height: 2px;
+      margin-bottom: 24px;
+      background: var(--accentColor, #F2B544);
+      transform-origin: 0 50%;
+    }
+    .cap-line {
+      white-space: nowrap;
+      will-change: clip-path, transform;
+    }
+    #cap-line1 {
+      font-size: 28px;
+      line-height: 40px;
+      font-weight: 500;
+      color: var(--ink, #F4F4F2);
+    }
+    #cap-line2 {
+      margin-top: 8px;
+      font-size: 22px;
+      line-height: 32px;
+      font-weight: 400;
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      color: var(--muted, #8A8A8E);
+    }
+  </style>
+  <div id="cap-root" data-composition-variables='[
+      {"id":"line1","type":"string","label":"Line 1 (English: Rendered with the UIFino library)","default":"用 UIFino 参考库渲染"},
+      {"id":"line2","type":"string","label":"Line 2 (English: 1920×1080 · 30 fps)","default":"1920×1080 · 30 fps"},
+      {"id":"sample","type":"string","label":"Sample frame path (1920×1080 image)","default":"assets/media/sample.jpg"},
+      {"id":"accentColor","type":"color","label":"Rule color","default":"#F2B544"},
+      {"id":"ink","type":"color","label":"Line 1 color","default":"#F4F4F2"},
+      {"id":"muted","type":"color","label":"Line 2 color","default":"#8A8A8E"},
+      {"id":"marginLeft","type":"number","label":"Distance from left edge","default":96,"min":64,"max":160,"step":4,"unit":"px"},
+      {"id":"marginBottom","type":"number","label":"Distance from bottom edge","default":88,"min":64,"max":160,"step":4,"unit":"px"},
+      {"id":"ruleLength","type":"number","label":"Rule length","default":96,"min":48,"max":160,"step":8,"unit":"px"},
+      {"id":"startAt","type":"number","label":"Rule start","default":0.6,"min":0,"max":1.5,"step":0.05,"unit":"s"},
+      {"id":"ruleDuration","type":"number","label":"Rule grow duration","default":0.3,"min":0.2,"max":0.6,"step":0.05,"unit":"s"},
+      {"id":"revealDuration","type":"number","label":"Reveal duration per line","default":0.6,"min":0.4,"max":0.9,"step":0.05,"unit":"s"},
+      {"id":"textStagger","type":"number","label":"Gap between line reveals","default":0.12,"min":0.08,"max":0.25,"step":0.01,"unit":"s"},
+      {"id":"holdDuration","type":"number","label":"Hold after both lines are in","default":2.4,"min":1.5,"max":3,"step":0.1,"unit":"s"},
+      {"id":"retractDuration","type":"number","label":"Retract duration, first to last move","default":0.4,"min":0.3,"max":0.6,"step":0.05,"unit":"s"},
+      {"id":"retractStagger","type":"number","label":"Gap between retract starts","default":0.06,"min":0.04,"max":0.12,"step":0.01,"unit":"s"},
+      {"id":"zoomEnd","type":"number","label":"Sample scale at the end","default":1.03,"min":1,"max":1.08,"step":0.01}
+    ]' data-composition-id="caption" data-width="1920" data-height="1080">
+    <img id="cap-sample" src="assets/media/sample.jpg" alt="" />
+    <div id="cap-block">
+      <div id="cap-rule"></div>
+      <div class="cap-line" id="cap-line1">用 UIFino 参考库渲染</div>
+      <div class="cap-line" id="cap-line2" data-lint-ignore="F7:BRIEF 定死第二行 22px">1920×1080 · 30 fps</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = { line1: "用 UIFino 参考库渲染", line2: "1920×1080 · 30 fps", sample: "assets/media/sample.jpg",
+        marginLeft: 96, marginBottom: 88, ruleLength: 96, startAt: 0.6, ruleDuration: 0.3, revealDuration: 0.6,
+        textStagger: 0.12, holdDuration: 2.4, retractDuration: 0.4, retractStagger: 0.06, zoomEnd: 1.03 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      function num(k) { return Number(get(k)); }
+
+      var sample = document.querySelector("#cap-sample");
+      var block = document.querySelector("#cap-block");
+      var rule = document.querySelector("#cap-rule");
+      var l1 = document.querySelector("#cap-line1");
+      var l2 = document.querySelector("#cap-line2");
+      sample.setAttribute("src", String(get("sample")));
+      l1.textContent = String(get("line1"));
+      l2.textContent = String(get("line2"));
+      block.style.left = num("marginLeft") + "px";
+      block.style.bottom = num("marginBottom") + "px";
+      rule.style.width = num("ruleLength") + "px";
+
+      var hidden = "inset(0 100% 0 0)";
+      var shown = "inset(0 0% 0 0)";
+      var slideX = 20;
+      var tIn = num("startAt") + num("ruleDuration");
+      var tOut = tIn + num("textStagger") + num("revealDuration") + num("holdDuration");
+      var outEach = num("retractDuration") - 2 * num("retractStagger");
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(sample, { scale: 1 }, { scale: num("zoomEnd"), duration: 5, ease: "power2.inOut" }, 0);
+
+      tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: num("ruleDuration"), ease: "expo.out", immediateRender: true }, num("startAt"));
+      tl.fromTo(l1, { clipPath: hidden, x: -slideX }, { clipPath: shown, x: 0, duration: num("revealDuration"), ease: "expo.out", immediateRender: true }, tIn);
+      tl.fromTo(l2, { clipPath: hidden, x: -slideX }, { clipPath: shown, x: 0, duration: num("revealDuration"), ease: "expo.out", immediateRender: true }, tIn + num("textStagger"));
+
+      tl.fromTo(l2, { clipPath: shown, x: 0 }, { clipPath: hidden, x: -slideX, duration: outEach, ease: "power3.in", immediateRender: false }, tOut);
+      tl.fromTo(l1, { clipPath: shown, x: 0 }, { clipPath: hidden, x: -slideX, duration: outEach, ease: "power3.in", immediateRender: false }, tOut + num("retractStagger"));
+      tl.fromTo(rule, { scaleX: 1 }, { scaleX: 0, duration: outEach, ease: "power3.in", immediateRender: false }, tOut + 2 * num("retractStagger"));
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["caption"] = tl;
+    })();
+  </script>
+</template>

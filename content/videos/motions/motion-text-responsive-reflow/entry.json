@@ -1,0 +1,350 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-responsive-reflow",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "同一标题在不同宽度换行",
+    "en": "One Headline Reflowing Across Widths"
+  },
+  "summary": {
+    "zh": "一个细线框从 1440 连续收窄到 390，标题由浏览器按当前宽度真实重新换行，断点处字号降一档，最后桌面版和手机版并排对照；适合用一个画面讲清响应式。",
+    "en": "A hairline frame narrows from 1440 to 390 while the headline genuinely rewraps, drops one size at the breakpoint, and ends beside the desktop version; explains responsive layout in one scene."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "tutorial"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "讲网页或设计工具的响应式、自适应排版",
+      "发布片、官网里需要「同一内容适配不同屏幕」的一段",
+      "标题 15 到 25 个汉字或 8 到 14 个英文词"
+    ],
+    "en": [
+      "Explaining responsive or adaptive layout of a site or design tool",
+      "A launch or site segment that shows one content fitting several screens",
+      "Headlines of 15 to 25 Chinese characters or 8 to 14 English words"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要展示真实产品界面的场景",
+      "要展示多于两种宽度并排的场景",
+      "标题很长（超过 4 行）的场景"
+    ],
+    "en": [
+      "Showing a real product interface",
+      "More than two widths side by side",
+      "Headlines longer than 4 lines"
+    ]
+  },
+  "tags": [
+    "text",
+    "responsive",
+    "reflow",
+    "layout",
+    "breakpoint",
+    "comparison",
+    "headline",
+    "hairline"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 6
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "desktop",
+      "start": 0,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "让观众看到桌面宽度下的标题",
+        "en": "Show the headline at desktop width"
+      },
+      "visual": {
+        "zh": "1440 宽的线框，标题 72px 单行，量尺写 1440",
+        "en": "A 1440 px hairline frame, one 72 px line, ruler reads 1440"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "把设计参考交给 AI，它就能照着做出来",
+        "en": "Give your AI the design reference and it builds the same thing"
+      }
+    },
+    {
+      "id": "narrow",
+      "start": 0.5,
+      "duration": 1.6,
+      "purpose": {
+        "zh": "用连续收窄说明换行是真实排版",
+        "en": "Show that rewrapping is real layout by narrowing continuously"
+      },
+      "visual": {
+        "zh": "框宽 1440 到 390，power2.inOut；标题真实换行；1.421 秒宽度过 768，字号 72 到 48px（0.2 秒），量尺数字随框宽实时变化",
+        "en": "Frame 1440 to 390 on power2.inOut with real rewrapping; at 1.421 s it crosses 768 and the size drops 72 to 48 px over 0.2 s; ruler number follows the live width"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "phone",
+      "start": 2.1,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "读一遍手机宽度下的三行标题",
+        "en": "Read the three-line phone headline"
+      },
+      "visual": {
+        "zh": "390 宽，标题三行，完全静止",
+        "en": "390 px wide, three lines, fully still"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "compare",
+      "start": 2.6,
+      "duration": 1.1,
+      "purpose": {
+        "zh": "把两种宽度放到一起",
+        "en": "Bring both widths into one view"
+      },
+      "visual": {
+        "zh": "舞台缩到 0.8 倍，手机框右移 780px，3.1 秒起左边桌面框用 clip-path 从左往右展开，power2.inOut 与 power3.out",
+        "en": "The stage scales to 0.8 and the phone frame moves right 780 px; from 3.1 s the desktop frame wipes open left to right with clip-path"
+      },
+      "camera": "zoom out",
+      "transition": "scale and slide"
+    },
+    {
+      "id": "hold",
+      "start": 3.7,
+      "duration": 2.3,
+      "purpose": {
+        "zh": "并排对照停留",
+        "en": "Hold the side-by-side comparison"
+      },
+      "visual": {
+        "zh": "桌面 1440 单行与手机 390 三行并排，各标宽度，完全静止 2.3 秒",
+        "en": "Desktop 1440 on one line beside phone 390 on three, each labelled, still for 2.3 s"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "headline",
+      "label": {
+        "zh": "标题文案",
+        "en": "Headline"
+      },
+      "default": "把设计参考交给 AI，它就能照着做出来",
+      "role": "content"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "宽度数字颜色",
+        "en": "Width number color"
+      },
+      "default": "#2F5BFF",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "标题颜色",
+        "en": "Headline color"
+      },
+      "default": "#1C1C1A",
+      "role": "look"
+    },
+    {
+      "id": "muted",
+      "label": {
+        "zh": "量尺线颜色",
+        "en": "Ruler color"
+      },
+      "default": "#6E6C66",
+      "role": "look"
+    },
+    {
+      "id": "line",
+      "label": {
+        "zh": "框线颜色",
+        "en": "Frame line color"
+      },
+      "default": "#BDB9AE",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#E8E6E1",
+      "role": "look"
+    },
+    {
+      "id": "startWidth",
+      "label": {
+        "zh": "起始宽度",
+        "en": "Start width"
+      },
+      "default": 1440,
+      "min": 1200,
+      "max": 1600,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "endWidth",
+      "label": {
+        "zh": "终点宽度",
+        "en": "End width"
+      },
+      "default": 390,
+      "min": 320,
+      "max": 480,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "breakpoint",
+      "label": {
+        "zh": "降字号的断点",
+        "en": "Breakpoint for the size drop"
+      },
+      "default": 768,
+      "min": 500,
+      "max": 1000,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "bigSize",
+      "label": {
+        "zh": "断点以上字号",
+        "en": "Size above the breakpoint"
+      },
+      "default": 72,
+      "min": 56,
+      "max": 88,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "smallSize",
+      "label": {
+        "zh": "断点以下字号",
+        "en": "Size below the breakpoint"
+      },
+      "default": 48,
+      "min": 32,
+      "max": 64,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "narrowAt",
+      "label": {
+        "zh": "收窄起点",
+        "en": "Narrowing start"
+      },
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "narrowDuration",
+      "label": {
+        "zh": "收窄时长",
+        "en": "Narrowing duration"
+      },
+      "default": 1.6,
+      "min": 1,
+      "max": 2.2,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "sizeSwapDuration",
+      "label": {
+        "zh": "字号过渡时长",
+        "en": "Size drop duration"
+      },
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "compareAt",
+      "label": {
+        "zh": "并排动作起点",
+        "en": "Side-by-side start"
+      },
+      "default": 2.6,
+      "min": 2.4,
+      "max": 3.1,
+      "unit": "s",
+      "role": "timing"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "headline",
+    "accentColor",
+    "ink",
+    "muted",
+    "line",
+    "bg",
+    "startWidth",
+    "endWidth",
+    "breakpoint",
+    "bigSize",
+    "smallSize",
+    "narrowAt",
+    "narrowDuration",
+    "sizeSwapDuration",
+    "compareAt"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "card-resize",
+      "title": "Card Resize",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "comparison-split",
+      "title": "Comparison Split",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Schibsted Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 4.5,
+  "license": "Apache-2.0"
+}

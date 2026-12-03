@@ -1,0 +1,31 @@
+{
+  "id": "motion-transition-rapid-montage",
+  "publishedAt": "2026-12-03T03:20:46.500Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 56806,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 43777,
+    "at": 2.5
+  },
+  "beats": [
+    {
+      "id": "montage",
+      "file": "beats/montage.jpg",
+      "bytes": 29303,
+      "at": 0.667
+    },
+    {
+      "id": "title",
+      "file": "beats/title.jpg",
+      "bytes": 43777,
+      "at": 2.667
+    }
+  ]
+}

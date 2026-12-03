@@ -1,0 +1,387 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-list-status-cascade",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "状态列逐行翻成完成",
+    "en": "Status Column Cascade"
+  },
+  "summary": {
+    "zh": "先给六行任务表的全貌，镜头推近到状态列，六个状态词从上到下逐行翻成「完成」，像一行行盖章作证；适合用变化本身证明「事情办完了」的片段。",
+    "en": "Show a six-row task table whole, push the camera onto the status column, then flip six status words from Queued to Done one row at a time, top to bottom; for proving progress through the change itself."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "changelog",
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "用一列状态的逐行变化证明「任务一件件做完」",
+      "先给全貌再推近细节的产品演示",
+      "中英文行名都能用，6 行左右"
+    ],
+    "en": [
+      "Proving that tasks finish one by one through a column of status changes",
+      "Product demos that show the whole first, then push in on a detail",
+      "Works for Chinese and English row names, about 6 rows"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要展示每行详细信息的画面",
+      "行数很多、推近后装不下的长表"
+    ],
+    "en": [
+      "Scenes that need to show detailed info per row",
+      "Long tables that cannot fit after the push-in"
+    ]
+  },
+  "tags": [
+    "list",
+    "table",
+    "status",
+    "push-in",
+    "mask-roll",
+    "stagger",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "hold",
+      "start": 0,
+      "duration": 1,
+      "purpose": {
+        "zh": "先给全貌",
+        "en": "Show the whole table first"
+      },
+      "visual": {
+        "zh": "六行任务表，状态全是排队中，一动不动",
+        "en": "Six-row task table, every status Queued, fully still"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "开场字幕 / 产品镜头 / 数据动画 / 转场 / 结尾字标 / 配乐对齐；排队中",
+        "en": "Opening titles / Product shots / Data animation / Transitions / End wordmark / Music sync; Queued"
+      }
+    },
+    {
+      "id": "push",
+      "start": 1,
+      "duration": 1.1,
+      "purpose": {
+        "zh": "推近到状态列",
+        "en": "Push in on the status column"
+      },
+      "visual": {
+        "zh": "1.0 – 1.8 秒缩放 1.2 倍，power2.inOut，状态列落在画面右侧，行名完整留在左侧、距左缘 120px；1.8 – 2.1 秒停稳",
+        "en": "1.0 to 1.8 s scale 1.2x, power2.inOut, status column lands on the right, the row names stay complete on the left, 120 px from the edge; settle 1.8 to 2.1 s"
+      },
+      "camera": "push-in 1 to 1.2"
+    },
+    {
+      "id": "cascade",
+      "start": 2.1,
+      "duration": 1.2,
+      "purpose": {
+        "zh": "逐行翻成完成",
+        "en": "Flip row by row to Done"
+      },
+      "visual": {
+        "zh": "6 个状态词从上到下翻转，每行 0.3 秒 power3.out，行间错开 0.18 秒，竖直模糊峰值 4px",
+        "en": "Six status words flip top to bottom, 0.3 s power3.out each, 0.18 s apart, vertical blur peaking at 4 px"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "完成",
+        "en": "Done"
+      }
+    },
+    {
+      "id": "rest",
+      "start": 3.3,
+      "duration": 2.2,
+      "purpose": {
+        "zh": "让观众读完",
+        "en": "Let the viewer read"
+      },
+      "visual": {
+        "zh": "六个完成，一动不动 2.2 秒",
+        "en": "Six Done, fully still for 2.2 s"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "names",
+      "label": {
+        "zh": "行名（| 分隔）",
+        "en": "Row names (separated by |)"
+      },
+      "default": "开场字幕|产品镜头|数据动画|转场|结尾字标|配乐对齐",
+      "role": "content"
+    },
+    {
+      "id": "fromText",
+      "label": {
+        "zh": "翻转前状态词",
+        "en": "Status before"
+      },
+      "default": "排队中",
+      "role": "content"
+    },
+    {
+      "id": "toText",
+      "label": {
+        "zh": "翻转后状态词",
+        "en": "Status after"
+      },
+      "default": "完成",
+      "role": "content"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#E8E6E1",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "行名颜色",
+        "en": "Row name color"
+      },
+      "default": "#1C1C1A",
+      "role": "look"
+    },
+    {
+      "id": "muted",
+      "label": {
+        "zh": "翻转前状态颜色",
+        "en": "Status color before"
+      },
+      "default": "#6E6C66",
+      "role": "look"
+    },
+    {
+      "id": "line",
+      "label": {
+        "zh": "行线颜色",
+        "en": "Row line color"
+      },
+      "default": "#D3D0C8",
+      "role": "look"
+    },
+    {
+      "id": "accent",
+      "label": {
+        "zh": "翻转后状态颜色",
+        "en": "Status color after"
+      },
+      "default": "#2F5BFF",
+      "role": "look"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "default": 44,
+      "min": 36,
+      "max": 56,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "holdIn",
+      "label": {
+        "zh": "全貌停留",
+        "en": "Hold on the whole table"
+      },
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "pushDuration",
+      "label": {
+        "zh": "推近时长",
+        "en": "Push-in duration"
+      },
+      "default": 0.8,
+      "min": 0.5,
+      "max": 1.4,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "pushEase",
+      "label": {
+        "zh": "推近缓动",
+        "en": "Push-in ease"
+      },
+      "default": "power2.inOut",
+      "role": "motion"
+    },
+    {
+      "id": "pushScale",
+      "label": {
+        "zh": "推近倍率",
+        "en": "Push-in scale"
+      },
+      "default": 1.2,
+      "min": 1.2,
+      "max": 1.5,
+      "role": "motion"
+    },
+    {
+      "id": "landX",
+      "label": {
+        "zh": "状态列落点（屏幕 x）",
+        "en": "Screen x where the status column lands"
+      },
+      "default": 1440,
+      "min": 1100,
+      "max": 1440,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "flipGap",
+      "label": {
+        "zh": "推近后到首行翻转的间隔",
+        "en": "Wait after the push before the first flip"
+      },
+      "default": 0.3,
+      "min": 0,
+      "max": 0.6,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "flipDuration",
+      "label": {
+        "zh": "每行翻转时长",
+        "en": "Flip duration per row"
+      },
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "flipStagger",
+      "label": {
+        "zh": "行间错开",
+        "en": "Delay between rows"
+      },
+      "default": 0.18,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "flipEase",
+      "label": {
+        "zh": "翻转缓动",
+        "en": "Flip ease"
+      },
+      "default": "power3.out",
+      "role": "motion"
+    },
+    {
+      "id": "blurPeak",
+      "label": {
+        "zh": "翻转最快时的竖直模糊",
+        "en": "Vertical blur at the fastest frame of a flip"
+      },
+      "default": 4,
+      "min": 0,
+      "max": 12,
+      "unit": "px",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "names",
+    "fromText",
+    "toText",
+    "bg",
+    "ink",
+    "muted",
+    "line",
+    "accent",
+    "fontSize",
+    "holdIn",
+    "pushDuration",
+    "pushEase",
+    "pushScale",
+    "landX",
+    "flipGap",
+    "flipDuration",
+    "flipStagger",
+    "flipEase",
+    "blurPeak"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "state-chip-rail",
+      "title": "State Chip Rail",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "text-state-swap",
+      "title": "Text State Swap",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "push-in",
+      "title": "Push In",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "inspiration",
+      "title": "Notion 切近状态列，用逐行变化作证"
+    }
+  ],
+  "poster": 4,
+  "license": "Apache-2.0"
+}

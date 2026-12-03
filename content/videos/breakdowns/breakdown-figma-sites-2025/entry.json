@@ -268,7 +268,8 @@
         "zh": "同题并排，用换行说明响应式",
         "en": "Line up the same headline to show responsive wrapping"
       },
-      "at": 10.64
+      "at": 10.64,
+      "uses": "motion-text-responsive-reflow"
     },
     {
       "name": {
@@ -282,7 +283,8 @@
         "zh": "把效果样片和参数卡配对横排",
         "en": "Pair each effect preview with its settings card"
       },
-      "at": 25
+      "at": 25,
+      "uses": "motion-data-ease-compare"
     },
     {
       "name": {
@@ -310,7 +312,8 @@
         "zh": "用具名光标和短反馈说明协作",
         "en": "Use named cursors and a short reply to show collaboration"
       },
-      "at": 54.64
+      "at": 54.64,
+      "uses": "motion-text-multiplayer-edit"
     },
     {
       "name": {

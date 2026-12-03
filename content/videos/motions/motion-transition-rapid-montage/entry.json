@@ -1,0 +1,191 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-transition-rapid-montage",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "一秒多的快切开场",
+    "en": "Rapid Montage Open"
+  },
+  "summary": {
+    "zh": "开场 1.3 秒内硬切过八个词，每个词只停 5 帧、换位置字号字重，最后停在片名上；适合想让开头密、快、有信息量的发布片。",
+    "en": "Eight words hard-cut in 1.3 seconds, five frames each, changing position, size and weight every cut, then landing on the title; an opener that feels dense and fast."
+  },
+  "purposes": [
+    "launch",
+    "brand",
+    "social-ad"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "发布片或品牌片的开场，想在一秒多里扫过一排关键词",
+      "需要快，但不想用故障、抖动和特效",
+      "中英文词表都能用，最多 8 个词"
+    ],
+    "en": [
+      "The opening of a launch or brand film that sweeps through keywords in about a second",
+      "Fast without glitch, shake or effects",
+      "Works for Chinese and English word lists, up to 8 words"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "每个词都需要读完的内容，单词只停 0.17 秒",
+      "只有 3 个词以内的开场，快切的密度出不来",
+      "需要和产品界面同时出现的场景"
+    ],
+    "en": [
+      "Words the viewer must fully read; each stays only 0.17 s",
+      "Openers with fewer than 4 words, the density is lost",
+      "Scenes that must show a product UI at the same time"
+    ]
+  },
+  "tags": [
+    "montage",
+    "hard-cut",
+    "kinetic-type",
+    "opener",
+    "title",
+    "beat-driven"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "montage",
+      "start": 0,
+      "duration": 1.333,
+      "purpose": {
+        "zh": "快速扫过八个关键词，建立密度",
+        "en": "Sweep eight keywords to set the density"
+      },
+      "visual": {
+        "zh": "每词正好 5 帧（30 fps），全部硬切；相邻两镜的位置、字号、字重三样全不同；镜内静止，底色不变",
+        "en": "Five frames per word at 30 fps, all hard cuts; position, size and weight all differ between neighbors; still inside each shot, ground never changes"
+      },
+      "camera": "static",
+      "transition": "hard cut",
+      "copy": {
+        "zh": "剧本 / 分镜 / 动效 / 字幕 / 转场 / 数据 / 收尾 / 拆解",
+        "en": "Scripts / Shots / Motion / Captions / Transitions / Data / Endings / Breakdowns"
+      }
+    },
+    {
+      "id": "title",
+      "start": 1.333,
+      "duration": 2.667,
+      "purpose": {
+        "zh": "落在片名上，让观众读完",
+        "en": "Land on the title and let it be read"
+      },
+      "visual": {
+        "zh": "第 40 帧硬切进片名，居中两行，之后完全静止 2.67 秒；只有第一行用强调色",
+        "en": "Hard cut to the title at frame 40, centered on two lines, then dead still for 2.67 s; only line one uses the accent color"
+      },
+      "camera": "static",
+      "transition": "hard cut",
+      "copy": {
+        "zh": "UIFino 视频参考库",
+        "en": "UIFino Video Library"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "wordFrames",
+      "label": {
+        "zh": "每词停留帧数",
+        "en": "Frames per word"
+      },
+      "default": 5,
+      "min": 4,
+      "max": 6,
+      "unit": "frames",
+      "role": "timing"
+    },
+    {
+      "id": "titleFade",
+      "label": {
+        "zh": "片名淡入时长（0 为硬切）",
+        "en": "Title fade-in (0 is a hard cut)"
+      },
+      "default": 0,
+      "min": 0,
+      "max": 0.3,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "fitWidth",
+      "label": {
+        "zh": "词宽上限，超过就降一档字号",
+        "en": "Max word width before stepping down one size"
+      },
+      "default": 1536,
+      "min": 1200,
+      "max": 1728,
+      "unit": "px",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "words",
+    "brand",
+    "titleName",
+    "wordFrames",
+    "titleFade",
+    "fitWidth",
+    "accentColor",
+    "bg",
+    "ink",
+    "muted"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "beat-freeze-cut",
+      "title": "Beat Freeze Cut",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "kinetic-type-swap",
+      "title": "Kinetic Type Swap",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "stop-motion-cadence",
+      "title": "Stop Motion Cadence",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Schibsted Grotesk",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "inspiration",
+      "title": "Arc 一秒多的快切开场"
+    }
+  ],
+  "poster": 2.5,
+  "license": "Apache-2.0"
+}

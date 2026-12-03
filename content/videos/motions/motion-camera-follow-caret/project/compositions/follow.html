@@ -1,0 +1,192 @@
+<!-- 来源：HyperFrames typewriter、cursor-zoom-follow（只取逐字出现加跟拍的技法），Apache-2.0，已修改 -->
+<template id="follow-template">
+  <style>
+    @font-face {
+      font-family: "Noto Serif SC";
+      src: url("assets/fonts/noto-serif-sc.woff2");
+      font-weight: 200 900;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2");
+      font-weight: 400 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg, #F6F5F2);
+      font-family: "Instrument Sans", "Noto Serif SC", serif;
+      font-weight: 500;
+    }
+    #fc-world {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 1080px;
+      transform-origin: 0 0;
+      filter: url(#fc-mb);
+    }
+    #fc-line {
+      position: absolute;
+      left: 0;
+      top: 0;
+      white-space: pre;
+      color: var(--ink, #121212);
+    }
+    .fc-unit {
+      opacity: 0;
+    }
+    #fc-caret {
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: var(--ink, #121212);
+      transform-origin: 50% 50%;
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"text","type":"string","label":"Sentence to type (English: Make the opening shorter today)","default":"今天把开场改短一点"},
+      {"id":"fontSize","type":"number","label":"Font size while typing","default":360,"min":240,"max":420,"step":10,"unit":"px"},
+      {"id":"startAt","type":"number","label":"First unit lands","default":0.6,"min":0.3,"max":1.5,"step":0.05,"unit":"s"},
+      {"id":"seed","type":"number","label":"Random seed for the typing gaps","default":7,"min":1,"max":999,"step":1},
+      {"id":"gap","type":"number","label":"Average gap between units","default":0.2,"min":0.12,"max":0.4,"step":0.01,"unit":"s"},
+      {"id":"jitter","type":"number","label":"Gap spread, plus or minus","default":0.05,"min":0,"max":0.1,"step":0.01,"unit":"s"},
+      {"id":"caretX","type":"number","label":"Screen x where the caret rests while typing","default":1440,"min":1280,"max":1600,"step":20,"unit":"px"},
+      {"id":"hold","type":"number","label":"Stillness after the last unit before the pull back","default":0.4,"min":0.2,"max":1,"step":0.05,"unit":"s"},
+      {"id":"pullDuration","type":"number","label":"Pull back duration","default":1,"min":0.6,"max":1.6,"step":0.05,"unit":"s"},
+      {"id":"endSize","type":"number","label":"Equivalent font size after the pull back","default":96,"min":64,"max":140,"step":4,"unit":"px"},
+      {"id":"blinkHalf","type":"number","label":"Half period of the two blinks after the pull back","default":0.25,"min":0.15,"max":0.4,"step":0.05,"unit":"s"},
+      {"id":"ink","type":"color","label":"Text and caret color","default":"#121212"},
+      {"id":"bg","type":"color","label":"Background","default":"#F6F5F2"}
+    ]' data-composition-id="follow" data-width="1920" data-height="1080">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fc-mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="fc-blur" stdDeviation="0.01 0" /></filter></svg>
+    <div id="fc-world" data-layout-allow-overflow>
+      <div id="fc-line" data-layout-allow-overflow></div>
+      <div id="fc-caret"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = { text: "今天把开场改短一点", fontSize: 360, startAt: 0.6, seed: 7, gap: 0.2, jitter: 0.05, caretX: 1440,
+        hold: 0.4, pullDuration: 1, endSize: 96, blinkHalf: 0.25 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== null ? v[k] : D[k]; }
+      var text = String(get("text"));
+      var units = /\s/.test(text) ? text.match(/\s*\S+/g) || [text] : Array.from(text);
+      var world = document.querySelector("#fc-world");
+      var line = document.querySelector("#fc-line");
+      var caret = document.querySelector("#fc-caret");
+      var blur = document.querySelector("#fc-blur");
+      var els = units.map(function (u) {
+        var s = document.createElement("span");
+        s.className = "fc-unit";
+        s.textContent = u;
+        line.appendChild(s);
+        return s;
+      });
+
+      function rng(seed) {
+        var a = seed | 0;
+        return function () {
+          a = (a + 0x6D2B79F5) | 0;
+          var t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function ms(x) { return Math.round(x * 1000) / 1000; }
+
+      function build() {
+        var fs = Number(get("fontSize"));
+        var lh = Math.round(fs * 1.3);
+        var caretX = Number(get("caretX"));
+        line.style.fontSize = fs + "px";
+        line.style.lineHeight = lh + "px";
+        line.style.top = Math.round(540 - lh / 2) + "px";
+        var W = Math.round(line.getBoundingClientRect().width);
+        world.style.width = W + "px";
+
+        var cw = Math.round(fs * 0.045);
+        var chh = Math.round(fs * 1.05);
+        var nudge = Math.round(fs * 0.03);
+        caret.style.width = cw + "px";
+        caret.style.height = chh + "px";
+        caret.style.top = Math.round(540 - chh / 2) + "px";
+
+        var xs = els.map(function (el) { return el.offsetLeft + el.offsetWidth + nudge; });
+
+        var rand = rng(Number(get("seed")));
+        var gap = Number(get("gap")), jit = Number(get("jitter"));
+        var times = [];
+        var t = Number(get("startAt"));
+        for (var i = 0; i < units.length; i++) {
+          if (i > 0) t += gap + (rand() * 2 - 1) * jit;
+          times.push(ms(t));
+        }
+        var lastAt = times[times.length - 1];
+        var stepDur = 0.2;
+        var pullAt = ms(lastAt + stepDur + Number(get("hold")));
+        var pullDur = Number(get("pullDuration"));
+        var pullEnd = ms(pullAt + pullDur);
+        var half = Number(get("blinkHalf"));
+
+        var sEnd = Math.min(Number(get("endSize")) / fs, 1536 / W);
+        var txEnd = 960 - sEnd * W / 2;
+        var tyEnd = 540 * (1 - sEnd);
+
+        var tl = gsap.timeline({ paused: true });
+        gsap.set(world, { x: caretX, y: 0, scale: 1 });
+        gsap.set(els, { opacity: 0 });
+        gsap.set(blur, { attr: { stdDeviation: "0.01 0" } });
+        gsap.set(caret, { x: 0, opacity: 1, scaleY: 1 });
+
+        var state = 1;
+        function caretTo(value, at) {
+          if (value === state) return;
+          tl.fromTo(caret, { opacity: state }, { opacity: value, duration: 0.001, immediateRender: false }, at);
+          state = value;
+        }
+        caretTo(0, 0.2);
+        caretTo(1, 0.4);
+
+        var prevTx = caretX;
+        var prevCx = 0;
+        for (var j = 0; j < units.length; j++) {
+          var nextAt = j + 1 < units.length ? times[j + 1] : times[j] + stepDur;
+          var d = Math.min(stepDur, ms(nextAt - times[j]));
+          var tx = caretX - xs[j];
+          tl.fromTo(els[j], { opacity: 0 }, { opacity: 1, duration: 0.001, immediateRender: false }, times[j]);
+          tl.fromTo(caret, { x: prevCx }, { x: xs[j], duration: 0.001, immediateRender: false }, times[j]);
+          tl.fromTo(world, { x: prevTx }, { x: tx, duration: d, ease: "power2.out", immediateRender: false }, times[j]);
+          tl.fromTo(blur, { attr: { stdDeviation: "10 0" } }, { attr: { stdDeviation: "0.01 0" }, duration: d / 2, ease: "none", immediateRender: false }, times[j]);
+          prevTx = tx;
+          prevCx = xs[j];
+        }
+
+        tl.fromTo(world, { x: prevTx, y: 0, scale: 1 }, { x: txEnd, y: tyEnd, scale: sEnd, duration: pullDur, ease: "power3.inOut", immediateRender: false }, pullAt);
+
+        tl.fromTo(blur, { attr: { stdDeviation: "0.01 0" } }, { attr: { stdDeviation: "16 0" }, duration: pullDur / 2, ease: "power2.in", immediateRender: false }, pullAt);
+        tl.fromTo(blur, { attr: { stdDeviation: "16 0" } }, { attr: { stdDeviation: "0.01 0" }, duration: pullDur / 2, ease: "power2.out", immediateRender: false }, ms(pullAt + pullDur / 2));
+
+        var b = ms(pullEnd + 0.1);
+        for (var k = 0; k < 2; k++) {
+          caretTo(0, ms(b + k * 2 * half));
+          caretTo(1, ms(b + k * 2 * half + half));
+        }
+        var retractAt = ms(b + 4 * half);
+        tl.fromTo(caret, { scaleY: 1 }, { scaleY: 0, duration: 0.2, ease: "power3.in", immediateRender: false }, retractAt);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["follow"] = tl;
+      }
+
+      var loads = [];
+      try {
+        loads = ["Noto Serif SC", "Instrument Sans"].map(function (f) { return document.fonts.load("500 100px \"" + f + "\"", text); });
+      } catch (e) {}
+      Promise.all(loads).then(build, build);
+    })();
+  </script>
+</template>

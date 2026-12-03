@@ -1,0 +1,219 @@
+<!-- 来源：HyperFrames card-resize、comparison-split（只取「容器尺寸连续变化」与「并排对照」的思路，代码重写），Apache-2.0，已修改 -->
+<template id="reflow-template">
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("assets/fonts/schibsted-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg, #E8E6E1);
+      font-family: "Schibsted Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #rf-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .rf-frame {
+      position: absolute;
+      top: 200px;
+      height: 640px;
+    }
+    .rf-box {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--line, #BDB9AE);
+      padding: 56px 48px 0 48px;
+    }
+    #rf-live {
+      left: 960px;
+      width: 1440px;
+    }
+    #rf-desk {
+      left: -15px;
+      width: 1440px;
+    }
+    .rf-title {
+      --fs: 72px;
+      font-size: var(--fs);
+      color: var(--ink, #1C1C1A);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+    .rf-block {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 48px;
+      height: 160px;
+      border: 1px solid var(--line, #BDB9AE);
+      border-radius: 8px;
+    }
+    .rf-dim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 32px);
+      height: 80px;
+    }
+    .rf-dim::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 1px;
+      background: var(--muted, #6E6C66);
+    }
+    .rf-tick {
+      position: absolute;
+      top: -8px;
+      width: 1px;
+      height: 17px;
+      background: var(--muted, #6E6C66);
+    }
+    .rf-num {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 20px;
+      height: 44px;
+      line-height: 44px;
+      text-align: center;
+      color: var(--accentColor, #2F5BFF);
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      counter-reset: w round(var(--w, 0));
+    }
+    .rf-num::after {
+      content: counter(w);
+    }
+  </style>
+  <div id="root" data-composition-id="reflow" data-width="1920" data-height="1080" data-composition-variables='[
+      {"id":"headline","type":"string","label":"Headline that reflows (English: Give your AI the design reference and it builds the same thing)","default":"把设计参考交给 AI，它就能照着做出来"},
+      {"id":"accentColor","type":"color","label":"Accent color of the width numbers","default":"#2F5BFF"},
+      {"id":"ink","type":"color","label":"Headline color","default":"#1C1C1A"},
+      {"id":"muted","type":"color","label":"Dimension line color","default":"#6E6C66"},
+      {"id":"line","type":"color","label":"Frame line color","default":"#BDB9AE"},
+      {"id":"bg","type":"color","label":"Background","default":"#E8E6E1"},
+      {"id":"startWidth","type":"number","label":"Frame width at the start, desktop","default":1440,"min":1200,"max":1600,"step":10,"unit":"px"},
+      {"id":"endWidth","type":"number","label":"Frame width after narrowing, phone","default":390,"min":320,"max":480,"step":10,"unit":"px"},
+      {"id":"breakpoint","type":"number","label":"Width where the headline drops one size","default":768,"min":500,"max":1000,"step":8,"unit":"px"},
+      {"id":"bigSize","type":"number","label":"Headline size above the breakpoint","default":72,"min":56,"max":88,"step":2,"unit":"px"},
+      {"id":"smallSize","type":"number","label":"Headline size below the breakpoint","default":48,"min":32,"max":64,"step":2,"unit":"px"},
+      {"id":"narrowAt","type":"number","label":"Narrowing start","default":0.5,"min":0.3,"max":1,"step":0.05,"unit":"s"},
+      {"id":"narrowDuration","type":"number","label":"Narrowing duration","default":1.6,"min":1,"max":2.2,"step":0.1,"unit":"s"},
+      {"id":"sizeSwapDuration","type":"number","label":"Duration of the size drop at the breakpoint","default":0.2,"min":0.1,"max":0.4,"step":0.05,"unit":"s"},
+      {"id":"compareAt","type":"number","label":"Start of the side-by-side move","default":2.6,"min":2.4,"max":3.1,"step":0.1,"unit":"s"}
+    ]'>
+    <div id="rf-stage">
+      <div id="rf-desk" class="rf-frame">
+        <div id="rf-desk-clip" class="rf-box">
+          <h1 id="rf-desk-title" class="rf-title">把设计参考交给 AI，它就能照着做出来</h1>
+          <div class="rf-block"></div>
+        </div>
+        <div class="rf-dim"><i class="rf-tick" style="left:0"></i><i class="rf-tick" style="right:0"></i><div class="rf-num"></div></div>
+      </div>
+      <div id="rf-live" class="rf-frame">
+        <div class="rf-box">
+          <h1 id="rf-live-title" class="rf-title">把设计参考交给 AI，它就能照着做出来</h1>
+          <div class="rf-block"></div>
+        </div>
+        <div class="rf-dim">
+          <i class="rf-tick" style="left:0"></i><i class="rf-tick" style="right:0"></i>
+          <div class="rf-num"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = { headline: "把设计参考交给 AI，它就能照着做出来", startWidth: 1440, endWidth: 390, breakpoint: 768,
+        bigSize: 72, smallSize: 48, narrowAt: 0.5, narrowDuration: 1.6, sizeSwapDuration: 0.2, compareAt: 2.6 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== null ? v[k] : D[k]; }
+      var N = function (k) { return Number(get(k)); };
+      var root = document.querySelector("#root");
+      var stage = document.querySelector("#rf-stage");
+      var live = document.querySelector("#rf-live");
+      var desk = document.querySelector("#rf-desk");
+      var deskClip = document.querySelector("#rf-desk-clip");
+      var liveTitle = document.querySelector("#rf-live-title");
+      var deskTitle = document.querySelector("#rf-desk-title");
+      var headline = String(get("headline"));
+      liveTitle.textContent = headline;
+      deskTitle.textContent = headline;
+      ["accentColor", "ink", "muted", "line", "bg"].forEach(function (k) {
+        if (v[k]) root.style.setProperty("--" + k, String(v[k]));
+      });
+
+      function build() {
+        var startW = N("startWidth"), endW = N("endWidth"), bp = N("breakpoint");
+        var big = N("bigSize"), small = N("smallSize");
+        var at = N("narrowAt"), dur = N("narrowDuration"), swap = N("sizeSwapDuration"), cmp = N("compareAt");
+        var scale = 0.8;
+        var gap = 120;
+        var deskLeft = Math.round((1920 - (startW + gap + endW) * scale) / 2);
+        var deskStage = Math.round(960 + (deskLeft - 960) / scale);
+        var liveEnd = deskStage + startW + gap + endW / 2;
+        desk.style.left = deskStage + "px";
+        desk.style.width = startW + "px";
+        gsap.set([deskTitle, liveTitle], { "--fs": big + "px" });
+
+        var ease = gsap.parseEase("power2.inOut");
+        var target = (startW - bp) / (startW - endW);
+        var lo = 0, hi = 1;
+        for (var i = 0; i < 40; i++) {
+          var mid = (lo + hi) / 2;
+          if (ease(mid) < target) lo = mid; else hi = mid;
+        }
+        var cross = at + dur * lo;
+        var end = at + dur;
+
+        var tl = gsap.timeline({ paused: true });
+        gsap.set(stage, { transformOrigin: "960px 540px", scale: 1 });
+        gsap.set(live, { xPercent: -50, x: 0, width: startW });
+        gsap.set([desk, live], { "--w": startW });
+        gsap.set(deskClip, { clipPath: "inset(0px 100% -140px 0px)" });
+        gsap.set(".rf-dim", { opacity: 1 });
+        gsap.set("#rf-desk .rf-dim", { opacity: 0 });
+
+        tl.fromTo(live, { width: startW, "--w": startW }, { width: endW, "--w": endW, duration: dur, ease: "power2.inOut", immediateRender: false }, at);
+        tl.fromTo(liveTitle, { "--fs": big + "px" }, { "--fs": small + "px", duration: swap, ease: "power2.inOut", immediateRender: false }, cross);
+
+        tl.fromTo(stage, { scale: 1 }, { scale: scale, duration: 0.9, ease: "power2.inOut", immediateRender: false }, cmp);
+        tl.fromTo(live, { x: 0 }, { x: Math.round(liveEnd - 960), duration: 0.9, ease: "power2.inOut", immediateRender: false }, cmp);
+        tl.fromTo(deskClip, { clipPath: "inset(0px 100% -140px 0px)" }, { clipPath: "inset(0px 0% -140px 0px)", duration: 0.6, ease: "power3.out", immediateRender: false }, cmp + 0.5);
+        tl.fromTo("#rf-desk .rf-dim", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, cmp + 0.8);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["reflow"] = tl;
+      }
+
+      var loads = [];
+      try {
+        loads = ["Schibsted Grotesk", "Noto Sans SC"].map(function (f) { return document.fonts.load("600 72px \"" + f + "\"", headline + "0123456789"); });
+      } catch (e) {}
+      Promise.all(loads).then(build, build);
+    })();
+  </script>
+</template>

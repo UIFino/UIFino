@@ -231,7 +231,8 @@
         "zh": "一秒多的快切开场",
         "en": "A rapid-cut opening just over a second long"
       },
-      "at": 0
+      "at": 0,
+      "uses": "motion-transition-rapid-montage"
     },
     {
       "name": {

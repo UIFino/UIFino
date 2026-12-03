@@ -1,0 +1,377 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-list-activity-feed",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "活动记录逐条出现",
+    "en": "Activity Feed Build-up"
+  },
+  "summary": {
+    "zh": "一列带时间的活动记录按不等间隔逐条出现，旧条目逐级变暗，左侧细线和圆点同步生长，最后一条用强调色停住等你确认；适合讲「AI 在替你干活」的进展。",
+    "en": "A timestamped activity log appears one entry at a time on uneven gaps, older entries step down in brightness, a thin timeline grows with them, and the last entry stops in the accent color waiting for you; for showing an AI working on your behalf."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "changelog",
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "展示一件事被一步步做完的过程",
+      "需要克制、像产品更新片的文字列表",
+      "中英文文案都能用，5 条左右"
+    ],
+    "en": [
+      "Showing a task being done step by step",
+      "A restrained text list in a product-update style",
+      "Works for Chinese and English copy, about 5 entries"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "每条都要停很久、逐条细读的长列表",
+      "需要头像、图标或卡片的活动流"
+    ],
+    "en": [
+      "Long lists where every entry needs a long read",
+      "Activity streams that need avatars, icons or cards"
+    ]
+  },
+  "tags": [
+    "list",
+    "timeline",
+    "activity",
+    "stagger",
+    "dim",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "first",
+      "start": 0,
+      "duration": 0.85,
+      "purpose": {
+        "zh": "开场留白后第一条出现",
+        "en": "First entry after a short empty start"
+      },
+      "visual": {
+        "zh": "0.4 秒空底，第一条上移 12px 淡入，圆点同时出现",
+        "en": "0.4 s of empty ground, then the first entry rises 12 px and fades in with its dot"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "09:12 收到需求",
+        "en": "09:12 Brief received"
+      }
+    },
+    {
+      "id": "second",
+      "start": 0.85,
+      "duration": 0.7,
+      "purpose": {
+        "zh": "第二条出现，第一条降一级",
+        "en": "Second entry, first steps down"
+      },
+      "visual": {
+        "zh": "第二条入场，竖线 0.3 秒长到它，第一条降到 82%",
+        "en": "Second entry arrives, the line grows to it in 0.3 s, the first drops to 82%"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "09:13 拆成三个分镜",
+        "en": "09:13 Split into three shots"
+      }
+    },
+    {
+      "id": "third",
+      "start": 1.55,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "间隔变短，节奏加快",
+        "en": "A shorter gap speeds up the rhythm"
+      },
+      "visual": {
+        "zh": "第三条入场，前两条各降一级",
+        "en": "Third entry arrives, the two before step down"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "09:15 渲染出第一版",
+        "en": "09:15 First render done"
+      }
+    },
+    {
+      "id": "fourth",
+      "start": 1.95,
+      "duration": 0.9,
+      "purpose": {
+        "zh": "第四条出现后留出一段等待",
+        "en": "A long wait after the fourth"
+      },
+      "visual": {
+        "zh": "第四条入场，之后停 0.6 秒",
+        "en": "Fourth entry arrives, then 0.6 s of stillness"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "09:16 自检通过",
+        "en": "09:16 Self-check passed"
+      }
+    },
+    {
+      "id": "last",
+      "start": 2.85,
+      "duration": 0.3,
+      "purpose": {
+        "zh": "最后一条出现，用强调色",
+        "en": "The last entry appears in the accent color"
+      },
+      "visual": {
+        "zh": "最后一条和绿色圆点入场，竖线长到它，前四条各降一级",
+        "en": "The last entry and a green dot arrive, the line grows to it, the four before step down"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "09:16 等你确认",
+        "en": "09:16 Waiting for you"
+      }
+    },
+    {
+      "id": "rest",
+      "start": 3.15,
+      "duration": 1.85,
+      "purpose": {
+        "zh": "整列静止，让人读完",
+        "en": "Everything still so it can be read"
+      },
+      "visual": {
+        "zh": "完全静止 1.85 秒",
+        "en": "Fully still for 1.85 s"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "times",
+      "label": {
+        "zh": "时间（| 分隔）",
+        "en": "Times (separated by |)"
+      },
+      "default": "09:12|09:13|09:15|09:16|09:16",
+      "role": "content"
+    },
+    {
+      "id": "texts",
+      "label": {
+        "zh": "事件（| 分隔）",
+        "en": "Events (separated by |)"
+      },
+      "default": "收到需求|拆成三个分镜|渲染出第一版|自检通过|等你确认",
+      "role": "content"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "最后一条强调色",
+        "en": "Accent of the last entry"
+      },
+      "default": "#7FD99A",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#0F1712",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "字色",
+        "en": "Text color"
+      },
+      "default": "#ECF2EE",
+      "role": "look"
+    },
+    {
+      "id": "mutedColor",
+      "label": {
+        "zh": "时间的次要字色",
+        "en": "Muted color of the times"
+      },
+      "default": "#8FA096",
+      "role": "look"
+    },
+    {
+      "id": "lineColor",
+      "label": {
+        "zh": "时间线颜色",
+        "en": "Timeline color"
+      },
+      "default": "#44554A",
+      "role": "look"
+    },
+    {
+      "id": "firstAt",
+      "label": {
+        "zh": "第一条出现的时间",
+        "en": "First entry appears at"
+      },
+      "default": 0.4,
+      "role": "timing",
+      "unit": "s",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "gaps",
+      "label": {
+        "zh": "相邻两条的间隔（| 分隔，秒）",
+        "en": "Seconds between entries (separated by |)"
+      },
+      "default": "0.45|0.7|0.4|0.9",
+      "role": "timing"
+    },
+    {
+      "id": "enterDuration",
+      "label": {
+        "zh": "入场和变暗时长",
+        "en": "Entrance and dimming duration"
+      },
+      "default": 0.3,
+      "role": "motion",
+      "unit": "s",
+      "min": 0.2,
+      "max": 0.4
+    },
+    {
+      "id": "rise",
+      "label": {
+        "zh": "入场上移距离",
+        "en": "Entrance rise"
+      },
+      "default": 12,
+      "role": "motion",
+      "unit": "px",
+      "min": 0,
+      "max": 40
+    },
+    {
+      "id": "lineDuration",
+      "label": {
+        "zh": "竖线生长时长",
+        "en": "Timeline growth duration"
+      },
+      "default": 0.3,
+      "role": "motion",
+      "unit": "s",
+      "min": 0.2,
+      "max": 0.4
+    },
+    {
+      "id": "levels",
+      "label": {
+        "zh": "亮度档位（| 分隔，从新到旧）",
+        "en": "Opacity levels (newest to oldest, separated by |)"
+      },
+      "default": "1|0.82|0.68|0.58|0.5",
+      "role": "look"
+    },
+    {
+      "id": "timeDim",
+      "label": {
+        "zh": "时间跟着变暗的比例",
+        "en": "Share of the dimming applied to the times"
+      },
+      "default": 0.35,
+      "role": "look",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pitch",
+      "label": {
+        "zh": "行距",
+        "en": "Row distance"
+      },
+      "default": 140,
+      "role": "look",
+      "unit": "px",
+      "min": 110,
+      "max": 180
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "times",
+    "texts",
+    "accentColor",
+    "bg",
+    "ink",
+    "mutedColor",
+    "lineColor",
+    "firstAt",
+    "gaps",
+    "enterDuration",
+    "rise",
+    "lineDuration",
+    "levels",
+    "timeDim",
+    "pitch"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "notification-stack",
+      "title": "Notification Stack",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "stagger-cascade",
+      "title": "Stagger Cascade",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "tracing-beam",
+      "title": "Tracing Beam",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "inspiration",
+      "title": "Linear 活动记录逐条出现"
+    }
+  ],
+  "poster": 4,
+  "license": "Apache-2.0"
+}

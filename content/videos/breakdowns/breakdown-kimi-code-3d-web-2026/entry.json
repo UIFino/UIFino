@@ -271,14 +271,16 @@
         "zh": "短样例快速连切",
         "en": "Quick-cut a run of small demos"
       },
-      "at": 31.73
+      "at": 31.73,
+      "uses": "motion-transition-rapid-montage"
     },
     {
       "name": {
         "zh": "讲解缩成一窗，给文字让位",
         "en": "Give the text room beside a smaller presenter window"
       },
-      "at": 48
+      "at": 48,
+      "uses": "motion-camera-shrink-to-window"
     },
     {
       "name": {
@@ -292,7 +294,8 @@
         "zh": "大字展示一句输入，再补条件",
         "en": "Show the one-line input large, then add constraints"
       },
-      "at": 89.5
+      "at": 89.5,
+      "uses": "motion-text-prompt-then-conditions"
     },
     {
       "name": {

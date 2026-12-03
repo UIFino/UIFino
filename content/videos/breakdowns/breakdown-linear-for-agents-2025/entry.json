@@ -284,7 +284,8 @@
         "zh": "活动记录逐条出现",
         "en": "Reveal activity entries one at a time"
       },
-      "at": 8.5
+      "at": 8.5,
+      "uses": "motion-list-activity-feed"
     },
     {
       "name": {

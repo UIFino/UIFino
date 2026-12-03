@@ -1,0 +1,352 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-camera-follow-caret",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "镜头跟着光标打字",
+    "en": "Camera Follows the Caret"
+  },
+  "summary": {
+    "zh": "一句话用 360px 超大字号逐字打出，镜头只框住光标附近四五个字并跟着往右走，打完停 0.4 秒后用 1 秒拉远，整句收进画面正中，光标闪两下再收起；适合产品里「正在输入」的那一刻。",
+    "en": "One sentence types out at 360 px while the camera frames only the last four or five characters and follows the caret to the right; after a 0.4 s stop it pulls back over 1 s to settle the whole sentence in the middle of the frame, the caret blinks twice and retracts."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "brand"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "发布片、功能介绍里「正在输入」的那一刻",
+      "一句短话（中文 10 个字以内，英文 5 个词上下）",
+      "想让观众先盯住光标、最后一眼读到整句的场景"
+    ],
+    "en": [
+      "The moment a feature is typing in a launch or feature film",
+      "One short sentence (about 10 Chinese characters or 5 English words)",
+      "Making the viewer watch the caret first and read the whole sentence last"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要多行、多段文字的场景",
+      "需要整句淡入或打错再删改的演示",
+      "要在画面里同时看到整句的场景（打字阶段只看得到最近几个字）"
+    ],
+    "en": [
+      "Multi-line or multi-paragraph copy",
+      "Whole-sentence fades or typo-and-backspace demos",
+      "Showing the whole sentence during typing (only the last four or five characters are visible)"
+    ]
+  },
+  "tags": [
+    "camera",
+    "follow",
+    "typewriter",
+    "cursor",
+    "pull-back",
+    "text",
+    "seeded-random"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 6
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "wait",
+      "start": 0,
+      "duration": 0.6,
+      "purpose": {
+        "zh": "让光标先出现，告诉观众这里要写东西",
+        "en": "Show the caret first so the viewer knows something will be written"
+      },
+      "visual": {
+        "zh": "纸色底，一根光标停在 x = 1440px，灭一次再亮",
+        "en": "Paper ground, one caret resting at x = 1440 px, blinking off and on once"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "type",
+      "start": 0.6,
+      "duration": 1.738,
+      "purpose": {
+        "zh": "镜头盯着光标逐字跟拍",
+        "en": "The camera stays on the caret and follows it character by character"
+      },
+      "visual": {
+        "zh": "每字间隔 0.15 到 0.25 秒（固定种子），世界层每字一段 power2.out 平移把光标拉回 1440px，画面里同时有 4 到 5 个字，带水平拖影，每字落定后有一小段清晰",
+        "en": "One character every 0.15 to 0.25 s (fixed seed); each character gets one power2.out move that pulls the caret back to 1440 px; 4 to 5 characters are in frame, with a horizontal smear that settles after each landing"
+      },
+      "camera": "follow",
+      "copy": {
+        "zh": "今天把开场改短一点",
+        "en": "Make the opening shorter today"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 2.338,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "打完停一下，让人意识到句子写完了",
+        "en": "A short stop so the viewer feels the sentence is done"
+      },
+      "visual": {
+        "zh": "镜头和光标完全静止 0.4 秒",
+        "en": "Camera and caret fully still for 0.4 s"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "pull",
+      "start": 2.738,
+      "duration": 1,
+      "purpose": {
+        "zh": "拉远，把整句交到观众眼前",
+        "en": "Pull back and hand the whole sentence to the viewer"
+      },
+      "visual": {
+        "zh": "power3.inOut 1 秒，平移和缩放同一段补间，整句缩到等效 96px 落在正中，不重排",
+        "en": "One second of power3.inOut, move and scale in the same tween; the sentence lands centered at an effective 96 px without reflowing"
+      },
+      "camera": "pull-back",
+      "copy": {
+        "zh": "今天把开场改短一点",
+        "en": "Make the opening shorter today"
+      }
+    },
+    {
+      "id": "blink",
+      "start": 3.738,
+      "duration": 1.3,
+      "purpose": {
+        "zh": "光标闪两下再收起，给整句一个收尾",
+        "en": "Two blinks and a retract close the line"
+      },
+      "visual": {
+        "zh": "拉远后 0.1 秒起灭 0.25 秒亮 0.25 秒，共两次，再 0.2 秒从中心向内收没",
+        "en": "From 0.1 s after the pull: off 0.25 s, on 0.25 s, twice, then a 0.2 s collapse to its center"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "rest",
+      "start": 5.038,
+      "duration": 0.962,
+      "purpose": {
+        "zh": "让整句被读完",
+        "en": "Let the sentence be read"
+      },
+      "visual": {
+        "zh": "整句完全静止，没有光标",
+        "en": "The sentence stays fully still, no caret"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "今天把开场改短一点",
+        "en": "Make the opening shorter today"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "text",
+      "label": {
+        "zh": "要打的句子",
+        "en": "Sentence to type"
+      },
+      "default": "今天把开场改短一点",
+      "role": "content"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "打字时的字号",
+        "en": "Font size while typing"
+      },
+      "default": 360,
+      "min": 240,
+      "max": 420,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "startAt",
+      "label": {
+        "zh": "第一个字出现的时间",
+        "en": "First unit time"
+      },
+      "default": 0.6,
+      "min": 0.3,
+      "max": 1.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "seed",
+      "label": {
+        "zh": "随机种子",
+        "en": "Random seed"
+      },
+      "default": 7,
+      "min": 1,
+      "max": 999,
+      "role": "motion"
+    },
+    {
+      "id": "gap",
+      "label": {
+        "zh": "平均字间隔",
+        "en": "Average gap"
+      },
+      "default": 0.2,
+      "min": 0.12,
+      "max": 0.4,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "jitter",
+      "label": {
+        "zh": "间隔上下浮动",
+        "en": "Gap spread"
+      },
+      "default": 0.05,
+      "min": 0,
+      "max": 0.1,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "caretX",
+      "label": {
+        "zh": "打字时光标停靠的屏幕位置",
+        "en": "Screen x of the resting caret"
+      },
+      "default": 1440,
+      "min": 1280,
+      "max": 1600,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "hold",
+      "label": {
+        "zh": "打完后的停顿",
+        "en": "Stop after the last unit"
+      },
+      "default": 0.4,
+      "min": 0.2,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "pullDuration",
+      "label": {
+        "zh": "拉远时长",
+        "en": "Pull back duration"
+      },
+      "default": 1,
+      "min": 0.6,
+      "max": 1.6,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "endSize",
+      "label": {
+        "zh": "拉远后的等效字号",
+        "en": "Equivalent font size after the pull"
+      },
+      "default": 96,
+      "min": 64,
+      "max": 140,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "blinkHalf",
+      "label": {
+        "zh": "拉远后光标闪烁的半周期",
+        "en": "Half period of the blinks"
+      },
+      "default": 0.25,
+      "min": 0.15,
+      "max": 0.4,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "字和光标颜色",
+        "en": "Text and caret color"
+      },
+      "default": "#121212",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#F6F5F2",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "text",
+    "fontSize",
+    "startAt",
+    "seed",
+    "gap",
+    "jitter",
+    "caretX",
+    "hold",
+    "pullDuration",
+    "endSize",
+    "blinkHalf",
+    "ink",
+    "bg"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "typewriter",
+      "title": "Typewriter",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "cursor-zoom-follow",
+      "title": "Zoom Follow Cursor",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Serif SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Instrument Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 5.5,
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,358 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-prompt-then-conditions",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "一句需求再补条件",
+    "en": "Prompt Then Conditions"
+  },
+  "summary": {
+    "zh": "需求整句从遮罩下沿升入并停 1.0 秒，三条小一档的条件每隔 0.5 秒从左滑入，整组每补一条都重新垂直居中；适合发布片里展示「一句话任务加几条要求」。",
+    "en": "A request line rises in whole and holds 1.0 s, then three smaller conditions slide in from the left 0.5 s apart while the whole group re-centres on every addition. For showing a one-line task with a few requirements in a launch film."
+  },
+  "purposes": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "展示一句话需求加几条补充要求",
+      "需求中文 12 字内或英文 6 个词内，条件各 3 到 8 个字",
+      "AI 产品里用户输入后再追加限定条件的叙事"
+    ],
+    "en": [
+      "Showing a one-line task with a few extra requirements",
+      "A request within about 12 Chinese characters or 6 English words, conditions of 3 to 8 characters each",
+      "AI-product stories where the user adds constraints after the first line"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要逐字打出的输入场景",
+      "超过三条的长清单",
+      "条件需要勾选、编号或状态变化的场合"
+    ],
+    "en": [
+      "Typed-in-character input scenes",
+      "Lists longer than three lines",
+      "Conditions that need checkboxes, numbers or status changes"
+    ]
+  },
+  "tags": [
+    "title",
+    "text-reveal",
+    "list",
+    "prompt",
+    "hierarchy",
+    "recentre"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "prompt",
+      "start": 0,
+      "duration": 1.8,
+      "purpose": {
+        "zh": "整句落下，停稳",
+        "en": "Land the whole request and let it rest"
+      },
+      "visual": {
+        "zh": "0.30 秒前只有底色；整句从遮罩下沿升入，0.80 秒落定，再停 1.0 秒",
+        "en": "Ground only until 0.30 s; the line rises from the mask edge, lands at 0.80 s, then rests 1.0 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "给新品做一支 30 秒发布片",
+        "en": "Make a 30-second launch film"
+      }
+    },
+    {
+      "id": "cond1",
+      "start": 1.8,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "补第一条条件",
+        "en": "Add the first condition"
+      },
+      "visual": {
+        "zh": "第一条从左 24px 滑入，整组上移 54px 保持居中",
+        "en": "Condition one slides in 24 px from the left; the group moves up 54 px to stay centred"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "竖版 9:16",
+        "en": "Vertical 9:16"
+      }
+    },
+    {
+      "id": "cond2",
+      "start": 2.3,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "补第二条条件",
+        "en": "Add the second condition"
+      },
+      "visual": {
+        "zh": "第二条滑入，整组上移 36px",
+        "en": "Condition two slides in; the group moves up 36 px"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "中英双字幕",
+        "en": "Chinese and English captions"
+      }
+    },
+    {
+      "id": "cond3",
+      "start": 2.8,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "补第三条条件",
+        "en": "Add the third condition"
+      },
+      "visual": {
+        "zh": "第三条滑入，整组上移 36px，3.20 秒落定",
+        "en": "Condition three slides in; the group moves up 36 px and lands at 3.20 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "结尾停在网址",
+        "en": "End on the URL"
+      }
+    },
+    {
+      "id": "rest",
+      "start": 3.2,
+      "duration": 2.3,
+      "purpose": {
+        "zh": "让观众读完任务单",
+        "en": "Let the viewer read the finished brief"
+      },
+      "visual": {
+        "zh": "四行完全静止 2.3 秒",
+        "en": "All four lines stay still for 2.3 s"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "prompt",
+      "label": {
+        "zh": "需求整句",
+        "en": "Request line"
+      },
+      "default": "给新品做一支 30 秒发布片",
+      "role": "content"
+    },
+    {
+      "id": "cond1",
+      "label": {
+        "zh": "条件一",
+        "en": "Condition 1"
+      },
+      "default": "竖版 9:16",
+      "role": "content"
+    },
+    {
+      "id": "cond2",
+      "label": {
+        "zh": "条件二",
+        "en": "Condition 2"
+      },
+      "default": "中英双字幕",
+      "role": "content"
+    },
+    {
+      "id": "cond3",
+      "label": {
+        "zh": "条件三",
+        "en": "Condition 3"
+      },
+      "default": "结尾停在网址",
+      "role": "content"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#0E0E10",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "需求字色",
+        "en": "Request text color"
+      },
+      "default": "#F4F4F2",
+      "role": "look"
+    },
+    {
+      "id": "muted",
+      "label": {
+        "zh": "条件字色",
+        "en": "Condition text color"
+      },
+      "default": "#8A8A8E",
+      "role": "look"
+    },
+    {
+      "id": "accent",
+      "label": {
+        "zh": "短竖线颜色",
+        "en": "Short bar color"
+      },
+      "default": "#F2B544",
+      "role": "look"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "需求最大字号",
+        "en": "Max request font size"
+      },
+      "default": 120,
+      "min": 64,
+      "max": 160,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "firstAt",
+      "label": {
+        "zh": "整句入场起点",
+        "en": "Request start"
+      },
+      "default": 0.3,
+      "min": 0,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "promptDuration",
+      "label": {
+        "zh": "整句入场时长",
+        "en": "Request entrance duration"
+      },
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "hold",
+      "label": {
+        "zh": "整句落定后的停顿",
+        "en": "Pause after the request lands"
+      },
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "gap",
+      "label": {
+        "zh": "条件间隔",
+        "en": "Interval between conditions"
+      },
+      "default": 0.5,
+      "min": 0.4,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "slide",
+      "label": {
+        "zh": "条件滑入距离",
+        "en": "Condition slide distance"
+      },
+      "default": 24,
+      "min": 8,
+      "max": 64,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "shiftDuration",
+      "label": {
+        "zh": "滑入与让位时长",
+        "en": "Slide and shift duration"
+      },
+      "default": 0.4,
+      "min": 0.2,
+      "max": 0.8,
+      "unit": "s",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "prompt",
+    "cond1",
+    "cond2",
+    "cond3",
+    "bg",
+    "ink",
+    "muted",
+    "accent",
+    "fontSize",
+    "firstAt",
+    "promptDuration",
+    "hold",
+    "gap",
+    "slide",
+    "shiftDuration"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "typed-prompt",
+      "title": "Typed Prompt",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "line-by-line-slide",
+      "title": "Line-by-Line Slide",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "stagger-cascade",
+      "title": "Stagger Cascade",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 4,
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "motion-camera-shrink-to-window",
+  "publishedAt": "2026-12-03T03:21:56.999Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 169932,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 54806,
+    "at": 3.5
+  },
+  "beats": [
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 43007,
+      "at": 0.6
+    },
+    {
+      "id": "shrink",
+      "file": "beats/shrink.jpg",
+      "bytes": 46845,
+      "at": 1.6
+    },
+    {
+      "id": "settle",
+      "file": "beats/settle.jpg",
+      "bytes": 54812,
+      "at": 2.25
+    },
+    {
+      "id": "end",
+      "file": "beats/end.jpg",
+      "bytes": 54808,
+      "at": 3.75
+    }
+  ]
+}

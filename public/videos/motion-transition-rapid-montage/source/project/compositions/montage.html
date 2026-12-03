@@ -1,0 +1,128 @@
+<template id="montage-template">
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("assets/fonts/schibsted-grotesk.woff2");
+      font-weight: 400 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #0E0E10);
+      font-family: "Schibsted Grotesk", "Noto Sans SC", sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .mt-word, .mt-title {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      padding: 120px 144px;
+      opacity: 0;
+    }
+    .mt-title { flex-direction: column; justify-content: center; align-items: center; }
+    .mt-brand { font-size: 200px; font-weight: 800; color: var(--accentColor, #F2B544); }
+    .mt-name { font-size: 120px; font-weight: 600; color: var(--ink, #F4F4F2); }
+    .s0 { font-size: 360px; }
+    .s1 { font-size: 200px; }
+    .s2 { font-size: 120px; }
+    .s3 { font-size: 64px; }
+    .w4 { font-weight: 400; }
+    .w6 { font-weight: 600; }
+    .w8 { font-weight: 800; }
+    .hl { justify-content: flex-start; }
+    .hc { justify-content: center; }
+    .hr { justify-content: flex-end; }
+    .vt { align-items: flex-start; }
+    .vc { align-items: center; }
+    .vb { align-items: flex-end; }
+    .ci { color: var(--ink, #F4F4F2); }
+    .cm { color: var(--muted, #8A8A8E); }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"words","type":"string","label":"Montage words, groups separated by | (8 groups; English: Scripts|Shots|Motion|Captions|Transitions|Data|Endings|Breakdowns)","default":"剧本|分镜|动效|字幕|转场|数据|收尾|拆解"},
+      {"id":"brand","type":"string","label":"Title line one, accent color (English: UIFino)","default":"UIFino"},
+      {"id":"titleName","type":"string","label":"Title line two (English: Video Library)","default":"视频参考库"},
+      {"id":"wordFrames","type":"number","label":"Frames each word stays on screen at 30 fps","default":5,"min":4,"max":6,"step":1,"unit":"frames"},
+      {"id":"titleFade","type":"number","label":"Title fade-in, 0 is a hard cut","default":0,"min":0,"max":0.3,"step":0.05,"unit":"s"},
+      {"id":"fitWidth","type":"number","label":"Widest a word may be before it steps down one size","default":1536,"min":1200,"max":1728,"step":24,"unit":"px"},
+      {"id":"accentColor","type":"color","label":"Accent color, title line one only","default":"#F2B544"},
+      {"id":"bg","type":"color","label":"Background, never changes","default":"#0E0E10"},
+      {"id":"ink","type":"color","label":"Text color","default":"#F4F4F2"},
+      {"id":"muted","type":"color","label":"Secondary text color","default":"#8A8A8E"}
+    ]' data-composition-id="montage" data-width="1920" data-height="1080">
+    <div id="mt-w0" class="mt-word hc vc"><span class="s0 w8 ci">剧本</span></div>
+    <div id="mt-w1" class="mt-word hl vb"><span class="s2 w4 cm">分镜</span></div>
+    <div id="mt-w2" class="mt-word hr vt"><span class="s1 w6 ci">动效</span></div>
+    <div id="mt-w3" class="mt-word hc vb"><span class="s3 w8 ci">字幕</span></div>
+    <div id="mt-w4" class="mt-word hr vc"><span class="s0 w4 cm">转场</span></div>
+    <div id="mt-w5" class="mt-word hl vt"><span class="s2 w8 ci">数据</span></div>
+    <div id="mt-w6" class="mt-word hc vc"><span class="s1 w4 cm">收尾</span></div>
+    <div id="mt-w7" class="mt-word hl vc"><span class="s0 w6 ci">拆解</span></div>
+    <div id="mt-title" class="mt-title"><span id="mt-brand" class="mt-brand">UIFino</span><span id="mt-name" class="mt-name">视频参考库</span></div>
+  </div>
+  <script>
+    (function () {
+      var D = { words: "剧本|分镜|动效|字幕|转场|数据|收尾|拆解", brand: "UIFino", titleName: "视频参考库",
+        wordFrames: 5, titleFade: 0, fitWidth: 1536 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== null && v[k] !== "" ? v[k] : D[k]; }
+      function q(s) { return document.querySelector(s); }
+
+      var FPS = 30;
+      var GUARD = 0.002;
+      var words = String(get("words")).split("|");
+      var nodes = [];
+      for (var i = 0; i < 8; i++) nodes.push(q("#mt-w" + i));
+      for (var j = 0; j < 8; j++) {
+        if (j < words.length) nodes[j].firstChild.textContent = words[j];
+        else nodes[j].parentNode.removeChild(nodes[j]);
+      }
+      nodes = nodes.slice(0, words.length);
+      q("#mt-brand").textContent = String(get("brand"));
+      q("#mt-name").textContent = String(get("titleName"));
+
+      function fit(node) {
+        var span = node.firstChild;
+        var tier = Number((span.className.match(/\bs(\d)\b/) || [0, 0])[1]);
+        var limit = Number(get("fitWidth"));
+        while (tier < 3 && span.getBoundingClientRect().width > limit) {
+          span.className = span.className.replace(/\bs\d\b/, "s" + (tier + 1));
+          tier += 1;
+        }
+      }
+
+      function build() {
+        nodes.forEach(fit);
+        var frames = Number(get("wordFrames"));
+        var tl = gsap.timeline({ paused: true });
+        nodes.forEach(function (node, k) {
+          var on = k === 0 ? 0 : (k * frames) / FPS - GUARD;
+          var off = ((k + 1) * frames) / FPS - GUARD;
+          tl.set(node, { opacity: 1 }, on);
+          tl.set(node, { opacity: 0 }, off);
+        });
+        var cut = (nodes.length * frames) / FPS - GUARD;
+        var fade = Number(get("titleFade"));
+        if (fade > 0) tl.fromTo("#mt-title", { opacity: 0 }, { opacity: 1, duration: fade, ease: "power1.out" }, cut);
+        else tl.set("#mt-title", { opacity: 1 }, cut);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["montage"] = tl;
+      }
+
+      var text = words.join("") + String(get("brand")) + String(get("titleName"));
+      var specs = [];
+      ["Noto Sans SC", "Schibsted Grotesk"].forEach(function (f) {
+        [400, 600, 800].forEach(function (w) { specs.push(document.fonts.load(w + " 120px \"" + f + "\"", text)); });
+      });
+      Promise.all(specs).then(build, build);
+    })();
+  </script>
+</template>

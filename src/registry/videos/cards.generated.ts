@@ -41,6 +41,40 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/film-launch-30s-interface/preview.mp4"
   },
   {
+    "id": "motion-camera-follow-caret",
+    "layer": "motion",
+    "title": {
+      "zh": "镜头跟着光标打字",
+      "en": "Camera Follows the Caret"
+    },
+    "summary": {
+      "zh": "一句话用 360px 超大字号逐字打出，镜头只框住光标附近四五个字并跟着往右走，打完停 0.4 秒后用 1 秒拉远，整句收进画面正中，光标闪两下再收起；适合产品里「正在输入」的那一刻。",
+      "en": "One sentence types out at 360 px while the camera frames only the last four or five characters and follows the caret to the right; after a 0.4 s stop it pulls back over 1 s to settle the whole sentence in the middle of the frame, the caret blinks twice and retracts."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "brand"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "camera",
+      "follow",
+      "typewriter",
+      "cursor",
+      "pull-back",
+      "text",
+      "seeded-random"
+    ],
+    "duration": 6,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-camera-follow-caret/poster.jpg",
+    "video": "/videos/motion-camera-follow-caret/preview.mp4"
+  },
+  {
     "id": "motion-camera-pull-back-reveal",
     "layer": "motion",
     "title": {
@@ -103,6 +137,41 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/motion-camera-push-in-headline/preview.mp4"
   },
   {
+    "id": "motion-camera-shrink-to-window",
+    "layer": "motion",
+    "title": {
+      "zh": "全屏画面缩成小窗让位",
+      "en": "Shrink to Corner Window"
+    },
+    "summary": {
+      "zh": "全屏主画面先停 1.2 秒，再缩成右下角的小窗，左侧随即进来两行说明，最后小窗和文字一起静止；适合从「看画面」转到「听讲解」的过渡。",
+      "en": "A full-screen picture holds 1.2 s, shrinks into a bottom-right window, two lines slide in on the freed left side, then everything settles; for moving from showing the picture to explaining it."
+    },
+    "purposes": [
+      "tutorial",
+      "feature",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "camera",
+      "shrink",
+      "window",
+      "corner",
+      "make-room",
+      "text-enter",
+      "layout",
+      "kimi-style"
+    ],
+    "duration": 5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-camera-shrink-to-window/poster.jpg",
+    "video": "/videos/motion-camera-shrink-to-window/preview.mp4"
+  },
+  {
     "id": "motion-camera-truck-push",
     "layer": "motion",
     "title": {
@@ -132,6 +201,43 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-camera-truck-push/poster.jpg",
     "video": "/videos/motion-camera-truck-push/preview.mp4"
+  },
+  {
+    "id": "motion-caption-spec-overlay",
+    "layer": "motion",
+    "title": {
+      "zh": "样片角落的制作说明",
+      "en": "Spec Caption on a Sample"
+    },
+    "summary": {
+      "zh": "样片缓慢推近，左下角先长出一根细线，再用遮罩依次显出两行制作说明，停留后原路收回；适合在样片角落标明用什么做的、什么规格。",
+      "en": "A sample drifts in slowly while a thin rule grows in the lower left and two spec lines mask-reveal beside it, hold, then retract; for noting the tool and specs on a sample clip."
+    },
+    "purposes": [
+      "feature",
+      "brand",
+      "any"
+    ],
+    "platforms": [
+      "website",
+      "youtube",
+      "bilibili",
+      "any"
+    ],
+    "tags": [
+      "caption",
+      "lower-third",
+      "mask-reveal",
+      "rule",
+      "push-in",
+      "minimal",
+      "overlay"
+    ],
+    "duration": 5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-caption-spec-overlay/poster.jpg",
+    "video": "/videos/motion-caption-spec-overlay/preview.mp4"
   },
   {
     "id": "motion-caption-word-highlight",
@@ -269,6 +375,41 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/motion-data-count-up/preview.mp4"
   },
   {
+    "id": "motion-data-ease-compare",
+    "layer": "motion",
+    "title": {
+      "zh": "三种减速并排对照",
+      "en": "Three Eases Side by Side"
+    },
+    "summary": {
+      "zh": "三个点同时出发、用同样的 1.2 秒跑完同一段轨道，只是减速曲线不同；每条轨道下面配参数卡和用真实缓动函数画出的曲线图，曲线上的点和轨道上的点逐帧对应；适合讲清缓动差别或展示动效参数。",
+      "en": "Three dots leave on the same frame and cover the same track in the same 1.2 s, only the deceleration curve differs; each has a spec card with a curve sampled from the real easing function, and the dot on the curve tracks the dot on the track frame by frame; for explaining eases or showing motion specs."
+    },
+    "purposes": [
+      "feature",
+      "tutorial",
+      "brand",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "data",
+      "ease",
+      "comparison",
+      "curve",
+      "side-by-side",
+      "spec-card",
+      "minimal"
+    ],
+    "duration": 6,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-data-ease-compare/poster.jpg",
+    "video": "/videos/motion-data-ease-compare/preview.mp4"
+  },
+  {
     "id": "motion-headline-settle",
     "layer": "motion",
     "title": {
@@ -298,6 +439,40 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-headline-settle/poster.jpg",
     "video": "/videos/motion-headline-settle/preview.mp4"
+  },
+  {
+    "id": "motion-list-activity-feed",
+    "layer": "motion",
+    "title": {
+      "zh": "活动记录逐条出现",
+      "en": "Activity Feed Build-up"
+    },
+    "summary": {
+      "zh": "一列带时间的活动记录按不等间隔逐条出现，旧条目逐级变暗，左侧细线和圆点同步生长，最后一条用强调色停住等你确认；适合讲「AI 在替你干活」的进展。",
+      "en": "A timestamped activity log appears one entry at a time on uneven gaps, older entries step down in brightness, a thin timeline grows with them, and the last entry stops in the accent color waiting for you; for showing an AI working on your behalf."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "changelog",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "list",
+      "timeline",
+      "activity",
+      "stagger",
+      "dim",
+      "minimal"
+    ],
+    "duration": 5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-list-activity-feed/poster.jpg",
+    "video": "/videos/motion-list-activity-feed/preview.mp4"
   },
   {
     "id": "motion-list-scroll-settle",
@@ -363,6 +538,72 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-list-spec-lines/poster.jpg",
     "video": "/videos/motion-list-spec-lines/preview.mp4"
+  },
+  {
+    "id": "motion-list-status-cascade",
+    "layer": "motion",
+    "title": {
+      "zh": "状态列逐行翻成完成",
+      "en": "Status Column Cascade"
+    },
+    "summary": {
+      "zh": "先给六行任务表的全貌，镜头推近到状态列，六个状态词从上到下逐行翻成「完成」，像一行行盖章作证；适合用变化本身证明「事情办完了」的片段。",
+      "en": "Show a six-row task table whole, push the camera onto the status column, then flip six status words from Queued to Done one row at a time, top to bottom; for proving progress through the change itself."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "changelog",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "list",
+      "table",
+      "status",
+      "push-in",
+      "mask-roll",
+      "stagger",
+      "minimal"
+    ],
+    "duration": 5.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-list-status-cascade/poster.jpg",
+    "video": "/videos/motion-list-status-cascade/preview.mp4"
+  },
+  {
+    "id": "motion-list-tags-then-focus",
+    "layer": "motion",
+    "title": {
+      "zh": "能力标签展开成卡片",
+      "en": "Tags Expand Into a Card"
+    },
+    "summary": {
+      "zh": "一排标签依次放大出现，停稳后其中一个自己长成一张卡片，其余淡出外移，卡里写出一句说明；适合先列能力、再讲其中一项。",
+      "en": "A row of tags pops in one by one, then one of them grows into a card while the rest fade outward, and a one-line description appears. For listing capabilities, then zooming into one."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "list",
+      "shared-element",
+      "expand",
+      "stagger",
+      "tags",
+      "minimal"
+    ],
+    "duration": 6,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-list-tags-then-focus/poster.jpg",
+    "video": "/videos/motion-list-tags-then-focus/preview.mp4"
   },
   {
     "id": "motion-outro-cta-lockup",
@@ -586,6 +827,68 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/motion-text-mask-slam/preview.mp4"
   },
   {
+    "id": "motion-text-multiplayer-edit",
+    "layer": "motion",
+    "title": {
+      "zh": "两个光标一起改一句话",
+      "en": "Two Cursors Edit One Line"
+    },
+    "summary": {
+      "zh": "两个带名字的光标从不同方向进场，一个拖选标题里的一个词，另一个留一句短评，第一个光标把整词换掉，两人离场；适合表现多人协作、评审改稿。",
+      "en": "Two named cursors come in from different sides: one drags a selection over a word in the headline, the other leaves a short comment, the first swaps the whole word and both leave. For collaboration and review stories."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "cursor",
+      "collaboration",
+      "text-edit",
+      "selection",
+      "comment",
+      "multiplayer"
+    ],
+    "duration": 6,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-multiplayer-edit/poster.jpg",
+    "video": "/videos/motion-text-multiplayer-edit/preview.mp4"
+  },
+  {
+    "id": "motion-text-prompt-then-conditions",
+    "layer": "motion",
+    "title": {
+      "zh": "一句需求再补条件",
+      "en": "Prompt Then Conditions"
+    },
+    "summary": {
+      "zh": "需求整句从遮罩下沿升入并停 1.0 秒，三条小一档的条件每隔 0.5 秒从左滑入，整组每补一条都重新垂直居中；适合发布片里展示「一句话任务加几条要求」。",
+      "en": "A request line rises in whole and holds 1.0 s, then three smaller conditions slide in from the left 0.5 s apart while the whole group re-centres on every addition. For showing a one-line task with a few requirements in a launch film."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "title",
+      "text-reveal",
+      "list",
+      "prompt",
+      "hierarchy",
+      "recentre"
+    ],
+    "duration": 5.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-prompt-then-conditions/poster.jpg",
+    "video": "/videos/motion-text-prompt-then-conditions/preview.mp4"
+  },
+  {
     "id": "motion-text-question-stack",
     "layer": "motion",
     "title": {
@@ -615,6 +918,41 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-text-question-stack/poster.jpg",
     "video": "/videos/motion-text-question-stack/preview.mp4"
+  },
+  {
+    "id": "motion-text-responsive-reflow",
+    "layer": "motion",
+    "title": {
+      "zh": "同一标题在不同宽度换行",
+      "en": "One Headline Reflowing Across Widths"
+    },
+    "summary": {
+      "zh": "一个细线框从 1440 连续收窄到 390，标题由浏览器按当前宽度真实重新换行，断点处字号降一档，最后桌面版和手机版并排对照；适合用一个画面讲清响应式。",
+      "en": "A hairline frame narrows from 1440 to 390 while the headline genuinely rewraps, drops one size at the breakpoint, and ends beside the desktop version; explains responsive layout in one scene."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "tutorial"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "text",
+      "responsive",
+      "reflow",
+      "layout",
+      "breakpoint",
+      "comparison",
+      "headline",
+      "hairline"
+    ],
+    "duration": 6,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-responsive-reflow/poster.jpg",
+    "video": "/videos/motion-text-responsive-reflow/preview.mp4"
   },
   {
     "id": "motion-text-status-flip",
@@ -749,6 +1087,37 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/motion-text-word-swap/preview.mp4"
   },
   {
+    "id": "motion-transition-detail-to-whole",
+    "layer": "motion",
+    "title": {
+      "zh": "局部特写硬切全貌",
+      "en": "Detail Hard-Cut to Whole"
+    },
+    "summary": {
+      "zh": "先给一个汉字笔画的大特写并缓慢推近，推进途中硬切成完整的一句话，再用 2px 线框在对应的字上停一下，把局部和整体对上；适合「从一个细节讲起」的开场。",
+      "en": "A huge close-up of a character stroke drifts in slowly, hard-cuts mid-push to the full sentence, then a 2px frame rests on the matching word to tie the detail to the whole; for openers that start from one detail."
+    },
+    "purposes": [
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "transition",
+      "hard-cut",
+      "close-up",
+      "detail",
+      "typography",
+      "forest"
+    ],
+    "duration": 4.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-transition-detail-to-whole/poster.jpg",
+    "video": "/videos/motion-transition-detail-to-whole/preview.mp4"
+  },
+  {
     "id": "motion-transition-dip-to-black",
     "layer": "motion",
     "title": {
@@ -840,6 +1209,39 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-transition-match-cut-shape/poster.jpg",
     "video": "/videos/motion-transition-match-cut-shape/preview.mp4"
+  },
+  {
+    "id": "motion-transition-rapid-montage",
+    "layer": "motion",
+    "title": {
+      "zh": "一秒多的快切开场",
+      "en": "Rapid Montage Open"
+    },
+    "summary": {
+      "zh": "开场 1.3 秒内硬切过八个词，每个词只停 5 帧、换位置字号字重，最后停在片名上；适合想让开头密、快、有信息量的发布片。",
+      "en": "Eight words hard-cut in 1.3 seconds, five frames each, changing position, size and weight every cut, then landing on the title; an opener that feels dense and fast."
+    },
+    "purposes": [
+      "launch",
+      "brand",
+      "social-ad"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "montage",
+      "hard-cut",
+      "kinetic-type",
+      "opener",
+      "title",
+      "beat-driven"
+    ],
+    "duration": 4,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-transition-rapid-montage/poster.jpg",
+    "video": "/videos/motion-transition-rapid-montage/preview.mp4"
   },
   {
     "id": "motion-transition-waveform-to-text",

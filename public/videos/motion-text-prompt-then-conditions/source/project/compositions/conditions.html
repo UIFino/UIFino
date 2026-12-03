@@ -1,0 +1,139 @@
+<!-- 来源：HyperFrames typed-prompt、line-by-line-slide、stagger-cascade（只取逐行错开的思路），Apache-2.0，已修改 -->
+<template id="conditions-template">
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/ibm-plex-sans.woff2");
+      font-weight: 100 700;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #0E0E10);
+      font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+    }
+    #pc-group {
+      position: absolute;
+      left: 240px;
+      top: 339px;
+      width: 1440px;
+      height: 402px;
+      white-space: nowrap;
+    }
+    #pc-mask {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1440px;
+      height: 150px;
+      overflow: hidden;
+    }
+    #pc-prompt {
+      display: block;
+      font-size: 120px;
+      line-height: 150px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink, #F4F4F2);
+    }
+    .pc-row {
+      position: absolute;
+      left: 0;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      opacity: 0;
+    }
+    .pc-bar {
+      width: 2px;
+      height: 36px;
+      background: var(--accent, #F2B544);
+    }
+    .pc-text {
+      font-size: 36px;
+      line-height: 52px;
+      font-weight: 400;
+      color: var(--muted, #8A8A8E);
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"prompt","type":"string","label":"Request line (English default: Make a 30-second launch film)","default":"给新品做一支 30 秒发布片"},
+      {"id":"cond1","type":"string","label":"Condition 1 (English default: Vertical 9:16)","default":"竖版 9:16"},
+      {"id":"cond2","type":"string","label":"Condition 2 (English default: Chinese and English captions)","default":"中英双字幕"},
+      {"id":"cond3","type":"string","label":"Condition 3 (English default: End on the URL)","default":"结尾停在网址"},
+      {"id":"bg","type":"color","label":"Background","default":"#0E0E10"},
+      {"id":"ink","type":"color","label":"Request text color","default":"#F4F4F2"},
+      {"id":"muted","type":"color","label":"Condition text color","default":"#8A8A8E"},
+      {"id":"accent","type":"color","label":"Accent color of the short bars","default":"#F2B544"},
+      {"id":"fontSize","type":"number","label":"Max request font size, shrinks to keep the line within 1440px","default":120,"min":64,"max":160,"step":2,"unit":"px"},
+      {"id":"firstAt","type":"number","label":"Request entrance start","default":0.3,"min":0,"max":1,"step":0.05,"unit":"s"},
+      {"id":"promptDuration","type":"number","label":"Request entrance duration","default":0.5,"min":0.3,"max":1,"step":0.05,"unit":"s"},
+      {"id":"hold","type":"number","label":"Pause between the request landing and the first condition","default":1,"min":0.5,"max":2,"step":0.05,"unit":"s"},
+      {"id":"gap","type":"number","label":"Start-to-start interval between conditions","default":0.5,"min":0.4,"max":1,"step":0.05,"unit":"s"},
+      {"id":"slide","type":"number","label":"Slide-in distance of a condition from the left","default":24,"min":8,"max":64,"step":2,"unit":"px"},
+      {"id":"shiftDuration","type":"number","label":"Duration of a condition slide and the group shift","default":0.4,"min":0.2,"max":0.8,"step":0.05,"unit":"s"}
+    ]' data-composition-id="conditions" data-width="1920" data-height="1080">
+    <div id="pc-group">
+      <div id="pc-mask"><h1 id="pc-prompt">给新品做一支 30 秒发布片</h1></div>
+      <div id="pc-row-1" class="pc-row"><span class="pc-bar"></span><span id="pc-text-1" class="pc-text" data-lint-ignore="F3:9:16 是画幅比例，是任务书规定的条件文案，不是时间码">竖版 9:16</span></div>
+      <div id="pc-row-2" class="pc-row"><span class="pc-bar"></span><span id="pc-text-2" class="pc-text">中英双字幕</span></div>
+      <div id="pc-row-3" class="pc-row"><span class="pc-bar"></span><span id="pc-text-3" class="pc-text">结尾停在网址</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = { prompt: "给新品做一支 30 秒发布片", cond1: "竖版 9:16", cond2: "中英双字幕", cond3: "结尾停在网址",
+        fontSize: 120, firstAt: 0.3, promptDuration: 0.5, hold: 1, gap: 0.5, slide: 24, shiftDuration: 0.4 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+
+      var PROMPT_H = 150, PROMPT_GAP = 56, ROW = 52, ROW_GAP = 20, COUNT = 3;
+      function heightWith(n) { return n === 0 ? PROMPT_H : PROMPT_H + PROMPT_GAP + n * ROW + (n - 1) * ROW_GAP; }
+      var fullH = heightWith(COUNT);
+      var group = document.querySelector("#pc-group");
+      group.style.height = fullH + "px";
+      group.style.top = (1080 - fullH) / 2 + "px";
+
+      var prompt = document.querySelector("#pc-prompt");
+      var text = String(get("prompt"));
+      prompt.textContent = text;
+      var em = 0;
+      Array.from(text).forEach(function (c) {
+        em += c === " " ? 0.25 : /[　-鿿＀-￯]/.test(c) ? 1 : 0.56;
+      });
+      prompt.style.fontSize = Math.min(Number(get("fontSize")), Math.floor(1440 / em)) + "px";
+
+      var rows = [];
+      for (var i = 1; i <= COUNT; i++) {
+        document.querySelector("#pc-text-" + i).textContent = String(get("cond" + i));
+        var row = document.querySelector("#pc-row-" + i);
+        row.style.top = PROMPT_H + PROMPT_GAP + (i - 1) * (ROW + ROW_GAP) + "px";
+        rows.push(row);
+      }
+
+      function offset(n) { return (fullH - heightWith(n)) / 2; }
+      var slide = Number(get("slide"));
+      var shift = Number(get("shiftDuration"));
+      var landed = Number(get("firstAt")) + Number(get("promptDuration"));
+      var starts = [landed + Number(get("hold"))];
+      for (var j = 1; j < COUNT; j++) starts.push(starts[j - 1] + Number(get("gap")));
+
+      var tl = gsap.timeline({ paused: true });
+      tl.set(group, { y: offset(0) }, 0);
+      tl.fromTo(prompt, { yPercent: 100 }, { yPercent: 0, duration: Number(get("promptDuration")), ease: "power2.out" }, Number(get("firstAt")));
+      rows.forEach(function (row, k) {
+        tl.fromTo(row, { opacity: 0, x: -slide }, { opacity: 1, x: 0, duration: shift, ease: "power2.out", immediateRender: false }, starts[k]);
+        tl.fromTo(group, { y: offset(k) }, { y: offset(k + 1), duration: shift, ease: "power2.out", immediateRender: false }, starts[k]);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["conditions"] = tl;
+    })();
+  </script>
+</template>

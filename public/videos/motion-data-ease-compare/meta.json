@@ -1,0 +1,49 @@
+{
+  "id": "motion-data-ease-compare",
+  "publishedAt": "2026-12-03T03:23:32.632Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 95843,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 6
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 60017,
+    "at": 3.3
+  },
+  "beats": [
+    {
+      "id": "in",
+      "file": "beats/in.jpg",
+      "bytes": 55944,
+      "at": 0.6
+    },
+    {
+      "id": "run1",
+      "file": "beats/run1.jpg",
+      "bytes": 60486,
+      "at": 1.8
+    },
+    {
+      "id": "rest",
+      "file": "beats/rest.jpg",
+      "bytes": 61002,
+      "at": 2.7
+    },
+    {
+      "id": "run2",
+      "file": "beats/run2.jpg",
+      "bytes": 60532,
+      "at": 3.6
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 61019,
+      "at": 5.1
+    }
+  ]
+}

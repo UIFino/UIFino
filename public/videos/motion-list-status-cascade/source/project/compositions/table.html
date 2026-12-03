@@ -1,0 +1,160 @@
+<!-- 来源：HyperFrames state-chip-rail、text-state-swap、push-in（只取「按时间表逐项换状态、遮罩翻转、镜头推近」的技法），Apache-2.0，已修改 -->
+<template id="table-template">
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/ibm-plex-sans.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg, #E8E6E1);
+      font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+    }
+    #st-cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    .st-rule {
+      position: absolute;
+      left: 200px;
+      width: 1630px;
+      height: 1px;
+      background: var(--line, #D3D0C8);
+    }
+    .st-name {
+      position: absolute;
+      left: 200px;
+      height: 112px;
+      line-height: 112px;
+      white-space: nowrap;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink, #1C1C1A);
+    }
+    .st-win {
+      position: absolute;
+      left: 1300px;
+      width: 300px;
+      height: 112px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 100px, transparent 112px);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 100px, transparent 112px);
+    }
+    .st-stack {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 300px;
+      height: 224px;
+    }
+    .st-line {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: 112px;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+    .st-dot {
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .st-from { color: var(--muted, #6E6C66); font-weight: 400; }
+    .st-from .st-dot { background: var(--muted, #6E6C66); }
+    .st-to { color: var(--accent, #2F5BFF); font-weight: 600; }
+    .st-to .st-dot { background: var(--accent, #2F5BFF); }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"names","type":"string","label":"Row names, separated by | (zh: 开场字幕|产品镜头|数据动画|转场|结尾字标|配乐对齐; en: Opening titles|Product shots|Data animation|Transitions|End wordmark|Music sync)","default":"开场字幕|产品镜头|数据动画|转场|结尾字标|配乐对齐"},
+      {"id":"fromText","type":"string","label":"Status before (en: Queued)","default":"排队中"},
+      {"id":"toText","type":"string","label":"Status after (en: Done)","default":"完成"},
+      {"id":"bg","type":"color","label":"Background","default":"#E8E6E1"},
+      {"id":"ink","type":"color","label":"Row name color","default":"#1C1C1A"},
+      {"id":"muted","type":"color","label":"Status color before","default":"#6E6C66"},
+      {"id":"line","type":"color","label":"Row line color","default":"#D3D0C8"},
+      {"id":"accent","type":"color","label":"Status color after","default":"#2F5BFF"},
+      {"id":"fontSize","type":"number","label":"Font size","default":44,"min":36,"max":56,"step":2,"unit":"px"},
+      {"id":"holdIn","type":"number","label":"Hold on the whole table","default":1,"min":0.5,"max":2,"step":0.1,"unit":"s"},
+      {"id":"pushDuration","type":"number","label":"Push-in duration","default":0.8,"min":0.5,"max":1.4,"step":0.05,"unit":"s"},
+      {"id":"pushEase","type":"string","label":"Push-in ease","default":"power2.inOut"},
+      {"id":"pushScale","type":"number","label":"Push-in scale","default":1.2,"min":1.2,"max":1.5,"step":0.05},
+      {"id":"landX","type":"number","label":"Screen x where the status column lands","default":1440,"min":1100,"max":1440,"step":10,"unit":"px"},
+      {"id":"flipGap","type":"number","label":"Wait after the push before the first flip","default":0.3,"min":0,"max":0.6,"step":0.05,"unit":"s"},
+      {"id":"flipDuration","type":"number","label":"Flip duration per row","default":0.3,"min":0.2,"max":0.5,"step":0.05,"unit":"s"},
+      {"id":"flipStagger","type":"number","label":"Delay between rows","default":0.18,"min":0.1,"max":0.3,"step":0.02,"unit":"s"},
+      {"id":"flipEase","type":"string","label":"Flip ease","default":"power3.out"},
+      {"id":"blurPeak","type":"number","label":"Vertical blur at the fastest frame of a flip","default":4,"min":0,"max":12,"step":1,"unit":"px"}
+    ]' data-composition-id="table" data-width="1920" data-height="1080">
+    <svg id="st-defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+    <div id="st-cam" data-layout-allow-overflow></div>
+  </div>
+  <script>
+    (function () {
+      var D = { names: "开场字幕|产品镜头|数据动画|转场|结尾字标|配乐对齐", fromText: "排队中", toText: "完成", fontSize: 44,
+        holdIn: 1, pushDuration: 0.8, pushEase: "power2.inOut", pushScale: 1.2, landX: 1440, flipGap: 0.3,
+        flipDuration: 0.3, flipStagger: 0.18, flipEase: "power3.out", blurPeak: 4 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      var ROW = 112;
+      var STATUS_X = 1300;
+      var names = String(get("names")).split("|");
+      var n = names.length;
+      var top = (1080 - n * ROW) / 2;
+      var size = get("fontSize") + "px";
+      var cam = document.querySelector("#st-cam");
+      var defs = document.querySelector("#st-defs");
+      var html = "";
+      var filters = "";
+      for (var k = 0; k <= n; k++) {
+        html += '<div class="st-rule" style="top:' + (top + k * ROW) + 'px"></div>';
+      }
+      for (var i = 0; i < n; i++) {
+        var y = top + i * ROW;
+        html += '<div class="st-name" style="top:' + y + 'px;font-size:' + size + '">' + names[i] + "</div>";
+        html += '<div class="st-win" data-layout-allow-overflow style="top:' + y + 'px;font-size:' + size + '">'
+          + '<div class="st-stack" id="st-stack-' + i + '" style="filter:url(#st-vb-' + i + ')">'
+          + '<div class="st-line st-from"><span class="st-dot"></span><span>' + get("fromText") + "</span></div>"
+          + '<div class="st-line st-to"><span class="st-dot"></span><span>' + get("toText") + "</span></div>"
+          + "</div></div>";
+        filters += '<filter id="st-vb-' + i + '" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur id="st-fe-' + i + '" in="SourceGraphic" stdDeviation="0 0"/></filter>';
+      }
+      cam.innerHTML = html;
+      defs.innerHTML = filters;
+      var s = Number(get("pushScale"));
+      var tx = Number(get("landX")) - s * STATUS_X;
+      var ty = 540 * (1 - s);
+      var t1 = Number(get("holdIn"));
+      var pd = Number(get("pushDuration"));
+      var fd = Number(get("flipDuration"));
+      var peak = Number(get("blurPeak"));
+      var rise = 0.06;
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(cam, { x: 0, y: 0, scale: 1 }, { x: tx, y: ty, scale: s, duration: pd, ease: get("pushEase"), force3D: false }, t1);
+      var t2 = t1 + pd + Number(get("flipGap"));
+      for (var j = 0; j < n; j++) {
+        var at = t2 + j * Number(get("flipStagger"));
+        var fe = "#st-fe-" + j;
+        tl.fromTo("#st-stack-" + j, { y: 0 }, { y: -ROW, duration: fd, ease: get("flipEase"), force3D: false }, at);
+        tl.fromTo(fe, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "0 " + peak }, duration: rise, ease: "power1.out" }, at);
+        tl.fromTo(fe, { attr: { stdDeviation: "0 " + peak } }, { attr: { stdDeviation: "0 0" }, duration: fd - rise, ease: "power2.out", immediateRender: false }, at + rise);
+      }
+      window.__timelines = window.__timelines || {};
+      window.__timelines["table"] = tl;
+    })();
+  </script>
+</template>

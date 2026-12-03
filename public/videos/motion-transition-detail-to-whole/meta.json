@@ -1,0 +1,31 @@
+{
+  "id": "motion-transition-detail-to-whole",
+  "publishedAt": "2026-12-03T03:25:25.239Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 54707,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 46246,
+    "at": 2.4
+  },
+  "beats": [
+    {
+      "id": "detail",
+      "file": "beats/detail.jpg",
+      "bytes": 24466,
+      "at": 0.8
+    },
+    {
+      "id": "whole",
+      "file": "beats/whole.jpg",
+      "bytes": 46227,
+      "at": 3.05
+    }
+  ]
+}

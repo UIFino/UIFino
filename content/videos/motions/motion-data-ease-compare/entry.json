@@ -1,0 +1,325 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-data-ease-compare",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "三种减速并排对照",
+    "en": "Three Eases Side by Side"
+  },
+  "summary": {
+    "zh": "三个点同时出发、用同样的 1.2 秒跑完同一段轨道，只是减速曲线不同；每条轨道下面配参数卡和用真实缓动函数画出的曲线图，曲线上的点和轨道上的点逐帧对应；适合讲清缓动差别或展示动效参数。",
+    "en": "Three dots leave on the same frame and cover the same track in the same 1.2 s, only the deceleration curve differs; each has a spec card with a curve sampled from the real easing function, and the dot on the curve tracks the dot on the track frame by frame; for explaining eases or showing motion specs."
+  },
+  "purposes": [
+    "feature",
+    "tutorial",
+    "brand",
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "要把几种效果和它们的参数配成对，一眼比出差别",
+      "讲缓动、时长这类可以用数字描述的动效参数",
+      "中英文都能用，三列对照"
+    ],
+    "en": [
+      "Pairing several effects with their parameters so differences read at a glance",
+      "Explaining eases or durations that can be described in numbers",
+      "Works in Chinese and English, three columns"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "只讲一个效果的画面",
+      "需要弹簧、回弹这类带过冲曲线的对比",
+      "超过四列的对照"
+    ],
+    "en": [
+      "A screen about one effect only",
+      "Comparisons of springs or overshooting curves",
+      "More than four columns"
+    ]
+  },
+  "tags": [
+    "data",
+    "ease",
+    "comparison",
+    "curve",
+    "side-by-side",
+    "spec-card",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 6
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "in",
+      "start": 0,
+      "duration": 1.2,
+      "purpose": {
+        "zh": "标题落定，轨道和参数卡出现",
+        "en": "Title lands, tracks and spec cards appear"
+      },
+      "visual": {
+        "zh": "标题模糊 10px 到 0（0.25 秒）；三条轨道线从左画出（0.7 秒 expo.out，错开 0.1 秒）；参数卡晚 0.15 秒从上往下揭开",
+        "en": "Title blurs 10 px to 0 (0.25 s); three track lines draw from the left (0.7 s expo.out, 0.1 s apart); spec cards reveal top-down 0.15 s later"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "同样 1.2 秒，三种减速",
+        "en": "Same 1.2 s, three ways to slow down"
+      }
+    },
+    {
+      "id": "run1",
+      "start": 1.2,
+      "duration": 1.2,
+      "purpose": {
+        "zh": "第一遍：三个点同时出发同时到达",
+        "en": "First run: three dots leave and arrive together"
+      },
+      "visual": {
+        "zh": "轨道点 x 0 到 480px，缓动分别为 power1.out、power3.out、expo.out；曲线点横向匀速、纵向走同一缓动；走过的曲线同步画出",
+        "en": "Track dots move 0 to 480 px on power1.out, power3.out, expo.out; curve dots go linear across and on the same ease up; the traveled curve is drawn in step"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "power1.out / power3.out / expo.out",
+        "en": "power1.out / power3.out / expo.out"
+      }
+    },
+    {
+      "id": "rest",
+      "start": 2.4,
+      "duration": 0.6,
+      "purpose": {
+        "zh": "停 0.6 秒，点回到起点",
+        "en": "Pause 0.6 s, dots reset"
+      },
+      "visual": {
+        "zh": "点停在终点 0.3 秒；2.7 到 2.82 秒淡出，回起点后 2.82 到 2.94 秒淡入",
+        "en": "Dots rest at the end 0.3 s; fade out 2.7 to 2.82 s, return and fade in 2.82 to 2.94 s"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "run2",
+      "start": 3,
+      "duration": 1.2,
+      "purpose": {
+        "zh": "第二遍：和第一遍逐帧相同",
+        "en": "Second run: frame-identical to the first"
+      },
+      "visual": {
+        "zh": "同样的补间再跑一次，1.2 秒",
+        "en": "The same tweens run again, 1.2 s"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "hold",
+      "start": 4.2,
+      "duration": 1.8,
+      "purpose": {
+        "zh": "停在终点，让观众读完",
+        "en": "Rest at the end so it can be read"
+      },
+      "visual": {
+        "zh": "完全静止，点停在终点",
+        "en": "Fully still, dots at the end"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "title",
+      "label": {
+        "zh": "标题",
+        "en": "Title"
+      },
+      "default": "同样 1.2 秒，三种减速",
+      "role": "content"
+    },
+    {
+      "id": "durationUnit",
+      "label": {
+        "zh": "时长单位",
+        "en": "Duration unit"
+      },
+      "default": "秒",
+      "role": "content"
+    },
+    {
+      "id": "easeA",
+      "label": {
+        "zh": "第一列缓动",
+        "en": "Ease A"
+      },
+      "default": "power1.out",
+      "role": "motion"
+    },
+    {
+      "id": "easeB",
+      "label": {
+        "zh": "第二列缓动",
+        "en": "Ease B"
+      },
+      "default": "power3.out",
+      "role": "motion"
+    },
+    {
+      "id": "easeC",
+      "label": {
+        "zh": "第三列缓动",
+        "en": "Ease C"
+      },
+      "default": "expo.out",
+      "role": "motion"
+    },
+    {
+      "id": "runDuration",
+      "label": {
+        "zh": "每遍时长",
+        "en": "Run duration"
+      },
+      "default": 1.2,
+      "min": 0.8,
+      "max": 1.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "firstRun",
+      "label": {
+        "zh": "第一遍起点",
+        "en": "First run start"
+      },
+      "default": 1.2,
+      "min": 1,
+      "max": 1.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "pause",
+      "label": {
+        "zh": "两遍之间的停顿",
+        "en": "Pause between runs"
+      },
+      "default": 0.6,
+      "min": 0.5,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "强调色",
+        "en": "Accent color"
+      },
+      "default": "#2F5BFF",
+      "role": "look"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#E8E6E1",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "主字色",
+        "en": "Text color"
+      },
+      "default": "#1C1C1A",
+      "role": "look"
+    },
+    {
+      "id": "muted",
+      "label": {
+        "zh": "次要字色",
+        "en": "Secondary text color"
+      },
+      "default": "#6E6C66",
+      "role": "look"
+    },
+    {
+      "id": "rule",
+      "label": {
+        "zh": "线色",
+        "en": "Line color"
+      },
+      "default": "#D3D0C8",
+      "role": "look"
+    },
+    {
+      "id": "card",
+      "label": {
+        "zh": "卡片底色",
+        "en": "Card fill"
+      },
+      "default": "#F2F0EB",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "title",
+    "durationUnit",
+    "easeA",
+    "easeB",
+    "easeC",
+    "runDuration",
+    "firstRun",
+    "pause",
+    "accentColor",
+    "bg",
+    "ink",
+    "muted",
+    "rule",
+    "card"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "keyframe-scrub-stack",
+      "title": "Keyframe Scrub Stack",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "mk-specs-list",
+      "title": "Specs Checklist",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 3.3,
+  "license": "Apache-2.0"
+}

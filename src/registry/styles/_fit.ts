@@ -47,7 +47,7 @@ export const STYLE_FIT_REFS: Record<string, StyleFitAndRefs> = {
     goodForEn: ["Desktop Launchers", "Spatial AI Overlays", "Event Invites", "Modern Browsers"],
     notForZh: ["高对比度无障碍政务系统", "低配老旧浏览器内网", "长篇技术表格后台"],
     notForEn: ["Legacy Enterprise Tables", "Low-End GPU Kiosks", "Dense Financial Ledgers"],
-    relatedBrandIds: ["raycast", "arc-search", "luma-app"]
+    relatedBrandIds: ["raycast", "luma-app", "partiful-app"]
   },
   "bento-modular": {
     goodForZh: ["新品发布核心卖点区", "AI 能力矩阵展示", "硬件与软件混合官网", "定价对比概览"],
@@ -68,7 +68,7 @@ export const STYLE_FIT_REFS: Record<string, StyleFitAndRefs> = {
     goodForEn: ["Hardware Companion Apps", "Modern Consumer Banking", "Media Players", "Habit Trackers"],
     notForZh: ["千行万列数据审计表", "命令行脚本参考手册", "极端紧凑型代码 IDE"],
     notForEn: ["Dense Audit Grids", "CLI Manuals", "Compact Code IDEs"],
-    relatedBrandIds: ["mercury-app", "flighty", "arc-search"]
+    relatedBrandIds: ["oura-app", "gentler-streak-app", "things-3-app"]
   },
   "retro-terminal": {
     goodForZh: ["安全审计与日志流", "实时基础设施监控", "CLI 开源工具官网", "航空调度信息卡"],

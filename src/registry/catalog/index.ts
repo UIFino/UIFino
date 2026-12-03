@@ -1,8 +1,15 @@
 import type { CatalogBrandSpec } from "@/core/design-md";
-import { arcSearchSpec } from "./apps/arc-search";
-import { flightyAppSpec } from "./apps/flighty";
+import { airbnbAppSpec } from "./apps/airbnb-app";
+import { bearAppSpec } from "./apps/bear-app";
+import { chatgptAppSpec } from "./apps/chatgpt-app";
+import { duolingoAppSpec } from "./apps/duolingo-app";
+import { gentlerStreakAppSpec } from "./apps/gentler-streak-app";
 import { lumaAppSpec } from "./apps/luma-app";
-import { mercuryAppSpec } from "./apps/mercury-app";
+import { ouraAppSpec } from "./apps/oura-app";
+import { partifulAppSpec } from "./apps/partiful-app";
+import { perplexityAppSpec } from "./apps/perplexity-app";
+import { stravaAppSpec } from "./apps/strava-app";
+import { things3AppSpec } from "./apps/things-3-app";
 import { airbnbSpec } from "./websites/airbnb";
 import { airbyteSpec } from "./websites/airbyte";
 import { analogueSpec } from "./websites/analogue";
@@ -179,10 +186,17 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
 ];
 
 export const APP_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
-  arcSearchSpec,
-  flightyAppSpec,
+  things3AppSpec,
+  ouraAppSpec,
+  stravaAppSpec,
   lumaAppSpec,
-  mercuryAppSpec
+  airbnbAppSpec,
+  bearAppSpec,
+  chatgptAppSpec,
+  duolingoAppSpec,
+  gentlerStreakAppSpec,
+  partifulAppSpec,
+  perplexityAppSpec
 ];
 
 export const CATALOG_ITEMS: readonly CatalogBrandSpec[] = [

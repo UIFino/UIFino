@@ -1,6 +1,32 @@
-import type { CatalogBrandSpec } from "@/core/design-md";
+import type { CatalogAppCapture, CatalogAppScreen, CatalogBrandSpec } from "@/core/design-md";
 import type { ThemeMode } from "@/core/tokens";
 import { cn } from "@/lib/cn";
+
+export function pickAppCoverScreen(capture: CatalogAppCapture, mode: ThemeMode): CatalogAppScreen | undefined {
+  const cover = capture.screens.find((s) => s.id === capture.coverScreenId) ?? capture.screens[0];
+  if (cover?.theme === mode) return cover;
+  return capture.screens.find((s) => s.theme === mode && s.type !== "widget") ?? cover;
+}
+
+function PaletteStrip({ colors }: { readonly colors: readonly string[] }) {
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
+      />
+      <div className="absolute inset-x-2.5 bottom-2.5 flex gap-1">
+        {colors.map((hex, i) => (
+          <span
+            key={`${hex}-${i}`}
+            className="inline-block h-1.5 flex-1 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)]"
+            style={{ backgroundColor: hex }}
+          />
+        ))}
+      </div>
+    </>
+  );
+}
 
 export interface BrandLogoMarkProps {
   readonly item: CatalogBrandSpec;
@@ -42,6 +68,23 @@ export function BrandPortrait({ item, mode = "dark" }: BrandPortraitProps) {
   const p = mode === "light" ? item.light : item.dark;
   const fontFam = item.fonts.serif ? "var(--font-serif)" : "var(--font-sans)";
   const coverSrc = item.coverImg ?? item.scraped?.pages[0]?.desktopImg;
+  const stripColors = [p.canvas, p.surface, p.border, p.ink, p.accent];
+  const appScreen = item.appCapture ? pickAppCoverScreen(item.appCapture, mode) : undefined;
+
+  if (appScreen) {
+    return (
+      <div className="relative h-full w-full overflow-hidden bg-elevated">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={appScreen.img}
+          alt={`${item.name} · ${appScreen.titleEn}`}
+          loading="lazy"
+          className="absolute top-[9%] left-1/2 w-[64%] -translate-x-1/2 border border-hairline transition-transform duration-300 group-hover:-translate-y-1"
+        />
+        <PaletteStrip colors={stripColors} />
+      </div>
+    );
+  }
 
   if (coverSrc) {
     return (
@@ -53,19 +96,7 @@ export function BrandPortrait({ item, mode = "dark" }: BrandPortraitProps) {
           loading="lazy"
           className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
-        />
-        <div className="absolute inset-x-2.5 bottom-2.5 flex gap-1">
-          {[p.canvas, p.surface, p.border, p.ink, p.accent].map((hex, i) => (
-            <span
-              key={`${hex}-${i}`}
-              className="inline-block h-1.5 flex-1 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)]"
-              style={{ backgroundColor: hex }}
-            />
-          ))}
-        </div>
+        <PaletteStrip colors={stripColors} />
       </div>
     );
   }

@@ -153,6 +153,63 @@ describe("core/design-md", () => {
     expect(md).toContain("### Page: Pricing (`/pricing`)");
   });
 
+  it("compiles app entries from store screens with measured tables and a screen inventory in journey order", () => {
+    const app: CatalogBrandSpec = {
+      ...MOCK_BRAND,
+      scraped: undefined,
+      id: "things-3-app",
+      kind: "app",
+      appCapture: {
+        capturedAt: "2026-12-03",
+        storeUrl: "https://apps.apple.com/us/app/things-3/id904237743",
+        developer: "Cultured Code",
+        coverScreenId: "02-list",
+        ptWidth: 430,
+        measuredThemes: ["light"],
+        screens: [
+          {
+            id: "02-list",
+            type: "list",
+            titleZh: "今日",
+            titleEn: "Today",
+            img: "/catalog/apps/things-3-app/screens/02-list.jpg",
+            width: 750,
+            height: 1100,
+            theme: "light",
+            partial: true,
+            source: "store-screenshot"
+          },
+          {
+            id: "01-home",
+            type: "home",
+            titleZh: "侧栏列表",
+            titleEn: "Lists",
+            img: "/catalog/apps/things-3-app/screens/01-home.jpg",
+            width: 750,
+            height: 1624,
+            theme: "light",
+            partial: false,
+            source: "store-preview-video"
+          }
+        ],
+        measuredColors: MOCK_BRAND.scraped?.measuredColors ?? [],
+        measuredTypography: MOCK_BRAND.scraped?.measuredTypography ?? [],
+        measuredGeometry: MOCK_BRAND.scraped?.measuredGeometry ?? []
+      }
+    };
+    const md = compileBrandDesignMd(app);
+    expect(md).toContain("## 4. Measured From App Store Screens (430pt-wide device, sizes in pt)");
+    expect(md).toContain("Source: Cultured Code · https://apps.apple.com/us/app/things-3/id904237743");
+    expect(md).toContain("| Body Canvas | `--brand-canvas` | `#08090A` | 68% |");
+    expect(md).toContain("### Component Geometry");
+    expect(md).not.toContain("### Interactive Hover Transitions");
+    expect(md).toMatch(/- \*\*Dark Mode\*\*: .* \(derived, not seen in the app screens\)/);
+    expect(md).not.toMatch(/- \*\*Light Mode\*\*: .* \(derived/);
+    expect(md).toContain("## 6. Signature Rules & Anti-AI Slop Guardrails");
+    const inventory = md.slice(md.indexOf("## 5. Screen Inventory"));
+    expect(inventory.indexOf("- **home**: Lists")).toBeLessThan(inventory.indexOf("- **list**: Today (top part)"));
+  });
+
   it("compiles paste-ready :root, .dark, and Tailwind v4 @theme CSS tokens", () => {
     const css = compileBrandTokensCss(MOCK_BRAND);
     expect(css).toContain("--brand-canvas: #FFFFFF;");

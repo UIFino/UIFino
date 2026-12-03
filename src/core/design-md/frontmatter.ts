@@ -1,7 +1,8 @@
 import type { CatalogBrandSpec } from "./types";
 
 export function serializeDesignMdFrontmatter(spec: CatalogBrandSpec): string {
-  const siteUrl = spec.siteUrl ?? (spec.kind === "website" ? `https://${spec.slug}` : "");
+  const siteUrl =
+    spec.siteUrl ?? (spec.kind === "website" ? `https://${spec.slug}` : (spec.appCapture?.storeUrl ?? ""));
   const goodFor = (spec.goodForEn ?? ["Product Marketing", "Developer Console"])
     .map((s) => `"${s}"`)
     .join(", ");

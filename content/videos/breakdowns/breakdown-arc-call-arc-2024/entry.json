@@ -238,14 +238,16 @@
         "zh": "指令前半句先出现，再补齐",
         "en": "Reveal the first half of the instruction, then complete it"
       },
-      "at": 1.376
+      "at": 1.376,
+      "uses": "motion-text-complete-the-line"
     },
     {
       "name": {
         "zh": "三问连抛，文字跟进",
         "en": "Three queries in succession with text building alongside"
       },
-      "at": 4.338
+      "at": 4.338,
+      "uses": "motion-text-question-stack"
     },
     {
       "name": {
@@ -281,7 +283,8 @@
         "zh": "先报功能和平台，网址独占下一屏",
         "en": "Name the feature and platform, then give the URL its own screen"
       },
-      "at": 21.897
+      "at": 21.897,
+      "uses": "motion-outro-split-endcards"
     },
     {
       "name": {

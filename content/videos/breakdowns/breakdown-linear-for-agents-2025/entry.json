@@ -299,7 +299,8 @@
         "zh": "目录快滚再停在目标行",
         "en": "Scroll the directory fast, then park on the target row"
       },
-      "at": 15.3
+      "at": 15.3,
+      "uses": "motion-list-scroll-settle"
     },
     {
       "name": {
@@ -328,7 +329,8 @@
         "zh": "先留半句，再补全产品名",
         "en": "Hold a partial phrase, then complete the product name"
       },
-      "at": 26.4
+      "at": 26.4,
+      "uses": "motion-text-complete-the-line"
     },
     {
       "name": {

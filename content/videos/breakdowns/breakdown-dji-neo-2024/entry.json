@@ -261,7 +261,8 @@
         "zh": "把重量数字和结果各写一行",
         "en": "Give the number and its benefit separate lines"
       },
-      "at": 40
+      "at": 40,
+      "uses": "motion-list-spec-lines"
     },
     {
       "name": {

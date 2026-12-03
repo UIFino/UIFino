@@ -208,6 +208,12 @@
         "拉远时旋转",
         "数字跳动计数",
         "多余的装饰线"
+      ],
+      "implements": [
+        {
+          "breakdown": "breakdown-notion-3-agents-2025",
+          "at": 75.46
+        }
       ]
     },
     {
@@ -421,6 +427,12 @@
         "整句或逐字淡入（必须一个字一个字出现）",
         "键盘、打字机或音效图标",
         "彩色或发光的光标"
+      ],
+      "implements": [
+        {
+          "breakdown": "breakdown-raycast-for-windows-2025",
+          "at": 2.25
+        }
       ]
     },
     {
@@ -452,6 +464,16 @@
         "前半句为了让位整体平移",
         "后半句逐字打出（和打字条目区分）",
         "省略号、下划线或空框占位"
+      ],
+      "implements": [
+        {
+          "breakdown": "breakdown-arc-call-arc-2024",
+          "at": 1.376
+        },
+        {
+          "breakdown": "breakdown-linear-for-agents-2025",
+          "at": 26.4
+        }
       ]
     },
     {
@@ -483,6 +505,12 @@
         "问号放大或变色",
         "三句同时出现",
         "每句配图标或编号"
+      ],
+      "implements": [
+        {
+          "breakdown": "breakdown-arc-call-arc-2024",
+          "at": 4.338
+        }
       ]
     },
     {
@@ -514,6 +542,16 @@
         "进度条或百分比",
         "转圈的加载图标",
         "完成时闪光或撒花"
+      ],
+      "implements": [
+        {
+          "breakdown": "breakdown-doubao-work-2026",
+          "at": 2.583
+        },
+        {
+          "breakdown": "breakdown-notion-3-agents-2025",
+          "at": 32
+        }
       ]
     },
     {
@@ -576,6 +614,12 @@
         "停住后回弹",
         "目标词加框或底色块",
         "滚动中所有词一样亮"
+      ],
+      "implements": [
+        {
+          "breakdown": "breakdown-linear-for-agents-2025",
+          "at": 15.3
+        }
       ]
     },
     {
@@ -607,6 +651,12 @@
         "行首圆点、对勾或数字编号",
         "每行配图标",
         "行入场后再整体缩放"
+      ],
+      "implements": [
+        {
+          "breakdown": "breakdown-dji-neo-2024",
+          "at": 40
+        }
       ]
     },
     {
@@ -638,6 +688,12 @@
         "先横移再推近分成两段",
         "背景粒子或光斑",
         "停住后再晃动"
+      ],
+      "implements": [
+        {
+          "breakdown": "breakdown-doubao-work-2026",
+          "at": 6.958
+        }
       ]
     },
     {
@@ -668,6 +724,16 @@
         "淡入淡出超过 0.2 秒",
         "黑场里放标志或文字",
         "两段用同一个底色"
+      ],
+      "implements": [
+        {
+          "breakdown": "breakdown-xiaomi-su7-ultra-prototype-2024",
+          "at": 52.003
+        },
+        {
+          "breakdown": "breakdown-doubao-work-2026",
+          "at": 11.667
+        }
       ]
     },
     {
@@ -699,6 +765,12 @@
         "边带发光或模糊拖影",
         "两幕在擦除时各自移动",
         "斜向或弧形擦除"
+      ],
+      "implements": [
+        {
+          "breakdown": "breakdown-doubao-work-2026",
+          "at": 9.792
+        }
       ]
     },
     {
@@ -730,6 +802,12 @@
         "彩色渐变的均衡器柱子",
         "麦克风或录音图标",
         "文字逐字打出（整行显出）"
+      ],
+      "implements": [
+        {
+          "breakdown": "breakdown-notion-3-agents-2025",
+          "at": 61.5
+        }
       ]
     },
     {
@@ -792,6 +870,20 @@
         "卡与卡之间淡入淡出",
         "同一张卡放两样东西",
         "字标加光晕或闪光"
+      ],
+      "implements": [
+        {
+          "breakdown": "breakdown-notion-3-agents-2025",
+          "at": 82.13
+        },
+        {
+          "breakdown": "breakdown-arc-call-arc-2024",
+          "at": 21.897
+        },
+        {
+          "breakdown": "breakdown-xiaomi-su7-ultra-prototype-2024",
+          "at": 58.523
+        }
       ]
     },
     {
@@ -823,6 +915,12 @@
         "字标旋转或弹跳",
         "口号逐字出现",
         "字标收到角落变成角标"
+      ],
+      "implements": [
+        {
+          "breakdown": "breakdown-doubao-work-2026",
+          "at": 13.5
+        }
       ]
     }
   ]

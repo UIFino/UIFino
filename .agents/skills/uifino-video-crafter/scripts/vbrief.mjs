@@ -2,10 +2,9 @@
 // write their BRIEF.md from the plan rows, so batches are planned as data instead of by hand.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { layerDir, parseArgs, isMain, REPO_ROOT } from './lib/paths.mjs';
+import { layerDir, parseArgs, isMain, PLAN_FILE } from './lib/paths.mjs';
 import { scaffold } from './vnew.mjs';
 
-const PLAN = join(REPO_ROOT, 'content', 'videos', '_plan', 'plan.json');
 
 const list = (items) => items.map((x) => `  - ${x}`).join('\n');
 
@@ -34,7 +33,7 @@ ${list(row.mustNot)}
 }
 
 export function writeBriefs({ wave, ids }) {
-  const plan = JSON.parse(readFileSync(PLAN, 'utf8'));
+  const plan = JSON.parse(readFileSync(PLAN_FILE, 'utf8'));
   const rows = plan.rows.filter((r) => (ids.length ? ids.includes(r.id) : wave === undefined || r.wave === wave));
   const done = [];
   for (const row of rows) {

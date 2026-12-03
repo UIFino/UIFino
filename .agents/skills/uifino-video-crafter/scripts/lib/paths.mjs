@@ -15,6 +15,7 @@ export const CARDS_FILE = join(REPO_ROOT, 'src', 'registry', 'videos', 'cards.ge
 export const PUBLIC_VIDEOS_DIR = join(REPO_ROOT, 'public', 'videos');
 export const BREAKDOWNS_DIR = join(VIDEOS_DIR, 'breakdowns');
 export const BREAKDOWN_SCHEMA_FILE = join(VIDEOS_DIR, 'breakdown.schema.json');
+export const PLAN_FILE = join(VIDEOS_DIR, '_plan', 'plan.json');
 export const LAYERS = ['film', 'shot', 'motion'];
 export const layerDir = (layer) => join(VIDEOS_DIR, `${layer}s`);
 

@@ -9932,14 +9932,16 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "指令前半句先出现，再补齐",
           "en": "Reveal the first half of the instruction, then complete it"
         },
-        "at": 1.376
+        "at": 1.376,
+        "uses": "motion-text-complete-the-line"
       },
       {
         "name": {
           "zh": "三问连抛，文字跟进",
           "en": "Three queries in succession with text building alongside"
         },
-        "at": 4.338
+        "at": 4.338,
+        "uses": "motion-text-question-stack"
       },
       {
         "name": {
@@ -9975,7 +9977,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "先报功能和平台，网址独占下一屏",
           "en": "Name the feature and platform, then give the URL its own screen"
         },
-        "at": 21.897
+        "at": 21.897,
+        "uses": "motion-outro-split-endcards"
       },
       {
         "name": {
@@ -10296,7 +10299,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "把重量数字和结果各写一行",
           "en": "Give the number and its benefit separate lines"
         },
-        "at": 40
+        "at": 40,
+        "uses": "motion-list-spec-lines"
       },
       {
         "name": {
@@ -10557,7 +10561,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "拿大字标出任务和完成状态",
           "en": "Large overlaid type names the task and its outcome"
         },
-        "at": 2.583
+        "at": 2.583,
+        "uses": "motion-text-status-flip"
       },
       {
         "name": {
@@ -10571,28 +10576,32 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "边横移边推近双人场景",
           "en": "Sideways tracking and a push-in on a two-person scene"
         },
-        "at": 6.958
+        "at": 6.958,
+        "uses": "motion-camera-truck-push"
       },
       {
         "name": {
           "zh": "画面从右往左扫到下一场景",
           "en": "A right-to-left sweep into the next scene"
         },
-        "at": 9.792
+        "at": 9.792,
+        "uses": "motion-transition-hard-wipe"
       },
       {
         "name": {
           "zh": "从暗场硬切回浅色品牌底",
           "en": "A hard cut from the dark scene back to the light brand background"
         },
-        "at": 11.667
+        "at": 11.667,
+        "uses": "motion-transition-dip-to-black"
       },
       {
         "name": {
           "zh": "头像收小，口号落定",
           "en": "The portrait scales down and the brand line settles"
         },
-        "at": 13.5
+        "at": 13.5,
+        "uses": "motion-outro-shrink-to-slogan"
       }
     ],
     "rhythm": null,
@@ -11709,7 +11718,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "目录快滚再停在目标行",
           "en": "Scroll the directory fast, then park on the target row"
         },
-        "at": 15.3
+        "at": 15.3,
+        "uses": "motion-list-scroll-settle"
       },
       {
         "name": {
@@ -11738,7 +11748,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "先留半句，再补全产品名",
           "en": "Hold a partial phrase, then complete the product name"
         },
-        "at": 26.4
+        "at": 26.4,
+        "uses": "motion-text-complete-the-line"
       },
       {
         "name": {
@@ -12100,7 +12111,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "用两条状态词交代等待",
           "en": "Bridge the wait with two progress labels"
         },
-        "at": 32
+        "at": 32,
+        "uses": "motion-text-status-flip"
       },
       {
         "name": {
@@ -12129,7 +12141,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "用波形把会议页接到转录",
           "en": "Connect the meeting page to its transcript with a waveform"
         },
-        "at": 61.5
+        "at": 61.5,
+        "uses": "motion-transition-waveform-to-text"
       },
       {
         "name": {
@@ -12143,14 +12156,16 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "从一个角色拉远露出角色网格",
           "en": "Pull back from one character to reveal a grid"
         },
-        "at": 75.46
+        "at": 75.46,
+        "uses": "motion-camera-pull-back-reveal"
       },
       {
         "name": {
           "zh": "主张、网址、标志分屏收尾",
           "en": "Close on separate promise, URL, and logo cards"
         },
-        "at": 82.13
+        "at": 82.13,
+        "uses": "motion-outro-split-endcards"
       }
     ],
     "rhythm": null,
@@ -12401,7 +12416,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "像打信一样逐字打出称呼",
           "en": "Type a salutation like a letter"
         },
-        "at": 2.25
+        "at": 2.25,
+        "uses": "motion-text-typewriter-letter"
       },
       {
         "name": {
@@ -13105,7 +13121,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "短黑场把动作段和收尾分开",
           "en": "Use a brief black frame sequence to separate action from the close"
         },
-        "at": 52.003
+        "at": 52.003,
+        "uses": "motion-transition-dip-to-black"
       },
       {
         "name": {
@@ -13120,7 +13137,8 @@ export const BREAKDOWN_LIBRARY: readonly BreakdownEntry[] = [
           "zh": "硬切到静态型号字卡，再单独给品牌标志",
           "en": "Hard cut to a static model card, then give the brand mark its own frame"
         },
-        "at": 58.523
+        "at": 58.523,
+        "uses": "motion-outro-split-endcards"
       }
     ],
     "rhythm": null,

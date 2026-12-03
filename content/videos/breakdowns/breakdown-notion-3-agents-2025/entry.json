@@ -302,7 +302,8 @@
         "zh": "用两条状态词交代等待",
         "en": "Bridge the wait with two progress labels"
       },
-      "at": 32
+      "at": 32,
+      "uses": "motion-text-status-flip"
     },
     {
       "name": {
@@ -331,7 +332,8 @@
         "zh": "用波形把会议页接到转录",
         "en": "Connect the meeting page to its transcript with a waveform"
       },
-      "at": 61.5
+      "at": 61.5,
+      "uses": "motion-transition-waveform-to-text"
     },
     {
       "name": {
@@ -345,14 +347,16 @@
         "zh": "从一个角色拉远露出角色网格",
         "en": "Pull back from one character to reveal a grid"
       },
-      "at": 75.46
+      "at": 75.46,
+      "uses": "motion-camera-pull-back-reveal"
     },
     {
       "name": {
         "zh": "主张、网址、标志分屏收尾",
         "en": "Close on separate promise, URL, and logo cards"
       },
-      "at": 82.13
+      "at": 82.13,
+      "uses": "motion-outro-split-endcards"
     }
   ],
   "rhythm": null,

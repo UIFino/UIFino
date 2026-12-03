@@ -45,12 +45,12 @@ description: >-
 
 完整规则和理由见《视频画面去 AI 味》。门禁会自动查其中能查的部分，查不到的靠评审。
 
-1. **圆角一把尺**：只用 0 / 8 / 16 / 24 px，加上宽高相等元素上的圆形。一条片里非圆形的圆角最多 3 档。内层圆角 = 外层圆角 − 间距。胶囊形只给唯一的主按钮。
+1. **圆角一把尺**：只用 0 / 8 / 16 / 24 px，加上宽高相等元素上的圆形。一条片里非圆形的圆角最多 3 档。内层圆角 = 外层圆角 − 间距。胶囊形只给唯一的主按钮；任务书明确要胶囊（例如标签）时，在元素上写 `data-lint-ignore="F1:任务书要求……"`。
 2. **画面上不写注释和标签**：不要「01 —」「STEP 2」、时间码、阶段名、`//` 开头的说明，也不要在画面上解释镜头手法。只允许四种字：产品界面自带的字、一句主张、紧贴目标的指向提示（4 个词以内，全片最多 3 个）、结尾卡。
 3. **不画假浏览器**：没有红黄绿三个点，没有地址栏和标签页。网页产品按这几种方式展示：全出血裁切加推近、把单个组件拎出来、真实录屏加自动聚焦、景深聚焦，网址只在结尾卡上当文字出现。设备外壳只在设备本身是主题时出现。
 4. **产品界面只用真东西**：用 `content/videos/_assets/ui/` 里我们自己模板的高清截图，或者照真实页面源码在 HTML 里渲染。不编造仪表盘、数据、头像，也不用 Lorem 和 John Doe。
 5. **字少**：每个镜头英文不超过 12 个词、中文不超过 24 个字；一帧只讲一件事。一句话停留时间不少于「字数 × 0.25 秒」，最后一句至少 2 秒。
-6. **字体与字号**：最多 2 个字体族，代码内容另算一个等宽字体。字号最多 4 档，1080p 推荐 120 / 64 / 36 / 28，最小 28px，竖屏 32px。禁止联网取字体，一律写本地 `@font-face`，`src` 指向 `assets/fonts/<字体名>.woff2`，门禁会按片中实际用到的字自动生成子集，并放好 OFL 许可文本。可选字体：中文 `noto-sans-sc`（思源黑体）、`noto-serif-sc`（思源宋体）；西文 `ibm-plex-sans`、`hanken-grotesk`、`instrument-sans`、`schibsted-grotesk`。按片子的气质在 SPEC 的 LOOK 里选一个。`inter` 也能用，但它是生成式设计的默认字体，门禁会给警告，除非产品本身用 Inter。
+6. **字体与字号**：最多 2 个字体族，代码内容另算一个等宽字体。字号最多 4 档，1080p 推荐 120 / 64 / 36 / 28，最小 28px，竖屏 32px。禁止联网取字体，一律写本地 `@font-face`，`src` 指向 `assets/fonts/<字体名>.woff2`，门禁会按片中实际用到的字自动生成子集，并放好 OFL 许可文本。可选字体：中文 `noto-sans-sc`（思源黑体）、`noto-serif-sc`（思源宋体）；西文 `ibm-plex-sans`、`hanken-grotesk`、`instrument-sans`、`schibsted-grotesk`。按片子的气质在 SPEC 的 LOOK 里选一个。`inter` 也能用，但它是生成式设计的默认字体，门禁会给警告，除非产品本身用 Inter。精选字体里没有等宽字体，要数字对齐时：`ibm-plex-sans`、`hanken-grotesk`、`noto-sans-sc` 的数字本身等宽；`instrument-sans`、`inter`、`schibsted-grotesk` 加 `font-variant-numeric: tabular-nums`（字体子集会保留这个特性）；`noto-serif-sc` 的数字做不到等宽，数字列别用它。任务书写「等宽数字」就按这条做。
 7. **颜色**：中性色最多 5 个；强调色 1 个，面积不超过 10%。不要紫蓝渐变、渐变字、彩色辉光、霓虹边。光源只有一个方向，阴影两档。
 8. **动作有目的**：每个镜头一个主动作，其余静止。标题落定后完全不动。到达用长尾缓出（`expo.out` / `power4.out`），镜头移动用 `power2.inOut`，退场用 `power3.in`，退场比入场短 40–50%。快速移动加运动模糊（`data-motion-blur="on"`）。转场要有原因，全片 3–5 种，硬切不超过接缝的三分之一。
 9. **禁止官方点名的「生成感」**：用呼吸、漂浮、脉冲循环代替真动作；每个场景同一种入场；什么都淡入加上滑；UI 弹跳；点击光圈；Logo 贴角落；开场往输入框打字；功能列表做成三张卡；标题压在调暗的截图上。
@@ -75,7 +75,8 @@ description: >-
    - 画面文案不要放数字指标（如「快 3 倍」「99.9%」）。确实需要时，在 `project/claims.json` 写明出处，否则门禁不过。
 5. 跑门禁（依次查：字段、去 AI 味静态检查、字体子集、HyperFrames lint 与 check、impeccable 反模式检测、联系表、草稿渲染）：`node .agents/skills/uifino-video-crafter/scripts/vgate.mjs content/videos/<layer>/<slug>`。读 `.gate/report.md`，亲眼看 `.gate/sheets/` 里的联系表，修到没有错误。警告要么修掉，要么在 SPEC 的「已知取舍」里写明理由。
    - 调排版时加 `--no-render` 省时间，交回前跑一次带渲染的完整门禁。
-   - 均匀抽帧的联系表会漏掉转场接缝和运动峰值，加 `--at=1.0,1.15,1.3` 在指定秒数截帧，图在 `.gate/sheets/at/`。每个转场和每次快速运动，都要看它前后几帧。
+   - 均匀抽帧的联系表会漏掉转场接缝和运动峰值，加 `--at=1.0,1.15,1.3` 在指定秒数截帧，图在 `.gate/sheets/at/`。每个转场和每次快速运动，都要看它前后几帧。每次跑门禁都会清空这个目录，下一次跑之前先看完。
+   - 自己从 `draft.mp4` 抽帧时注意：Windows 上的 ffmpeg 不支持通配符输入，拼图要逐张 `-i` 或用 `%03d` 这类序号；`-ss` 超过片长时 ffmpeg 会静默写出空文件。
    - 入场动效和字幕的第一帧本来就是空的，`first_frame_empty` 警告不用修：在 SPEC「已知取舍」写一句，`poster` 取画面完整的那一秒。
    - 换了屏幕文案（尤其换成英文或新的汉字），要重跑一次门禁，字体子集才会补上新字。
 6. 写 `PROMPT.md`：
@@ -104,7 +105,7 @@ description: >-
 ## 7. 总控：批量派活
 
 1. 一条条目一路写手，各写各的目录，互不重叠。在本机跑时同时开 2 路（批量工作流默认就是 2，可用 `concurrency` 参数改）。
-2. BRIEF 写清：层、用途、平台、时长和画幅、这条要让 AI 学会什么、起点用目录里的哪些条目、用哪张产品截图、参考片链接、必须做和不许做的事。成批的任务书写成 `content/videos/_plan/plan.json` 里的行，用 `scripts/vbrief.mjs --wave=<批次>` 生成骨架和 BRIEF；手法取自拆解的，在行里写 `implements`（拆解 id 加手法所在秒数）。
+2. BRIEF 写清：层、用途、平台、时长和画幅、这条要让 AI 学会什么、起点用目录里的哪些条目、用哪张产品截图、参考片链接、必须做和不许做的事。任务书自己也要守第 3 节：字号不低于 28px，每句话按第 5 条留够停留时间再定总时长（第二、三批各有一条因为时长给短了返工），线色要在底色上看得见。成批的任务书写成 `content/videos/_plan/plan.json` 里的行，用 `scripts/vbrief.mjs --wave=<批次>` 生成骨架和 BRIEF；手法取自拆解的，在行里写 `implements`（拆解 id 加手法所在秒数）。
 3. 写手交回后另开一路评审，最好换一家模型。REJECT 的让原写手接着改，最多 3 轮，3 轮还不过就换思路重写 BRIEF。
 4. 每轮把反复出现的问题写回本手册第 3 节或门禁规则，这是这条流水线越跑越好的办法。
 5. 进度记进 `docs/资产扩充/05-视频模板/_总览.md`，派活流水记进 `docs/进度/<日期>.md`。
@@ -139,7 +140,13 @@ description: >-
 10. **变量放错地方**：`data-composition-variables` 要声明在读它的那个场景的根元素上，或者由宿主用 `data-variable-values` 传进去；只声明在 `index.html` 根上，子场景读不到，改了也不生效。改完变量，临时换一个值跑一次 `--no-render --at=` 确认画面真的变了。脚本读到的是 `data-composition-variables` 里声明的 default，会盖过脚本里自己写的默认值，所以测试时改声明处，测完改回来。
 11. **截图对、成片不对**：门禁里的 PNG 是浏览器截图，`draft.mp4` 是逐帧渲染出来的，两者可能不一样（缓推标题那条，截图里网格铺满，成片底部 87px 断掉）。铺满画面的背景、比画布大的缩放层，要从 `draft.mp4` 里抽帧验收；没在成片上看到效果的修法，不要写进 SPEC、PROMPT 或修改记录。
 12. **渐变出色带**：大面积、明暗差很小的渐变（例如暗绿底上一圈 #1F2B24 到 #0F1712 的径向光），压成 H.264 后会分成一圈圈色带，截图里看不出来，成片里很明显；字幕或标题背后的一团柔光本身也像生成的。背景用纯色；确实要渐变，就拉开明暗差，并在 `draft.mp4` 的帧上看过。
-13. **回调在跳帧时不执行**：门禁截帧和渲染都是直接跳到某一秒，写在 `onUpdate`、`call` 里改样式的做法会漏掉。属性一律直接 tween（例如直接 tween `fontVariationSettings` 字符串）；同一属性后面的 tween 加 `immediateRender: false`，否则第 0 帧会显示后面的值。缓动按 GSAP 的定义算：power1 到 power4 分别是二次到五次曲线。
+13. **画面只能由当前时间决定**：门禁截帧和渲染都是直接跳到某一秒，截帧的秒数还可以任意排列。只按当前进度算的 `onUpdate` 可以用（`motion-data-count-up` 在 onUpdate 里按当前数值写数字，成片正确）；在 `call`、`onStart`、`onComplete` 里改样式，或在 onUpdate 里累加状态，跳过去时不一定补上，往回跳也不会复原。能直接 tween 的属性就直接 tween（例如直接 tween `fontVariationSettings` 字符串、SVG 滤镜的 `attr`）；同一属性后面的 tween 加 `immediateRender: false`，否则第 0 帧会显示后面的值。缓动按 GSAP 的定义算：power1 到 power4 分别是二次到五次曲线。
 14. **量字宽要等字体**：版式要按字宽排时，先 `document.fonts.load(...)`，在它的回调里量一次、建时间线、注册；不要在时间线回调里量 DOM（门禁报 `gsap_callback_dom_measurement`）。字号在 CSS 里写 px，门禁按字面读，写 em 会报错；标题标签直接写字号，别吃浏览器默认的 2em。
-15. **运动模糊要在成片上确认**：`data-motion-blur="on"` 写在 index.html 的根上，甩镜那条成片里有拖影；但第二批有两条加了没看到效果。加完到 `draft.mp4` 最快的那一帧确认真有拖影，没有就用 SVG `feGaussianBlur` 按速度补（见 `motion-list-scroll-settle`）。
-16. **可预期的警告**：stone、paper 这类暖灰底必然触发 impeccable 的 cream-palette；变淡但留在画面上的句子、任务书定死的短停留会触发 `line_unread`；入场动效第一帧为空会触发 `first_frame_empty`。写进 SPEC「已知取舍」就行，不用为了消警告改设计。
+15. **运动模糊要在成片上确认**：`data-motion-blur="on"` 写在 index.html 的根上，甩镜那条成片里有拖影；但第二批有两条加了没看到效果，第三批跟拍打字那条加了以后，比画布宽得多的世界层（3240px）在门禁截图里整行消失。比画布大很多的层、或者加了没效果时，改用 SVG `feGaussianBlur`，`stdDeviation` 用 `attr` 按速度补间，收尾写 0.01 别写 0（0 在部分实现里会让整层消失），见 `motion-list-scroll-settle`、`motion-camera-follow-caret`。加完到 `draft.mp4` 最快的那几帧确认：要有拖影，但每一帧的字还认得出来。
+16. **可预期的警告**：stone、paper 这类暖灰底必然触发 impeccable 的 cream-palette；变淡但留在画面上的句子、任务书定死的短停留、快切里每个只停几帧的词会触发 `line_unread`；入场动效第一帧为空会触发 `first_frame_empty`。写进 SPEC「已知取舍」就行，不用为了消警告改设计。
+17. **lint 不让 tween 布局属性**：HyperFrames lint 的 `gsap_non_transform_motion` 会拒绝 tween `left`、`top`、`fontSize` 这类属性。位置交给 `x`、`y`；字号做成 CSS 变量（例如 `--fs`）再 tween 这个变量；宽高可以直接 tween（标签长成卡片就是这样做的，见 `motion-list-tags-then-focus`）。
+18. **字号下限按缩放后算**：`text_below_floor` 看的是缩放后的实际像素。整组最后缩到 0.8 倍时，原始字号要写到 28 ÷ 0.8 = 35px 以上。
+19. **变量默认值里的撇号**：`data-composition-variables` 用单引号包 JSON，英文默认值里的撇号（let's）要写成 `&#39;`，否则 lint 报 `invalid_composition_variables_declaration`。
+20. **字体子集只看 HTML 里写着的字**：脚本拼出来的句子，默认文案也要原样写在标记里，否则子集缺字、成片掉字。
+21. **曲线运动不用插件**：没有 MotionPathPlugin 时，x 和 y 用不同的缓动就能走出弧线，光标、指针这类移动都这样做（见 `motion-text-multiplayer-edit`）。
+22. **画面素材用本库自己的成片**：缩小窗、角标说明这类需要「一段画面」的条目，用本库已发布条目的封面或成片帧（`public/videos/<id>/`），复制进本条的 `project/assets`，NOTICE 写明来自哪一条哪一秒。这不算产品界面，也不涉及第三方版权。

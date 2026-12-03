@@ -29,6 +29,12 @@ export function checkEntry(dir) {
   if (entry.layer && folder !== expectFolder) errors.push(`layer "${entry.layer}" must live under content/videos/${expectFolder}/ (found ${folder}/)`);
   if (entry.layer && id && !id.startsWith(`${entry.layer}-`)) errors.push(`folder name "${id}" must start with "${entry.layer}-"`);
 
+  // the scaffold's placeholders must be gone once a writer hands the entry over
+  if (entry.status && entry.status !== 'draft') {
+    const left = (JSON.stringify(entry).match(/待填写|To be written/g) || []).length;
+    if (left) errors.push(`${left} scaffold placeholder(s) ("待填写" / "To be written") are still in entry.json`);
+  }
+
   // canvas vs project root
   const root = readRoot(join(dir, 'project'));
   if (root.error) errors.push(`project: ${root.error}`);

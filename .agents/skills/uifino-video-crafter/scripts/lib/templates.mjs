@@ -159,6 +159,7 @@ export function indexHtml({ width, height, fps, duration, ground = '#0e0f11', in
         data-start="0"
         data-duration="${duration}"
         data-track-index="0"
+        data-track-kind="graphics"
         data-width="${width}"
         data-height="${height}"
       ></div>
@@ -175,56 +176,57 @@ export function indexHtml({ width, height, fps, duration, ground = '#0e0f11', in
 
 export function introHtml({ width, height, duration, ground = '#0e0f11', ink = '#f4f4f2' }) {
   const d = Math.max(0.6, Math.min(1.2, duration / 3));
+  // same layout as hyperframes/references/format.md and the published entries: styles first, the scene
+  // root as #root filling the mount, the timeline script after it
   return `<template id="intro-template">
-  <div data-composition-id="intro" data-width="${width}" data-height="${height}" data-duration="${duration}">
-    <h1 id="intro-title">占位标题：换成本条的场景</h1>
-    <p id="intro-sub">这个场景只是能过门禁的起点，写手用自己的场景文件替换它</p>
-    <style>
-      @font-face {
-        font-family: "Noto Sans SC";
-        src: url("assets/fonts/noto-sans-sc.woff2");
-        font-weight: 100 900;
-      }
-      @font-face {
-        font-family: "IBM Plex Sans";
-        src: url("assets/fonts/ibm-plex-sans.woff2");
-        font-weight: 100 700;
-      }
-      [data-composition-id="intro"] {
-        position: relative;
-        width: ${width}px;
-        height: ${height}px;
-        background: ${ground};
-        overflow: hidden;
-        font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
-      }
-      [data-composition-id="intro"] #intro-title {
-        position: absolute;
-        left: 160px;
-        top: 440px;
-        color: ${ink};
-        font-size: 120px;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-      }
-      [data-composition-id="intro"] #intro-sub {
-        position: absolute;
-        left: 160px;
-        top: 600px;
-        color: ${ink};
-        font-size: 64px;
-        font-weight: 400;
-      }
-    </style>
-    <script>
-      (function () {
-        const tl = gsap.timeline({ paused: true });
-        tl.fromTo("#intro-title", { y: 40 }, { y: 0, duration: ${d}, ease: "expo.out" }, 0.1);
-        window.__timelines = window.__timelines || {};
-        window.__timelines["intro"] = tl;
-      })();
-    </script>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/ibm-plex-sans.woff2");
+      font-weight: 100 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: ${ground};
+      overflow: hidden;
+      font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+    }
+    #intro-title {
+      position: absolute;
+      left: 160px;
+      top: 440px;
+      color: ${ink};
+      font-size: 120px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    #intro-sub {
+      position: absolute;
+      left: 160px;
+      top: 600px;
+      color: ${ink};
+      font-size: 64px;
+      font-weight: 400;
+    }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="${width}" data-height="${height}" data-duration="${duration}">
+    <h1 id="intro-title">换成这一条的画面</h1>
+    <p id="intro-sub">写手用自己的场景替换这个文件</p>
   </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#intro-title", { y: 40 }, { y: 0, duration: ${d}, ease: "expo.out" }, 0.1);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["intro"] = tl;
+    })();
+  </script>
 </template>
 `;
 }

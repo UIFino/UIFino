@@ -129,7 +129,7 @@
           "min": { "type": "number" },
           "max": { "type": "number" },
           "unit": { "type": "string" },
-          "role": { "enum": ["motion", "timing", "look", "content"] }
+          "role": { "enum": ["motion", "timing", "look", "content"], "description": "这一项改的是什么：motion 运动（距离、倍率、缓动），timing 时间（时长、间隔），look 外观（颜色、字号、字重），content 内容（文案、素材）" }
         }
       }
     },

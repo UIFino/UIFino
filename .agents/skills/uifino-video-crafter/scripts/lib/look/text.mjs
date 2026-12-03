@@ -18,7 +18,8 @@ const NUMBERED = [
   /^\s*0\d\s*$/,
   /^\s*\d{1,2}\s*\/\s*\d{1,2}\s*$/,
   /^\s*(step|phase|chapter|part|feature|scene|第)\s*0?\d+/i,
-  /\b\d{1,2}:\d{2}([:.]\d{1,3})?\b/,
+  // timecodes such as 00:12 or 1:05.20; the portrait aspect ratio 9:16 is copy, not a timecode
+  /\b(?!9:16\b)\d{1,2}:\d{2}([:.]\d{1,3})?\b/,
   /\bTC\s*\d/i,
 ];
 const EMOJI = /\p{Extended_Pictographic}/u;

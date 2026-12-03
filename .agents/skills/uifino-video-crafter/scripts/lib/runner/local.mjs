@@ -1,5 +1,5 @@
 // Runs the heavy steps on this machine inside the toolchain that vsetup.mjs builds at .local/video/toolchain.
-// The step scripts are the same bash the mac runner ships; on Windows they run in Git Bash.
+// The step scripts are bash; on Windows they run in Git Bash.
 import { spawn } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';

@@ -174,7 +174,8 @@
         "zh": "拿大字标出任务和完成状态",
         "en": "Large overlaid type names the task and its outcome"
       },
-      "at": 2.583
+      "at": 2.583,
+      "uses": "motion-text-status-flip"
     },
     {
       "name": {
@@ -188,28 +189,32 @@
         "zh": "边横移边推近双人场景",
         "en": "Sideways tracking and a push-in on a two-person scene"
       },
-      "at": 6.958
+      "at": 6.958,
+      "uses": "motion-camera-truck-push"
     },
     {
       "name": {
         "zh": "画面从右往左扫到下一场景",
         "en": "A right-to-left sweep into the next scene"
       },
-      "at": 9.792
+      "at": 9.792,
+      "uses": "motion-transition-hard-wipe"
     },
     {
       "name": {
         "zh": "从暗场硬切回浅色品牌底",
         "en": "A hard cut from the dark scene back to the light brand background"
       },
-      "at": 11.667
+      "at": 11.667,
+      "uses": "motion-transition-dip-to-black"
     },
     {
       "name": {
         "zh": "头像收小，口号落定",
         "en": "The portrait scales down and the brand line settles"
       },
-      "at": 13.5
+      "at": 13.5,
+      "uses": "motion-outro-shrink-to-slogan"
     }
   ],
   "rhythm": null,

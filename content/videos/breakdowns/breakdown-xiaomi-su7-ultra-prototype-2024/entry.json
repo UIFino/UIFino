@@ -267,7 +267,8 @@
         "zh": "短黑场把动作段和收尾分开",
         "en": "Use a brief black frame sequence to separate action from the close"
       },
-      "at": 52.003
+      "at": 52.003,
+      "uses": "motion-transition-dip-to-black"
     },
     {
       "name": {
@@ -282,7 +283,8 @@
         "zh": "硬切到静态型号字卡，再单独给品牌标志",
         "en": "Hard cut to a static model card, then give the brand mark its own frame"
       },
-      "at": 58.523
+      "at": 58.523,
+      "uses": "motion-outro-split-endcards"
     }
   ],
   "rhythm": null,

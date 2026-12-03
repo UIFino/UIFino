@@ -199,7 +199,8 @@
         "zh": "像打信一样逐字打出称呼",
         "en": "Type a salutation like a letter"
       },
-      "at": 2.25
+      "at": 2.25,
+      "uses": "motion-text-typewriter-letter"
     },
     {
       "name": {

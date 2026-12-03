@@ -3,6 +3,7 @@
 // vpublish <entryDir> --repack: only rebuild source/, files.json and source.zip of a published entry.
 // vpublish <entryDir>: final render in the toolchain (--quality looks), web preview MP4, poster,
 // one JPG per beat; copies them to public/videos/<id>/, marks the entry published, rebuilds the index.
+// Publishing a planned entry also links it from the breakdown techniques it implements (lib/plan-links.mjs).
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { resolveEntryDir, parseArgs, isMain, entryId, readJson, writeJson, PUBLIC_VIDEOS_DIR } from './lib/paths.mjs';
@@ -13,6 +14,7 @@ import { readText } from './lib/text.mjs';
 import { writeIndex } from './lib/index-build.mjs';
 import { packSource } from './lib/source-pack.mjs';
 import { isBreakdownDir, publishBreakdown } from './lib/breakdown.mjs';
+import { linkTechniques } from './lib/plan-links.mjs';
 
 const now = () => Date.now() / 1000;
 
@@ -88,8 +90,9 @@ export async function publish(dir) {
 
   entry.status = 'published';
   writeJson(join(dir, 'entry.json'), entry);
+  const links = linkTechniques([id]);
   const idx = writeIndex();
-  return { out, seconds: Math.round((now() - t0) * 10) / 10, count: idx.count };
+  return { out, seconds: Math.round((now() - t0) * 10) / 10, count: idx.count, links };
 }
 
 /** Rebuild source/, files.json and source.zip of an already published entry; no render. */
@@ -119,6 +122,8 @@ if (isMain(import.meta.url)) {
       process.exit(0);
     }
     const res = await publish(resolveEntryDir(pos[0]));
+    for (const l of res.links.linked) console.log(`linked ${l}`);
+    for (const k of [...res.links.kept, ...res.links.missing]) console.log(`WARN   ${k}`);
     console.log(`published to ${res.out} in ${res.seconds}s; index now lists ${res.count} entries`);
   } catch (e) {
     console.error(`vpublish: ${e.message}`);

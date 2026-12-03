@@ -1,0 +1,55 @@
+{
+  "id": "motion-camera-follow-caret",
+  "publishedAt": "2026-12-03T03:26:57.596Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 383158,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 6
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 32214,
+    "at": 5.5
+  },
+  "beats": [
+    {
+      "id": "wait",
+      "file": "beats/wait.jpg",
+      "bytes": 12463,
+      "at": 0.3
+    },
+    {
+      "id": "type",
+      "file": "beats/type.jpg",
+      "bytes": 52858,
+      "at": 1.469
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 50473,
+      "at": 2.538
+    },
+    {
+      "id": "pull",
+      "file": "beats/pull.jpg",
+      "bytes": 35130,
+      "at": 3.238
+    },
+    {
+      "id": "blink",
+      "file": "beats/blink.jpg",
+      "bytes": 32223,
+      "at": 4.388
+    },
+    {
+      "id": "rest",
+      "file": "beats/rest.jpg",
+      "bytes": 32218,
+      "at": 5.519
+    }
+  ]
+}

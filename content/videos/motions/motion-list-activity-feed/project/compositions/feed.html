@@ -1,0 +1,163 @@
+<!-- 来源：HyperFrames notification-stack、stagger-cascade、tracing-beam（只取「逐条入场、旧条按位置变暗、线跟着长」的技法），Apache-2.0，已修改 -->
+<template id="feed-template">
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/ibm-plex-sans.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #0F1712);
+      font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+    }
+    .af-seg {
+      position: absolute;
+      left: 659px;
+      width: 2px;
+      background: var(--line, #44554A);
+    }
+    .af-dot {
+      position: absolute;
+      left: 652px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ink, #ECF2EE);
+    }
+    .af-row {
+      position: absolute;
+      left: 700px;
+      width: 1200px;
+      height: 80px;
+      display: flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+    .af-time {
+      width: 170px;
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 80px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted, #8FA096);
+    }
+    .af-text {
+      font-size: 64px;
+      font-weight: 500;
+      line-height: 80px;
+      letter-spacing: -0.01em;
+      color: var(--ink, #ECF2EE);
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"times","type":"string","label":"Times, separated by | (zh and en: 09:12|09:13|09:15|09:16|09:16)","default":"09:12|09:13|09:15|09:16|09:16"},
+      {"id":"texts","type":"string","label":"Events, separated by | (zh: 收到需求|拆成三个分镜|渲染出第一版|自检通过|等你确认; en: Brief received|Split into three shots|First render done|Self-check passed|Waiting for you)","default":"收到需求|拆成三个分镜|渲染出第一版|自检通过|等你确认"},
+      {"id":"accentColor","type":"color","label":"Accent color of the last event","default":"#7FD99A"},
+      {"id":"bg","type":"color","label":"Background","default":"#0F1712"},
+      {"id":"ink","type":"color","label":"Text color","default":"#ECF2EE"},
+      {"id":"mutedColor","type":"color","label":"Time color","default":"#8FA096"},
+      {"id":"lineColor","type":"color","label":"Timeline color","default":"#44554A"},
+      {"id":"firstAt","type":"number","label":"First event appears at","default":0.4,"min":0,"max":1,"step":0.05,"unit":"s"},
+      {"id":"gaps","type":"string","label":"Seconds between events, separated by |","default":"0.45|0.7|0.4|0.9"},
+      {"id":"enterDuration","type":"number","label":"Entrance and dimming duration","default":0.3,"min":0.2,"max":0.4,"step":0.05,"unit":"s"},
+      {"id":"rise","type":"number","label":"Entrance rise","default":12,"min":0,"max":40,"step":2,"unit":"px"},
+      {"id":"lineDuration","type":"number","label":"Timeline growth duration","default":0.3,"min":0.2,"max":0.4,"step":0.05,"unit":"s"},
+      {"id":"levels","type":"string","label":"Text opacity from newest to oldest, separated by |","default":"1|0.82|0.68|0.58|0.5"},
+      {"id":"timeDim","type":"number","label":"Share of the dimming applied to the time","default":0.35,"min":0,"max":1,"step":0.05},
+      {"id":"pitch","type":"number","label":"Distance between rows","default":140,"min":110,"max":180,"step":10,"unit":"px"}
+    ]' data-composition-id="feed" data-width="1920" data-height="1080">
+  </div>
+  <script>
+    (function () {
+      var D = { times: "09:12|09:13|09:15|09:16|09:16", texts: "收到需求|拆成三个分镜|渲染出第一版|自检通过|等你确认",
+        accentColor: "#7FD99A", bg: "#0F1712", ink: "#ECF2EE", mutedColor: "#8FA096", lineColor: "#44554A", firstAt: 0.4,
+        gaps: "0.45|0.7|0.4|0.9", enterDuration: 0.3, rise: 12, lineDuration: 0.3, levels: "1|0.82|0.68|0.58|0.5",
+        timeDim: 0.35, pitch: 140 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      function nums(s) { return String(s).split("|").map(Number); }
+      var root = document.querySelector("#root");
+      root.style.setProperty("--bg", get("bg"));
+      root.style.setProperty("--ink", get("ink"));
+      root.style.setProperty("--muted", get("mutedColor"));
+      root.style.setProperty("--line", get("lineColor"));
+      var times = String(get("times")).split("|");
+      var texts = String(get("texts")).split("|");
+      var n = Math.min(times.length, texts.length);
+      var gaps = nums(get("gaps"));
+      var levels = nums(get("levels"));
+      var pitch = Number(get("pitch"));
+      var enter = Number(get("enterDuration"));
+      var rise = Number(get("rise"));
+      var lineDur = Number(get("lineDuration"));
+      var timeDim = Number(get("timeDim"));
+      var top0 = 540 - ((n - 1) * pitch) / 2;
+      var segs = [], dots = [], rows = [], tEls = [], xEls = [], start = [];
+      var t = Number(get("firstAt"));
+      for (var i = 0; i < n; i++) {
+        if (i > 0) t += gaps[i - 1];
+        start.push(t);
+        var cy = top0 + i * pitch;
+        if (i > 0) {
+          var seg = document.createElement("div");
+          seg.className = "af-seg";
+          seg.style.top = cy - pitch + "px";
+          seg.style.height = pitch + "px";
+          root.appendChild(seg);
+          segs[i] = seg;
+        }
+      }
+      for (var j = 0; j < n; j++) {
+        var cyj = top0 + j * pitch;
+        var dot = document.createElement("div");
+        dot.className = "af-dot";
+        dot.style.top = cyj - 8 + "px";
+        if (j === n - 1) dot.style.background = get("accentColor");
+        root.appendChild(dot);
+        dots[j] = dot;
+        var row = document.createElement("div");
+        row.className = "af-row";
+        row.style.top = cyj - 40 + "px";
+        var te = document.createElement("span");
+        te.className = "af-time";
+        te.textContent = times[j];
+        var xe = document.createElement("span");
+        xe.className = "af-text";
+        xe.textContent = texts[j];
+        if (j === n - 1) xe.style.color = get("accentColor");
+        row.appendChild(te);
+        row.appendChild(xe);
+        root.appendChild(row);
+        rows[j] = row;
+        tEls[j] = te;
+        xEls[j] = xe;
+      }
+      function lv(k) { return levels[Math.min(k, levels.length - 1)]; }
+      var tl = gsap.timeline({ paused: true });
+      for (var a = 0; a < n; a++) {
+        var at = start[a];
+        tl.fromTo(rows[a], { opacity: 0, y: rise }, { opacity: 1, y: 0, duration: enter, ease: "expo.out" }, at);
+        tl.fromTo(dots[a], { opacity: 0 }, { opacity: 1, duration: enter, ease: "expo.out" }, at);
+        if (a > 0) {
+          tl.fromTo(segs[a], { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: lineDur, ease: "power2.out" }, at);
+        }
+        for (var b = 0; b < a; b++) {
+          var o = lv(a - b);
+          tl.to(xEls[b], { opacity: o, duration: enter, ease: "power2.out" }, at);
+          tl.to(dots[b], { opacity: o, duration: enter, ease: "power2.out" }, at);
+          tl.to(tEls[b], { opacity: 1 - (1 - o) * timeDim, duration: enter, ease: "power2.out" }, at);
+        }
+      }
+      window.__timelines = window.__timelines || {};
+      window.__timelines["feed"] = tl;
+    })();
+  </script>
+</template>

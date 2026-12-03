@@ -246,7 +246,8 @@
         "zh": "部件近景硬切整车，补足局部与整体关系",
         "en": "Hard cut from component detail to whole car for context"
       },
-      "at": 20.563
+      "at": 20.563,
+      "uses": "motion-transition-detail-to-whole"
     },
     {
       "name": {

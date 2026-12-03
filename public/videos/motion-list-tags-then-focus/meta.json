@@ -1,0 +1,49 @@
+{
+  "id": "motion-list-tags-then-focus",
+  "publishedAt": "2026-12-03T03:26:02.722Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 86858,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 6
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 25553,
+    "at": 4
+  },
+  "beats": [
+    {
+      "id": "tags",
+      "file": "beats/tags.jpg",
+      "bytes": 29678,
+      "at": 0.89
+    },
+    {
+      "id": "settle",
+      "file": "beats/settle.jpg",
+      "bytes": 35869,
+      "at": 1.79
+    },
+    {
+      "id": "expand",
+      "file": "beats/expand.jpg",
+      "bytes": 18035,
+      "at": 2.55
+    },
+    {
+      "id": "reveal",
+      "file": "beats/reveal.jpg",
+      "bytes": 24851,
+      "at": 2.975
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 25553,
+      "at": 4.575
+    }
+  ]
+}

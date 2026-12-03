@@ -1,0 +1,55 @@
+{
+  "id": "motion-list-activity-feed",
+  "publishedAt": "2026-12-03T03:16:56.924Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 95831,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 51816,
+    "at": 4
+  },
+  "beats": [
+    {
+      "id": "first",
+      "file": "beats/first.jpg",
+      "bytes": 18474,
+      "at": 0.425
+    },
+    {
+      "id": "second",
+      "file": "beats/second.jpg",
+      "bytes": 29761,
+      "at": 1.2
+    },
+    {
+      "id": "third",
+      "file": "beats/third.jpg",
+      "bytes": 38741,
+      "at": 1.75
+    },
+    {
+      "id": "fourth",
+      "file": "beats/fourth.jpg",
+      "bytes": 44715,
+      "at": 2.4
+    },
+    {
+      "id": "last",
+      "file": "beats/last.jpg",
+      "bytes": 52048,
+      "at": 3
+    },
+    {
+      "id": "rest",
+      "file": "beats/rest.jpg",
+      "bytes": 51817,
+      "at": 4.075
+    }
+  ]
+}

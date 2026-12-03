@@ -1,0 +1,108 @@
+<!-- 来源：HyperFrames match-cut（只取「硬切、前后对位」的思路），Apache-2.0，已修改 -->
+<template id="whole-template">
+  <style>
+    @font-face {
+      font-family: "Noto Serif SC";
+      src: url("assets/fonts/noto-serif-sc.woff2");
+      font-weight: 200 900;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2");
+      font-weight: 400 700;
+      unicode-range: U+0020-007E, U+00A0-024F;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--ground, #0F1712);
+    }
+    #wh-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 192px;
+    }
+    #wh-line {
+      font-family: "Instrument Sans", "Noto Serif SC", serif;
+      font-size: 120px;
+      font-weight: 700;
+      line-height: 156px;
+      letter-spacing: -0.02em;
+      color: var(--ink, #ECF2EE);
+      text-wrap: balance;
+    }
+    .wh-row { display: block; }
+    .wh-focus {
+      position: relative;
+      display: inline-block;
+      line-height: 120px;
+    }
+    #wh-box {
+      position: absolute;
+      left: 0;
+      right: -0.02em;
+      top: -6px;
+      bottom: -6px;
+      border: 2px solid var(--accentColor, #7FD99A);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"line","type":"string","label":"Sentence (a comma starts a new line)","default":"每一支片子，都从一个细节开始"},
+      {"id":"focusText","type":"string","label":"Text to frame (must appear in the sentence)","default":"片"},
+      {"id":"ground","type":"color","label":"Ground","default":"#0F1712"},
+      {"id":"ink","type":"color","label":"Ink","default":"#ECF2EE"},
+      {"id":"accentColor","type":"color","label":"Frame line color","default":"#7FD99A"},
+      {"id":"boxDelay","type":"number","label":"Frame appears after the cut","default":0.6,"min":0.2,"max":1.5,"step":0.05,"unit":"s"},
+      {"id":"boxHold","type":"number","label":"Frame hold","default":0.6,"min":0.2,"max":1.5,"step":0.05,"unit":"s"},
+      {"id":"boxFade","type":"number","label":"Frame fade-out","default":0.3,"min":0.1,"max":1,"step":0.05,"unit":"s"}
+    ]' data-composition-id="whole" data-width="1920" data-height="1080">
+    <div id="wh-stage"><div id="wh-line"><span class="wh-row">每一支<span class="wh-focus">片<span id="wh-box"></span></span>子，</span><span class="wh-row">都从一个细节开始</span></div></div>
+  </div>
+  <script>
+    (function () {
+      var D = { line: "每一支片子，都从一个细节开始", focusText: "片", boxDelay: 0.6, boxHold: 0.6, boxFade: 0.3 };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      function el(cls, text) {
+        var s = document.createElement("span");
+        s.className = cls;
+        if (text) s.appendChild(document.createTextNode(text));
+        return s;
+      }
+      var line = String(get("line"));
+      var focus = String(get("focusText"));
+      var host = document.querySelector("#wh-line");
+      var box = document.createElement("span");
+      box.id = "wh-box";
+      var focusEl = el("wh-focus", focus);
+      focusEl.appendChild(box);
+      var rows = line.split(/(?<=[，,])/);
+      var placed = false;
+      host.textContent = "";
+      rows.forEach(function (row) {
+        var r = el("wh-row");
+        var at = placed ? -1 : row.indexOf(focus);
+        if (at >= 0) {
+          placed = true;
+          r.appendChild(document.createTextNode(row.slice(0, at)));
+          r.appendChild(focusEl);
+          r.appendChild(document.createTextNode(row.slice(at + focus.length)));
+        } else {
+          r.appendChild(document.createTextNode(row));
+        }
+        host.appendChild(r);
+      });
+      var t0 = Number(get("boxDelay"));
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#wh-box", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, t0);
+      tl.fromTo("#wh-box", { opacity: 1 }, { opacity: 0, duration: Number(get("boxFade")), ease: "power2.in", immediateRender: false }, t0 + 0.12 + Number(get("boxHold")));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["whole"] = tl;
+    })();
+  </script>
+</template>

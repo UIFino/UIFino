@@ -1,0 +1,43 @@
+{
+  "id": "motion-list-status-cascade",
+  "publishedAt": "2026-12-03T03:31:06.249Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 163270,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 69259,
+    "at": 4
+  },
+  "beats": [
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 51973,
+      "at": 0.5
+    },
+    {
+      "id": "push",
+      "file": "beats/push.jpg",
+      "bytes": 63197,
+      "at": 1.55
+    },
+    {
+      "id": "cascade",
+      "file": "beats/cascade.jpg",
+      "bytes": 65700,
+      "at": 2.7
+    },
+    {
+      "id": "rest",
+      "file": "beats/rest.jpg",
+      "bytes": 69251,
+      "at": 4.4
+    }
+  ]
+}

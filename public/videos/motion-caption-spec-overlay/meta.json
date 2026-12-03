@@ -1,0 +1,49 @@
+{
+  "id": "motion-caption-spec-overlay",
+  "publishedAt": "2026-12-03T03:22:29.212Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 151026,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 52935,
+    "at": 3
+  },
+  "beats": [
+    {
+      "id": "rule",
+      "file": "beats/rule.jpg",
+      "bytes": 47246,
+      "at": 0.75
+    },
+    {
+      "id": "lines",
+      "file": "beats/lines.jpg",
+      "bytes": 50621,
+      "at": 1.26
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 52767,
+      "at": 2.82
+    },
+    {
+      "id": "retract",
+      "file": "beats/retract.jpg",
+      "bytes": 52369,
+      "at": 4.22
+    },
+    {
+      "id": "tail",
+      "file": "beats/tail.jpg",
+      "bytes": 46974,
+      "at": 4.71
+    }
+  ]
+}

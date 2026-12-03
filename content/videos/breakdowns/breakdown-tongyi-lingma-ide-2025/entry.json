@@ -220,7 +220,8 @@
         "zh": "先列能力标签，再进入具体 IDE 任务",
         "en": "List feature labels before moving into concrete IDE tasks"
       },
-      "at": 7
+      "at": 7,
+      "uses": "motion-list-tags-then-focus"
     },
     {
       "name": {

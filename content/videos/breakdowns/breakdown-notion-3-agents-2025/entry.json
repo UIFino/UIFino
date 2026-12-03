@@ -295,7 +295,8 @@
         "zh": "把正在输入的字和光标放大",
         "en": "Enlarge the live typing and caret"
       },
-      "at": 22.96
+      "at": 22.96,
+      "uses": "motion-camera-follow-caret"
     },
     {
       "name": {
@@ -340,7 +341,8 @@
         "zh": "切近状态列，用逐行变化作证",
         "en": "Cut in on the status column and let row changes prove the edit"
       },
-      "at": 70.75
+      "at": 70.75,
+      "uses": "motion-list-status-cascade"
     },
     {
       "name": {

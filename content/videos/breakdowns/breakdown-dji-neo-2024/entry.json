@@ -254,7 +254,8 @@
         "zh": "在样片角落标明拍摄设备",
         "en": "Credit the capture device on the sample footage"
       },
-      "at": 26.927
+      "at": 26.927,
+      "uses": "motion-caption-spec-overlay"
     },
     {
       "name": {
@@ -269,7 +270,8 @@
         "zh": "把录制规格写在样片上",
         "en": "Put the recording spec on the sample footage"
       },
-      "at": 53.5
+      "at": 53.5,
+      "uses": "motion-caption-spec-overlay"
     },
     {
       "name": {

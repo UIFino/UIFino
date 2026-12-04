@@ -5,6 +5,46 @@
   "items": [
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "inline-disclosure-list",
+      "type": "registry:block",
+      "title": "Inline disclosure list",
+      "description": "Structured ledger and policy rows that smoothly expand inline detail panels with asymmetric open and close timing, single or multi-open control and reduced-motion support.",
+      "categories": [
+        "accordion"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/accordion/inline-disclosure-list/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/inline-disclosure-list/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/accordion/inline-disclosure-list/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inline-disclosure-list/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/accordion/inline-disclosure-list/examples/warranty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inline-disclosure-list/examples/warranty.tsx"
+        },
+        {
+          "path": "src/registry/blocks/accordion/inline-disclosure-list/inline-disclosure-list.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inline-disclosure-list/inline-disclosure-list.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "agent-thread",
       "type": "registry:block",
       "title": "Agent thread",
@@ -601,6 +641,47 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sliding-pill-nav",
+      "type": "registry:block",
+      "title": "Sliding pill navigation",
+      "description": "Segmented navigation bar with a pointer-following hover preview and a spring-driven active pill, roving arrow-key focus and reduced-motion support.",
+      "categories": [
+        "hover"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/hover/sliding-pill-nav/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/sliding-pill-nav/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/hover/sliding-pill-nav/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sliding-pill-nav/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/hover/sliding-pill-nav/examples/toolbar.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sliding-pill-nav/examples/toolbar.tsx"
+        },
+        {
+          "path": "src/registry/blocks/hover/sliding-pill-nav/sliding-pill-nav.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sliding-pill-nav/sliding-pill-nav.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "site-header",
       "type": "registry:block",
       "title": "Site header with destination menu",
@@ -678,6 +759,47 @@
           "path": "src/registry/blocks/pricing/pricing-tiers/pricing-tiers.tsx",
           "type": "registry:component",
           "target": "components/blocks/pricing-tiers/pricing-tiers.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "staged-status-reveal",
+      "type": "registry:block",
+      "title": "Staged status reveal",
+      "description": "Sequential check and milestone rows that enter in causal order with subtle badge follow-through, instant initial render and replayable transitions.",
+      "categories": [
+        "reveal"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/reveal/staged-status-reveal/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/staged-status-reveal/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/reveal/staged-status-reveal/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/staged-status-reveal/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/reveal/staged-status-reveal/examples/shipments.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/staged-status-reveal/examples/shipments.tsx"
+        },
+        {
+          "path": "src/registry/blocks/reveal/staged-status-reveal/staged-status-reveal.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/staged-status-reveal/staged-status-reveal.tsx"
         }
       ]
     },
@@ -791,6 +913,47 @@
           "path": "src/registry/blocks/sidebars/workspace-sidebar/workspace-switcher.tsx",
           "type": "registry:component",
           "target": "components/blocks/workspace-sidebar/workspace-switcher.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hairline-spotlight-grid",
+      "type": "registry:block",
+      "title": "Hairline spotlight grid",
+      "description": "Interactive tile grid where pointer proximity illuminates nearby 1px borders across shared coordinates, remaining crisp when idle or under reduced motion.",
+      "categories": [
+        "spotlight"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/spotlight/hairline-spotlight-grid/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/hairline-spotlight-grid/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/spotlight/hairline-spotlight-grid/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hairline-spotlight-grid/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/spotlight/hairline-spotlight-grid/examples/shortcuts.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hairline-spotlight-grid/examples/shortcuts.tsx"
+        },
+        {
+          "path": "src/registry/blocks/spotlight/hairline-spotlight-grid/hairline-spotlight-grid.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hairline-spotlight-grid/hairline-spotlight-grid.tsx"
         }
       ]
     },

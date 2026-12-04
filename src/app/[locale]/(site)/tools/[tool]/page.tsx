@@ -7,31 +7,41 @@ import { LoadingGridSkeleton } from "@/components/patterns/state-views";
 import { PageJsonLd } from "@/components/seo/json-ld";
 import { BackgroundStudioView } from "@/features/tools/background-studio";
 import { ColorsStudioView } from "@/features/tools/colors-studio";
+import { GeneratorPage, generatorMetadata } from "@/features/tools/generator-studio/generator-page";
 import { MotionStudioView } from "@/features/tools/motion-studio";
 import { ShadowStudioView } from "@/features/tools/shadow-studio";
 import { TypographyStudioView } from "@/features/tools/typography-studio";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { getSeoPage } from "@/registry/seo";
-import { isToolStudioId, TOOL_STUDIO_IDS } from "@/registry/tools";
+import { defaultToolPreset, findGeneratorTool, GENERATOR_TOOLS, isToolStudioId, TOOL_STUDIO_IDS } from "@/registry/tools";
 
 export function generateStaticParams() {
-  return TOOL_STUDIO_IDS.map((studio) => ({ studio }));
+  return [
+    ...TOOL_STUDIO_IDS.map((tool) => ({ tool })),
+    ...GENERATOR_TOOLS.map(({ id: tool }) => ({ tool }))
+  ];
 }
 
-interface StudioPageProps {
-  readonly params: Promise<{ locale: string; studio: string }>;
+interface ToolPageProps {
+  readonly params: Promise<{ locale: string; tool: string }>;
 }
 
-export async function generateMetadata({ params }: StudioPageProps): Promise<Metadata> {
-  const { locale, studio } = await params;
-  return buildPageMetadata(getSeoPage(locale, ["tools", studio]));
+export async function generateMetadata({ params }: ToolPageProps): Promise<Metadata> {
+  const { locale, tool: id } = await params;
+  if (isToolStudioId(id)) return buildPageMetadata(getSeoPage(locale, ["tools", id]));
+
+  const tool = findGeneratorTool(id);
+  if (!tool) notFound();
+  return generatorMetadata(locale, tool, defaultToolPreset(tool));
 }
 
-export default async function ToolsStudioPage({ params }: StudioPageProps) {
-  const { locale, studio } = await params;
+export default async function ToolPage({ params }: ToolPageProps) {
+  const { locale, tool: studio } = await params;
   setRequestLocale(locale);
   if (!isToolStudioId(studio)) {
-    notFound();
+    const tool = findGeneratorTool(studio);
+    if (!tool) notFound();
+    return <GeneratorPage locale={locale} tool={tool} preset={defaultToolPreset(tool)} />;
   }
 
   const t = await getTranslations("tools");

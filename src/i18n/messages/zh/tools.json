@@ -6,5 +6,31 @@
   "studioColors": "配色对比",
   "studioType": "字号排版",
   "studioMotion": "交互动效",
-  "sampleOverlay": "叠加首屏压测内容"
+  "sampleOverlay": "叠加首屏压测内容",
+  "wall": {
+    "title": "工具",
+    "all": "全部",
+    "searchPlaceholder": "搜索效果或工具",
+    "empty": "没有匹配的工具",
+    "clear": "清空筛选",
+    "copyCss": "复制 CSS",
+    "copied": "已复制 CSS",
+    "studio": "工作室"
+  },
+  "generator": {
+    "shuffle": "随机",
+    "toggleOn": "开",
+    "toggleOff": "关",
+    "reset": "重置",
+    "presets": "预设",
+    "copy": "复制",
+    "copiedFormat": "已复制 {format}",
+    "download": "下载 {format}",
+    "stageFill": "铺满",
+    "stageContent": "叠内容",
+    "sampleTitle": "把注意力留给内容",
+    "sampleBody": "背景要衬托文字，不要和文字抢。",
+    "samplePrimary": "开始使用",
+    "sampleSecondary": "了解更多"
+  }
 }

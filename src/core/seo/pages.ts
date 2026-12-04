@@ -277,6 +277,22 @@ export function resolveSeoPage(
     );
   }
 
+  if (channel.id === "tools" && second !== undefined) {
+    const tool = index.studios.find((entry) => entry.id === first);
+    const preset = tool?.items?.find((entry) => entry.id === second);
+    if (!tool || !preset) {
+      return undefined;
+    }
+    return resolveDetail(
+      channel,
+      preset,
+      [channel.id, tool.id, preset.id],
+      [...crumbs, { name: assetName(tool, locale), path: segmentsToPath([channel.id, tool.id]) }],
+      `${channel.nameEn} · ${tool.nameEn}`,
+      locale
+    );
+  }
+
   if (second !== undefined) {
     return undefined;
   }
@@ -302,6 +318,13 @@ export function listSeoPageSegments(index: SeoContentIndex): readonly (readonly 
     }
     for (const asset of getChannelAssets(index, channel.id)) {
       pages.push([channel.id, asset.id]);
+    }
+    if (channel.id === "tools") {
+      for (const tool of index.studios) {
+        for (const preset of tool.items ?? []) {
+          pages.push([channel.id, tool.id, preset.id]);
+        }
+      }
     }
   }
   return pages;

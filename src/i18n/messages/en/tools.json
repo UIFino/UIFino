@@ -6,5 +6,31 @@
   "studioColors": "Colors",
   "studioType": "Typography",
   "studioMotion": "Motion",
-  "sampleOverlay": "Hero contrast overlay"
+  "sampleOverlay": "Hero contrast overlay",
+  "wall": {
+    "title": "Tools",
+    "all": "All",
+    "searchPlaceholder": "Search effects or tools",
+    "empty": "No tools match",
+    "clear": "Clear filters",
+    "copyCss": "Copy CSS",
+    "copied": "CSS copied",
+    "studio": "Studio"
+  },
+  "generator": {
+    "shuffle": "Shuffle",
+    "toggleOn": "On",
+    "toggleOff": "Off",
+    "reset": "Reset",
+    "presets": "Presets",
+    "copy": "Copy",
+    "copiedFormat": "{format} copied",
+    "download": "Download {format}",
+    "stageFill": "Fill",
+    "stageContent": "With content",
+    "sampleTitle": "Let the content lead",
+    "sampleBody": "A background should support the words, not compete with them.",
+    "samplePrimary": "Get started",
+    "sampleSecondary": "Learn more"
+  }
 }

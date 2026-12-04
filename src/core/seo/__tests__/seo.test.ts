@@ -111,6 +111,26 @@ const INDEX: SeoContentIndex = {
       summaryEn: "Shadows",
       titleZh: "CSS 阴影生成器",
       titleEn: "CSS Shadow Generator"
+    },
+    {
+      id: "css-pattern",
+      nameZh: "CSS 图案",
+      nameEn: "CSS Patterns",
+      summaryZh: "图案",
+      summaryEn: "Patterns",
+      titleZh: "CSS 背景图案生成器",
+      titleEn: "CSS Background Pattern Generator",
+      items: [
+        {
+          id: "polka-dots",
+          nameZh: "复古波点",
+          nameEn: "Polka Dots",
+          summaryZh: "波点",
+          summaryEn: "Dots",
+          titleZh: "复古波点 · CSS 背景图案生成器",
+          titleEn: "Polka Dots · CSS Background Pattern Generator"
+        }
+      ]
     }
   ]
 };
@@ -195,6 +215,14 @@ describe("page resolution", () => {
     expect(item?.breadcrumbs.at(-2)).toEqual({ name: "首屏", path: "/components/hero" });
   });
 
+  it("resolves generator presets under their tool", () => {
+    const preset = resolveSeoPage(INDEX, "zh", ["tools", "css-pattern", "polka-dots"]);
+    expect(preset?.title).toBe("复古波点 · CSS 背景图案生成器");
+    expect(preset?.breadcrumbs.at(-2)).toEqual({ name: "CSS 图案", path: "/tools/css-pattern" });
+    expect(resolveSeoPage(INDEX, "zh", ["tools", "css-pattern", "nope"])).toBeUndefined();
+    expect(resolveSeoPage(INDEX, "zh", ["tools", "shadow", "polka-dots"])).toBeUndefined();
+  });
+
   it("returns undefined for unknown channels, assets and over-deep paths", () => {
     expect(resolveSeoPage(INDEX, "en", ["preview"])).toBeUndefined();
     expect(resolveSeoPage(INDEX, "en", ["catalog", "nope"])).toBeUndefined();
@@ -233,6 +261,7 @@ describe("sitemap", () => {
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toContain("https://uifino.com/en/components/hero/hero-split-cli");
     expect(urls).toContain("https://uifino.com/zh/tools/shadow");
+    expect(urls).toContain("https://uifino.com/en/tools/css-pattern/polka-dots");
   });
 
   it("never includes preview canvases or API routes", () => {

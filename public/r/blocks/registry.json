@@ -103,6 +103,118 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "artifact-split-pane",
+      "type": "registry:block",
+      "title": "Conversation & artifact split pane",
+      "description": "Two-pane AI workspace pairing an instruction thread on the left with a versioned preview, source and diff artifact inspector on the right, stacking cleanly on narrow screens.",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "empty",
+        "input-group",
+        "select",
+        "skeleton",
+        "spinner",
+        "table",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/ai-chat/artifact-split-pane/artifact-split-pane.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/artifact-split-pane/artifact-split-pane.tsx"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/artifact-split-pane/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/artifact-split-pane/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/artifact-split-pane/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/artifact-split-pane/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/artifact-split-pane/examples/empty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/artifact-split-pane/examples/empty.tsx"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/artifact-split-pane/examples/error.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/artifact-split-pane/examples/error.tsx"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/artifact-split-pane/examples/loading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/artifact-split-pane/examples/loading.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "prompt-composer",
+      "type": "registry:block",
+      "title": "Multimodal prompt composer",
+      "description": "Multimodal prompt workbench with model selector, removable file attachment chips, citation mode switch, starter prompts and loading, empty and error states.",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "empty",
+        "input-group",
+        "kbd",
+        "select",
+        "skeleton",
+        "spinner",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/ai-chat/prompt-composer/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/prompt-composer/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/prompt-composer/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/prompt-composer/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/prompt-composer/examples/empty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/prompt-composer/examples/empty.tsx"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/prompt-composer/examples/error.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/prompt-composer/examples/error.tsx"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/prompt-composer/examples/loading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/prompt-composer/examples/loading.tsx"
+        },
+        {
+          "path": "src/registry/blocks/ai-chat/prompt-composer/prompt-composer.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/prompt-composer/prompt-composer.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "passkey-sign-in",
       "type": "registry:block",
       "title": "Passkey sign-in",
@@ -467,6 +579,63 @@
           "path": "src/registry/blocks/footers/site-footer/site-footer.tsx",
           "type": "registry:component",
           "target": "components/blocks/site-footer/site-footer.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "api-key-permissions",
+      "type": "registry:block",
+      "title": "API keys & scoped permissions",
+      "description": "Scoped API key manager with create dialog, granular read and write resource matrix, one-time secret copy banner, revoke confirmation and four operational states.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "dialog",
+        "empty",
+        "input",
+        "label",
+        "select",
+        "skeleton",
+        "table"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/forms/api-key-permissions/api-key-permissions.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/api-key-permissions/api-key-permissions.tsx"
+        },
+        {
+          "path": "src/registry/blocks/forms/api-key-permissions/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/api-key-permissions/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/forms/api-key-permissions/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/api-key-permissions/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/forms/api-key-permissions/examples/empty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/api-key-permissions/examples/empty.tsx"
+        },
+        {
+          "path": "src/registry/blocks/forms/api-key-permissions/examples/error.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/api-key-permissions/examples/error.tsx"
+        },
+        {
+          "path": "src/registry/blocks/forms/api-key-permissions/examples/loading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/api-key-permissions/examples/loading.tsx"
         }
       ]
     },
@@ -1008,6 +1177,62 @@
           "path": "src/registry/blocks/stats/kpi-strip/kpi-strip.tsx",
           "type": "registry:component",
           "target": "components/blocks/kpi-strip/kpi-strip.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "quota-usage-card",
+      "type": "registry:block",
+      "title": "Segmented quota & usage card",
+      "description": "Billing-cycle resource panel with a proportional multi-segment storage bar, per-quota threshold alerts, configurable spend cap dialog and four operational states.",
+      "categories": [
+        "stats"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "dialog",
+        "empty",
+        "label",
+        "progress",
+        "select",
+        "skeleton",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/stats/quota-usage-card/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/quota-usage-card/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/stats/quota-usage-card/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/quota-usage-card/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/stats/quota-usage-card/examples/empty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/quota-usage-card/examples/empty.tsx"
+        },
+        {
+          "path": "src/registry/blocks/stats/quota-usage-card/examples/error.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/quota-usage-card/examples/error.tsx"
+        },
+        {
+          "path": "src/registry/blocks/stats/quota-usage-card/examples/loading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/quota-usage-card/examples/loading.tsx"
+        },
+        {
+          "path": "src/registry/blocks/stats/quota-usage-card/quota-usage-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/quota-usage-card/quota-usage-card.tsx"
         }
       ]
     },

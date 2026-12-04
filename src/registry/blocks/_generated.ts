@@ -2,6 +2,8 @@
 import type { BlockEntry } from "./types";
 import { meta as inlineDisclosureListMeta } from "./accordion/inline-disclosure-list/meta";
 import { meta as agentThreadMeta } from "./ai-chat/agent-thread/meta";
+import { meta as artifactSplitPaneMeta } from "./ai-chat/artifact-split-pane/meta";
+import { meta as promptComposerMeta } from "./ai-chat/prompt-composer/meta";
 import { meta as passkeySignInMeta } from "./auth/passkey-sign-in/meta";
 import { meta as featureBentoMeta } from "./bento/feature-bento/meta";
 import { meta as commandPaletteMeta } from "./command/command-palette/meta";
@@ -10,6 +12,7 @@ import { meta as ctaClosingMeta } from "./cta/cta-closing/meta";
 import { meta as learningEmptyMeta } from "./empty/learning-empty/meta";
 import { meta as faqSplitMeta } from "./faq/faq-split/meta";
 import { meta as siteFooterMeta } from "./footers/site-footer/meta";
+import { meta as apiKeyPermissionsMeta } from "./forms/api-key-permissions/meta";
 import { meta as storeSettingsMeta } from "./forms/store-settings/meta";
 import { meta as heroLiveMetricsMeta } from "./hero/hero-live-metrics/meta";
 import { meta as heroProductPanelMeta } from "./hero/hero-product-panel/meta";
@@ -22,6 +25,7 @@ import { meta as testimonialWallMeta } from "./reviews/testimonial-wall/meta";
 import { meta as workspaceSidebarMeta } from "./sidebars/workspace-sidebar/meta";
 import { meta as hairlineSpotlightGridMeta } from "./spotlight/hairline-spotlight-grid/meta";
 import { meta as kpiStripMeta } from "./stats/kpi-strip/meta";
+import { meta as quotaUsageCardMeta } from "./stats/quota-usage-card/meta";
 import { meta as serviceDirectoryMeta } from "./tables/service-directory/meta";
 
 export const BLOCK_ENTRIES: readonly BlockEntry[] = [
@@ -40,6 +44,24 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
       "error": () => import("./ai-chat/agent-thread/examples/error"),
       "loading": () => import("./ai-chat/agent-thread/examples/loading"),
       "working": () => import("./ai-chat/agent-thread/examples/working")
+    }
+  },
+  {
+    meta: artifactSplitPaneMeta,
+    examples: {
+      "default": () => import("./ai-chat/artifact-split-pane/examples/default"),
+      "empty": () => import("./ai-chat/artifact-split-pane/examples/empty"),
+      "error": () => import("./ai-chat/artifact-split-pane/examples/error"),
+      "loading": () => import("./ai-chat/artifact-split-pane/examples/loading")
+    }
+  },
+  {
+    meta: promptComposerMeta,
+    examples: {
+      "default": () => import("./ai-chat/prompt-composer/examples/default"),
+      "empty": () => import("./ai-chat/prompt-composer/examples/empty"),
+      "error": () => import("./ai-chat/prompt-composer/examples/error"),
+      "loading": () => import("./ai-chat/prompt-composer/examples/loading")
     }
   },
   {
@@ -104,6 +126,15 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
       "failed": () => import("./footers/site-footer/examples/failed"),
       "invalid": () => import("./footers/site-footer/examples/invalid"),
       "subscribed": () => import("./footers/site-footer/examples/subscribed")
+    }
+  },
+  {
+    meta: apiKeyPermissionsMeta,
+    examples: {
+      "default": () => import("./forms/api-key-permissions/examples/default"),
+      "empty": () => import("./forms/api-key-permissions/examples/empty"),
+      "error": () => import("./forms/api-key-permissions/examples/error"),
+      "loading": () => import("./forms/api-key-permissions/examples/loading")
     }
   },
   {
@@ -191,6 +222,15 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
       "empty": () => import("./stats/kpi-strip/examples/empty"),
       "error": () => import("./stats/kpi-strip/examples/error"),
       "loading": () => import("./stats/kpi-strip/examples/loading")
+    }
+  },
+  {
+    meta: quotaUsageCardMeta,
+    examples: {
+      "default": () => import("./stats/quota-usage-card/examples/default"),
+      "empty": () => import("./stats/quota-usage-card/examples/empty"),
+      "error": () => import("./stats/quota-usage-card/examples/error"),
+      "loading": () => import("./stats/quota-usage-card/examples/loading")
     }
   },
   {

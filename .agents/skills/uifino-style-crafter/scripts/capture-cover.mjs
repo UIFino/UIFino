@@ -1,32 +1,11 @@
 #!/usr/bin/env node
-/**
- * UIFino Real 16:10 Showcase Cover Capturer for Styles
- *
- * Captures frameless, full-bleed 1440x900 (16:10) screenshots directly from
- * /{locale}/style-preview/{slug}?mode={dark|light} using a single headless Edge/Chrome CDP session.
- *
- * Saves 4 crisp JPEGs into public/styles/<slug>/:
- *   - cover-dark.jpg      (Chinese Dark)
- *   - cover-light.jpg     (Chinese Light)
- *   - cover-en-dark.jpg   (English Dark)
- *   - cover-en-light.jpg  (English Light)
- *
- * Usage:
- *   node .agents/skills/uifino-style-crafter/scripts/capture-cover.mjs <slug> [slug2 ...] [--base http://localhost:3000]
- *   node .agents/skills/uifino-style-crafter/scripts/capture-cover.mjs --all [--base http://localhost:3000]
- */
-
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawn } from "node:child_process";
 
 function parseArgs(argv) {
-  const out = {
-    slugs: [],
-    all: false,
-    base: "http://localhost:3000"
-  };
+  const out = { slugs: [], all: false, base: "http://localhost:3000" };
   for (let i = 2; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === "--base") out.base = argv[++i];
@@ -47,10 +26,22 @@ function discoverCraftedStyleSlugs() {
     .sort();
 }
 
+function findHeadlessShellInCache() {
+  const cacheRoot = path.join(os.homedir(), ".cache", "hyperframes", "chrome", "chrome-headless-shell");
+  if (!fs.existsSync(cacheRoot)) return undefined;
+  for (const ver of fs.readdirSync(cacheRoot)) {
+    const candidate = path.join(cacheRoot, ver, "chrome-headless-shell-linux64", "chrome-headless-shell");
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return undefined;
+}
+
 function resolveBrowserExecutable() {
   if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) {
     return process.env.CHROME_PATH;
   }
+  const headlessShell = findHeadlessShellInCache();
+  if (headlessShell) return headlessShell;
   const candidates = [
     "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
     "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
@@ -90,10 +81,19 @@ async function createCdpClient(wsUrl) {
   });
 
   return {
-    send(method, params = {}) {
+    send(method, params = {}, timeoutMs = 18000) {
       const id = nextId++;
       return new Promise((resolve, reject) => {
-        pending.set(id, { resolve, reject });
+        const timer = setTimeout(() => {
+          if (pending.has(id)) {
+            pending.delete(id);
+            resolve({});
+          }
+        }, timeoutMs);
+        pending.set(id, {
+          resolve: (v) => { clearTimeout(timer); resolve(v); },
+          reject: (e) => { clearTimeout(timer); reject(e); }
+        });
         ws.send(JSON.stringify({ id, method, params }));
       });
     },
@@ -113,7 +113,7 @@ if (slugs.length === 0) {
 
 const browser = resolveBrowserExecutable();
 if (!browser) {
-  console.error("[FAIL] No Edge or Chrome executable found. Set CHROME_PATH env variable.");
+  console.error("[FAIL] No headless Chrome/Edge executable found. Set CHROME_PATH env variable.");
   process.exit(1);
 }
 
@@ -125,7 +125,7 @@ try {
     process.exit(1);
   }
 } catch {
-  console.error(`[FAIL] Cannot reach ${baseUrl}. Start the dev/prod server first (e.g. pnpm dev).`);
+  console.error(`[FAIL] Cannot reach ${baseUrl}. Start the dev/prod server first.`);
   process.exit(1);
 }
 
@@ -136,6 +136,11 @@ const child = spawn(
   browser,
   [
     "--headless=new",
+    "--no-sandbox",
+    "--disable-setuid-sandbox",
+    "--disable-dev-shm-usage",
+    "--disable-breakpad",
+    "--disable-crash-reporter",
     "--disable-gpu",
     "--no-first-run",
     "--no-default-browser-check",
@@ -238,10 +243,8 @@ try {
   cdp.close();
   console.log(`[DONE] Captured 16:10 dark/light ZH+EN real showcase covers for ${slugs.length} style(s).`);
 } finally {
-  child.kill();
+  child.kill("SIGKILL");
   try {
     fs.rmSync(profileDir, { recursive: true, force: true });
-  } catch {
-    // Ignore temp profile cleanup errors on Windows
-  }
+  } catch {}
 }

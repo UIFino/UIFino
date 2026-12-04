@@ -76,7 +76,13 @@ export type StyleSurfaceEffect =
   | "bento-ring"
   | "brutalist-offset"
   | "soft-tactile"
-  | "retro-terminal";
+  | "retro-terminal"
+  | "gilt-folio"
+  | "amber-hud"
+  | "tactile-lip"
+  | "organic-linen"
+  | "luxury-hairline"
+  | "dense-console";
 
 export interface LocalizedText {
   readonly zh: string;

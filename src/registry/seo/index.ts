@@ -5,7 +5,8 @@ import {
   type SeoComponentCategoryEntry,
   type SeoContentIndex,
   type SeoMarkdownDocument,
-  type SeoPageDescriptor
+  type SeoPageDescriptor,
+  type SeoToolEntry
 } from "@/core/seo";
 import { compileStyleDesignMd } from "@/core/styles";
 import { buildAiMarkdownPath } from "../ai/shared";
@@ -13,7 +14,7 @@ import { CATALOG_ITEMS, findCatalogBrandById } from "../catalog";
 import { listBlockCategoryGroups } from "../blocks";
 import { findUiStyleBySlug, STYLE_ITEMS } from "../styles";
 import { TEMPLATE_ITEMS } from "../templates";
-import { TOOL_STUDIOS } from "../tools";
+import { GENERATOR_TOOLS, TOOL_STUDIOS, type GeneratorToolSpec } from "../tools";
 import { VIDEO_CARD_ITEMS } from "../videos";
 import { SEO_CHANNELS, SEO_HOME_COPY } from "./copy";
 
@@ -34,6 +35,30 @@ function hexOrUndefined(color: string): string | undefined {
 
 function optional<K extends string, V>(key: K, value: V | undefined): Partial<Record<K, V>> {
   return value === undefined ? {} : ({ [key]: value } as Record<K, V>);
+}
+
+/** A generator page plus one child page per preset after the first (the first is the tool page itself). */
+function generatorSeoEntry(tool: GeneratorToolSpec): SeoToolEntry {
+  return {
+    id: tool.id,
+    nameZh: tool.name.zh,
+    nameEn: tool.name.en,
+    summaryZh: tool.summary.zh,
+    summaryEn: tool.summary.en,
+    titleZh: tool.seoTitle.zh,
+    titleEn: tool.seoTitle.en,
+    keywords: tool.keywords,
+    items: tool.presets.slice(1).map((preset) => ({
+      id: preset.id,
+      nameZh: preset.name.zh,
+      nameEn: preset.name.en,
+      summaryZh: `「${preset.name.zh}」是${tool.name.zh}的预设，可在线调整参数，复制 CSS 或 Tailwind 代码。${tool.summary.zh}`,
+      summaryEn: `${preset.name.en} is a ${tool.name.en} preset: tweak it live and copy the CSS or Tailwind code. ${tool.summary.en}`,
+      titleZh: `${preset.name.zh} · ${tool.seoTitle.zh}`,
+      titleEn: `${preset.name.en} · ${tool.seoTitle.en}`,
+      keywords: [...tool.keywords, ...(preset.tags ?? [])]
+    }))
+  };
 }
 
 function buildIndex(): SeoContentIndex {
@@ -102,16 +127,19 @@ function buildIndex(): SeoContentIndex {
     ...(video.breakdown ? { schemaType: "TechArticle" as const } : {})
   }));
 
-  const studios: SeoAssetEntry[] = TOOL_STUDIOS.map((studio) => ({
-    id: studio.id,
-    nameZh: studio.nameZh,
-    nameEn: studio.nameEn,
-    summaryZh: studio.descZh,
-    summaryEn: studio.descEn,
-    titleZh: studio.seoTitleZh,
-    titleEn: studio.seoTitleEn,
-    keywords: [studio.seoTitleEn, studio.tag]
-  }));
+  const studios: SeoToolEntry[] = [
+    ...TOOL_STUDIOS.map((studio) => ({
+      id: studio.id,
+      nameZh: studio.nameZh,
+      nameEn: studio.nameEn,
+      summaryZh: studio.descZh,
+      summaryEn: studio.descEn,
+      titleZh: studio.seoTitleZh,
+      titleEn: studio.seoTitleEn,
+      keywords: [studio.seoTitleEn, studio.tag]
+    })),
+    ...GENERATOR_TOOLS.map(generatorSeoEntry)
+  ];
 
   return {
     home: SEO_HOME_COPY,

@@ -77,6 +77,11 @@ export interface SeoComponentCategoryEntry extends SeoAssetEntry {
   readonly items: readonly SeoAssetEntry[];
 }
 
+/** A tool page; generators list their non-default presets as child pages at `/tools/{tool}/{preset}`. */
+export interface SeoToolEntry extends SeoAssetEntry {
+  readonly items?: readonly SeoAssetEntry[];
+}
+
 export interface SeoContentIndex {
   readonly home: SeoSiteCopy;
   readonly channels: readonly SeoChannelEntry[];
@@ -85,7 +90,7 @@ export interface SeoContentIndex {
   readonly components: readonly SeoComponentCategoryEntry[];
   readonly templates: readonly SeoAssetEntry[];
   readonly videos: readonly SeoAssetEntry[];
-  readonly studios: readonly SeoAssetEntry[];
+  readonly studios: readonly SeoToolEntry[];
 }
 
 export interface SeoImage {

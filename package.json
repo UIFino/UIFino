@@ -10,12 +10,15 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "test": "vitest run",
-    "gate": "pnpm blocks:check && pnpm typecheck && pnpm lint && pnpm test && pnpm build",
+    "gate": "pnpm blocks:check && pnpm tools:check && pnpm typecheck && pnpm lint && pnpm test && pnpm build",
     "build:cf": "opennextjs-cloudflare build",
     "preview:cf": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy:cf": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "blocks:build": "node scripts/blocks/build-registry.mjs",
-    "blocks:check": "node scripts/blocks/build-registry.mjs --check && node scripts/blocks/lint.mjs"
+    "blocks:check": "node scripts/blocks/build-registry.mjs --check && node scripts/blocks/lint.mjs",
+    "tools:check": "node scripts/tools/check.mjs",
+    "tools:sheet": "node scripts/tools/sheet.mjs",
+    "tools:new": "node scripts/tools/new.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.13",

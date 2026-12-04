@@ -1,11 +1,11 @@
 # 参数实验室与MCP沙盒
 
 - **模块定位**：实现可视化前端参数工具台（背景生成器、阴影与表面令牌实验室）以及面向 AI 编程助手的 MCP 协议接入配置与多维智能检索沙盒。
-- **对应代码**：`src/features/tools/`、`src/app/[locale]/(site)/tools/`（接入页和 MCP 接口已移交 [AI接入](./AI接入.md)）
+- **对应代码**：`src/features/tools/{background,shadow,colors,typography,motion}-studio/`、`studio-shell/`（接入页和 MCP 接口已移交 [AI接入](./AI接入.md)；工具频道的卡片墙、生成器和路由由 [工具箱](./工具箱.md) 接管）
 - **所属里程碑**：[M7](../roadmap.md#里程碑总览)
 - **前端设计规范**：[前端设计](../前端设计.md)
 - **当前状态**：已完成
-- **最近更新时间**：2026-12-02
+- **最近更新时间**：2026-12-03
 
 ## 1. 职责与边界
 - **负责**：
@@ -30,6 +30,7 @@
 - 在 `/api/mcp` 提供真实可被编辑器直接连接的 MCP Streamable HTTP 端点。
 
 ## 7. 改动历史
+- 2026-12-03：工具频道改为铺量，`/tools` 总览、路由和新生成器移交 [工具箱](./工具箱.md)（M12）；本文档只管五个工作室本身。
 - 2026-12-02：AI 接入部分移交 [AI接入](./AI接入.md)。旧的四环实现（6 个「搜或取」工具、可复制的规则包、规则匹配沙盒、`scripts/uifino-cli.mjs`）被新模块替换；本模块只保留五大参数工作室。
 - 2026-12-02：「接入到AI」云端地址由解析不到的 `https://mcp.uifino.dev/mcp` 改为 `https://uifino.com/api/mcp`（取自 `core/site`），`/api/mcp` 返回的 shadcn 安装命令同步改为 `uifino.com`；工具总览与 `/tools/[studio]` 白名单改读 `registry/tools/studios.ts`；两个频道页及五个工作室接入独立标题描述与结构化数据（见 [搜索与AI曝光](./搜索与AI曝光.md)）。
 - 2026-11-28：落地第 5 工作室「交互动效（`/tools/motion`）」并全面升级背景遮罩、三档阴影与圆角卡尺、OKLCH 色阶与组件体检、Utopia 流体字阶；落地「接入到 AI」四环体系（真实 `/api/mcp` JSON-RPC 端点、`/r/registry.json` 与 `/r/[name]` 兼容注册表、`scripts/uifino-cli.mjs`、Skill/Rules 护栏包与透明检索沙盒）。

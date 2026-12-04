@@ -73,6 +73,7 @@ src/app/...                 page.tsx 里 generateMetadata + <PageJsonLd>；独�
 - `/.well-known/agent-skills/` 技能发现入口已由 [AI接入](./AI接入.md) 提供；MCP 服务卡片（`/.well-known/ai-catalog.json`）待约定稳定后再接。
 
 ## 7. 改动历史
+- 2026-12-03：工具频道新增生成器和预设页（见 [工具箱](./工具箱.md)）。`studios` 索引改为 `SeoToolEntry`，生成器带 `items`（除第一个外的预设），解析 `/tools/{工具}/{预设}` 三级网址并列入站点地图；预设页标题为「预设名 · 工具搜索标题」，描述由预设名拼工具简介。
 - 2026-12-02：`/md/` 路由与 [AI接入](./AI接入.md) 共用：新增组件、模板、视频、指南四个频道并改为构建时生成；`llms.txt` 的「Connect AI agents」一节换成新的工具名，并加上接入指南、技能文件、设计规则的地址；`/llms.txt`、`/llms-full.txt` 改为构建时生成。
 - 2026-12-02：创建模块。落地每页元数据与 JSON-LD、sitemap、robots（Content-Signal 全开）、`llms.txt` / `llms-full.txt`、`/md/` Markdown 版本、`/og/` 分享卡片、预览页 noindex；元数据强制写入 `<head>`；修复 `uifino.dev` 占位域名并收口到 `src/core/site/`。
 

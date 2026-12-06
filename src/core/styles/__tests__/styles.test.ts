@@ -166,4 +166,29 @@ describe("core/styles engine", () => {
       ])
     ).toEqual(["landing", "commerce"]);
   });
+
+  it("resolves bespoke physics for gilt-folio, amber-hud, and tactile-lip archetypes", () => {
+    const folio = resolveStylePlaygroundPhysics(
+      { ...MOCK_BRUTAL_STYLE, surfaceEffect: "gilt-folio", defaultRadius: 4 },
+      "light"
+    );
+    expect(folio.fontDisplayCss).toBe("var(--font-serif)");
+    expect(folio.hasTopHeavyRule).toBe(true);
+
+    const radar = resolveStylePlaygroundPhysics(
+      { ...MOCK_BRUTAL_STYLE, surfaceEffect: "amber-hud", defaultRadius: 4 },
+      "dark"
+    );
+    expect(radar.fontDisplayCss).toBe("var(--font-mono)");
+    expect(radar.hasScanlines).toBe(true);
+
+    const duo = resolveStylePlaygroundPhysics(
+      { ...MOCK_BRUTAL_STYLE, surfaceEffect: "tactile-lip", defaultRadius: 16 },
+      "light"
+    );
+    expect(duo.borderWidthPx).toBe(2);
+    expect(duo.badgeRadiusPx).toBe(999);
+    expect(duo.cardShadow).toContain("0 4px 0px");
+    expect(duo.buttonShadow).toContain("0 4px 0px");
+  });
 });

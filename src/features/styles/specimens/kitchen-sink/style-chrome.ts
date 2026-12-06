@@ -42,6 +42,7 @@ export function buildKitchenSinkChrome(
   const { palette } = p;
   const isDark = p.mode === "dark";
   const isBrutal = style.surfaceEffect === "brutalist-offset";
+  const isTactileLip = style.surfaceEffect === "tactile-lip";
   const collapsedGrid = p.isHairlineGrid && p.cardRadiusPx === 0;
 
   const card: CSSProperties = collapsedGrid
@@ -76,7 +77,7 @@ export function buildKitchenSinkChrome(
     borderStyle: "solid",
     borderWidth: `${p.borderWidthPx}px`,
     borderRadius: `${p.ctrlRadiusPx}px`,
-    boxShadow: isBrutal ? p.buttonShadow : "none"
+    boxShadow: isBrutal ? p.buttonShadow : isTactileLip ? `0 3px 0px ${palette.border}` : "none"
   };
 
   const btnOutline: CSSProperties = {
@@ -85,7 +86,8 @@ export function buildKitchenSinkChrome(
     borderColor: palette.border,
     borderStyle: "solid",
     borderWidth: `${p.borderWidthPx}px`,
-    borderRadius: `${p.ctrlRadiusPx}px`
+    borderRadius: `${p.ctrlRadiusPx}px`,
+    boxShadow: isTactileLip ? `0 3px 0px ${palette.border}` : "none"
   };
 
   const btnGhost: CSSProperties = {
@@ -105,7 +107,7 @@ export function buildKitchenSinkChrome(
     borderStyle: "solid",
     borderWidth: `${p.borderWidthPx}px`,
     borderRadius: `${p.ctrlRadiusPx}px`,
-    boxShadow: isBrutal ? p.buttonShadow : "none"
+    boxShadow: isBrutal ? p.buttonShadow : isTactileLip ? `0 3px 0px ${palette.border}` : "none"
   };
 
   const input: CSSProperties = {

@@ -19,6 +19,17 @@ function hexWithAlpha(hex: string, alpha: number): string {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
+function darkenHex(hex: string, factor: number): string {
+  const clean = hex.trim().replace(/^#/, "");
+  if (clean.length !== 6) return hex;
+  const scale = (v: number) => Math.max(0, Math.min(255, Math.round(v * factor)));
+  const r = scale(Number.parseInt(clean.slice(0, 2), 16));
+  const g = scale(Number.parseInt(clean.slice(2, 4), 16));
+  const b = scale(Number.parseInt(clean.slice(4, 6), 16));
+  if ([r, g, b].some(Number.isNaN)) return hex;
+  return `#${[r, g, b].map((c) => c.toString(16).padStart(2, "0")).join("")}`;
+}
+
 export function resolveStylePlaygroundPhysics(
   style: UiStyleSpec,
   mode: ThemeMode,
@@ -27,12 +38,6 @@ export function resolveStylePlaygroundPhysics(
   const palette = mode === "light" ? style.light : style.dark;
   const baseRadius = radiusOverride ?? style.defaultRadius;
   const ctrlRadiusPx = baseRadius === 0 ? 0 : Math.max(4, Math.round(baseRadius * 0.65));
-  const badgeRadiusPx =
-    style.surfaceEffect === "frosted-glass" || style.surfaceEffect === "bento-ring"
-      ? 999
-      : baseRadius === 0
-        ? 0
-        : Math.max(2, Math.round(baseRadius * 0.5));
 
   const isHairlineGrid = style.surfaceEffect === "hairline";
   const isFlatMono = style.surfaceEffect === "flat-mono";
@@ -43,15 +48,27 @@ export function resolveStylePlaygroundPhysics(
   const isRetro = style.surfaceEffect === "retro-terminal";
   const isCleanSaas = style.surfaceEffect === "soft-shadow";
   const isBento = style.surfaceEffect === "bento-ring";
+  const isGiltFolio = style.surfaceEffect === "gilt-folio";
+  const isAmberHud = style.surfaceEffect === "amber-hud";
+  const isTactileLip = style.surfaceEffect === "tactile-lip";
+  const isOrganicLinen = style.surfaceEffect === "organic-linen";
+  const isLuxuryHairline = style.surfaceEffect === "luxury-hairline";
+  const isDenseConsole = style.surfaceEffect === "dense-console";
 
-  const borderWidthPx = isNeoBrutal ? 2 : 1;
+  const badgeRadiusPx =
+    isFrosted || isBento || isTactileLip || isOrganicLinen
+      ? 999
+      : baseRadius === 0
+        ? 0
+        : Math.max(2, Math.round(baseRadius * 0.5));
 
-  // Separate primary action button colors from high-visibility signal colors
-  // so luminous accents (like acid lime on white) stay crisp without muddy darkening.
+  const borderWidthPx = isNeoBrutal || isTactileLip ? 2 : 1;
+
   const accentLuminance = hexToRelativeLuminance(palette.accent);
   const accentSurfaceContrast = computeContrastRatio(palette.accent, palette.surface).ratio;
   const accentIsLuminousOnLight = mode === "light" && accentLuminance > 0.45;
-  const useMonochromeAction = isHairlineGrid || isFlatMono || accentIsLuminousOnLight;
+  const useMonochromeAction =
+    !isTactileLip && (isHairlineGrid || isFlatMono || accentIsLuminousOnLight);
 
   const actionBg = useMonochromeAction ? palette.ink : palette.accent;
   const actionFg = useMonochromeAction
@@ -85,6 +102,42 @@ export function resolveStylePlaygroundPhysics(
     const hardColor = mode === "light" ? "#111111" : palette.accent;
     cardShadow = `4px 4px 0px ${hardColor}`;
     buttonShadow = `3px 3px 0px ${hardColor}`;
+  } else if (isTactileLip) {
+    cardShadow = `0 4px 0px ${palette.border}`;
+    buttonShadow = `0 4px 0px ${darkenHex(actionBg, 0.72)}`;
+  } else if (isGiltFolio) {
+    cardShadow =
+      mode === "light"
+        ? "inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 10px 26px -14px rgba(30, 24, 16, 0.12)"
+        : "inset 0 1px 0 rgba(223, 184, 107, 0.14), 0 14px 30px -14px rgba(0, 0, 0, 0.65)";
+  } else if (isAmberHud) {
+    cardShadow =
+      mode === "dark"
+        ? `inset 0 1px 0 ${hexWithAlpha(palette.accent, 0.14)}, 0 10px 24px -12px rgba(0, 0, 0, 0.72)`
+        : "0 1px 3px rgba(18, 17, 14, 0.07)";
+    inputInsetShadow =
+      mode === "dark"
+        ? "inset 0 1px 3px rgba(0, 0, 0, 0.65)"
+        : "inset 0 1px 2px rgba(18, 17, 14, 0.06)";
+  } else if (isOrganicLinen) {
+    cardShadow =
+      mode === "light"
+        ? "0 8px 24px -10px rgba(42, 52, 40, 0.08)"
+        : "0 12px 28px -12px rgba(0, 0, 0, 0.5)";
+  } else if (isLuxuryHairline) {
+    cardShadow =
+      mode === "dark"
+        ? `inset 0 1px 0 ${hexWithAlpha(palette.accent, 0.2)}`
+        : "0 6px 20px -12px rgba(15, 15, 15, 0.08)";
+  } else if (isDenseConsole) {
+    cardShadow =
+      mode === "light"
+        ? "0 1px 2px rgba(15, 23, 42, 0.05)"
+        : "inset 0 1px 0 rgba(255, 255, 255, 0.04)";
+    inputInsetShadow =
+      mode === "light"
+        ? "inset 0 1px 2px rgba(15, 23, 42, 0.06)"
+        : "inset 0 1px 2px rgba(0, 0, 0, 0.45)";
   } else if (isCleanSaas) {
     cardShadow =
       mode === "light"
@@ -128,13 +181,14 @@ export function resolveStylePlaygroundPhysics(
       : "rgba(255, 255, 255, 0.82)"
     : palette.elevated;
 
-  const fontDisplayCss = isRetro
-    ? "var(--font-mono)"
-    : style.fonts.serif
-      ? "var(--font-serif)"
-      : "var(--font-sans)";
+  const fontDisplayCss =
+    isRetro || isAmberHud
+      ? "var(--font-mono)"
+      : style.fonts.serif || isGiltFolio
+        ? "var(--font-serif)"
+        : "var(--font-sans)";
 
-  const fontBodyCss = isRetro ? "var(--font-mono)" : "var(--font-sans)";
+  const fontBodyCss = isRetro || isAmberHud ? "var(--font-mono)" : "var(--font-sans)";
 
   return {
     mode,
@@ -161,9 +215,9 @@ export function resolveStylePlaygroundPhysics(
     fontDisplayCss,
     fontBodyCss,
     letterSpacing: style.fonts.tracking,
-    uppercaseLabels: isRetro || isSwiss,
+    uppercaseLabels: isRetro || isAmberHud || isSwiss || isLuxuryHairline,
     hasAmbientOrbs: isFrosted,
-    hasScanlines: isRetro,
-    hasTopHeavyRule: isSwiss
+    hasScanlines: isRetro || (isAmberHud && mode === "dark"),
+    hasTopHeavyRule: isSwiss || isGiltFolio
   };
 }

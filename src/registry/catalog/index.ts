@@ -10,11 +10,16 @@ import { partifulAppSpec } from "./apps/partiful-app";
 import { perplexityAppSpec } from "./apps/perplexity-app";
 import { stravaAppSpec } from "./apps/strava-app";
 import { things3AppSpec } from "./apps/things-3-app";
+import { onePasswordSpec } from "./websites/1password";
 import { airbnbSpec } from "./websites/airbnb";
 import { airbyteSpec } from "./websites/airbyte";
 import { analogueSpec } from "./websites/analogue";
 import { anyscaleSpec } from "./websites/anyscale";
+import { appleSpec } from "./websites/apple";
+import { ashbySpec } from "./websites/ashby";
+import { asteriskMagSpec } from "./websites/asterisk-mag";
 import { axiomSpec } from "./websites/axiom";
+import { bellroySpec } from "./websites/bellroy";
 import { brexSpec } from "./websites/brex";
 import { brilliantSpec } from "./websites/brilliant";
 import { calComSpec } from "./websites/cal-com";
@@ -33,6 +38,7 @@ import { dragonflySpec } from "./websites/dragonfly";
 import { drizzleSpec } from "./websites/drizzle";
 import { dubSpec } from "./websites/dub";
 import { elevenlabsSpec } from "./websites/elevenlabs";
+import { elicitSpec } from "./websites/elicit";
 import { endelSpec } from "./websites/endel";
 import { everyToSpec } from "./websites/every-to";
 import { exaSpec } from "./websites/exa";
@@ -40,10 +46,12 @@ import { familyWalletSpec } from "./websites/family-wallet";
 import { flightySpec } from "./websites/flighty";
 import { folkSpec } from "./websites/folk";
 import { framerSpec } from "./websites/framer";
+import { functionHealthSpec } from "./websites/function-health";
 import { ghostSpec } from "./websites/ghost";
 import { hashnodeSpec } from "./websites/hashnode";
 import { infisicalSpec } from "./websites/infisical";
 import { joshComeauSpec } from "./websites/josh-comeau";
+import { klimTypeSpec } from "./websites/klim-type";
 import { langfuseSpec } from "./websites/langfuse";
 import { layersSpec } from "./websites/layers";
 import { lemonSqueezySpec } from "./websites/lemon-squeezy";
@@ -90,6 +98,7 @@ import { tailscaleSpec } from "./websites/tailscale";
 import { tailwindcssSpec } from "./websites/tailwindcss";
 import { teenageEngineeringSpec } from "./websites/teenage-engineering";
 import { timescaleSpec } from "./websites/timescale";
+import { trezorSpec } from "./websites/trezor";
 import { triggerDevSpec } from "./websites/trigger-dev";
 import { tursoSpec } from "./websites/turso";
 import { twentySpec } from "./websites/twenty";
@@ -116,11 +125,16 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   supabaseSpec,
   notionSpec,
   resendSpec,
+  onePasswordSpec,
   airbnbSpec,
   airbyteSpec,
   analogueSpec,
   anyscaleSpec,
+  appleSpec,
+  ashbySpec,
+  asteriskMagSpec,
   axiomSpec,
+  bellroySpec,
   brexSpec,
   brilliantSpec,
   calComSpec,
@@ -138,6 +152,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   drizzleSpec,
   dubSpec,
   elevenlabsSpec,
+  elicitSpec,
   endelSpec,
   everyToSpec,
   exaSpec,
@@ -145,10 +160,12 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   flightySpec,
   folkSpec,
   framerSpec,
+  functionHealthSpec,
   ghostSpec,
   hashnodeSpec,
   infisicalSpec,
   joshComeauSpec,
+  klimTypeSpec,
   langfuseSpec,
   layersSpec,
   lemonSqueezySpec,
@@ -189,6 +206,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   tailwindcssSpec,
   teenageEngineeringSpec,
   timescaleSpec,
+  trezorSpec,
   triggerDevSpec,
   tursoSpec,
   twentySpec,

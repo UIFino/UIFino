@@ -78,11 +78,11 @@ export function CatalogRightInspector({
       ? `${item.fonts.display} / ${item.fonts.body}`
       : item.fonts.display;
 
-  const openAltCss = `/* ${item.name} Free Open-Source Font Stack */\n--font-sans: "${openAlt.split("+")[0]?.trim() || "Inter"}", system-ui, sans-serif;\n--font-mono: "${openAlt.split("+")[1]?.trim() || "JetBrains Mono"}", ui-monospace, monospace;`;
+  const openAltCss = `/* ${item.name} Free Open-Source Font Stack */\n--font-sans: "${openAlt.split("+")[0]?.trim() || "Inter"}", system-ui, sans-serif;\n--font-mono: "${openAlt.split("+").at(-1)?.trim() || "JetBrains Mono"}", ui-monospace, monospace;`;
   const matchingTemplates = findTemplatesForSkin(item.id).slice(0, 3);
 
   return (
-    <aside className="border-t border-hairline bg-surface/40 xl:sticky xl:top-[calc(var(--header-h)+44px)] xl:h-[calc(100dvh-var(--header-h)-44px)] xl:overflow-y-auto xl:border-t-0 xl:border-l">
+    <aside className="min-w-0 overflow-x-hidden border-t border-hairline bg-surface/40 xl:sticky xl:top-[calc(var(--header-h)+44px)] xl:h-[calc(100dvh-var(--header-h)-44px)] xl:overflow-y-auto xl:border-t-0 xl:border-l">
       {/* Region 1: Brand Title + Primary Delivery Actions */}
       <div className="grid gap-3 border-b border-hairline p-4">
         <div className="flex items-start justify-between gap-2">
@@ -201,23 +201,23 @@ export function CatalogRightInspector({
       </div>
 
       {/* Region 4: Clean 3-Row Typography + Radius */}
-      <div className="grid gap-2.5 p-4">
+      <div className="grid min-w-0 gap-2.5 p-4">
         <div className="eyebrow-mono">{isZh ? "字体排印与几何" : "TYPOGRAPHY & GEOMETRY"}</div>
 
-        <div className="grid gap-2 font-mono text-[11.5px]">
-          <div className="flex items-baseline justify-between gap-2">
+        <div className="grid min-w-0 gap-2 font-mono text-[11.5px]">
+          <div className="flex min-w-0 items-baseline justify-between gap-2">
             <span className="shrink-0 text-muted">{isZh ? "标题 / 正文" : "Display / Body"}</span>
-            <span className="truncate text-right text-ink">
+            <span className="min-w-0 truncate text-right text-ink">
               {displayFontLine} · {item.fonts.tracking}
             </span>
           </div>
 
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex min-w-0 items-baseline justify-between gap-2">
             <span className="shrink-0 text-muted">{isZh ? "数据 / 等宽" : "Monospace"}</span>
-            <span className="truncate text-right text-ink">{item.fonts.mono}</span>
+            <span className="min-w-0 truncate text-right text-ink">{item.fonts.mono}</span>
           </div>
 
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center justify-between gap-2">
             <span className="shrink-0 text-muted">{isZh ? "开源平替" : "Open Alt"}</span>
             <button
               type="button"
@@ -230,7 +230,7 @@ export function CatalogRightInspector({
             </button>
           </div>
 
-          <div className="flex items-baseline justify-between gap-2 border-t border-hairline pt-2">
+          <div className="flex min-w-0 items-baseline justify-between gap-2 border-t border-hairline pt-2">
             <span className="shrink-0 text-muted">{isZh ? "默认圆角" : "Default Radius"}</span>
             <span className="text-ink">{item.defaultRadius}</span>
           </div>

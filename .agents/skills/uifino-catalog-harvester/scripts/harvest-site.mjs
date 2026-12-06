@@ -275,6 +275,7 @@ async function dismissBlockingOverlays(cdp, isLoginPage = false) {
           .cky-consent-container,
           .osano-cm-window,
           #usercentrics-root,
+          #transcend-consent-manager,
           #cookie-notice,
           [id*="cookie-banner" i],
           [class*="cookie-banner" i],
@@ -303,51 +304,68 @@ async function dismissBlockingOverlays(cdp, isLoginPage = false) {
       // Hide floating bottom-right chat / AI assistant launchers and fixed/sticky cookie consent bars
       const vw0 = window.innerWidth;
       const vh0 = window.innerHeight;
-      const cookieRe = /(we use cookies|analytics cookies|storing of cookies|cookie settings|cookie preferences|cookie notice|cookie policy|accept all cookies|consent to the use of|uses cookies|essential cookies)/i;
+      const cookieRe = /(we use cookies|analytics cookies|storing of cookies|cookie settings|cookie preferences|cookie notice|cookie policy|accept all cookies|consent to the use of|uses cookies|essential cookies|cookies on |personalized advertising)/i;
       const consentBtnRe = /^(accept all|accept|accept cookies|accept all cookies|accept non-essential cookies|reject|reject all|reject non-essential cookies|reject all cookies|decline|decline all|okay|ok|got it|agree|allow all)$/i;
-      for (const el of Array.from(document.querySelectorAll("button, a, iframe, div, aside, section, form"))) {
-        const cs = getComputedStyle(el);
-        if (cs.position !== "fixed" && cs.position !== "sticky") continue;
-        const r = el.getBoundingClientRect();
-        if (r.width === 0 || r.height === 0) continue;
-        const isBottomRightLauncher =
-          cs.position === "fixed" &&
-          r.right >= vw0 - 64 &&
-          r.bottom >= vh0 - 64 &&
-          r.width <= 240 &&
-          r.height <= 96 &&
-          r.top >= vh0 * 0.6;
-        const lbl = (
-          (el.getAttribute("aria-label") || "") +
-          " " +
-          (el.getAttribute("title") || "") +
-          " " +
-          (el.innerText || "")
-        )
-          .slice(0, 80)
-          .toLowerCase();
-        const isChatOrAssistant =
-          lbl.includes("ask assistant") ||
-          lbl.includes("open chat") ||
-          lbl.includes("support chat") ||
-          lbl.includes("intercom") ||
-          (isBottomRightLauncher && (r.width <= 84 || lbl.includes("chat") || lbl.includes("assistant") || lbl.includes("help")));
-        if (isChatOrAssistant) {
-          el.style.setProperty("display", "none", "important");
-          continue;
+      const roots = [document];
+      const visited = new Set([document]);
+      for (let ri = 0; ri < roots.length; ri++) {
+        const root = roots[ri];
+        for (const host of Array.from(root.querySelectorAll("*"))) {
+          if (host.shadowRoot && !visited.has(host.shadowRoot)) {
+            visited.add(host.shadowRoot);
+            roots.push(host.shadowRoot);
+          }
         }
-        if (r.height <= 420 && r.height < vh0 * 0.55) {
-          const fullTxt = (el.innerText || "").replace(/\\s+/g, " ").trim();
-          if (fullTxt.length > 15 && fullTxt.length < 900 && cookieRe.test(fullTxt)) {
-            const btns = Array.from(el.querySelectorAll("button, a[role='button'], input[type='button']"));
-            for (const b of btns) {
-              const bt = (b.innerText || b.value || "").replace(/\\s+/g, " ").trim();
-              if (consentBtnRe.test(bt)) {
-                try { b.click(); } catch {}
-                break;
+      }
+      for (const root of roots) {
+        for (const el of Array.from(root.querySelectorAll("button, a, iframe, div, aside, section, form, dialog, nav, article"))) {
+          const cs = getComputedStyle(el);
+          if (cs.position !== "fixed" && cs.position !== "sticky") continue;
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) continue;
+          const isBottomRightLauncher =
+            cs.position === "fixed" &&
+            r.right >= vw0 - 64 &&
+            r.bottom >= vh0 - 64 &&
+            r.width <= 240 &&
+            r.height <= 96 &&
+            r.top >= vh0 * 0.6;
+          const lbl = (
+            (el.getAttribute("aria-label") || "") +
+            " " +
+            (el.getAttribute("title") || "") +
+            " " +
+            (el.innerText || el.textContent || "")
+          )
+            .slice(0, 80)
+            .toLowerCase();
+          const isChatOrAssistant =
+            lbl.includes("ask assistant") ||
+            lbl.includes("open chat") ||
+            lbl.includes("support chat") ||
+            lbl.includes("intercom") ||
+            lbl.includes("ai docs") ||
+            (isBottomRightLauncher && (r.width <= 84 || lbl.includes("chat") || lbl.includes("assistant") || lbl.includes("help")));
+          if (isChatOrAssistant) {
+            el.style.setProperty("display", "none", "important");
+            continue;
+          }
+          if (r.height <= 460 && r.height < vh0 * 0.6) {
+            const fullTxt = (el.innerText || el.textContent || "").replace(/\\s+/g, " ").trim();
+            if (fullTxt.length > 15 && fullTxt.length < 1200 && cookieRe.test(fullTxt)) {
+              const btns = Array.from(el.querySelectorAll("button, a[role='button'], input[type='button']"));
+              for (const b of btns) {
+                const bt = (b.innerText || b.value || b.textContent || "").replace(/\\s+/g, " ").trim();
+                if (consentBtnRe.test(bt)) {
+                  try { b.click(); } catch {}
+                  break;
+                }
+              }
+              el.style.setProperty("display", "none", "important");
+              if (root.host) {
+                root.host.style.setProperty("display", "none", "important");
               }
             }
-            el.style.setProperty("display", "none", "important");
           }
         }
       }
@@ -506,19 +524,27 @@ async function normalizeForFullPageCapture(cdp) {
         if (isTopNav && cs.position === "fixed") {
           el.style.setProperty("position", "absolute", "important");
           el.style.setProperty("top", Math.max(0, Math.round(r.top)) + "px", "important");
-          el.style.setProperty("left", "0px", "important");
-          el.style.setProperty("right", "0px", "important");
+          if (r.width >= vw * 0.7) {
+            el.style.setProperty("left", "0px", "important");
+            el.style.setProperty("right", "0px", "important");
+          } else {
+            el.style.setProperty("left", Math.max(0, Math.round(r.left)) + "px", "important");
+            el.style.setProperty("width", Math.round(r.width) + "px", "important");
+          }
           el.style.setProperty("z-index", "9999", "important");
           continue;
         }
 
         if (cs.position === "fixed") {
+          const hasInteractiveChild = Boolean(el.querySelector("h1, main, nav, a, button"));
           const isHiddenOverlay =
-            cs.pointerEvents === "none" || cs.opacity === "0" || cs.visibility === "hidden";
+            cs.opacity === "0" ||
+            cs.visibility === "hidden" ||
+            (cs.pointerEvents === "none" && !hasInteractiveChild);
           const isBottomAnchored =
             (cs.bottom !== "auto" && parseFloat(cs.bottom) <= 64 && r.height <= 360) ||
             (r.bottom >= vh - 80 && r.top >= vh * 0.45 && r.height <= 360);
-          if ((isHiddenOverlay && !el.querySelector("h1, main")) || isBottomAnchored) {
+          if ((isHiddenOverlay && !hasInteractiveChild) || isBottomAnchored) {
             el.style.setProperty("display", "none", "important");
           } else if (r.width >= vw * 0.85 && r.height >= vh * 0.75 && r.top <= 10) {
             el.style.setProperty("position", "absolute", "important");
@@ -550,8 +576,8 @@ async function normalizeForFullPageCapture(cdp) {
           node.getAttribute("role") !== "tooltip" &&
           node.getAttribute("role") !== "menu" &&
           node.getAttribute("aria-hidden") !== "true" &&
-          !node.closest('[role="tooltip"], [role="dialog"], [role="menu"], [data-state="closed"], [aria-hidden="true"]') &&
-          !/tooltip|popover|dropdown|opt-out|sr-only|skip-to/i.test(String(node.className || "") + " " + String(node.id || ""))
+          !node.closest('[role="tooltip"], [role="dialog"], [role="menu"], [data-state="closed"], [aria-hidden="true"], [aria-roledescription="slide"], [class*="carousel" i], [class*="slider" i], [class*="ticker" i], [class*="marquee" i], [class*="swiper" i]') &&
+          !/tooltip|popover|dropdown|opt-out|sr-only|skip-to|carousel|slider|slide|ticker|marquee/i.test(String(node.className || "") + " " + String(node.id || ""))
         ) {
           const nr = node.getBoundingClientRect();
           if (nr.width >= 60 && nr.height >= 20) {

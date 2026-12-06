@@ -4,7 +4,9 @@ import { meta as inlineDisclosureListMeta } from "./accordion/inline-disclosure-
 import { meta as agentThreadMeta } from "./ai-chat/agent-thread/meta";
 import { meta as artifactSplitPaneMeta } from "./ai-chat/artifact-split-pane/meta";
 import { meta as promptComposerMeta } from "./ai-chat/prompt-composer/meta";
+import { meta as otpVerificationCardMeta } from "./auth/otp-verification-card/meta";
 import { meta as passkeySignInMeta } from "./auth/passkey-sign-in/meta";
+import { meta as ssoSplitSignInMeta } from "./auth/sso-split-sign-in/meta";
 import { meta as featureBentoMeta } from "./bento/feature-bento/meta";
 import { meta as commandPaletteMeta } from "./command/command-palette/meta";
 import { meta as rollingNumberMeta } from "./counters/rolling-number/meta";
@@ -14,6 +16,7 @@ import { meta as faqSplitMeta } from "./faq/faq-split/meta";
 import { meta as siteFooterMeta } from "./footers/site-footer/meta";
 import { meta as apiKeyPermissionsMeta } from "./forms/api-key-permissions/meta";
 import { meta as storeSettingsMeta } from "./forms/store-settings/meta";
+import { meta as webhookEndpointDialogMeta } from "./forms/webhook-endpoint-dialog/meta";
 import { meta as heroLiveMetricsMeta } from "./hero/hero-live-metrics/meta";
 import { meta as heroProductPanelMeta } from "./hero/hero-product-panel/meta";
 import { meta as heroTiltedPanelsMeta } from "./hero/hero-tilted-panels/meta";
@@ -26,6 +29,7 @@ import { meta as workspaceSidebarMeta } from "./sidebars/workspace-sidebar/meta"
 import { meta as hairlineSpotlightGridMeta } from "./spotlight/hairline-spotlight-grid/meta";
 import { meta as kpiStripMeta } from "./stats/kpi-strip/meta";
 import { meta as quotaUsageCardMeta } from "./stats/quota-usage-card/meta";
+import { meta as invoiceLedgerTableMeta } from "./tables/invoice-ledger-table/meta";
 import { meta as serviceDirectoryMeta } from "./tables/service-directory/meta";
 
 export const BLOCK_ENTRIES: readonly BlockEntry[] = [
@@ -65,6 +69,15 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
     }
   },
   {
+    meta: otpVerificationCardMeta,
+    examples: {
+      "default": () => import("./auth/otp-verification-card/examples/default"),
+      "empty": () => import("./auth/otp-verification-card/examples/empty"),
+      "error": () => import("./auth/otp-verification-card/examples/error"),
+      "loading": () => import("./auth/otp-verification-card/examples/loading")
+    }
+  },
+  {
     meta: passkeySignInMeta,
     examples: {
       "default": () => import("./auth/passkey-sign-in/examples/default"),
@@ -72,6 +85,15 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
       "error": () => import("./auth/passkey-sign-in/examples/error"),
       "loading": () => import("./auth/passkey-sign-in/examples/loading"),
       "sent": () => import("./auth/passkey-sign-in/examples/sent")
+    }
+  },
+  {
+    meta: ssoSplitSignInMeta,
+    examples: {
+      "default": () => import("./auth/sso-split-sign-in/examples/default"),
+      "empty": () => import("./auth/sso-split-sign-in/examples/empty"),
+      "error": () => import("./auth/sso-split-sign-in/examples/error"),
+      "loading": () => import("./auth/sso-split-sign-in/examples/loading")
     }
   },
   {
@@ -144,6 +166,15 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
       "error": () => import("./forms/store-settings/examples/error"),
       "loading": () => import("./forms/store-settings/examples/loading"),
       "saving": () => import("./forms/store-settings/examples/saving")
+    }
+  },
+  {
+    meta: webhookEndpointDialogMeta,
+    examples: {
+      "default": () => import("./forms/webhook-endpoint-dialog/examples/default"),
+      "empty": () => import("./forms/webhook-endpoint-dialog/examples/empty"),
+      "error": () => import("./forms/webhook-endpoint-dialog/examples/error"),
+      "loading": () => import("./forms/webhook-endpoint-dialog/examples/loading")
     }
   },
   {
@@ -231,6 +262,15 @@ export const BLOCK_ENTRIES: readonly BlockEntry[] = [
       "empty": () => import("./stats/quota-usage-card/examples/empty"),
       "error": () => import("./stats/quota-usage-card/examples/error"),
       "loading": () => import("./stats/quota-usage-card/examples/loading")
+    }
+  },
+  {
+    meta: invoiceLedgerTableMeta,
+    examples: {
+      "default": () => import("./tables/invoice-ledger-table/examples/default"),
+      "empty": () => import("./tables/invoice-ledger-table/examples/empty"),
+      "error": () => import("./tables/invoice-ledger-table/examples/error"),
+      "loading": () => import("./tables/invoice-ledger-table/examples/loading")
     }
   },
   {

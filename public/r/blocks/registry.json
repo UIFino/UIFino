@@ -215,6 +215,60 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "otp-verification-card",
+      "type": "registry:block",
+      "title": "Six-digit OTP verification card",
+      "description": "Step-up six-digit OTP verification card built on input-otp with auto-advance, formatted paste normalization, resend countdown and four operational states.",
+      "categories": [
+        "auth"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "empty",
+        "input-otp",
+        "label",
+        "skeleton",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/auth/otp-verification-card/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification-card/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/auth/otp-verification-card/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification-card/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/auth/otp-verification-card/examples/empty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification-card/examples/empty.tsx"
+        },
+        {
+          "path": "src/registry/blocks/auth/otp-verification-card/examples/error.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification-card/examples/error.tsx"
+        },
+        {
+          "path": "src/registry/blocks/auth/otp-verification-card/examples/loading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification-card/examples/loading.tsx"
+        },
+        {
+          "path": "src/registry/blocks/auth/otp-verification-card/otp-verification-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification-card/otp-verification-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "passkey-sign-in",
       "type": "registry:block",
       "title": "Passkey sign-in",
@@ -267,6 +321,59 @@
           "path": "src/registry/blocks/auth/passkey-sign-in/passkey-sign-in.tsx",
           "type": "registry:component",
           "target": "components/blocks/passkey-sign-in/passkey-sign-in.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sso-split-sign-in",
+      "type": "registry:block",
+      "title": "Enterprise SAML SSO split sign-in",
+      "description": "Two-pane enterprise sign-in with automatic email domain SAML/OIDC detection, federated tenant directory, magic-link fallback and four operational states.",
+      "categories": [
+        "auth"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "field",
+        "input-group",
+        "skeleton",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/auth/sso-split-sign-in/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/sso-split-sign-in/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/auth/sso-split-sign-in/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sso-split-sign-in/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/auth/sso-split-sign-in/examples/empty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sso-split-sign-in/examples/empty.tsx"
+        },
+        {
+          "path": "src/registry/blocks/auth/sso-split-sign-in/examples/error.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sso-split-sign-in/examples/error.tsx"
+        },
+        {
+          "path": "src/registry/blocks/auth/sso-split-sign-in/examples/loading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sso-split-sign-in/examples/loading.tsx"
+        },
+        {
+          "path": "src/registry/blocks/auth/sso-split-sign-in/sso-split-sign-in.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sso-split-sign-in/sso-split-sign-in.tsx"
         }
       ]
     },
@@ -694,6 +801,63 @@
           "path": "src/registry/blocks/forms/store-settings/store-settings.tsx",
           "type": "registry:component",
           "target": "components/blocks/store-settings/store-settings.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "webhook-endpoint-dialog",
+      "type": "registry:block",
+      "title": "Webhook endpoints & event subscription dialog",
+      "description": "Webhook endpoint manager with HTTPS callback validation, grouped multi-select event subscriptions, HMAC signing secret rotation, test ping feedback and four operational states.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "dialog",
+        "empty",
+        "field",
+        "input",
+        "scroll-area",
+        "skeleton",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/forms/webhook-endpoint-dialog/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/webhook-endpoint-dialog/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/forms/webhook-endpoint-dialog/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/webhook-endpoint-dialog/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/forms/webhook-endpoint-dialog/examples/empty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/webhook-endpoint-dialog/examples/empty.tsx"
+        },
+        {
+          "path": "src/registry/blocks/forms/webhook-endpoint-dialog/examples/error.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/webhook-endpoint-dialog/examples/error.tsx"
+        },
+        {
+          "path": "src/registry/blocks/forms/webhook-endpoint-dialog/examples/loading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/webhook-endpoint-dialog/examples/loading.tsx"
+        },
+        {
+          "path": "src/registry/blocks/forms/webhook-endpoint-dialog/webhook-endpoint-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/webhook-endpoint-dialog/webhook-endpoint-dialog.tsx"
         }
       ]
     },
@@ -1233,6 +1397,61 @@
           "path": "src/registry/blocks/stats/quota-usage-card/quota-usage-card.tsx",
           "type": "registry:component",
           "target": "components/blocks/quota-usage-card/quota-usage-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "invoice-ledger-table",
+      "type": "registry:block",
+      "title": "Invoice reconciliation ledger table",
+      "description": "Accounts payable invoice ledger with billing cycle and status filters, live summary totals, right-aligned tabular currency amounts, batch CSV export and four operational states.",
+      "categories": [
+        "tables"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "empty",
+        "input-group",
+        "select",
+        "skeleton",
+        "table"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/tables/invoice-ledger-table/examples/content.ts",
+          "type": "registry:component",
+          "target": "components/blocks/invoice-ledger-table/examples/content.ts"
+        },
+        {
+          "path": "src/registry/blocks/tables/invoice-ledger-table/examples/default.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/invoice-ledger-table/examples/default.tsx"
+        },
+        {
+          "path": "src/registry/blocks/tables/invoice-ledger-table/examples/empty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/invoice-ledger-table/examples/empty.tsx"
+        },
+        {
+          "path": "src/registry/blocks/tables/invoice-ledger-table/examples/error.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/invoice-ledger-table/examples/error.tsx"
+        },
+        {
+          "path": "src/registry/blocks/tables/invoice-ledger-table/examples/loading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/invoice-ledger-table/examples/loading.tsx"
+        },
+        {
+          "path": "src/registry/blocks/tables/invoice-ledger-table/invoice-ledger-table.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/invoice-ledger-table/invoice-ledger-table.tsx"
         }
       ]
     },

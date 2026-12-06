@@ -149,10 +149,25 @@ async function createCdpClient(wsUrl) {
   });
 
   return {
-    send(method, params = {}) {
+    send(method, params = {}, timeoutMs = 60000) {
       const id = nextId++;
       return new Promise((resolve, reject) => {
-        pending.set(id, { resolve, reject });
+        const timer = setTimeout(() => {
+          if (pending.has(id)) {
+            pending.delete(id);
+            reject(new Error(`CDP timeout after ${timeoutMs}ms on ${method}`));
+          }
+        }, timeoutMs);
+        pending.set(id, {
+          resolve: (val) => {
+            clearTimeout(timer);
+            resolve(val);
+          },
+          reject: (err) => {
+            clearTimeout(timer);
+            reject(err);
+          }
+        });
         ws.send(JSON.stringify({ id, method, params }));
       });
     },
@@ -285,15 +300,18 @@ async function dismissBlockingOverlays(cdp, isLoginPage = false) {
         \`;
         document.head.appendChild(st);
       }
-      // Hide floating bottom-right chat / AI assistant launchers even on cover captures
+      // Hide floating bottom-right chat / AI assistant launchers and fixed/sticky cookie consent bars
       const vw0 = window.innerWidth;
       const vh0 = window.innerHeight;
-      for (const el of Array.from(document.querySelectorAll("button, a, iframe, div, aside"))) {
+      const cookieRe = /(we use cookies|analytics cookies|storing of cookies|cookie settings|cookie preferences|cookie notice|cookie policy|accept all cookies|consent to the use of|uses cookies|essential cookies)/i;
+      const consentBtnRe = /^(accept all|accept|accept cookies|accept all cookies|accept non-essential cookies|reject|reject all|reject non-essential cookies|reject all cookies|decline|decline all|okay|ok|got it|agree|allow all)$/i;
+      for (const el of Array.from(document.querySelectorAll("button, a, iframe, div, aside, section, form"))) {
         const cs = getComputedStyle(el);
-        if (cs.position !== "fixed") continue;
+        if (cs.position !== "fixed" && cs.position !== "sticky") continue;
         const r = el.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) continue;
         const isBottomRightLauncher =
+          cs.position === "fixed" &&
           r.right >= vw0 - 64 &&
           r.bottom >= vh0 - 64 &&
           r.width <= 240 &&
@@ -316,14 +334,29 @@ async function dismissBlockingOverlays(cdp, isLoginPage = false) {
           (isBottomRightLauncher && (r.width <= 84 || lbl.includes("chat") || lbl.includes("assistant") || lbl.includes("help")));
         if (isChatOrAssistant) {
           el.style.setProperty("display", "none", "important");
+          continue;
+        }
+        if (r.height <= 420 && r.height < vh0 * 0.55) {
+          const fullTxt = (el.innerText || "").replace(/\\s+/g, " ").trim();
+          if (fullTxt.length > 15 && fullTxt.length < 900 && cookieRe.test(fullTxt)) {
+            const btns = Array.from(el.querySelectorAll("button, a[role='button'], input[type='button']"));
+            for (const b of btns) {
+              const bt = (b.innerText || b.value || "").replace(/\\s+/g, " ").trim();
+              if (consentBtnRe.test(bt)) {
+                try { b.click(); } catch {}
+                break;
+              }
+            }
+            el.style.setProperty("display", "none", "important");
+          }
         }
       }
       const dialogs = Array.from(
-        document.querySelectorAll('[role="dialog"], [aria-modal="true"], [class*="modal" i], [class*="popup" i]')
+        document.querySelectorAll('[role="dialog"], [aria-modal="true"], [class*="modal" i], [class*="popup" i], [class*="consent" i], [id*="consent" i], [class*="cookie" i], [id*="cookie" i]')
       );
       for (const dlg of dialogs) {
         const rect = dlg.getBoundingClientRect();
-        if (rect.width < 120 || rect.height < 60) continue;
+        if (rect.width < 120 || rect.height < 40 || rect.height > vh0 * 0.85) continue;
         const cs = getComputedStyle(dlg);
         if (cs.position !== "fixed" && cs.position !== "sticky" && dlg.getAttribute("aria-modal") !== "true") continue;
         const txt = (dlg.innerText || "").slice(0, 600).toLowerCase();

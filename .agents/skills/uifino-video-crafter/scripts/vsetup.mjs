@@ -2,7 +2,7 @@
 // vsetup [--no-install]: build the local toolchain vgate and vpublish run in (.local/video/toolchain):
 // pinned npm packages, the curated OFL fonts, the impeccable detector, and env.sh pointing at this
 // machine's ffmpeg, ffprobe and Chrome. Re-running only fills in what is missing.
-import { cpSync, existsSync, mkdirSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -13,6 +13,9 @@ import { PACKAGES, FONT_REPO, FONT_SOURCES, STATIC_ENV } from './lib/toolchain/s
 const TC = join(LOCAL_ROOT, 'toolchain');
 const WIN = process.platform === 'win32';
 const fwd = (p) => p.replace(/\\/g, '/');
+const FETCH_HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)',
+};
 
 function onPath(cmd) {
   const r = spawnSync(WIN ? 'where' : 'which', [cmd], { encoding: 'utf8' });
@@ -20,7 +23,25 @@ function onPath(cmd) {
   return first ? realpathSync(first.trim()) : null;
 }
 
+function cachedHeadlessShell() {
+  for (const base of [
+    join(homedir(), '.cache', 'hyperframes', 'chrome', 'chrome-headless-shell'),
+    join(homedir(), '.cache', 'puppeteer', 'chrome-headless-shell'),
+  ]) {
+    if (!existsSync(base)) continue;
+    for (const ver of readdirSync(base).sort().reverse()) {
+      for (const sub of ['chrome-headless-shell-linux64/chrome-headless-shell', 'chrome-headless-shell-mac-arm64/chrome-headless-shell', 'chrome-headless-shell-win64/chrome-headless-shell.exe']) {
+        const bin = join(base, ver, sub);
+        if (existsSync(bin)) return bin;
+      }
+    }
+  }
+  return null;
+}
+
 function chromePath() {
+  const cached = cachedHeadlessShell();
+  if (cached) return cached;
   const candidates = WIN
     ? ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', join(homedir(), 'AppData/Local/Google/Chrome/Application/chrome.exe')]
     : process.platform === 'darwin'
@@ -46,7 +67,7 @@ async function fetchFonts() {
     mkdirSync(dir, { recursive: true });
     for (const [file, url] of [['font.ttf', `${FONT_REPO}/${encodeURI(path)}`], ['OFL.txt', `${FONT_REPO}/${dirname(path)}/OFL.txt`]]) {
       if (existsSync(join(dir, file))) continue;
-      const res = await fetch(url);
+      const res = await fetch(url, { headers: FETCH_HEADERS });
       if (!res.ok) throw new Error(`font download failed (${res.status}): ${url}`);
       writeFileSync(join(dir, `${file}.part`), Buffer.from(await res.arrayBuffer()));
       renameSync(join(dir, `${file}.part`), join(dir, file));
@@ -58,9 +79,10 @@ async function fetchFonts() {
 
 function envScript(tools) {
   const q = (v) => `'${String(v).replace(/'/g, `'\\''`)}'`;
+  const nodeBin = toBashPath(dirname(process.execPath));
   const lines = [
     '# written by vsetup.mjs; re-run it after moving tools',
-    `export PATH=${q(`${toBashPath(TC)}/node_modules/.bin`)}:"$PATH"`,
+    `export PATH=${q(`${toBashPath(TC)}/node_modules/.bin`)}:${q(nodeBin)}:"$PATH"`,
     ...Object.entries(STATIC_ENV).map(([k, v]) => `export ${k}=${q(v)}`),
     `export HYPERFRAMES_BROWSER_PATH=${q(fwd(tools.chrome))}`,
     `export HYPERFRAMES_FFMPEG_PATH=${q(fwd(tools.ffmpeg))}`,

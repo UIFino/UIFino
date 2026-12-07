@@ -1,0 +1,212 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-outro-url-swap-symbol",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "同底色网址硬切图形符号收尾",
+    "en": "Same-Ground URL Hard-Cut to Brand Symbol"
+  },
+  "summary": {
+    "zh": "醒目品牌纯色底板全程不动，先单独居中静止展示网址 1.80 秒，随后同中心单帧硬切换成纯白 SVG 几何笑脸并在 2.15 秒轻巧眨眼落定；适合既要留住网址又要留住品牌性格的产品片尾。",
+    "en": "On an unchanging brand-color ground, a centered URL holds dead still for 1.80 s before a single-frame hard cut at the exact optical center swaps in a crisp white SVG geometric smile that gives one quick wink at 2.15 s and holds."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "brand",
+    "social-ad",
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "产品发布片或功能短片最后 4 秒，需要交代访问网址又想保留俏皮鲜明的品牌符号",
+      "品牌有一块高辨识主题色和一枚简洁几何图形标志",
+      "不希望网址和 Logo 挤在同一屏互相抢视线"
+    ],
+    "en": [
+      "The final 4 seconds of a product launch or feature clip that needs a memorable URL and a playful brand mark",
+      "Brands with a signature solid accent color and a simple geometric symbol",
+      "Avoiding a crowded end card where URL and logo compete on the same frame"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "只有文字字标、没有任何图形符号的品牌（可改用分屏收尾或字标慢淡收黑）",
+      "网址极长且带复杂查询参数的链接（观众 1.8 秒内读不完）"
+    ],
+    "en": [
+      "Wordmark-only brands without a standalone geometric symbol",
+      "Long URLs with query parameters that cannot be read cleanly within 1.8 seconds"
+    ]
+  },
+  "tags": [
+    "outro",
+    "end-card",
+    "hard-cut",
+    "url",
+    "symbol",
+    "svg",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "url-hold",
+      "start": 0,
+      "duration": 1.8,
+      "purpose": {
+        "zh": "单独居中展示访问网址",
+        "en": "Hold the centered URL alone long enough to read"
+      },
+      "visual": {
+        "zh": "#2F5BFF 纯蓝底板正中放 #FFFFFF 72px 网址，从第 0 帧起完全静止 1.80 秒",
+        "en": "On #2F5BFF brand blue ground, a centered 72px #FFFFFF URL holds completely still from frame 0 for 1.80 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "uifino.com/videos",
+        "en": "uifino.com/videos"
+      }
+    },
+    {
+      "id": "symbol-wink",
+      "start": 1.8,
+      "duration": 2.2,
+      "purpose": {
+        "zh": "同中心硬切几何符号并眨眼点睛",
+        "en": "Same-center hard cut to geometric symbol with one wink"
+      },
+      "visual": {
+        "zh": "第 54 帧（1.80 秒）同位置单帧硬切隐藏网址、亮出 136×136px 纯白 SVG 几何笑脸，2.15–2.31 秒右眼眨眼微倾后完全静止到 4.00 秒",
+        "en": "Hard cut at frame 54 (1.80 s) hides the URL and reveals a 136x136px white SVG geometric smile at the exact center, firing a 0.16 s wink and -6 deg micro-tilt at 2.15 s before holding still to 4.00 s"
+      },
+      "camera": "static",
+      "transition": "hard cut"
+    }
+  ],
+  "params": [
+    {
+      "id": "url",
+      "label": {
+        "zh": "访问网址",
+        "en": "Web address"
+      },
+      "default": "uifino.com/videos",
+      "role": "content"
+    },
+    {
+      "id": "cutAt",
+      "label": {
+        "zh": "硬切符号时刻",
+        "en": "Hard-cut timestamp"
+      },
+      "default": 1.8,
+      "min": 1.2,
+      "max": 2.6,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "winkAt",
+      "label": {
+        "zh": "眨眼点睛时刻",
+        "en": "Wink accent timestamp"
+      },
+      "default": 2.15,
+      "min": 1.5,
+      "max": 3.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "winkDuration",
+      "label": {
+        "zh": "眨眼动作时长",
+        "en": "Wink duration"
+      },
+      "default": 0.16,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "tiltDeg",
+      "label": {
+        "zh": "眨眼微倾角度",
+        "en": "Wink micro-tilt angle"
+      },
+      "default": -6,
+      "min": -15,
+      "max": 15,
+      "unit": "deg",
+      "role": "motion"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "品牌纯色底板",
+        "en": "Brand background"
+      },
+      "default": "#2F5BFF",
+      "role": "look"
+    },
+    {
+      "id": "fg",
+      "label": {
+        "zh": "网址与符号颜色",
+        "en": "Foreground text and symbol"
+      },
+      "default": "#FFFFFF",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "url",
+    "cutAt",
+    "winkAt",
+    "winkDuration",
+    "tiltDeg",
+    "bg",
+    "fg"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "icon-morph-beat",
+      "title": "Icon Morph Beat",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "logo-sting",
+      "title": "Logo Sting",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Hanken Grotesk",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 2,
+  "license": "Apache-2.0"
+}

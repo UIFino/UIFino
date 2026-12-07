@@ -1,0 +1,214 @@
+<!-- 来源：HyperFrames stagger-cascade、notification-cascade（只取错开入场与逐项状态递进技法），Apache-2.0，已修改 -->
+<template id="tasks-template">
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/ibm-plex-sans.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg, #0F1712);
+      font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+    }
+    #tc-topic {
+      position: absolute;
+      left: 320px;
+      top: 264px;
+      width: 1280px;
+      height: 48px;
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 48px;
+      color: var(--muted, #8FA096);
+      white-space: nowrap;
+    }
+    .tc-rule {
+      position: absolute;
+      left: 320px;
+      width: 1280px;
+      height: 1px;
+      background: var(--line, #1F2B24);
+    }
+    #tc-rule-0 { top: 356px; }
+    #tc-rule-1 { top: 508px; }
+    #tc-rule-2 { top: 660px; }
+    #tc-rule-3 { top: 812px; }
+    .tc-row {
+      position: absolute;
+      left: 320px;
+      width: 1280px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+    }
+    #tc-row-1 { top: 356px; }
+    #tc-row-2 { top: 508px; }
+    #tc-row-3 { top: 660px; }
+    .tc-box {
+      position: relative;
+      flex: none;
+      width: 12px;
+      height: 12px;
+      margin-right: 28px;
+    }
+    .tc-box-outline {
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--muted, #8FA096);
+    }
+    .tc-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--accent, #7FD99A);
+      opacity: 0;
+    }
+    .tc-task {
+      flex: 1;
+      min-width: 0;
+      font-size: 52px;
+      font-weight: 500;
+      line-height: 68px;
+      letter-spacing: -0.01em;
+      color: var(--ink, #ECF2EE);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tc-done {
+      flex: none;
+      margin-left: 32px;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 44px;
+      color: var(--accent, #7FD99A);
+      white-space: nowrap;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"topic","type":"string","label":"Capability topic (en: Automated workflow setup)","default":"自动接入工作流"},
+      {"id":"task1","type":"string","label":"Task 1 (en: Pull remote repository)","default":"拉取远端仓库代码"},
+      {"id":"task2","type":"string","label":"Task 2 (en: Verify local environment)","default":"校验本地环境变量"},
+      {"id":"task3","type":"string","label":"Task 3 (en: Write project config)","default":"写入项目配置文件"},
+      {"id":"doneText","type":"string","label":"Completed label (en: Done)","default":"完成"},
+      {"id":"bg","type":"color","label":"Background","default":"#0F1712"},
+      {"id":"ink","type":"color","label":"Task text color","default":"#ECF2EE"},
+      {"id":"mutedColor","type":"color","label":"Topic and pending square color","default":"#8FA096"},
+      {"id":"lineColor","type":"color","label":"Divider line color","default":"#1F2B24"},
+      {"id":"accentColor","type":"color","label":"Completed accent color","default":"#7FD99A"},
+      {"id":"enterAt","type":"number","label":"List entrance start","default":0.04,"min":0,"max":0.12,"step":0.01,"unit":"s"},
+      {"id":"enterDuration","type":"number","label":"Task row entrance duration","default":0.32,"min":0.2,"max":0.36,"step":0.02,"unit":"s"},
+      {"id":"wait1","type":"number","label":"Elapsed time before task 1 completes","default":0.65,"min":0.3,"max":1.2,"step":0.05,"unit":"s"},
+      {"id":"wait2","type":"number","label":"Elapsed time before task 2 completes","default":0.85,"min":0.3,"max":1.2,"step":0.05,"unit":"s"},
+      {"id":"wait3","type":"number","label":"Elapsed time before task 3 completes","default":0.55,"min":0.3,"max":1.2,"step":0.05,"unit":"s"},
+      {"id":"checkDuration","type":"number","label":"Single task completion transition duration","default":0.24,"min":0.16,"max":0.4,"step":0.02,"unit":"s"}
+    ]' data-composition-id="tasks" data-width="1920" data-height="1080">
+    <div id="tc-topic">自动接入工作流</div>
+    <div class="tc-rule" id="tc-rule-0"></div>
+    <div class="tc-row" id="tc-row-1">
+      <span class="tc-box"><span class="tc-box-outline" id="tc-out-1"></span><span class="tc-fill" id="tc-fill-1"></span></span>
+      <span class="tc-task" id="tc-task-1">拉取远端仓库代码</span>
+      <span class="tc-done" id="tc-done-1"></span>
+    </div>
+    <div class="tc-rule" id="tc-rule-1"></div>
+    <div class="tc-row" id="tc-row-2">
+      <span class="tc-box"><span class="tc-box-outline" id="tc-out-2"></span><span class="tc-fill" id="tc-fill-2"></span></span>
+      <span class="tc-task" id="tc-task-2">校验本地环境变量</span>
+      <span class="tc-done" id="tc-done-2"></span>
+    </div>
+    <div class="tc-rule" id="tc-rule-2"></div>
+    <div class="tc-row" id="tc-row-3">
+      <span class="tc-box"><span class="tc-box-outline" id="tc-out-3"></span><span class="tc-fill" id="tc-fill-3"></span></span>
+      <span class="tc-task" id="tc-task-3">写入项目配置文件</span>
+      <span class="tc-done" id="tc-done-3"></span>
+    </div>
+    <div class="tc-rule" id="tc-rule-3"></div>
+  </div>
+  <script>
+    (function () {
+      var D = {
+        topic: "自动接入工作流",
+        task1: "拉取远端仓库代码",
+        task2: "校验本地环境变量",
+        task3: "写入项目配置文件",
+        doneText: "完成",
+        bg: "#0F1712",
+        ink: "#ECF2EE",
+        mutedColor: "#8FA096",
+        lineColor: "#1F2B24",
+        accentColor: "#7FD99A",
+        enterAt: 0.04,
+        enterDuration: 0.32,
+        wait1: 0.65,
+        wait2: 0.85,
+        wait3: 0.55,
+        checkDuration: 0.24
+      };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      function ms(x) { return Math.round(x * 1000) / 1000; }
+
+      var root = document.querySelector("#root");
+      root.style.setProperty("--bg", get("bg"));
+      root.style.setProperty("--ink", get("ink"));
+      root.style.setProperty("--muted", get("mutedColor"));
+      root.style.setProperty("--line", get("lineColor"));
+      root.style.setProperty("--accent", get("accentColor"));
+
+      var topicEl = document.querySelector("#tc-topic");
+      topicEl.textContent = String(get("topic"));
+
+      var doneLabel = String(get("doneText"));
+      var rows = [], outs = [], fills = [], dones = [];
+      for (var i = 1; i <= 3; i++) {
+        document.querySelector("#tc-task-" + i).textContent = String(get("task" + i));
+        var de = document.querySelector("#tc-done-" + i);
+        de.textContent = doneLabel;
+        rows.push(document.querySelector("#tc-row-" + i));
+        outs.push(document.querySelector("#tc-out-" + i));
+        fills.push(document.querySelector("#tc-fill-" + i));
+        dones.push(de);
+      }
+      var rules = [0, 1, 2, 3].map(function (idx) { return document.querySelector("#tc-rule-" + idx); });
+
+      var t0 = Number(get("enterAt"));
+      var ed = Number(get("enterDuration"));
+      var cd = Number(get("checkDuration"));
+      var fillDur = Math.min(0.22, cd);
+      var rowStagger = 0.04;
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(topicEl, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: ms(ed + 0.02), ease: "power3.out" }, t0);
+
+      rules.forEach(function (r, idx) {
+        tl.fromTo(r, { scaleX: 0, opacity: 0, transformOrigin: "0% 50%" }, { scaleX: 1, opacity: 1, duration: ms(ed + 0.04), ease: "power2.out" }, ms(t0 + idx * 0.03));
+      });
+
+      rows.forEach(function (row, idx) {
+        tl.fromTo(row, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: ed, ease: "expo.out" }, ms(t0 + 0.02 + idx * rowStagger));
+      });
+
+      var readyAt = ms(t0 + 0.02 + 2 * rowStagger + ed);
+      var waits = [Number(get("wait1")), Number(get("wait2")), Number(get("wait3"))];
+      var cur = readyAt;
+      for (var k = 0; k < 3; k++) {
+        cur = ms(cur + waits[k]);
+        tl.fromTo(fills[k], { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: fillDur, ease: "expo.out" }, cur);
+        tl.fromTo(outs[k], { opacity: 1 }, { opacity: 0, duration: cd, ease: "power2.out" }, cur);
+        tl.fromTo(dones[k], { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: cd, ease: "power3.out" }, cur);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["tasks"] = tl;
+    })();
+  </script>
+</template>

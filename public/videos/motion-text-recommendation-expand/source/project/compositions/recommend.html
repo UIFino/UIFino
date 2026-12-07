@@ -1,0 +1,183 @@
+<!-- 来源：HyperFrames ai-chat-reveal、thread-message-stack，Apache-2.0，已修改 -->
+<template id="recommend-template">
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/ibm-plex-sans.woff2");
+      font-weight: 100 700;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #F6F5F2);
+      font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+    }
+    #re-card {
+      position: absolute;
+      left: 240px;
+      top: 378px;
+      width: 1440px;
+      height: 124px;
+      background: var(--surface, #FFFFFF);
+      border: 1px solid var(--line, #E2DFD8);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    #re-head {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      top: 0;
+      height: 122px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      white-space: nowrap;
+    }
+    #re-proposal {
+      font-size: 44px;
+      line-height: 60px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink, #121212);
+    }
+    #re-confidence {
+      font-size: 32px;
+      line-height: 48px;
+      font-weight: 600;
+      color: var(--accent, #D4412A);
+      flex-shrink: 0;
+    }
+    #re-divider {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      top: 123px;
+      height: 1px;
+      background: var(--line, #E2DFD8);
+      opacity: 0;
+    }
+    #re-evidence {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      top: 0;
+      height: 322px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .re-row {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 48px;
+      font-size: 32px;
+      line-height: 48px;
+      font-weight: 400;
+      color: var(--muted, #6B6966);
+      opacity: 0;
+    }
+    #re-reason { top: 164px; }
+    #re-file { top: 232px; }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"proposal","type":"string","label":"Conclusion line (English default: Proposal: Hide expand button when all rows fit)","default":"建议：当全部行可见时隐藏展开按钮"},
+      {"id":"confidence","type":"string","label":"Confidence mark (English default: Confidence: High)","default":"把握：高"},
+      {"id":"reason","type":"string","label":"Reason line (English default: Reason: Button does nothing on short lists)","default":"原因：列表不足一屏时按钮无实际作用"},
+      {"id":"location","type":"string","label":"Code location line (English default: File: TeamSettings.tsx · Line 48)","default":"位置：TeamSettings.tsx · 第 48 行"},
+      {"id":"bg","type":"color","label":"Canvas background","default":"#F6F5F2"},
+      {"id":"surface","type":"color","label":"Card surface fill","default":"#FFFFFF"},
+      {"id":"ink","type":"color","label":"Conclusion text color","default":"#121212"},
+      {"id":"muted","type":"color","label":"Evidence text color","default":"#6B6966"},
+      {"id":"line","type":"color","label":"Border and divider color","default":"#E2DFD8"},
+      {"id":"accent","type":"color","label":"Confidence mark accent color","default":"#D4412A"},
+      {"id":"firstAt","type":"number","label":"Card entrance start","default":0.2,"min":0,"max":0.8,"step":0.05,"unit":"s"},
+      {"id":"enterDuration","type":"number","label":"Card entrance duration","default":0.3,"min":0.2,"max":0.6,"step":0.05,"unit":"s"},
+      {"id":"hold","type":"number","label":"Pause on collapsed conclusion before expanding","default":0.8,"min":0.4,"max":1.5,"step":0.05,"unit":"s"},
+      {"id":"expandDuration","type":"number","label":"Outer card height expansion duration","default":0.55,"min":0.3,"max":1,"step":0.05,"unit":"s"},
+      {"id":"rowGap","type":"number","label":"Stagger interval between reason and location rows","default":0.25,"min":0.15,"max":0.6,"step":0.05,"unit":"s"},
+      {"id":"rowDuration","type":"number","label":"Each evidence row reveal duration","default":0.35,"min":0.2,"max":0.7,"step":0.05,"unit":"s"}
+    ]' data-composition-id="recommend" data-width="1920" data-height="1080">
+    <div id="re-card" data-layout-allow-overflow>
+      <div id="re-head">
+        <h1 id="re-proposal">建议：当全部行可见时隐藏展开按钮</h1>
+        <span id="re-confidence">把握：高</span>
+      </div>
+      <div id="re-divider" data-layout-allow-overflow></div>
+      <div id="re-evidence" data-product-ui data-layout-allow-overflow>
+        <p id="re-reason" class="re-row" data-layout-allow-overflow>原因：列表不足一屏时按钮无实际作用</p>
+        <p id="re-file" class="re-row" data-layout-allow-overflow>位置：TeamSettings.tsx · 第 48 行</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = {
+        proposal: "建议：当全部行可见时隐藏展开按钮",
+        confidence: "把握：高",
+        reason: "原因：列表不足一屏时按钮无实际作用",
+        location: "位置：TeamSettings.tsx · 第 48 行",
+        firstAt: 0.2,
+        enterDuration: 0.3,
+        hold: 0.8,
+        expandDuration: 0.55,
+        rowGap: 0.25,
+        rowDuration: 0.35
+      };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+
+      function emWidth(str) {
+        var total = 0;
+        Array.from(str).forEach(function (c) {
+          total += c === " " ? 0.25 : /[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 1 : 0.56;
+        });
+        return total || 1;
+      }
+
+      var card = document.querySelector("#re-card");
+      var propEl = document.querySelector("#re-proposal");
+      var confEl = document.querySelector("#re-confidence");
+      var divEl = document.querySelector("#re-divider");
+      var reasonEl = document.querySelector("#re-reason");
+      var fileEl = document.querySelector("#re-file");
+
+      var propText = String(get("proposal"));
+      var confText = String(get("confidence"));
+      propEl.textContent = propText;
+      confEl.textContent = confText;
+      reasonEl.textContent = String(get("reason"));
+      fileEl.textContent = String(get("location"));
+
+      var confW = emWidth(confText) * 32;
+      var availW = Math.max(600, 1344 - confW - 40);
+      var propSize = Math.max(32, Math.min(44, Math.floor(availW / emWidth(propText))));
+      propEl.style.fontSize = propSize + "px";
+
+      var t0 = Number(get("firstAt"));
+      var dEnter = Number(get("enterDuration"));
+      var tExpand = t0 + dEnter + Number(get("hold"));
+      var dExpand = Number(get("expandDuration"));
+      var tReason = tExpand + 0.1;
+      var tFile = tReason + Number(get("rowGap"));
+      var dRow = Number(get("rowDuration"));
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(card, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: dEnter, ease: "power3.out" }, t0);
+      tl.fromTo(card, { height: 124 }, { height: 324, duration: dExpand, ease: "power3.out" }, tExpand);
+      tl.fromTo(divEl, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, tExpand + 0.05);
+      tl.fromTo(reasonEl, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: dRow, ease: "power2.out" }, tReason);
+      tl.fromTo(fileEl, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: dRow, ease: "power2.out" }, tFile);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["recommend"] = tl;
+    })();
+  </script>
+</template>

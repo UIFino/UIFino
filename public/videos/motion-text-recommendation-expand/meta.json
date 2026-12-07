@@ -1,0 +1,37 @@
+{
+  "id": "motion-text-recommendation-expand",
+  "publishedAt": "2026-12-07T10:15:21.152Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 52495,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 49708,
+    "at": 3.5
+  },
+  "beats": [
+    {
+      "id": "conclusion",
+      "file": "beats/conclusion.jpg",
+      "bytes": 33790,
+      "at": 0.65
+    },
+    {
+      "id": "expand",
+      "file": "beats/expand.jpg",
+      "bytes": 45770,
+      "at": 1.65
+    },
+    {
+      "id": "rest",
+      "file": "beats/rest.jpg",
+      "bytes": 49702,
+      "at": 3.75
+    }
+  ]
+}

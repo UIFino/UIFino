@@ -1,0 +1,263 @@
+<!-- 来源：HyperFrames exploded-stack、camera-rig-depth-stack（只取分层纵深堆叠与景深压暗技法），Apache-2.0，已修改 -->
+<template id="stack-template">
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("assets/fonts/schibsted-grotesk.woff2");
+      font-weight: 400 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg, #E8E6E1);
+      font-family: "Schibsted Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #sc-stack {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 960px 540px;
+    }
+    .sc-card {
+      position: absolute;
+      width: 760px;
+      height: 200px;
+      padding: 0 52px;
+      display: flex;
+      align-items: center;
+      border-radius: 16px;
+      border: 1px solid var(--line, #D3D0C8);
+      background: var(--cardBg, #F7F6F2);
+      overflow: hidden;
+      transform-origin: 0% 0%;
+    }
+    .sc-title {
+      position: relative;
+      z-index: 1;
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 52px;
+      letter-spacing: -0.01em;
+      color: var(--ink, #1C1C1A);
+      white-space: nowrap;
+    }
+    .sc-dim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: var(--ink, #1C1C1A);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #sc-stage {
+      position: absolute;
+      left: 240px;
+      top: 0;
+      width: 1440px;
+      height: 1080px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    #sc-claim {
+      font-size: 76px;
+      font-weight: 600;
+      line-height: 98px;
+      letter-spacing: -0.02em;
+      color: var(--ink, #1C1C1A);
+      text-align: center;
+      text-wrap: balance;
+      transform-origin: 50% 50%;
+    }
+    .sc-accent {
+      color: var(--accent, #2F5BFF);
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"alerts","type":"string","label":"Stacked alert titles, separated by | (en: Window not responding|Rebuilding search index|Extension conflict|Restart required)","default":"窗口未响应|正在重新索引|插件版本冲突|请重启后再试"},
+      {"id":"claim","type":"string","label":"New claim after clear (en: Switch to a workspace that stays out of your way)","default":"换个不打断你的工作台"},
+      {"id":"accentWord","type":"string","label":"Accent phrase in claim (en: stays out of your way)","default":"不打断你"},
+      {"id":"bg","type":"color","label":"Background","default":"#E8E6E1"},
+      {"id":"cardBg","type":"color","label":"Alert box fill","default":"#F7F6F2"},
+      {"id":"ink","type":"color","label":"Primary text color","default":"#1C1C1A"},
+      {"id":"lineColor","type":"color","label":"Alert box 1px border color","default":"#D3D0C8"},
+      {"id":"accentColor","type":"color","label":"Accent phrase color","default":"#2F5BFF"},
+      {"id":"startAt","type":"number","label":"First alert entrance start","default":0.1,"min":0,"max":0.4,"step":0.02,"unit":"s"},
+      {"id":"slots","type":"string","label":"Accelerating beat slots, separated by |","default":"0.42|0.3|0.22|0.16"},
+      {"id":"stepOffset","type":"number","label":"Diagonal offset per alert box","default":28,"min":16,"max":44,"step":2,"unit":"px"},
+      {"id":"backScale","type":"number","label":"Scale of the immediately preceding box","default":0.96,"min":0.92,"max":0.98,"step":0.01},
+      {"id":"holdBeforeClear","type":"number","label":"Hold after last alert lands","default":0.5,"min":0.25,"max":0.9,"step":0.05,"unit":"s"},
+      {"id":"clearDuration","type":"number","label":"Unified stack clear duration","default":0.32,"min":0.2,"max":0.5,"step":0.02,"unit":"s"},
+      {"id":"claimDuration","type":"number","label":"New claim settle duration","default":0.4,"min":0.25,"max":0.7,"step":0.05,"unit":"s"}
+    ]' data-composition-id="stack" data-width="1920" data-height="1080">
+    <div id="sc-stack" data-layout-allow-overlap data-layout-allow-occlusion></div>
+    <div id="sc-stage">
+      <h1 id="sc-claim">换个不打断你的工作台</h1>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = {
+        alerts: "窗口未响应|正在重新索引|插件版本冲突|请重启后再试",
+        claim: "换个不打断你的工作台",
+        accentWord: "不打断你",
+        bg: "#E8E6E1",
+        cardBg: "#F7F6F2",
+        ink: "#1C1C1A",
+        lineColor: "#D3D0C8",
+        accentColor: "#2F5BFF",
+        startAt: 0.1,
+        slots: "0.42|0.3|0.22|0.16",
+        stepOffset: 28,
+        backScale: 0.96,
+        holdBeforeClear: 0.5,
+        clearDuration: 0.32,
+        claimDuration: 0.4
+      };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+      function ms(x) { return Math.round(x * 1000) / 1000; }
+
+      var root = document.querySelector("#root");
+      root.style.setProperty("--bg", get("bg"));
+      root.style.setProperty("--cardBg", get("cardBg"));
+      root.style.setProperty("--ink", get("ink"));
+      root.style.setProperty("--line", get("lineColor"));
+      root.style.setProperty("--accent", get("accentColor"));
+
+      var claimEl = document.querySelector("#sc-claim");
+      var claimText = String(get("claim"));
+      var accentSub = String(get("accentWord"));
+      claimEl.textContent = "";
+      var hit = accentSub ? claimText.indexOf(accentSub) : -1;
+      if (hit >= 0) {
+        if (hit > 0) claimEl.appendChild(document.createTextNode(claimText.slice(0, hit)));
+        var sp = document.createElement("span");
+        sp.className = "sc-accent";
+        sp.textContent = accentSub;
+        claimEl.appendChild(sp);
+        if (hit + accentSub.length < claimText.length) {
+          claimEl.appendChild(document.createTextNode(claimText.slice(hit + accentSub.length)));
+        }
+      } else {
+        claimEl.textContent = claimText;
+      }
+
+      var titles = String(get("alerts")).split("|").filter(Boolean);
+      var n = titles.length;
+      var step = Number(get("stepOffset"));
+      var cardW = 760;
+      var cardH = 200;
+      var totalW = (n - 1) * step + cardW;
+      var totalH = (n - 1) * step + cardH;
+      var x0 = Math.round((1920 - totalW) / 2);
+      var y0 = Math.round((1080 - totalH) / 2);
+      var stackHost = document.querySelector("#sc-stack");
+      var cards = [];
+      var titleEls = [];
+      var dims = [];
+
+      for (var i = 0; i < n; i++) {
+        var card = document.createElement("div");
+        card.className = "sc-card";
+        card.id = "sc-card-" + (i + 1);
+        card.setAttribute("data-layout-allow-overlap", "");
+        card.setAttribute("data-layout-allow-occlusion", "");
+        card.style.left = (x0 + i * step) + "px";
+        card.style.top = (y0 + i * step) + "px";
+        card.style.zIndex = String(10 + i);
+
+        var tSpan = document.createElement("span");
+        tSpan.className = "sc-title";
+        tSpan.setAttribute("data-layout-allow-overlap", "");
+        tSpan.setAttribute("data-layout-allow-occlusion", "");
+        tSpan.textContent = titles[i];
+
+        var dim = document.createElement("div");
+        dim.className = "sc-dim";
+
+        card.appendChild(tSpan);
+        card.appendChild(dim);
+        stackHost.appendChild(card);
+        cards.push(card);
+        titleEls.push(tSpan);
+        dims.push(dim);
+      }
+
+      var rawSlots = String(get("slots")).split("|").map(Number);
+      var slots = [];
+      for (var s = 0; s < n; s++) {
+        slots.push(rawSlots[Math.min(s, rawSlots.length - 1)] || 0.16);
+      }
+      var maxEnters = [0.24, 0.22, 0.18, 0.16];
+      var starts = [];
+      var enterDurs = [];
+      var tCur = Number(get("startAt"));
+      for (var m = 0; m < n; m++) {
+        starts.push(ms(tCur));
+        var cap = maxEnters[Math.min(m, maxEnters.length - 1)];
+        enterDurs.push(ms(Math.min(cap, slots[m])));
+        tCur = ms(tCur + slots[m]);
+      }
+
+      var backScale = Number(get("backScale"));
+      function scaleAtDepth(d) {
+        if (d <= 0) return 1;
+        return ms(Math.max(0.88, backScale - (d - 1) * 0.03));
+      }
+      var dimSteps = [0, 0.04, 0.08, 0.12, 0.16];
+      function dimAtDepth(d) {
+        return dimSteps[Math.min(d, dimSteps.length - 1)];
+      }
+
+      var tl = gsap.timeline({ paused: true });
+
+      for (var a = 0; a < n; a++) {
+        var at = starts[a];
+        var ed = enterDurs[a];
+        if (a === 0) {
+          tl.fromTo(cards[a], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: ed, ease: "power3.out" }, at);
+        } else {
+          tl.fromTo(cards[a], { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none" }, at);
+          tl.fromTo(cards[a], { y: 18 }, { y: 0, duration: ed, ease: "power3.out" }, at);
+          tl.fromTo(titleEls[a], { opacity: 0 }, { opacity: 1, duration: ed, ease: "power3.out" }, at);
+          tl.fromTo(titleEls[a - 1], { opacity: 1 }, { opacity: 0, duration: ms(Math.min(0.08, ed * 0.5)), ease: "power2.out", immediateRender: false }, at);
+        }
+        tl.fromTo(cards[a], { scale: 1.03 }, { scale: 1, duration: ed, ease: "power3.out" }, at);
+
+        for (var b = 0; b < a; b++) {
+          var prevD = a - 1 - b;
+          var nextD = a - b;
+          tl.fromTo(cards[b], { scale: scaleAtDepth(prevD) }, { scale: scaleAtDepth(nextD), duration: ed, ease: "power3.out", immediateRender: false }, at);
+          if (prevD === 0) {
+            tl.fromTo(dims[b], { opacity: 0 }, { opacity: dimAtDepth(1), duration: ed, ease: "power2.out" }, at);
+          } else {
+            tl.fromTo(dims[b], { opacity: dimAtDepth(prevD) }, { opacity: dimAtDepth(nextD), duration: ed, ease: "power2.out", immediateRender: false }, at);
+          }
+        }
+      }
+
+      var lastLand = ms(starts[n - 1] + enterDurs[n - 1]);
+      var clearAt = ms(lastLand + Number(get("holdBeforeClear")));
+      var clearDur = Number(get("clearDuration"));
+      tl.fromTo(stackHost, { scale: 1, opacity: 1 }, { scale: 0.9, opacity: 0, duration: clearDur, ease: "power3.in" }, clearAt);
+
+      var claimAt = ms(clearAt + clearDur);
+      var claimDur = Number(get("claimDuration"));
+      tl.fromTo(claimEl, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: claimDur, ease: "expo.out" }, claimAt);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["stack"] = tl;
+    })();
+  </script>
+</template>

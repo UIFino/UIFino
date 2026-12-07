@@ -1,0 +1,37 @@
+{
+  "id": "motion-transition-mist-frame-resolve",
+  "publishedAt": "2026-12-07T10:16:41.201Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 589245,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 59508,
+    "at": 3.2
+  },
+  "beats": [
+    {
+      "id": "frame-pull",
+      "file": "beats/frame-pull.jpg",
+      "bytes": 117005,
+      "at": 0.6
+    },
+    {
+      "id": "mist-resolve",
+      "file": "beats/mist-resolve.jpg",
+      "bytes": 43781,
+      "at": 1.7
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 59503,
+      "at": 3.35
+    }
+  ]
+}

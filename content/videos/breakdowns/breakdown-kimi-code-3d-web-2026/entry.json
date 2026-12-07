@@ -264,7 +264,8 @@
         "zh": "两行字卡交代做法",
         "en": "Summarize the method in two lines"
       },
-      "at": 16
+      "at": 16,
+      "uses": "motion-text-two-line-relay"
     },
     {
       "name": {
@@ -338,7 +339,8 @@
         "zh": "切到干净底板，让品牌字标落定",
         "en": "Cut to a clean background and settle the brand mark"
       },
-      "at": 203.6
+      "at": 203.6,
+      "uses": "motion-outro-wordmark-hold-fade"
     }
   ],
   "rhythm": null,

@@ -1,0 +1,419 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-list-row-spotlight-detail",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "点亮一行带出详情摘要",
+    "en": "Row Spotlight to Detail Summary"
+  },
+  "summary": {
+    "zh": "四行极简任务表先给 0.9 秒全貌，目标行提亮并左标 3px 强调竖条、其余行压暗至 0.35 停稳 0.55 秒，随后在 0.55 秒内列表左移收窄、右侧滑出该行详情摘要面板；适合展示从问题清单切入单条细节。",
+    "en": "A clean four-row list holds 0.9 s in full view, spotlights row two with a 3 px accent bar while dimming the rest to 0.35 for 0.55 s, then shifts the list left in 0.55 s as a detail card slides in on the right. Built for transitioning from an overview list into one item's summary without losing context."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "changelog"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "从三到五行的任务、缺陷或更新列表平滑切入其中一条的细节说明",
+      "需要先交代全局工作量、再聚焦某一条关键原因的产品叙事",
+      "左右同屏保留原列表位置感与单条摘要对照"
+    ],
+    "en": [
+      "Moving from a three-to-five-row task, issue, or changelog table into one item's explanation",
+      "Product stories that first show breadth of work and then zoom into a key root cause",
+      "Side-by-side master-detail comparisons that preserve which row was selected"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要展示完整多字段表单、评论流或长代码的复杂详情页",
+      "超过六行的高密度数据报表",
+      "多行同时批量修改状态的场景"
+    ],
+    "en": [
+      "Dense detail pages with multi-field forms, comment threads, or long code blocks",
+      "Data tables with more than six rows",
+      "Batch operations where multiple rows change status together"
+    ]
+  },
+  "tags": [
+    "list",
+    "spotlight",
+    "detail",
+    "split-view",
+    "hierarchy",
+    "focus"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "overview",
+      "start": 0,
+      "duration": 0.9,
+      "purpose": {
+        "zh": "先给四行任务表完整全貌",
+        "en": "Establish the full four-row task table"
+      },
+      "visual": {
+        "zh": "四行极简任务表水平垂直居中，仅用 1px 分隔线，静止展示 0.90 秒",
+        "en": "Four-row minimal list with 1 px horizontal rules sits centred and still for 0.90 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "登录页多语言漏译 / 导出长图偶发截断 / 账单邮件延迟发送 / 搜索快捷键冲突",
+        "en": "Locale missing on sign-in / Tall export crops bottom / Invoice email delayed / Search shortcut conflict"
+      }
+    },
+    {
+      "id": "spotlight",
+      "start": 0.9,
+      "duration": 0.8,
+      "purpose": {
+        "zh": "点亮第 2 行并压暗其余行，先告诉眼睛跟哪一条",
+        "en": "Spotlight row two and dim the rest to guide the eye before moving"
+      },
+      "visual": {
+        "zh": "0.25 秒内第 2 行亮出底板与左侧 3px 强调色竖条，其余三行降为 0.35 不透明度，再停稳 0.55 秒",
+        "en": "Row two lights up with a surface plate and 3 px left accent bar in 0.25 s while other rows dim to 0.35, then holds 0.55 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "导出长图偶发截断",
+        "en": "Tall export crops bottom"
+      }
+    },
+    {
+      "id": "split",
+      "start": 1.7,
+      "duration": 0.55,
+      "purpose": {
+        "zh": "列表左移收窄，右侧同步滑出故障详情面板",
+        "en": "Shift the table left and slide in the detail summary card"
+      },
+      "visual": {
+        "zh": "0.55 秒分栏窗口内列表先以 power3.inOut 左移 240px 并裁切收窄退过中线，右侧不透明 16px 圆角详情面板随后从右轻滑 32px 干净显出",
+        "en": "Within the 0.55 s split window, the table first shifts 240 px left and narrows via power3.inOut past centre before the opaque 16 px rounded detail panel slides 32 px in cleanly on the right"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "导出长图偶发截断 / 摘要：高度超过 4096 像素时画布未分页渲染",
+        "en": "Tall export crops bottom / Summary: Canvas skips pagination above 4096 px height"
+      }
+    },
+    {
+      "id": "rest",
+      "start": 2.25,
+      "duration": 3.25,
+      "purpose": {
+        "zh": "左右同屏静止对照供读完摘要",
+        "en": "Hold the split list and detail card still for reading"
+      },
+      "visual": {
+        "zh": "左栏列表焦点行与右栏详情摘要面板保持完全静止 3.25 秒",
+        "en": "Left spotlighted list and right detail summary panel remain completely still for 3.25 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "摘要：高度超过 4096 像素时画布未分页渲染",
+        "en": "Summary: Canvas skips pagination above 4096 px height"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "row1",
+      "label": {
+        "zh": "第 1 行任务名",
+        "en": "Row 1 title"
+      },
+      "default": "登录页多语言漏译",
+      "role": "content"
+    },
+    {
+      "id": "row2",
+      "label": {
+        "zh": "第 2 行任务名",
+        "en": "Row 2 title"
+      },
+      "default": "导出长图偶发截断",
+      "role": "content"
+    },
+    {
+      "id": "row3",
+      "label": {
+        "zh": "第 3 行任务名",
+        "en": "Row 3 title"
+      },
+      "default": "账单邮件延迟发送",
+      "role": "content"
+    },
+    {
+      "id": "row4",
+      "label": {
+        "zh": "第 4 行任务名",
+        "en": "Row 4 title"
+      },
+      "default": "搜索快捷键冲突",
+      "role": "content"
+    },
+    {
+      "id": "summary",
+      "label": {
+        "zh": "详情摘要正文",
+        "en": "Detail summary body"
+      },
+      "default": "摘要：高度超过 4096 像素时画布未分页渲染",
+      "role": "content"
+    },
+    {
+      "id": "focusRow",
+      "label": {
+        "zh": "点亮并展开的行号",
+        "en": "Spotlighted row index"
+      },
+      "default": 2,
+      "min": 1,
+      "max": 4,
+      "role": "content"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#0E0E10",
+      "role": "look"
+    },
+    {
+      "id": "surface",
+      "label": {
+        "zh": "点亮行与面板底色",
+        "en": "Spotlight and panel surface"
+      },
+      "default": "#17171B",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "主文字色",
+        "en": "Primary text color"
+      },
+      "default": "#F4F4F2",
+      "role": "look"
+    },
+    {
+      "id": "muted",
+      "label": {
+        "zh": "摘要次要字色",
+        "en": "Secondary summary color"
+      },
+      "default": "#8A8A8E",
+      "role": "look"
+    },
+    {
+      "id": "line",
+      "label": {
+        "zh": "行线与面板描边色",
+        "en": "Divider and border color"
+      },
+      "default": "#26262A",
+      "role": "look"
+    },
+    {
+      "id": "accent",
+      "label": {
+        "zh": "强调色",
+        "en": "Accent color"
+      },
+      "default": "#F2B544",
+      "role": "look"
+    },
+    {
+      "id": "rowSize",
+      "label": {
+        "zh": "列表行字号",
+        "en": "Row font size"
+      },
+      "default": 36,
+      "min": 28,
+      "max": 44,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "titleSize",
+      "label": {
+        "zh": "详情标题字号",
+        "en": "Detail title font size"
+      },
+      "default": 44,
+      "min": 36,
+      "max": 52,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "summarySize",
+      "label": {
+        "zh": "详情摘要字号",
+        "en": "Detail summary font size"
+      },
+      "default": 32,
+      "min": 28,
+      "max": 38,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "holdAll",
+      "label": {
+        "zh": "全表初始停留时长",
+        "en": "Initial full-table hold"
+      },
+      "default": 0.9,
+      "min": 0.4,
+      "max": 1.8,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "spotDuration",
+      "label": {
+        "zh": "点亮过渡时长",
+        "en": "Spotlight transition duration"
+      },
+      "default": 0.25,
+      "min": 0.15,
+      "max": 0.5,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "spotHold",
+      "label": {
+        "zh": "点亮后停留时长",
+        "en": "Spotlight hold before split"
+      },
+      "default": 0.55,
+      "min": 0.35,
+      "max": 1.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "dimOpacity",
+      "label": {
+        "zh": "非目标行压暗不透明度",
+        "en": "Non-target row opacity"
+      },
+      "default": 0.35,
+      "min": 0.2,
+      "max": 0.6,
+      "role": "look"
+    },
+    {
+      "id": "splitDuration",
+      "label": {
+        "zh": "左移分栏与详情展开时长",
+        "en": "Split and detail reveal duration"
+      },
+      "default": 0.55,
+      "min": 0.35,
+      "max": 0.9,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "shiftX",
+      "label": {
+        "zh": "列表左移距离",
+        "en": "Table leftward shift"
+      },
+      "default": 240,
+      "min": 160,
+      "max": 280,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "detailSlide",
+      "label": {
+        "zh": "详情面板右滑入距离",
+        "en": "Detail panel slide distance"
+      },
+      "default": 32,
+      "min": 12,
+      "max": 64,
+      "unit": "px",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "row1",
+    "row2",
+    "row3",
+    "row4",
+    "summary",
+    "focusRow",
+    "bg",
+    "surface",
+    "ink",
+    "muted",
+    "line",
+    "accent",
+    "rowSize",
+    "titleSize",
+    "summarySize",
+    "holdAll",
+    "spotDuration",
+    "spotHold",
+    "dimOpacity",
+    "splitDuration",
+    "shiftX",
+    "detailSlide"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "code-highlight",
+      "title": "Code Highlight Sweep",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "lt-stack-bars",
+      "title": "Lower Third — Stack Bars",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 3.5,
+  "license": "Apache-2.0"
+}

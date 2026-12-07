@@ -1,0 +1,31 @@
+{
+  "id": "motion-outro-url-swap-symbol",
+  "publishedAt": "2026-12-07T10:17:13.101Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 24007,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 17259,
+    "at": 2
+  },
+  "beats": [
+    {
+      "id": "url-hold",
+      "file": "beats/url-hold.jpg",
+      "bytes": 25601,
+      "at": 0.9
+    },
+    {
+      "id": "symbol-wink",
+      "file": "beats/symbol-wink.jpg",
+      "bytes": 17243,
+      "at": 2.9
+    }
+  ]
+}

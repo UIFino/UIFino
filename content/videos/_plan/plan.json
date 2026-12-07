@@ -1386,6 +1386,470 @@
         "每条轨道用不同颜色的渐变",
         "卡片阴影或玻璃效果"
       ]
+    },
+    {
+      "layer": "motion",
+      "wave": 4,
+      "needsProductUI": false,
+      "id": "motion-text-two-line-relay",
+      "category": "text",
+      "duration": 4.5,
+      "implements": [
+        {
+          "breakdown": "breakdown-notion-3-agents-2025",
+          "at": 1.17
+        },
+        {
+          "breakdown": "breakdown-kimi-code-3d-web-2026",
+          "at": 16
+        }
+      ],
+      "title": "短句两行接力",
+      "oneLiner": "第一行短句先从遮罩下沿升起并停住，0.6 秒后第二行在正下方接力升起并用强调色点亮末尾关键词，两行一起静止。来自 Notion「短承诺分两行接力」与 Kimi「两行字卡交代做法」。",
+      "learn": "两行分工要有节拍差：第一行 0.45 秒 power3.out 升入后停 0.6 秒给人读完主语和动作，第二行再用同样的 0.45 秒升入承接结果；第一行落定后纹丝不动，两行对齐同一左轴，最后静止 2.0 秒以上。",
+      "catalog": [
+        "line-by-line-slide",
+        "kinetic-center-build"
+      ],
+      "copy": {
+        "zh": "你只管定下目标 / 剩下的交给自动流水线",
+        "en": "You set the direction / Automation handles the rest"
+      },
+      "palette": "paper",
+      "font": "noto-sans-sc + schibsted-grotesk",
+      "must": [
+        "两行各自放在独立 overflow:hidden 遮罩框内从下沿升入（0.45 秒 power3.out），第一行落定后停 0.6 秒才起第二行",
+        "两行左对齐且字号相同（88px，按宽度自适应不超 1440px），第一行用主字色，第二行末尾关键词用强调色",
+        "第二行落定后整幅画面完全静止至少 2.0 秒"
+      ],
+      "mustNot": [
+        "第一行在第二行出现时跟着乱动或变淡",
+        "两行同时淡入上滑",
+        "加序号、胶囊标签或多余副标题"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 4,
+      "needsProductUI": false,
+      "id": "motion-text-news-then-promise",
+      "category": "text",
+      "duration": 5,
+      "implements": [
+        {
+          "breakdown": "breakdown-tongyi-lingma-ide-2025",
+          "at": 0
+        }
+      ],
+      "title": "发布提示立题再亮主张",
+      "oneLiner": "先在画面中央偏上落下一句简短的发布消息，停稳 0.7 秒后，下方一根 1px 细线向右展开，随即升起大两档的产品体验主张。来自通义灵码「先用发布提示立题，再揭示产品体验主张」。",
+      "learn": "发布消息和核心主张不能抢同一层级：发布消息用 36px 次要字色先报背景，停 0.7 秒后再用 0.35 秒拉出细线、0.5 秒 expo.out 推起 96px 主张大字，形成清楚的先立题、后亮剑节奏。",
+      "catalog": [
+        "titlecard-lockup",
+        "lt-clean-bar"
+      ],
+      "copy": {
+        "zh": "桌面端正式版今日上线 / 打开就能跑通整条工作流",
+        "en": "Desktop 1.0 launches today / Run your whole workflow on open"
+      },
+      "palette": "ink",
+      "font": "noto-sans-sc + hanken-grotesk",
+      "must": [
+        "发布提示（36px）先用 0.35 秒升入并单独停留 0.7 秒，期间大主张完全不露",
+        "分隔细线高 1px、宽 120px 用强调色 scaleX 从 0 到 1（0.35 秒 power2.out），紧接着 96px 主张从遮罩下沿升入（0.5 秒 expo.out）",
+        "主张落定后三者完全静止至少 2.0 秒"
+      ],
+      "mustNot": [
+        "把发布提示做成圆角胶囊徽章（kicker pill）或带闪烁圆点",
+        "渐变字、背景光晕或烟花粒子",
+        "主张字号小于发布提示的 2 倍"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 4,
+      "needsProductUI": false,
+      "id": "motion-text-recommendation-expand",
+      "category": "text",
+      "duration": 5.5,
+      "implements": [
+        {
+          "breakdown": "breakdown-linear-for-agents-2025",
+          "at": 19.8
+        }
+      ],
+      "title": "先出结论再逐步展开依据",
+      "oneLiner": "顶部先干脆落定一句结论与高把握标记，停 0.8 秒后下方容器平滑向下撑开，依次显出一条原因说明和一行代码定位。来自 Linear「先出结论，再逐步展开建议」。",
+      "learn": "AI 建议要先给结论再给证据：结论行先落定停 0.8 秒，观众一眼看懂改什么；随后外框高度用 0.55 秒 power3.out 向下长高，原因行和定位行隔 0.25 秒依次显出，顶部结论行位置固定不动。",
+      "catalog": [
+        "ai-chat-reveal",
+        "thread-message-stack"
+      ],
+      "copy": {
+        "zh": "建议：当全部行可见时隐藏展开按钮 / 把握：高 / 原因：列表不足一屏时按钮无实际作用 / 位置：TeamSettings.tsx · 第 48 行",
+        "en": "Proposal: Hide expand button when all rows fit / Confidence: High / Reason: Button does nothing on short lists / File: TeamSettings.tsx · Line 48"
+      },
+      "palette": "paper",
+      "font": "noto-sans-sc + ibm-plex-sans",
+      "must": [
+        "外框用 1px 线色和 16px 圆角，顶部锚定不跳动；结论行（44px）与右侧强调色「把握：高」先出现并静止 0.8 秒",
+        "展开阶段直接补间外框 height（从 124px 长到 324px，0.55 秒 power3.out），内部裁剪 overflow:hidden，原因行与代码位置行（32px）依次在展开途中显出",
+        "展开完成后整张建议卡静止至少 2.0 秒，每行文字不低于 28px"
+      ],
+      "mustNot": [
+        "整张卡做垂直居中回弹导致第一行结论上下乱跑",
+        "逐字流式打字机抖动",
+        "编造头像、点赞踩按钮或多余工具栏"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 4,
+      "needsProductUI": false,
+      "id": "motion-text-mention-autocomplete",
+      "category": "text",
+      "duration": 5,
+      "implements": [
+        {
+          "breakdown": "breakdown-linear-for-agents-2025",
+          "at": 17.8
+        }
+      ],
+      "title": "输入 @ 补全引出协作者",
+      "oneLiner": "输入行里打出 @ 和首字母后弹出两项候选菜单，高亮停顿 0.45 秒确认选中第一项，@ 名字变成带底色的提及块，随后一次性补齐后面的提问。来自 Linear「用 @ 补全引出演示对象」。",
+      "learn": "用人人熟悉的 @ 补全代替解释「如何呼叫智能体」：打出 @d 后候选框贴着光标下方 8px 出现（0.2 秒 power2.out），停够 0.45 秒让人看清名字，确认瞬间收起菜单、把 @d 换成完整名字块，再平滑接上问题。",
+      "catalog": [
+        "cursor-context-menu",
+        "agent-cursor"
+      ],
+      "copy": {
+        "zh": "@审校助手 / @归档助手 / 帮忙核对这版文案的术语",
+        "en": "@Reviewer / @Archiver / Please check the terminology in this draft"
+      },
+      "palette": "stone",
+      "font": "noto-sans-sc + instrument-sans",
+      "must": [
+        "输入基线固定在画面中上部，字号 48px；先打出「@」和触发字，候选框（圆角 16px，内项圆角 8px，两项 36px 字）在光标正下方展开并停留至少 0.45 秒",
+        "选中第一项时候选框 0.18 秒收起，输入行里的前缀即时替换为强调色文字加 8px 圆角浅底的「@审校助手」，随后问题后半句在 0.35 秒内滑入落定",
+        "完成后整句提问在画面上完全静止至少 1.8 秒"
+      ],
+      "mustNot": [
+        "画复杂的聊天软件侧边栏、发送图标或表情栏",
+        "候选菜单还没看清就闪退（停留低于 0.4 秒）",
+        "圆角违反「外 16px − 内距 8px = 内 8px」的嵌套规则"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 4,
+      "needsProductUI": false,
+      "id": "motion-list-row-spotlight-detail",
+      "category": "list",
+      "duration": 5.5,
+      "implements": [
+        {
+          "breakdown": "breakdown-linear-for-agents-2025",
+          "at": 7.5
+        },
+        {
+          "breakdown": "breakdown-notion-3-agents-2025",
+          "at": 57.33
+        }
+      ],
+      "title": "点亮一行带出详情摘要",
+      "oneLiner": "四行极简任务表先给全貌，第二行短暂提亮、其余三行压暗，随后列表左移收窄，右侧滑出这一行的故障摘要面板。来自 Linear「点亮一行带出细节」与 Notion「从一整张表切到一条缺陷详情」。",
+      "learn": "从列表进详情要先告诉眼睛跟哪一行：先给 0.9 秒看全表，目标行用 0.25 秒提亮并左标 3px 强调竖条、其余行压到 0.35 不透明度停 0.55 秒，再在 0.55 秒 power3.inOut 内把表左移、右侧同步展开详情。",
+      "catalog": [
+        "code-highlight",
+        "lt-stack-bars"
+      ],
+      "copy": {
+        "zh": "登录页多语言漏译 / 导出长图偶发截断 / 账单邮件延迟发送 / 搜索快捷键冲突 / 摘要：高度超过 4096 像素时画布未分页渲染",
+        "en": "Locale missing on sign-in / Tall export crops bottom / Invoice email delayed / Search shortcut conflict / Summary: Canvas skips pagination above 4096 px height"
+      },
+      "palette": "ink",
+      "font": "noto-sans-sc + ibm-plex-sans",
+      "must": [
+        "四行任务表无多余边框装饰，只用 1px 水平分隔线，行字号 36px；0.9 秒后点亮第 2 行（左侧 3px 强调色竖线 + 底色微提亮），其余三行降为 0.35 不透明度并停 0.55 秒",
+        "接着在 0.55 秒 power3.inOut 内列表向左平移到左侧栏位，右侧详情面板（16px 圆角，标题 44px + 摘要正文 32px）从右轻滑 32px 显出",
+        "左右同屏对照保持完全静止至少 2.2 秒"
+      ],
+      "mustNot": [
+        "没点亮目标行就直接跳进详情页，让观众不知道点的是哪条",
+        "表格塞满小号日期、ID 编号（如 #01、BUG-102）或假头像",
+        "缩放后任何文字低于 28px"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 4,
+      "needsProductUI": false,
+      "id": "motion-list-menu-hold-assign",
+      "category": "list",
+      "duration": 5.5,
+      "implements": [
+        {
+          "breakdown": "breakdown-linear-for-agents-2025",
+          "at": 3
+        },
+        {
+          "breakdown": "breakdown-linear-for-agents-2025",
+          "at": 5.1
+        }
+      ],
+      "title": "菜单停读后就地回写分派",
+      "oneLiner": "三行已选任务上方浮出分派菜单，停稳 1.1 秒让人读清候选对象，菜单收起后三行右侧原位依次翻出已分派标记。来自 Linear「菜单停留给人读」与「在原列表就地显示分派结果」。",
+      "learn": "操作菜单不能一闪而过，结果更不要跳新页面：菜单展开后静止 1.1 秒给足阅读时间，收起只花 0.2 秒 power3.in，随后视线回到原列表同一行右侧，3 行间隔 0.12 秒就地亮出分派名。",
+      "catalog": [
+        "cursor-context-menu",
+        "stagger-cascade"
+      ],
+      "copy": {
+        "zh": "整理本周用户反馈 / 归档已修复问题 / 生成周五发布说明 / 分派给：巡检助手 / 巡检助手",
+        "en": "Group weekly feedback / Archive resolved issues / Draft Friday release notes / Assign to: Triage Agent / Triage Agent"
+      },
+      "palette": "paper",
+      "font": "noto-sans-sc + hanken-grotesk",
+      "must": [
+        "底层三行任务（36px）一开始就在，右侧初始为次要色「未分派」；0.4 秒浮出分派菜单（外圆角 16px，内选中项圆角 8px，字号 32px），完整停留 1.1 秒供阅读",
+        "菜单在 0.2 秒内干脆收起后，三行右侧的「未分派」每隔 0.12 秒原地纵向翻换成强调色「巡检助手」（0.3 秒 power3.out）",
+        "回写完成后三行列表静止至少 2.0 秒"
+      ],
+      "mustNot": [
+        "菜单停留不足 0.9 秒就匆忙关掉",
+        "加点击波纹光圈或弹簧乱跳",
+        "阴影超过两档或使用彩色发光阴影"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 4,
+      "needsProductUI": false,
+      "id": "motion-list-tasks-checkoff",
+      "category": "list",
+      "duration": 5,
+      "implements": [
+        {
+          "breakdown": "breakdown-tongyi-lingma-ide-2025",
+          "at": 20
+        }
+      ],
+      "title": "抽象能力拆成三步工程任务",
+      "oneLiner": "上方固定一个能力主题，下方直接列出三项动宾结构的真实工程任务，左侧指示条按执行顺序逐行由待办变为强调色实心完成态。来自通义灵码「把 MCP 能力拆成可见的工程任务清单」。",
+      "learn": "讲技术能力别堆术语名词，拆成 3 个看得懂的动宾动作并给出完成证据：三行先一次摆好（0.4 秒），再按真实耗时感（0.65 秒、0.85 秒、0.55 秒）逐行点亮左侧状态块与右侧「完成」字样。",
+      "catalog": [
+        "stagger-cascade",
+        "notification-cascade"
+      ],
+      "copy": {
+        "zh": "自动接入工作流 / 拉取远端仓库代码 / 校验本地环境变量 / 写入项目配置文件 / 完成",
+        "en": "Automated workflow setup / Pull remote repository / Verify local environment / Write project config / Done"
+      },
+      "palette": "forest",
+      "font": "noto-sans-sc + ibm-plex-sans",
+      "must": [
+        "顶部主题 36px 次要字色，下方三行任务 52px 主字色左对齐；三行在 0.5 秒前整齐入场完毕",
+        "每行左侧用 12×12px 方形状态块（0px 或 4px 豁免外的直角 0px）：按 0.65 秒、0.85 秒、0.55 秒的不等间隔依次填满强调色，同行右侧同步浮现 32px 强调色「完成」",
+        "三项全部完成后画面完全静止至少 1.8 秒"
+      ],
+      "mustNot": [
+        "写 01 / 02 / 03 等宽序号装饰",
+        "三项完全等间隔机械跳动",
+        "旋转菊花加载圈或呼吸闪烁圆点"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 4,
+      "needsProductUI": false,
+      "id": "motion-camera-stack-interrupt-clear",
+      "category": "camera",
+      "duration": 5,
+      "implements": [
+        {
+          "breakdown": "breakdown-raycast-for-windows-2025",
+          "at": 36.25
+        }
+      ],
+      "title": "层叠弹窗积压再一拍清场",
+      "oneLiner": "四张旧流程提示框按越来越快的间隔斜向错位叠满画面制造窒息感，停顿半拍后，一刀清场露出底下干净的一句新主张。来自 Raycast「让错误弹窗分层堆叠」。",
+      "learn": "用空间堆叠讲清旧工具的烦琐：4 张框用 16px 圆角和递减间隔（0.42、0.30、0.22、0.16 秒）分层压上来，后框出现时前框略微压暗缩到 0.96；憋住 0.5 秒后用 0.32 秒 power3.in 统一收走，干净底板上的新主张立刻稳住。",
+      "catalog": [
+        "exploded-stack",
+        "camera-rig-depth-stack"
+      ],
+      "copy": {
+        "zh": "窗口未响应 / 正在重新索引 / 插件版本冲突 / 请重启后再试 / 换个不打断你的工作台",
+        "en": "Window not responding / Rebuilding search index / Extension conflict / Restart required / Switch to a workspace that stays out of your way"
+      },
+      "palette": "stone",
+      "font": "noto-sans-sc + schibsted-grotesk",
+      "must": [
+        "四张提示框只用简洁标题加 1px 边框（圆角 16px，字号 40px），按 0.42、0.30、0.22、0.16 秒加速叠入，每张偏移 28px 形成纵深，不画红黄绿圆点或复古系统图标",
+        "第四张落定后停顿 0.5 秒，随后四张框在 0.32 秒 power3.in 内同步向后缩小淡出清场，露出中央 76px 新主张（0.4 秒 expo.out 落定）",
+        "新主张落定后完全静止至少 1.8 秒"
+      ],
+      "mustNot": [
+        "画假浏览器或 Windows/macOS 系统红叉图标",
+        "弹窗带夸张弹簧抖动",
+        "清场后背景还留残影或漂浮装饰"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 4,
+      "needsProductUI": false,
+      "id": "motion-transition-mist-frame-resolve",
+      "category": "transition",
+      "duration": 4.5,
+      "implements": [
+        {
+          "breakdown": "breakdown-raycast-for-windows-2025",
+          "at": 45.25
+        }
+      ],
+      "title": "保留圆角构图雾面化为清晰面板",
+      "oneLiner": "满屏朦胧色块先拉远收进一个居中 24px 圆角框内立住窗口轮廓，随后框的位置分毫不差，框内雾面消散显出清晰的功能命令列表。来自 Raycast「保留圆角构图，把雾面过渡为界面」。",
+      "learn": "先定轮廓再给细节能让亮相更稳：0–1.2 秒从满屏推拉收束成 1280×680 的 24px 圆角框；1.2–2.2 秒外框几何尺寸锁死不动，仅框内模糊层（SVG feGaussianBlur 24→0.01）退去、清晰命令列表浮现。",
+      "catalog": [
+        "focus-blur-resolve",
+        "rack-focus"
+      ],
+      "copy": {
+        "zh": "搜索文档与记录 / 搜索最近打开的文件 / 剪贴板历史记录 / 常用快捷指令",
+        "en": "Search docs and history / Search recent files / Clipboard history / Quick commands"
+      },
+      "palette": "ink",
+      "font": "noto-sans-sc + instrument-sans",
+      "must": [
+        "0.0–1.2 秒色块层从 1.55 倍放大态（加 data-layout-allow-overflow）用 power2.inOut 收束为居中 1280×680、圆角 24px 的窗口框",
+        "1.2–2.2 秒外框位置与 24px 圆角完全不动，内部雾面用 SVG feGaussianBlur（stdDeviation 24 降到 0.01）平滑退去，同时显出顶栏搜索提示（40px）与三行干净命令项（32px，内行圆角 16px）",
+        "2.2–4.5 秒清晰面板完全静止 2.3 秒"
+      ],
+      "mustNot": [
+        "使用大面积微弱色差径向渐变导致 H.264 色带（雾面层只用高对比色块叠 SVG 模糊）",
+        "外框在显影阶段继续缩放晃动",
+        "画浏览器地址栏或红黄绿窗口按钮"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 4,
+      "needsProductUI": false,
+      "id": "motion-transition-day-night-hard-cut",
+      "category": "transition",
+      "duration": 4,
+      "implements": [
+        {
+          "breakdown": "breakdown-xiaomi-su7-ultra-prototype-2024",
+          "at": 33.363
+        }
+      ],
+      "title": "同构图暗夜硬切日光白昼",
+      "oneLiner": "同一句标题和水平基准线在画面中缓慢向右推进，推到中段最顺的时刻零过渡硬切换成浅色白昼底板，位置、字号和推进速度跨切点完全连续。来自小米 SU7 Ultra「从夜间行驶直接切到日光下的行驶」。",
+      "learn": "明暗硬切要靠「构图和速度 100% 连续」来接住：切点前后不用任何淡化或闪白，同一个标题与基准线在深色幕（#0E0E10）与浅色幕（#F6F5F2）保持同一条运动曲线，眼睛会觉得是瞬间开灯而不是跳帧。",
+      "catalog": [
+        "before-after-wipe",
+        "flash-through-white"
+      ],
+      "copy": {
+        "zh": "全天候稳定输出 / 深色浅色同样清晰",
+        "en": "Consistent around the clock / Crisp in dark and light"
+      },
+      "palette": "ink",
+      "font": "noto-sans-sc + schibsted-grotesk",
+      "must": [
+        "前后两幕版式与文字位置逐像素一致（主标题 96px，副行 36px，贯穿基准线 2px），0.2–2.6 秒整组在连续向右轻推（x 从 -36px 到 0px，power2.out）",
+        "在 1.60 秒运动尚未停下时单帧硬切：底色从 #0E0E10 切为 #F6F5F2，主字色从 #F4F4F2 切为 #121212，副行在切点同步从第一句切换或点亮第二句，无任何交叉溶解",
+        "2.60 秒落定后浅色白昼画面完全静止 1.4 秒"
+      ],
+      "mustNot": [
+        "在切点加闪白、叠化或擦除遮罩（本条专门教单帧明暗硬切的速度衔接）",
+        "切点前后文字跳位或字号突变",
+        "浅色幕对比度不足"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 4,
+      "needsProductUI": false,
+      "id": "motion-outro-wordmark-hold-fade",
+      "category": "outro",
+      "duration": 4.5,
+      "implements": [
+        {
+          "breakdown": "breakdown-dji-neo-2024",
+          "at": 137.5
+        },
+        {
+          "breakdown": "breakdown-linear-for-agents-2025",
+          "at": 29.1
+        },
+        {
+          "breakdown": "breakdown-kimi-code-3d-web-2026",
+          "at": 203.6
+        }
+      ],
+      "title": "纯底字标口号落定再慢淡收黑",
+      "oneLiner": "干净深色底板上不放按钮和网址，只有品牌字标与一句短口号居中稳稳落定，静止满 1.8 秒后整体慢慢淡入纯黑收尾。来自 DJI「黑底只留产品名和一句口号」、Linear「字标停留再淡出」与 Kimi「切到干净底板，让品牌字标落定」。",
+      "learn": "克制的品牌片尾胜在「不塞 CTA、停够再走」：字标与口号在 0.5 秒内落定后必须完全静止 1.8 秒建立记忆，最后用 1.1 秒 power2.inOut 缓慢降到纯黑并留 0.5 秒黑场余韵。",
+      "catalog": [
+        "logo-outro",
+        "logo-brand-close"
+      ],
+      "copy": {
+        "zh": "UIFino / 好设计，拿来就能照着做",
+        "en": "UIFino / Reference-grade design, ready to replicate"
+      },
+      "palette": "ink",
+      "font": "noto-sans-sc + hanken-grotesk",
+      "must": [
+        "深黑底 #0E0E10 上居中排布：品牌字标 104px（字重 700）在上，一句口号 36px（次要字色）在下，中间留 24px 间距，整套加 data-endcard 标记",
+        "0.2–0.7 秒字标与口号错开 0.12 秒柔和显出（仅微升 10px，power3.out），0.82–2.70 秒保持 1.88 秒绝对静止，2.70–3.85 秒用 power2.inOut 整体淡出到 0，3.85–4.50 秒保持干净暗场",
+        "poster 封面秒数设为 1.8 秒（画面最完整清晰处）"
+      ],
+      "mustNot": [
+        "画按钮、二维码、网址或社交媒体图标（把品牌记忆卡做成促销卡）",
+        "静止期间做持续放大或呼吸发光",
+        "淡出过快像闪烁断电"
+      ]
+    },
+    {
+      "layer": "motion",
+      "wave": 4,
+      "needsProductUI": false,
+      "id": "motion-outro-url-swap-symbol",
+      "category": "outro",
+      "duration": 4,
+      "implements": [
+        {
+          "breakdown": "breakdown-arc-call-arc-2024",
+          "at": 27.819
+        }
+      ],
+      "title": "同底色网址硬切图形符号收尾",
+      "oneLiner": "醒目纯色底板上先单独居中放一个访问网址，停满 1.7 秒读完后，底色不动、同位置直接硬切换成一个有微表情动作的品牌几何图形符号收尾。来自 Arc「沿用底色，把网址硬换成表情符号」。",
+      "learn": "不把网址和图形挤在一屏抢视线：同一块高辨识纯色底板贯穿始终，前半段只给 72px 网址静止 1.7 秒，切点帧在同一视觉中心硬换成简洁的几何笑脸/星标符号并给一次轻巧眨眼落定。",
+      "catalog": [
+        "icon-morph-beat",
+        "logo-sting"
+      ],
+      "copy": {
+        "zh": "uifino.com/videos",
+        "en": "uifino.com/videos"
+      },
+      "palette": "stone",
+      "font": "hanken-grotesk + noto-sans-sc",
+      "must": [
+        "整条底色保持同一纯色（默认用强调蓝 #2F5BFF 作整屏品牌底色，配纯白 #FFFFFF 字与图形，对比度大于 5:1），容器加 data-endcard",
+        "0.0–1.80 秒网址（72px，字重 600）居中完全静止（第 0 帧即清晰可读）；1.80 秒单帧硬切隐藏网址、在同一中心亮出 136×136px 纯白几何符号（SVG 矢量线条），符号在 2.15 秒做一次 0.16 秒的轻巧眨眼/旋转点睛动作后静止到 4.0 秒",
+        "网址与图形绝不同框出现"
+      ],
+      "mustNot": [
+        "网址和图形交叉淡化叠在一起糊成一团",
+        "用系统 Emoji 字体渲染（不同机器字形不一致且发虚，必须用干净的 SVG 几何图形）",
+        "在角落再贴小字说明"
+      ]
     }
   ]
 }

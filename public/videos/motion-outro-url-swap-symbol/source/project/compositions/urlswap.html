@@ -1,0 +1,114 @@
+<!-- 来源：HyperFrames icon-morph-beat 与 logo-sting（只取单次克制点睛动作与同中心落定技法，改为网址单帧硬切几何符号），Apache-2.0，已修改 -->
+<template id="urlswap-template">
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("assets/fonts/hanken-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg, #2F5BFF);
+      font-family: "Hanken Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #us-endcard {
+      position: absolute;
+      inset: 0;
+    }
+    #us-url-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #us-url {
+      text-align: center;
+      white-space: nowrap;
+      font-size: 72px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 92px;
+      color: var(--fg, #FFFFFF);
+    }
+    #us-symbol-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--fg, #FFFFFF);
+      opacity: 0;
+    }
+    #us-symbol {
+      width: 136px;
+      height: 136px;
+      display: block;
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"url","type":"string","label":"Web address","default":"uifino.com/videos"},
+      {"id":"cutAt","type":"number","label":"Hard-cut timestamp","default":1.8,"min":1.2,"max":2.6,"step":0.05,"unit":"s"},
+      {"id":"winkAt","type":"number","label":"Wink accent timestamp","default":2.15,"min":1.5,"max":3.2,"step":0.05,"unit":"s"},
+      {"id":"winkDuration","type":"number","label":"Wink duration","default":0.16,"min":0.1,"max":0.3,"step":0.02,"unit":"s"},
+      {"id":"tiltDeg","type":"number","label":"Wink micro-tilt angle","default":-6,"min":-15,"max":15,"step":1,"unit":"deg"},
+      {"id":"bg","type":"color","label":"Brand background","default":"#2F5BFF"},
+      {"id":"fg","type":"color","label":"Foreground text and symbol","default":"#FFFFFF"}
+    ]' data-composition-id="urlswap" data-width="1920" data-height="1080" data-duration="4">
+    <div id="us-endcard" data-endcard>
+      <div id="us-url-wrap">
+        <p id="us-url" data-var-text="url">uifino.com/videos</p>
+      </div>
+      <div id="us-symbol-wrap">
+        <svg id="us-symbol" width="136" height="136" viewBox="0 0 136 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="68" cy="68" r="58" stroke="currentColor" stroke-width="7" />
+          <rect x="44" y="45" width="8" height="18" rx="4" fill="currentColor" />
+          <g transform="translate(88, 54)">
+            <rect id="us-eye-r" x="-4" y="-9" width="8" height="18" rx="4" fill="currentColor" />
+          </g>
+          <path d="M45 79 C52 93 84 93 91 79" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = {
+        url: "uifino.com/videos",
+        cutAt: 1.8,
+        winkAt: 2.15,
+        winkDuration: 0.16,
+        tiltDeg: -6
+      };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+
+      document.querySelector("#us-url").textContent = String(get("url"));
+
+      var cutAt = Number(get("cutAt"));
+      var winkAt = Math.max(cutAt + 0.08, Number(get("winkAt")));
+      var half = Number(get("winkDuration")) / 2;
+      var tilt = Number(get("tiltDeg"));
+      var tSwitch = Math.max(0.002, cutAt) - 0.002;
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#us-url-wrap", { opacity: 1 }, { opacity: 0, duration: 0.002, ease: "steps(1)" }, tSwitch);
+      tl.fromTo("#us-symbol-wrap", { opacity: 0 }, { opacity: 1, duration: 0.002, ease: "steps(1)" }, tSwitch);
+      tl.fromTo("#us-eye-r", { scaleY: 1, scaleX: 1 }, { scaleY: 0.16, scaleX: 1.3, duration: half, ease: "power2.in", svgOrigin: "0 0" }, winkAt);
+      tl.fromTo("#us-eye-r", { scaleY: 0.16, scaleX: 1.3 }, { scaleY: 1, scaleX: 1, duration: half, ease: "power2.out", svgOrigin: "0 0", immediateRender: false }, winkAt + half);
+      tl.fromTo("#us-symbol", { rotation: 0 }, { rotation: tilt, duration: half, ease: "power2.in", svgOrigin: "68 68" }, winkAt);
+      tl.fromTo("#us-symbol", { rotation: tilt }, { rotation: 0, duration: half, ease: "power2.out", svgOrigin: "68 68", immediateRender: false }, winkAt + half);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["urlswap"] = tl;
+    })();
+  </script>
+</template>

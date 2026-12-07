@@ -1,0 +1,289 @@
+<!-- 来源：HyperFrames code-highlight、lt-stack-bars（只取单行提亮压暗其余与左右分栏展开的技法），Apache-2.0，已修改 -->
+<template id="spotlight-template">
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/ibm-plex-sans.woff2");
+      font-weight: 100 700;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg, #0E0E10);
+      font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+    }
+    #sp-table {
+      position: absolute;
+      left: 440px;
+      top: 324px;
+      width: 1040px;
+      height: 432px;
+    }
+    .sp-rule {
+      position: absolute;
+      left: 0;
+      width: 1040px;
+      height: 1px;
+      background: var(--line, #26262A);
+      transform-origin: 0 50%;
+    }
+    .sp-row {
+      position: absolute;
+      left: 0;
+      width: 1040px;
+      height: 108px;
+    }
+    .sp-hl {
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 1040px;
+      height: 106px;
+      background: var(--surface, #17171B);
+      transform-origin: 0 50%;
+      opacity: 0;
+    }
+    .sp-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3px;
+      height: 108px;
+      background: var(--accent, #F2B544);
+      transform-origin: 50% 50%;
+      opacity: 0;
+    }
+    .sp-row-text {
+      position: relative;
+      display: block;
+      padding-left: 28px;
+      height: 108px;
+      line-height: 108px;
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      color: var(--ink, #F4F4F2);
+    }
+    #sp-detail {
+      position: absolute;
+      left: 904px;
+      top: 324px;
+      width: 816px;
+      height: 432px;
+      padding: 52px 56px;
+      border-radius: 16px;
+      background: var(--surface, #17171B);
+      border: 1px solid var(--line, #26262A);
+      opacity: 0;
+      z-index: 2;
+    }
+    #sp-kicker {
+      width: 32px;
+      height: 3px;
+      margin-bottom: 24px;
+      background: var(--accent, #F2B544);
+    }
+    #sp-title {
+      font-size: 44px;
+      line-height: 60px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink, #F4F4F2);
+    }
+    #sp-div {
+      width: 100%;
+      height: 1px;
+      margin: 28px 0;
+      background: var(--line, #26262A);
+    }
+    #sp-summary {
+      font-size: 32px;
+      line-height: 48px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted, #8A8A8E);
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"row1","type":"string","label":"Row 1 title (en: Locale missing on sign-in)","default":"登录页多语言漏译"},
+      {"id":"row2","type":"string","label":"Row 2 title (en: Tall export crops bottom)","default":"导出长图偶发截断"},
+      {"id":"row3","type":"string","label":"Row 3 title (en: Invoice email delayed)","default":"账单邮件延迟发送"},
+      {"id":"row4","type":"string","label":"Row 4 title (en: Search shortcut conflict)","default":"搜索快捷键冲突"},
+      {"id":"summary","type":"string","label":"Detail summary body (en: Summary: Canvas skips pagination above 4096 px height)","default":"摘要：高度超过 4096 像素时画布未分页渲染"},
+      {"id":"focusRow","type":"number","label":"Target row to spotlight (1 to 4)","default":2,"min":1,"max":4,"step":1},
+      {"id":"bg","type":"color","label":"Background","default":"#0E0E10"},
+      {"id":"surface","type":"color","label":"Spotlight and detail surface color","default":"#17171B"},
+      {"id":"ink","type":"color","label":"Primary text color","default":"#F4F4F2"},
+      {"id":"muted","type":"color","label":"Summary secondary text color","default":"#8A8A8E"},
+      {"id":"line","type":"color","label":"Divider and card border color","default":"#26262A"},
+      {"id":"accent","type":"color","label":"Spotlight indicator accent color","default":"#F2B544"},
+      {"id":"rowSize","type":"number","label":"Table row font size","default":36,"min":28,"max":44,"step":2,"unit":"px"},
+      {"id":"titleSize","type":"number","label":"Detail title font size","default":44,"min":36,"max":52,"step":2,"unit":"px"},
+      {"id":"summarySize","type":"number","label":"Detail summary font size","default":32,"min":28,"max":38,"step":2,"unit":"px"},
+      {"id":"holdAll","type":"number","label":"Initial full-table hold duration","default":0.9,"min":0.4,"max":1.8,"step":0.05,"unit":"s"},
+      {"id":"spotDuration","type":"number","label":"Row spotlight transition duration","default":0.25,"min":0.15,"max":0.5,"step":0.05,"unit":"s"},
+      {"id":"spotHold","type":"number","label":"Hold on spotlighted row before split","default":0.55,"min":0.35,"max":1.2,"step":0.05,"unit":"s"},
+      {"id":"dimOpacity","type":"number","label":"Opacity of non-target rows","default":0.35,"min":0.2,"max":0.6,"step":0.05},
+      {"id":"splitDuration","type":"number","label":"Table shift and detail reveal duration","default":0.55,"min":0.35,"max":0.9,"step":0.05,"unit":"s"},
+      {"id":"shiftX","type":"number","label":"Leftward table shift distance","default":240,"min":160,"max":280,"step":10,"unit":"px"},
+      {"id":"detailSlide","type":"number","label":"Detail card slide-in distance from right","default":32,"min":12,"max":64,"step":4,"unit":"px"}
+    ]' data-composition-id="spotlight" data-width="1920" data-height="1080">
+    <noscript>登录页多语言漏译 导出长图偶发截断 账单邮件延迟发送 搜索快捷键冲突 摘要：高度超过 4096 像素时画布未分页渲染</noscript>
+    <div id="sp-table" data-layout-allow-overflow>
+      <div class="sp-rule" style="top:0px"></div>
+      <div class="sp-rule" style="top:108px"></div>
+      <div class="sp-rule" style="top:216px"></div>
+      <div class="sp-rule" style="top:324px"></div>
+      <div class="sp-rule" style="top:432px"></div>
+      <div class="sp-row" id="sp-row-0" style="top:0px" data-layout-allow-overflow><div class="sp-hl"></div><div class="sp-bar"></div><span class="sp-row-text" id="sp-text-0"></span></div>
+      <div class="sp-row" id="sp-row-1" style="top:108px" data-layout-allow-overflow><div class="sp-hl"></div><div class="sp-bar"></div><span class="sp-row-text" id="sp-text-1">导出长图偶发截断</span></div>
+      <div class="sp-row" id="sp-row-2" style="top:216px" data-layout-allow-overflow><div class="sp-hl"></div><div class="sp-bar"></div><span class="sp-row-text" id="sp-text-2"></span></div>
+      <div class="sp-row" id="sp-row-3" style="top:324px" data-layout-allow-overflow><div class="sp-hl"></div><div class="sp-bar"></div><span class="sp-row-text" id="sp-text-3"></span></div>
+    </div>
+    <div id="sp-detail">
+      <div id="sp-kicker"></div>
+      <h2 id="sp-title"></h2>
+      <div id="sp-div"></div>
+      <p id="sp-summary"></p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = {
+        row1: "登录页多语言漏译",
+        row2: "导出长图偶发截断",
+        row3: "账单邮件延迟发送",
+        row4: "搜索快捷键冲突",
+        summary: "摘要：高度超过 4096 像素时画布未分页渲染",
+        focusRow: 2,
+        bg: "#0E0E10",
+        surface: "#17171B",
+        ink: "#F4F4F2",
+        muted: "#8A8A8E",
+        line: "#26262A",
+        accent: "#F2B544",
+        rowSize: 36,
+        titleSize: 44,
+        summarySize: 32,
+        holdAll: 0.9,
+        spotDuration: 0.25,
+        spotHold: 0.55,
+        dimOpacity: 0.35,
+        splitDuration: 0.55,
+        shiftX: 240,
+        detailSlide: 32
+      };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+
+      var root = document.querySelector("#root");
+      root.style.setProperty("--bg", get("bg"));
+      root.style.setProperty("--surface", get("surface"));
+      root.style.setProperty("--ink", get("ink"));
+      root.style.setProperty("--muted", get("muted"));
+      root.style.setProperty("--line", get("line"));
+      root.style.setProperty("--accent", get("accent"));
+
+      var INIT_LEFT = 440;
+      var INIT_W = 1040;
+      var DETAIL_LEFT = 904;
+      var COL_GAP = 64;
+      var shiftX = Number(get("shiftX"));
+      var splitW = DETAIL_LEFT - COL_GAP - (INIT_LEFT - shiftX);
+      var maxTextW = splitW - 56;
+      var texts = [String(get("row1")), String(get("row2")), String(get("row3")), String(get("row4"))];
+      var focusIdx = Math.min(3, Math.max(0, Math.round(Number(get("focusRow"))) - 1));
+
+      var rowEls = [];
+      var textEls = [];
+      var baseRowFs = Number(get("rowSize"));
+      for (var i = 0; i < 4; i++) {
+        var rEl = document.querySelector("#sp-row-" + i);
+        var tEl = document.querySelector("#sp-text-" + i);
+        tEl.textContent = texts[i];
+        tEl.style.fontSize = baseRowFs + "px";
+        tEl.style.width = "max-content";
+        rowEls.push(rEl);
+        textEls.push(tEl);
+      }
+
+      var titleEl = document.querySelector("#sp-title");
+      var sumEl = document.querySelector("#sp-summary");
+      titleEl.textContent = texts[focusIdx];
+      titleEl.style.fontSize = Number(get("titleSize")) + "px";
+      sumEl.textContent = String(get("summary"));
+      sumEl.style.fontSize = Number(get("summarySize")) + "px";
+
+      function build() {
+        var maxW = 0;
+        for (var k = 0; k < 4; k++) {
+          var w = Math.ceil(textEls[k].getBoundingClientRect().width) - 28;
+          if (w > maxW) maxW = w;
+        }
+        if (maxW > maxTextW) {
+          var shrunk = Math.max(28, Math.floor((baseRowFs * maxTextW) / maxW));
+          for (var m = 0; m < 4; m++) textEls[m].style.fontSize = shrunk + "px";
+        }
+
+        var table = document.querySelector("#sp-table");
+        var rules = document.querySelectorAll(".sp-rule");
+        var targetRow = rowEls[focusIdx];
+        var targetHl = targetRow.querySelector(".sp-hl");
+        var targetBar = targetRow.querySelector(".sp-bar");
+        var otherRows = rowEls.filter(function (_, idx) { return idx !== focusIdx; });
+        var detail = document.querySelector("#sp-detail");
+
+        var tSpot = Number(get("holdAll"));
+        var dSpot = Number(get("spotDuration"));
+        var tSplit = tSpot + dSpot + Number(get("spotHold"));
+        var dSplit = Number(get("splitDuration"));
+        var dim = Number(get("dimOpacity"));
+        var slide = Number(get("detailSlide"));
+        var narrowRatio = splitW / INIT_W;
+        var dTable = dSplit * 0.6;
+        var tDetail = tSplit + dSplit * 0.45;
+        var dDetail = dSplit * 0.55;
+        var clipFull = "inset(0px 0px -2px 0px)";
+        var clipSplit = "inset(0px " + (INIT_W - splitW) + "px -2px 0px)";
+
+        var tl = gsap.timeline({ paused: true });
+        tl.set(targetHl, { opacity: 0, scaleX: 1 }, 0);
+        tl.set(targetBar, { opacity: 0, scaleY: 0.4 }, 0);
+        tl.set(otherRows, { opacity: 1 }, 0);
+        tl.set(table, { x: 0, clipPath: clipFull }, 0);
+        tl.set(rules, { scaleX: 1 }, 0);
+        tl.set(detail, { opacity: 0, x: slide }, 0);
+
+        tl.fromTo(targetHl, { opacity: 0 }, { opacity: 1, duration: dSpot, ease: "power2.out", immediateRender: false }, tSpot);
+        tl.fromTo(targetBar, { opacity: 0, scaleY: 0.4 }, { opacity: 1, scaleY: 1, duration: dSpot, ease: "power2.out", immediateRender: false }, tSpot);
+        tl.fromTo(otherRows, { opacity: 1 }, { opacity: dim, duration: dSpot, ease: "power2.out", immediateRender: false }, tSpot);
+
+        tl.fromTo(table, { x: 0, clipPath: clipFull }, { x: -shiftX, clipPath: clipSplit, duration: dTable, ease: "power3.inOut", immediateRender: false }, tSplit);
+        tl.fromTo(rules, { scaleX: 1 }, { scaleX: narrowRatio, duration: dTable, ease: "power3.inOut", immediateRender: false }, tSplit);
+        tl.fromTo(targetHl, { scaleX: 1 }, { scaleX: narrowRatio, duration: dTable, ease: "power3.inOut", immediateRender: false }, tSplit);
+        tl.fromTo(detail, { x: slide }, { x: 0, duration: dDetail, ease: "power3.out", immediateRender: false }, tDetail);
+        tl.fromTo(detail, { opacity: 0 }, { opacity: 1, duration: dDetail, ease: "power2.out", immediateRender: false }, tDetail);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["spotlight"] = tl;
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(build);
+      } else {
+        build();
+      }
+    })();
+  </script>
+</template>

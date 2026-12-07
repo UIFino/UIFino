@@ -1,0 +1,297 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-transition-mist-frame-resolve",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "保留圆角构图雾面化为清晰面板",
+    "en": "Mist Frame Pull-Back and Crisp Panel Resolve"
+  },
+  "summary": {
+    "zh": "满屏 1.65 倍出血朦胧高对比色块先在 1.2 秒内拉远收进居中 1280×680 的 24px 圆角框并显出 1px 轮廓边，随后外框完全锁死，框内同一 SVG 高斯模糊（24 → 0.01）退去、原位凝结为清晰的搜索与命令列表；适合产品核心面板稳重亮相。",
+    "en": "Full-bleed 1.65x blurred color masses pull back in 1.2 s into a centered 1280x680 window with 24 px corners and a revealed 1 px border, then the outer frame locks dead still while a single SVG Gaussian blur resolves from 24 to 0.01 in place into a crisp command palette; for poised hero UI reveals."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "brand",
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "命令面板、搜索框或核心工作台窗口的首次亮相镜头",
+      "前一段抽象情绪画面向真实功能面板平滑接棒的过渡",
+      "需要「先立轮廓、再给细节」避免缩放与阅读同时抢戏的克制产品片"
+    ],
+    "en": [
+      "Hero reveal shots for command palettes, search launchers or core workspace panels",
+      "Smooth handoffs from an abstract mood shot into a functional UI panel",
+      "Restrained product films that separate establishing the silhouette from resolving readable copy"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要立即逐字看清密集表格数据的快节奏信息镜头",
+      "外框本身必须持续跟拍推近的特写操作演示"
+    ],
+    "en": [
+      "Fast data-heavy shots where dense table figures must be read from frame zero",
+      "Close-up interaction walkthroughs where the window frame itself keeps tracking"
+    ]
+  },
+  "tags": [
+    "transition",
+    "blur-resolve",
+    "focus-pull",
+    "panel-reveal",
+    "concentric-radius",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "frame-pull",
+      "start": 0,
+      "duration": 1.2,
+      "purpose": {
+        "zh": "满屏朦胧色块拉远立住 24px 圆角窗口轮廓",
+        "en": "Pull full-bleed mist blocks back into a centered 24 px rounded window contour"
+      },
+      "visual": {
+        "zh": "统一套有 SVG feGaussianBlur(blurFrom=24) 的同构暖金与灰白色块层从 1.65 倍满屏出血态（2112×1122，初始外框描边透明度 0）以 power2.inOut 收束为居中 1280×680、24px 圆角框并显现 1px 描边",
+        "en": "Isomorphic warm gold and ivory masses under unified SVG feGaussianBlur(blurFrom=24) pull back from 1.65x full-bleed scale (2112x1122, initial border opacity 0) with power2.inOut into a centered 1280x680, 24 px rounded frame while revealing the 1 px border"
+      },
+      "camera": "pull-out"
+    },
+    {
+      "id": "mist-resolve",
+      "start": 1.2,
+      "duration": 1,
+      "purpose": {
+        "zh": "外框锁死不动，框内雾面原位凝结显出清晰命令列表",
+        "en": "Lock the outer frame still while condensing internal mist in place into crisp commands"
+      },
+      "visual": {
+        "zh": "外框尺寸与 24px 圆角完全不动，同一 SVG 滤镜 stdDeviation 从 24 平滑降到 0.01，同构雾面垫块原位退去并凝结为 40px 搜索提示与三行 16px 同心圆角命令项",
+        "en": "Outer frame geometry locks still while the unified SVG filter stdDeviation drops from 24 to 0.01, condensing isomorphic mist pads in place into a 40 px search bar and three 16 px concentric-radius command items"
+      },
+      "camera": "static",
+      "transition": "focus-resolve",
+      "copy": {
+        "zh": "搜索文档与记录 / 搜索最近打开的文件 / 剪贴板历史记录 / 常用快捷指令",
+        "en": "Search docs and history / Search recent files / Clipboard history / Quick commands"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 2.2,
+      "duration": 2.3,
+      "purpose": {
+        "zh": "清晰面板完全静止供观众阅读",
+        "en": "Hold the resolved command palette completely still"
+      },
+      "visual": {
+        "zh": "清晰命令面板完全静止 2.30 秒，无晃动或色带",
+        "en": "Resolved command panel holds dead still for 2.30 s with zero drift or banding"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "searchPrompt",
+      "label": {
+        "zh": "顶栏搜索提示",
+        "en": "Top search prompt"
+      },
+      "default": "搜索文档与记录",
+      "role": "content"
+    },
+    {
+      "id": "cmd1",
+      "label": {
+        "zh": "第 1 行选中命令",
+        "en": "Command 1 (active)"
+      },
+      "default": "搜索最近打开的文件",
+      "role": "content"
+    },
+    {
+      "id": "cmd2",
+      "label": {
+        "zh": "第 2 行命令",
+        "en": "Command 2"
+      },
+      "default": "剪贴板历史记录",
+      "role": "content"
+    },
+    {
+      "id": "cmd3",
+      "label": {
+        "zh": "第 3 行命令",
+        "en": "Command 3"
+      },
+      "default": "常用快捷指令",
+      "role": "content"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "画布底色",
+        "en": "Canvas background"
+      },
+      "default": "#0E0E10",
+      "role": "look"
+    },
+    {
+      "id": "panelBg",
+      "label": {
+        "zh": "窗口面板底色",
+        "en": "Window panel fill"
+      },
+      "default": "#16161A",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "命令主字色",
+        "en": "Command text color"
+      },
+      "default": "#F4F4F2",
+      "role": "look"
+    },
+    {
+      "id": "mutedColor",
+      "label": {
+        "zh": "搜索提示与次要块颜色",
+        "en": "Search prompt and secondary color"
+      },
+      "default": "#8A8A8E",
+      "role": "look"
+    },
+    {
+      "id": "lineColor",
+      "label": {
+        "zh": "边框与选中行底色",
+        "en": "Border and active row fill"
+      },
+      "default": "#26262A",
+      "role": "look"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "强调色",
+        "en": "Accent color"
+      },
+      "default": "#F2B544",
+      "role": "look"
+    },
+    {
+      "id": "scaleFrom",
+      "label": {
+        "zh": "起始满屏放大倍率",
+        "en": "Initial full-bleed scale"
+      },
+      "default": 1.65,
+      "min": 1.3,
+      "max": 1.9,
+      "role": "motion"
+    },
+    {
+      "id": "pullDuration",
+      "label": {
+        "zh": "外框收束时长",
+        "en": "Frame pull-back duration"
+      },
+      "default": 1.2,
+      "min": 0.8,
+      "max": 1.6,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "blurFrom",
+      "label": {
+        "zh": "起始高斯模糊半径",
+        "en": "Initial Gaussian blur radius"
+      },
+      "default": 24,
+      "min": 12,
+      "max": 40,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "resolveDuration",
+      "label": {
+        "zh": "雾面显影时长",
+        "en": "Mist resolve duration"
+      },
+      "default": 1,
+      "min": 0.6,
+      "max": 1.4,
+      "unit": "s",
+      "role": "timing"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "searchPrompt",
+    "cmd1",
+    "cmd2",
+    "cmd3",
+    "bg",
+    "panelBg",
+    "ink",
+    "mutedColor",
+    "lineColor",
+    "accentColor",
+    "scaleFrom",
+    "pullDuration",
+    "blurFrom",
+    "resolveDuration"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "focus-blur-resolve",
+      "title": "Focus Blur Resolve",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "rack-focus",
+      "title": "Rack Focus",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Instrument Sans",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "inspiration",
+      "title": "Raycast：保留圆角构图，把雾面过渡为界面"
+    }
+  ],
+  "poster": 3.2,
+  "license": "Apache-2.0"
+}

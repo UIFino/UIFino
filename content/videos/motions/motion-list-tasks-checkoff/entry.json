@@ -1,0 +1,365 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-list-tasks-checkoff",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "抽象能力拆成三步工程任务",
+    "en": "Capability Broken into Three Engineering Tasks"
+  },
+  "summary": {
+    "zh": "上方固定一行能力主题，下方三项动宾结构的工程任务在 0.46 秒内一次摆齐，随后按 0.65、0.85、0.55 秒的不等耗时逐行点亮左侧 12×12 实心状态块与右侧「完成」字样；适合把抽象技术能力讲成看得见的执行过程。",
+    "en": "A capability topic sits above three verb-object engineering tasks that land together within 0.46 s, then check off one by one on uneven 0.65 s, 0.85 s and 0.55 s intervals by filling each 12x12 square and revealing Done on the right; for turning abstract technical claims into visible execution steps."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "tutorial",
+    "changelog",
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "把 MCP、自动化、Agent 等抽象能力拆成 3 个具体工程动作",
+      "需要展示真实执行节奏而非机械等距跳动的步骤清单",
+      "中英文动宾短句均可单行排布的克制技术片"
+    ],
+    "en": [
+      "Breaking abstract capabilities such as MCP, automation or agents into 3 concrete engineering actions",
+      "Step checklists that need realistic uneven execution timing instead of mechanical equal ticks",
+      "Restrained technical films with single-line verb-object copy in Chinese or English"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "超过 4 步的长流程或需要多段解释的复杂架构图",
+      "需要展示真实终端日志滚动或完整 IDE 界面的镜头"
+    ],
+    "en": [
+      "Long workflows past 4 steps or architecture diagrams needing multi-line explanations",
+      "Shots that require live terminal log scrolling or a full IDE screen"
+    ]
+  },
+  "tags": [
+    "list",
+    "checklist",
+    "tasks",
+    "status",
+    "stagger",
+    "engineering",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "setup",
+      "start": 0,
+      "duration": 0.46,
+      "purpose": {
+        "zh": "能力主题与三行待办任务一次摆好",
+        "en": "Place the capability topic and three pending tasks together"
+      },
+      "visual": {
+        "zh": "顶部 36px 次要色主题与下方三行 52px 左对齐任务、水平分隔线迅速滑入落定，左侧均为 12×12px 空心方块",
+        "en": "Top 36 px muted topic, horizontal rules and three 52 px left-aligned tasks slide into place with 12x12 hollow squares"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "自动接入工作流 / 拉取远端仓库代码 / 校验本地环境变量 / 写入项目配置文件",
+        "en": "Automated workflow setup / Pull remote repository / Verify local environment / Write project config"
+      }
+    },
+    {
+      "id": "step-1",
+      "start": 0.46,
+      "duration": 0.89,
+      "purpose": {
+        "zh": "经过 0.65 秒执行耗时，第一项完成",
+        "en": "First task completes after a 0.65 s run"
+      },
+      "visual": {
+        "zh": "1.11 秒处第 1 行左侧方块 0.22 秒填成亮绿实心块，右侧同步浮现 32px 强调色「完成」",
+        "en": "At 1.11 s the first 12x12 square fills solid in the accent color and 32 px Done appears on the right"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "拉取远端仓库代码 · 完成",
+        "en": "Pull remote repository · Done"
+      }
+    },
+    {
+      "id": "step-2",
+      "start": 1.35,
+      "duration": 0.85,
+      "purpose": {
+        "zh": "经过更长的 0.85 秒校验耗时，第二项完成",
+        "en": "Second task completes after a longer 0.85 s verification interval"
+      },
+      "visual": {
+        "zh": "1.96 秒处第 2 行左侧方块填满强调色，右侧浮现「完成」",
+        "en": "At 1.96 s the second square fills with the accent color and Done resolves on the right"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "校验本地环境变量 · 完成",
+        "en": "Verify local environment · Done"
+      }
+    },
+    {
+      "id": "step-3",
+      "start": 2.2,
+      "duration": 0.55,
+      "purpose": {
+        "zh": "经过较短的 0.55 秒写入耗时，第三项收尾完成",
+        "en": "Third task finishes after a brisk 0.55 s write interval"
+      },
+      "visual": {
+        "zh": "2.51 秒处第 3 行方块填满强调色并浮现「完成」，2.75 秒全部落定",
+        "en": "At 2.51 s the third square fills and Done lands by 2.75 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "写入项目配置文件 · 完成",
+        "en": "Write project config · Done"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 2.75,
+      "duration": 2.25,
+      "purpose": {
+        "zh": "三项全部完成，静止供观众读完",
+        "en": "Hold dead still with all three tasks completed"
+      },
+      "visual": {
+        "zh": "全画面完全静止 2.25 秒，无闪烁或位移",
+        "en": "Completely still for 2.25 s with no pulsing or drift"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "topic",
+      "label": {
+        "zh": "顶部能力主题",
+        "en": "Capability topic"
+      },
+      "default": "自动接入工作流",
+      "role": "content"
+    },
+    {
+      "id": "task1",
+      "label": {
+        "zh": "第 1 项工程任务",
+        "en": "Task 1"
+      },
+      "default": "拉取远端仓库代码",
+      "role": "content"
+    },
+    {
+      "id": "task2",
+      "label": {
+        "zh": "第 2 项工程任务",
+        "en": "Task 2"
+      },
+      "default": "校验本地环境变量",
+      "role": "content"
+    },
+    {
+      "id": "task3",
+      "label": {
+        "zh": "第 3 项工程任务",
+        "en": "Task 3"
+      },
+      "default": "写入项目配置文件",
+      "role": "content"
+    },
+    {
+      "id": "doneText",
+      "label": {
+        "zh": "完成状态字样",
+        "en": "Completed label"
+      },
+      "default": "完成",
+      "role": "content"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#0F1712",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "任务主字色",
+        "en": "Task text color"
+      },
+      "default": "#ECF2EE",
+      "role": "look"
+    },
+    {
+      "id": "mutedColor",
+      "label": {
+        "zh": "主题与待办框颜色",
+        "en": "Topic and pending square color"
+      },
+      "default": "#8FA096",
+      "role": "look"
+    },
+    {
+      "id": "lineColor",
+      "label": {
+        "zh": "分隔线颜色",
+        "en": "Divider line color"
+      },
+      "default": "#1F2B24",
+      "role": "look"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "完成态强调色",
+        "en": "Completed accent color"
+      },
+      "default": "#7FD99A",
+      "role": "look"
+    },
+    {
+      "id": "enterAt",
+      "label": {
+        "zh": "清单入场起始秒数",
+        "en": "List entrance start"
+      },
+      "default": 0.04,
+      "min": 0,
+      "max": 0.12,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "enterDuration",
+      "label": {
+        "zh": "任务行入场时长",
+        "en": "Task row entrance duration"
+      },
+      "default": 0.32,
+      "min": 0.2,
+      "max": 0.36,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "wait1",
+      "label": {
+        "zh": "第 1 项完成前耗时",
+        "en": "Elapsed time before task 1"
+      },
+      "default": 0.65,
+      "min": 0.3,
+      "max": 1.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "wait2",
+      "label": {
+        "zh": "第 2 项完成前耗时",
+        "en": "Elapsed time before task 2"
+      },
+      "default": 0.85,
+      "min": 0.3,
+      "max": 1.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "wait3",
+      "label": {
+        "zh": "第 3 项完成前耗时",
+        "en": "Elapsed time before task 3"
+      },
+      "default": 0.55,
+      "min": 0.3,
+      "max": 1.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "checkDuration",
+      "label": {
+        "zh": "单项点亮过渡时长",
+        "en": "Checkoff transition duration"
+      },
+      "default": 0.24,
+      "min": 0.16,
+      "max": 0.4,
+      "unit": "s",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "topic",
+    "task1",
+    "task2",
+    "task3",
+    "doneText",
+    "bg",
+    "ink",
+    "mutedColor",
+    "lineColor",
+    "accentColor",
+    "enterAt",
+    "enterDuration",
+    "wait1",
+    "wait2",
+    "wait3",
+    "checkDuration"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "stagger-cascade",
+      "title": "Stagger Cascade",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "notification-cascade",
+      "title": "Notification Cascade",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "inspiration",
+      "title": "通义灵码：把 MCP 能力拆成可见的工程任务清单"
+    }
+  ],
+  "poster": 3.5,
+  "license": "Apache-2.0"
+}

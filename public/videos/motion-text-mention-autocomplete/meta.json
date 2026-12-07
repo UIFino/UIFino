@@ -1,0 +1,43 @@
+{
+  "id": "motion-text-mention-autocomplete",
+  "publishedAt": "2026-12-07T10:15:31.832Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 51776,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 32807,
+    "at": 3
+  },
+  "beats": [
+    {
+      "id": "trigger",
+      "file": "beats/trigger.jpg",
+      "bytes": 14688,
+      "at": 0.23
+    },
+    {
+      "id": "menu",
+      "file": "beats/menu.jpg",
+      "bytes": 24528,
+      "at": 0.785
+    },
+    {
+      "id": "confirm",
+      "file": "beats/confirm.jpg",
+      "bytes": 30158,
+      "at": 1.395
+    },
+    {
+      "id": "rest",
+      "file": "beats/rest.jpg",
+      "bytes": 32806,
+      "at": 3.34
+    }
+  ]
+}

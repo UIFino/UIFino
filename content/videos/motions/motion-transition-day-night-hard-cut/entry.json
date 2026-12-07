@@ -1,0 +1,240 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-transition-day-night-hard-cut",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "同构图暗夜硬切日光白昼",
+    "en": "Same-Framing Night-to-Day Hard Cut"
+  },
+  "summary": {
+    "zh": "同一句标题与水平基准线在缓慢向右推进的中段零过渡单帧硬切为浅色白昼底板，靠位置与速度完全连续把明暗硬切接成瞬间开灯；适合展示全天候能力或深浅双主题切换。",
+    "en": "A headline and horizontal datum line glide rightward across a zero-dissolve single-frame cut from dark night to crisp daylight, using uninterrupted framing and velocity so the cut lands like flipping on a light."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "brand",
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "表达深浅双模式、昼夜全天候或前后环境剧变但主体不变",
+      "深色段落切入浅色段落，不想用拖泥带水的交叉溶解或刺眼闪白",
+      "中英文宣言句或核心特性主张"
+    ],
+    "en": [
+      "Showing dark/light dual themes, around-the-clock reliability, or an instant environment shift around an unchanged subject",
+      "Moving from a dark act into a daylight act without sluggish cross-dissolves or harsh white flashes",
+      "Chinese or English feature claims and manifesto headlines"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "前后两幕是不同文字或不同版式（位置不重合时硬切会像跳帧）",
+      "画面完全静止时的原位反色（缺少跨切点连续运动来承接视线）",
+      "需要柔和情绪停顿的段落衔接（应改用黑场断句）"
+    ],
+    "en": [
+      "Two acts with different copy layouts or mismatched positions, where a hard cut looks like a jump cut",
+      "In-place color inversion on a dead-still frame with no continuous motion carrying the eye across the seam",
+      "Transitions needing a quiet emotional pause between separate statements"
+    ]
+  },
+  "tags": [
+    "transition",
+    "hard-cut",
+    "day-night",
+    "match-cut",
+    "typography",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "night-glide",
+      "start": 0,
+      "duration": 1.6,
+      "purpose": {
+        "zh": "暗夜幕起推建立运动惯性",
+        "en": "Dark night act establishes rightward momentum"
+      },
+      "visual": {
+        "zh": "#0E0E10 深色底上，左对齐 96px 主标题、2px 水平基准线与 36px 副行从 0.20 秒起沿 power2.out 向右平滑推进",
+        "en": "On #0E0E10 dark ground, left-aligned 96px headline, 2px datum rule, and 36px subline glide rightward with power2.out from 0.20 s"
+      },
+      "camera": "truck-right",
+      "copy": {
+        "zh": "全天候稳定输出 / 深色浅色同样清晰",
+        "en": "Consistent around the clock / Crisp in dark and light"
+      }
+    },
+    {
+      "id": "day-settle",
+      "start": 1.6,
+      "duration": 2.4,
+      "purpose": {
+        "zh": "运动中段单帧开灯切入白昼并落定",
+        "en": "Mid-glide single-frame daylight cut and settle"
+      },
+      "visual": {
+        "zh": "第 48 帧（1.60 秒）零叠化硬切为 #F6F5F2 白昼底与 #121212 深黑字，副行同步点亮，沿同一曲线滑至 2.60 秒落定后静止 1.40 秒",
+        "en": "Hard cut at frame 48 (1.60 s) to #F6F5F2 daylight ground and #121212 ink with subline lit up, finishing the same glide at 2.60 s and holding still for 1.40 s"
+      },
+      "camera": "truck-right-to-static",
+      "transition": "hard cut",
+      "copy": {
+        "zh": "全天候稳定输出 / 深色浅色同样清晰",
+        "en": "Consistent around the clock / Crisp in dark and light"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "title",
+      "label": {
+        "zh": "主标题",
+        "en": "Main headline"
+      },
+      "default": "全天候稳定输出",
+      "role": "content"
+    },
+    {
+      "id": "subtitle",
+      "label": {
+        "zh": "副行文案",
+        "en": "Subtitle line"
+      },
+      "default": "深色浅色同样清晰",
+      "role": "content"
+    },
+    {
+      "id": "cutAt",
+      "label": {
+        "zh": "明暗硬切时刻",
+        "en": "Hard-cut timestamp"
+      },
+      "default": 1.6,
+      "min": 0.8,
+      "max": 2.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "driftX",
+      "label": {
+        "zh": "横向推进位移",
+        "en": "Horizontal push distance"
+      },
+      "default": 36,
+      "min": 16,
+      "max": 96,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "darkBg",
+      "label": {
+        "zh": "暗夜幕底色",
+        "en": "Dark night background"
+      },
+      "default": "#0E0E10",
+      "role": "look"
+    },
+    {
+      "id": "darkInk",
+      "label": {
+        "zh": "暗夜幕主字色",
+        "en": "Dark night headline color"
+      },
+      "default": "#F4F4F2",
+      "role": "look"
+    },
+    {
+      "id": "darkMuted",
+      "label": {
+        "zh": "暗夜幕副行字色",
+        "en": "Dark night subtitle color"
+      },
+      "default": "#8A8A8E",
+      "role": "look"
+    },
+    {
+      "id": "lightBg",
+      "label": {
+        "zh": "白昼幕底色",
+        "en": "Daylight background"
+      },
+      "default": "#F6F5F2",
+      "role": "look"
+    },
+    {
+      "id": "lightInk",
+      "label": {
+        "zh": "白昼幕字色",
+        "en": "Daylight text color"
+      },
+      "default": "#121212",
+      "role": "look"
+    },
+    {
+      "id": "accent",
+      "label": {
+        "zh": "暗夜基准线起笔强调色",
+        "en": "Dark datum lead accent"
+      },
+      "default": "#F2B544",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "title",
+    "subtitle",
+    "cutAt",
+    "driftX",
+    "darkBg",
+    "darkInk",
+    "darkMuted",
+    "lightBg",
+    "lightInk",
+    "accent"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "before-after-wipe",
+      "title": "Before After Wipe",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "flash-through-white",
+      "title": "Flash Through White",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Schibsted Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 2,
+  "license": "Apache-2.0"
+}

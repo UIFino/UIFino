@@ -243,7 +243,8 @@
         "zh": "让错误弹窗分层堆叠",
         "en": "Stack error dialogs at different depths"
       },
-      "at": 36.25
+      "at": 36.25,
+      "uses": "motion-camera-stack-interrupt-clear"
     },
     {
       "name": {
@@ -265,7 +266,8 @@
         "zh": "保留圆角构图，把雾面过渡为界面",
         "en": "Keep the rounded framing as mist turns into the UI"
       },
-      "at": 45.25
+      "at": 45.25,
+      "uses": "motion-transition-mist-frame-resolve"
     },
     {
       "name": {

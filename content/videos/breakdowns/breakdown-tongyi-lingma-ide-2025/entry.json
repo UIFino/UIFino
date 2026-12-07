@@ -213,7 +213,8 @@
         "zh": "先用发布提示立题，再揭示产品体验主张",
         "en": "Lead with launch news, then state the product-experience promise"
       },
-      "at": 0
+      "at": 0,
+      "uses": "motion-text-news-then-promise"
     },
     {
       "name": {
@@ -228,7 +229,8 @@
         "zh": "把 MCP 能力拆成可见的工程任务清单",
         "en": "Translate MCP capability into a visible list of engineering tasks"
       },
-      "at": 20
+      "at": 20,
+      "uses": "motion-list-tasks-checkoff"
     },
     {
       "name": {

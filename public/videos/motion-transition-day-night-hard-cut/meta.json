@@ -1,0 +1,31 @@
+{
+  "id": "motion-transition-day-night-hard-cut",
+  "publishedAt": "2026-12-07T10:16:53.638Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 68340,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 37792,
+    "at": 2
+  },
+  "beats": [
+    {
+      "id": "night-glide",
+      "file": "beats/night-glide.jpg",
+      "bytes": 36999,
+      "at": 0.8
+    },
+    {
+      "id": "day-settle",
+      "file": "beats/day-settle.jpg",
+      "bytes": 37899,
+      "at": 2.8
+    }
+  ]
+}

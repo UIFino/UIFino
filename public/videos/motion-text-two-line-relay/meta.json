@@ -1,0 +1,37 @@
+{
+  "id": "motion-text-two-line-relay",
+  "publishedAt": "2026-12-07T10:14:59.602Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 40143,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 52218,
+    "at": 3
+  },
+  "beats": [
+    {
+      "id": "line1",
+      "file": "beats/line1.jpg",
+      "bytes": 25854,
+      "at": 0.675
+    },
+    {
+      "id": "line2",
+      "file": "beats/line2.jpg",
+      "bytes": 52048,
+      "at": 1.575
+    },
+    {
+      "id": "rest",
+      "file": "beats/rest.jpg",
+      "bytes": 52233,
+      "at": 3.15
+    }
+  ]
+}

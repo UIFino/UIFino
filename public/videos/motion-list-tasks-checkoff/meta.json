@@ -1,0 +1,49 @@
+{
+  "id": "motion-list-tasks-checkoff",
+  "publishedAt": "2026-12-07T10:16:05.532Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 56679,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 52095,
+    "at": 3.5
+  },
+  "beats": [
+    {
+      "id": "setup",
+      "file": "beats/setup.jpg",
+      "bytes": 45371,
+      "at": 0.23
+    },
+    {
+      "id": "step-1",
+      "file": "beats/step-1.jpg",
+      "bytes": 47742,
+      "at": 0.905
+    },
+    {
+      "id": "step-2",
+      "file": "beats/step-2.jpg",
+      "bytes": 49186,
+      "at": 1.775
+    },
+    {
+      "id": "step-3",
+      "file": "beats/step-3.jpg",
+      "bytes": 50660,
+      "at": 2.475
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 52098,
+      "at": 3.875
+    }
+  ]
+}

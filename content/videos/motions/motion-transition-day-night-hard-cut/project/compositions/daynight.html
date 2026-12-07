@@ -1,0 +1,159 @@
+<!-- 来源：HyperFrames before-after-wipe 与 flash-through-white（只取同构图前后状态切换技法，改为零过渡单帧硬切），Apache-2.0，已修改 -->
+<template id="daynight-template">
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("assets/fonts/schibsted-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--darkBg, #0E0E10);
+      font-family: "Schibsted Grotesk", "Noto Sans SC", sans-serif;
+    }
+    .dn-ground {
+      position: absolute;
+      inset: 0;
+    }
+    #dn-bg-dark {
+      background: var(--darkBg, #0E0E10);
+    }
+    #dn-bg-light {
+      background: var(--lightBg, #F6F5F2);
+      opacity: 0;
+    }
+    #dn-track {
+      position: absolute;
+      left: 240px;
+      top: 0;
+      bottom: 0;
+      width: 1440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    #dn-title {
+      max-width: 1440px;
+      text-align: left;
+      text-wrap: balance;
+      font-size: 96px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 116px;
+      color: var(--darkInk, #F4F4F2);
+    }
+    #dn-rule-wrap {
+      position: relative;
+      width: 1440px;
+      height: 2px;
+      margin-top: 28px;
+      margin-bottom: 28px;
+    }
+    #dn-rule {
+      position: absolute;
+      inset: 0;
+      color: var(--darkMuted, #8A8A8E);
+      background: currentColor;
+      opacity: 0.25;
+    }
+    #dn-rule-accent {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 96px;
+      height: 2px;
+      background: var(--accent, #F2B544);
+    }
+    #dn-sub {
+      max-width: 1440px;
+      text-align: left;
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 48px;
+      color: var(--darkMuted, #8A8A8E);
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"title","type":"string","label":"Main headline","default":"全天候稳定输出"},
+      {"id":"subtitle","type":"string","label":"Subtitle line","default":"深色浅色同样清晰"},
+      {"id":"cutAt","type":"number","label":"Hard-cut timestamp","default":1.6,"min":0.8,"max":2.2,"step":0.05,"unit":"s"},
+      {"id":"driftX","type":"number","label":"Horizontal push distance","default":36,"min":16,"max":96,"step":2,"unit":"px"},
+      {"id":"darkBg","type":"color","label":"Dark night background","default":"#0E0E10"},
+      {"id":"darkInk","type":"color","label":"Dark night headline color","default":"#F4F4F2"},
+      {"id":"darkMuted","type":"color","label":"Dark night subtitle color","default":"#8A8A8E"},
+      {"id":"lightBg","type":"color","label":"Daylight background","default":"#F6F5F2"},
+      {"id":"lightInk","type":"color","label":"Daylight text color","default":"#121212"},
+      {"id":"accent","type":"color","label":"Dark datum lead accent","default":"#F2B544"}
+    ]' data-composition-id="daynight" data-width="1920" data-height="1080" data-duration="4">
+    <div id="dn-bg-dark" class="dn-ground"></div>
+    <div id="dn-bg-light" class="dn-ground"></div>
+    <div id="dn-track">
+      <h1 id="dn-title" data-var-text="title">全天候稳定输出</h1>
+      <div id="dn-rule-wrap">
+        <div id="dn-rule"></div>
+        <div id="dn-rule-accent"></div>
+      </div>
+      <p id="dn-sub" data-var-text="subtitle">深色浅色同样清晰</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = {
+        title: "全天候稳定输出",
+        subtitle: "深色浅色同样清晰",
+        cutAt: 1.6,
+        driftX: 36,
+        darkBg: "#0E0E10",
+        darkInk: "#F4F4F2",
+        darkMuted: "#8A8A8E",
+        lightBg: "#F6F5F2",
+        lightInk: "#121212",
+        accent: "#F2B544"
+      };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      var root = document.querySelector("#root");
+      var cs = root ? getComputedStyle(root) : null;
+      function get(k) {
+        if (v[k] !== undefined && v[k] !== "") return v[k];
+        if (cs) {
+          var cv = cs.getPropertyValue("--" + k).trim();
+          if (cv) return cv;
+        }
+        return D[k];
+      }
+
+      var titleEl = document.querySelector("#dn-title");
+      var subEl = document.querySelector("#dn-sub");
+      titleEl.textContent = String(get("title"));
+      subEl.textContent = String(get("subtitle"));
+
+      var cutAt = Number(get("cutAt"));
+      var driftX = Number(get("driftX"));
+      var darkInk = String(get("darkInk"));
+      var darkMuted = String(get("darkMuted"));
+      var lightInk = String(get("lightInk"));
+      var accent = String(get("accent"));
+      var tSwitch = Math.max(0.002, cutAt) - 0.002;
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#dn-track", { x: -driftX }, { x: 0, duration: 2.4, ease: "power2.out" }, 0.2);
+      tl.fromTo("#dn-bg-light", { opacity: 0 }, { opacity: 1, duration: 0.002, ease: "steps(1)" }, tSwitch);
+      tl.fromTo("#dn-title", { color: darkInk }, { color: lightInk, duration: 0.002, ease: "steps(1)" }, tSwitch);
+      tl.fromTo(["#dn-sub", "#dn-rule"], { color: darkMuted }, { color: lightInk, duration: 0.002, ease: "steps(1)" }, tSwitch);
+      tl.fromTo("#dn-rule-accent", { backgroundColor: accent }, { backgroundColor: lightInk, duration: 0.002, ease: "steps(1)" }, tSwitch);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["daynight"] = tl;
+    })();
+  </script>
+</template>

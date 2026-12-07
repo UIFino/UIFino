@@ -254,7 +254,8 @@
         "zh": "从夜间行驶直接切到日光下的行驶",
         "en": "Cut directly from night driving to daylight driving"
       },
-      "at": 33.363
+      "at": 33.363,
+      "uses": "motion-transition-day-night-hard-cut"
     },
     {
       "name": {

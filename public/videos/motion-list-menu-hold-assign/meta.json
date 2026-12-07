@@ -1,0 +1,43 @@
+{
+  "id": "motion-list-menu-hold-assign",
+  "publishedAt": "2026-12-07T10:15:54.418Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 57482,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 45389,
+    "at": 3.5
+  },
+  "beats": [
+    {
+      "id": "list",
+      "file": "beats/list.jpg",
+      "bytes": 40007,
+      "at": 0.2
+    },
+    {
+      "id": "menu-hold",
+      "file": "beats/menu-hold.jpg",
+      "bytes": 47354,
+      "at": 1.06
+    },
+    {
+      "id": "assign",
+      "file": "beats/assign.jpg",
+      "bytes": 40836,
+      "at": 2.12
+    },
+    {
+      "id": "rest",
+      "file": "beats/rest.jpg",
+      "bytes": 45383,
+      "at": 4.01
+    }
+  ]
+}

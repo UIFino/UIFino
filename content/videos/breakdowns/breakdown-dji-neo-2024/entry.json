@@ -300,7 +300,8 @@
         "zh": "黑底只留产品名和一句口号",
         "en": "Leave just the product name and one line on black"
       },
-      "at": 137.5
+      "at": 137.5,
+      "uses": "motion-outro-wordmark-hold-fade"
     }
   ],
   "rhythm": null,

@@ -1,0 +1,248 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-outro-wordmark-hold-fade",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "纯底字标口号落定再慢淡收黑",
+    "en": "Wordmark & Tagline Hold Then Slow Fade to Black"
+  },
+  "summary": {
+    "zh": "深黑底板上不放按钮与网址，只有品牌字标与一句口号错开 0.12 秒微升落定，绝对静止 1.88 秒后用 1.15 秒缓慢淡入纯黑收尾；适合发布片与品牌宣言片的克制收束。",
+    "en": "On a clean dark ground with no buttons or URLs, a brand wordmark and one short tagline settle with a 0.12 s stagger, hold dead still for 1.88 s, then slowly fade to pure black over 1.15 s."
+  },
+  "purposes": [
+    "launch",
+    "brand",
+    "feature",
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "发布片、概念片或宣言片最后 4–5 秒的品牌余韵收尾",
+      "只想留下品牌名与一句核心定位，不希望促销按钮冲淡调性",
+      "中英文品牌口号均可居中单行排布"
+    ],
+    "en": [
+      "The closing 4-5 seconds of a launch, concept, or manifesto film",
+      "Leaving behind only the brand name and one positioning line without promotional clutter",
+      "Works cleanly for both Chinese and English taglines"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "必须直接转化点击、扫码或展示下载入口的效果广告结尾",
+      "快节奏高能卡点、需要硬切戛然而止的短片结尾"
+    ],
+    "en": [
+      "Direct-response ad endings that require a button, QR code, or download URL",
+      "High-tempo beat-cut films that want an abrupt hard-cut closer"
+    ]
+  },
+  "tags": [
+    "outro",
+    "end-card",
+    "wordmark",
+    "fade-to-black",
+    "minimal",
+    "dark"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "settle",
+      "start": 0,
+      "duration": 0.82,
+      "purpose": {
+        "zh": "字标与口号错位柔和落定",
+        "en": "Wordmark and tagline softly settle with stagger"
+      },
+      "visual": {
+        "zh": "#0E0E10 深黑底上，104px 字标（0.20–0.70 秒）与 36px 口号（0.32–0.82 秒）错开 0.12 秒微升 10px 显出（power3.out）",
+        "en": "On #0E0E10 dark ground, the 104px wordmark (0.20-0.70 s) and 36px tagline (0.32-0.82 s) rise 10px into place with a 0.12 s stagger (power3.out)"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "UIFino / 好设计，拿来就能照着做",
+        "en": "UIFino / Reference-grade design, ready to replicate"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 0.82,
+      "duration": 1.88,
+      "purpose": {
+        "zh": "绝对静止建立品牌记忆",
+        "en": "Dead-still hold to anchor brand memory"
+      },
+      "visual": {
+        "zh": "字标与口号在画面正中保持 1.88 秒完全静止，无任何缩放或发光",
+        "en": "Wordmark and tagline hold completely still at center for 1.88 s with zero scale drift or glow"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "UIFino / 好设计，拿来就能照着做",
+        "en": "UIFino / Reference-grade design, ready to replicate"
+      }
+    },
+    {
+      "id": "fade-black",
+      "start": 2.7,
+      "duration": 1.8,
+      "purpose": {
+        "zh": "慢淡入纯黑并留暗场余韵",
+        "en": "Slow fade to pure black with dark tail hold"
+      },
+      "visual": {
+        "zh": "2.70–3.85 秒用 power2.inOut 整体慢淡至纯黑 #000000，3.85–4.50 秒保持 0.65 秒干净暗场",
+        "en": "Fades smoothly to pure #000000 over 2.70-3.85 s (power2.inOut), holding a clean dark field from 3.85 to 4.50 s"
+      },
+      "camera": "static",
+      "transition": "fade to black"
+    }
+  ],
+  "params": [
+    {
+      "id": "brand",
+      "label": {
+        "zh": "品牌字标",
+        "en": "Brand wordmark"
+      },
+      "default": "UIFino",
+      "role": "content"
+    },
+    {
+      "id": "tagline",
+      "label": {
+        "zh": "品牌短口号",
+        "en": "Brand tagline"
+      },
+      "default": "好设计，拿来就能照着做",
+      "role": "content"
+    },
+    {
+      "id": "enterDuration",
+      "label": {
+        "zh": "柔和显出时长",
+        "en": "Entrance duration"
+      },
+      "default": 0.5,
+      "min": 0.35,
+      "max": 0.7,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "stagger",
+      "label": {
+        "zh": "口号错开延迟",
+        "en": "Tagline stagger delay"
+      },
+      "default": 0.12,
+      "min": 0,
+      "max": 0.25,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "holdUntil",
+      "label": {
+        "zh": "开始慢淡时刻",
+        "en": "Fade-out start timestamp"
+      },
+      "default": 2.7,
+      "min": 2.2,
+      "max": 3.1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "fadeDuration",
+      "label": {
+        "zh": "慢淡入黑时长",
+        "en": "Fade-to-black duration"
+      },
+      "default": 1.15,
+      "min": 0.8,
+      "max": 1.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底板颜色",
+        "en": "Card dark background"
+      },
+      "default": "#0E0E10",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "字标颜色",
+        "en": "Wordmark color"
+      },
+      "default": "#F4F4F2",
+      "role": "look"
+    },
+    {
+      "id": "muted",
+      "label": {
+        "zh": "口号颜色",
+        "en": "Tagline color"
+      },
+      "default": "#8A8A8E",
+      "role": "look"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "brand",
+    "tagline",
+    "enterDuration",
+    "stagger",
+    "holdUntil",
+    "fadeDuration",
+    "bg",
+    "ink",
+    "muted"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "logo-outro",
+      "title": "Logo Outro",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "logo-brand-close",
+      "title": "Logo Brand Close",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Hanken Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 1.8,
+  "license": "Apache-2.0"
+}

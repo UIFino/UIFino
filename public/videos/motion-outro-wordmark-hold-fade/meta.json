@@ -1,0 +1,37 @@
+{
+  "id": "motion-outro-wordmark-hold-fade",
+  "publishedAt": "2026-12-07T10:17:04.902Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 35611,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 4.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 23151,
+    "at": 1.8
+  },
+  "beats": [
+    {
+      "id": "settle",
+      "file": "beats/settle.jpg",
+      "bytes": 21563,
+      "at": 0.41
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 23156,
+      "at": 1.76
+    },
+    {
+      "id": "fade-black",
+      "file": "beats/fade-black.jpg",
+      "bytes": 13646,
+      "at": 3.6
+    }
+  ]
+}

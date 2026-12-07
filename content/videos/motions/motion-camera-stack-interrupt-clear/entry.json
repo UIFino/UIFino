@@ -1,0 +1,346 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-camera-stack-interrupt-clear",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "层叠弹窗积压再一拍清场",
+    "en": "Accelerating Alert Stack and One-Beat Clear"
+  },
+  "summary": {
+    "zh": "四张 16px 圆角旧流程提示框按 0.42、0.30、0.22、0.16 秒递减间隔和 28px 斜向错位加速叠满画面，前框逐级缩至 0.96 并压暗；憋住 0.5 秒后 0.32 秒一刀清场，露出干净的 76px 新主张；适合开场痛点反转。",
+    "en": "Four 16 px rounded alert boxes pile up diagonally by 28 px on accelerating 0.42, 0.30, 0.22 and 0.16 s intervals while pushing earlier boxes to 0.96 scale and dimming them, hold for 0.5 s, then clear in 0.32 s to reveal a clean 76 px claim; for pain-point-to-solution openings."
+  },
+  "purposes": [
+    "launch",
+    "brand",
+    "social-ad",
+    "feature",
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "发布片或广告开头先塑造旧工具打断、报错、卡顿的烦琐感再做反转",
+      "不用画繁杂旧界面，只靠 4 条短句和加速节奏就能建立压迫感",
+      "清场后直接落一句干净有力的产品核心主张"
+    ],
+    "en": [
+      "Launch or ad openings that dramatize legacy friction, lag or interruptions before a clean pivot",
+      "Building tension with 4 short alert lines and accelerating rhythm without drawing cluttered mock UIs",
+      "Landing a single crisp product claim right after clearing the clutter"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "每张卡片都需要观众仔细读完大段说明的功能罗列",
+      "不希望出现负面痛点铺垫的纯功能演示镜头"
+    ],
+    "en": [
+      "Feature roundups where every card needs a long read",
+      "Pure feature walkthroughs that should not open on negative friction"
+    ]
+  },
+  "tags": [
+    "stack",
+    "depth",
+    "interrupt",
+    "clear",
+    "contrast-beat",
+    "opening",
+    "minimal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "pile-up",
+      "start": 0,
+      "duration": 1.2,
+      "purpose": {
+        "zh": "四张提示框加速斜向叠压制造烦琐感",
+        "en": "Pile up four alert boxes at an accelerating pace"
+      },
+      "visual": {
+        "zh": "0.10 秒起四张 16px 圆角框按 0.42、0.30、0.22、0.16 秒节拍向右下各错位 28px 压入，前框逐层缩至 0.96/0.93/0.90 并压暗出阶梯边",
+        "en": "From 0.10 s four 16 px boxes land 28 px apart on 0.42, 0.30, 0.22 and 0.16 s slots as earlier boxes step down to 0.96/0.93/0.90 scale and dim"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "窗口未响应 / 正在重新索引 / 插件版本冲突 / 请重启后再试",
+        "en": "Window not responding / Rebuilding search index / Extension conflict / Restart required"
+      }
+    },
+    {
+      "id": "choke-hold",
+      "start": 1.2,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "憋住半拍放大积压窒息感",
+        "en": "Hold the full pile for half a beat to build tension"
+      },
+      "visual": {
+        "zh": "四层提示框叠满画面中央完全停顿 0.50 秒",
+        "en": "All four stacked boxes hold frozen at center for 0.50 s"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "clear-cut",
+      "start": 1.7,
+      "duration": 0.32,
+      "purpose": {
+        "zh": "一拍同步清走所有旧打断",
+        "en": "Sweep the entire stack away in one crisp beat"
+      },
+      "visual": {
+        "zh": "整叠四张框在 0.32 秒 power3.in 内同步向中心缩小到 0.90 并淡出清零",
+        "en": "The four-card stack shrinks back to 0.90 and fades to zero in 0.32 s with power3.in"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "claim-settle",
+      "start": 2.02,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "干净底板上亮出新主张",
+        "en": "Settle the clean new claim on the empty ground"
+      },
+      "visual": {
+        "zh": "中央 76px 新主张以 0.40 秒 expo.out 放大微移落定，核心短语染强调色",
+        "en": "Central 76 px claim settles in 0.40 s with expo.out, highlighting the key phrase in the accent color"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "换个不打断你的工作台",
+        "en": "Switch to a workspace that stays out of your way"
+      }
+    },
+    {
+      "id": "hold",
+      "start": 2.42,
+      "duration": 2.58,
+      "purpose": {
+        "zh": "新主张完全静止让观众读完",
+        "en": "Hold dead still so the claim lands cleanly"
+      },
+      "visual": {
+        "zh": "干净暖石底板上新主张完全静止 2.58 秒，无残影或漂浮",
+        "en": "Completely still for 2.58 s on the clean stone ground with zero residue or drift"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "alerts",
+      "label": {
+        "zh": "提示框标题（| 分隔）",
+        "en": "Alert titles (separated by |)"
+      },
+      "default": "窗口未响应|正在重新索引|插件版本冲突|请重启后再试",
+      "role": "content"
+    },
+    {
+      "id": "claim",
+      "label": {
+        "zh": "清场后新主张",
+        "en": "New claim after clear"
+      },
+      "default": "换个不打断你的工作台",
+      "role": "content"
+    },
+    {
+      "id": "accentWord",
+      "label": {
+        "zh": "新主张强调短语",
+        "en": "Accent phrase in claim"
+      },
+      "default": "不打断你",
+      "role": "content"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "画布底色",
+        "en": "Background"
+      },
+      "default": "#E8E6E1",
+      "role": "look"
+    },
+    {
+      "id": "cardBg",
+      "label": {
+        "zh": "提示框填充色",
+        "en": "Alert box fill"
+      },
+      "default": "#F7F6F2",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "主文字颜色",
+        "en": "Primary text color"
+      },
+      "default": "#1C1C1A",
+      "role": "look"
+    },
+    {
+      "id": "lineColor",
+      "label": {
+        "zh": "提示框 1px 边框色",
+        "en": "Alert box 1px border color"
+      },
+      "default": "#D3D0C8",
+      "role": "look"
+    },
+    {
+      "id": "accentColor",
+      "label": {
+        "zh": "新主张强调色",
+        "en": "Accent phrase color"
+      },
+      "default": "#2F5BFF",
+      "role": "look"
+    },
+    {
+      "id": "startAt",
+      "label": {
+        "zh": "第一张框出现秒数",
+        "en": "First alert entrance start"
+      },
+      "default": 0.1,
+      "min": 0,
+      "max": 0.4,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "slots",
+      "label": {
+        "zh": "四张框递减节拍时长（| 分隔，秒）",
+        "en": "Accelerating beat slots (separated by |, s)"
+      },
+      "default": "0.42|0.3|0.22|0.16",
+      "role": "timing"
+    },
+    {
+      "id": "stepOffset",
+      "label": {
+        "zh": "每张框斜向错位距离",
+        "en": "Diagonal offset per alert box"
+      },
+      "default": 28,
+      "min": 16,
+      "max": 44,
+      "unit": "px",
+      "role": "motion"
+    },
+    {
+      "id": "backScale",
+      "label": {
+        "zh": "前一张框退后缩放比例",
+        "en": "Scale of preceding box"
+      },
+      "default": 0.96,
+      "min": 0.92,
+      "max": 0.98,
+      "role": "motion"
+    },
+    {
+      "id": "holdBeforeClear",
+      "label": {
+        "zh": "清场前憋住停顿时长",
+        "en": "Hold duration before clear"
+      },
+      "default": 0.5,
+      "min": 0.25,
+      "max": 0.9,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "clearDuration",
+      "label": {
+        "zh": "统一清场时长",
+        "en": "Unified clear duration"
+      },
+      "default": 0.32,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "claimDuration",
+      "label": {
+        "zh": "新主张落定时长",
+        "en": "New claim settle duration"
+      },
+      "default": 0.4,
+      "min": 0.25,
+      "max": 0.7,
+      "unit": "s",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "alerts",
+    "claim",
+    "accentWord",
+    "bg",
+    "cardBg",
+    "ink",
+    "lineColor",
+    "accentColor",
+    "startAt",
+    "slots",
+    "stepOffset",
+    "backScale",
+    "holdBeforeClear",
+    "clearDuration",
+    "claimDuration"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "exploded-stack",
+      "title": "Exploded Stack",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "camera-rig-depth-stack",
+      "title": "Camera Rig Depth Stack",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Schibsted Grotesk",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "inspiration",
+      "title": "Raycast：让错误弹窗分层堆叠再清场"
+    }
+  ],
+  "poster": 3.5,
+  "license": "Apache-2.0"
+}

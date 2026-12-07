@@ -1,0 +1,104 @@
+<!-- 来源：HyperFrames logo-outro 与 logo-brand-close（只取字标口号居中落定与静止收尾技法，去掉辉光、逐字弹跳与网址胶囊），Apache-2.0，已修改 -->
+<template id="outro-template">
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("assets/fonts/hanken-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #000000;
+      font-family: "Hanken Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #wm-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg, #0E0E10);
+    }
+    #wm-endcard {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    #wm-brand {
+      text-align: center;
+      white-space: nowrap;
+      font-size: 104px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 120px;
+      color: var(--ink, #F4F4F2);
+    }
+    #wm-tagline {
+      max-width: 1400px;
+      text-align: center;
+      text-wrap: balance;
+      font-size: 36px;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 48px;
+      color: var(--muted, #8A8A8E);
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"brand","type":"string","label":"Brand wordmark","default":"UIFino"},
+      {"id":"tagline","type":"string","label":"Brand tagline","default":"好设计，拿来就能照着做"},
+      {"id":"enterDuration","type":"number","label":"Entrance duration","default":0.5,"min":0.35,"max":0.7,"step":0.05,"unit":"s"},
+      {"id":"stagger","type":"number","label":"Tagline stagger delay","default":0.12,"min":0,"max":0.25,"step":0.02,"unit":"s"},
+      {"id":"holdUntil","type":"number","label":"Fade-out start timestamp","default":2.7,"min":2.2,"max":3.1,"step":0.05,"unit":"s"},
+      {"id":"fadeDuration","type":"number","label":"Fade-to-black duration","default":1.15,"min":0.8,"max":1.5,"step":0.05,"unit":"s"},
+      {"id":"bg","type":"color","label":"Card dark background","default":"#0E0E10"},
+      {"id":"ink","type":"color","label":"Wordmark color","default":"#F4F4F2"},
+      {"id":"muted","type":"color","label":"Tagline color","default":"#8A8A8E"}
+    ]' data-composition-id="outro" data-width="1920" data-height="1080" data-duration="4.5">
+    <div id="wm-stage">
+      <div id="wm-endcard" data-endcard>
+        <h1 id="wm-brand" data-var-text="brand">UIFino</h1>
+        <p id="wm-tagline" data-var-text="tagline">好设计，拿来就能照着做</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = {
+        brand: "UIFino",
+        tagline: "好设计，拿来就能照着做",
+        enterDuration: 0.5,
+        stagger: 0.12,
+        holdUntil: 2.7,
+        fadeDuration: 1.15
+      };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+
+      document.querySelector("#wm-brand").textContent = String(get("brand"));
+      document.querySelector("#wm-tagline").textContent = String(get("tagline"));
+
+      var enterDur = Number(get("enterDuration"));
+      var stagger = Number(get("stagger"));
+      var holdUntil = Number(get("holdUntil"));
+      var fadeDur = Number(get("fadeDuration"));
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#wm-brand", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: enterDur, ease: "power3.out" }, 0.2);
+      tl.fromTo("#wm-tagline", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: enterDur, ease: "power3.out" }, 0.2 + stagger);
+      tl.fromTo("#wm-stage", { opacity: 1 }, { opacity: 0, duration: fadeDur, ease: "power2.inOut" }, holdUntil);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["outro"] = tl;
+    })();
+  </script>
+</template>

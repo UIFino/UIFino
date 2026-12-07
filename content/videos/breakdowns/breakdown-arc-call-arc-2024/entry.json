@@ -292,7 +292,8 @@
         "zh": "沿用底色，把网址硬换成表情符号",
         "en": "Keep the background and hard-switch from URL to expressive icon"
       },
-      "at": 27.819
+      "at": 27.819,
+      "uses": "motion-outro-url-swap-symbol"
     }
   ],
   "rhythm": null,

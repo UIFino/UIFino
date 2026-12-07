@@ -1,0 +1,43 @@
+{
+  "id": "motion-list-row-spotlight-detail",
+  "publishedAt": "2026-12-07T10:15:42.977Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 92458,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5.5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 52542,
+    "at": 3.5
+  },
+  "beats": [
+    {
+      "id": "overview",
+      "file": "beats/overview.jpg",
+      "bytes": 40781,
+      "at": 0.45
+    },
+    {
+      "id": "spotlight",
+      "file": "beats/spotlight.jpg",
+      "bytes": 34654,
+      "at": 1.3
+    },
+    {
+      "id": "split",
+      "file": "beats/split.jpg",
+      "bytes": 45970,
+      "at": 1.975
+    },
+    {
+      "id": "rest",
+      "file": "beats/rest.jpg",
+      "bytes": 52542,
+      "at": 3.875
+    }
+  ]
+}

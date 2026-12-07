@@ -1,0 +1,145 @@
+<!-- 来源：HyperFrames titlecard-lockup、lt-clean-bar，Apache-2.0，已修改 -->
+<template id="promise-template">
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("assets/fonts/hanken-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #0E0E10);
+      font-family: "Hanken Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #np-group {
+      position: absolute;
+      left: 240px;
+      top: 422px;
+      width: 1440px;
+      height: 237px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    #np-news-mask {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1440px;
+      height: 52px;
+      overflow: hidden;
+    }
+    #np-news {
+      display: block;
+      font-size: 36px;
+      line-height: 52px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--muted, #8A8A8E);
+    }
+    #np-rule {
+      position: absolute;
+      left: 660px;
+      top: 80px;
+      width: 120px;
+      height: 1px;
+      background: var(--accent, #F2B544);
+      transform-origin: 0% 50%;
+    }
+    #np-promise-mask {
+      position: absolute;
+      left: 0;
+      top: 113px;
+      width: 1440px;
+      height: 124px;
+      overflow: hidden;
+    }
+    #np-promise {
+      display: block;
+      font-size: 96px;
+      line-height: 124px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink, #F4F4F2);
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"news","type":"string","label":"Release announcement line (English default: Desktop 1.0 launches today)","default":"桌面端正式版今日上线"},
+      {"id":"promise","type":"string","label":"Core product promise (English default: Run your whole workflow on open)","default":"打开就能跑通整条工作流"},
+      {"id":"bg","type":"color","label":"Background","default":"#0E0E10"},
+      {"id":"ink","type":"color","label":"Promise text color","default":"#F4F4F2"},
+      {"id":"muted","type":"color","label":"Release announcement color","default":"#8A8A8E"},
+      {"id":"accent","type":"color","label":"Hairline divider accent color","default":"#F2B544"},
+      {"id":"promiseSize","type":"number","label":"Max promise font size (kept >= 72px, 2x of 36px news)","default":96,"min":72,"max":128,"step":2,"unit":"px"},
+      {"id":"ruleWidth","type":"number","label":"Divider line width","default":120,"min":48,"max":240,"step":8,"unit":"px"},
+      {"id":"firstAt","type":"number","label":"News entrance start","default":0.25,"min":0,"max":0.8,"step":0.05,"unit":"s"},
+      {"id":"newsDuration","type":"number","label":"News mask rise duration","default":0.35,"min":0.2,"max":0.7,"step":0.05,"unit":"s"},
+      {"id":"hold","type":"number","label":"Solo pause after news lands","default":0.7,"min":0.4,"max":1.4,"step":0.05,"unit":"s"},
+      {"id":"ruleDuration","type":"number","label":"Hairline draw duration","default":0.35,"min":0.2,"max":0.7,"step":0.05,"unit":"s"},
+      {"id":"promiseDuration","type":"number","label":"Promise mask rise duration","default":0.5,"min":0.3,"max":0.9,"step":0.05,"unit":"s"}
+    ]' data-composition-id="promise" data-width="1920" data-height="1080">
+    <div id="np-group">
+      <div id="np-news-mask" data-layout-allow-overflow><p id="np-news" data-layout-allow-overflow>桌面端正式版今日上线</p></div>
+      <div id="np-rule"></div>
+      <div id="np-promise-mask" data-layout-allow-overflow><h1 id="np-promise" data-layout-allow-overflow>打开就能跑通整条工作流</h1></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = {
+        news: "桌面端正式版今日上线",
+        promise: "打开就能跑通整条工作流",
+        promiseSize: 96,
+        ruleWidth: 120,
+        firstAt: 0.25,
+        newsDuration: 0.35,
+        hold: 0.7,
+        ruleDuration: 0.35,
+        promiseDuration: 0.5
+      };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+
+      var newsEl = document.querySelector("#np-news");
+      var ruleEl = document.querySelector("#np-rule");
+      var promiseEl = document.querySelector("#np-promise");
+
+      var newsText = String(get("news"));
+      var promiseText = String(get("promise"));
+      newsEl.textContent = newsText;
+      promiseEl.textContent = promiseText;
+
+      var em = 0;
+      Array.from(promiseText).forEach(function (c) {
+        em += c === " " ? 0.25 : /[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 1 : 0.55;
+      });
+      var pSize = Math.max(72, Math.min(Number(get("promiseSize")), Math.floor(1440 / (em || 1))));
+      promiseEl.style.fontSize = pSize + "px";
+
+      var rw = Number(get("ruleWidth"));
+      ruleEl.style.width = rw + "px";
+      ruleEl.style.left = Math.round((1440 - rw) / 2) + "px";
+
+      var t0 = Number(get("firstAt"));
+      var dNews = Number(get("newsDuration"));
+      var tRule = t0 + dNews + Number(get("hold"));
+      var dRule = Number(get("ruleDuration"));
+      var tPromise = tRule + dRule;
+      var dPromise = Number(get("promiseDuration"));
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(newsEl, { yPercent: 100 }, { yPercent: 0, duration: dNews, ease: "power3.out" }, t0);
+      tl.fromTo(ruleEl, { scaleX: 0 }, { scaleX: 1, duration: dRule, ease: "power2.out" }, tRule);
+      tl.fromTo(promiseEl, { yPercent: 100 }, { yPercent: 0, duration: dPromise, ease: "expo.out" }, tPromise);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["promise"] = tl;
+    })();
+  </script>
+</template>

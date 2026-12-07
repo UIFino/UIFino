@@ -273,7 +273,8 @@
         "zh": "短承诺分两行接力",
         "en": "Deliver the promise in two successive lines"
       },
-      "at": 1.17
+      "at": 1.17,
+      "uses": "motion-text-two-line-relay"
     },
     {
       "name": {
@@ -326,7 +327,8 @@
         "zh": "从一整张表切到一条缺陷详情",
         "en": "Go from the whole table to one issue detail"
       },
-      "at": 57.33
+      "at": 57.33,
+      "uses": "motion-list-row-spotlight-detail"
     },
     {
       "name": {

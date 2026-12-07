@@ -1,0 +1,43 @@
+{
+  "id": "motion-text-news-then-promise",
+  "publishedAt": "2026-12-07T10:15:10.397Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 36890,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 46693,
+    "at": 3.5
+  },
+  "beats": [
+    {
+      "id": "news",
+      "file": "beats/news.jpg",
+      "bytes": 17408,
+      "at": 0.65
+    },
+    {
+      "id": "rule",
+      "file": "beats/rule.jpg",
+      "bytes": 17711,
+      "at": 1.475
+    },
+    {
+      "id": "promise",
+      "file": "beats/promise.jpg",
+      "bytes": 46658,
+      "at": 1.9
+    },
+    {
+      "id": "rest",
+      "file": "beats/rest.jpg",
+      "bytes": 46677,
+      "at": 3.575
+    }
+  ]
+}

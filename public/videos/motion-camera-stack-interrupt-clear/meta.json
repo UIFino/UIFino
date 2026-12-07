@@ -1,0 +1,49 @@
+{
+  "id": "motion-camera-stack-interrupt-clear",
+  "publishedAt": "2026-12-07T10:16:17.782Z",
+  "preview": {
+    "file": "preview.mp4",
+    "bytes": 63207,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "duration": 5
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "bytes": 30562,
+    "at": 3.5
+  },
+  "beats": [
+    {
+      "id": "pile-up",
+      "file": "beats/pile-up.jpg",
+      "bytes": 19996,
+      "at": 0.6
+    },
+    {
+      "id": "choke-hold",
+      "file": "beats/choke-hold.jpg",
+      "bytes": 21615,
+      "at": 1.45
+    },
+    {
+      "id": "clear-cut",
+      "file": "beats/clear-cut.jpg",
+      "bytes": 21044,
+      "at": 1.86
+    },
+    {
+      "id": "claim-settle",
+      "file": "beats/claim-settle.jpg",
+      "bytes": 30353,
+      "at": 2.22
+    },
+    {
+      "id": "hold",
+      "file": "beats/hold.jpg",
+      "bytes": 30549,
+      "at": 3.71
+    }
+  ]
+}

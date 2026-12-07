@@ -1,0 +1,311 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-news-then-promise",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "发布提示立题再亮主张",
+    "en": "News Then Promise"
+  },
+  "summary": {
+    "zh": "先在中央偏上落下 36px 次要色发布消息并停稳 0.7 秒，随后 120×1px 强调色细线向右展开，紧接着推起 96px 核心体验主张并静止；适合版本发布或新功能官宣开场。",
+    "en": "A 36 px muted release line lands above center and holds 0.7 s, a 120×1 px accent hairline draws to the right, and a 96 px core promise rises in and holds still. Built for release and launch openings."
+  },
+  "purposes": [
+    "launch",
+    "changelog",
+    "feature"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "正式版上线、新端发布或大版本更新的开场立题",
+      "需要先交代「今天发了什么」、再亮出「对用户意味着什么」的双层信息",
+      "发布提示 12 字内、核心主张 14 字内的克制标题卡"
+    ],
+    "en": [
+      "Opening cards for general availability, new platform releases, or major version updates",
+      "Two-tier messaging that announces what shipped first and then states what it unlocks",
+      "Restrained lockups with a short release notice and a single-line product promise"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "没有发布事实支撑的纯品牌口号",
+      "多条更新日志清单的逐项罗列",
+      "需要同步展示复杂产品界面的实操段落"
+    ],
+    "en": [
+      "Pure brand slogans with no concrete release news",
+      "Multi-item changelog bullet lists",
+      "Hands-on UI walkthrough beats that need full screen captures"
+    ]
+  },
+  "tags": [
+    "title",
+    "launch",
+    "hierarchy",
+    "hairline",
+    "mask-rise",
+    "lockup"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "news",
+      "start": 0,
+      "duration": 1.3,
+      "purpose": {
+        "zh": "用克制的次要字色先交代发布事实并停稳",
+        "en": "Establish the release news in muted type and let it hold alone"
+      },
+      "visual": {
+        "zh": "0.25 秒前纯深底；36px 发布提示在中央偏上用 0.35 秒从遮罩下沿升入，0.60 秒落定后单独停稳 0.70 秒",
+        "en": "Dark ground until 0.25 s; the 36 px release line rises in 0.35 s, lands at 0.60 s, and holds solo for 0.70 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "桌面端正式版今日上线",
+        "en": "Desktop 1.0 launches today"
+      }
+    },
+    {
+      "id": "rule",
+      "start": 1.3,
+      "duration": 0.35,
+      "purpose": {
+        "zh": "拉出分隔细线承上启下",
+        "en": "Draw the accent hairline to bridge news and promise"
+      },
+      "visual": {
+        "zh": "下方 120×1px 强调色细线以左端为轴 scaleX 从 0 展开到 1（0.35 秒 power2.out）",
+        "en": "A centered 120×1 px accent hairline scales from 0 to 1 left-to-right in 0.35 s"
+      },
+      "camera": "static"
+    },
+    {
+      "id": "promise",
+      "start": 1.65,
+      "duration": 0.5,
+      "purpose": {
+        "zh": "亮出大两档的产品体验主张",
+        "en": "Reveal the core product promise two size tiers larger"
+      },
+      "visual": {
+        "zh": "96px 核心主张紧接细线从下方遮罩下沿用 0.50 秒 expo.out 推起，2.15 秒落定",
+        "en": "The 96 px promise rises from its mask bottom in 0.50 s with expo.out and settles at 2.15 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "打开就能跑通整条工作流",
+        "en": "Run your whole workflow on open"
+      }
+    },
+    {
+      "id": "rest",
+      "start": 2.15,
+      "duration": 2.85,
+      "purpose": {
+        "zh": "三者静止让观众完整读完立题与主张",
+        "en": "Hold the full lockup completely still for reading"
+      },
+      "visual": {
+        "zh": "发布提示、细线、核心主张三者完全静止 2.85 秒",
+        "en": "All three elements stay completely still for 2.85 s"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "news",
+      "label": {
+        "zh": "发布提示文案",
+        "en": "Release news copy"
+      },
+      "default": "桌面端正式版今日上线",
+      "role": "content"
+    },
+    {
+      "id": "promise",
+      "label": {
+        "zh": "核心主张文案",
+        "en": "Core promise copy"
+      },
+      "default": "打开就能跑通整条工作流",
+      "role": "content"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#0E0E10",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "核心主张字色",
+        "en": "Promise text color"
+      },
+      "default": "#F4F4F2",
+      "role": "look"
+    },
+    {
+      "id": "muted",
+      "label": {
+        "zh": "发布提示字色",
+        "en": "Release news text color"
+      },
+      "default": "#8A8A8E",
+      "role": "look"
+    },
+    {
+      "id": "accent",
+      "label": {
+        "zh": "分隔细线颜色",
+        "en": "Hairline divider color"
+      },
+      "default": "#F2B544",
+      "role": "look"
+    },
+    {
+      "id": "promiseSize",
+      "label": {
+        "zh": "核心主张最大字号",
+        "en": "Max promise font size"
+      },
+      "default": 96,
+      "min": 72,
+      "max": 128,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "ruleWidth",
+      "label": {
+        "zh": "分隔细线宽度",
+        "en": "Divider line width"
+      },
+      "default": 120,
+      "min": 48,
+      "max": 240,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "firstAt",
+      "label": {
+        "zh": "发布提示入场起点",
+        "en": "News entrance start"
+      },
+      "default": 0.25,
+      "min": 0,
+      "max": 0.8,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "newsDuration",
+      "label": {
+        "zh": "发布提示升入时长",
+        "en": "News rise duration"
+      },
+      "default": 0.35,
+      "min": 0.2,
+      "max": 0.7,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "hold",
+      "label": {
+        "zh": "发布提示单独停顿",
+        "en": "Solo hold after news"
+      },
+      "default": 0.7,
+      "min": 0.4,
+      "max": 1.4,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "ruleDuration",
+      "label": {
+        "zh": "细线展开时长",
+        "en": "Hairline draw duration"
+      },
+      "default": 0.35,
+      "min": 0.2,
+      "max": 0.7,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "promiseDuration",
+      "label": {
+        "zh": "核心主张升入时长",
+        "en": "Promise rise duration"
+      },
+      "default": 0.5,
+      "min": 0.3,
+      "max": 0.9,
+      "unit": "s",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "news",
+    "promise",
+    "bg",
+    "ink",
+    "muted",
+    "accent",
+    "promiseSize",
+    "ruleWidth",
+    "firstAt",
+    "newsDuration",
+    "hold",
+    "ruleDuration",
+    "promiseDuration"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "titlecard-lockup",
+      "title": "Titlecard Lockup",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "lt-clean-bar",
+      "title": "Lower Third — Clean Bar",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Hanken Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 3.5,
+  "license": "Apache-2.0"
+}

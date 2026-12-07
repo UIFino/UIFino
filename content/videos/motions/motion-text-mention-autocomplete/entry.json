@@ -1,0 +1,372 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-mention-autocomplete",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "输入 @ 补全引出协作者",
+    "en": "Mention Autocomplete Prompt"
+  },
+  "summary": {
+    "zh": "输入行打出 @ 与触发字母后在光标下方 8px 弹出两项候选框，首项高亮停稳 0.45 秒后收起并替换为带浅底的提及块，随后滑入提问正文；适合在产品片里自然引出智能体或协作者。",
+    "en": "Typing @ and a trigger letter pops a two-item menu 8 px below the caret, holds 0.45 s on the highlighted choice, swaps the prefix for a tinted mention chip, and slides in the rest of the question. Ideal for introducing an AI agent or collaborator without a tutorial."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "tutorial"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "不靠旁白解释，直接用 @ 补全引出智能体或角色名字",
+      "两项简短候选对比（首项选中、次项补充产品分工感知）",
+      "提及名字加一句 15 字内提问的单行指令开场"
+    ],
+    "en": [
+      "Introducing an AI agent or teammate role through a familiar @ mention instead of narration",
+      "Showing two concise candidates so the viewer grasps role specialization at a glance",
+      "Single-line command openings with a mention chip and a short request"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "候选超过三项或需要滚动搜索的复杂选择器",
+      "多轮对话气泡往返的聊天记录展示",
+      "长段多行提示词逐字输入"
+    ],
+    "en": [
+      "Long searchable pickers with more than three items",
+      "Multi-turn chat threads with back-and-forth bubbles",
+      "Multi-line paragraphs typed out character by character"
+    ]
+  },
+  "tags": [
+    "mention",
+    "autocomplete",
+    "prompt",
+    "menu",
+    "agent",
+    "text-reveal"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "trigger",
+      "start": 0,
+      "duration": 0.46,
+      "purpose": {
+        "zh": "打出 @ 与触发首字母",
+        "en": "Type @ and the trigger letter"
+      },
+      "visual": {
+        "zh": "基线光标就位，0.22 秒与 0.38 秒依次打出 @ 与 d",
+        "en": "Caret sits on the baseline, typing @ at 0.22 s and d at 0.38 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "@d",
+        "en": "@r"
+      }
+    },
+    {
+      "id": "menu",
+      "start": 0.46,
+      "duration": 0.65,
+      "purpose": {
+        "zh": "展开候选框并停足 0.45 秒供阅读",
+        "en": "Open the candidate menu and hold 0.45 s for reading"
+      },
+      "visual": {
+        "zh": "光标正下方 8px 处用 0.20 秒展开两项候选框，首项高亮静止 0.45 秒",
+        "en": "Two-item menu expands 8 px below the caret in 0.20 s and holds still for 0.45 s on item one"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "@审校助手 / @归档助手",
+        "en": "@Reviewer / @Archiver"
+      }
+    },
+    {
+      "id": "confirm",
+      "start": 1.11,
+      "duration": 0.57,
+      "purpose": {
+        "zh": "确认替换为提及块并滑入后半句提问",
+        "en": "Confirm into a mention chip and slide in the prompt"
+      },
+      "visual": {
+        "zh": "候选框 0.18 秒收起，@d 单帧瞬时替换为 8px 圆角浅底提及块，提问后半句带句尾光标在 0.35 秒内向右滑入落定",
+        "en": "Menu closes in 0.18 s, @d swaps instantaneously to an 8 px rounded mention chip, and the prompt with end caret slides in over 0.35 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "@审校助手 帮忙核对这版文案的术语",
+        "en": "@Reviewer Please check the terminology in this draft"
+      }
+    },
+    {
+      "id": "rest",
+      "start": 1.68,
+      "duration": 3.32,
+      "purpose": {
+        "zh": "整句静止定格供完整读完",
+        "en": "Hold the completed prompt completely still"
+      },
+      "visual": {
+        "zh": "提及块与提问正文在基线上完全静止 3.32 秒",
+        "en": "Mention chip and question stay completely still on the baseline for 3.32 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "@审校助手 帮忙核对这版文案的术语",
+        "en": "@Reviewer Please check the terminology in this draft"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "trigger",
+      "label": {
+        "zh": "触发前缀",
+        "en": "Trigger prefix"
+      },
+      "default": "@d",
+      "role": "content"
+    },
+    {
+      "id": "option1",
+      "label": {
+        "zh": "第一候选与确认提及名",
+        "en": "First candidate and confirmed mention"
+      },
+      "default": "@审校助手",
+      "role": "content"
+    },
+    {
+      "id": "option2",
+      "label": {
+        "zh": "第二候选名",
+        "en": "Second candidate"
+      },
+      "default": "@归档助手",
+      "role": "content"
+    },
+    {
+      "id": "query",
+      "label": {
+        "zh": "提问后半句",
+        "en": "Follow-up prompt"
+      },
+      "default": "帮忙核对这版文案的术语",
+      "role": "content"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#E8E6E1",
+      "role": "look"
+    },
+    {
+      "id": "surface",
+      "label": {
+        "zh": "菜单浮层底色",
+        "en": "Menu surface color"
+      },
+      "default": "#FAF9F6",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "输入正文字色",
+        "en": "Primary text color"
+      },
+      "default": "#1C1C1A",
+      "role": "look"
+    },
+    {
+      "id": "muted",
+      "label": {
+        "zh": "次要候选字色",
+        "en": "Secondary candidate color"
+      },
+      "default": "#6E6C66",
+      "role": "look"
+    },
+    {
+      "id": "line",
+      "label": {
+        "zh": "基线与边框色",
+        "en": "Baseline and border color"
+      },
+      "default": "#D3D0C8",
+      "role": "look"
+    },
+    {
+      "id": "accent",
+      "label": {
+        "zh": "强调色",
+        "en": "Accent color"
+      },
+      "default": "#2F5BFF",
+      "role": "look"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "输入行字号",
+        "en": "Input baseline font size"
+      },
+      "default": 48,
+      "min": 36,
+      "max": 56,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "typeAt",
+      "label": {
+        "zh": "打字开始秒数",
+        "en": "Typing start time"
+      },
+      "default": 0.22,
+      "min": 0.05,
+      "max": 0.6,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "charGap",
+      "label": {
+        "zh": "触发字间隔",
+        "en": "Delay before trigger letter"
+      },
+      "default": 0.16,
+      "min": 0.08,
+      "max": 0.3,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "menuInDuration",
+      "label": {
+        "zh": "菜单展开时长",
+        "en": "Menu pop-in duration"
+      },
+      "default": 0.2,
+      "min": 0.12,
+      "max": 0.35,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "menuHold",
+      "label": {
+        "zh": "菜单高亮停留时长",
+        "en": "Highlighted menu hold"
+      },
+      "default": 0.45,
+      "min": 0.45,
+      "max": 1.2,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "menuOutDuration",
+      "label": {
+        "zh": "菜单收起时长",
+        "en": "Menu close duration"
+      },
+      "default": 0.18,
+      "min": 0.12,
+      "max": 0.3,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "queryDuration",
+      "label": {
+        "zh": "提问滑入时长",
+        "en": "Prompt slide-in duration"
+      },
+      "default": 0.35,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "querySlide",
+      "label": {
+        "zh": "提问滑入距离",
+        "en": "Prompt slide distance"
+      },
+      "default": 14,
+      "min": 6,
+      "max": 32,
+      "unit": "px",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "trigger",
+    "option1",
+    "option2",
+    "query",
+    "bg",
+    "surface",
+    "ink",
+    "muted",
+    "line",
+    "accent",
+    "fontSize",
+    "typeAt",
+    "charGap",
+    "menuInDuration",
+    "menuHold",
+    "menuOutDuration",
+    "queryDuration",
+    "querySlide"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "cursor-context-menu",
+      "title": "Context Menu Cursor",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "agent-cursor",
+      "title": "Agent Cursor",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Instrument Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 3,
+  "license": "Apache-2.0"
+}

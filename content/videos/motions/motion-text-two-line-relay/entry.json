@@ -1,0 +1,258 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-two-line-relay",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "短句两行接力",
+    "en": "Two-Line Relay"
+  },
+  "summary": {
+    "zh": "第一行短句先从遮罩下沿升入并停稳 0.6 秒，第二行随即在正下方接力升起并用强调色点亮末尾关键词，最后两行一起静止；适合用「主语动作 + 结果交付」两步讲清产品承诺。",
+    "en": "Line one rises from a mask edge and holds 0.6 s before line two rises directly below with its trailing keyword lit in accent color, then both hold still. Built for two-beat product promises."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "brand"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "「你做前半步、产品接后半步」的两句式分工承诺",
+      "每行中文 6 到 12 字或英文 4 到 6 个词的精炼主张",
+      "需要靠先后停顿而非字号差建立阅读顺序的过场字卡"
+    ],
+    "en": [
+      "Two-step division-of-labor promises where user action hands off to product automation",
+      "Concise lines within 6 to 12 Chinese characters or 4 to 6 English words",
+      "Editorial statement cards that establish reading order through timing rather than size contrast"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "需要三行及以上的清单罗列",
+      "两句话没有因果或接力关系的并列标语",
+      "单行超过 16 个汉字、必须折行的长段落"
+    ],
+    "en": [
+      "Lists with three or more items",
+      "Parallel slogans without a setup-and-handoff relationship",
+      "Long sentences that must wrap across multiple lines"
+    ]
+  },
+  "tags": [
+    "title",
+    "text-reveal",
+    "two-line",
+    "relay",
+    "mask-rise",
+    "accent-word"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 4.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "line1",
+      "start": 0,
+      "duration": 1.35,
+      "purpose": {
+        "zh": "立住前半句动作并留出阅读停顿",
+        "en": "Land the first clause and hold so the viewer reads the setup"
+      },
+      "visual": {
+        "zh": "0.30 秒前纯暖纸底；第一行用 0.45 秒从遮罩下沿升入，0.75 秒落定后纹丝不动停 0.60 秒",
+        "en": "Warm paper ground until 0.30 s; line one rises from its mask bottom in 0.45 s, lands at 0.75 s, and holds still for 0.60 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "你只管定下目标",
+        "en": "You set the direction"
+      }
+    },
+    {
+      "id": "line2",
+      "start": 1.35,
+      "duration": 0.45,
+      "purpose": {
+        "zh": "正下方接力亮出交付结果",
+        "en": "Relay into the payoff line directly below"
+      },
+      "visual": {
+        "zh": "第二行从独立遮罩下沿用 0.45 秒升入，末尾「自动流水线」着强调色，第一行保持原位不动",
+        "en": "Line two rises from its own mask in 0.45 s with the trailing keyword in accent color while line one stays locked"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "剩下的交给自动流水线",
+        "en": "Automation handles the rest"
+      }
+    },
+    {
+      "id": "rest",
+      "start": 1.8,
+      "duration": 2.7,
+      "purpose": {
+        "zh": "静止收尾让观众完整读完两行关系",
+        "en": "Hold completely still so both lines register together"
+      },
+      "visual": {
+        "zh": "两行左对齐完全静止 2.70 秒",
+        "en": "Both left-aligned lines hold completely still for 2.70 s"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "line1",
+      "label": {
+        "zh": "第一行文案",
+        "en": "Line 1 copy"
+      },
+      "default": "你只管定下目标",
+      "role": "content"
+    },
+    {
+      "id": "line2",
+      "label": {
+        "zh": "第二行文案",
+        "en": "Line 2 copy"
+      },
+      "default": "剩下的交给自动流水线",
+      "role": "content"
+    },
+    {
+      "id": "accentWord",
+      "label": {
+        "zh": "第二行强调关键词",
+        "en": "Line 2 accent keyword"
+      },
+      "default": "自动流水线",
+      "role": "content"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#F6F5F2",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "主字色",
+        "en": "Primary text color"
+      },
+      "default": "#121212",
+      "role": "look"
+    },
+    {
+      "id": "accent",
+      "label": {
+        "zh": "关键词强调色",
+        "en": "Keyword accent color"
+      },
+      "default": "#D4412A",
+      "role": "look"
+    },
+    {
+      "id": "fontSize",
+      "label": {
+        "zh": "两行最大字号",
+        "en": "Shared max font size"
+      },
+      "default": 88,
+      "min": 64,
+      "max": 120,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "firstAt",
+      "label": {
+        "zh": "第一行入场起点",
+        "en": "Line 1 start"
+      },
+      "default": 0.3,
+      "min": 0,
+      "max": 0.8,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "riseDuration",
+      "label": {
+        "zh": "单行升入时长",
+        "en": "Line rise duration"
+      },
+      "default": 0.45,
+      "min": 0.25,
+      "max": 0.8,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "hold",
+      "label": {
+        "zh": "两行之间停顿",
+        "en": "Pause between lines"
+      },
+      "default": 0.6,
+      "min": 0.3,
+      "max": 1.2,
+      "unit": "s",
+      "role": "timing"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "line1",
+    "line2",
+    "accentWord",
+    "bg",
+    "ink",
+    "accent",
+    "fontSize",
+    "firstAt",
+    "riseDuration",
+    "hold"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "line-by-line-slide",
+      "title": "Line-by-Line Slide",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "kinetic-center-build",
+      "title": "Kinetic Center Build",
+      "license": "MIT",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Schibsted Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 3,
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,128 @@
+<!-- 来源：HyperFrames line-by-line-slide（Apache-2.0）、kinetic-center-build（MIT），已修改 -->
+<template id="relay-template">
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("assets/fonts/schibsted-grotesk.woff2");
+      font-weight: 400 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #F6F5F2);
+      font-family: "Schibsted Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #tr-group {
+      position: absolute;
+      left: 240px;
+      top: 412px;
+      width: 1440px;
+      height: 256px;
+      white-space: nowrap;
+    }
+    .tr-mask {
+      position: absolute;
+      left: 0;
+      width: 1440px;
+      height: 116px;
+      overflow: hidden;
+    }
+    #tr-mask-1 { top: 0; }
+    #tr-mask-2 { top: 140px; }
+    .tr-line {
+      display: block;
+      font-size: 88px;
+      line-height: 116px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink, #121212);
+    }
+    #tr-l2-acc {
+      color: var(--accent, #D4412A);
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"line1","type":"string","label":"Line 1 (English default: You set the direction)","default":"你只管定下目标"},
+      {"id":"line2","type":"string","label":"Line 2 (English default: Automation handles the rest)","default":"剩下的交给自动流水线"},
+      {"id":"accentWord","type":"string","label":"Trailing keyword inside Line 2 lit in accent color (English default: the rest)","default":"自动流水线"},
+      {"id":"bg","type":"color","label":"Background","default":"#F6F5F2"},
+      {"id":"ink","type":"color","label":"Primary text color","default":"#121212"},
+      {"id":"accent","type":"color","label":"Accent color of trailing keyword","default":"#D4412A"},
+      {"id":"fontSize","type":"number","label":"Shared max font size for both lines, shrinks together to stay within 1440px","default":88,"min":64,"max":120,"step":2,"unit":"px"},
+      {"id":"firstAt","type":"number","label":"Line 1 entrance start","default":0.3,"min":0,"max":0.8,"step":0.05,"unit":"s"},
+      {"id":"riseDuration","type":"number","label":"Mask rise duration for each line","default":0.45,"min":0.25,"max":0.8,"step":0.05,"unit":"s"},
+      {"id":"hold","type":"number","label":"Pause after Line 1 lands before Line 2 starts","default":0.6,"min":0.3,"max":1.2,"step":0.05,"unit":"s"}
+    ]' data-composition-id="relay" data-width="1920" data-height="1080">
+    <div id="tr-group">
+      <div id="tr-mask-1" class="tr-mask" data-layout-allow-overflow><h1 id="tr-line-1" class="tr-line" data-layout-allow-overflow>你只管定下目标</h1></div>
+      <div id="tr-mask-2" class="tr-mask" data-layout-allow-overflow><div id="tr-line-2" class="tr-line" data-layout-allow-overflow><span id="tr-l2-pre">剩下的交给</span><span id="tr-l2-acc">自动流水线</span><span id="tr-l2-post"></span></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = {
+        line1: "你只管定下目标",
+        line2: "剩下的交给自动流水线",
+        accentWord: "自动流水线",
+        fontSize: 88,
+        firstAt: 0.3,
+        riseDuration: 0.45,
+        hold: 0.6
+      };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+
+      function emWidth(str) {
+        var total = 0;
+        Array.from(str).forEach(function (c) {
+          total += c === " " ? 0.25 : /[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 1 : 0.56;
+        });
+        return total || 1;
+      }
+
+      var t1 = String(get("line1"));
+      var t2 = String(get("line2"));
+      var kw = String(get("accentWord"));
+
+      var el1 = document.querySelector("#tr-line-1");
+      var el2 = document.querySelector("#tr-line-2");
+      var pre = document.querySelector("#tr-l2-pre");
+      var acc = document.querySelector("#tr-l2-acc");
+      var post = document.querySelector("#tr-l2-post");
+
+      el1.textContent = t1;
+      var idx = kw ? t2.lastIndexOf(kw) : -1;
+      if (idx >= 0) {
+        pre.textContent = t2.slice(0, idx);
+        acc.textContent = kw;
+        post.textContent = t2.slice(idx + kw.length);
+      } else {
+        pre.textContent = t2;
+        acc.textContent = "";
+        post.textContent = "";
+      }
+
+      var maxEm = Math.max(emWidth(t1), emWidth(t2));
+      var size = Math.min(Number(get("fontSize")), Math.floor(1440 / maxEm));
+      el1.style.fontSize = size + "px";
+      el2.style.fontSize = size + "px";
+
+      var firstAt = Number(get("firstAt"));
+      var rise = Number(get("riseDuration"));
+      var secondAt = firstAt + rise + Number(get("hold"));
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(el1, { yPercent: 100 }, { yPercent: 0, duration: rise, ease: "power3.out" }, firstAt);
+      tl.fromTo(el2, { yPercent: 100 }, { yPercent: 0, duration: rise, ease: "power3.out" }, secondAt);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["relay"] = tl;
+    })();
+  </script>
+</template>

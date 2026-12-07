@@ -263,21 +263,24 @@
         "zh": "菜单停留给人读",
         "en": "Hold the menu long enough to read"
       },
-      "at": 3
+      "at": 3,
+      "uses": "motion-list-menu-hold-assign"
     },
     {
       "name": {
         "zh": "在原列表就地显示分派结果",
         "en": "Show the assignment result in the same backlog"
       },
-      "at": 5.1
+      "at": 5.1,
+      "uses": "motion-list-menu-hold-assign"
     },
     {
       "name": {
         "zh": "点亮一行带出细节",
         "en": "Highlight one row to lead into the detail"
       },
-      "at": 7.5
+      "at": 7.5,
+      "uses": "motion-list-row-spotlight-detail"
     },
     {
       "name": {
@@ -308,14 +311,16 @@
         "zh": "用 @ 补全引出演示对象",
         "en": "Introduce the agent through @-mention autocomplete"
       },
-      "at": 17.8
+      "at": 17.8,
+      "uses": "motion-text-mention-autocomplete"
     },
     {
       "name": {
         "zh": "先出结论，再逐步展开建议",
         "en": "Reveal the recommendation first, then expand it progressively"
       },
-      "at": 19.8
+      "at": 19.8,
+      "uses": "motion-text-recommendation-expand"
     },
     {
       "name": {
@@ -338,7 +343,8 @@
         "zh": "字标停留再淡出",
         "en": "Hold the wordmark, then fade it out"
       },
-      "at": 29.1
+      "at": 29.1,
+      "uses": "motion-outro-wordmark-hold-fade"
     }
   ],
   "rhythm": null,

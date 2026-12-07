@@ -172,6 +172,42 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/motion-camera-shrink-to-window/preview.mp4"
   },
   {
+    "id": "motion-camera-stack-interrupt-clear",
+    "layer": "motion",
+    "title": {
+      "zh": "层叠弹窗积压再一拍清场",
+      "en": "Accelerating Alert Stack and One-Beat Clear"
+    },
+    "summary": {
+      "zh": "四张 16px 圆角旧流程提示框按 0.42、0.30、0.22、0.16 秒递减间隔和 28px 斜向错位加速叠满画面，前框逐级缩至 0.96 并压暗；憋住 0.5 秒后 0.32 秒一刀清场，露出干净的 76px 新主张；适合开场痛点反转。",
+      "en": "Four 16 px rounded alert boxes pile up diagonally by 28 px on accelerating 0.42, 0.30, 0.22 and 0.16 s intervals while pushing earlier boxes to 0.96 scale and dimming them, hold for 0.5 s, then clear in 0.32 s to reveal a clean 76 px claim; for pain-point-to-solution openings."
+    },
+    "purposes": [
+      "launch",
+      "brand",
+      "social-ad",
+      "feature",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "stack",
+      "depth",
+      "interrupt",
+      "clear",
+      "contrast-beat",
+      "opening",
+      "minimal"
+    ],
+    "duration": 5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-camera-stack-interrupt-clear/poster.jpg",
+    "video": "/videos/motion-camera-stack-interrupt-clear/preview.mp4"
+  },
+  {
     "id": "motion-camera-truck-push",
     "layer": "motion",
     "title": {
@@ -475,6 +511,72 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/motion-list-activity-feed/preview.mp4"
   },
   {
+    "id": "motion-list-menu-hold-assign",
+    "layer": "motion",
+    "title": {
+      "zh": "菜单停读后就地回写分派",
+      "en": "Menu Hold Then Inline Assign"
+    },
+    "summary": {
+      "zh": "三行任务上方浮出分派菜单并完整停稳 1.1 秒供阅读，0.2 秒干脆收起后三行右侧每隔 0.12 秒原地纵向翻换出已分派标记；适合展示批量分派或智能体接单而不跳转页面。",
+      "en": "An assignment menu floats above three tasks and holds still for 1.1 s to read, snaps shut in 0.2 s, and cascades the assigned label inline down the right column 0.12 s apart. Ideal for showing batch delegation to an agent or teammate without leaving the list."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "tutorial"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "list",
+      "menu",
+      "stagger",
+      "status",
+      "agent",
+      "inline-update"
+    ],
+    "duration": 5.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-list-menu-hold-assign/poster.jpg",
+    "video": "/videos/motion-list-menu-hold-assign/preview.mp4"
+  },
+  {
+    "id": "motion-list-row-spotlight-detail",
+    "layer": "motion",
+    "title": {
+      "zh": "点亮一行带出详情摘要",
+      "en": "Row Spotlight to Detail Summary"
+    },
+    "summary": {
+      "zh": "四行极简任务表先给 0.9 秒全貌，目标行提亮并左标 3px 强调竖条、其余行压暗至 0.35 停稳 0.55 秒，随后在 0.55 秒内列表左移收窄、右侧滑出该行详情摘要面板；适合展示从问题清单切入单条细节。",
+      "en": "A clean four-row list holds 0.9 s in full view, spotlights row two with a 3 px accent bar while dimming the rest to 0.35 for 0.55 s, then shifts the list left in 0.55 s as a detail card slides in on the right. Built for transitioning from an overview list into one item's summary without losing context."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "changelog"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "list",
+      "spotlight",
+      "detail",
+      "split-view",
+      "hierarchy",
+      "focus"
+    ],
+    "duration": 5.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-list-row-spotlight-detail/poster.jpg",
+    "video": "/videos/motion-list-row-spotlight-detail/preview.mp4"
+  },
+  {
     "id": "motion-list-scroll-settle",
     "layer": "motion",
     "title": {
@@ -606,6 +708,42 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/motion-list-tags-then-focus/preview.mp4"
   },
   {
+    "id": "motion-list-tasks-checkoff",
+    "layer": "motion",
+    "title": {
+      "zh": "抽象能力拆成三步工程任务",
+      "en": "Capability Broken into Three Engineering Tasks"
+    },
+    "summary": {
+      "zh": "上方固定一行能力主题，下方三项动宾结构的工程任务在 0.46 秒内一次摆齐，随后按 0.65、0.85、0.55 秒的不等耗时逐行点亮左侧 12×12 实心状态块与右侧「完成」字样；适合把抽象技术能力讲成看得见的执行过程。",
+      "en": "A capability topic sits above three verb-object engineering tasks that land together within 0.46 s, then check off one by one on uneven 0.65 s, 0.85 s and 0.55 s intervals by filling each 12x12 square and revealing Done on the right; for turning abstract technical claims into visible execution steps."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "tutorial",
+      "changelog",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "list",
+      "checklist",
+      "tasks",
+      "status",
+      "stagger",
+      "engineering",
+      "minimal"
+    ],
+    "duration": 5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-list-tasks-checkoff/poster.jpg",
+    "video": "/videos/motion-list-tasks-checkoff/preview.mp4"
+  },
+  {
     "id": "motion-outro-cta-lockup",
     "layer": "motion",
     "title": {
@@ -699,6 +837,76 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-outro-split-endcards/poster.jpg",
     "video": "/videos/motion-outro-split-endcards/preview.mp4"
+  },
+  {
+    "id": "motion-outro-url-swap-symbol",
+    "layer": "motion",
+    "title": {
+      "zh": "同底色网址硬切图形符号收尾",
+      "en": "Same-Ground URL Hard-Cut to Brand Symbol"
+    },
+    "summary": {
+      "zh": "醒目品牌纯色底板全程不动，先单独居中静止展示网址 1.80 秒，随后同中心单帧硬切换成纯白 SVG 几何笑脸并在 2.15 秒轻巧眨眼落定；适合既要留住网址又要留住品牌性格的产品片尾。",
+      "en": "On an unchanging brand-color ground, a centered URL holds dead still for 1.80 s before a single-frame hard cut at the exact optical center swaps in a crisp white SVG geometric smile that gives one quick wink at 2.15 s and holds."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "brand",
+      "social-ad",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "outro",
+      "end-card",
+      "hard-cut",
+      "url",
+      "symbol",
+      "svg",
+      "minimal"
+    ],
+    "duration": 4,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-outro-url-swap-symbol/poster.jpg",
+    "video": "/videos/motion-outro-url-swap-symbol/preview.mp4"
+  },
+  {
+    "id": "motion-outro-wordmark-hold-fade",
+    "layer": "motion",
+    "title": {
+      "zh": "纯底字标口号落定再慢淡收黑",
+      "en": "Wordmark & Tagline Hold Then Slow Fade to Black"
+    },
+    "summary": {
+      "zh": "深黑底板上不放按钮与网址，只有品牌字标与一句口号错开 0.12 秒微升落定，绝对静止 1.88 秒后用 1.15 秒缓慢淡入纯黑收尾；适合发布片与品牌宣言片的克制收束。",
+      "en": "On a clean dark ground with no buttons or URLs, a brand wordmark and one short tagline settle with a 0.12 s stagger, hold dead still for 1.88 s, then slowly fade to pure black over 1.15 s."
+    },
+    "purposes": [
+      "launch",
+      "brand",
+      "feature",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "outro",
+      "end-card",
+      "wordmark",
+      "fade-to-black",
+      "minimal",
+      "dark"
+    ],
+    "duration": 4.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-outro-wordmark-hold-fade/poster.jpg",
+    "video": "/videos/motion-outro-wordmark-hold-fade/preview.mp4"
   },
   {
     "id": "motion-text-complete-the-line",
@@ -827,6 +1035,39 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "video": "/videos/motion-text-mask-slam/preview.mp4"
   },
   {
+    "id": "motion-text-mention-autocomplete",
+    "layer": "motion",
+    "title": {
+      "zh": "输入 @ 补全引出协作者",
+      "en": "Mention Autocomplete Prompt"
+    },
+    "summary": {
+      "zh": "输入行打出 @ 与触发字母后在光标下方 8px 弹出两项候选框，首项高亮停稳 0.45 秒后收起并替换为带浅底的提及块，随后滑入提问正文；适合在产品片里自然引出智能体或协作者。",
+      "en": "Typing @ and a trigger letter pops a two-item menu 8 px below the caret, holds 0.45 s on the highlighted choice, swaps the prefix for a tinted mention chip, and slides in the rest of the question. Ideal for introducing an AI agent or collaborator without a tutorial."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "tutorial"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "mention",
+      "autocomplete",
+      "prompt",
+      "menu",
+      "agent",
+      "text-reveal"
+    ],
+    "duration": 5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-mention-autocomplete/poster.jpg",
+    "video": "/videos/motion-text-mention-autocomplete/preview.mp4"
+  },
+  {
     "id": "motion-text-multiplayer-edit",
     "layer": "motion",
     "title": {
@@ -856,6 +1097,39 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-text-multiplayer-edit/poster.jpg",
     "video": "/videos/motion-text-multiplayer-edit/preview.mp4"
+  },
+  {
+    "id": "motion-text-news-then-promise",
+    "layer": "motion",
+    "title": {
+      "zh": "发布提示立题再亮主张",
+      "en": "News Then Promise"
+    },
+    "summary": {
+      "zh": "先在中央偏上落下 36px 次要色发布消息并停稳 0.7 秒，随后 120×1px 强调色细线向右展开，紧接着推起 96px 核心体验主张并静止；适合版本发布或新功能官宣开场。",
+      "en": "A 36 px muted release line lands above center and holds 0.7 s, a 120×1 px accent hairline draws to the right, and a 96 px core promise rises in and holds still. Built for release and launch openings."
+    },
+    "purposes": [
+      "launch",
+      "changelog",
+      "feature"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "title",
+      "launch",
+      "hierarchy",
+      "hairline",
+      "mask-rise",
+      "lockup"
+    ],
+    "duration": 5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-news-then-promise/poster.jpg",
+    "video": "/videos/motion-text-news-then-promise/preview.mp4"
   },
   {
     "id": "motion-text-prompt-then-conditions",
@@ -918,6 +1192,39 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-text-question-stack/poster.jpg",
     "video": "/videos/motion-text-question-stack/preview.mp4"
+  },
+  {
+    "id": "motion-text-recommendation-expand",
+    "layer": "motion",
+    "title": {
+      "zh": "先出结论再逐步展开依据",
+      "en": "Recommendation Then Evidence"
+    },
+    "summary": {
+      "zh": "顶部锚定的建议卡先在 124px 收起态落定一句结论与高把握标记并停稳 0.8 秒，随后外框向下平滑撑到 324px，依次显出原因说明与代码定位；适合展示 AI 审阅、诊断或重构建议。",
+      "en": "A top-anchored 124 px card lands the conclusion and high-confidence mark first and holds 0.8 s, then expands smoothly downward to 324 px as the reason and file location appear in sequence. Built for AI review and code recommendations."
+    },
+    "purposes": [
+      "feature",
+      "launch",
+      "tutorial"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "card",
+      "expand",
+      "ai-suggestion",
+      "hierarchy",
+      "top-anchored",
+      "evidence"
+    ],
+    "duration": 5.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-recommendation-expand/poster.jpg",
+    "video": "/videos/motion-text-recommendation-expand/preview.mp4"
   },
   {
     "id": "motion-text-responsive-reflow",
@@ -987,6 +1294,39 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-text-status-flip/poster.jpg",
     "video": "/videos/motion-text-status-flip/preview.mp4"
+  },
+  {
+    "id": "motion-text-two-line-relay",
+    "layer": "motion",
+    "title": {
+      "zh": "短句两行接力",
+      "en": "Two-Line Relay"
+    },
+    "summary": {
+      "zh": "第一行短句先从遮罩下沿升入并停稳 0.6 秒，第二行随即在正下方接力升起并用强调色点亮末尾关键词，最后两行一起静止；适合用「主语动作 + 结果交付」两步讲清产品承诺。",
+      "en": "Line one rises from a mask edge and holds 0.6 s before line two rises directly below with its trailing keyword lit in accent color, then both hold still. Built for two-beat product promises."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "brand"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "title",
+      "text-reveal",
+      "two-line",
+      "relay",
+      "mask-rise",
+      "accent-word"
+    ],
+    "duration": 4.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-text-two-line-relay/poster.jpg",
+    "video": "/videos/motion-text-two-line-relay/preview.mp4"
   },
   {
     "id": "motion-text-typewriter-letter",
@@ -1085,6 +1425,40 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-text-word-swap/poster.jpg",
     "video": "/videos/motion-text-word-swap/preview.mp4"
+  },
+  {
+    "id": "motion-transition-day-night-hard-cut",
+    "layer": "motion",
+    "title": {
+      "zh": "同构图暗夜硬切日光白昼",
+      "en": "Same-Framing Night-to-Day Hard Cut"
+    },
+    "summary": {
+      "zh": "同一句标题与水平基准线在缓慢向右推进的中段零过渡单帧硬切为浅色白昼底板，靠位置与速度完全连续把明暗硬切接成瞬间开灯；适合展示全天候能力或深浅双主题切换。",
+      "en": "A headline and horizontal datum line glide rightward across a zero-dissolve single-frame cut from dark night to crisp daylight, using uninterrupted framing and velocity so the cut lands like flipping on a light."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "brand",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "transition",
+      "hard-cut",
+      "day-night",
+      "match-cut",
+      "typography",
+      "minimal"
+    ],
+    "duration": 4,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-transition-day-night-hard-cut/poster.jpg",
+    "video": "/videos/motion-transition-day-night-hard-cut/preview.mp4"
   },
   {
     "id": "motion-transition-detail-to-whole",
@@ -1209,6 +1583,40 @@ export const VIDEO_CARDS: readonly VideoCardData[] = [
     "height": 1080,
     "poster": "/videos/motion-transition-match-cut-shape/poster.jpg",
     "video": "/videos/motion-transition-match-cut-shape/preview.mp4"
+  },
+  {
+    "id": "motion-transition-mist-frame-resolve",
+    "layer": "motion",
+    "title": {
+      "zh": "保留圆角构图雾面化为清晰面板",
+      "en": "Mist Frame Pull-Back and Crisp Panel Resolve"
+    },
+    "summary": {
+      "zh": "满屏 1.65 倍出血朦胧高对比色块先在 1.2 秒内拉远收进居中 1280×680 的 24px 圆角框并显出 1px 轮廓边，随后外框完全锁死，框内同一 SVG 高斯模糊（24 → 0.01）退去、原位凝结为清晰的搜索与命令列表；适合产品核心面板稳重亮相。",
+      "en": "Full-bleed 1.65x blurred color masses pull back in 1.2 s into a centered 1280x680 window with 24 px corners and a revealed 1 px border, then the outer frame locks dead still while a single SVG Gaussian blur resolves from 24 to 0.01 in place into a crisp command palette; for poised hero UI reveals."
+    },
+    "purposes": [
+      "launch",
+      "feature",
+      "brand",
+      "any"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "transition",
+      "blur-resolve",
+      "focus-pull",
+      "panel-reveal",
+      "concentric-radius",
+      "minimal"
+    ],
+    "duration": 4.5,
+    "width": 1920,
+    "height": 1080,
+    "poster": "/videos/motion-transition-mist-frame-resolve/poster.jpg",
+    "video": "/videos/motion-transition-mist-frame-resolve/preview.mp4"
   },
   {
     "id": "motion-transition-rapid-montage",

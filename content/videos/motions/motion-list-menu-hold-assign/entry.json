@@ -1,0 +1,418 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-list-menu-hold-assign",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "菜单停读后就地回写分派",
+    "en": "Menu Hold Then Inline Assign"
+  },
+  "summary": {
+    "zh": "三行任务上方浮出分派菜单并完整停稳 1.1 秒供阅读，0.2 秒干脆收起后三行右侧每隔 0.12 秒原地纵向翻换出已分派标记；适合展示批量分派或智能体接单而不跳转页面。",
+    "en": "An assignment menu floats above three tasks and holds still for 1.1 s to read, snaps shut in 0.2 s, and cascades the assigned label inline down the right column 0.12 s apart. Ideal for showing batch delegation to an agent or teammate without leaving the list."
+  },
+  "purposes": [
+    "launch",
+    "feature",
+    "tutorial"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "批量把两到四条任务分派给同一个智能体或负责人",
+      "需要让观众看清操作菜单里的目标名称、紧接着看到原位生效结果",
+      "不想画鼠标乱晃或切去新页面交代结果的产品镜头"
+    ],
+    "en": [
+      "Delegating two to four tasks in batch to a single AI agent or assignee",
+      "Letting viewers clearly read the menu choice before seeing immediate in-place writeback",
+      "Clean action demos that avoid wandering cursors or jarring page navigations"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "多级嵌套子菜单或长列表下拉筛选",
+      "每一行分派给不同对象且需要逐行单独打开菜单的场景",
+      "超过六行的整屏长表格状态刷新"
+    ],
+    "en": [
+      "Multi-level nested menus or long filter dropdowns",
+      "Assigning each row to a different person via separate menu interactions",
+      "Full-screen tables with more than six rows"
+    ]
+  },
+  "tags": [
+    "list",
+    "menu",
+    "stagger",
+    "status",
+    "agent",
+    "inline-update"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "list",
+      "start": 0,
+      "duration": 0.4,
+      "purpose": {
+        "zh": "先展示三行待分派任务",
+        "en": "Establish the three unassigned task rows"
+      },
+      "visual": {
+        "zh": "三行任务与右侧次要色「未分派」从第 0 帧起完整静止在画面上",
+        "en": "Three task rows with muted Unassigned labels on the right sit still from frame 0"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "整理本周用户反馈 / 归档已修复问题 / 生成周五发布说明；未分派",
+        "en": "Group weekly feedback / Archive resolved issues / Draft Friday release notes; Unassigned"
+      }
+    },
+    {
+      "id": "menu-hold",
+      "start": 0.4,
+      "duration": 1.32,
+      "purpose": {
+        "zh": "浮出分派菜单并停稳 1.1 秒让人读清对象",
+        "en": "Float the assignment menu and hold 1.1 s for clear reading"
+      },
+      "visual": {
+        "zh": "右上方用 0.22 秒展开外 16px / 内 8px 圆角的分派菜单，随后保持完全静止 1.10 秒",
+        "en": "A 16 px / 8 px nested rounded menu floats in over 0.22 s above the right column and holds still for 1.10 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "分派给：巡检助手",
+        "en": "Assign to: Triage Agent"
+      }
+    },
+    {
+      "id": "assign",
+      "start": 1.72,
+      "duration": 0.8,
+      "purpose": {
+        "zh": "干脆收起菜单并在三行右侧依次回写分派结果",
+        "en": "Close the menu crisply and cascade the assigned label inline"
+      },
+      "visual": {
+        "zh": "菜单在 0.20 秒 power3.in 内收起，三行右侧每隔 0.12 秒用 0.30 秒 power3.out 原地纵向翻换为强调色「巡检助手」",
+        "en": "Menu closes in 0.20 s power3.in, then the three right-hand slots flip 0.12 s apart in 0.30 s power3.out to the accent assignee"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "巡检助手",
+        "en": "Triage Agent"
+      }
+    },
+    {
+      "id": "rest",
+      "start": 2.52,
+      "duration": 2.98,
+      "purpose": {
+        "zh": "三行已分派状态静止定格",
+        "en": "Hold the three assigned rows still"
+      },
+      "visual": {
+        "zh": "回写完成后的三行列表保持完全静止 2.98 秒",
+        "en": "All three assigned rows remain completely motionless for 2.98 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "整理本周用户反馈 / 归档已修复问题 / 生成周五发布说明；巡检助手",
+        "en": "Group weekly feedback / Archive resolved issues / Draft Friday release notes; Triage Agent"
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "row1",
+      "label": {
+        "zh": "第 1 行任务名",
+        "en": "Row 1 task"
+      },
+      "default": "整理本周用户反馈",
+      "role": "content"
+    },
+    {
+      "id": "row2",
+      "label": {
+        "zh": "第 2 行任务名",
+        "en": "Row 2 task"
+      },
+      "default": "归档已修复问题",
+      "role": "content"
+    },
+    {
+      "id": "row3",
+      "label": {
+        "zh": "第 3 行任务名",
+        "en": "Row 3 task"
+      },
+      "default": "生成周五发布说明",
+      "role": "content"
+    },
+    {
+      "id": "fromText",
+      "label": {
+        "zh": "初始未分派文案",
+        "en": "Initial unassigned text"
+      },
+      "default": "未分派",
+      "role": "content"
+    },
+    {
+      "id": "menuText",
+      "label": {
+        "zh": "浮出菜单项文案",
+        "en": "Floating menu item text"
+      },
+      "default": "分派给：巡检助手",
+      "role": "content"
+    },
+    {
+      "id": "toText",
+      "label": {
+        "zh": "回写后分派文案",
+        "en": "Assigned writeback text"
+      },
+      "default": "巡检助手",
+      "role": "content"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "底色",
+        "en": "Background"
+      },
+      "default": "#F6F5F2",
+      "role": "look"
+    },
+    {
+      "id": "surface",
+      "label": {
+        "zh": "菜单浮层底色",
+        "en": "Menu surface color"
+      },
+      "default": "#FFFFFF",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "任务文字色",
+        "en": "Task text color"
+      },
+      "default": "#121212",
+      "role": "look"
+    },
+    {
+      "id": "muted",
+      "label": {
+        "zh": "初始状态次要色",
+        "en": "Initial muted status color"
+      },
+      "default": "#6B6966",
+      "role": "look"
+    },
+    {
+      "id": "line",
+      "label": {
+        "zh": "行线与菜单边框色",
+        "en": "Divider and menu border color"
+      },
+      "default": "#E2DFD8",
+      "role": "look"
+    },
+    {
+      "id": "accent",
+      "label": {
+        "zh": "强调色",
+        "en": "Accent color"
+      },
+      "default": "#D4412A",
+      "role": "look"
+    },
+    {
+      "id": "rowSize",
+      "label": {
+        "zh": "列表行与状态字号",
+        "en": "Row and status font size"
+      },
+      "default": 36,
+      "min": 28,
+      "max": 44,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "menuSize",
+      "label": {
+        "zh": "浮出菜单字号",
+        "en": "Menu font size"
+      },
+      "default": 32,
+      "min": 28,
+      "max": 38,
+      "unit": "px",
+      "role": "look"
+    },
+    {
+      "id": "menuAt",
+      "label": {
+        "zh": "菜单浮出起点",
+        "en": "Menu pop-in start"
+      },
+      "default": 0.4,
+      "min": 0.1,
+      "max": 1,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "menuInDuration",
+      "label": {
+        "zh": "菜单展开时长",
+        "en": "Menu pop-in duration"
+      },
+      "default": 0.22,
+      "min": 0.12,
+      "max": 0.4,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "menuHold",
+      "label": {
+        "zh": "菜单静止停读时长",
+        "en": "Menu static hold duration"
+      },
+      "default": 1.1,
+      "min": 0.95,
+      "max": 1.8,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "menuOutDuration",
+      "label": {
+        "zh": "菜单收起时长",
+        "en": "Menu close duration"
+      },
+      "default": 0.2,
+      "min": 0.12,
+      "max": 0.35,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "assignGap",
+      "label": {
+        "zh": "收起后到首行翻转间隔",
+        "en": "Gap before first row flip"
+      },
+      "default": 0.06,
+      "min": 0,
+      "max": 0.3,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "flipDuration",
+      "label": {
+        "zh": "单行纵向翻转时长",
+        "en": "Per-row flip duration"
+      },
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "stagger",
+      "label": {
+        "zh": "行间回写间隔",
+        "en": "Row-to-row stagger interval"
+      },
+      "default": 0.12,
+      "min": 0.06,
+      "max": 0.25,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "blurPeak",
+      "label": {
+        "zh": "翻转峰值竖向模糊",
+        "en": "Peak vertical flip blur"
+      },
+      "default": 3,
+      "min": 0,
+      "max": 8,
+      "unit": "px",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "row1",
+    "row2",
+    "row3",
+    "fromText",
+    "menuText",
+    "toText",
+    "bg",
+    "surface",
+    "ink",
+    "muted",
+    "line",
+    "accent",
+    "rowSize",
+    "menuSize",
+    "menuAt",
+    "menuInDuration",
+    "menuHold",
+    "menuOutDuration",
+    "assignGap",
+    "flipDuration",
+    "stagger",
+    "blurPeak"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "cursor-context-menu",
+      "title": "Context Menu Cursor",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "stagger-cascade",
+      "title": "Stagger Cascade",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "Hanken Grotesk",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 3.5,
+  "license": "Apache-2.0"
+}

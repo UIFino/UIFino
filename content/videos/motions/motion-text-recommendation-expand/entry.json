@@ -1,0 +1,325 @@
+{
+  "$schema": "../../entry.schema.json",
+  "id": "motion-text-recommendation-expand",
+  "layer": "motion",
+  "status": "published",
+  "title": {
+    "zh": "先出结论再逐步展开依据",
+    "en": "Recommendation Then Evidence"
+  },
+  "summary": {
+    "zh": "顶部锚定的建议卡先在 124px 收起态落定一句结论与高把握标记并停稳 0.8 秒，随后外框向下平滑撑到 324px，依次显出原因说明与代码定位；适合展示 AI 审阅、诊断或重构建议。",
+    "en": "A top-anchored 124 px card lands the conclusion and high-confidence mark first and holds 0.8 s, then expands smoothly downward to 324 px as the reason and file location appear in sequence. Built for AI review and code recommendations."
+  },
+  "purposes": [
+    "feature",
+    "launch",
+    "tutorial"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "fit": {
+    "zh": [
+      "AI 代码审查、产品诊断或配置优化建议的先结论后证据呈现",
+      "需要让观众第一眼读懂「改什么」，再补「为什么改、改哪一行」的场景",
+      "不依赖聊天头像与打字机流式输出的克制工具型 AI 叙事"
+    ],
+    "en": [
+      "AI code review, diagnostics, or product recommendations that lead with the verdict before showing evidence",
+      "Moments where viewers must grasp what changes first, then read why and where",
+      "Restrained tool-grade AI UI stories without chat avatars or token-streaming jitter"
+    ]
+  },
+  "notFit": {
+    "zh": [
+      "多轮人机来回问答的对话流展示",
+      "需要展示完整多行代码 Diff 对比的场景",
+      "纯感性品牌口号或无具体依据支撑的标题卡"
+    ],
+    "en": [
+      "Multi-turn back-and-forth chat conversations",
+      "Full multi-line code diff comparisons",
+      "Pure brand slogans with no supporting reason or file reference"
+    ]
+  },
+  "tags": [
+    "card",
+    "expand",
+    "ai-suggestion",
+    "hierarchy",
+    "top-anchored",
+    "evidence"
+  ],
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 5.5
+  },
+  "rhythm": null,
+  "beats": [
+    {
+      "id": "conclusion",
+      "start": 0,
+      "duration": 1.3,
+      "purpose": {
+        "zh": "先干脆落定结论与高把握度并单独停稳",
+        "en": "Land the conclusion and confidence mark cleanly and let them hold"
+      },
+      "visual": {
+        "zh": "0.20 秒前纯暖纸底；124px 高收起态卡片用 0.30 秒落定顶部结论与右侧「把握：高」，随后静止 0.80 秒",
+        "en": "Warm paper ground until 0.20 s; the 124 px collapsed card lands in 0.30 s with conclusion and high confidence, then holds 0.80 s"
+      },
+      "camera": "static",
+      "copy": {
+        "zh": "建议：当全部行可见时隐藏展开按钮 · 把握：高",
+        "en": "Proposal: Hide expand button when all rows fit · Confidence: High"
+      }
+    },
+    {
+      "id": "expand",
+      "start": 1.3,
+      "duration": 0.7,
+      "purpose": {
+        "zh": "顶部不动向下撑开外框并依次补齐依据",
+        "en": "Expand the card downward from a fixed top edge and reveal supporting lines"
+      },
+      "visual": {
+        "zh": "外框顶部固定在 y=378，高度用 0.55 秒 power3.out 从 124px 长到 324px；1.40 秒显出原因行，隔 0.25 秒显出代码位置行，2.00 秒全部落定",
+        "en": "Anchored at y=378, card height grows from 124 px to 324 px in 0.55 s while reason and file location reveal 0.25 s apart, settling at 2.00 s"
+      },
+      "camera": "static",
+      "transition": "height-expand",
+      "copy": {
+        "zh": "原因：列表不足一屏时按钮无实际作用 / 位置：TeamSettings.tsx · 第 48 行",
+        "en": "Reason: Button does nothing on short lists / File: TeamSettings.tsx · Line 48"
+      }
+    },
+    {
+      "id": "rest",
+      "start": 2,
+      "duration": 3.5,
+      "purpose": {
+        "zh": "整张建议卡静止供观众读完结论与依据",
+        "en": "Hold the expanded recommendation card still for full reading"
+      },
+      "visual": {
+        "zh": "展开后的完整建议卡静止 3.50 秒",
+        "en": "The fully expanded card stays completely still for 3.50 s"
+      },
+      "camera": "static"
+    }
+  ],
+  "params": [
+    {
+      "id": "proposal",
+      "label": {
+        "zh": "结论建议文案",
+        "en": "Proposal copy"
+      },
+      "default": "建议：当全部行可见时隐藏展开按钮",
+      "role": "content"
+    },
+    {
+      "id": "confidence",
+      "label": {
+        "zh": "把握度标记",
+        "en": "Confidence label"
+      },
+      "default": "把握：高",
+      "role": "content"
+    },
+    {
+      "id": "reason",
+      "label": {
+        "zh": "原因说明文案",
+        "en": "Reason copy"
+      },
+      "default": "原因：列表不足一屏时按钮无实际作用",
+      "role": "content"
+    },
+    {
+      "id": "location",
+      "label": {
+        "zh": "代码定位文案",
+        "en": "Code location copy"
+      },
+      "default": "位置：TeamSettings.tsx · 第 48 行",
+      "role": "content"
+    },
+    {
+      "id": "bg",
+      "label": {
+        "zh": "画布底色",
+        "en": "Canvas background"
+      },
+      "default": "#F6F5F2",
+      "role": "look"
+    },
+    {
+      "id": "surface",
+      "label": {
+        "zh": "卡片表面填充色",
+        "en": "Card surface color"
+      },
+      "default": "#FFFFFF",
+      "role": "look"
+    },
+    {
+      "id": "ink",
+      "label": {
+        "zh": "结论字色",
+        "en": "Conclusion text color"
+      },
+      "default": "#121212",
+      "role": "look"
+    },
+    {
+      "id": "muted",
+      "label": {
+        "zh": "依据字色",
+        "en": "Evidence text color"
+      },
+      "default": "#6B6966",
+      "role": "look"
+    },
+    {
+      "id": "line",
+      "label": {
+        "zh": "边框与分隔线颜色",
+        "en": "Border and divider color"
+      },
+      "default": "#E2DFD8",
+      "role": "look"
+    },
+    {
+      "id": "accent",
+      "label": {
+        "zh": "把握标记强调色",
+        "en": "Confidence accent color"
+      },
+      "default": "#D4412A",
+      "role": "look"
+    },
+    {
+      "id": "firstAt",
+      "label": {
+        "zh": "卡片入场起点",
+        "en": "Card entrance start"
+      },
+      "default": 0.2,
+      "min": 0,
+      "max": 0.8,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "enterDuration",
+      "label": {
+        "zh": "卡片入场时长",
+        "en": "Card entrance duration"
+      },
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "hold",
+      "label": {
+        "zh": "展开前停顿",
+        "en": "Hold before expand"
+      },
+      "default": 0.8,
+      "min": 0.4,
+      "max": 1.5,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "expandDuration",
+      "label": {
+        "zh": "外框撑开时长",
+        "en": "Height expand duration"
+      },
+      "default": 0.55,
+      "min": 0.3,
+      "max": 1,
+      "unit": "s",
+      "role": "motion"
+    },
+    {
+      "id": "rowGap",
+      "label": {
+        "zh": "两行依据间隔",
+        "en": "Interval between evidence rows"
+      },
+      "default": 0.25,
+      "min": 0.15,
+      "max": 0.6,
+      "unit": "s",
+      "role": "timing"
+    },
+    {
+      "id": "rowDuration",
+      "label": {
+        "zh": "单行依据显出时长",
+        "en": "Evidence row reveal duration"
+      },
+      "default": 0.35,
+      "min": 0.2,
+      "max": 0.7,
+      "unit": "s",
+      "role": "motion"
+    }
+  ],
+  "uses": [],
+  "variables": [
+    "proposal",
+    "confidence",
+    "reason",
+    "location",
+    "bg",
+    "surface",
+    "ink",
+    "muted",
+    "line",
+    "accent",
+    "firstAt",
+    "enterDuration",
+    "hold",
+    "expandDuration",
+    "rowGap",
+    "rowDuration"
+  ],
+  "sources": [
+    {
+      "kind": "hyperframes-catalog",
+      "name": "ai-chat-reveal",
+      "title": "AI Chat Reveal",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "hyperframes-catalog",
+      "name": "thread-message-stack",
+      "title": "Thread Message Stack",
+      "license": "Apache-2.0",
+      "modified": true
+    },
+    {
+      "kind": "font",
+      "name": "Noto Sans SC",
+      "license": "OFL-1.1"
+    },
+    {
+      "kind": "font",
+      "name": "IBM Plex Sans",
+      "license": "OFL-1.1"
+    }
+  ],
+  "poster": 3.5,
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,286 @@
+<!-- 来源：HyperFrames cursor-context-menu、stagger-cascade（只取浮出菜单停读与逐行错开回写的技法），Apache-2.0，已修改 -->
+<template id="assign-template">
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("assets/fonts/hanken-grotesk.woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/noto-sans-sc.woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg, #F6F5F2);
+      font-family: "Hanken Grotesk", "Noto Sans SC", sans-serif;
+    }
+    #as-menu {
+      position: absolute;
+      right: 260px;
+      top: 292px;
+      padding: 8px;
+      border-radius: 16px;
+      background: var(--surface, #FFFFFF);
+      border: 1px solid var(--line, #E2DFD8);
+      box-shadow: 0 12px 32px rgba(18, 18, 18, 0.08);
+      transform-origin: 100% 100%;
+      opacity: 0;
+      z-index: 3;
+    }
+    #as-menu-item {
+      height: 68px;
+      line-height: 68px;
+      padding: 0 24px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      color: var(--accent, #D4412A);
+      background: color-mix(in srgb, var(--accent, #D4412A) 9%, var(--surface, #FFFFFF));
+    }
+    #as-list {
+      position: absolute;
+      left: 260px;
+      top: 404px;
+      width: 1400px;
+      height: 348px;
+    }
+    .as-rule {
+      position: absolute;
+      left: 0;
+      width: 1400px;
+      height: 1px;
+      background: var(--line, #E2DFD8);
+    }
+    .as-row {
+      position: absolute;
+      left: 0;
+      width: 1400px;
+      height: 116px;
+    }
+    .as-name {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 116px;
+      line-height: 116px;
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      color: var(--ink, #121212);
+    }
+    .as-win {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 440px;
+      height: 116px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 104px, transparent 116px);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 104px, transparent 116px);
+    }
+    .as-stack {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 440px;
+      height: 232px;
+    }
+    .as-slot {
+      height: 116px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      font-size: 36px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .as-dot {
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .as-from {
+      font-weight: 400;
+      color: var(--muted, #6B6966);
+    }
+    .as-from .as-dot {
+      background: var(--muted, #6B6966);
+    }
+    .as-to {
+      font-weight: 600;
+      color: var(--accent, #D4412A);
+    }
+    .as-to .as-dot, #as-menu-dot {
+      background: var(--accent, #D4412A);
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+      {"id":"row1","type":"string","label":"Row 1 task (en: Group weekly feedback)","default":"整理本周用户反馈"},
+      {"id":"row2","type":"string","label":"Row 2 task (en: Archive resolved issues)","default":"归档已修复问题"},
+      {"id":"row3","type":"string","label":"Row 3 task (en: Draft Friday release notes)","default":"生成周五发布说明"},
+      {"id":"fromText","type":"string","label":"Initial status label (en: Unassigned)","default":"未分派"},
+      {"id":"menuText","type":"string","label":"Floating assignment menu item (en: Assign to: Triage Agent)","default":"分派给：巡检助手"},
+      {"id":"toText","type":"string","label":"Assigned label written back to rows (en: Triage Agent)","default":"巡检助手"},
+      {"id":"bg","type":"color","label":"Background","default":"#F6F5F2"},
+      {"id":"surface","type":"color","label":"Floating menu surface","default":"#FFFFFF"},
+      {"id":"ink","type":"color","label":"Task title text color","default":"#121212"},
+      {"id":"muted","type":"color","label":"Initial unassigned status color","default":"#6B6966"},
+      {"id":"line","type":"color","label":"Row divider and menu border color","default":"#E2DFD8"},
+      {"id":"accent","type":"color","label":"Menu highlight and assigned label color","default":"#D4412A"},
+      {"id":"rowSize","type":"number","label":"Task and status font size","default":36,"min":28,"max":44,"step":2,"unit":"px"},
+      {"id":"menuSize","type":"number","label":"Floating menu font size","default":32,"min":28,"max":38,"step":2,"unit":"px"},
+      {"id":"menuAt","type":"number","label":"Menu pop-in start time","default":0.4,"min":0.1,"max":1,"step":0.05,"unit":"s"},
+      {"id":"menuInDuration","type":"number","label":"Menu pop-in duration","default":0.22,"min":0.12,"max":0.4,"step":0.02,"unit":"s"},
+      {"id":"menuHold","type":"number","label":"Static reading hold on the menu","default":1.1,"min":0.95,"max":1.8,"step":0.05,"unit":"s"},
+      {"id":"menuOutDuration","type":"number","label":"Menu close duration","default":0.2,"min":0.12,"max":0.35,"step":0.02,"unit":"s"},
+      {"id":"assignGap","type":"number","label":"Pause between menu close and first row flip","default":0.06,"min":0,"max":0.3,"step":0.02,"unit":"s"},
+      {"id":"flipDuration","type":"number","label":"Vertical flip duration per row","default":0.3,"min":0.2,"max":0.5,"step":0.02,"unit":"s"},
+      {"id":"stagger","type":"number","label":"Row-to-row writeback interval","default":0.12,"min":0.06,"max":0.25,"step":0.02,"unit":"s"},
+      {"id":"blurPeak","type":"number","label":"Peak vertical motion blur during flip","default":3,"min":0,"max":8,"step":1,"unit":"px"}
+    ]' data-composition-id="assign" data-width="1920" data-height="1080">
+    <noscript>整理本周用户反馈 归档已修复问题 生成周五发布说明 未分派 分派给：巡检助手 巡检助手</noscript>
+    <svg id="as-defs" width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="as-vb-0" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur id="as-fe-0" in="SourceGraphic" stdDeviation="0 0"/></filter>
+      <filter id="as-vb-1" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur id="as-fe-1" in="SourceGraphic" stdDeviation="0 0"/></filter>
+      <filter id="as-vb-2" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur id="as-fe-2" in="SourceGraphic" stdDeviation="0 0"/></filter>
+    </svg>
+    <div id="as-menu">
+      <div id="as-menu-item" data-lint-ignore="W4:BRIEF 规定外圆角 16px、内距 8px、内选中项圆角 8px 带高亮底色">
+        <span id="as-menu-dot" class="as-dot"></span>
+        <span id="as-menu-label">分派给：巡检助手</span>
+      </div>
+    </div>
+    <div id="as-list">
+      <div class="as-rule" style="top:0px"></div>
+      <div class="as-rule" style="top:116px"></div>
+      <div class="as-rule" style="top:232px"></div>
+      <div class="as-rule" style="top:348px"></div>
+      <div class="as-row" style="top:0px">
+        <span class="as-name" id="as-name-0">整理本周用户反馈</span>
+        <div class="as-win" data-layout-allow-overflow>
+          <div class="as-stack" id="as-stack-0" style="filter:url(#as-vb-0)">
+            <div class="as-slot as-from"><span class="as-dot"></span><span id="as-from-0">未分派</span></div>
+            <div class="as-slot as-to"><span class="as-dot"></span><span id="as-to-0">巡检助手</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="as-row" style="top:116px">
+        <span class="as-name" id="as-name-1"></span>
+        <div class="as-win" data-layout-allow-overflow>
+          <div class="as-stack" id="as-stack-1" style="filter:url(#as-vb-1)">
+            <div class="as-slot as-from"><span class="as-dot"></span><span id="as-from-1"></span></div>
+            <div class="as-slot as-to"><span class="as-dot"></span><span id="as-to-1"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="as-row" style="top:232px">
+        <span class="as-name" id="as-name-2"></span>
+        <div class="as-win" data-layout-allow-overflow>
+          <div class="as-stack" id="as-stack-2" style="filter:url(#as-vb-2)">
+            <div class="as-slot as-from"><span class="as-dot"></span><span id="as-from-2"></span></div>
+            <div class="as-slot as-to"><span class="as-dot"></span><span id="as-to-2"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = {
+        row1: "整理本周用户反馈",
+        row2: "归档已修复问题",
+        row3: "生成周五发布说明",
+        fromText: "未分派",
+        menuText: "分派给：巡检助手",
+        toText: "巡检助手",
+        bg: "#F6F5F2",
+        surface: "#FFFFFF",
+        ink: "#121212",
+        muted: "#6B6966",
+        line: "#E2DFD8",
+        accent: "#D4412A",
+        rowSize: 36,
+        menuSize: 32,
+        menuAt: 0.4,
+        menuInDuration: 0.22,
+        menuHold: 1.1,
+        menuOutDuration: 0.2,
+        assignGap: 0.06,
+        flipDuration: 0.3,
+        stagger: 0.12,
+        blurPeak: 3
+      };
+      var v = {};
+      try { v = (window.__hyperframes && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+      function get(k) { return v[k] !== undefined && v[k] !== "" ? v[k] : D[k]; }
+
+      var root = document.querySelector("#root");
+      root.style.setProperty("--bg", get("bg"));
+      root.style.setProperty("--surface", get("surface"));
+      root.style.setProperty("--ink", get("ink"));
+      root.style.setProperty("--muted", get("muted"));
+      root.style.setProperty("--line", get("line"));
+      root.style.setProperty("--accent", get("accent"));
+
+      var ROW_H = 116;
+      var rowNames = [String(get("row1")), String(get("row2")), String(get("row3"))];
+      var fromStr = String(get("fromText"));
+      var toStr = String(get("toText"));
+      var rowFs = Number(get("rowSize")) + "px";
+
+      var menuItem = document.querySelector("#as-menu-item");
+      document.querySelector("#as-menu-label").textContent = String(get("menuText"));
+      menuItem.style.fontSize = Number(get("menuSize")) + "px";
+
+      for (var i = 0; i < 3; i++) {
+        var nEl = document.querySelector("#as-name-" + i);
+        var fEl = document.querySelector("#as-from-" + i);
+        var tEl = document.querySelector("#as-to-" + i);
+        nEl.textContent = rowNames[i];
+        nEl.style.fontSize = rowFs;
+        fEl.textContent = fromStr;
+        tEl.textContent = toStr;
+        fEl.parentNode.style.fontSize = rowFs;
+        tEl.parentNode.style.fontSize = rowFs;
+      }
+
+      var menu = document.querySelector("#as-menu");
+      var tMenuIn = Number(get("menuAt"));
+      var dMenuIn = Number(get("menuInDuration"));
+      var tMenuOut = tMenuIn + dMenuIn + Number(get("menuHold"));
+      var dMenuOut = Number(get("menuOutDuration"));
+      var tAssign = tMenuOut + dMenuOut + Number(get("assignGap"));
+      var dFlip = Number(get("flipDuration"));
+      var stag = Number(get("stagger"));
+      var peak = Number(get("blurPeak"));
+      var rise = 0.06;
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(menu, { opacity: 0, y: 10, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: dMenuIn, ease: "power2.out" }, tMenuIn);
+      tl.fromTo(menu, { opacity: 1, y: 0, scale: 1 }, { opacity: 0, y: 6, scale: 0.97, duration: dMenuOut, ease: "power3.in", immediateRender: false }, tMenuOut);
+
+      for (var j = 0; j < 3; j++) {
+        var at = tAssign + j * stag;
+        var fe = "#as-fe-" + j;
+        tl.fromTo("#as-stack-" + j, { y: 0 }, { y: -ROW_H, duration: dFlip, ease: "power3.out", force3D: false }, at);
+        tl.fromTo(fe, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "0 " + peak }, duration: rise, ease: "power1.out" }, at);
+        tl.fromTo(fe, { attr: { stdDeviation: "0 " + peak } }, { attr: { stdDeviation: "0 0" }, duration: Math.max(0.08, dFlip - rise), ease: "power2.out", immediateRender: false }, at + rise);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["assign"] = tl;
+    })();
+  </script>
+</template>

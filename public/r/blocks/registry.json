@@ -8,7 +8,7 @@
       "name": "inline-disclosure-list",
       "type": "registry:block",
       "title": "Inline disclosure list",
-      "description": "Structured ledger and policy rows that smoothly expand inline detail panels with asymmetric open and close timing, single or multi-open control and reduced-motion support.",
+      "description": "Compact list rows that smoothly expand inline detail panels with asymmetric open and close timing, single or multi-open control and reduced-motion support.",
       "categories": [
         "accordion"
       ],
@@ -105,8 +105,8 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "artifact-split-pane",
       "type": "registry:block",
-      "title": "Conversation & artifact split pane",
-      "description": "Two-pane AI workspace pairing an instruction thread on the left with a versioned preview, source and diff artifact inspector on the right, stacking cleanly on narrow screens.",
+      "title": "Chat & artifact split pane",
+      "description": "Two-pane AI workspace pairing a compact chat thread with a versioned preview, code and diff inspector.",
       "categories": [
         "ai-chat"
       ],
@@ -114,7 +114,6 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "badge",
         "button",
         "empty",
         "input-group",
@@ -161,8 +160,8 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "prompt-composer",
       "type": "registry:block",
-      "title": "Multimodal prompt composer",
-      "description": "Multimodal prompt workbench with model selector, removable file attachment chips, citation mode switch, starter prompts and loading, empty and error states.",
+      "title": "AI prompt composer",
+      "description": "Focused prompt input with inline file pills, web search toggle, compact model selector and lightweight starter chips.",
       "categories": [
         "ai-chat"
       ],
@@ -170,15 +169,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "badge",
         "button",
-        "empty",
         "input-group",
-        "kbd",
         "select",
-        "skeleton",
-        "spinner",
-        "switch"
+        "spinner"
       ],
       "files": [
         {
@@ -217,8 +211,8 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "otp-verification-card",
       "type": "registry:block",
-      "title": "Six-digit OTP verification card",
-      "description": "Step-up six-digit OTP verification card built on input-otp with auto-advance, formatted paste normalization, resend countdown and four operational states.",
+      "title": "OTP verification card",
+      "description": "Centered 6-digit email verification card built on input-otp with paste normalization, resend countdown and four states.",
       "categories": [
         "auth"
       ],
@@ -226,11 +220,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "badge",
         "button",
-        "empty",
+        "card",
         "input-otp",
-        "label",
         "skeleton",
         "spinner"
       ],
@@ -328,8 +320,8 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "sso-split-sign-in",
       "type": "registry:block",
-      "title": "Enterprise SAML SSO split sign-in",
-      "description": "Two-pane enterprise sign-in with automatic email domain SAML/OIDC detection, federated tenant directory, magic-link fallback and four operational states.",
+      "title": "Enterprise SSO split sign-in",
+      "description": "Two-column sign-in card with automatic work-email domain SSO detection, email fallback, connected provider list and four states.",
       "categories": [
         "auth"
       ],
@@ -337,10 +329,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "badge",
         "button",
         "field",
-        "input-group",
+        "input",
         "skeleton",
         "spinner"
       ],
@@ -693,8 +684,8 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "api-key-permissions",
       "type": "registry:block",
-      "title": "API keys & scoped permissions",
-      "description": "Scoped API key manager with create dialog, granular read and write resource matrix, one-time secret copy banner, revoke confirmation and four operational states.",
+      "title": "API keys & permissions",
+      "description": "Clean API key table with scoped resource permission dialog, one-time plaintext copy bar and revoke confirmation.",
       "categories": [
         "forms"
       ],
@@ -808,8 +799,8 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "webhook-endpoint-dialog",
       "type": "registry:block",
-      "title": "Webhook endpoints & event subscription dialog",
-      "description": "Webhook endpoint manager with HTTPS callback validation, grouped multi-select event subscriptions, HMAC signing secret rotation, test ping feedback and four operational states.",
+      "title": "Webhook endpoints",
+      "description": "Webhook endpoint manager with HTTPS URL validation, grouped event multi-select dialog, secret rotation, test ping and four states.",
       "categories": [
         "forms"
       ],
@@ -977,7 +968,7 @@
       "name": "sliding-pill-nav",
       "type": "registry:block",
       "title": "Sliding pill navigation",
-      "description": "Segmented navigation bar with a pointer-following hover preview and a spring-driven active pill, roving arrow-key focus and reduced-motion support.",
+      "description": "Segmented navigation bar with a pointer-following hover highlight and a spring-driven active pill, roving arrow-key focus and reduced-motion support.",
       "categories": [
         "hover"
       ],
@@ -986,7 +977,6 @@
         "motion"
       ],
       "registryDependencies": [
-        "button",
         "card",
         "kbd"
       ],
@@ -1100,7 +1090,7 @@
       "name": "staged-status-reveal",
       "type": "registry:block",
       "title": "Staged status reveal",
-      "description": "Sequential check and milestone rows that enter in causal order with subtle badge follow-through, instant initial render and replayable transitions.",
+      "description": "Sequential build check and release rollout rows that enter in causal order with subtle badge follow-through, instant initial render and replayable transitions.",
       "categories": [
         "reveal"
       ],
@@ -1264,7 +1254,6 @@
       ],
       "registryDependencies": [
         "badge",
-        "button",
         "kbd"
       ],
       "files": [
@@ -1348,8 +1337,8 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "quota-usage-card",
       "type": "registry:block",
-      "title": "Segmented quota & usage card",
-      "description": "Billing-cycle resource panel with a proportional multi-segment storage bar, per-quota threshold alerts, configurable spend cap dialog and four operational states.",
+      "title": "Usage & spend card",
+      "description": "Compact billing-cycle usage card with a segmented storage bar, clean quota meters and a spend limit dialog.",
       "categories": [
         "stats"
       ],
@@ -1404,8 +1393,8 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "invoice-ledger-table",
       "type": "registry:block",
-      "title": "Invoice reconciliation ledger table",
-      "description": "Accounts payable invoice ledger with billing cycle and status filters, live summary totals, right-aligned tabular currency amounts, batch CSV export and four operational states.",
+      "title": "Invoice ledger table",
+      "description": "Responsive invoice table with status filter, summary totals, sortable tabular currency amounts, batch selection export and four states.",
       "categories": [
         "tables"
       ],

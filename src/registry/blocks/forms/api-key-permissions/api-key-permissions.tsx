@@ -1,334 +1,283 @@
 "use client";
 
-import { type FormEvent, useCallback, useEffect, useId, useRef, useState } from "react";
-import {
-  Check,
-  CircleAlert,
-  Copy,
-  KeyRound,
-  Plus,
-  RotateCw,
-  ShieldCheck,
-  Trash2
-} from "lucide-react";
+import { type FormEvent, useId, useState } from "react";
+import { Check, CircleAlert, Copy, KeyRound, Plus, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 
-export interface ApiResourceScope {
-  readonly id: string;
-  readonly label: string;
-  readonly description: string;
-}
+export type ApiKeyPermissionsStatus = "ready" | "loading" | "empty" | "error";
+
+export interface ApiKeyResource { readonly id: string; readonly label: string }
+export interface ApiKeyExpiryOption { readonly value: string; readonly label: string }
 
 export interface ApiKeyRecord {
   readonly id: string;
   readonly name: string;
   readonly maskedToken: string;
-  readonly scopes: readonly string[];
+  readonly permission: string;
   readonly lastUsed: string;
-  readonly sourceIp: string;
-  readonly expiryNote: string;
-  readonly expiringSoon?: boolean;
 }
 
 export interface ApiKeyVaultData {
-  readonly title: string;
-  readonly subtitle: string;
-  readonly environmentBadge: string;
-  readonly secretPrefix: string;
+  readonly secretPrefix?: string;
+  readonly resources: readonly ApiKeyResource[];
+  readonly expiryOptions: readonly ApiKeyExpiryOption[];
   readonly keys: readonly ApiKeyRecord[];
-  readonly resources: readonly ApiResourceScope[];
-  readonly expiryOptions: readonly { readonly value: string; readonly label: string }[];
-  readonly errorTitle?: string;
-  readonly errorDetail?: string;
+  readonly errorMessage?: string;
 }
 
 export interface ApiKeyPermissionsLabels {
+  readonly title: string;
   readonly createKey: string;
   readonly dialogTitle: string;
-  readonly dialogDescription: string;
   readonly nameLabel: string;
   readonly namePlaceholder: string;
-  readonly expiryLabel: string;
-  readonly matrixLabel: string;
+  readonly permissionsLabel: string;
   readonly permRead: string;
   readonly permWrite: string;
+  readonly expiryLabel: string;
   readonly cancel: string;
   readonly confirmCreate: string;
-  readonly secretBannerTitle: string;
-  readonly secretBannerHint: string;
+  readonly secretOnce: string;
   readonly copySecret: string;
   readonly copiedSecret: string;
   readonly dismissSecret: string;
   readonly colName: string;
   readonly colToken: string;
-  readonly colScopes: string;
-  readonly colActivity: string;
-  readonly colActions: string;
+  readonly colPermission: string;
+  readonly colLastUsed: string;
   readonly revoke: string;
   readonly revokeTitle: string;
   readonly revokeDescription: string;
   readonly confirmRevoke: string;
-  readonly justCreated: string;
+  readonly permFull: string;
+  readonly permReadWrite: string;
+  readonly permReadOnly: string;
   readonly neverUsed: string;
   readonly emptyTitle: string;
   readonly emptyDescription: string;
-  readonly retrySync: string;
-}
-
-export interface ApiKeyCreateResult {
-  readonly record?: ApiKeyRecord;
-  readonly fullSecret?: string;
+  readonly retry: string;
 }
 
 export interface ApiKeyPermissionsProps {
   readonly vault: ApiKeyVaultData;
+  readonly status?: ApiKeyPermissionsStatus;
   readonly labels: ApiKeyPermissionsLabels;
-  readonly status?: "ready" | "loading" | "empty" | "error";
-  readonly onCreateKey?: (payload: {
-    readonly name: string;
-    readonly expiry: string;
-    readonly scopes: readonly string[];
-  }) => ApiKeyCreateResult | void;
-  readonly onRevokeKey?: (id: string) => void;
-  readonly onRetry?: () => void;
+  readonly onCreateKey?: (draft: { readonly name: string; readonly expiration: string; readonly scopes: readonly string[] }) => void;
+  readonly onRevokeKey?: (keyId: string) => void;
+  readonly className?: string;
 }
 
-export function ApiKeyPermissions({
-  vault,
-  labels,
-  status = "ready",
-  onCreateKey,
-  onRevokeKey,
-  onRetry
-}: ApiKeyPermissionsProps) {
+type ResourceAccess = Record<string, { read: boolean; write: boolean }>;
+
+const buildDefaultMatrix = (resources: readonly ApiKeyResource[]): ResourceAccess =>
+  Object.fromEntries(resources.map((res, idx) => [res.id, { read: true, write: idx === 0 }]));
+
+export function ApiKeyPermissions({ vault, status = "ready", labels, onCreateKey, onRevokeKey, className }: ApiKeyPermissionsProps) {
   const baseId = useId();
-  const nameInputId = `${baseId}-name`;
-  const expirySelectId = `${baseId}-expiry`;
-
-  const buildDefaultPerms = useCallback(() => {
-    const map: Record<string, { read: boolean; write: boolean }> = {};
-    vault.resources.forEach((res, idx) => {
-      map[res.id] = { read: idx === 0, write: false };
-    });
-    return map;
-  }, [vault.resources]);
-
-  const defaultExpiry = vault.expiryOptions[0]?.value ?? "90d";
-  const seqRef = useRef(0);
-  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const [liveStatus, setLiveStatus] = useState(status);
-  const [keys, setKeys] = useState<readonly ApiKeyRecord[]>(
-    status === "empty" ? [] : vault.keys
-  );
+  const [keys, setKeys] = useState<readonly ApiKeyRecord[]>(status === "empty" ? [] : vault.keys);
   const [createOpen, setCreateOpen] = useState(false);
+  const [revokeTarget, setRevokeTarget] = useState<ApiKeyRecord | null>(null);
   const [keyName, setKeyName] = useState("");
-  const [expiry, setExpiry] = useState(defaultExpiry);
-  const [selectedPerms, setSelectedPerms] = useState<Record<string, { read: boolean; write: boolean }>>(
-    buildDefaultPerms
-  );
+  const [expiration, setExpiration] = useState(vault.expiryOptions[0]?.value ?? "never");
+  const [matrix, setMatrix] = useState<ResourceAccess>(() => buildDefaultMatrix(vault.resources));
   const [mintedSecret, setMintedSecret] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const [revokeTarget, setRevokeTarget] = useState<ApiKeyRecord | null>(null);
+  const [errorCleared, setErrorCleared] = useState(false);
 
-  useEffect(() => {
-    setLiveStatus(status);
-    setKeys(status === "empty" ? [] : vault.keys);
-  }, [status, vault]);
+  const isLoading = status === "loading";
+  const showError = status === "error" && !errorCleared && Boolean(vault.errorMessage);
+  const canCreate = keyName.trim().length > 0 && Object.values(matrix).some((row) => row.read || row.write);
 
-  useEffect(() => {
-    setExpiry(defaultExpiry);
-    setSelectedPerms(buildDefaultPerms());
-  }, [defaultExpiry, buildDefaultPerms]);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    };
-  }, []);
-
-  const hasAnyPerm = Object.values(selectedPerms).some((p) => p.read || p.write);
-  const isEmptyState =
-    liveStatus === "empty" || (liveStatus !== "loading" && keys.length === 0);
-
-  const togglePerm = (resId: string, mode: "read" | "write", checked: boolean) => {
-    setSelectedPerms((prev) => {
-      const cur = prev[resId] ?? { read: false, write: false };
-      if (mode === "write" && checked) {
-        return { ...prev, [resId]: { read: true, write: true } };
-      }
-      if (mode === "read" && !checked) {
-        return { ...prev, [resId]: { read: false, write: false } };
-      }
-      return { ...prev, [resId]: { ...cur, [mode]: checked } };
+  const toggleAccess = (id: string, level: "read" | "write", checked: boolean) => {
+    setMatrix((prev) => {
+      const cur = prev[id] ?? { read: false, write: false };
+      const next = level === "write" ? { read: checked ? true : cur.read, write: checked } : { read: checked, write: checked ? cur.write : false };
+      return { ...prev, [id]: next };
     });
   };
 
-  const handleMint = (event: FormEvent) => {
+  const handleCreate = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const trimmed = keyName.trim();
-    if (!trimmed || !hasAnyPerm) return;
-
-    const scopes: string[] = [];
-    vault.resources.forEach((res) => {
-      const p = selectedPerms[res.id];
-      if (p?.write) scopes.push(`${res.id}:write`);
-      else if (p?.read) scopes.push(`${res.id}:read`);
+    if (!canCreate) return;
+    const prefix = vault.secretPrefix ?? "sk_live_";
+    const suffix = String(1840 + keys.length * 137).slice(-4);
+    const fullSecret = `${prefix}9f2c7a4e1b8d30${suffix}`;
+    const rows = vault.resources.map((res) => matrix[res.id] ?? { read: false, write: false });
+    const permission =
+      rows.length > 0 && rows.every((r) => r.write)
+        ? labels.permFull
+        : rows.some((r) => r.write)
+          ? labels.permReadWrite
+          : labels.permReadOnly;
+    const scopes = vault.resources.flatMap((res) => {
+      const row = matrix[res.id];
+      if (!row) return [];
+      return row.write ? [`${res.id}:write`] : row.read ? [`${res.id}:read`] : [];
     });
 
-    seqRef.current += 1;
-    const suffix = String(4100 + seqRef.current * 137).slice(-4);
-    const custom = onCreateKey?.({ name: trimmed, expiry, scopes });
-    const fullSecret =
-      custom?.fullSecret ?? `${vault.secretPrefix}9f8a4c2d7b1e6035a9c1${suffix}`;
-    const expiryOpt = vault.expiryOptions.find((o) => o.value === expiry);
-
-    const record: ApiKeyRecord = custom?.record ?? {
-      id: `minted-${seqRef.current}-${suffix}`,
-      name: trimmed,
-      maskedToken: `${vault.secretPrefix}••••${suffix}`,
-      scopes,
-      lastUsed: labels.neverUsed,
-      sourceIp: "—",
-      expiryNote: expiryOpt?.label ?? labels.justCreated
-    };
-
-    setKeys((prev) => [record, ...prev]);
+    setKeys((prev) => [
+      { id: `key-${Date.now()}`, name: keyName.trim(), maskedToken: `${prefix}••••${suffix}`, permission, lastUsed: labels.neverUsed },
+      ...prev
+    ]);
     setMintedSecret(fullSecret);
-    setKeyName("");
-    setExpiry(defaultExpiry);
-    setSelectedPerms(buildDefaultPerms());
+    setCopied(false);
     setCreateOpen(false);
-    if (liveStatus === "empty") setLiveStatus("ready");
+    onCreateKey?.({ name: keyName.trim(), expiration, scopes });
+    setKeyName("");
+    setMatrix(buildDefaultMatrix(vault.resources));
   };
 
   const handleCopySecret = () => {
     if (!mintedSecret) return;
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(mintedSecret).catch(() => {});
-    }
+    if (typeof navigator !== "undefined" && navigator.clipboard) void navigator.clipboard.writeText(mintedSecret);
     setCopied(true);
-    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    copyTimerRef.current = setTimeout(() => setCopied(false), 1600);
+    window.setTimeout(() => setCopied(false), 1600);
   };
 
   const handleConfirmRevoke = () => {
     if (!revokeTarget) return;
+    setKeys((prev) => prev.filter((item) => item.id !== revokeTarget.id));
     onRevokeKey?.(revokeTarget.id);
-    const remaining = keys.filter((k) => k.id !== revokeTarget.id);
-    setKeys(remaining);
     setRevokeTarget(null);
-    if (remaining.length === 0) setLiveStatus("empty");
   };
 
   return (
-    <section className="@container w-full max-w-5xl overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs">
-      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-4 py-4 @md:px-6">
-        <div className="min-w-0 space-y-2">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <h2 className="font-heading text-lg font-medium text-balance text-foreground @md:text-xl">
-              {vault.title}
-            </h2>
-            <Badge variant="secondary" className="font-mono text-xs">
-              {vault.environmentBadge}
-            </Badge>
-          </div>
-          <p className="text-sm text-pretty text-muted-foreground">{vault.subtitle}</p>
+    <section className={cn("@container mx-auto w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs", className)}>
+      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3.5">
+        <div className="flex items-center gap-2">
+          <h2 className="text-sm font-semibold text-foreground">{labels.title}</h2>
+          {!isLoading && <span className="text-xs tabular-nums text-muted-foreground">{keys.length}</span>}
         </div>
+        <Button type="button" size="sm" disabled={isLoading} onClick={() => setCreateOpen(true)}>
+          <Plus className="size-3.5" aria-hidden="true" />
+          <span>{labels.createKey}</span>
+        </Button>
+      </div>
 
-        {!isEmptyState ? (
-          <Button
-            type="button"
-            size="sm"
-            disabled={liveStatus === "loading" || liveStatus === "error"}
-            onClick={() => setCreateOpen(true)}
-          >
-            <Plus className="size-4" />
-            <span>{labels.createKey}</span>
+      {showError && vault.errorMessage && (
+        <div role="alert" className="flex items-center justify-between gap-2 border-b border-destructive/20 bg-destructive/10 px-4 py-2 text-xs text-destructive">
+          <span className="flex min-w-0 items-center gap-1.5">
+            <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">{vault.errorMessage}</span>
+          </span>
+          <Button type="button" variant="outline" size="xs" onClick={() => setErrorCleared(true)} className="shrink-0 text-foreground">
+            {labels.retry}
           </Button>
-        ) : null}
-      </header>
+        </div>
+      )}
+
+      {mintedSecret && (
+        <div role="status" aria-live="polite" className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/40 px-4 py-2 text-xs">
+          <div className="flex min-w-0 items-center gap-2">
+            <KeyRound className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <code className="truncate font-mono text-foreground select-all">{mintedSecret}</code>
+            <span className="hidden text-muted-foreground @sm:inline">· {labels.secretOnce}</span>
+          </div>
+          <div className="flex shrink-0 items-center gap-1">
+            <Button type="button" variant="secondary" size="xs" onClick={handleCopySecret}>
+              {copied ? <Check className="size-3" aria-hidden="true" /> : <Copy className="size-3" aria-hidden="true" />}
+              <span>{copied ? labels.copiedSecret : labels.copySecret}</span>
+            </Button>
+            <Button type="button" variant="ghost" size="icon-xs" aria-label={labels.dismissSecret} onClick={() => setMintedSecret(null)}>
+              <X className="size-3.5" aria-hidden="true" />
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {isLoading ? (
+        <div className="divide-y divide-border">
+          {[0, 1, 2].map((row) => (
+            <div key={row} className="flex items-center justify-between gap-4 px-4 py-3.5">
+              <Skeleton className="h-4 w-28" />
+              <Skeleton className="h-4 w-32" />
+              <Skeleton className="hidden h-5 w-20 @sm:block" />
+              <Skeleton className="h-6 w-14" />
+            </div>
+          ))}
+        </div>
+      ) : keys.length === 0 ? (
+        <Empty className="border-0 py-10">
+          <EmptyHeader>
+            <EmptyMedia variant="icon"><KeyRound className="size-5" aria-hidden="true" /></EmptyMedia>
+            <EmptyTitle className="text-base">{labels.emptyTitle}</EmptyTitle>
+            <EmptyDescription>{labels.emptyDescription}</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button type="button" variant="outline" size="sm" onClick={() => setCreateOpen(true)}>
+              <Plus className="size-3.5" aria-hidden="true" />
+              <span>{labels.createKey}</span>
+            </Button>
+          </EmptyContent>
+        </Empty>
+      ) : (
+        <Table>
+          <TableHeader>
+            <TableRow className="hover:bg-transparent">
+              <TableHead className="px-4 text-xs text-muted-foreground">{labels.colName}</TableHead>
+              <TableHead className="text-xs text-muted-foreground">{labels.colToken}</TableHead>
+              <TableHead className="hidden text-xs text-muted-foreground @sm:table-cell">{labels.colPermission}</TableHead>
+              <TableHead className="hidden text-xs text-muted-foreground @md:table-cell">{labels.colLastUsed}</TableHead>
+              <TableHead className="px-4 text-right text-xs text-muted-foreground"><span className="sr-only">{labels.revoke}</span></TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {keys.map((item) => (
+              <TableRow key={item.id}>
+                <TableCell className="px-4 py-3 font-medium text-foreground">{item.name}</TableCell>
+                <TableCell className="py-3 font-mono text-xs text-muted-foreground">{item.maskedToken}</TableCell>
+                <TableCell className="hidden py-3 @sm:table-cell">
+                  <Badge variant="outline" className="font-normal">{item.permission}</Badge>
+                </TableCell>
+                <TableCell className="hidden py-3 text-xs tabular-nums text-muted-foreground @md:table-cell">{item.lastUsed}</TableCell>
+                <TableCell className="px-4 py-3 text-right">
+                  <Button type="button" variant="ghost" size="xs" onClick={() => setRevokeTarget(item)} className="text-muted-foreground hover:text-destructive">
+                    {labels.revoke}
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
 
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-        <DialogContent className="@container max-w-lg">
-          <form onSubmit={handleMint} className="space-y-4">
-            <DialogHeader>
-              <DialogTitle>{labels.dialogTitle}</DialogTitle>
-              <DialogDescription>{labels.dialogDescription}</DialogDescription>
-            </DialogHeader>
-
-            <div className="grid gap-3 @sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <Label htmlFor={nameInputId}>{labels.nameLabel}</Label>
-                <Input
-                  id={nameInputId}
-                  value={keyName}
-                  onChange={(e) => setKeyName(e.target.value)}
-                  placeholder={labels.namePlaceholder}
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor={expirySelectId}>{labels.expiryLabel}</Label>
-                <Select value={expiry} onValueChange={setExpiry}>
-                  <SelectTrigger id={expirySelectId} className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {vault.expiryOptions.map((opt) => (
-                      <SelectItem key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-base">{labels.dialogTitle}</DialogTitle>
+            <DialogDescription className="sr-only">{labels.dialogTitle}</DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleCreate} className="grid gap-4">
+            <div className="grid gap-1.5">
+              <Label htmlFor={`${baseId}-name`}>{labels.nameLabel}</Label>
+              <Input id={`${baseId}-name`} value={keyName} onChange={(event) => setKeyName(event.target.value)} placeholder={labels.namePlaceholder} autoComplete="off" />
             </div>
 
-            <div className="space-y-2">
-              <Label>{labels.matrixLabel}</Label>
+            <div className="grid gap-1.5">
+              <span className="text-sm font-medium text-foreground">{labels.permissionsLabel}</span>
               <div className="divide-y divide-border rounded-lg border border-border">
                 {vault.resources.map((res) => {
-                  const p = selectedPerms[res.id] ?? { read: false, write: false };
+                  const row = matrix[res.id] ?? { read: false, write: false };
                   return (
-                    <div
-                      key={res.id}
-                      className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5"
-                    >
-                      <div className="min-w-0">
-                        <div className="text-sm font-medium text-foreground">{res.label}</div>
-                        <div className="text-xs text-muted-foreground">{res.description}</div>
-                      </div>
-                      <div className="flex items-center gap-4 text-xs">
-                        <label className="inline-flex cursor-pointer items-center gap-1.5 select-none">
-                          <Checkbox
-                            aria-label={`${res.label} — ${labels.permRead}`}
-                            checked={p.read}
-                            onCheckedChange={(v) => togglePerm(res.id, "read", Boolean(v))}
-                          />
+                    <div key={res.id} className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm">
+                      <span className="text-foreground">{res.label}</span>
+                      <div className="flex items-center gap-4">
+                        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground">
+                          <Checkbox checked={row.read} onCheckedChange={(val) => toggleAccess(res.id, "read", val === true)} />
                           <span>{labels.permRead}</span>
                         </label>
-                        <label className="inline-flex cursor-pointer items-center gap-1.5 select-none">
-                          <Checkbox
-                            aria-label={`${res.label} — ${labels.permWrite}`}
-                            checked={p.write}
-                            onCheckedChange={(v) => togglePerm(res.id, "write", Boolean(v))}
-                          />
+                        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground">
+                          <Checkbox checked={row.write} onCheckedChange={(val) => toggleAccess(res.id, "write", val === true)} />
                           <span>{labels.permWrite}</span>
                         </label>
                       </div>
@@ -338,292 +287,37 @@ export function ApiKeyPermissions({
               </div>
             </div>
 
+            <div className="grid gap-1.5">
+              <Label htmlFor={`${baseId}-expiry`}>{labels.expiryLabel}</Label>
+              <Select value={expiration} onValueChange={setExpiration}>
+                <SelectTrigger id={`${baseId}-expiry`} className="w-full"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {vault.expiryOptions.map((opt) => (
+                    <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setCreateOpen(false)}>
-                {labels.cancel}
-              </Button>
-              <Button type="submit" disabled={!keyName.trim() || !hasAnyPerm}>
-                {labels.confirmCreate}
-              </Button>
+              <Button type="button" variant="outline" onClick={() => setCreateOpen(false)}>{labels.cancel}</Button>
+              <Button type="submit" disabled={!canCreate}>{labels.confirmCreate}</Button>
             </DialogFooter>
           </form>
         </DialogContent>
       </Dialog>
 
-      {mintedSecret ? (
-        <div className="space-y-2.5 border-b border-border bg-chart-2/10 px-4 py-3.5 @md:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-              <ShieldCheck className="size-4 text-chart-2" />
-              <span>{labels.secretBannerTitle}</span>
-            </div>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => setMintedSecret(null)}
-              className="h-7 text-xs"
-            >
-              {labels.dismissSecret}
-            </Button>
-          </div>
-          <p className="text-xs text-pretty text-muted-foreground">{labels.secretBannerHint}</p>
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-muted px-3 py-2">
-            <code className="break-all font-mono text-xs text-foreground">{mintedSecret}</code>
-            <Button type="button" size="sm" variant="outline" onClick={handleCopySecret} className="h-7 text-xs">
-              {copied ? <Check className="size-3.5 text-chart-2" /> : <Copy className="size-3.5" />}
-              <span>{copied ? labels.copiedSecret : labels.copySecret}</span>
-            </Button>
-          </div>
-        </div>
-      ) : null}
-
-      {liveStatus === "error" && vault.errorTitle ? (
-        <div role="alert" className="border-b border-border bg-destructive/5 px-4 py-3.5 @md:px-6">
-          <div className="flex items-start gap-2.5">
-            <CircleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
-            <div className="min-w-0 flex-1 space-y-2.5">
-              <div className="space-y-1">
-                <div className="text-sm font-medium text-foreground">{vault.errorTitle}</div>
-                <p className="text-xs leading-relaxed text-pretty text-muted-foreground">
-                  {vault.errorDetail}
-                </p>
-              </div>
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                className="bg-card"
-                onClick={() => {
-                  if (onRetry) {
-                    onRetry();
-                  } else {
-                    if (keys.length === 0) setKeys(vault.keys);
-                    setLiveStatus("ready");
-                  }
-                }}
-              >
-                <RotateCw className="size-3.5" />
-                {labels.retrySync}
-              </Button>
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      {liveStatus === "loading" ? (
-        <div>
-          <div className="hidden @2xl:block">
-            <Table className="table-fixed">
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-[24%] pl-6 text-xs">{labels.colName}</TableHead>
-                  <TableHead className="w-[19%] text-xs">{labels.colToken}</TableHead>
-                  <TableHead className="w-[28%] text-xs">{labels.colScopes}</TableHead>
-                  <TableHead className="w-[16%] text-xs">{labels.colActivity}</TableHead>
-                  <TableHead className="w-[13%] pr-6 text-right text-xs">{labels.colActions}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {[0, 1, 2].map((row) => (
-                  <TableRow key={row}>
-                    <TableCell className="py-3 pl-6">
-                      <div className="space-y-1.5">
-                        <Skeleton className="h-4 w-36 rounded-md" />
-                        <Skeleton className="h-3 w-24 rounded-md" />
-                      </div>
-                    </TableCell>
-                    <TableCell className="py-3">
-                      <Skeleton className="h-4 w-28 rounded-md" />
-                    </TableCell>
-                    <TableCell className="py-3">
-                      <div className="flex gap-1.5">
-                        <Skeleton className="h-5 w-24 rounded-md" />
-                        <Skeleton className="h-5 w-20 rounded-md" />
-                      </div>
-                    </TableCell>
-                    <TableCell className="py-3">
-                      <div className="space-y-1.5">
-                        <Skeleton className="h-3.5 w-20 rounded-md" />
-                        <Skeleton className="h-3 w-24 rounded-md" />
-                      </div>
-                    </TableCell>
-                    <TableCell className="py-3 pr-6 text-right">
-                      <Skeleton className="ml-auto h-7 w-16 rounded-md" />
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-
-          <div className="divide-y divide-border @2xl:hidden">
-            {[0, 1, 2].map((row) => (
-              <div key={row} className="space-y-2.5 px-4 py-3.5">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="space-y-1.5">
-                    <Skeleton className="h-4 w-36 rounded-md" />
-                    <Skeleton className="h-3.5 w-28 rounded-md" />
-                  </div>
-                  <Skeleton className="h-7 w-16 rounded-md" />
-                </div>
-                <div className="flex gap-1.5">
-                  <Skeleton className="h-5 w-24 rounded-md" />
-                  <Skeleton className="h-5 w-20 rounded-md" />
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <Skeleton className="h-3.5 w-32 rounded-md" />
-                  <Skeleton className="h-3.5 w-24 rounded-md" />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      ) : isEmptyState ? (
-        <div className="px-4 py-2 @md:px-6">
-          <Empty className="rounded-none border-0 py-10">
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <KeyRound className="size-4" />
-              </EmptyMedia>
-              <EmptyTitle>{labels.emptyTitle}</EmptyTitle>
-              <EmptyDescription className="text-pretty">{labels.emptyDescription}</EmptyDescription>
-            </EmptyHeader>
-            <EmptyContent>
-              <Button type="button" size="sm" onClick={() => setCreateOpen(true)}>
-                <Plus className="size-4" />
-                {labels.createKey}
-              </Button>
-            </EmptyContent>
-          </Empty>
-        </div>
-      ) : (
-        <div>
-          <div className="hidden @2xl:block">
-            <Table className="table-fixed">
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-[24%] pl-6 text-xs">{labels.colName}</TableHead>
-                  <TableHead className="w-[19%] text-xs">{labels.colToken}</TableHead>
-                  <TableHead className="w-[28%] text-xs">{labels.colScopes}</TableHead>
-                  <TableHead className="w-[16%] text-xs">{labels.colActivity}</TableHead>
-                  <TableHead className="w-[13%] pr-6 text-right text-xs">{labels.colActions}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {keys.map((item) => (
-                  <TableRow key={item.id}>
-                    <TableCell className="py-3 pl-6">
-                      <div className="truncate font-medium text-foreground">{item.name}</div>
-                      <div className="mt-0.5 flex items-center gap-1.5 text-xs tabular-nums text-muted-foreground">
-                        {item.expiringSoon ? (
-                          <span className="size-2 shrink-0 rounded-full bg-chart-4" />
-                        ) : null}
-                        <span className={item.expiringSoon ? "font-medium text-foreground" : undefined}>
-                          {item.expiryNote}
-                        </span>
-                      </div>
-                    </TableCell>
-                    <TableCell className="max-w-0 truncate py-3 font-mono text-xs text-muted-foreground">
-                      {item.maskedToken}
-                    </TableCell>
-                    <TableCell className="py-3">
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.scopes.map((sc) => (
-                          <Badge key={sc} variant="outline" className="font-mono text-xs">
-                            {sc}
-                          </Badge>
-                        ))}
-                      </div>
-                    </TableCell>
-                    <TableCell className="py-3">
-                      <div className="text-xs tabular-nums text-foreground">{item.lastUsed}</div>
-                      <div className="font-mono text-xs text-muted-foreground">{item.sourceIp}</div>
-                    </TableCell>
-                    <TableCell className="py-3 pr-6 text-right">
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        disabled={liveStatus === "error"}
-                        onClick={() => setRevokeTarget(item)}
-                        className="-mr-2.5 h-8 text-xs text-muted-foreground hover:text-destructive"
-                      >
-                        <Trash2 className="size-3.5" />
-                        <span>{labels.revoke}</span>
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-
-          <div className="divide-y divide-border @2xl:hidden">
-            {keys.map((item) => (
-              <div key={item.id} className="space-y-2.5 px-4 py-3.5">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="truncate text-sm font-medium text-foreground">{item.name}</div>
-                    <div className="font-mono text-xs text-muted-foreground">{item.maskedToken}</div>
-                  </div>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={liveStatus === "error"}
-                    onClick={() => setRevokeTarget(item)}
-                    className="h-7 shrink-0 text-xs text-muted-foreground hover:text-destructive"
-                  >
-                    <Trash2 className="size-3.5" />
-                    <span>{labels.revoke}</span>
-                  </Button>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {item.scopes.map((sc) => (
-                    <Badge key={sc} variant="outline" className="font-mono text-xs">
-                      {sc}
-                    </Badge>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums text-muted-foreground">
-                  <span>
-                    {item.lastUsed} · <span className="font-mono">{item.sourceIp}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    {item.expiringSoon ? (
-                      <span className="size-2 shrink-0 rounded-full bg-chart-4" />
-                    ) : null}
-                    <span className={item.expiringSoon ? "font-medium text-foreground" : undefined}>
-                      {item.expiryNote}
-                    </span>
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <Dialog open={Boolean(revokeTarget)} onOpenChange={(open) => !open && setRevokeTarget(null)}>
-        <DialogContent className="max-w-md">
+      <Dialog open={revokeTarget !== null} onOpenChange={(open) => !open && setRevokeTarget(null)}>
+        <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>{labels.revokeTitle}</DialogTitle>
+            <DialogTitle className="text-base">{labels.revokeTitle}</DialogTitle>
             <DialogDescription>
-              {revokeTarget
-                ? `${revokeTarget.name} (${revokeTarget.maskedToken}) — ${labels.revokeDescription}`
-                : labels.revokeDescription}
+              {revokeTarget ? `${revokeTarget.name} — ${labels.revokeDescription}` : labels.revokeDescription}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => setRevokeTarget(null)}>
-              {labels.cancel}
-            </Button>
-            <Button type="button" variant="destructive" onClick={handleConfirmRevoke}>
-              {labels.confirmRevoke}
-            </Button>
+            <Button type="button" variant="outline" onClick={() => setRevokeTarget(null)}>{labels.cancel}</Button>
+            <Button type="button" variant="destructive" onClick={handleConfirmRevoke}>{labels.confirmRevoke}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

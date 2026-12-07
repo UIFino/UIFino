@@ -3,16 +3,16 @@ import type { BlockMeta } from "../../types";
 export const meta: BlockMeta = {
   name: "sso-split-sign-in",
   category: "auth",
-  title: { en: "Enterprise SAML SSO split sign-in", zh: "企业单点登录双栏页" },
+  title: { en: "Enterprise SSO split sign-in", zh: "企业单点登录双栏卡" },
   description: {
-    en: "Two-pane enterprise sign-in with automatic email domain SAML/OIDC detection, federated tenant directory, magic-link fallback and four operational states.",
-    zh: "支持企业邮箱域名自动识别 SAML/OIDC 身份源、院区联邦名录点选切换、无绑定域名魔法链接回退及加载与证书异常四态的双栏登录页。"
+    en: "Two-column sign-in card with automatic work-email domain SSO detection, email fallback, connected provider list and four states.",
+    zh: "双栏企业登录卡片，支持工作邮箱域名自动识别 SAML/OIDC 身份源、邮箱登录回退、已启用身份源列表及四种状态。"
   },
-  tags: ["auth", "sso", "saml", "oidc", "enterprise", "split-pane"],
+  tags: ["auth", "sso", "saml", "oidc", "login", "split-pane"],
   reference: {
     url: "https://workos.com/docs/user-management/authkit",
-    note: "Domain-routed enterprise SAML sign-in paired with a federated organization assurance panel"
+    note: "Clean split sign-in card with work-email domain SSO detection and minimal provider list"
   },
-  defaultSkin: "editorial-serif",
-  defaultMode: "light"
+  defaultSkin: "linear",
+  defaultMode: "dark"
 };

@@ -3,15 +3,15 @@ import type { BlockMeta } from "../../types";
 export const meta: BlockMeta = {
   name: "artifact-split-pane",
   category: "ai-chat",
-  title: { en: "Conversation & artifact split pane", zh: "对话与产物双栏工作台" },
+  title: { en: "Chat & artifact split pane", zh: "对话与产物分栏" },
   description: {
-    en: "Two-pane AI workspace pairing an instruction thread on the left with a versioned preview, source and diff artifact inspector on the right, stacking cleanly on narrow screens.",
-    zh: "左侧指令对话流与右侧多版本预览、源码、变更对比页签联动的双栏工作台，窄屏自动上下叠放，配齐加载、空态与报错恢复四态。"
+    en: "Two-pane AI workspace pairing a compact chat thread with a versioned preview, code and diff inspector.",
+    zh: "左侧对话流与右侧多版本预览、源码、差异页签联动的双栏工作区，窄屏自动上下叠放。"
   },
-  tags: ["ai-chat", "artifact", "split-pane", "workbench", "code", "tabs"],
+  tags: ["ai-chat", "artifact", "split-pane", "code", "tabs"],
   reference: {
     url: "https://v0.dev",
-    note: "Compact left chat rail linked to a multi-tab versioned artifact pane on the right"
+    note: "Minimal chat thread paired with a single-row header artifact inspector"
   },
   defaultSkin: "vercel",
   defaultMode: "light"

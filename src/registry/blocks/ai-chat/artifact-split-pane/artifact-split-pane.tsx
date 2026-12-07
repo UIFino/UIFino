@@ -1,23 +1,10 @@
 "use client";
 
-import { type FormEvent, useEffect, useState } from "react";
-import {
-  ArrowUp,
-  ArrowUpRight,
-  Check,
-  CircleAlert,
-  Code2,
-  Columns2,
-  Copy,
-  Database,
-  GitCompareArrows,
-  RotateCw,
-  Table2
-} from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { type FormEvent, type KeyboardEvent, useState } from "react";
+import { ArrowUp, Check, CircleAlert, Copy, FileCode2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
-import { InputGroupTextarea } from "@/components/ui/input-group";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from "@/components/ui/input-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
@@ -25,69 +12,47 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
-export interface SplitThreadMessage {
-  readonly id: string;
-  readonly role: "user" | "assistant";
-  readonly text: string;
-  readonly timestamp: string;
-  readonly linkedRevisionId?: string;
-  readonly linkedLabel?: string;
-}
+export type ArtifactSplitPaneStatus = "ready" | "loading" | "empty" | "error";
+export type ArtifactTab = "preview" | "code" | "diff";
 
-export interface ArtifactSchemaColumn {
-  readonly name: string;
-  readonly dataType: string;
-  readonly constraint: string;
-  readonly note: string;
-}
-
-export interface ArtifactDiffLine {
-  readonly kind: "ctx" | "add" | "del";
-  readonly text: string;
-}
+export interface ArtifactRouteRule { readonly route: string; readonly limit: string; readonly window: string }
+export interface ArtifactDiffLine { readonly kind: "ctx" | "add" | "del"; readonly text: string }
+export interface ArtifactMessage { readonly id: string; readonly role: "user" | "assistant"; readonly text: string; readonly revisionId?: string }
+export interface ArtifactStarter { readonly id: string; readonly label: string; readonly prompt: string }
 
 export interface ArtifactRevision {
   readonly id: string;
-  readonly versionLabel: string;
+  readonly version: string;
   readonly filename: string;
-  readonly summary: string;
-  readonly tableName: string;
-  readonly rowEstimate: string;
-  readonly columns: readonly ArtifactSchemaColumn[];
+  readonly rules: readonly ArtifactRouteRule[];
   readonly codeLines: readonly string[];
   readonly diffLines: readonly ArtifactDiffLine[];
 }
 
-export interface ArtifactWorkspaceData {
+export interface ArtifactWorkspace {
   readonly title: string;
-  readonly subtitle: string;
-  readonly defaultRevisionId: string;
-  readonly messages: readonly SplitThreadMessage[];
   readonly revisions: readonly ArtifactRevision[];
-  readonly starters?: readonly { readonly id: string; readonly label: string; readonly prompt: string }[];
-  readonly loadingStep?: string;
-  readonly errorTitle?: string;
-  readonly errorDetail?: string;
-  readonly errorLine?: number;
+  readonly defaultRevisionId?: string;
   readonly fixedRevision?: ArtifactRevision;
+  readonly messages: readonly ArtifactMessage[];
+  readonly starters?: readonly ArtifactStarter[];
+  readonly loadingText?: string;
+  readonly errorLine?: number;
+  readonly errorMessage?: string;
 }
 
 export interface ArtifactSplitPaneLabels {
   readonly previewTab: string;
   readonly codeTab: string;
   readonly diffTab: string;
-  readonly revisionAria: string;
-  readonly copyCode: string;
-  readonly copiedCode: string;
-  readonly colField: string;
-  readonly colType: string;
-  readonly colRule: string;
-  readonly colNote: string;
+  readonly versionAria: string;
+  readonly copy: string;
+  readonly copied: string;
+  readonly colRoute: string;
+  readonly colLimit: string;
+  readonly colWindow: string;
   readonly promptPlaceholder: string;
-  readonly sendPrompt: string;
-  readonly userRole: string;
-  readonly assistantRole: string;
-  readonly justNow: string;
+  readonly sendAria: string;
   readonly replyAck: string;
   readonly emptyTitle: string;
   readonly emptyDescription: string;
@@ -96,453 +61,243 @@ export interface ArtifactSplitPaneLabels {
 }
 
 export interface ArtifactSplitPaneProps {
-  readonly workspace: ArtifactWorkspaceData;
+  readonly workspace: ArtifactWorkspace;
+  readonly status?: ArtifactSplitPaneStatus;
+  readonly defaultTab?: ArtifactTab;
   readonly labels: ArtifactSplitPaneLabels;
-  readonly status?: "ready" | "loading" | "empty" | "error";
-  readonly defaultTab?: "preview" | "code" | "diff";
-  readonly onPromptSubmit?: (prompt: string) => void;
-  readonly onRetry?: () => void;
+  readonly onSendPrompt?: (prompt: string) => void;
+  readonly className?: string;
 }
 
-export function ArtifactSplitPane({
-  workspace,
-  labels,
-  status = "ready",
-  defaultTab = "preview",
-  onPromptSubmit,
-  onRetry
-}: ArtifactSplitPaneProps) {
-  const [liveStatus, setLiveStatus] = useState(status);
-  const [messages, setMessages] = useState<readonly SplitThreadMessage[]>(workspace.messages);
+export function ArtifactSplitPane({ workspace, status = "ready", defaultTab = "preview", labels, onSendPrompt, className }: ArtifactSplitPaneProps) {
   const [revisions, setRevisions] = useState<readonly ArtifactRevision[]>(workspace.revisions);
-  const [revisionId, setRevisionId] = useState(workspace.defaultRevisionId);
-  const [tab, setTab] = useState<string>(defaultTab);
+  const [revId, setRevId] = useState(workspace.defaultRevisionId ?? workspace.revisions[0]?.id ?? "");
+  const [tab, setTab] = useState<ArtifactTab>(defaultTab);
+  const [messages, setMessages] = useState<readonly ArtifactMessage[]>(workspace.messages);
   const [draft, setDraft] = useState("");
   const [copied, setCopied] = useState(false);
+  const [fixed, setFixed] = useState(false);
+  const [activated, setActivated] = useState(false);
 
-  useEffect(() => {
-    setLiveStatus(status);
-  }, [status]);
+  const isLoading = status === "loading";
+  const isEmpty = status === "empty" && !activated && messages.length === 0;
+  const hasError = status === "error" && !fixed;
+  const activeRev = revisions.find((item) => item.id === revId) ?? revisions[0];
 
-  useEffect(() => {
-    setTab(defaultTab);
-  }, [defaultTab]);
-
-  useEffect(() => {
-    setMessages(workspace.messages);
-    setRevisions(workspace.revisions);
-    setRevisionId(workspace.defaultRevisionId);
-  }, [workspace]);
-
-  const activeRevision = revisions.find((r) => r.id === revisionId) ?? revisions[0];
-
-  const seedFromStarter = (promptText: string) => {
-    setMessages([
-      {
-        id: "u-seed",
-        role: "user",
-        text: promptText,
-        timestamp: labels.justNow
-      },
-      {
-        id: "a-seed",
-        role: "assistant",
-        text: labels.replyAck,
-        timestamp: labels.justNow,
-        linkedRevisionId: workspace.defaultRevisionId,
-        linkedLabel: revisions[0]?.versionLabel
-      }
+  const submitPrompt = (rawText: string) => {
+    const clean = rawText.trim();
+    if (!clean || isLoading) return;
+    const latestId = revisions[0]?.id;
+    setMessages((prev) => [
+      ...prev,
+      { id: `u-${Date.now()}`, role: "user", text: clean },
+      { id: `a-${Date.now() + 1}`, role: "assistant", text: labels.replyAck, revisionId: latestId }
     ]);
-    setLiveStatus("ready");
-  };
-
-  const handleSend = (event: FormEvent) => {
-    event.preventDefault();
-    const trimmed = draft.trim();
-    if (!trimmed || liveStatus === "loading") return;
-    onPromptSubmit?.(trimmed);
-    const nextUser: SplitThreadMessage = {
-      id: `u-${messages.length + 1}`,
-      role: "user",
-      text: trimmed,
-      timestamp: labels.justNow
-    };
-    const nextAssistant: SplitThreadMessage = {
-      id: `a-${messages.length + 2}`,
-      role: "assistant",
-      text: labels.replyAck,
-      timestamp: labels.justNow,
-      linkedRevisionId: activeRevision?.id,
-      linkedLabel: activeRevision?.versionLabel
-    };
-    setMessages((prev) => [...prev, nextUser, nextAssistant]);
+    if (latestId) setRevId(latestId);
+    setActivated(true);
     setDraft("");
-    if (liveStatus === "empty") setLiveStatus("ready");
+    onSendPrompt?.(clean);
   };
 
-  const handleApplyFix = () => {
-    onRetry?.();
-    if (workspace.fixedRevision) {
-      setRevisions((prev) =>
-        prev.map((rev) => (rev.id === workspace.fixedRevision!.id ? workspace.fixedRevision! : rev))
-      );
-      setRevisionId(workspace.fixedRevision.id);
+  const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    submitPrompt(draft);
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+      event.preventDefault();
+      submitPrompt(draft);
     }
-    setLiveStatus("ready");
   };
 
   const handleCopy = () => {
-    if (!activeRevision) return;
-    const raw = activeRevision.codeLines.join("\n");
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(raw).catch(() => {});
-    }
+    if (!activeRev) return;
+    if (typeof navigator !== "undefined" && navigator.clipboard) void navigator.clipboard.writeText(activeRev.codeLines.join("\n"));
     setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
+    window.setTimeout(() => setCopied(false), 1600);
   };
 
-  const isSplitAligned = liveStatus !== "empty";
+  const handleFix = () => {
+    if (workspace.fixedRevision) {
+      const fixedRev = workspace.fixedRevision;
+      setRevisions((prev) => prev.map((item) => (item.id === fixedRev.id ? fixedRev : item)));
+      setRevId(fixedRev.id);
+    }
+    setFixed(true);
+  };
 
   return (
-    <section className="@container w-full max-w-6xl overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs">
-      <div
-        className={cn(
-          "grid divide-y divide-border @3xl:grid-cols-[minmax(280px,5fr)_minmax(0,7fr)] @3xl:divide-x @3xl:divide-y-0",
-          isSplitAligned && "@3xl:grid-rows-[auto_1fr]"
-        )}
-      >
-        <div
-          className={cn(
-            "flex min-w-0 flex-col justify-between bg-card",
-            isSplitAligned && "@3xl:row-span-2 @3xl:grid @3xl:grid-cols-[minmax(0,1fr)] @3xl:grid-rows-subgrid @3xl:justify-normal"
-          )}
-        >
-          <header className="flex flex-col justify-center border-b border-border px-4 py-3.5 @md:px-5">
-            <h2 className="font-heading text-base font-medium text-balance text-foreground @md:text-lg">
-              {workspace.title}
-            </h2>
-            <p className="text-xs text-pretty text-muted-foreground">{workspace.subtitle}</p>
-          </header>
+    <div className={cn("@container mx-auto w-full max-w-5xl overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs", className)}>
+      <div className="grid grid-cols-1 @3xl:grid-cols-[minmax(260px,2fr)_minmax(0,3fr)]">
+        <div className="flex flex-col border-b border-border @3xl:border-r @3xl:border-b-0">
+          <div className="flex h-11 items-center justify-between border-b border-border px-4">
+            <h2 className="truncate text-sm font-medium text-foreground">{workspace.title}</h2>
+          </div>
 
-          <div className="flex min-w-0 flex-1 flex-col justify-between">
-            <div className="divide-y divide-border">
-              {messages.map((msg) => (
-                <div
-                  key={msg.id}
-                  className={cn(
-                    "space-y-2 px-4 py-3.5 text-sm @md:px-5",
-                    msg.role === "user" ? "bg-muted/35" : "bg-card"
-                  )}
-                >
-                  <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                    <span className="font-medium text-foreground">
-                      {msg.role === "user" ? labels.userRole : labels.assistantRole}
-                    </span>
-                    <span className="font-mono tabular-nums">{msg.timestamp}</span>
+          <div className="flex flex-1 flex-col gap-3 p-4">
+            {isEmpty ? (
+              <div className="flex flex-1 flex-col justify-center gap-2">
+                {(workspace.starters ?? []).map((starter) => (
+                  <button
+                    key={starter.id}
+                    type="button"
+                    onClick={() => submitPrompt(starter.prompt)}
+                    className="rounded-lg bg-muted/60 px-3 py-2 text-left text-xs text-foreground transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  >
+                    {starter.label}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              messages.map((msg) => {
+                const linked = msg.revisionId ? revisions.find((r) => r.id === msg.revisionId) : undefined;
+                return msg.role === "user" ? (
+                  <div key={msg.id} className="ml-auto max-w-[88%] rounded-xl bg-muted px-3 py-2 text-sm leading-relaxed text-foreground">
+                    {msg.text}
                   </div>
-                  <p className="leading-relaxed text-pretty text-foreground/90">{msg.text}</p>
-                  {msg.linkedRevisionId && msg.linkedLabel ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setRevisionId(msg.linkedRevisionId!);
-                        if (liveStatus !== "ready") setLiveStatus("ready");
-                      }}
-                      className={cn(
-                        "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
-                        revisionId === msg.linkedRevisionId && liveStatus === "ready"
-                          ? "bg-secondary text-secondary-foreground"
-                          : "bg-muted text-muted-foreground hover:text-foreground"
-                      )}
-                    >
-                      <Database className="size-3.5" />
-                      <span>{msg.linkedLabel}</span>
-                    </button>
-                  ) : null}
-                </div>
-              ))}
+                ) : (
+                  <div key={msg.id} className="flex flex-col items-start gap-2 text-sm leading-relaxed text-foreground">
+                    <p>{msg.text}</p>
+                    {linked && (
+                      <button
+                        type="button"
+                        onClick={() => setRevId(linked.id)}
+                        className={cn(
+                          "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                          linked.id === activeRev?.id ? "bg-primary/12 text-primary" : "bg-muted text-foreground hover:bg-accent"
+                        )}
+                      >
+                        <FileCode2 className="size-3.5 shrink-0" aria-hidden="true" />
+                        <span className="font-mono">{linked.filename}</span>
+                        <span className="opacity-70">· {linked.version}</span>
+                      </button>
+                    )}
+                  </div>
+                );
+              })
+            )}
 
-              {liveStatus === "loading" && workspace.loadingStep ? (
-                <div className="flex items-center gap-2 bg-muted/25 px-4 py-3.5 text-xs text-muted-foreground @md:px-5">
-                  <Spinner className="size-3.5 text-foreground" />
-                  <span>{workspace.loadingStep}</span>
-                </div>
-              ) : null}
+            {isLoading && workspace.loadingText && (
+              <div role="status" aria-live="polite" className="flex items-center gap-2 text-xs text-muted-foreground">
+                <Spinner className="size-3.5" />
+                <span>{workspace.loadingText}</span>
+              </div>
+            )}
+          </div>
 
-              {liveStatus === "empty" && workspace.starters && workspace.starters.length > 0 ? (
-                <div className="divide-y divide-border @3xl:border-b @3xl:border-border">
-                  {workspace.starters.map((st) => (
-                    <button
-                      key={st.id}
-                      type="button"
-                      onClick={() => seedFromStarter(st.prompt)}
-                      className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-xs font-medium text-foreground transition-colors hover:bg-muted/50 @md:px-5"
-                    >
-                      <span className="text-pretty">{st.label}</span>
-                      <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground" />
-                    </button>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-
-            <form
-              onSubmit={handleSend}
-              className="border-t border-border bg-muted/20 px-4 py-3 transition-colors focus-within:bg-muted/35 focus-within:ring-2 focus-within:ring-ring/40 focus-within:ring-inset @md:px-5"
-            >
+          <form onSubmit={handleFormSubmit} className="border-t border-border p-3">
+            <InputGroup className="rounded-lg bg-background">
               <InputGroupTextarea
                 value={draft}
-                disabled={liveStatus === "loading"}
                 onChange={(event) => setDraft(event.target.value)}
+                onKeyDown={handleKeyDown}
+                rows={1}
+                disabled={isLoading}
+                aria-label={labels.promptPlaceholder}
                 placeholder={labels.promptPlaceholder}
-                rows={2}
-                className="min-h-14 w-full px-0 py-1 text-sm"
+                className="min-h-9 px-3 py-2 text-sm"
               />
-              <div className="flex justify-end pt-2">
-                <Button
-                  type="submit"
-                  size="sm"
-                  disabled={liveStatus === "loading" || draft.trim().length === 0}
-                  className="h-8 gap-1.5"
-                >
-                  <span>{labels.sendPrompt}</span>
-                  <ArrowUp className="size-3.5" />
-                </Button>
-              </div>
-            </form>
-          </div>
+              <InputGroupAddon align="inline-end" className="pr-2">
+                <InputGroupButton type="submit" variant="default" size="icon-xs" disabled={isLoading || draft.trim().length === 0} aria-label={labels.sendAria} className="rounded-full">
+                  <ArrowUp className="size-3.5" aria-hidden="true" />
+                </InputGroupButton>
+              </InputGroupAddon>
+            </InputGroup>
+          </form>
         </div>
 
-        {liveStatus === "empty" ? (
-          <div className="flex min-w-0 items-center justify-center bg-card p-6 @md:p-10">
-            <Empty className="rounded-none border-0 px-4 py-8">
+        <div className="flex min-w-0 flex-col">
+          {isEmpty || !activeRev ? (
+            <Empty className="min-h-72 border-0">
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <Columns2 className="size-4" />
-                </EmptyMedia>
-                <EmptyTitle>{labels.emptyTitle}</EmptyTitle>
-                <EmptyDescription className="text-pretty">
-                  {labels.emptyDescription}
-                </EmptyDescription>
+                <EmptyMedia variant="icon"><FileCode2 className="size-5" aria-hidden="true" /></EmptyMedia>
+                <EmptyTitle className="text-base">{labels.emptyTitle}</EmptyTitle>
+                <EmptyDescription>{labels.emptyDescription}</EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    if (messages.length === 0 && workspace.starters?.[0]) {
-                      seedFromStarter(workspace.starters[0].prompt);
-                    } else {
-                      setLiveStatus("ready");
-                    }
-                  }}
-                >
+                <Button type="button" variant="outline" size="sm" onClick={() => (workspace.starters?.[0] ? submitPrompt(workspace.starters[0].prompt) : setActivated(true))}>
                   {labels.emptyAction}
                 </Button>
               </EmptyContent>
             </Empty>
-          </div>
-        ) : (
-          <Tabs
-            value={tab}
-            onValueChange={setTab}
-            className="flex min-w-0 flex-col gap-0 bg-card @3xl:row-span-2 @3xl:grid @3xl:grid-rows-subgrid"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/25 px-4 py-2.5 @md:px-5">
-              <div className="flex items-center gap-2">
-                {revisions.length > 1 ? (
-                  <Select
-                    value={revisionId}
-                    onValueChange={setRevisionId}
-                    disabled={liveStatus === "loading"}
-                  >
-                    <SelectTrigger size="sm" aria-label={labels.revisionAria} className="h-8 text-xs">
-                      <SelectValue />
-                    </SelectTrigger>
+          ) : (
+            <Tabs value={tab} onValueChange={(val) => setTab(val as ArtifactTab)} className="flex min-w-0 flex-1 flex-col gap-0">
+              <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/20 px-3 py-1.5">
+                <div className="flex min-w-0 items-center gap-2">
+                  <FileCode2 className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <span className="truncate font-mono text-xs font-medium text-foreground">{activeRev.filename}</span>
+                  <Select value={activeRev.id} onValueChange={setRevId} disabled={isLoading}>
+                    <SelectTrigger size="sm" aria-label={labels.versionAria} className="h-7 gap-1 px-2 text-xs shadow-none"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {revisions.map((rev) => (
-                        <SelectItem key={rev.id} value={rev.id}>
-                          {rev.versionLabel}
-                        </SelectItem>
+                        <SelectItem key={rev.id} value={rev.id} className="text-xs">{rev.version}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
-                ) : null}
+                </div>
+
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <TabsList className="h-7 p-0.5">
+                    <TabsTrigger value="preview" className="px-2.5 text-xs text-foreground/75 data-[state=active]:text-foreground">{labels.previewTab}</TabsTrigger>
+                    <TabsTrigger value="code" className="px-2.5 text-xs text-foreground/75 data-[state=active]:text-foreground">{labels.codeTab}</TabsTrigger>
+                    <TabsTrigger value="diff" className="px-2.5 text-xs text-foreground/75 data-[state=active]:text-foreground">{labels.diffTab}</TabsTrigger>
+                  </TabsList>
+                  <Button type="button" variant="ghost" size="icon-xs" disabled={isLoading} onClick={handleCopy} aria-label={copied ? labels.copied : labels.copy} className="size-7 text-muted-foreground hover:text-foreground">
+                    {copied ? <Check className="size-3.5" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
+                  </Button>
+                </div>
               </div>
 
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={liveStatus === "loading"}
-                onClick={handleCopy}
-                className="h-8 text-xs @xl:order-last"
-              >
-                {copied ? <Check className="size-3.5 text-chart-2" /> : <Copy className="size-3.5" />}
-                <span>{copied ? labels.copiedCode : labels.copyCode}</span>
-              </Button>
-
-              <TabsList className="h-8 w-full @xl:ml-auto @xl:w-auto">
-                <TabsTrigger
-                  value="preview"
-                  disabled={liveStatus === "loading"}
-                  className="flex-1 gap-1.5 px-2.5 text-xs text-foreground/85 data-[state=active]:text-foreground @xl:flex-none"
-                >
-                  <Table2 className="size-3.5" />
-                  <span>{labels.previewTab}</span>
-                </TabsTrigger>
-                <TabsTrigger
-                  value="code"
-                  disabled={liveStatus === "loading"}
-                  className="flex-1 gap-1.5 px-2.5 text-xs text-foreground/85 data-[state=active]:text-foreground @xl:flex-none"
-                >
-                  <Code2 className="size-3.5" />
-                  <span>{labels.codeTab}</span>
-                </TabsTrigger>
-                <TabsTrigger
-                  value="diff"
-                  disabled={liveStatus === "loading"}
-                  className="flex-1 gap-1.5 px-2.5 text-xs text-foreground/85 data-[state=active]:text-foreground @xl:flex-none"
-                >
-                  <GitCompareArrows className="size-3.5" />
-                  <span>{labels.diffTab}</span>
-                </TabsTrigger>
-              </TabsList>
-            </div>
-
-            <div className="min-w-0">
-              {liveStatus === "error" && workspace.errorTitle ? (
-                <div role="alert" className="border-b border-border bg-destructive/5 px-4 py-3.5 @md:px-5">
-                  <div className="flex items-start gap-2.5">
-                    <CircleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
-                    <div className="min-w-0 flex-1 space-y-2.5">
-                      <div className="space-y-1">
-                        <div className="text-sm font-medium text-foreground">
-                          {workspace.errorTitle}
-                        </div>
-                        <p className="text-xs leading-relaxed text-pretty text-muted-foreground">
-                          {workspace.errorDetail}
-                        </p>
-                      </div>
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        className="bg-card"
-                        onClick={handleApplyFix}
-                      >
-                        <RotateCw className="size-3.5" />
-                        {labels.fixAction}
-                      </Button>
-                    </div>
-                  </div>
+              {hasError && workspace.errorMessage && (
+                <div role="alert" className="flex items-center justify-between gap-2 border-b border-destructive/20 bg-destructive/10 px-3.5 py-2 text-xs text-destructive">
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{workspace.errorMessage}</span>
+                  </span>
+                  <Button type="button" variant="outline" size="xs" onClick={handleFix} className="shrink-0 text-foreground">{labels.fixAction}</Button>
                 </div>
-              ) : null}
+              )}
 
-              {liveStatus === "loading" ? (
-                <div className="space-y-3 p-4 @md:p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <Skeleton className="h-5 w-48 rounded-md" />
-                    <Skeleton className="h-5 w-28 rounded-md" />
-                  </div>
-                  <Skeleton className="h-9 w-full rounded-md" />
-                  <Skeleton className="h-9 w-full rounded-md" />
-                  <Skeleton className="h-9 w-full rounded-md" />
-                  <Skeleton className="h-9 w-4/5 rounded-md" />
+              {isLoading ? (
+                <div className="flex flex-col gap-2.5 p-4">
+                  <Skeleton className="h-4 w-2/5" />
+                  <Skeleton className="h-4 w-4/5" />
+                  <Skeleton className="h-4 w-3/4" />
+                  <Skeleton className="h-4 w-3/5" />
+                  <Skeleton className="h-4 w-1/2" />
                 </div>
-              ) : activeRevision ? (
+              ) : (
                 <>
-                  <div className="flex flex-col items-start gap-2 border-b border-border px-4 py-3 @xl:flex-row @xl:items-start @xl:justify-between @xl:gap-4 @md:px-5">
-                    <div className="w-full min-w-0 space-y-0.5 @xl:flex-1">
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
-                        <span className="break-all font-mono text-xs font-semibold text-foreground">
-                          {activeRevision.tableName}
-                        </span>
-                        <span className="max-w-full truncate font-mono text-xs text-muted-foreground">
-                          {activeRevision.filename}
-                        </span>
-                      </div>
-                      <p className="text-xs text-pretty text-muted-foreground">
-                        {activeRevision.summary}
-                      </p>
-                    </div>
-                    <Badge variant="secondary" className="shrink-0 font-mono text-xs">
-                      {activeRevision.rowEstimate}
-                    </Badge>
-                  </div>
-
                   <TabsContent value="preview" className="mt-0">
-                    <div className="hidden @md:block">
-                      <Table>
-                        <TableHeader>
-                          <TableRow>
-                            <TableHead className="pl-5 text-xs">{labels.colField}</TableHead>
-                            <TableHead className="text-xs">{labels.colType}</TableHead>
-                            <TableHead className="text-xs">{labels.colRule}</TableHead>
-                            <TableHead className="pr-5 text-xs">{labels.colNote}</TableHead>
+                    <Table>
+                      <TableHeader>
+                        <TableRow className="hover:bg-transparent">
+                          <TableHead className="px-4 text-xs text-muted-foreground">{labels.colRoute}</TableHead>
+                          <TableHead className="px-4 text-xs text-muted-foreground">{labels.colLimit}</TableHead>
+                          <TableHead className="px-4 text-right text-xs text-muted-foreground">{labels.colWindow}</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {activeRev.rules.map((rule) => (
+                          <TableRow key={rule.route}>
+                            <TableCell className="px-4 py-2.5 font-mono text-xs text-foreground">{rule.route}</TableCell>
+                            <TableCell className="px-4 py-2.5 font-mono text-xs tabular-nums text-foreground">{rule.limit}</TableCell>
+                            <TableCell className="px-4 py-2.5 text-right font-mono text-xs tabular-nums text-muted-foreground">{rule.window}</TableCell>
                           </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          {activeRevision.columns.map((col) => (
-                            <TableRow key={col.name}>
-                              <TableCell className="py-3 pl-5 font-mono text-xs font-medium text-foreground">
-                                {col.name}
-                              </TableCell>
-                              <TableCell className="py-3 font-mono text-xs text-muted-foreground">
-                                {col.dataType}
-                              </TableCell>
-                              <TableCell className="py-3">
-                                <Badge variant="outline" className="font-mono text-xs">
-                                  {col.constraint}
-                                </Badge>
-                              </TableCell>
-                              <TableCell className="py-3 pr-5 text-xs text-muted-foreground">
-                                {col.note}
-                              </TableCell>
-                            </TableRow>
-                          ))}
-                        </TableBody>
-                      </Table>
-                    </div>
-
-                    <div className="divide-y divide-border @md:hidden">
-                      {activeRevision.columns.map((col) => (
-                        <div key={col.name} className="space-y-1 px-4 py-3">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-mono text-xs font-semibold text-foreground">
-                              {col.name}
-                            </span>
-                            <Badge variant="outline" className="font-mono text-xs">
-                              {col.constraint}
-                            </Badge>
-                          </div>
-                          <div className="font-mono text-xs text-muted-foreground">{col.dataType}</div>
-                          <p className="text-xs text-muted-foreground">{col.note}</p>
-                        </div>
-                      ))}
-                    </div>
+                        ))}
+                      </TableBody>
+                    </Table>
                   </TabsContent>
 
                   <TabsContent value="code" className="mt-0">
                     <div className="overflow-x-auto py-3 font-mono text-xs leading-6">
-                      {activeRevision.codeLines.map((line, idx) => {
-                        const isErrLine =
-                          liveStatus === "error" && workspace.errorLine === idx + 1;
+                      {activeRev.codeLines.map((line, index) => {
+                        const lineNo = index + 1;
                         return (
-                          <div
-                            key={`${activeRevision.id}-l-${idx}`}
-                            className={cn(
-                              "flex gap-3 px-4 @md:px-5",
-                              isErrLine && "bg-destructive/15 font-medium text-foreground"
-                            )}
-                          >
-                            <span className="w-5 shrink-0 text-right text-muted-foreground select-none">
-                              {idx + 1}
-                            </span>
-                            <span className="break-words whitespace-pre-wrap text-foreground @md:break-normal @md:whitespace-pre">
-                              {line}
-                            </span>
+                          <div key={`${activeRev.id}-${lineNo}`} className={cn("flex px-3.5", hasError && workspace.errorLine === lineNo && "bg-destructive/15 text-destructive")}>
+                            <span className="w-7 shrink-0 pr-3 text-right tabular-nums text-muted-foreground select-none">{lineNo}</span>
+                            <span className="whitespace-pre">{line || " "}</span>
                           </div>
                         );
                       })}
@@ -551,32 +306,20 @@ export function ArtifactSplitPane({
 
                   <TabsContent value="diff" className="mt-0">
                     <div className="overflow-x-auto py-3 font-mono text-xs leading-6">
-                      {activeRevision.diffLines.map((d, idx) => (
-                        <div
-                          key={`${activeRevision.id}-d-${idx}`}
-                          className={cn(
-                            "flex gap-2.5 px-4 @md:px-5",
-                            d.kind === "add" && "bg-chart-2/15 text-foreground",
-                            d.kind === "del" && "bg-destructive/15 text-foreground",
-                            d.kind === "ctx" && "text-muted-foreground"
-                          )}
-                        >
-                          <span className="w-3 shrink-0 font-semibold select-none">
-                            {d.kind === "add" ? "+" : d.kind === "del" ? "-" : " "}
-                          </span>
-                          <span className="break-words whitespace-pre-wrap @md:break-normal @md:whitespace-pre">
-                            {d.text}
-                          </span>
+                      {activeRev.diffLines.map((line, index) => (
+                        <div key={`${activeRev.id}-d-${index}`} className={cn("flex px-3.5", line.kind === "add" && "bg-chart-2/15 text-foreground", line.kind === "del" && "bg-destructive/15 text-muted-foreground")}>
+                          <span className="w-5 shrink-0 text-muted-foreground select-none">{line.kind === "add" ? "+" : line.kind === "del" ? "-" : " "}</span>
+                          <span className="whitespace-pre">{line.text}</span>
                         </div>
                       ))}
                     </div>
                   </TabsContent>
                 </>
-              ) : null}
-            </div>
-          </Tabs>
-        )}
+              )}
+            </Tabs>
+          )}
+        </div>
       </div>
-    </section>
+    </div>
   );
 }

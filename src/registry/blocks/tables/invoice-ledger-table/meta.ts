@@ -3,15 +3,15 @@ import type { BlockMeta } from "../../types";
 export const meta: BlockMeta = {
   name: "invoice-ledger-table",
   category: "tables",
-  title: { en: "Invoice reconciliation ledger table", zh: "账单发票对账表" },
+  title: { en: "Invoice ledger table", zh: "账单明细表" },
   description: {
-    en: "Accounts payable invoice ledger with billing cycle and status filters, live summary totals, right-aligned tabular currency amounts, batch CSV export and four operational states.",
-    zh: "支持账期与付款状态筛选、实时汇总栏、等宽右对齐金额排序、多选批量导出对账单及加载、空账期与银企同步异常四态的发票对账表。"
+    en: "Responsive invoice table with status filter, summary totals, sortable tabular currency amounts, batch selection export and four states.",
+    zh: "响应式账单表格，支持状态筛选、三栏金额汇总、等宽金额排序、多选批量导出及四种状态。"
   },
-  tags: ["tables", "invoices", "billing", "ledger", "finance", "export"],
+  tags: ["tables", "invoices", "billing", "sort", "filter", "export"],
   reference: {
     url: "https://dashboard.stripe.com/invoices",
-    note: "Billing cycle and payment status filter bar above a right-aligned tabular currency invoice table with batch export"
+    note: "Clean SaaS invoice list with summary totals, status filter and right-aligned tabular amounts"
   },
   defaultSkin: "vercel",
   defaultMode: "light"

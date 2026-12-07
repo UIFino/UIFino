@@ -111,38 +111,49 @@ export function InlineDisclosureList({
         const tone = item.badgeTone ?? "neutral";
         const dotClass = BADGE_DOT[tone];
         const trailingTone = item.trailingTone ?? "default";
+        const inlineAction = hasDetails && !item.note && Boolean(item.action);
+
+        const actionButton = item.action ? (
+          item.action.href && !item.action.disabled ? (
+            <Button variant="outline" size="xs" className="w-fit shrink-0" asChild>
+              <a href={item.action.href}>{item.action.label}</a>
+            </Button>
+          ) : (
+            <Button
+              variant="outline"
+              size="xs"
+              disabled={item.action.disabled}
+              className="w-fit shrink-0"
+              onClick={item.action.onClick}
+            >
+              {item.action.label}
+            </Button>
+          )
+        ) : null;
 
         const headerContent = (
           <>
-            <div className="min-w-0 flex-1 space-y-1">
-              <div className="text-sm/6 font-medium text-foreground">
-                <span className={cn(item.badge && "mr-1")}>{item.title}</span>
+            <div className="min-w-0 flex-1 space-y-0.5">
+              <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-foreground">
+                <span className="truncate">{item.title}</span>
                 {item.badge ? (
-                  <>
-                    {" "}
-                    <Badge
-                      variant="outline"
-                      className={cn(
-                        "inline-flex gap-1 align-middle text-xs font-normal",
-                        BADGE_STYLES[tone]
-                      )}
-                    >
-                      {dotClass ? (
-                        <span aria-hidden="true" className={cn("size-1.5 rounded-full", dotClass)} />
-                      ) : null}
-                      <span>{item.badge}</span>
-                    </Badge>
-                  </>
+                  <Badge
+                    variant="outline"
+                    className={cn("inline-flex gap-1 text-xs font-normal", BADGE_STYLES[tone])}
+                  >
+                    {dotClass ? (
+                      <span aria-hidden="true" className={cn("size-1.5 rounded-full", dotClass)} />
+                    ) : null}
+                    <span>{item.badge}</span>
+                  </Badge>
                 ) : null}
               </div>
               {item.subtitle ? (
-                <p className="line-clamp-2 text-xs text-pretty text-muted-foreground @sm:truncate">
-                  {item.subtitle}
-                </p>
+                <p className="truncate text-xs text-muted-foreground">{item.subtitle}</p>
               ) : null}
             </div>
 
-            <div className="flex shrink-0 items-center gap-2.5 pt-0.5 @sm:gap-3 @sm:pt-0">
+            <div className="flex shrink-0 items-center gap-2.5">
               {item.trailing ? (
                 <span
                   className={cn(
@@ -187,7 +198,7 @@ export function InlineDisclosureList({
                   if (!item.disabled) toggleItem(item.id);
                 }}
                 className={cn(
-                  "flex w-full items-start justify-between gap-3 px-4 py-3.5 text-left outline-none @sm:items-center @sm:px-5",
+                  "flex w-full items-center justify-between gap-3 px-4 py-3 text-left outline-none @sm:px-5",
                   "transition-colors duration-150 hover:bg-muted/50 focus-visible:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                   "disabled:pointer-events-none disabled:opacity-50"
                 )}
@@ -197,7 +208,7 @@ export function InlineDisclosureList({
             ) : (
               <div
                 className={cn(
-                  "flex w-full items-start justify-between gap-3 px-4 py-3.5 text-left @sm:items-center @sm:px-5",
+                  "flex w-full items-center justify-between gap-3 px-4 py-3 text-left @sm:px-5",
                   item.disabled && "opacity-50"
                 )}
               >
@@ -244,57 +255,69 @@ export function InlineDisclosureList({
                         ? { duration: 0 }
                         : { duration: 0.2, delay: 0.03, ease: [0.22, 1, 0.36, 1] }
                     }
-                    className="space-y-3 border-t border-border/60 py-3.5"
+                    className="space-y-3 border-t border-border/60 py-3"
                   >
-                    {hasDetails ? (
-                      <dl className="grid grid-cols-1 gap-x-4 gap-y-3 @xs:grid-cols-2 @xl:grid-cols-4">
-                        {item.details.map((detail, detailIndex) => (
-                          <div key={`${detail.label}-${detailIndex}`} className="min-w-0 space-y-0.5">
-                            <dt className="text-xs text-muted-foreground">{detail.label}</dt>
-                            <dd
-                              className={cn(
-                                "text-xs font-medium break-words text-foreground tabular-nums",
-                                detail.mono && "font-mono"
-                              )}
-                            >
-                              {detail.value}
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
-                    ) : null}
-
-                    {item.note || item.action ? (
-                      <div
-                        className={cn(
-                          "flex flex-col gap-2.5 @sm:flex-row @sm:items-center @sm:justify-between",
-                          hasDetails && "border-t border-border/60 pt-3"
-                        )}
-                      >
-                        {item.note ? (
-                          <p className="text-xs text-pretty text-muted-foreground">{item.note}</p>
-                        ) : (
-                          <span />
-                        )}
-                        {item.action ? (
-                          item.action.href && !item.action.disabled ? (
-                            <Button variant="outline" size="xs" className="w-fit shrink-0" asChild>
-                              <a href={item.action.href}>{item.action.label}</a>
-                            </Button>
-                          ) : (
-                            <Button
-                              variant="outline"
-                              size="xs"
-                              disabled={item.action.disabled}
-                              className="w-fit shrink-0"
-                              onClick={item.action.onClick}
-                            >
-                              {item.action.label}
-                            </Button>
-                          )
-                        ) : null}
+                    {inlineAction ? (
+                      <div className="flex flex-col gap-3 @sm:flex-row @sm:items-center @sm:justify-between">
+                        <dl className="grid min-w-0 flex-1 grid-cols-2 gap-x-4 gap-y-2.5 @sm:grid-cols-3">
+                          {item.details.map((detail, detailIndex) => (
+                            <div key={`${detail.label}-${detailIndex}`} className="min-w-0 space-y-0.5">
+                              <dt className="text-xs text-muted-foreground">{detail.label}</dt>
+                              <dd
+                                className={cn(
+                                  "truncate text-xs font-medium text-foreground tabular-nums",
+                                  detail.mono && "font-mono"
+                                )}
+                              >
+                                {detail.value}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                        {actionButton}
                       </div>
-                    ) : null}
+                    ) : (
+                      <>
+                        {hasDetails ? (
+                          <dl
+                            className={cn(
+                              "grid grid-cols-2 gap-x-4 gap-y-2.5",
+                              item.details.length <= 3 ? "@sm:grid-cols-3" : "@xl:grid-cols-4"
+                            )}
+                          >
+                            {item.details.map((detail, detailIndex) => (
+                              <div key={`${detail.label}-${detailIndex}`} className="min-w-0 space-y-0.5">
+                                <dt className="text-xs text-muted-foreground">{detail.label}</dt>
+                                <dd
+                                  className={cn(
+                                    "truncate text-xs font-medium text-foreground tabular-nums",
+                                    detail.mono && "font-mono"
+                                  )}
+                                >
+                                  {detail.value}
+                                </dd>
+                              </div>
+                            ))}
+                          </dl>
+                        ) : null}
+
+                        {item.note || item.action ? (
+                          <div
+                            className={cn(
+                              "flex flex-col gap-2.5 @sm:flex-row @sm:items-center @sm:justify-between",
+                              hasDetails && "border-t border-border/60 pt-3"
+                            )}
+                          >
+                            {item.note ? (
+                              <p className="text-xs text-pretty text-muted-foreground">{item.note}</p>
+                            ) : (
+                              <span />
+                            )}
+                            {actionButton}
+                          </div>
+                        ) : null}
+                      </>
+                    )}
                   </motion.div>
                 </motion.div>
               ) : null}

@@ -6,8 +6,13 @@ import { content } from "./content";
 export default function Example({ lang = "en" }: { lang?: "en" | "zh" }) {
   const c = content[lang];
   return (
-    <div className="@container flex min-h-svh items-center justify-center bg-muted/40 px-4 py-12">
-      <SsoSplitSignIn gateway={c.ready} labels={c.labels} status="ready" />
+    <div className="flex min-h-svh items-center justify-center bg-muted/40 px-4 py-12">
+      <SsoSplitSignIn
+        providers={c.providers}
+        labels={c.labels}
+        defaultEmail={c.matchedEmail}
+        status="ready"
+      />
     </div>
   );
 }

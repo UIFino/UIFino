@@ -10,119 +10,75 @@ export interface ApiKeyPermissionsBundle {
 }
 
 const enBase: ApiKeyVaultData = {
-  title: "NordicReefer · Telemetry API Keys",
-  subtitle: "Issue least-privilege credentials for vessel sensors, customs EDI brokers and cold-store webhooks",
-  environmentBadge: "prod · eu-north-1",
-  secretPrefix: "nr_live_",
-  expiryOptions: [
-    { value: "30d", label: "Expires in 30 days" },
-    { value: "90d", label: "Expires in 90 days" },
-    { value: "365d", label: "Expires in 1 year" }
-  ],
+  secretPrefix: "sk_live_",
   resources: [
-    {
-      id: "telemetry",
-      label: "Reefer container probes",
-      description: "Core pulp temperature, return-air humidity and compressor draw"
-    },
-    {
-      id: "manifests",
-      label: "Customs & phytosanitary manifests",
-      description: "Bill of lading seals, port health clearances and seal photos"
-    },
-    {
-      id: "alerts",
-      label: "Cold-chain excursion alerts",
-      description: "Threshold rules and PagerDuty / SMS dispatch acknowledgements"
-    }
+    { id: "deployments", label: "Deployments" },
+    { id: "logs", label: "Logs" },
+    { id: "billing", label: "Billing" }
+  ],
+  expiryOptions: [
+    { value: "never", label: "Never" },
+    { value: "30d", label: "30 days" },
+    { value: "90d", label: "90 days" }
   ],
   keys: [
     {
-      id: "k-customs",
-      name: "rotterdam-customs-edi",
-      maskedToken: "nr_live_••••84c1",
-      scopes: ["manifests:write", "telemetry:read"],
-      lastUsed: "2 mins ago",
-      sourceIp: "185.44.19.82",
-      expiryNote: "Expires Feb 19, 2027"
+      id: "k-prod",
+      name: "Production",
+      maskedToken: "sk_live_••••84c1",
+      permission: "Full access",
+      lastUsed: "2m ago"
     },
     {
-      id: "k-grafana",
-      name: "bergen-ops-wallboard",
-      maskedToken: "nr_live_••••39a0",
-      scopes: ["telemetry:read", "alerts:read"],
-      lastUsed: "14 mins ago",
-      sourceIp: "91.208.114.6",
-      expiryNote: "Expires May 08, 2027"
+      id: "k-ci",
+      name: "Staging CI",
+      maskedToken: "sk_live_••••39a0",
+      permission: "Sending",
+      lastUsed: "3d ago"
     },
     {
-      id: "k-bridge",
-      name: "legacy-maersk-webhook",
-      maskedToken: "nr_live_••••71e4",
-      scopes: ["telemetry:write", "alerts:write"],
-      lastUsed: "Yesterday",
-      sourceIp: "194.32.60.15",
-      expiryNote: "Expiring in 4 days",
-      expiringSoon: true
+      id: "k-cli",
+      name: "CLI local",
+      maskedToken: "sk_live_••••71e4",
+      permission: "Read only",
+      lastUsed: "Never"
     }
   ]
 };
 
 const zhBase: ApiKeyVaultData = {
-  title: "北洋冷链云 · 接口密钥与权限范围",
-  subtitle: "为远洋冷藏箱探头、港口报关 EDI 通道与温控告警服务签发最小权限凭证",
-  environmentBadge: "生产集群 · 北欧一区",
-  secretPrefix: "nr_live_",
-  expiryOptions: [
-    { value: "30d", label: "30 天后到期" },
-    { value: "90d", label: "90 天后到期" },
-    { value: "365d", label: "1 年后到期" }
-  ],
+  secretPrefix: "sk_live_",
   resources: [
-    {
-      id: "telemetry",
-      label: "冷藏集装箱温湿度遥测",
-      description: "果心探针温度、回风湿度与压缩机启停电流时序流"
-    },
-    {
-      id: "manifests",
-      label: "海关舱单与植检证书",
-      description: "提单铅封号、入境检疫放行回执与箱门铅封影像"
-    },
-    {
-      id: "alerts",
-      label: "超温越限告警策略",
-      description: "冷链断链阈值配置与值班短信、语音确认回写"
-    }
+    { id: "deployments", label: "部署" },
+    { id: "logs", label: "日志" },
+    { id: "billing", label: "账单" }
+  ],
+  expiryOptions: [
+    { value: "never", label: "永不过期" },
+    { value: "30d", label: "30 天" },
+    { value: "90d", label: "90 天" }
   ],
   keys: [
     {
-      id: "k-customs",
-      name: "鹿特丹报关行直连网关",
-      maskedToken: "nr_live_••••84c1",
-      scopes: ["manifests:write", "telemetry:read"],
-      lastUsed: "2 分钟前",
-      sourceIp: "185.44.19.82",
-      expiryNote: "2027-02-19 到期"
+      id: "k-prod",
+      name: "Production",
+      maskedToken: "sk_live_••••84c1",
+      permission: "完全访问",
+      lastUsed: "2 分钟前"
     },
     {
-      id: "k-grafana",
-      name: "卑尔根调度大屏只读源",
-      maskedToken: "nr_live_••••39a0",
-      scopes: ["telemetry:read", "alerts:read"],
-      lastUsed: "14 分钟前",
-      sourceIp: "91.208.114.6",
-      expiryNote: "2027-05-08 到期"
+      id: "k-ci",
+      name: "Staging CI",
+      maskedToken: "sk_live_••••39a0",
+      permission: "仅发送",
+      lastUsed: "3 天前"
     },
     {
-      id: "k-bridge",
-      name: "船东船期事件回调桥接",
-      maskedToken: "nr_live_••••71e4",
-      scopes: ["telemetry:write", "alerts:write"],
-      lastUsed: "昨天 21:40",
-      sourceIp: "194.32.60.15",
-      expiryNote: "4 天后到期",
-      expiringSoon: true
+      id: "k-cli",
+      name: "CLI local",
+      maskedToken: "sk_live_••••71e4",
+      permission: "只读",
+      lastUsed: "从未"
     }
   ]
 };
@@ -132,82 +88,78 @@ export const content: Record<"en" | "zh", ApiKeyPermissionsBundle> = {
     ready: enBase,
     error: {
       ...enBase,
-      errorTitle: "Hardware security module sync timed out",
-      errorDetail:
-        "KMS signer in eu-north-1 (error KMS_LEASE_503) failed to refresh revocation CRLs. Existing tokens continue authenticating at edge gateways while you retry."
+      errorMessage: "Failed to refresh last-used timestamps."
     },
     labels: {
-      createKey: "Create API key",
-      dialogTitle: "Create scoped API key",
-      dialogDescription: "Assign a descriptive service name and restrict access to required endpoints.",
-      nameLabel: "Key name",
-      namePlaceholder: "e.g. oslo-customs-worker",
-      expiryLabel: "Expiration window",
-      matrixLabel: "Resource permissions",
+      title: "API Keys",
+      createKey: "Create key",
+      dialogTitle: "Create API key",
+      nameLabel: "Name",
+      namePlaceholder: "e.g. Production",
+      permissionsLabel: "Permissions",
       permRead: "Read",
       permWrite: "Write",
+      expiryLabel: "Expiration",
       cancel: "Cancel",
-      confirmCreate: "Generate key",
-      secretBannerTitle: "Copy your new secret key now",
-      secretBannerHint: "For security, this full token is shown only once and cannot be retrieved later.",
-      copySecret: "Copy token",
+      confirmCreate: "Create",
+      secretOnce: "Shown once",
+      copySecret: "Copy",
       copiedSecret: "Copied",
-      dismissSecret: "Done",
-      colName: "Service key",
-      colToken: "Token prefix",
-      colScopes: "Granted scopes",
-      colActivity: "Last request",
-      colActions: "Action",
+      dismissSecret: "Dismiss",
+      colName: "Name",
+      colToken: "Token",
+      colPermission: "Permission",
+      colLastUsed: "Last used",
       revoke: "Revoke",
-      revokeTitle: "Revoke this API key?",
-      revokeDescription: "Any service authenticating with this credential will immediately receive 401 responses.",
-      confirmRevoke: "Revoke immediately",
-      justCreated: "Active",
-      neverUsed: "Never used",
-      emptyTitle: "No active API keys in this environment",
-      emptyDescription: "Mint a scoped credential to ingest container sensor streams or automate customs clearance.",
-      retrySync: "Retry KMS sync"
+      revokeTitle: "Revoke API key?",
+      revokeDescription: "Requests using this key will fail immediately.",
+      confirmRevoke: "Revoke",
+      permFull: "Full access",
+      permReadWrite: "Sending",
+      permReadOnly: "Read only",
+      neverUsed: "Never",
+      emptyTitle: "No API keys",
+      emptyDescription: "Create a key to authenticate API requests.",
+      retry: "Retry"
     }
   },
   zh: {
     ready: zhBase,
     error: {
       ...zhBase,
-      errorTitle: "硬件加密机密钥吊销列表同步超时",
-      errorDetail:
-        "北欧一区 KMS 签名节点响应超时（错误码 KMS_LEASE_503）。边缘网关缓存期内已签发密钥仍可正常鉴权，请点击重试恢复管理同步。"
+      errorMessage: "最近使用时间同步失败。"
     },
     labels: {
-      createKey: "新建接口密钥",
-      dialogTitle: "签发限定范围的接口密钥",
-      dialogDescription: "填写调用方服务标识，并按资源模块勾选最小必需的读写权限。",
-      nameLabel: "密钥名称",
-      namePlaceholder: "例如：oslo-customs-worker",
+      title: "API 密钥",
+      createKey: "创建密钥",
+      dialogTitle: "创建 API 密钥",
+      nameLabel: "名称",
+      namePlaceholder: "例如 Production",
+      permissionsLabel: "权限",
+      permRead: "读取",
+      permWrite: "写入",
       expiryLabel: "有效期",
-      matrixLabel: "资源模块权限",
-      permRead: "只读",
-      permWrite: "读写",
       cancel: "取消",
-      confirmCreate: "立即签发",
-      secretBannerTitle: "请立即复制保存完整密钥明文",
-      secretBannerHint: "出于安全合规要求，完整密钥明文仅在签发时展示一次，关闭后无法再次查看。",
-      copySecret: "复制密钥",
+      confirmCreate: "创建",
+      secretOnce: "仅展示一次",
+      copySecret: "复制",
       copiedSecret: "已复制",
-      dismissSecret: "我已保存",
-      colName: "调用方标识",
-      colToken: "密钥掩码",
-      colScopes: "授权范围",
-      colActivity: "最近调用",
-      colActions: "操作",
+      dismissSecret: "关闭",
+      colName: "名称",
+      colToken: "密钥",
+      colPermission: "权限",
+      colLastUsed: "最近使用",
       revoke: "吊销",
-      revokeTitle: "确认立即吊销该密钥？",
-      revokeDescription: "吊销后使用该凭证的外部网关与探头上报通道将立即收到 401 拒绝响应。",
-      confirmRevoke: "确认吊销",
-      justCreated: "已生效",
-      neverUsed: "尚未调用",
-      emptyTitle: "当前生产环境暂无有效密钥",
-      emptyDescription: "按最小权限原则签发第一枚接口密钥，用于接入冷藏箱遥测流或报关回执同步。",
-      retrySync: "重试加密机同步"
+      revokeTitle: "确认吊销密钥？",
+      revokeDescription: "使用该密钥的请求将立即失败。",
+      confirmRevoke: "吊销",
+      permFull: "完全访问",
+      permReadWrite: "仅发送",
+      permReadOnly: "只读",
+      neverUsed: "从未",
+      emptyTitle: "暂无 API 密钥",
+      emptyDescription: "创建密钥以鉴权接口调用。",
+      retry: "重试"
     }
   }
 };

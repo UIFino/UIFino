@@ -6,8 +6,8 @@ import { content } from "./content";
 export default function Example({ lang = "en" }: { lang?: "en" | "zh" }) {
   const c = content[lang];
   return (
-    <div className="@container flex min-h-svh items-center justify-center bg-muted/40 px-4 py-12">
-      <OtpVerificationCard challenge={c.empty} labels={c.labels} status="empty" />
+    <div className="flex min-h-svh items-center justify-center bg-muted/40 px-4 py-12">
+      <OtpVerificationCard email={c.email} labels={c.labels} status="empty" />
     </div>
   );
 }

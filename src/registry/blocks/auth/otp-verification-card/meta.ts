@@ -3,16 +3,15 @@ import type { BlockMeta } from "../../types";
 export const meta: BlockMeta = {
   name: "otp-verification-card",
   category: "auth",
-  title: { en: "Six-digit OTP verification card", zh: "六位验证码校验卡" },
+  title: { en: "OTP verification card", zh: "验证码核验卡" },
   description: {
-    en: "Step-up six-digit OTP verification card built on input-otp with auto-advance, formatted paste normalization, resend countdown and four operational states.",
-    zh: "基于 input-otp 构建的双因素六位验证码核验卡，支持自动跳格、带连字符粘贴清洗、重发倒计时及加载、未绑定设备与错误恢复四态。"
+    en: "Centered 6-digit email verification card built on input-otp with paste normalization, resend countdown and four states.",
+    zh: "基于 input-otp 的居中 6 位邮箱验证码卡片，支持粘贴清洗、重发倒计时及加载、未发送、错误四种状态。"
   },
-  tags: ["auth", "otp", "2fa", "totp", "verification", "input-otp"],
+  tags: ["auth", "otp", "2fa", "verification", "input-otp"],
   reference: {
     url: "https://linear.app/login",
-    note: "Focused centered verification card with grouped six-digit code slots, countdown resend and calm recovery actions"
+    note: "Compact centered 6-digit verification card with grouped slots and resend countdown"
   },
-  defaultSkin: "vercel",
   defaultMode: "dark"
 };

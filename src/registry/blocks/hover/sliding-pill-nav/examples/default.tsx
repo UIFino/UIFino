@@ -3,97 +3,73 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 import { SlidingPillNav } from "../sliding-pill-nav";
-import { editorialDesk } from "./content";
+import { projectNav } from "./content";
 
-type StageKey = keyof (typeof editorialDesk)["en"]["manuscripts"];
+type TabKey = keyof (typeof projectNav)["en"]["rows"];
 
 export default function Example({ lang = "en" }: { lang?: "en" | "zh" }) {
-  const t = editorialDesk[lang];
+  const t = projectNav[lang];
   const reduceMotion = useReducedMotion();
-  const [stage, setStage] = useState<StageKey>("inbox");
-  const [openedTitle, setOpenedTitle] = useState<string | null>(null);
+  const [tab, setTab] = useState<TabKey>("deployments");
 
-  const items = t.manuscripts[stage];
-  const activeStage = t.stages.find((s) => s.id === stage) ?? t.stages[0];
+  const items = t.rows[tab];
 
   return (
     <div className="flex min-h-svh items-center justify-center bg-muted/40 px-4 py-12">
-      <Card className="@container w-full max-w-2xl gap-0 rounded-xl">
-        <CardHeader className="gap-4 border-b border-border px-4 pb-5 @sm:px-6">
-          <div className="flex flex-col gap-1 @md:flex-row @md:items-baseline @md:justify-between">
-            <CardTitle className="font-heading text-2xl tracking-tight">{t.heading}</CardTitle>
-            <CardDescription className="text-xs tabular-nums">{t.issue}</CardDescription>
+      <Card className="@container w-full max-w-lg gap-0 rounded-xl">
+        <CardHeader className="gap-3.5 border-b border-border px-4 pb-4 @sm:px-5">
+          <div className="flex items-baseline justify-between gap-3">
+            <CardTitle className="font-heading text-lg font-semibold">{t.project}</CardTitle>
+            <CardDescription className="font-mono text-xs">{t.domain}</CardDescription>
           </div>
           <SlidingPillNav
             ariaLabel={t.navLabel}
-            items={t.stages}
-            value={stage}
-            onValueChange={(next) => {
-              setStage(next as StageKey);
-              setOpenedTitle(null);
-            }}
+            items={t.tabs}
+            value={tab}
+            onValueChange={(next) => setTab(next as TabKey)}
           />
         </CardHeader>
 
-        <CardContent className="px-4 pt-4 @sm:px-6">
+        <CardContent className="px-4 pt-3.5 @sm:px-5">
           <AnimatePresence mode="wait" initial={false}>
             <motion.ul
-              key={stage}
-              initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+              key={tab}
+              initial={reduceMotion ? false : { opacity: 0, y: 3 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
-              transition={reduceMotion ? { duration: 0 } : { duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -3 }}
+              transition={reduceMotion ? { duration: 0 } : { duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
               className="divide-y divide-border"
             >
-              {items.map((ms) => (
+              {items.map((row) => (
                 <li
-                  key={ms.id}
-                  className="flex flex-col gap-3 py-3.5 first:pt-0 last:pb-0 @md:flex-row @md:items-center @md:justify-between"
+                  key={row.id}
+                  className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
                 >
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <p className="font-medium text-pretty text-foreground">{ms.title}</p>
-                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                      <span>{ms.author}</span>
-                      <span>
-                        {t.editorPrefix} {ms.editor}
-                      </span>
-                      <span className="tabular-nums">
-                        {ms.words} {t.wordsUnit}
-                      </span>
-                    </p>
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="truncate font-mono text-xs font-medium text-foreground">
+                      {row.primary}
+                    </span>
+                    <span className="shrink-0 text-xs text-muted-foreground">· {row.secondary}</span>
                   </div>
 
-                  <div className="flex shrink-0 items-center justify-between gap-3 @md:justify-end">
-                    <span className="text-xs text-muted-foreground tabular-nums">{ms.due}</span>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setOpenedTitle(ms.title)}
-                    >
-                      {t.openAction}
-                    </Button>
-                  </div>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground tabular-nums">
+                    <span>{row.time}</span>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "size-1.5 rounded-full",
+                        row.tone === "ok" ? "bg-chart-2" : "bg-chart-4"
+                      )}
+                    />
+                  </span>
                 </li>
               ))}
             </motion.ul>
           </AnimatePresence>
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs text-muted-foreground tabular-nums">
-            <span>
-              {activeStage
-                ? t.showingFooter(items.length, activeStage.count, activeStage.label)
-                : null}
-            </span>
-            {openedTitle ? (
-              <span role="status" aria-live="polite" className="text-foreground">
-                {t.openedNote(openedTitle)}
-              </span>
-            ) : null}
-          </div>
         </CardContent>
       </Card>
     </div>

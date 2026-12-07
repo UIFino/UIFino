@@ -13,7 +13,7 @@ export type StagedRevealTrigger = "manual" | "mount" | "inView";
 export interface StagedStatusItem {
   readonly id: string;
   readonly title: string;
-  readonly detail: string;
+  readonly detail?: string;
   readonly meta?: string;
   readonly monoMeta?: boolean;
   readonly statusLabel: string;
@@ -122,6 +122,7 @@ export function StagedStatusReveal({
     >
       {items.map((item, index) => {
         const rowDelay = delays[index] ?? 0;
+        const hasDetail = Boolean(item.detail);
 
         return (
           <motion.li
@@ -136,9 +137,19 @@ export function StagedStatusReveal({
                   : { duration: 0.22, delay: rowDelay, ease: [0.22, 1, 0.36, 1] }
               }
             }}
-            className="flex flex-col gap-2.5 px-4 py-3.5 @sm:flex-row @sm:items-center @sm:justify-between @sm:gap-6 @sm:px-5"
+            className={cn(
+              "px-4 py-3 @sm:px-5",
+              hasDetail
+                ? "flex flex-col gap-2 @sm:flex-row @sm:items-center @sm:justify-between @sm:gap-4"
+                : "flex items-center justify-between gap-3"
+            )}
           >
-            <div className="flex min-w-0 items-start gap-3 @sm:items-center">
+            <div
+              className={cn(
+                "flex min-w-0 gap-2.5",
+                hasDetail ? "items-start @sm:items-center" : "items-center"
+              )}
+            >
               <motion.span
                 variants={{
                   hidden: { scale: 0.88, opacity: 0 },
@@ -151,15 +162,18 @@ export function StagedStatusReveal({
                   }
                 }}
                 className={cn(
-                  "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border @sm:mt-0",
+                  "flex size-6 shrink-0 items-center justify-center rounded-full border",
+                  hasDetail && "mt-0.5 @sm:mt-0",
                   ICON_WELL_STYLES[item.tone]
                 )}
               >
                 <StatusIcon tone={item.tone} />
               </motion.span>
-              <div className="min-w-0 space-y-0.5">
-                <p className="text-sm font-medium text-pretty text-foreground">{item.title}</p>
-                <p className="text-xs text-pretty text-muted-foreground">{item.detail}</p>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium text-foreground">{item.title}</p>
+                {item.detail ? (
+                  <p className="truncate text-xs text-muted-foreground">{item.detail}</p>
+                ) : null}
               </div>
             </div>
 
@@ -174,7 +188,10 @@ export function StagedStatusReveal({
                     : { duration: 0.18, delay: rowDelay + 0.05, ease: [0.22, 1, 0.36, 1] }
                 }
               }}
-              className="flex shrink-0 items-center justify-between gap-3 pl-9 @sm:justify-end @sm:pl-0"
+              className={cn(
+                "flex shrink-0 items-center gap-2.5",
+                hasDetail ? "justify-between pl-8 @sm:justify-end @sm:pl-0" : "justify-end"
+              )}
             >
               {item.meta ? (
                 <span
@@ -189,7 +206,7 @@ export function StagedStatusReveal({
               <Badge
                 variant="outline"
                 className={cn(
-                  "text-xs font-normal @sm:min-w-28 @sm:justify-center",
+                  "text-xs font-normal @sm:min-w-20 @sm:justify-center",
                   BADGE_TONE_STYLES[item.tone]
                 )}
               >

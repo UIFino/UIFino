@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export interface HairlineSpotlightItem {
   readonly id: string;
   readonly title: string;
-  readonly description: string;
+  readonly description?: string;
   readonly meta?: string;
   readonly statusLabel?: string;
   readonly shortcut?: string;
@@ -123,6 +123,7 @@ export function HairlineSpotlightGrid({
         {items.map((item) => {
           const isActive = activeSet.has(item.id);
           const isMuted = isToggleable && !isActive;
+          const hasBody = Boolean(item.description) || Boolean(item.meta);
 
           return (
             <button
@@ -132,7 +133,8 @@ export function HairlineSpotlightGrid({
               aria-pressed={isToggleable ? isActive : undefined}
               onClick={() => handleClick(item.id)}
               className={cn(
-                "group relative flex flex-col justify-between gap-4 rounded-xl border p-4 text-left text-card-foreground outline-none",
+                "group relative flex flex-col justify-between rounded-xl border p-3.5 text-left text-card-foreground outline-none @sm:p-4",
+                hasBody ? "gap-2.5" : "gap-0",
                 "transition-colors duration-150 hover:border-foreground/25 active:border-foreground/35 active:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring",
                 isActive
                   ? "border-foreground/30 bg-card shadow-xs"
@@ -150,13 +152,13 @@ export function HairlineSpotlightGrid({
                 )}
               />
 
-              <div className="relative z-10 flex w-full items-center justify-between gap-3">
+              <div className="relative z-10 flex w-full items-center justify-between gap-2.5">
                 <div className="flex min-w-0 items-center gap-2.5">
                   {item.icon ? (
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "flex size-8 shrink-0 items-center justify-center rounded-sm border border-border/80 bg-muted text-foreground [&_svg]:size-4",
+                        "flex size-7 shrink-0 items-center justify-center rounded-md border border-border/80 bg-muted text-foreground [&_svg]:size-3.5",
                         isActive && "border-transparent bg-primary text-primary-foreground",
                         isMuted && "opacity-65"
                       )}
@@ -166,7 +168,7 @@ export function HairlineSpotlightGrid({
                   ) : null}
                   <span
                     className={cn(
-                      "truncate text-sm font-semibold",
+                      "truncate text-sm font-medium",
                       isMuted ? "text-foreground/80" : "text-foreground"
                     )}
                   >
@@ -192,21 +194,23 @@ export function HairlineSpotlightGrid({
                 ) : null}
               </div>
 
-              <div className="relative z-10 space-y-2">
-                <p className="text-xs leading-relaxed text-pretty text-muted-foreground">
-                  {item.description}
-                </p>
-                {item.meta ? (
-                  <p
-                    className={cn(
-                      "font-mono text-xs tabular-nums",
-                      isMuted ? "text-muted-foreground" : "text-foreground/90"
-                    )}
-                  >
-                    {item.meta}
-                  </p>
-                ) : null}
-              </div>
+              {hasBody ? (
+                <div className="relative z-10 space-y-1">
+                  {item.description ? (
+                    <p className="truncate text-xs text-muted-foreground">{item.description}</p>
+                  ) : null}
+                  {item.meta ? (
+                    <p
+                      className={cn(
+                        "truncate font-mono text-xs tabular-nums",
+                        isMuted ? "text-muted-foreground" : "text-foreground/90"
+                      )}
+                    >
+                      {item.meta}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
             </button>
           );
         })}

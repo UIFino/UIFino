@@ -9,8 +9,7 @@ export default function Example({ lang = "en" }: { lang?: "en" | "zh" }) {
     <div className="@container flex min-h-svh items-center justify-center bg-muted/40 px-4 py-12">
       <PromptComposer
         models={c.models}
-        initial={c.ready}
-        starters={c.starters}
+        defaultValue={c.ready}
         labels={c.labels}
         status="ready"
       />

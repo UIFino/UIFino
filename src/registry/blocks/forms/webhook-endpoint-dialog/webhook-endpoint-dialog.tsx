@@ -1,37 +1,12 @@
 "use client";
 
 import { type FormEvent, useCallback, useEffect, useId, useRef, useState } from "react";
-import {
-  Check,
-  CircleAlert,
-  Copy,
-  KeyRound,
-  Plus,
-  RefreshCw,
-  RotateCw,
-  Send,
-  ShieldCheck,
-  Webhook
-} from "lucide-react";
+import { Check, CircleAlert, Copy, Plus, RotateCw, ShieldCheck, Webhook, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle
-} from "@/components/ui/dialog";
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle
-} from "@/components/ui/empty";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -39,319 +14,184 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 
-export interface WebhookEventOption {
-  readonly id: string;
-  readonly code: string;
-  readonly summary: string;
-}
-
 export interface WebhookEventGroup {
   readonly id: string;
-  readonly title: string;
-  readonly events: readonly WebhookEventOption[];
+  readonly label: string;
+  readonly events: readonly string[];
 }
 
 export interface WebhookEndpointItem {
   readonly id: string;
   readonly url: string;
-  readonly note: string;
-  readonly maskedSecret: string;
   readonly active: boolean;
-  readonly subscribedEvents: readonly string[];
+  readonly events: readonly string[];
   readonly lastDelivery: string;
-  readonly testLatencyMs: number;
-  readonly deliveryFailed?: boolean;
-}
-
-export interface WebhookRegistryData {
-  readonly title: string;
-  readonly subtitle: string;
-  readonly clusterBadge: string;
-  readonly secretPrefix: string;
-  readonly endpoints: readonly WebhookEndpointItem[];
-  readonly eventGroups: readonly WebhookEventGroup[];
-  readonly errorTitle?: string;
-  readonly errorDetail?: string;
+  readonly latencyMs?: number;
+  readonly failed?: boolean;
 }
 
 export interface WebhookEndpointDialogLabels {
+  readonly title: string;
   readonly addEndpoint: string;
+  readonly active: string;
+  readonly paused: string;
+  readonly test: string;
+  readonly rotateSecret: string;
+  readonly toggleAria: string;
   readonly dialogTitle: string;
   readonly dialogDescription: string;
   readonly urlLabel: string;
   readonly urlPlaceholder: string;
   readonly urlInvalid: string;
-  readonly noteLabel: string;
-  readonly notePlaceholder: string;
-  readonly eventsHeading: string;
-  readonly eventsRequired: string;
+  readonly eventsLabel: string;
+  readonly eventsInvalid: string;
   readonly cancel: string;
-  readonly saveEndpoint: string;
-  readonly activeToggleAria: string;
-  readonly statusActive: string;
-  readonly statusPaused: string;
-  readonly sendTest: string;
-  readonly rotateSecret: string;
-  readonly rotateDialogTitle: string;
-  readonly rotateDialogDescription: string;
-  readonly confirmRotate: string;
-  readonly rotatedBannerTitle: string;
-  readonly rotatedBannerHint: string;
-  readonly copySecret: string;
-  readonly copiedSecret: string;
-  readonly dismissBanner: string;
-  readonly testDeliveredPrefix: string;
-  readonly testPausedNotice: string;
-  readonly neverDelivered: string;
+  readonly create: string;
+  readonly secretNotice: string;
+  readonly copy: string;
+  readonly copied: string;
   readonly emptyTitle: string;
   readonly emptyDescription: string;
-  readonly retryDelivery: string;
+  readonly errorTitle: string;
+  readonly errorDescription: string;
+  readonly retry: string;
+  readonly neverDelivered: string;
 }
 
 export interface WebhookEndpointDialogProps {
-  readonly registry: WebhookRegistryData;
+  readonly endpoints: readonly WebhookEndpointItem[];
+  readonly eventGroups: readonly WebhookEventGroup[];
   readonly labels: WebhookEndpointDialogLabels;
   readonly status?: "ready" | "loading" | "empty" | "error";
-  readonly onCreateEndpoint?: (payload: {
-    readonly url: string;
-    readonly note: string;
-    readonly events: readonly string[];
-  }) => string | void;
-  readonly onRotateSecret?: (endpointId: string) => string | void;
-  readonly onRetry?: () => void;
+  readonly onCreateEndpoint?: (payload: { readonly url: string; readonly events: readonly string[] }) => string | void;
+  readonly className?: string;
 }
 
-const HTTPS_URL_REGEX = /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d{2,5})?(?:\/[^\s]*)?$/i;
+const HTTPS_PATTERN = /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d{2,5})?(?:\/[^\s]*)?$/i;
 
-export function WebhookEndpointDialog({
-  registry,
-  labels,
-  status = "ready",
-  onCreateEndpoint,
-  onRotateSecret,
-  onRetry
-}: WebhookEndpointDialogProps) {
+export function WebhookEndpointDialog({ endpoints, eventGroups, labels, status = "ready", onCreateEndpoint, className }: WebhookEndpointDialogProps) {
   const baseId = useId();
-  const urlInputId = `${baseId}-url`;
-  const noteInputId = `${baseId}-note`;
-  const eventsLabelId = `${baseId}-events`;
+  const urlId = `${baseId}-url`;
+  const eventsId = `${baseId}-events`;
 
-  const defaultSelectedEvents = useCallback(() => {
-    const first = registry.eventGroups[0]?.events[0]?.code;
+  const defaultSelected = useCallback(() => {
+    const first = eventGroups[0]?.events[0];
     return first ? new Set([first]) : new Set<string>();
-  }, [registry.eventGroups]);
+  }, [eventGroups]);
 
   const seqRef = useRef(0);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
   const [localStatus, setLocalStatus] = useState(status);
-  const [endpoints, setEndpoints] = useState<readonly WebhookEndpointItem[]>(
-    status === "empty" ? [] : registry.endpoints
-  );
+  const [items, setItems] = useState<readonly WebhookEndpointItem[]>(status === "empty" ? [] : endpoints);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [draftUrl, setDraftUrl] = useState("");
-  const [draftNote, setDraftNote] = useState("");
   const [urlError, setUrlError] = useState(false);
   const [eventsError, setEventsError] = useState(false);
-  const [selectedEvents, setSelectedEvents] = useState<ReadonlySet<string>>(defaultSelectedEvents);
-
-  const [rotateTarget, setRotateTarget] = useState<WebhookEndpointItem | null>(null);
-  const [freshSecret, setFreshSecret] = useState<{
-    readonly url: string;
-    readonly secret: string;
-  } | null>(null);
+  const [selectedEvents, setSelectedEvents] = useState<ReadonlySet<string>>(defaultSelected);
+  const [revealedSecret, setRevealedSecret] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const [pingResults, setPingResults] = useState<
-    Readonly<Record<string, { readonly ok: boolean; readonly text: string }>>
-  >({});
+  const [pings, setPings] = useState<Readonly<Record<string, { readonly ok: boolean; readonly text: string }>>>({});
 
   useEffect(() => {
     setLocalStatus(status);
-    setEndpoints(status === "empty" ? [] : registry.endpoints);
-    setFreshSecret(null);
+    setItems(status === "empty" ? [] : endpoints);
+    setRevealedSecret(null);
     setCopied(false);
-    setPingResults({});
-  }, [status, registry]);
+    setPings({});
+  }, [status, endpoints]);
 
-  useEffect(() => {
-    setSelectedEvents(defaultSelectedEvents());
-  }, [defaultSelectedEvents]);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    };
-  }, []);
+  useEffect(() => setSelectedEvents(defaultSelected()), [defaultSelected]);
+  useEffect(() => () => { if (copyTimerRef.current) clearTimeout(copyTimerRef.current); }, []);
 
   const isLoading = localStatus === "loading";
-  const isEmptyState =
-    localStatus === "empty" || (!isLoading && endpoints.length === 0);
+  const isError = localStatus === "error";
+  const isEmpty = localStatus === "empty" || (!isLoading && items.length === 0);
 
-  const openCreateModal = () => {
+  const openDialog = () => {
     setDraftUrl("");
-    setDraftNote("");
     setUrlError(false);
     setEventsError(false);
-    setSelectedEvents(defaultSelectedEvents());
+    setSelectedEvents(defaultSelected());
     setDialogOpen(true);
   };
 
-  const toggleSingleEvent = (code: string, checked: boolean) => {
+  const toggleEvent = (code: string, checked: boolean) => {
     setSelectedEvents((prev) => {
       const next = new Set(prev);
-      if (checked) next.add(code);
-      else next.delete(code);
+      if (checked) next.add(code); else next.delete(code);
       if (next.size > 0) setEventsError(false);
       return next;
     });
   };
 
-  const toggleEventGroup = (group: WebhookEventGroup, checked: boolean) => {
+  const toggleGroup = (group: WebhookEventGroup, checked: boolean) => {
     setSelectedEvents((prev) => {
       const next = new Set(prev);
-      for (const ev of group.events) {
-        if (checked) next.add(ev.code);
-        else next.delete(ev.code);
-      }
+      for (const code of group.events) if (checked) next.add(code); else next.delete(code);
       if (next.size > 0) setEventsError(false);
       return next;
     });
   };
 
-  const handleSaveEndpoint = (event: FormEvent<HTMLFormElement>) => {
+  const mintSecret = () => {
+    seqRef.current += 1;
+    return `whsec_8d4e19c7a3b052f6${String(4200 + seqRef.current * 173).slice(-4)}`;
+  };
+
+  const handleCreate = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const cleanUrl = draftUrl.trim();
-    const invalidUrl = !HTTPS_URL_REGEX.test(cleanUrl);
-    const emptyEvents = selectedEvents.size === 0;
-    setUrlError(invalidUrl);
-    setEventsError(emptyEvents);
-    if (invalidUrl || emptyEvents) return;
+    const badUrl = !HTTPS_PATTERN.test(cleanUrl);
+    const badEvents = selectedEvents.size === 0;
+    setUrlError(badUrl);
+    setEventsError(badEvents);
+    if (badUrl || badEvents) return;
 
-    seqRef.current += 1;
-    const suffix = String(6200 + seqRef.current * 149).slice(-4);
-    const eventList = [...selectedEvents];
-    const cleanNote = draftNote.trim() || eventList[0] || "";
+    const list = [...selectedEvents];
+    const custom = onCreateEndpoint?.({ url: cleanUrl, events: list });
+    const secret = typeof custom === "string" && custom ? custom : mintSecret();
+    const created: WebhookEndpointItem = { id: `wh-${seqRef.current}`, url: cleanUrl, active: true, events: list, lastDelivery: labels.neverDelivered, latencyMs: 84 };
 
-    const customSecret = onCreateEndpoint?.({
-      url: cleanUrl,
-      note: cleanNote,
-      events: eventList
-    });
-    const issuedSecret =
-      typeof customSecret === "string" && customSecret
-        ? customSecret
-        : `${registry.secretPrefix}8d4e19c7a3b052f6e18c${suffix}`;
-
-    const created: WebhookEndpointItem = {
-      id: `ep-${seqRef.current}-${suffix}`,
-      url: cleanUrl,
-      note: cleanNote,
-      maskedSecret: `${registry.secretPrefix}••••${suffix}`,
-      active: true,
-      subscribedEvents: eventList,
-      lastDelivery: labels.neverDelivered,
-      testLatencyMs: 112
-    };
-
-    setEndpoints((prev) => [created, ...prev]);
+    setItems((prev) => [created, ...prev]);
     setCopied(false);
-    setFreshSecret({ url: cleanUrl, secret: issuedSecret });
+    setRevealedSecret(secret);
     setDialogOpen(false);
     if (localStatus === "empty") setLocalStatus("ready");
   };
 
-  const handleToggleEndpointActive = (id: string, checked: boolean) => {
-    setEndpoints((prev) =>
-      prev.map((ep) => (ep.id === id ? { ...ep, active: checked } : ep))
-    );
-  };
-
-  const handleSendTestPing = (ep: WebhookEndpointItem) => {
-    seqRef.current += 1;
-    const reqTag = `req_${String(7800 + seqRef.current * 73).slice(-4)}`;
-    if (!ep.active) {
-      setPingResults((prev) => ({
-        ...prev,
-        [ep.id]: { ok: false, text: labels.testPausedNotice }
-      }));
-      return;
-    }
-    setPingResults((prev) => ({
-      ...prev,
-      [ep.id]: {
-        ok: true,
-        text: `${labels.testDeliveredPrefix} · HTTP 200 · ${ep.testLatencyMs} ms · ${reqTag}`
-      }
-    }));
-  };
-
-  const handleConfirmRotate = () => {
-    if (!rotateTarget) return;
-    seqRef.current += 1;
-    const suffix = String(5100 + seqRef.current * 163).slice(-4);
-    const customSecret = onRotateSecret?.(rotateTarget.id);
-    const minted =
-      typeof customSecret === "string" && customSecret
-        ? customSecret
-        : `${registry.secretPrefix}5a9c2e71f408d3b6c92a${suffix}`;
-
-    setEndpoints((prev) =>
-      prev.map((ep) =>
-        ep.id === rotateTarget.id
-          ? { ...ep, maskedSecret: `${registry.secretPrefix}••••${suffix}` }
-          : ep
-      )
-    );
-    setCopied(false);
-    setFreshSecret({ url: rotateTarget.url, secret: minted });
-    setRotateTarget(null);
-  };
-
-  const handleCopyFreshSecret = () => {
-    if (!freshSecret) return;
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(freshSecret.secret).catch(() => {});
-    }
+  const handleCopy = () => {
+    if (!revealedSecret) return;
+    if (typeof navigator !== "undefined" && navigator.clipboard) navigator.clipboard.writeText(revealedSecret).catch(() => {});
     setCopied(true);
     if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     copyTimerRef.current = setTimeout(() => setCopied(false), 1600);
   };
 
-  return (
-    <section
-      className={cn(
-        "@container w-full max-w-4xl overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs"
-      )}
-    >
-      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-4 py-4 @md:px-6">
-        <div className="min-w-0 space-y-1.5">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <h2 className="font-heading text-lg font-medium text-balance text-foreground @md:text-xl">
-              {registry.title}
-            </h2>
-            <Badge variant="secondary" className="text-xs tabular-nums">
-              {registry.clusterBadge}
-            </Badge>
-          </div>
-          <p className="text-sm text-pretty text-muted-foreground">{registry.subtitle}</p>
-        </div>
+  const handleTest = (ep: WebhookEndpointItem) => {
+    setPings((prev) => ({
+      ...prev,
+      [ep.id]: ep.active ? { ok: true, text: `200 OK · ${ep.latencyMs ?? 84} ms` } : { ok: false, text: labels.paused }
+    }));
+  };
 
-        {!isEmptyState ? (
-          <Button
-            type="button"
-            size="sm"
-            disabled={isLoading}
-            onClick={openCreateModal}
-          >
+  return (
+    <section className={cn("@container w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-card text-card-foreground", className)}>
+      <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3.5">
+        <div className="flex min-w-0 items-baseline gap-2">
+          <h2 className="truncate text-base font-medium text-foreground">{labels.title}</h2>
+          <span className="shrink-0 text-sm tabular-nums text-muted-foreground">{isEmpty ? 0 : items.length}</span>
+        </div>
+        {!isEmpty && (
+          <Button type="button" size="sm" disabled={isLoading} onClick={openDialog}>
             <Plus className="size-4" aria-hidden="true" />
             <span>{labels.addEndpoint}</span>
           </Button>
-        ) : null}
+        )}
       </header>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="@container max-h-[calc(100svh-2rem)] max-w-lg overflow-y-auto">
-          <form onSubmit={handleSaveEndpoint} noValidate className="space-y-4">
+        <DialogContent className="@container max-w-md">
+          <form onSubmit={handleCreate} noValidate className="space-y-4">
             <DialogHeader>
               <DialogTitle>{labels.dialogTitle}</DialogTitle>
               <DialogDescription>{labels.dialogDescription}</DialogDescription>
@@ -359,391 +199,171 @@ export function WebhookEndpointDialog({
 
             <FieldGroup className="gap-4">
               <Field data-invalid={urlError || undefined}>
-                <FieldLabel htmlFor={urlInputId}>{labels.urlLabel}</FieldLabel>
+                <FieldLabel htmlFor={urlId}>{labels.urlLabel}</FieldLabel>
                 <Input
-                  id={urlInputId}
+                  id={urlId}
                   type="url"
                   value={draftUrl}
                   aria-invalid={urlError}
                   placeholder={labels.urlPlaceholder}
-                  onChange={(e) => {
-                    setDraftUrl(e.target.value);
-                    if (urlError) setUrlError(false);
-                  }}
+                  onChange={(e) => { setDraftUrl(e.target.value); if (urlError) setUrlError(false); }}
                 />
-                {urlError ? <FieldError>{labels.urlInvalid}</FieldError> : null}
-              </Field>
-
-              <Field>
-                <FieldLabel htmlFor={noteInputId}>{labels.noteLabel}</FieldLabel>
-                <Input
-                  id={noteInputId}
-                  value={draftNote}
-                  placeholder={labels.notePlaceholder}
-                  onChange={(e) => setDraftNote(e.target.value)}
-                />
+                {urlError && <FieldError>{labels.urlInvalid}</FieldError>}
               </Field>
 
               <Field data-invalid={eventsError || undefined}>
                 <div className="flex items-center justify-between gap-2">
-                  <FieldLabel id={eventsLabelId}>{labels.eventsHeading}</FieldLabel>
-                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                    {selectedEvents.size}
-                  </span>
+                  <FieldLabel id={eventsId}>{labels.eventsLabel}</FieldLabel>
+                  <span className="font-mono text-xs tabular-nums text-muted-foreground">{selectedEvents.size}</span>
                 </div>
 
-                <ScrollArea className="h-56 overflow-hidden rounded-lg border border-border">
-                  <div
-                    role="group"
-                    aria-labelledby={eventsLabelId}
-                    className="divide-y divide-border"
-                  >
-                    {registry.eventGroups.map((group) => {
-                      const checkedInGroup = group.events.filter((ev) =>
-                        selectedEvents.has(ev.code)
-                      ).length;
-                      const allChecked =
-                        group.events.length > 0 && checkedInGroup === group.events.length;
-                      const groupState = allChecked
-                        ? true
-                        : checkedInGroup > 0
-                          ? "indeterminate"
-                          : false;
-
+                <ScrollArea className="h-52 overflow-hidden rounded-lg border border-border">
+                  <div role="group" aria-labelledby={eventsId} className="divide-y divide-border">
+                    {eventGroups.map((group) => {
+                      const count = group.events.filter((ev) => selectedEvents.has(ev)).length;
+                      const state = group.events.length > 0 && count === group.events.length ? true : count > 0 ? "indeterminate" : false;
                       return (
                         <div key={group.id} className="p-3">
                           <label className="flex cursor-pointer items-center justify-between gap-2 pb-2 select-none">
                             <span className="inline-flex items-center gap-2 text-xs font-medium text-foreground">
-                              <Checkbox
-                                aria-label={group.title}
-                                checked={groupState}
-                                onCheckedChange={(v) => toggleEventGroup(group, v === true)}
-                              />
-                              <span>{group.title}</span>
+                              <Checkbox aria-label={group.label} checked={state} onCheckedChange={(v) => toggleGroup(group, v === true)} />
+                              <span>{group.label}</span>
                             </span>
-                            <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                              {checkedInGroup}/{group.events.length}
-                            </span>
+                            <span className="font-mono text-xs tabular-nums text-muted-foreground">{count}/{group.events.length}</span>
                           </label>
-
                           <div className="space-y-2 pl-6">
-                            {group.events.map((ev) => {
-                              const checked = selectedEvents.has(ev.code);
-                              return (
-                                <label
-                                  key={ev.id}
-                                  className="flex cursor-pointer items-start gap-2 select-none"
-                                >
-                                  <Checkbox
-                                    aria-label={ev.code}
-                                    checked={checked}
-                                    onCheckedChange={(v) => toggleSingleEvent(ev.code, v === true)}
-                                    className="mt-0.5"
-                                  />
-                                  <span className="min-w-0 leading-tight">
-                                    <span className="block font-mono text-xs text-foreground">
-                                      {ev.code}
-                                    </span>
-                                    <span className="block text-xs text-muted-foreground">
-                                      {ev.summary}
-                                    </span>
-                                  </span>
-                                </label>
-                              );
-                            })}
+                            {group.events.map((code) => (
+                              <label key={code} className="flex cursor-pointer items-center gap-2 select-none">
+                                <Checkbox aria-label={code} checked={selectedEvents.has(code)} onCheckedChange={(v) => toggleEvent(code, v === true)} />
+                                <span className="font-mono text-xs text-foreground">{code}</span>
+                              </label>
+                            ))}
                           </div>
                         </div>
                       );
                     })}
                   </div>
                 </ScrollArea>
-
-                {eventsError ? <FieldError>{labels.eventsRequired}</FieldError> : null}
+                {eventsError && <FieldError>{labels.eventsInvalid}</FieldError>}
               </Field>
             </FieldGroup>
 
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
-                {labels.cancel}
-              </Button>
-              <Button type="submit">{labels.saveEndpoint}</Button>
+              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>{labels.cancel}</Button>
+              <Button type="submit">{labels.create}</Button>
             </DialogFooter>
           </form>
         </DialogContent>
       </Dialog>
 
-      {freshSecret ? (
-        <div className="space-y-2 border-b border-border bg-chart-2/10 px-4 py-3.5 @md:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-              <ShieldCheck className="size-4 text-chart-2" aria-hidden="true" />
-              <span>{labels.rotatedBannerTitle}</span>
-            </div>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              className="h-7 text-xs"
-              onClick={() => {
-                setCopied(false);
-                setFreshSecret(null);
-              }}
-            >
-              {labels.dismissBanner}
-            </Button>
+      {revealedSecret && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-chart-2/10 px-4 py-2.5 text-xs">
+          <div className="flex min-w-0 items-center gap-2">
+            <ShieldCheck className="size-4 shrink-0 text-chart-2" aria-hidden="true" />
+            <span className="shrink-0 font-medium text-foreground">{labels.secretNotice}</span>
+            <code className="truncate rounded-md bg-muted px-2 py-0.5 font-mono text-foreground">{revealedSecret}</code>
           </div>
-          <p className="text-xs text-pretty text-muted-foreground">
-            {labels.rotatedBannerHint} ·{" "}
-            <span className="break-all font-mono">{freshSecret.url}</span>
-          </p>
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-muted px-3 py-2">
-            <code className="break-all font-mono text-xs text-foreground">
-              {freshSecret.secret}
-            </code>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className="h-7 bg-card text-xs"
-              onClick={handleCopyFreshSecret}
-            >
-              {copied ? (
-                <Check className="size-3.5 text-chart-2" aria-hidden="true" />
-              ) : (
-                <Copy className="size-3.5" aria-hidden="true" />
-              )}
-              <span>{copied ? labels.copiedSecret : labels.copySecret}</span>
+          <div className="flex shrink-0 items-center gap-1">
+            <Button type="button" variant="outline" size="sm" className="h-7 bg-card px-2.5 text-xs" onClick={handleCopy}>
+              {copied ? <Check className="size-3.5 text-chart-2" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
+              <span>{copied ? labels.copied : labels.copy}</span>
+            </Button>
+            <Button type="button" variant="ghost" size="sm" className="size-7 p-0" aria-label={labels.cancel} onClick={() => setRevealedSecret(null)}>
+              <X className="size-3.5" />
             </Button>
           </div>
         </div>
-      ) : null}
+      )}
 
-      {localStatus === "error" && registry.errorTitle ? (
-        <div role="alert" className="border-b border-border bg-destructive/5 px-4 py-3.5 @md:px-6">
-          <div className="flex items-start gap-2.5">
-            <CircleAlert className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
-            <div className="min-w-0 flex-1 space-y-2.5">
-              <div className="space-y-1">
-                <p className="text-sm font-medium text-balance text-foreground">
-                  {registry.errorTitle}
-                </p>
-                <p className="text-xs leading-relaxed text-pretty text-muted-foreground">
-                  {registry.errorDetail}
-                </p>
-              </div>
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                className="bg-card"
-                onClick={() => {
-                  if (onRetry) onRetry();
-                  else {
-                    setEndpoints((prev) =>
-                      prev.map((ep) => ({ ...ep, deliveryFailed: false }))
-                    );
-                    setLocalStatus("ready");
-                  }
-                }}
-              >
-                <RotateCw className="size-3.5" aria-hidden="true" />
-                <span>{labels.retryDelivery}</span>
-              </Button>
-            </div>
+      {isError && (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-destructive/5 px-4 py-2.5 text-xs">
+          <div className="flex min-w-0 items-center gap-2">
+            <CircleAlert className="size-4 shrink-0 text-destructive" aria-hidden="true" />
+            <span className="font-medium text-foreground">{labels.errorTitle}</span>
+            <span className="truncate text-muted-foreground">{labels.errorDescription}</span>
           </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="h-7 bg-card px-2.5 text-xs"
+            onClick={() => { setItems((prev) => prev.map((ep) => ({ ...ep, failed: false }))); setLocalStatus("ready"); }}
+          >
+            <RotateCw className="size-3.5" aria-hidden="true" />
+            <span>{labels.retry}</span>
+          </Button>
         </div>
-      ) : null}
+      )}
 
       {isLoading ? (
         <div className="divide-y divide-border">
           {[0, 1, 2].map((idx) => (
-            <div
-              key={idx}
-              className="flex flex-col gap-3 px-4 py-4 @md:px-6 @2xl:flex-row @2xl:items-start @2xl:justify-between"
-            >
-              <div className="min-w-0 flex-1 space-y-2.5">
-                <div className="flex items-center gap-2">
-                  <Skeleton className="h-4 w-64 max-w-full rounded-md" />
-                  <Skeleton className="h-5 w-16 shrink-0 rounded-md" />
+            <div key={idx} className="space-y-2.5 px-4 py-3.5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-2">
+                  <Skeleton className="h-4 w-56 max-w-full rounded-md" />
+                  <Skeleton className="h-5 w-14 shrink-0 rounded-full" />
                 </div>
-                <Skeleton className="h-3.5 w-56 max-w-full rounded-md" />
-                <div className="flex flex-wrap gap-1.5">
-                  <Skeleton className="h-5 w-32 rounded-md" />
-                  <Skeleton className="h-5 w-28 rounded-md" />
-                </div>
-                <div className="flex items-center gap-3">
-                  <Skeleton className="h-3.5 w-28 rounded-md" />
-                  <Skeleton className="h-3.5 w-28 rounded-md" />
+                <div className="hidden items-center gap-2 @xl:flex">
+                  <Skeleton className="h-7 w-14 rounded-md" />
+                  <Skeleton className="h-7 w-24 rounded-md" />
+                  <Skeleton className="h-4 w-7 rounded-full" />
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <Skeleton className="h-5 w-8 rounded-full" />
-                <Skeleton className="h-8 w-20 rounded-md @2xl:h-7" />
-                <Skeleton className="h-8 w-24 rounded-md @2xl:h-7" />
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex gap-1.5">
+                  <Skeleton className="h-5 w-24 rounded-full" />
+                  <Skeleton className="h-5 w-32 rounded-full" />
+                </div>
+                <Skeleton className="h-4 w-24 rounded-md" />
               </div>
             </div>
           ))}
         </div>
-      ) : isEmptyState ? (
-        <div className="px-4 py-2 @md:px-6">
-          <Empty className="rounded-none border-0 py-10">
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <Webhook className="size-4" aria-hidden="true" />
-              </EmptyMedia>
-              <EmptyTitle>{labels.emptyTitle}</EmptyTitle>
-              <EmptyDescription className="text-pretty">
-                {labels.emptyDescription}
-              </EmptyDescription>
-            </EmptyHeader>
-            <EmptyContent>
-              <Button type="button" size="sm" onClick={openCreateModal}>
-                <Plus className="size-4" aria-hidden="true" />
-                <span>{labels.addEndpoint}</span>
-              </Button>
-            </EmptyContent>
-          </Empty>
-        </div>
+      ) : isEmpty ? (
+        <Empty className="rounded-none border-0 py-10">
+          <EmptyHeader>
+            <EmptyMedia variant="icon"><Webhook className="size-4" aria-hidden="true" /></EmptyMedia>
+            <EmptyTitle>{labels.emptyTitle}</EmptyTitle>
+            <EmptyDescription>{labels.emptyDescription}</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button type="button" size="sm" onClick={openDialog}><Plus className="size-4" aria-hidden="true" /><span>{labels.addEndpoint}</span></Button>
+          </EmptyContent>
+        </Empty>
       ) : (
         <div className="divide-y divide-border">
-          {endpoints.map((ep) => {
-            const ping = pingResults[ep.id];
-            const showFailure = Boolean(ep.deliveryFailed);
+          {items.map((ep) => {
+            const ping = pings[ep.id];
             return (
-              <div key={ep.id} className="space-y-3 px-4 py-4 @md:px-6">
-                <div className="flex flex-col gap-3 @2xl:flex-row @2xl:items-start @2xl:justify-between">
-                  <div className="min-w-0 flex-1 space-y-2">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span className="min-w-0 truncate font-mono text-xs font-medium text-foreground">
-                          {ep.url}
-                        </span>
-                        <Badge variant="outline" className="shrink-0 gap-1.5 text-xs font-normal">
-                          <span
-                            className={cn(
-                              "size-1.5 shrink-0 rounded-full",
-                              ep.active ? "bg-chart-2" : "bg-muted-foreground/50"
-                            )}
-                            aria-hidden="true"
-                          />
-                          <span>{ep.active ? labels.statusActive : labels.statusPaused}</span>
-                        </Badge>
-                      </div>
-                      <p className="text-xs text-muted-foreground">{ep.note}</p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {ep.subscribedEvents.map((evCode) => (
-                        <Badge
-                          key={evCode}
-                          variant="secondary"
-                          className="font-mono text-xs font-normal"
-                        >
-                          {evCode}
-                        </Badge>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
-                      <span className="font-mono">{ep.maskedSecret}</span>
-                      <span aria-hidden="true">·</span>
-                      <span
-                        className={cn(
-                          "tabular-nums",
-                          showFailure && "font-medium text-destructive"
-                        )}
-                      >
-                        {ep.lastDelivery}
-                      </span>
-                    </div>
+              <div key={ep.id} className="space-y-2.5 px-4 py-3.5">
+                <div className="flex flex-col gap-2.5 @xl:flex-row @xl:items-center @xl:justify-between">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="min-w-0 truncate font-mono text-xs font-medium text-foreground">{ep.url}</span>
+                    <Badge variant="outline" className="shrink-0 gap-1.5 text-xs font-normal">
+                      <span className={cn("size-1.5 rounded-full", ep.active ? "bg-chart-2" : "bg-muted-foreground/40")} aria-hidden="true" />
+                      <span>{ep.active ? labels.active : labels.paused}</span>
+                    </Badge>
                   </div>
-
-                  <div className="flex flex-wrap items-center gap-2 shrink-0 pt-0.5 @2xl:pt-0">
-                    <div className="mr-1 inline-flex items-center gap-2">
-                      <Switch
-                        size="sm"
-                        checked={ep.active}
-                        aria-label={`${labels.activeToggleAria} ${ep.url}`}
-                        onCheckedChange={(v) => handleToggleEndpointActive(ep.id, v)}
-                      />
-                    </div>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      className="h-8 text-xs @2xl:h-7"
-                      onClick={() => handleSendTestPing(ep)}
-                    >
-                      <Send className="size-3.5" aria-hidden="true" />
-                      <span>{labels.sendTest}</span>
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className="h-8 text-xs text-muted-foreground hover:text-foreground @2xl:-mr-2.5 @2xl:h-7"
-                      onClick={() => setRotateTarget(ep)}
-                    >
-                      <KeyRound className="size-3.5" aria-hidden="true" />
-                      <span>{labels.rotateSecret}</span>
-                    </Button>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <Button type="button" variant="outline" size="sm" className="h-7 px-2.5 text-xs" onClick={() => handleTest(ep)}>{labels.test}</Button>
+                    <Button type="button" variant="ghost" size="sm" className="h-7 px-2.5 text-xs text-muted-foreground hover:text-foreground" onClick={() => { setCopied(false); setRevealedSecret(mintSecret()); }}>{labels.rotateSecret}</Button>
+                    <Switch size="sm" checked={ep.active} aria-label={`${labels.toggleAria} ${ep.url}`} onCheckedChange={(v) => setItems((prev) => prev.map((it) => (it.id === ep.id ? { ...it, active: v } : it)))} />
                   </div>
                 </div>
-
-                {ping ? (
-                  <div
-                    className={cn(
-                      "flex items-center gap-2 border-l-2 pl-3 py-1 text-xs",
-                      ping.ok
-                        ? "border-chart-2 text-foreground"
-                        : "border-chart-4 text-muted-foreground"
-                    )}
-                  >
-                    {ping.ok ? (
-                      <Check className="size-3.5 shrink-0 text-chart-2" aria-hidden="true" />
-                    ) : (
-                      <RefreshCw className="size-3.5 shrink-0 text-chart-4" aria-hidden="true" />
-                    )}
-                    <span className="font-mono text-xs">{ping.text}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    {ep.events.map((ev) => <Badge key={ev} variant="secondary" className="font-mono text-xs font-normal">{ev}</Badge>)}
                   </div>
-                ) : null}
+                  <span className={cn("font-mono text-xs tabular-nums", ping ? (ping.ok ? "font-medium text-chart-2" : "text-muted-foreground") : ep.failed ? "font-medium text-destructive" : "text-muted-foreground")}>
+                    {ping ? ping.text : ep.lastDelivery}
+                  </span>
+                </div>
               </div>
             );
           })}
         </div>
       )}
-
-      <Dialog
-        open={Boolean(rotateTarget)}
-        onOpenChange={(open) => {
-          if (!open) setRotateTarget(null);
-        }}
-      >
-        <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle>{labels.rotateDialogTitle}</DialogTitle>
-            <DialogDescription>
-              {rotateTarget ? (
-                <>
-                  <span className="break-all font-mono text-foreground">{rotateTarget.url}</span>{" "}
-                  <span className="font-mono">({rotateTarget.maskedSecret})</span> —{" "}
-                  {labels.rotateDialogDescription}
-                </>
-              ) : (
-                labels.rotateDialogDescription
-              )}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => setRotateTarget(null)}>
-              {labels.cancel}
-            </Button>
-            <Button type="button" onClick={handleConfirmRotate}>
-              {labels.confirmRotate}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </section>
   );
 }

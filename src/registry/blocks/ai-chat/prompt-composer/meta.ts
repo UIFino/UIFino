@@ -3,15 +3,15 @@ import type { BlockMeta } from "../../types";
 export const meta: BlockMeta = {
   name: "prompt-composer",
   category: "ai-chat",
-  title: { en: "Multimodal prompt composer", zh: "多模态指令输入台" },
+  title: { en: "AI prompt composer", zh: "AI 对话输入框" },
   description: {
-    en: "Multimodal prompt workbench with model selector, removable file attachment chips, citation mode switch, starter prompts and loading, empty and error states.",
-    zh: "支持模型切换、附件胶囊管理、规范引注开关与快捷提示词的多模态指令输入台，含加载、空态与报错恢复四态。"
+    en: "Focused prompt input with inline file pills, web search toggle, compact model selector and lightweight starter chips.",
+    zh: "含附件胶囊、联网开关、紧凑模型选择与轻量快捷词的 AI 输入框，支持就绪、生成中、空态与附件超限四态。"
   },
-  tags: ["ai-chat", "prompt", "composer", "attachments", "multimodal", "input"],
+  tags: ["ai-chat", "prompt", "composer", "attachments", "input"],
   reference: {
     url: "https://claude.ai",
-    note: "Unified prompt surface with inline attachment pills, compact model picker and starter prompts below"
+    note: "Unified composer card with inline file chips, single-row toolbar and starter pills below"
   },
   defaultSkin: "claude",
   defaultMode: "light"

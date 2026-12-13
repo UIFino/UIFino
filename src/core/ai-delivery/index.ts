@@ -6,6 +6,7 @@ export * from "./refs";
 export * from "./render";
 export * from "./search";
 export * from "./setup";
+export * from "./shelf";
 export * from "./skill";
 export * from "./tool-names";
 export * from "./types";

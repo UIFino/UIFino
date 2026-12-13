@@ -1,4 +1,5 @@
 import { SITE_ORIGIN } from "@/core/site";
+import { AI_TOOL_NAMES } from "./tool-names";
 import {
   byteLength,
   DELIVERY_BYTE_BUDGET,
@@ -81,7 +82,8 @@ function facetLine(card: AssetCard): string {
     .join(" · ");
 }
 
-function cardLines(card: AssetCard): string[] {
+/** Two-line entry: ref, name and facets, then the one-line summary. */
+export function cardLines(card: AssetCard): string[] {
   const facets = facetLine(card);
   return [
     `- \`${card.ref}\` — **${displayName(card)}**${facets ? ` · ${facets}` : ""}`,
@@ -89,38 +91,11 @@ function cardLines(card: AssetCard): string[] {
   ];
 }
 
-function shelfSentence(shelf: Readonly<Record<AssetKind, number>>): string {
+/** "113 brand DESIGN.md specs, 16 UI styles, …" */
+export function shelfSentence(shelf: Readonly<Record<AssetKind, number>>): string {
   return ASSET_KINDS.filter((kind) => shelf[kind] > 0)
     .map((kind) => `${shelf[kind]} ${shelf[kind] === 1 ? KIND_LABELS[kind].one : KIND_LABELS[kind].many}`)
     .join(", ");
-}
-
-/** First answer for an agent that asks what exists without a query. */
-export function renderShelfOverview(cards: readonly AssetCard[], samplePerKind = 3): string {
-  const lines: string[] = [];
-  const shelf = Object.fromEntries(ASSET_KINDS.map((kind) => [kind, 0])) as Record<AssetKind, number>;
-  for (const card of cards) {
-    shelf[card.kind] += 1;
-  }
-  lines.push(`UIFino shelf: ${shelfSentence(shelf)}.`, "");
-  for (const kind of ASSET_KINDS) {
-    const ofKind = cards.filter((card) => card.kind === kind);
-    if (ofKind.length === 0) {
-      continue;
-    }
-    lines.push(`## ${KIND_LABELS[kind].many} (${ofKind.length})`);
-    for (const card of ofKind.slice(0, samplePerKind)) {
-      lines.push(...cardLines(card));
-    }
-    if (ofKind.length > samplePerKind) {
-      lines.push(`  …${ofKind.length - samplePerKind} more: search_assets with kind "${kind}".`);
-    }
-    lines.push("");
-  }
-  lines.push(
-    "Next: search_assets with a query to narrow down, get_asset with a ref for the full spec or code, get_preview_image to look at it."
-  );
-  return lines.join("\n");
 }
 
 export function renderSearchResult(result: AssetSearchResult, request: AssetSearchQuery): string {
@@ -130,7 +105,7 @@ export function renderSearchResult(result: AssetSearchResult, request: AssetSear
     return [
       `No ${scope} match${query ? ` "${query}"` : ""}.`,
       `The shelf holds ${shelfSentence(result.shelf)}.`,
-      "Try fewer or broader words, or drop the kind filter."
+      `Try fewer or broader words, or call ${AI_TOOL_NAMES.search} with no arguments to list every asset and pick yourself.`
     ].join("\n");
   }
 

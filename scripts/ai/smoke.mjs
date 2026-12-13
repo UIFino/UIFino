@@ -124,7 +124,14 @@ const overview = await callTool("search_assets (shelf overview)", "search_assets
 const search = await callTool('search_assets "dark fintech dashboard"', "search_assets", { query: "dark fintech dashboard" });
 const refs = (search.result?.structuredContent?.items ?? []).map((item) => item.ref);
 check(refs.length > 0, "search returned no items");
-check(overview.text.includes("brand/"), "shelf overview lists no brands");
+for (const kind of ["brand", "style", "component", "template", "video"]) {
+  check(overview.text.includes(`- ${kind}/`), `shelf list has no ${kind}`);
+}
+check(
+  (overview.result?.structuredContent?.items ?? []).length === overview.result?.structuredContent?.total,
+  "shelf list does not carry every asset"
+);
+check(Buffer.byteLength(overview.text) <= 24_000, "shelf list is over 24 KB; list kinds first and page each kind");
 
 const perKind = {};
 for (const kind of ["brand", "style", "component", "template", "video"]) {

@@ -197,7 +197,8 @@ export class InvalidSearchCursorError extends Error {
   }
 }
 
-function parseCursor(cursor: string | undefined): number {
+/** Cursors are plain offsets into a result list. */
+export function parseSearchCursor(cursor: string | undefined): number {
   if (cursor === undefined || cursor === "") {
     return 0;
   }
@@ -233,7 +234,7 @@ export function searchAssets(
   cards: readonly AssetCard[],
   request: AssetSearchQuery = {}
 ): AssetSearchResult {
-  const offset = parseCursor(request.cursor);
+  const offset = parseSearchCursor(request.cursor);
   const limit = clampLimit(request.limit);
   const pool = request.kind ? cards.filter((card) => card.kind === request.kind) : cards;
   const phrase = (request.query ?? "").trim().toLowerCase();

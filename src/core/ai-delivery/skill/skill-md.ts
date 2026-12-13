@@ -45,7 +45,7 @@ ${SITE_NAME} is a free library of design assets made for coding agents: DESIGN.m
 ## Workflow
 
 1. **Find the design contract.** Look for \`DESIGN.md\` at the project root. If it exists, read it and follow it; it overrides everything below. If it does not, pick one: a brand spec when the user named a product or an industry, otherwise a UI style that fits the product type. Save it as \`./DESIGN.md\` and add the line \`${DESIGN_MD_POINTER}\` to \`AGENTS.md\` (or \`CLAUDE.md\`). No coding tool opens a root DESIGN.md on its own.
-2. **Reuse before writing.** Search ${SITE_NAME} for a component or template that covers the request. Install it with the command the result gives you instead of pasting large files through the conversation.
+2. **Reuse before writing.** List ${SITE_NAME}'s assets and pick a component or template that covers the request. Install it with the command the result gives you instead of pasting large files through the conversation.
 3. **Build with tokens.** Colors, radii, spacing and type sizes come from the tokens in DESIGN.md.
 4. **Check before handing over.** Run the checklist at the end. Fix what fails; a known violation is not a caveat to report.
 
@@ -55,7 +55,7 @@ With the MCP server \`${MCP_SERVER_NAME}\` connected:
 
 | Need | Tool |
 | :--- | :--- |
-| See what exists, find something | \`${AI_TOOL_NAMES.search}\` (\`query\`, optional \`kind\`) |
+| See every asset and pick | \`${AI_TOOL_NAMES.search}\` with no arguments; only \`kind\` for one-line summaries of one kind |
 | The spec, the code or a project manifest | \`${AI_TOOL_NAMES.get}\` (\`ref\`) |
 | Single files of a template or video | \`${AI_TOOL_NAMES.files}\` |
 | Look at a real screenshot | \`${AI_TOOL_NAMES.preview}\` |

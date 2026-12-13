@@ -13,12 +13,11 @@
   "copyCss": "Copy CSS",
   "tabPreview": "Live Preview",
   "tabSource": "Project Source",
-  "tabBreakdown": "Pages & Blocks",
+  "tabBreakdown": "Pages & Spec",
   "expandStage": "Expand",
   "exitExpand": "Exit Wide",
   "compatibleSkinsTitle": "COMPATIBLE SKINS",
   "fitGood": "Best for",
   "fitAvoid": "Avoid for",
-  "openWorkbench": "Compose in Workbench →",
   "includedRoutes": "INCLUDED SECTIONS & ROUTES"
 }

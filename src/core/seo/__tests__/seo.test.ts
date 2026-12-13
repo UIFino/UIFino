@@ -303,6 +303,36 @@ describe("llms.txt", () => {
   });
 });
 
+describe("delisted channels", () => {
+  const DELISTED: SeoContentIndex = {
+    ...INDEX,
+    channels: INDEX.channels.map((entry) =>
+      entry.id === "components" ? { ...entry, unlisted: true } : entry
+    )
+  };
+
+  it("still resolves their pages but marks them noindex", () => {
+    const item = resolveSeoPage(DELISTED, "en", ["components", "hero", "hero-split-cli"]);
+    expect(item?.title).toBe("Split CLI Hero detail");
+    expect(item?.noindex).toBe(true);
+    expect(resolveSeoPage(DELISTED, "en", ["components"])?.noindex).toBe(true);
+    expect(resolveSeoPage(DELISTED, "en", ["catalog", "stripe"])?.noindex).toBeUndefined();
+  });
+
+  it("leaves them out of the sitemap, llms.txt and the home page's channel list", () => {
+    const urls = buildSitemapEntries(DELISTED).map((entry) => entry.url);
+    expect(urls.some((url) => url.includes("/components"))).toBe(false);
+    expect(urls).toContain("https://uifino.com/en/catalog/stripe");
+
+    const txt = buildLlmsTxt(DELISTED);
+    expect(txt).not.toContain("/components");
+    expect(txt).toContain("## catalog-en");
+
+    const home = resolveSeoPage(DELISTED, "en", []);
+    expect(home?.listItems.map((link) => link.path)).not.toContain("/components");
+  });
+});
+
 describe("structured data and robots", () => {
   it("emits breadcrumbs and an ItemList on channel pages", () => {
     const nodes = buildPageJsonLd(resolveSeoPage(INDEX, "en", ["catalog"]));

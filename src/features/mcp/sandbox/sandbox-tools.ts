@@ -1,4 +1,5 @@
-import { AI_TOOL_NAMES, type AssetKind } from "@/core/ai-delivery";
+import { AI_TOOL_NAMES, ASSET_KINDS, type AssetKind } from "@/core/ai-delivery";
+import { BLOCKS_LISTED } from "@/registry/blocks/shelf";
 
 export const SANDBOX_TOOLS = [
   AI_TOOL_NAMES.search,
@@ -9,11 +10,12 @@ export const SANDBOX_TOOLS = [
 
 export type SandboxTool = (typeof SANDBOX_TOOLS)[number];
 
-export const EXAMPLE_REFS = [
-  "style/hairline-grid",
-  "component/kpi-strip",
-  "template/kestrel-agent-marketing"
-] as const;
+export const EXAMPLE_REFS = ["style/hairline-grid", "template/kestrel-agent-marketing"] as const;
+
+/** Kinds offered in the search filter: only those on the shelf. */
+export const SANDBOX_KINDS: readonly AssetKind[] = ASSET_KINDS.filter(
+  (kind) => kind !== "component" || BLOCKS_LISTED
+);
 
 export const DEFAULT_REF = "brand/stripe";
 

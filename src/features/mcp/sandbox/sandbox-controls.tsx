@@ -5,10 +5,11 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/primitives/button";
 import { SegmentedControl } from "@/components/primitives/segmented";
 import { NativeSelect } from "@/components/primitives/select";
-import { ASSET_KINDS, AI_TOOL_NAMES } from "@/core/ai-delivery";
+import { AI_TOOL_NAMES } from "@/core/ai-delivery";
 import {
   EXAMPLE_REFS,
   type KindFilter,
+  SANDBOX_KINDS,
   SANDBOX_TOOLS,
   type SandboxInput,
   type SandboxTool,
@@ -69,7 +70,7 @@ export function SandboxControls({
             className="shrink-0"
           >
             <option value="all">{t("kindAll")}</option>
-            {ASSET_KINDS.map((kind) => (
+            {SANDBOX_KINDS.map((kind) => (
               <option key={kind} value={kind}>
                 {t(`kinds.${kind}`)}
               </option>

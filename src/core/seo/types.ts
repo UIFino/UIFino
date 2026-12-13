@@ -49,6 +49,12 @@ export interface SeoChannelEntry extends SeoPageCopy {
   readonly groupTitle?: SeoTitlePattern;
   /** schema.org type of this channel's detail pages. */
   readonly detailSchema: SeoSchemaType;
+  /**
+   * Delisted channel: its pages still resolve (old links keep working) but are
+   * marked noindex and left out of the sitemap, llms.txt and the home page's
+   * channel list.
+   */
+  readonly unlisted?: boolean;
 }
 
 export interface SeoAssetEntry {
@@ -140,6 +146,8 @@ export interface SeoPageDescriptor {
   readonly breadcrumbs: readonly SeoLink[];
   /** Child pages listed on a channel index (emitted as a schema.org ItemList). */
   readonly listItems: readonly SeoLink[];
+  /** The page belongs to a delisted channel and must stay out of search results. */
+  readonly noindex?: boolean;
 }
 
 /** A raw Markdown document served under `/md/` and concatenated into llms-full.txt. */

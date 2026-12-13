@@ -103,7 +103,13 @@ export interface AssetDelivery {
 
 /** Read access to the asset shelf, implemented by the registry layer. */
 export interface AssetCatalog {
+  /** The shelf: everything search, listings and the shelf counts show. */
   readonly cards: readonly AssetCard[];
+  /**
+   * Assets taken off the shelf. Search and listings never show them, but a ref
+   * still resolves, so links and installs made before delisting keep working.
+   */
+  readonly delisted?: readonly AssetCard[];
   deliver(
     kind: AssetKind,
     id: string,

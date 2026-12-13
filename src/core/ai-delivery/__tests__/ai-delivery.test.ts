@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { GET as getRegistryItem } from "@/app/r/[name]/route";
 import { GET as getComponentRegistryItem } from "@/app/r/components/[category]/[name]/route";
 import { buildShadcnRegistryIndex, buildShadcnRegistryItem } from "@/registry/ai/shadcn-registry";
-import { BLOCK_ENTRIES, LEGACY_COMPONENTS } from "@/registry/blocks";
+import { BLOCK_ENTRIES, BLOCKS_LISTED, LEGACY_COMPONENTS } from "@/registry/blocks";
 
 const firstBlock = BLOCK_ENTRIES[0]?.meta;
 
@@ -59,12 +59,12 @@ describe("shadcn registry routes", () => {
 });
 
 describe("shadcn registry index", () => {
-  it("lists every block once, without file contents", () => {
+  it("lists every item once, blocks only while they are on the shelf, without file contents", () => {
     const index = buildShadcnRegistryIndex();
     const names = index.items.map((item) => item.name);
     expect(new Set(names).size).toBe(names.length);
     for (const entry of BLOCK_ENTRIES) {
-      expect(names, entry.meta.name).toContain(entry.meta.name);
+      expect(names.includes(entry.meta.name), entry.meta.name).toBe(BLOCKS_LISTED);
     }
     expect(JSON.stringify(index.items[0])).not.toContain('"content"');
   });

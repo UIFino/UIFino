@@ -1,5 +1,4 @@
 import { HomeCatalogShowcase } from "./catalog-showcase";
-import { HomeCategoryGrid } from "./category-grid";
 import { HomeHeroStage } from "./hero-stage";
 import { HomeStudiosStrip } from "./studios-strip";
 import { HomeStylesAndTemplatesStrip } from "./styles-templates-strip";
@@ -21,7 +20,6 @@ export function HomeFeatureView() {
         <div className="wireframe-spacer-inner" />
       </div>
       <HomeVideosShowcase />
-      <HomeCategoryGrid />
       <div className="wireframe-spacer">
         <div className="wireframe-spacer-inner" />
       </div>

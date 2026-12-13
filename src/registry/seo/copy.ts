@@ -1,4 +1,5 @@
 import type { SeoChannelEntry, SeoSiteCopy } from "@/core/seo";
+import { BLOCKS_LISTED } from "../blocks/shelf";
 
 /**
  * Search-facing copy. Titles target the phrases people actually search for
@@ -6,15 +7,15 @@ import type { SeoChannelEntry, SeoSiteCopy } from "@/core/seo";
  * from the on-page marketing banners. Channel order mirrors the site header.
  */
 export const SEO_HOME_COPY: SeoSiteCopy = {
-  titleZh: "UIFino — 给 AI 编程助手的设计规范、UI 组件与模板库",
-  titleEn: "UIFino — Design Systems, UI Components & Templates for AI Coding Agents",
+  titleZh: "UIFino — 给 AI 编程助手的设计规范、UI 风格与模板库",
+  titleEn: "UIFino — Design Systems, UI Styles & Templates for AI Coding Agents",
   descZh:
-    "拆解 Stripe、Linear、Vercel 等标杆网站与 App 的配色、字体、圆角与间距，输出 AI 读得懂的 DESIGN.md，并提供可调参数的 React 组件、整站模板、代码视频与 MCP 接入。",
+    "拆解 Stripe、Linear、Vercel 等标杆网站与 App 的配色、字体、圆角与间距，输出 AI 读得懂的 DESIGN.md，并提供 UI 风格、整站模板、代码视频与 MCP 接入。",
   descEn:
-    "Reverse-engineered DESIGN.md specs of Stripe, Linear, Vercel and more, plus tunable React + Tailwind components, starter templates, code-driven videos and an MCP server for AI coding agents.",
+    "Reverse-engineered DESIGN.md specs of Stripe, Linear, Vercel and more, plus UI styles, starter templates, code-driven videos and an MCP server for AI coding agents.",
   cardTitleEn: "Real design systems & UI for AI coding agents",
   aboutEn:
-    "UIFino is a bilingual (English / Simplified Chinese) design-system registry for AI coding agents. It reverse-engineers real websites and apps into DESIGN.md specs (measured colors, typography, radius, spacing and anti-AI-slop guardrails) and ships UI style protocols, tunable React + Tailwind components, multi-page starter templates, code-driven launch videos and visual token studios. Everything is free to use and can be pulled by agents through a keyless MCP server or a shadcn-compatible registry."
+    "UIFino is a bilingual (English / Simplified Chinese) design-system registry for AI coding agents. It reverse-engineers real websites and apps into DESIGN.md specs (measured colors, typography, radius, spacing and anti-AI-slop guardrails) and ships UI style protocols, multi-page starter templates, code-driven launch videos and visual token studios. Everything is free to use and can be pulled by agents through a keyless MCP server or a shadcn-compatible registry."
 };
 
 export const SEO_CHANNELS: readonly SeoChannelEntry[] = [
@@ -68,7 +69,8 @@ export const SEO_CHANNELS: readonly SeoChannelEntry[] = [
       zh: "{name}组件 — React + Tailwind 示例与源码",
       en: "{name} Components for React + Tailwind"
     },
-    detailSchema: "SoftwareSourceCode"
+    detailSchema: "SoftwareSourceCode",
+    unlisted: !BLOCKS_LISTED
   },
   {
     id: "templates",

@@ -48,7 +48,7 @@ export function buildLlmsTxt(index: SeoContentIndex): string {
     `> ${oneLine(index.home.aboutEn)}`,
     "",
     `- English pages live under ${SITE_ORIGIN}/en/ and Simplified Chinese pages under ${SITE_ORIGIN}/zh/.`,
-    "- Every asset has a plain Markdown twin, linked as `Markdown:` below: the raw DESIGN.md for brands and styles, a brief with source or file manifest for components, templates and videos.",
+    "- Every asset has a plain Markdown twin, linked as `Markdown:` below: the raw DESIGN.md for brands and styles, a brief with a file manifest for templates and videos.",
     `- All DESIGN.md documents are concatenated in ${SITE_ORIGIN}${LLMS_FULL_TXT_PATH}.`,
     "",
     "## Connect AI agents",
@@ -57,7 +57,7 @@ export function buildLlmsTxt(index: SeoContentIndex): string {
     `- [Setup guide for agents](${SITE_ORIGIN}${SETUP_GUIDE_PATH}): step-by-step instructions an agent can follow to connect the MCP server, install the skill and add the rules pointer. Shell shortcut: \`${CLI_COMMANDS.init}\`.`,
     `- [Agent skill](${SITE_ORIGIN}${SKILL_FILE_PATH}): SKILL.md with the workflow and the pre-delivery checklist.`,
     `- [Design rules](${SITE_ORIGIN}${GUIDE_PATHS.designRules}): thirteen checks, each with its reason and exception, to run before handing UI work over.`,
-    `- [shadcn registry](${SITE_ORIGIN}${SHADCN_REGISTRY_INDEX_PATH}): registry index; install any component or template with \`npx shadcn@latest add ${SITE_ORIGIN}/r/<name>.json\`.`
+    `- [shadcn registry](${SITE_ORIGIN}${SHADCN_REGISTRY_INDEX_PATH}): registry index; install any template or theme with \`npx shadcn@latest add ${SITE_ORIGIN}/r/<name>.json\`.`
   ];
 
   const mcpChannel = index.channels.find((channel) => channel.id === "mcp");
@@ -66,7 +66,7 @@ export function buildLlmsTxt(index: SeoContentIndex): string {
   }
 
   for (const channel of index.channels) {
-    if (channel.id === "mcp") {
+    if (channel.id === "mcp" || channel.unlisted) {
       continue;
     }
     lines.push("", `## ${channel.nameEn}`, "");

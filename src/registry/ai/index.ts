@@ -5,6 +5,7 @@ import type {
   AssetKind,
   DeliveryOptions
 } from "@/core/ai-delivery";
+import { BLOCKS_LISTED } from "../blocks";
 import { deliverBlock, listBlockCards } from "./block";
 import { deliverBrand, listBrandCards } from "./brand";
 import { deliverStyle, listStyleCards } from "./style";
@@ -27,23 +28,33 @@ const DELIVERERS: Readonly<Record<AssetKind, Deliverer>> = {
   video: deliverVideo
 };
 
-function buildCards(): readonly AssetCard[] {
-  return [
-    ...listBrandCards(),
-    ...listStyleCards(),
-    ...listBlockCards(),
-    ...listTemplateCards(),
-    ...listVideoCards()
-  ];
+interface Shelf {
+  readonly cards: readonly AssetCard[];
+  readonly delisted: readonly AssetCard[];
 }
 
-let cachedCards: readonly AssetCard[] | undefined;
+function buildShelf(): Shelf {
+  const blocks = listBlockCards();
+  return {
+    cards: [
+      ...listBrandCards(),
+      ...listStyleCards(),
+      ...(BLOCKS_LISTED ? blocks : []),
+      ...listTemplateCards(),
+      ...listVideoCards()
+    ],
+    delisted: BLOCKS_LISTED ? [] : blocks
+  };
+}
+
+let cachedShelf: Shelf | undefined;
 
 /** The whole public shelf as the AI delivery layer sees it, built once per server instance. */
 export function getAiAssetCatalog(): AssetCatalog {
-  cachedCards ??= buildCards();
+  cachedShelf ??= buildShelf();
   return {
-    cards: cachedCards,
+    cards: cachedShelf.cards,
+    delisted: cachedShelf.delisted,
     deliver: async (kind, id, options) => DELIVERERS[kind](id, options)
   };
 }

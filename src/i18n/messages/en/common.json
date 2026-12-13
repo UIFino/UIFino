@@ -1,6 +1,6 @@
 {
   "announceTag": "MCP READY",
-  "announceText": "Query DESIGN.md protocols, components, templates & tools directly from Claude Code, Grok Build and VS Code.",
+  "announceText": "Query DESIGN.md protocols, templates & tools directly from Claude Code, Grok Build and VS Code.",
   "announceAction": "Connect MCP →",
   "navCatalog": "Catalog",
   "navStyles": "Styles",
@@ -9,7 +9,7 @@
   "navVideos": "Videos",
   "navTools": "Tools",
   "navMcp": "Connect AI",
-  "searchPlaceholder": "Search catalog specs, styles, components, templates, videos or tools…",
+  "searchPlaceholder": "Search catalog specs, styles, templates, videos or tools…",
   "customizeBtn": "Customize",
   "presetHeading": "GLOBAL WORKBENCH PRESET",
   "defaultRadius": "Default Radius",
@@ -17,7 +17,7 @@
   "brandSkin": "Brand Skin",
   "emptyResult": "No matching items",
   "resetFilter": "Clear filters",
-  "footerTagline": "DESIGN.md protocols & progressive UI engineering for humans and AI coding agents.",
+  "footerTagline": "DESIGN.md protocols & front-end assets for humans and AI coding agents.",
   "notFoundTitle": "Protocol or page not found",
   "notFoundAction": "Back to Home",
   "aiActions": {

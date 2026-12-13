@@ -6,7 +6,6 @@ import {
   CATALOG_ITEMS,
   getActiveCatalogCategories
 } from "@/registry/catalog";
-import { BLOCK_KIND_LABELS, type BlockKind, listBlockCategoryGroups } from "@/registry/blocks";
 import {
   STYLE_GROUP_LABELS,
   STYLE_ITEMS,
@@ -30,7 +29,6 @@ import {
 export type NavChannelKey =
   | "catalog"
   | "styles"
-  | "components"
   | "templates"
   | "videos"
   | "tools"
@@ -137,31 +135,6 @@ export function getGlobalNavFlyouts(
             href: `/styles?scenario=${encodeURIComponent(sc)}`
           }))
         }
-      ]
-    },
-
-    components: {
-      primary: {
-        heading: isZh ? "探索" : "Explore",
-        elevatedLinks: [
-          { label: isZh ? "全部组件" : "All", href: "/components" },
-          { label: isZh ? "官网区块" : "Sections", href: "/components?type=section" },
-          { label: isZh ? "功能模块" : "Blocks", href: "/components?type=block" },
-          { label: isZh ? "交互动效" : "Motion", href: "/components?type=motion" }
-        ]
-      },
-      columns: [
-        ...(Object.keys(BLOCK_KIND_LABELS) as BlockKind[])
-          .map((kind) => ({
-            heading: isZh ? BLOCK_KIND_LABELS[kind].zh : BLOCK_KIND_LABELS[kind].en,
-            links: listBlockCategoryGroups()
-              .filter((group) => group.category.kind === kind)
-              .map(({ category }) => ({
-                label: isZh ? category.title.zh : category.title.en,
-                href: `/components/${category.id}`
-              }))
-          }))
-          .filter((column) => column.links.length > 0)
       ]
     },
 
@@ -314,7 +287,6 @@ export function getGlobalNavFlyouts(
           links: [
             { label: isZh ? "检索图鉴" : "Catalog", href: "/catalog" },
             { label: isZh ? "匹配风格" : "Styles", href: "/styles" },
-            { label: isZh ? "拉取组件" : "Components", href: "/components" },
             { label: isZh ? "安装模板" : "Templates", href: "/templates" },
             { label: isZh ? "视频" : "Videos", href: "/videos" },
             { label: isZh ? "计算令牌" : "Tokens", href: "/tools" }
@@ -324,7 +296,7 @@ export function getGlobalNavFlyouts(
           heading: isZh ? "交付方式" : "Delivery",
           links: [
             { label: isZh ? "在线接口" : "HTTP MCP", href: "/mcp" },
-            { label: isZh ? "组件注册表" : "Registry", href: "/mcp#cli" },
+            { label: isZh ? "注册表" : "Registry", href: "/mcp#cli" },
             { label: isZh ? "防丑规则" : "Skill", href: "/mcp#skill" },
             { label: isZh ? "单次指令" : "Prompt", href: "/mcp#sandbox" }
           ]

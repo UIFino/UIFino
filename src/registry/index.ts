@@ -1,11 +1,14 @@
 import { buildGlobalSearchItems } from "@/core/search";
 import { CATALOG_ITEMS } from "./catalog";
-import { BLOCK_ENTRIES, findBlockCategory } from "./blocks";
+import { BLOCK_ENTRIES, BLOCKS_LISTED, findBlockCategory } from "./blocks";
 import { STYLE_ITEMS } from "./styles";
 import { TEMPLATE_ITEMS } from "./templates";
 import { VIDEO_CARD_ITEMS } from "./videos";
 
 function blockSearchEntries() {
+  if (!BLOCKS_LISTED) {
+    return [];
+  }
   return BLOCK_ENTRIES.flatMap(({ meta }) => {
     const category = findBlockCategory(meta.category);
     return category

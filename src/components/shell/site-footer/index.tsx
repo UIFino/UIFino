@@ -55,24 +55,6 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <div className="eyebrow-mono mb-2.5">COMPONENTS</div>
-          <div className="grid gap-1.5 text-[13px] text-muted">
-            <Link href="/components/hero" className="hover:text-ink">
-              Hero
-            </Link>
-            <Link href="/components/auth" className="hover:text-ink">
-              Auth
-            </Link>
-            <Link href="/components/tables" className="hover:text-ink">
-              Tables
-            </Link>
-            <Link href="/components/counters" className="hover:text-ink">
-              Counters
-            </Link>
-          </div>
-        </div>
-
-        <div>
           <div className="eyebrow-mono mb-2.5">TEMPLATES, VIDEOS &amp; TOOLS</div>
           <div className="grid gap-1.5 text-[13px] text-muted">
             <Link href="/templates" className="hover:text-ink">

@@ -125,7 +125,9 @@ function resolveHome(index: SeoContentIndex, locale: SeoLocale): SeoPageDescript
     card: card("", home.cardTitleEn, home.descEn),
     schemaType: "WebSite",
     breadcrumbs: [],
-    listItems: index.channels.map((channel) => channelCrumb(channel, locale))
+    listItems: index.channels
+      .filter((channel) => !channel.unlisted)
+      .map((channel) => channelCrumb(channel, locale))
   };
 }
 
@@ -249,6 +251,18 @@ export function resolveSeoPage(
   if (!channel || rest.length > 0) {
     return undefined;
   }
+  const page = resolveChannelPage(index, channel, locale, first, second);
+  return page && channel.unlisted ? { ...page, noindex: true } : page;
+}
+
+/** A page inside one channel: its index, a component category, or a detail page. */
+function resolveChannelPage(
+  index: SeoContentIndex,
+  channel: SeoChannelEntry,
+  locale: SeoLocale,
+  first: string | undefined,
+  second: string | undefined
+): SeoPageDescriptor | undefined {
   if (first === undefined) {
     return resolveChannel(index, channel, locale);
   }
@@ -302,10 +316,16 @@ export function resolveSeoPage(
     : undefined;
 }
 
-/** Route segments of every public page: home, channel indexes and all detail pages. */
+/**
+ * Route segments of every listed public page: home, channel indexes and all
+ * detail pages. Pages of delisted channels still resolve but are left out.
+ */
 export function listSeoPageSegments(index: SeoContentIndex): readonly (readonly string[])[] {
   const pages: (readonly string[])[] = [[]];
   for (const channel of index.channels) {
+    if (channel.unlisted) {
+      continue;
+    }
     pages.push([channel.id]);
     if (channel.id === "components") {
       for (const category of index.components) {

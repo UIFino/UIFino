@@ -5,10 +5,12 @@ import { useTranslations } from "next-intl";
 import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
 import { Link } from "@/i18n/navigation";
+import { TEMPLATE_ITEMS } from "@/registry/templates";
 
 export function WorkflowRail() {
   const t = useTranslations("home");
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const featured = TEMPLATE_ITEMS[0];
 
   const steps = [
     [1, t("wf1")],
@@ -84,30 +86,37 @@ export function WorkflowRail() {
           </div>
         ) : step === 2 ? (
           <div className="grid gap-2.5">
-            <div className="flex items-center justify-between font-mono text-[11px] text-muted">
-              <span>hero-telemetry-counter</span>
-              <span className="text-accent-text">React · Tailwind</span>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div className="border border-hairline bg-code p-2.5">
-                <div className="eyebrow-mono">RADIUS</div>
-                <div className="font-mono-ui mt-1 text-[13px]">
-                  0px · 4px · <span className="font-bold text-accent-text">[6px]</span> · 12px
+            {featured ? (
+              <>
+                <div className="flex items-center justify-between gap-3 font-mono text-[11px] text-muted">
+                  <span className="truncate">{featured.id}</span>
+                  <span className="shrink-0 text-accent-text">{featured.stack}</span>
                 </div>
-              </div>
-              <div className="border border-hairline bg-code p-2.5">
-                <div className="eyebrow-mono">DENSITY</div>
-                <div className="font-mono-ui mt-1 text-[13px]">
-                  Compact · <span className="font-bold text-accent-text">[Default]</span> · Spacious
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="min-w-0 border border-hairline bg-code p-2.5">
+                    <div className="eyebrow-mono">PAGES</div>
+                    <div className="font-mono-ui mt-1 truncate text-[13px]">
+                      {featured.routes.join(" · ")}
+                    </div>
+                  </div>
+                  <div className="min-w-0 border border-hairline bg-code p-2.5">
+                    <div className="eyebrow-mono">SKINS</div>
+                    <div className="font-mono-ui mt-1 truncate text-[13px]">
+                      <span className="font-bold text-accent-text">[{featured.skinLabel}]</span>
+                      {featured.compatibleSkinIds && featured.compatibleSkinIds.length > 1
+                        ? ` +${featured.compatibleSkinIds.length - 1}`
+                        : ""}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <Link href="/components/hero/hero-telemetry-counter">
+              </>
+            ) : null}
+            <Link href={featured ? `/templates/${featured.id}` : "/templates"}>
               <Button
                 variant="hairline"
                 className="w-full justify-between font-mono text-[11.5px]"
               >
-                <span>{t("openWorkbench")}</span>
+                <span>{t("openTemplate")}</span>
                 <span className="text-accent-text">→</span>
               </Button>
             </Link>
@@ -116,7 +125,7 @@ export function WorkflowRail() {
           <pre className="m-0 overflow-x-auto border border-hairline bg-code p-3 font-mono text-[11.5px] leading-[1.55] text-body">{`---
 protocol: uifino/design-md@1.0
 skin: "Linear (#08090A / #5E6AD2)"
-assets: ["section/hero-telemetry-counter", "block/auth-passkey-card"]
+assets: ["template/${featured?.id ?? "starter"}"]
 guardrails:
   - "1px solid #23252A structural borders; zero arbitrary neon gradients"
   - "tabular-nums on all metrics; collapse 4-col strip below 640px"
@@ -124,11 +133,11 @@ guardrails:
         ) : (
           <div className="grid gap-2 font-mono text-[11.5px]">
             <div className="border border-hairline bg-code px-3 py-[9px] text-body">
-              <span className="text-accent-text">Prompt ▸</span> Build a dark SaaS telemetry hero
-              &amp; passkey login matching Linear DESIGN.md.
+              <span className="text-accent-text">Prompt ▸</span> Build a SaaS landing page
+              &amp; login matching Linear DESIGN.md.
             </div>
             <div className="flex items-center justify-between border border-accent-border bg-code px-3 py-[9px] text-ink">
-              <span>✓ MCP matched linear.app + 2 tuned React blocks (14ms)</span>
+              <span>✓ MCP matched linear.app + 1 starter template (14ms)</span>
               <Link href="/mcp" className="text-accent-text hover:underline">
                 MCP →
               </Link>

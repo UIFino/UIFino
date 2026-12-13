@@ -67,7 +67,8 @@ export function listAiMarkdownTargets(): readonly { channel: string; id: string 
   const channelByKind = new Map<AssetKind, string>(
     Object.entries(CHANNEL_KINDS).map(([channel, kind]) => [kind, channel])
   );
-  const assets = getAiAssetCatalog().cards.flatMap((card) => {
+  const { cards, delisted = [] } = getAiAssetCatalog();
+  const assets = [...cards, ...delisted].flatMap((card) => {
     const channel = channelByKind.get(card.kind);
     return channel ? [{ channel, id: card.id }] : [];
   });

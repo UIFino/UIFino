@@ -1,6 +1,6 @@
 {
   "announceTag": "MCP 协议",
-  "announceText": "在 Claude Code、Grok Build、VS Code 等工具里直接查 DESIGN.md、拿组件源码。",
+  "announceText": "在 Claude Code、Grok Build、VS Code 等工具里直接查 DESIGN.md、拿模板源码。",
   "announceAction": "接入配置 →",
   "navCatalog": "设计图鉴",
   "navStyles": "风格",
@@ -9,7 +9,7 @@
   "navVideos": "视频",
   "navTools": "工具",
   "navMcp": "接入到AI",
-  "searchPlaceholder": "搜索品牌规范、设计风格、组件、模板、视频或工具…",
+  "searchPlaceholder": "搜索品牌规范、设计风格、模板、视频或工具…",
   "customizeBtn": "令牌预设",
   "presetHeading": "全局工作台预设",
   "defaultRadius": "默认圆角",
@@ -17,7 +17,7 @@
   "brandSkin": "品牌皮肤",
   "emptyResult": "没有匹配的条目",
   "resetFilter": "清空筛选条件",
-  "footerTagline": "面向人类工程师与 AI 编程助手的 DESIGN.md 设计协议与渐进式组件工程库。",
+  "footerTagline": "面向人类工程师与 AI 编程助手的 DESIGN.md 设计协议与前端资产库。",
   "notFoundTitle": "未找到对应协议或页面",
   "notFoundAction": "返回首页",
   "aiActions": {

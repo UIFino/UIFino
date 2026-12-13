@@ -6,6 +6,7 @@ import type { BlockCategory, BlockEntry, BlockMeta } from "./types";
 export * from "./types";
 export { BLOCK_CATEGORIES, BLOCK_KIND_LABELS } from "./categories";
 export { LEGACY_COMPONENTS } from "./legacy";
+export { BLOCKS_LISTED } from "./shelf";
 export { BLOCK_ENTRIES };
 
 export interface BlockCategoryGroup {

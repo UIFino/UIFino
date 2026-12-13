@@ -13,12 +13,11 @@
   "copyCss": "复制 CSS",
   "tabPreview": "真机预览",
   "tabSource": "工程源码",
-  "tabBreakdown": "页面与积木",
+  "tabBreakdown": "页面与规范",
   "expandStage": "宽屏预览",
   "exitExpand": "退出宽屏",
   "compatibleSkinsTitle": "兼容皮肤切换",
   "fitGood": "适合",
   "fitAvoid": "慎用",
-  "openWorkbench": "去工作台组合积木 →",
   "includedRoutes": "包含区块与路由"
 }

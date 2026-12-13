@@ -70,8 +70,11 @@ async function callTool(name: string, args: Record<string, unknown> = {}): Promi
   };
 }
 
+/** The shelf plus the assets taken off it: everything a ref can still reach. */
+const reachable = [...catalog.cards, ...(catalog.delisted ?? [])];
+
 function firstOf(kind: AssetCard["kind"]): AssetCard {
-  const card = catalog.cards.find((candidate) => candidate.kind === kind);
+  const card = reachable.find((candidate) => candidate.kind === kind);
   if (!card) {
     throw new Error(`the shelf has no ${kind}`);
   }
@@ -83,23 +86,23 @@ const RESPONSE_BYTE_CEILING = Math.round(DELIVERY_BYTE_BUDGET * 1.25);
 
 describe("asset shelf", () => {
   it("gives every asset a unique ref and a Markdown twin under its own channel", () => {
-    const refs = catalog.cards.map((card) => card.ref);
+    const refs = reachable.map((card) => card.ref);
     expect(new Set(refs).size).toBe(refs.length);
-    for (const card of catalog.cards) {
+    for (const card of reachable) {
       expect(card.ref).toBe(`${card.kind}/${card.id}`);
       expect(card.markdownPath).toMatch(/^\/md\/[a-z]+\/[a-z0-9._-]+\.md$/i);
       expect(card.summary.length).toBeGreaterThan(0);
     }
   });
 
-  it("holds at least one asset of every kind", () => {
+  it("holds at least one asset of every kind, on the shelf or delisted", () => {
     for (const kind of ASSET_KINDS) {
-      expect(catalog.cards.some((card) => card.kind === kind)).toBe(true);
+      expect(reachable.some((card) => card.kind === kind)).toBe(true);
     }
   });
 
   it("compiles every asset, and the shadcn registry resolves the card's name", async () => {
-    for (const card of catalog.cards) {
+    for (const card of reachable) {
       const delivery = await catalog.deliver(card.kind, card.id);
       expect(delivery, card.ref).toBeDefined();
       expect(delivery?.files.length, card.ref).toBeGreaterThan(0);
@@ -162,8 +165,22 @@ describe("tools", () => {
   it("describes the shelf when search is called without arguments", async () => {
     const overview = await callTool(AI_TOOL_NAMES.search);
     expect(overview.isError).toBe(false);
-    for (const kind of ASSET_KINDS) {
-      expect(overview.text).toContain(`${kind}/`);
+    for (const card of catalog.cards) {
+      expect(overview.text).toContain(`${card.ref}`);
+    }
+  });
+
+  it("keeps delisted assets out of search and listings but still resolves their refs", async () => {
+    const overview = await callTool(AI_TOOL_NAMES.search);
+    for (const card of catalog.delisted ?? []) {
+      expect(overview.text, card.ref).not.toMatch(new RegExp(`^- ${card.ref}(:|$)`, "m"));
+      const byName = await callTool(AI_TOOL_NAMES.search, { query: card.id });
+      expect((byName.structured?.items as { ref: string }[]).map((item) => item.ref)).not.toContain(card.ref);
+      const byKind = await callTool(AI_TOOL_NAMES.search, { kind: card.kind });
+      expect(byKind.text).not.toContain(card.ref);
+
+      const fetched = await callTool(AI_TOOL_NAMES.get, { ref: card.ref });
+      expect(fetched.isError, card.ref).toBe(false);
     }
   });
 
@@ -178,7 +195,7 @@ describe("tools", () => {
     expect(brand.text).toContain("Read ./DESIGN.md before any UI work.");
   });
 
-  it("delivers a component as a shadcn block with its source, static registry URL and cover", async () => {
+  it("delivers a component by ref as a shadcn block with its source, static registry URL and cover", async () => {
     const block = firstOf("component");
     const outcome = await callTool(AI_TOOL_NAMES.get, { ref: block.ref });
     expect(outcome.isError).toBe(false);

@@ -6,6 +6,7 @@ import {
   getTemplateFiles,
   resolveTemplateSkin
 } from "@/core/template-delivery";
+import { BLOCKS_LISTED } from "../blocks";
 import { listBlockRegistryItems } from "../blocks/server";
 import { findCatalogBrandById } from "../catalog";
 import { ALL_WORKBENCH_SKINS } from "../skins";
@@ -37,10 +38,12 @@ export function buildShadcnRegistryIndex() {
     ]
   }));
 
-  const blocks = listBlockRegistryItems().map(({ files, ...item }) => ({
-    ...item,
-    files: files.map(({ path, type, target }) => ({ path, type, target }))
-  }));
+  const blocks = BLOCKS_LISTED
+    ? listBlockRegistryItems().map(({ files, ...item }) => ({
+        ...item,
+        files: files.map(({ path, type, target }) => ({ path, type, target }))
+      }))
+    : [];
 
   const templates: ShadcnRegistryIndexItem[] = TEMPLATE_ITEMS.map((t) => {
     const tplFiles = getTemplateFiles(t);

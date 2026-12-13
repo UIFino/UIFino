@@ -33,7 +33,7 @@ export const READ_ONLY_ANNOTATIONS: McpToolAnnotations = {
 export const REF_PROPERTY = {
   type: "string",
   description:
-    'Asset ref from search_assets, e.g. "brand/stripe", "style/hairline-grid", "component/kpi-strip", "template/kestrel-agent-marketing".'
+    'Asset ref from search_assets, e.g. "brand/stripe", "style/hairline-grid", "template/kestrel-agent-marketing".'
 } as const;
 
 /**
@@ -98,7 +98,7 @@ export function resolveCard(context: AiToolContext, args: JsonObject): ResolvedC
     };
   }
 
-  const lookup = lookupAsset(context.catalog.cards, ref);
+  const lookup = lookupAsset([...context.catalog.cards, ...(context.catalog.delisted ?? [])], ref);
   if (lookup.status === "found") {
     return { ok: true, card: lookup.card };
   }

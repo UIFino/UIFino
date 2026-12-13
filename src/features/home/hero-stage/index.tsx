@@ -15,7 +15,6 @@ export function HomeHeroStage() {
   const stats = [
     ["12", t("statSpecs")],
     ["10", t("statStyles")],
-    ["21", t("statCategories")],
     ["5", t("statStudios")]
   ] as const;
 
@@ -33,7 +32,7 @@ export function HomeHeroStage() {
               <Link href="/catalog">
                 <Button variant="contrast">{t("heroPrimaryCta")} →</Button>
               </Link>
-              <Link href="/components">
+              <Link href="/templates">
                 <Button variant="hairline">{t("heroSecondaryCta")}</Button>
               </Link>
             </div>
@@ -68,11 +67,11 @@ export function HomeHeroStage() {
         <div className="flex flex-col justify-between gap-[18px] bg-canvas px-7 pb-9">
           <WorkflowRail />
 
-          <div className="grid grid-cols-4 border border-hairline bg-surface">
+          <div className="grid grid-cols-3 border border-hairline bg-surface">
             {stats.map(([num, label], idx) => (
               <div
                 key={label}
-                className={idx < 3 ? "border-r border-hairline px-3 py-2.5" : "px-3 py-2.5"}
+                className={idx < stats.length - 1 ? "border-r border-hairline px-3 py-2.5" : "px-3 py-2.5"}
               >
                 <div className="font-mono-ui text-[17px] font-bold text-accent-text">{num}</div>
                 <div className="text-[11px] text-muted">{label}</div>

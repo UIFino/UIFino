@@ -1,12 +1,9 @@
 "use client";
 
-import { ArrowUpRight, Blocks, FileText, Layers } from "lucide-react";
+import { FileText, Layers } from "lucide-react";
 import { CodeViewer } from "@/components/patterns/code-viewer";
-import { Badge } from "@/components/primitives/badge";
 import type { ThemeMode } from "@/core/tokens";
-import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { resolveBlockName } from "@/registry/blocks";
 import {
   type ResolvedTemplateDetailBundle,
   type StarterTemplateSpec,
@@ -89,77 +86,7 @@ export function TemplateBreakdownSections({
         </div>
       </section>
 
-      {/* 2. Included Blocks Linking Directly to Component Library */}
-      <section className="border-hairline bg-surface border p-5">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Blocks className="text-accent-text h-4 w-4" />
-            <h2 className="eyebrow-mono text-ink m-0">
-              {isZh
-                ? "组成积木拆解（点击单独提取组件）"
-                : "INCLUDED BLOCKS (EXTRACT INDIVIDUAL COMPONENTS)"}
-            </h2>
-          </div>
-          <Link
-            href="/components"
-            className="font-mono-ui text-muted hover:text-accent-text text-xs"
-          >
-            {isZh ? "全部组件库 →" : "All Components →"}
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          {bundle.includedBlocks.map((block) => {
-            const isPublished = resolveBlockName(block.id) !== undefined;
-            if (!isPublished) {
-              return (
-                <div
-                  key={block.id}
-                  className="border-hairline bg-canvas/70 flex items-start justify-between gap-3 border p-3.5"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <Badge>{isZh ? block.roleZh : block.roleEn}</Badge>
-                    </div>
-                    <div className="text-ink mt-2 truncate text-xs font-semibold">
-                      {isZh ? block.nameZh : block.nameEn}
-                    </div>
-                    <div className="text-subtle mt-0.5 truncate font-mono text-[11px]">
-                      {block.id}
-                    </div>
-                  </div>
-                  <Badge className="text-subtle shrink-0">
-                    {isZh ? "模板内置" : "Built-in"}
-                  </Badge>
-                </div>
-              );
-            }
-
-            return (
-              <Link
-                key={block.id}
-                href={`${block.href}?skin=${encodeURIComponent(bundle.activeSkin.id)}`}
-                className="group border-hairline bg-canvas hover:border-accent-border flex items-center justify-between gap-3 border p-3.5 transition-colors"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <Badge>{isZh ? block.roleZh : block.roleEn}</Badge>
-                  </div>
-                  <div className="text-ink group-hover:text-accent-text mt-2 truncate text-xs font-semibold">
-                    {isZh ? block.nameZh : block.nameEn}
-                  </div>
-                  <div className="text-subtle mt-0.5 truncate font-mono text-[11px]">
-                    {block.id}
-                  </div>
-                </div>
-                <ArrowUpRight className="text-subtle group-hover:text-accent-text h-4 w-4 shrink-0 transition-colors" />
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 3. Root DESIGN.md Guardrails & Project Directory Tree */}
+      {/* 2. Root DESIGN.md Guardrails & Project Directory Tree */}
       <section className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <div className="min-w-0">
           <div className="mb-2 flex items-center gap-1.5">

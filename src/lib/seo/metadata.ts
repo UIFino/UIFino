@@ -65,6 +65,7 @@ export function buildPageMetadata(page: SeoPageDescriptor | undefined): Metadata
   const title = page.absoluteTitle ? { absolute: page.title } : page.title;
 
   return {
+    ...(page.noindex ? NOINDEX_METADATA : {}),
     title,
     description: page.description,
     ...(page.keywords && page.keywords.length > 0 ? { keywords: [...page.keywords] } : {}),

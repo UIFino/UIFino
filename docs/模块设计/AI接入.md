@@ -121,7 +121,11 @@ src/registry/videos   ─┘                        └─ AssetDelivery（成�
 ## 6. 运行与发布须知
 
 - `wrangler.jsonc` 里的 `ratelimits`（限流绑定）和 `observability`（日志）随部署生效，不需要另开服务。限流数字要和 `src/core/mcp/usage.ts` 里的 `MCP_RATE_LIMIT` 一致。
-- 命令行发布：`cd packages/cli && npm publish --access public`。发布前页面和技能里写的 `npx uifino` 命令不可用。
+- 命令行发布：已发布 `uifino@0.1.0`（2026-12-13）。发新版先改 `packages/cli/package.json` 的版本号，再运行 `npm publish C:\code\uifino\packages\cli --access public`。要注意三点：
+  - npm 账号开了二次验证，发布时要在浏览器里确认，只能在真正的终端窗口里运行，Claude Code 输入框里的 `!` 命令会直接报 `EOTP` 退出。
+  - 必须指到 `packages/cli`。仓库根目录的网站包名字也叫 `uifino`，标了不对外发布，在根目录运行会被拒。
+  - npm 按「分阶段发布」处理新版本：先出现一个占位版本，新版本几分钟后才能下载。
+- 部署上线：`pnpm deploy:cf`。打包时要建符号链接，Windows 没开「开发者模式」时普通用户建不了，会报 `EPERM`。不开的话，就另起一份干净副本（`git worktree add --detach <目录> main`），在副本里运行 `pnpm install --frozen-lockfile --offline --config.node-linker=hoisted` 再部署。这样还能避免把工作区里别人没提交的改动带上线。
 - 网站品牌的封面有新增或更换时，跑 `pnpm ai:previews`（任何机器都行，只重压缺的和换过的），把 `public/ai/previews/` 和 `src/registry/ai/previews.generated.ts` 一起提交。手机应用不用跑，截图直接用。
 - 新增客户端：在 `src/core/ai-delivery/clients/` 加一条定义并列进 `MCP_CLIENTS`。
 - 新增资产类型：在 `src/core/ai-delivery/types.ts` 的 `ASSET_KINDS` 加类别，在 `src/registry/ai/` 加适配器并登记到 `index.ts`。
@@ -142,6 +146,7 @@ src/registry/videos   ─┘                        └─ AssetDelivery（成�
 
 | 日期 | 改动 |
 | :--- | :--- |
+| 2026-12-13 | 命令行包 `uifino@0.1.0` 发布到 npm，接入页、技能和说明里的 `npx uifino` 命令从此可用；运行须知补上发布时的二次验证、包目录、分阶段发布，以及 Windows 上部署要绕开符号链接 |
 | 2026-12-13 | 组件独立货架下架：资产目录新增「已下架」清单，区块从搜索、清单、数量统计和 shadcn 注册表索引里撤下，按编号仍能取；取资产工具说明里的示例编号去掉组件；接入页沙盒类别下拉不再列组件；单测改为同时检查货架和已下架两份 |
 | 2026-12-13 | 接入页和接入说明里的验证提示不再写死风格数量（原来写「十种」，实际已有 16 种），改成「应该列出站里的风格」 |
 | 2026-12-13 | 搜索工具不带参数时返回全部资产清单（编号、分类、标签），只带类别时返回这一类带一句话简介的清单并按体积分页；关键词搜索降为备用；同步改工具说明、服务端开场说明、技能文件、接入页文案和冒烟脚本；新增清单单测 |

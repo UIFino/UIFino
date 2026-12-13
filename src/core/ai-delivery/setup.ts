@@ -175,7 +175,7 @@ export function buildSetupGuideMarkdown(): string {
     ...MCP_CLIENTS.map((client) => `${clientSection(client)}\n`),
     "## Verify",
     "",
-    `The MCP server is usually picked up after the client restarts. Ask the user to restart if needed, then run this as a test: "${VERIFY_PROMPT}" The answer should name ten styles.`,
+    `The MCP server is usually picked up after the client restarts. Ask the user to restart if needed, then run this as a test: "${VERIFY_PROMPT}" The answer should list UIFino's UI styles.`,
     ""
   ].join("\n");
 }

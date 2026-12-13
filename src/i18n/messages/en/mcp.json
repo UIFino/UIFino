@@ -25,7 +25,7 @@
       "user": "User"
     },
     "verifyTitle": "Check it works",
-    "verifyHint": "Ask this in a chat. The answer should name ten styles.",
+    "verifyHint": "Ask this in a chat. The answer should list UIFino's styles.",
     "docs": "Vendor docs"
   },
   "tools": {

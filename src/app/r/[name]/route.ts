@@ -6,16 +6,18 @@ const CORS = { "Access-Control-Allow-Origin": "*" } as const;
 function parseRegistryOptions(url: string): ShadcnRegistryItemOptions {
   const { searchParams } = new URL(url);
   const read = (key: string) => searchParams.get(key)?.trim() || undefined;
+  const radius = Number(read("radius"));
   return {
     skinId: read("skin"),
-    mode: read("mode")
+    ...(Number.isInteger(radius) ? { radius } : {})
   };
 }
 
 /**
  * shadcn registry item by name: a block (also under its pre-migration id), a
  * style, a brand DESIGN.md or a template. Query parameters re-skin
- * templates, which is why this route stays dynamic.
+ * templates (`skin`) and set a style's corner radius (`radius`), which is why
+ * this route stays dynamic.
  */
 export async function GET(
   request: Request,

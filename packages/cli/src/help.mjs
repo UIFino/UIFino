@@ -2,8 +2,7 @@ export const MAIN_HELP = `uifino - connect a project to UIFino and pull design a
 
 Usage
   uifino init [--client <id> ...] [--yes] [--dry-run] [--no-skill] [--no-rules] [--dir <path>]
-  uifino add <kind>/<id> [--skin x] [--radius n] [--density x] [--mode x] [--format x] [--aspect x] [--locale x]
-                         [--overwrite] [--yes] [--dry-run] [--no-rules] [--dir <path>]
+  uifino add <kind>/<id> [--skin x] [--radius n] [--overwrite] [--yes] [--dry-run] [--no-rules] [--dir <path>]
   uifino create <template-id> [dir] [--skin x] [--force] [--dry-run]
   uifino search <words...> [--kind <kind>]
 
@@ -24,7 +23,10 @@ export const COMMAND_HELP = {
 
   Aliases: design, catalog = brand; styles = style; components, block, blocks = component;
            tpl, templates = template; vid, videos = video. A bare registry name also works.
-  --skin --radius --density --mode --format --aspect --locale   options passed to the registry
+  --skin <id>          template only: re-skin with a brand or style id
+  --radius <px>        style only: corner radius, one of 0, 4, 8, 12, 16
+  A video is a reference to copy, not files for the project: add prints where to read it
+  and the link to its project ZIP.
   --overwrite, --yes   replace differing files without asking
   --dry-run            show what would change, write nothing
   --no-rules           do not touch AGENTS.md after a brand or style

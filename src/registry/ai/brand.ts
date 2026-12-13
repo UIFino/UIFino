@@ -1,4 +1,4 @@
-import type { AssetCard, AssetDelivery, AssetFile } from "@/core/ai-delivery";
+import type { AssetCard, AssetDelivery, AssetFile, AssetPreview } from "@/core/ai-delivery";
 import { type CatalogBrandSpec, compileBrandDesignMd, compileBrandTokensCss } from "@/core/design-md";
 import { CATALOG_ITEMS, findCatalogBrandById } from "../catalog";
 import { BRAND_PREVIEW_THUMBS } from "./previews.generated";
@@ -8,8 +8,32 @@ function registryName(brand: CatalogBrandSpec): string {
   return `design-${brand.id}`;
 }
 
-function toCard(brand: CatalogBrandSpec): AssetCard {
+/**
+ * A website shows its home page capture, shrunk ahead of time for the model.
+ * An app shows its App Store screens as they are (each well under the inline
+ * image limit), cover screen first, so the agent can page through the journey.
+ */
+function previewsOf(brand: CatalogBrandSpec): AssetPreview[] {
+  const capture = brand.appCapture;
+  if (capture) {
+    const cover = capture.screens.find((screen) => screen.id === capture.coverScreenId);
+    const ordered = cover ? [cover, ...capture.screens.filter((screen) => screen !== cover)] : capture.screens;
+    return ordered.flatMap((screen) =>
+      buildPreview(
+        screen === cover ? "cover" : `screen-${screen.id}`,
+        `${brand.name} app, ${screen.titleEn} screen${screen.partial ? " (top part)" : ""}`,
+        screen.img,
+        { theme: screen.theme }
+      )
+    );
+  }
   const thumb = BRAND_PREVIEW_THUMBS[brand.id];
+  return buildPreview("cover", `${brand.name} home page screenshot`, thumb?.path, {
+    ...(thumb ? { bytes: thumb.bytes } : {})
+  });
+}
+
+function toCard(brand: CatalogBrandSpec): AssetCard {
   return {
     ref: `brand/${brand.id}`,
     kind: "brand",
@@ -23,9 +47,7 @@ function toCard(brand: CatalogBrandSpec): AssetCard {
     pagePath: `/catalog/${brand.id}`,
     markdownPath: buildAiMarkdownPath("catalog", brand.id),
     registryName: registryName(brand),
-    previews: buildPreview("cover", `${brand.name} home page screenshot`, thumb?.path, {
-      ...(thumb ? { bytes: thumb.bytes } : {})
-    })
+    previews: previewsOf(brand)
   };
 }
 

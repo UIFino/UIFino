@@ -9,12 +9,12 @@ import {
 } from "./shared";
 
 /** Larger images are linked instead of inlined: base64 adds a third on top of this. */
-const MAX_INLINE_IMAGE_BYTES = 260_000;
+export const MAX_INLINE_IMAGE_BYTES = 260_000;
 
 export const getPreviewImageTool: McpToolDefinition<AiToolContext> = {
   name: AI_TOOL_NAMES.preview,
   title: "Look at a UIFino asset",
-  description: `Return a screenshot of an asset as an image, so you can see the real layout, density and color balance before writing code. Brands return a capture of the product's home page; styles, templates and videos return their cover, and some offer more views (route pages, video scenes) listed by ${AI_TOOL_NAMES.get}. Use it when a text spec is not enough to judge the look.`,
+  description: `Return a screenshot of an asset as an image, so you can see the real layout, density and color balance before writing code. A website brand returns its home page and an app brand its App Store screens; styles, components, templates and videos return their cover. Many offer more views (app screens, route pages, video beats) listed by ${AI_TOOL_NAMES.get}. Use it when a text spec is not enough to judge the look.`,
   inputSchema: {
     type: "object",
     properties: {

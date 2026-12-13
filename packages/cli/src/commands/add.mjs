@@ -4,6 +4,7 @@ import { fetchJson } from "../http.mjs";
 import { loadManifest } from "../manifest.mjs";
 import { confirm, isInteractive } from "../prompt.mjs";
 import { buildQuery, resolveRef } from "../refs.mjs";
+import { runAddVideo } from "./add-video.mjs";
 import { printFileTable } from "../report.mjs";
 import { existingRulesFiles, upsertRulesFiles } from "../rules.mjs";
 
@@ -42,7 +43,11 @@ function conflictResolver(flags) {
 export async function runAdd({ flags, positionals, origin, root }) {
   const [ref] = positionals;
   if (!ref) throw new CliError("Missing asset reference.", { hint: "Usage: uifino add <kind>/<id>, e.g. uifino add brand/stripe" });
-  const { name, writesDesign } = resolveRef(ref);
+  const { name, writesDesign, kind, id } = resolveRef(ref);
+  if (kind === "video") {
+    await runAddVideo({ origin, id });
+    return;
+  }
   const item = await fetchRegistryItem(origin, name, flags);
   if (!Array.isArray(item?.files)) throw new CliError(`The registry answer for "${name}" has no files.`);
 

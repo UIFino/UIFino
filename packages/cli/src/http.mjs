@@ -50,6 +50,11 @@ export async function fetchJson(url) {
   return parseJson(text, url);
 }
 
+export async function fetchText(url) {
+  const { text } = await request(url, { method: "GET", headers: { Accept: "text/markdown, text/plain" } });
+  return text;
+}
+
 export async function postJson(url, body) {
   const { text } = await request(url, {
     method: "POST",

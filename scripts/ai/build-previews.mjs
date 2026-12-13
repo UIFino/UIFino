@@ -1,10 +1,13 @@
 // Builds brand cover thumbnails and the previews manifest.
 // Usage: node scripts/ai/build-previews.mjs [--check]
-//   (default) generate thumbnails with macOS `sips`, write the manifest
+//   (default) generate missing or stale thumbnails, write the manifest
 //   --check   verify thumbnails and manifest are current; exit 1 when stale
-import { execFileSync } from "node:child_process";
+// Images are encoded with sharp, the image library Next.js already installs for
+// its image optimizer, so this runs on any machine with the project's
+// dependencies and needs no extra install.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -71,50 +74,33 @@ function writeManifest(entries) {
   writeFileSync(MANIFEST_PATH, MANIFEST_HEADER + lines.join(",\n") + "\n" + MANIFEST_FOOTER);
 }
 
-function hasSips() {
+function loadSharp() {
   try {
-    execFileSync("sips", ["--version"], { stdio: "ignore" });
-    return true;
+    const fromNext = createRequire(createRequire(import.meta.url).resolve("next/package.json"));
+    return fromNext("sharp");
   } catch {
-    return false;
+    return undefined;
   }
 }
 
-function sips(args) {
-  return execFileSync("sips", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-}
-
-function readDimensions(file) {
-  const output = sips(["-g", "pixelWidth", "-g", "pixelHeight", file]);
-  const width = Number(/pixelWidth:\s*(\d+)/.exec(output)?.[1]);
-  const height = Number(/pixelHeight:\s*(\d+)/.exec(output)?.[1]);
-  if (!width || !height) throw new Error(`cannot read dimensions of ${file}`);
-  return { width, height };
-}
-
-function encode(source, target, width, sourceWidth, quality) {
-  const args = [];
-  if (width < sourceWidth) args.push("--resampleWidth", String(width));
-  args.push("-s", "format", "jpeg", "-s", "formatOptions", String(quality), source, "--out", target);
-  sips(args);
-  return statSync(target).size;
-}
-
-function buildThumbnail(source, target) {
-  const sourceWidth = readDimensions(source).width;
+/** Re-encodes at falling quality, then narrower width, until the file fits the byte budget. */
+async function buildThumbnail(sharp, source, target) {
+  const { width: sourceWidth } = await sharp(source).metadata();
   let width = Math.min(MAX_WIDTH, sourceWidth);
   for (;;) {
     for (let quality = START_QUALITY; quality >= MIN_QUALITY; quality -= QUALITY_STEP) {
-      if (encode(source, target, width, sourceWidth, quality) <= MAX_BYTES) return;
+      const { data, info } = await sharp(source)
+        .resize({ width, withoutEnlargement: true })
+        .jpeg({ quality, mozjpeg: true })
+        .toBuffer({ resolveWithObject: true });
+      if (data.byteLength <= MAX_BYTES) {
+        writeFileSync(target, data);
+        return { width: info.width, height: info.height, bytes: data.byteLength };
+      }
     }
     width = Math.floor(width * WIDTH_SHRINK);
     if (width < 64) throw new Error(`cannot fit ${source} under ${MAX_BYTES} bytes`);
   }
-}
-
-function describeThumbnail(id, file, sourceHash) {
-  const { width, height } = readDimensions(file);
-  return { path: `/ai/previews/brand/${id}.jpg`, width, height, bytes: statSync(file).size, sourceHash };
 }
 
 function findStale(ids, manifest) {
@@ -143,9 +129,10 @@ function removeOrphans(ids) {
   return orphans;
 }
 
-function runGenerate() {
-  if (!hasSips()) {
-    console.log("Thumbnails are generated on macOS (needs the built-in `sips` tool); run this script on a Mac.");
+async function runGenerate() {
+  const sharp = loadSharp();
+  if (!sharp) {
+    console.log("sharp is not installed; run `pnpm install` first (Next.js brings it in).");
     return 2;
   }
   mkdirSync(OUT_DIR, { recursive: true });
@@ -155,13 +142,12 @@ function runGenerate() {
   const entries = {};
   for (const id of ids) {
     const source = join(CATALOG_DIR, id, "cover.jpg");
-    const target = join(OUT_DIR, `${id}.jpg`);
     if (!stale.has(id)) {
       entries[id] = previous[id];
       continue;
     }
-    buildThumbnail(source, target);
-    entries[id] = describeThumbnail(id, target, hashFile(source));
+    const size = await buildThumbnail(sharp, source, join(OUT_DIR, `${id}.jpg`));
+    entries[id] = { path: `/ai/previews/brand/${id}.jpg`, ...size, sourceHash: hashFile(source) };
   }
   const removed = removeOrphans(ids);
   writeManifest(entries);
@@ -178,4 +164,4 @@ function printSummary(skipped, generated, removed, entries) {
   );
 }
 
-process.exit(process.argv.includes("--check") ? runCheck() : runGenerate());
+process.exit(process.argv.includes("--check") ? runCheck() : await runGenerate());

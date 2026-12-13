@@ -49,7 +49,8 @@ function toCard(style: UiStyleSpec): AssetCard {
   };
 }
 
-function resolveRadius(value: number | undefined): RadiusStop | undefined {
+/** Accepts only the radius stops a style supports; anything else keeps the style's own radius. */
+export function resolveStyleRadius(value: number | undefined): RadiusStop | undefined {
   return RADIUS_STOPS.find((stop) => stop === value);
 }
 
@@ -76,7 +77,7 @@ export function deliverStyle(id: string, options: DeliveryOptions = {}): AssetDe
   if (!style) {
     return undefined;
   }
-  const radius = resolveRadius(options.radius);
+  const radius = resolveStyleRadius(options.radius);
   const files: AssetFile[] = [
     { path: "DESIGN.md", role: "doc", content: compileStyleDesignMd(style) },
     {
@@ -100,6 +101,12 @@ export function deliverStyle(id: string, options: DeliveryOptions = {}): AssetDe
     files,
     primaryPaths: files.map((file) => file.path),
     dependencies: [],
-    install: buildInstall({ kind: "style", id: style.slug, registryName: registryName(style) })
+    install: buildInstall({
+      kind: "style",
+      id: style.slug,
+      registryName: registryName(style),
+      query: new URLSearchParams(radius === undefined ? {} : { radius: String(radius) }),
+      cliArgs: `add style/${style.slug}${radius === undefined ? "" : ` --radius ${radius}`}`
+    })
   };
 }

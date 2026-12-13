@@ -1,10 +1,4 @@
-import type {
-  AssetCard,
-  AssetDelivery,
-  AssetFile,
-  AssetPreview,
-  DeliveryOptions
-} from "@/core/ai-delivery";
+import type { AssetCard, AssetDelivery, AssetFile, AssetPreview } from "@/core/ai-delivery";
 import { SITE_ORIGIN } from "@/core/site";
 import { BREAKDOWN_ITEMS, findBreakdownById, findVideoById, VIDEO_ITEMS } from "../videos/library";
 import {
@@ -130,7 +124,8 @@ export function deliverBreakdown(entry: BreakdownEntry): AssetDelivery {
  * A video is a reference to copy, not a shadcn item. The delivery carries the beat sheet, SPEC.md
  * and PROMPT.md inline and lists every source file and the project ZIP by URL.
  */
-export function deliverVideo(id: string, _options: DeliveryOptions = {}): AssetDelivery | undefined {
+/** Videos take no delivery options: they are references to copy, not projects compiled to order. */
+export function deliverVideo(id: string): AssetDelivery | undefined {
   const breakdown = findBreakdownById(id);
   if (breakdown) {
     return deliverBreakdown(breakdown);

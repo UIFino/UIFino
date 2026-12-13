@@ -1,13 +1,15 @@
 import { CliError } from "./errors.mjs";
 
-export const OPTION_FLAGS = ["skin", "radius", "density", "mode", "format", "aspect", "locale"];
+/** Options the registry applies: `skin` re-skins a template, `radius` sets a style's corner radius. */
+export const OPTION_FLAGS = ["skin", "radius"];
 
+/** `prefix` is the registry name prefix; videos are not registry items and have none. */
 const KINDS = {
   brand: { prefix: "design-", writesDesign: true },
   style: { prefix: "style-", writesDesign: true },
   component: { prefix: "", writesDesign: false },
   template: { prefix: "tpl-", writesDesign: false },
-  video: { prefix: "vid-", writesDesign: false }
+  video: { prefix: undefined, writesDesign: false }
 };
 
 const KIND_ALIASES = {
@@ -30,7 +32,8 @@ export function normalizeKind(kind) {
 }
 
 export function registryNameFor(kind, id) {
-  return `${KINDS[kind].prefix}${id}`;
+  const { prefix } = KINDS[kind];
+  return prefix === undefined ? undefined : `${prefix}${id}`;
 }
 
 export function resolveRef(ref) {
@@ -45,7 +48,7 @@ export function resolveRef(ref) {
       hint: "Use <kind>/<id> with kind brand, style, component, template or video, or a bare registry name."
     });
   }
-  return { name: registryNameFor(kind, id), writesDesign: KINDS[kind].writesDesign, kind };
+  return { name: registryNameFor(kind, id), writesDesign: KINDS[kind].writesDesign, kind, id };
 }
 
 export function buildQuery(flags) {

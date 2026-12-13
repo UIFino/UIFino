@@ -7,7 +7,16 @@ test("kinds map to registry names", () => {
   assert.equal(resolveRef("style/hairline-grid").name, "style-hairline-grid");
   assert.equal(resolveRef("component/kpi-strip").name, "kpi-strip");
   assert.equal(resolveRef("template/x").name, "tpl-x");
-  assert.equal(resolveRef("video/y").name, "vid-y");
+});
+
+test("videos resolve to an id and no registry name", () => {
+  assert.deepEqual(resolveRef("video/motion-a"), {
+    name: undefined,
+    writesDesign: false,
+    kind: "video",
+    id: "motion-a"
+  });
+  assert.equal(resolveRef("videos/a").id, "a");
 });
 
 test("aliases resolve", () => {
@@ -15,7 +24,6 @@ test("aliases resolve", () => {
   assert.equal(resolveRef("design/stripe").name, "design-stripe");
   assert.equal(resolveRef("blocks/a").name, "a");
   assert.equal(resolveRef("tpl/a").name, "tpl-a");
-  assert.equal(resolveRef("videos/a").name, "vid-a");
 });
 
 test("bare names pass through and design kinds are flagged", () => {
@@ -29,7 +37,8 @@ test("unknown kind throws", () => {
   assert.throws(() => resolveRef("foo/bar"));
 });
 
-test("buildQuery keeps only known options", () => {
+test("buildQuery keeps only options the registry applies", () => {
   assert.equal(buildQuery({ skin: "dark", radius: "8", yes: true }), "?skin=dark&radius=8");
+  assert.equal(buildQuery({ format: "remotion", aspect: "9:16" }), "");
   assert.equal(buildQuery({}), "");
 });

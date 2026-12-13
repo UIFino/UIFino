@@ -30,7 +30,7 @@
   },
   "tools": {
     "title": "What your agent can do",
-    "search_assets": "Finds brand specs, styles, components, templates and videos from a plain sentence. Returns summaries only.",
+    "search_assets": "With no arguments, lists every asset in one answer so the AI picks for itself. With only a kind, lists that kind with a one-line summary each. Also filters by keyword.",
     "get_asset": "Fetches one asset: the full DESIGN.md for brands and styles, source for components, a file manifest for templates and videos.",
     "get_asset_files": "Reads single files out of a template or video project.",
     "get_preview_image": "Hands the agent a real screenshot to look at.",

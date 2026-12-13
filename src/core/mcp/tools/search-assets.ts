@@ -5,15 +5,21 @@ import {
   type AssetCard,
   InvalidSearchCursorError,
   isAssetKind,
+  listKind,
   pageUrl,
   renderSearchResult,
-  renderShelfOverview,
+  renderShelfList,
   searchAssets,
   SEARCH_DEFAULT_LIMIT,
   SEARCH_MAX_LIMIT
 } from "@/core/ai-delivery";
 import { errorResult, type JsonObject, type McpToolDefinition, textResult } from "../types";
 import { type AiToolContext, READ_ONLY_ANNOTATIONS, readInteger, readString } from "./shared";
+
+/** The full list carries every asset, so its structured twin keeps only what identifies one. */
+function toListedItem(card: AssetCard): JsonObject {
+  return { ref: card.ref, kind: card.kind, name: card.name };
+}
 
 function toStructuredItem(card: AssetCard): JsonObject {
   return {
@@ -32,26 +38,25 @@ function toStructuredItem(card: AssetCard): JsonObject {
 export const searchAssetsTool: McpToolDefinition<AiToolContext> = {
   name: AI_TOOL_NAMES.search,
   title: "Search UIFino assets",
-  description: `Find design assets on UIFino: brand DESIGN.md specs measured from real products (Stripe, Linear, Vercel and more), UI styles, React + Tailwind components, page templates and code-video projects. Returns compact cards, each with a "ref". Call it with no arguments to see what the shelf holds. Follow up with ${AI_TOOL_NAMES.get} to fetch the spec or code behind a ref.`,
+  description: `List and find design assets on UIFino: brand DESIGN.md specs measured from real websites and apps (Stripe, Linear, Strava and more), UI styles, React + Tailwind components, page templates and code-video references. Call it with no arguments first: one answer lists every asset as "ref: category, tags", so you can pick the ones that fit yourself. Pass only "kind" to compare one kind with a one-line summary each. "query" is a keyword filter for when you already know a name. Follow up with ${AI_TOOL_NAMES.get} to fetch the spec or code behind a ref.`,
   inputSchema: {
     type: "object",
     properties: {
       query: {
         type: "string",
         description:
-          'Free text, English or Chinese: a product name, an industry, a mood, a UI part. Examples: "stripe", "dark fintech dashboard", "pricing table", "极简 文档站".'
+          'Keyword filter, English or Chinese, matched against names, tags and summaries, e.g. "stripe" or "pricing". Leave it out to get the full list and choose yourself.'
       },
       kind: {
         type: "string",
         enum: ASSET_KINDS,
-        description: "Limit the results to one kind of asset."
+        description: "One kind of asset. Without a query, lists every asset of that kind with a one-line summary."
       },
       limit: {
         type: "integer",
         minimum: 1,
         maximum: SEARCH_MAX_LIMIT,
-        default: SEARCH_DEFAULT_LIMIT,
-        description: "Cards per page."
+        description: `Results per page with a query (default ${SEARCH_DEFAULT_LIMIT}). A kind list fills each page by size unless you set it.`
       },
       cursor: {
         type: "string",
@@ -79,7 +84,7 @@ export const searchAssetsTool: McpToolDefinition<AiToolContext> = {
             markdownUrl: { type: "string" },
             previews: { type: "array", items: { type: "string" } }
           },
-          required: ["ref", "kind", "name", "summary"]
+          required: ["ref", "kind", "name"]
         }
       },
       nextCursor: { type: "string" }
@@ -104,12 +109,27 @@ export const searchAssetsTool: McpToolDefinition<AiToolContext> = {
     };
 
     try {
+      if (!query && !cursor && !kind) {
+        return textResult(renderShelfList(catalog.cards), {
+          structuredContent: { total: catalog.cards.length, items: catalog.cards.map(toListedItem) }
+        });
+      }
+      if (!query && kind) {
+        const page = listKind(catalog.cards, {
+          kind,
+          ...(cursor ? { cursor } : {}),
+          ...(limit !== undefined ? { limit } : {})
+        });
+        return textResult(page.text, {
+          structuredContent: {
+            total: page.total,
+            items: page.cards.map(toStructuredItem),
+            ...(page.nextCursor ? { nextCursor: page.nextCursor } : {})
+          }
+        });
+      }
       const result = searchAssets(catalog.cards, request);
-      const isOverview = !query && !kind && !cursor;
-      const text = isOverview
-        ? renderShelfOverview(catalog.cards)
-        : renderSearchResult(result, request);
-      return textResult(text, {
+      return textResult(renderSearchResult(result, request), {
         structuredContent: {
           total: result.total,
           items: result.hits.map((hit) => toStructuredItem(hit.card)),

@@ -5,7 +5,7 @@
 - **所属里程碑**：[M9](../roadmap.md#里程碑总览)
 - **前端设计规范**：[前端设计](../前端设计.md)（分享卡片沿用暗色令牌）
 - **当前状态**：进行中（代码已完成并通过远程门禁，等待上线后在 Search Console / Bing 提交与核验）
-- **最近更新时间**：2026-12-02
+- **最近更新时间**：2026-12-13
 
 ## 1. 职责与边界
 - **负责**：
@@ -52,6 +52,7 @@ src/app/...                 page.tsx 里 generateMetadata + <PageJsonLd>；独�
 - **Markdown 版本不抢 HTML 排名**：`/md/` 响应带 `Link: <英文页面>; rel="canonical"`，详情页 `<head>` 里用 `<link rel="alternate" type="text/markdown">` 告诉 AI 代理去哪拿。
 - **分享卡片只写英文**：`next/og` 自带字体只覆盖拉丁字符，打包中文字体会给 Worker 增加数 MB；卡片 `.png` 后缀让 Cloudflare 按静态图片缓存一周。
 - **sitemap 不写 `lastmod`**：资产没有可靠的修改时间，写假日期会让搜索引擎不信任整份文件。
+- **频道可以下架**：频道条目加 `unlisted` 后，它的页面照常能打开、元数据照常生成，但带上"别收录"标记，并且不进站点地图、`llms.txt` 和首页的频道清单。旧链接不变 404，搜索引擎会慢慢把这些页从结果里拿掉。2026-12-13 起组件频道处于下架状态，开关跟着 `src/registry/blocks/shelf.ts` 走。
 
 ## 4. 当前实现
 - 7 个频道首页、首页、全部详情页与组件分类页均已接入 `generateMetadata` 与 `PageJsonLd`；工具频道五个工作室的标题按搜索词写（如「CSS 多层阴影生成器」「OKLCH Color Palette Generator & WCAG Contrast Checker」）。
@@ -61,7 +62,7 @@ src/app/...                 page.tsx 里 generateMetadata + <PageJsonLd>；独�
 - `apple-icon.tsx` 与分享卡片共用 `brand-mark` 导出的 `STATIC_DARK_HEX` 静态色值。
 
 ## 5. 验证方式
-- 单测：`src/core/seo/__tests__/seo.test.ts`（22 例）覆盖网址与 hreflang、描述截断、页面解析（含未知路径返回空）、分享卡片地址往返、sitemap 去重且不含预览页、`llms.txt` 结构、JSON-LD 转义与 robots 内容。
+- 单测：`src/core/seo/__tests__/seo.test.ts`（25 例）覆盖下架频道（页面能解析但带别收录标记、不进站点地图和 llms.txt）、网址与 hreflang、描述截断、页面解析（含未知路径返回空）、分享卡片地址往返、sitemap 去重且不含预览页、`llms.txt` 结构、JSON-LD 转义与 robots 内容。
 - 远程门禁：`pnpm typecheck && pnpm lint && pnpm test && pnpm build` 在 cicd mac 全绿。
 - 实机核对（mac 上 `next start`）：用 GPTBot 标识请求各类页面，确认 `<head>` 内标题、描述、canonical、hreflang、`og:image` 正确；`/md/catalog/stripe.md` 带 canonical 响应头；未知资产的 `/md/`、`/og/` 返回 404；分享卡片图肉眼核对。
 - 上线后：`curl https://uifino.com/robots.txt`、`/sitemap.xml`、`/llms.txt`；Google Rich Results Test 抽查详情页结构化数据；Search Console 查看 sitemap 读取与收录情况。
@@ -73,6 +74,7 @@ src/app/...                 page.tsx 里 generateMetadata + <PageJsonLd>；独�
 - `/.well-known/agent-skills/` 技能发现入口已由 [AI接入](./AI接入.md) 提供；MCP 服务卡片（`/.well-known/ai-catalog.json`）待约定稳定后再接。
 
 ## 7. 改动历史
+- 2026-12-13：支持下架频道（见关键决策），组件频道下架；首页标题和描述不再提"UI 组件"，`llms.txt` 开头的说明改成只提模板和主题。
 - 2026-12-03：工具频道新增生成器和预设页（见 [工具箱](./工具箱.md)）。`studios` 索引改为 `SeoToolEntry`，生成器带 `items`（除第一个外的预设），解析 `/tools/{工具}/{预设}` 三级网址并列入站点地图；预设页标题为「预设名 · 工具搜索标题」，描述由预设名拼工具简介。
 - 2026-12-02：`/md/` 路由与 [AI接入](./AI接入.md) 共用：新增组件、模板、视频、指南四个频道并改为构建时生成；`llms.txt` 的「Connect AI agents」一节换成新的工具名，并加上接入指南、技能文件、设计规则的地址；`/llms.txt`、`/llms-full.txt` 改为构建时生成。
 - 2026-12-02：创建模块。落地每页元数据与 JSON-LD、sitemap、robots（Content-Signal 全开）、`llms.txt` / `llms-full.txt`、`/md/` Markdown 版本、`/og/` 分享卡片、预览页 noindex；元数据强制写入 `<head>`；修复 `uifino.dev` 占位域名并收口到 `src/core/site/`。

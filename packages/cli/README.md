@@ -9,7 +9,7 @@ npx uifino create kestrel-agent-marketing my-site   # start a project from a tem
 npx uifino search dark fintech dashboard --kind brand
 ```
 
-Kinds for `add`: `brand`, `style`, `component`, `template`, `video`. Options such as `--skin`, `--radius`, `--density`, `--mode`, `--format`, `--aspect` and `--locale` are passed to the registry.
+Kinds for `add`: `brand`, `style`, `component`, `template`, `video`. `--skin` re-skins a template, `--radius` sets a style's corner radius. A video is a reference to copy rather than files for your project, so `add video/<id>` prints where to read it and the link to its project ZIP.
 
 Existing files are merged or kept: other MCP servers in your config stay, differing files are only replaced after you confirm (or with `--overwrite`). `--dry-run` shows what would change without writing.
 

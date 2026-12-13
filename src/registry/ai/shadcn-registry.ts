@@ -10,6 +10,7 @@ import { listBlockRegistryItems } from "../blocks/server";
 import { findCatalogBrandById } from "../catalog";
 import { ALL_WORKBENCH_SKINS } from "../skins";
 import { findUiStyleBySlug, STYLE_ITEMS } from "../styles";
+import { resolveStyleRadius } from "./style";
 import { findTemplateById, TEMPLATE_ITEMS } from "../templates";
 
 export interface ShadcnRegistryIndexItem {
@@ -69,8 +70,10 @@ export function buildShadcnRegistryIndex() {
 }
 
 export interface ShadcnRegistryItemOptions {
+  /** Template only: brand or style id to re-skin with. */
   readonly skinId?: string;
-  readonly mode?: string;
+  /** Style only: corner radius in px; values off the style's radius stops are ignored. */
+  readonly radius?: number;
 }
 
 export function buildShadcnRegistryItem(
@@ -113,7 +116,7 @@ export function buildShadcnRegistryItem(
             path: `styles/${matchedStyle.slug}.css`,
             type: "registry:file",
             target: `src/styles/${matchedStyle.slug}.css`,
-            content: compileStyleCssVariables(matchedStyle)
+            content: compileStyleCssVariables(matchedStyle, resolveStyleRadius(options.radius))
           },
           {
             path: "DESIGN.md",

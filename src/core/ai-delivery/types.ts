@@ -74,16 +74,16 @@ export interface AssetInstall {
   readonly zipUrl?: string;
 }
 
-/** Caller-supplied options; adapters ignore keys that do not apply to their kind. */
+/**
+ * Caller-supplied options; adapters ignore keys that do not apply to their kind.
+ * Only options an adapter really applies belong here: every key is advertised to
+ * models in the tool schema, and a key that does nothing misleads them.
+ */
 export interface DeliveryOptions {
+  /** Template only: brand or style id re-applied to its tokens and DESIGN.md. */
   readonly skin?: string;
+  /** Style only: corner radius in px baked into its CSS variables. */
   readonly radius?: number;
-  readonly mode?: string;
-  readonly format?: string;
-  readonly aspect?: string;
-  readonly locale?: string;
-  readonly slots?: Readonly<Record<string, string>>;
-  readonly params?: Readonly<Record<string, number>>;
 }
 
 /** One asset compiled for delivery with a concrete set of options. */

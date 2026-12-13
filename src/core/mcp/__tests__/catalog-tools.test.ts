@@ -198,9 +198,21 @@ describe("tools", () => {
   it("applies style and template options and reflects them in the answer", async () => {
     const style = await callTool(AI_TOOL_NAMES.get, { ref: "style/hairline-grid", radius: 16 });
     expect(style.text).toContain("Applied options: radius=16");
+    expect(style.text).toContain("style-hairline-grid.json?radius=16");
+    expect(style.text).toContain("add style/hairline-grid --radius 16");
 
     const template = await callTool(AI_TOOL_NAMES.get, { ref: firstOf("template").ref, skin: "vercel" });
     expect(template.text).toContain("skin=vercel");
+  });
+
+  it("bakes a style's radius into the shadcn registry item, the same as get_asset", () => {
+    const cssOf = (radius?: number) => {
+      const item = buildShadcnRegistryItem("style-hairline-grid", radius === undefined ? {} : { radius });
+      return item?.files.find((file) => file.path.endsWith(".css"))?.content ?? "";
+    };
+    expect(cssOf(16)).toContain("--ui-radius-card: 16px;");
+    expect(cssOf(16)).not.toBe(cssOf(0));
+    expect(cssOf(7)).toBe(cssOf());
   });
 
   it("returns requested files, names unknown paths and slices a long file by lines", async () => {
@@ -240,6 +252,17 @@ describe("tools", () => {
 
 describe("every channel teaches the same tools", () => {
   const toolNames = MCP_TOOLS.map((tool) => tool.name);
+
+  it("advertises only options an adapter applies", () => {
+    for (const name of [AI_TOOL_NAMES.get, AI_TOOL_NAMES.files]) {
+      const tool = MCP_TOOLS.find((candidate) => candidate.name === name);
+      const properties = Object.keys((tool?.inputSchema.properties ?? {}) as Record<string, unknown>);
+      expect(properties.filter((key) => !["ref", "paths", "start_line"].includes(key)).sort()).toEqual([
+        "radius",
+        "skin"
+      ]);
+    }
+  });
 
   it("registers exactly the named tools, each read-only with a closed input schema", () => {
     expect([...toolNames].sort()).toEqual(Object.values(AI_TOOL_NAMES).sort());

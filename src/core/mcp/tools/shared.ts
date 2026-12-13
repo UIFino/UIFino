@@ -36,53 +36,26 @@ export const REF_PROPERTY = {
     'Asset ref from search_assets, e.g. "brand/stripe", "style/hairline-grid", "component/kpi-strip", "template/kestrel-agent-marketing".'
 } as const;
 
-/** Options shared by the tools that compile an asset. Keys that do not apply to a kind are ignored. */
+/**
+ * Options shared by the tools that compile an asset. Keys that do not apply to
+ * a kind are ignored. Videos and components take none: a video is a reference
+ * to copy and a component follows the project's own shadcn theme.
+ */
 export const DELIVERY_OPTION_PROPERTIES = {
   skin: {
     type: "string",
     description:
-      'Brand or style id to re-skin a template or video with, e.g. "vercel" or "hairline-grid". Components follow the project theme and ignore it.'
+      'Templates only: brand or style id to re-skin the template with, e.g. "vercel" or "hairline-grid".'
   },
   radius: {
     type: "integer",
     enum: [0, 4, 8, 12, 16],
-    description: "Corner radius in px baked into a style's CSS variables."
-  },
-  mode: { type: "string", enum: ["dark", "light"], description: "Color mode of a video." },
-  format: {
-    type: "string",
-    enum: ["native", "hyperframes", "remotion"],
-    description: "Video project flavour."
-  },
-  aspect: { type: "string", enum: ["16:9", "9:16", "1:1"], description: "Video aspect ratio." },
-  locale: { type: "string", enum: ["en", "zh"], description: "Language of a video's default copy." },
-  slots: {
-    type: "object",
-    additionalProperties: { type: "string" },
-    description: "Video text slot overrides, slot key to text."
-  },
-  params: {
-    type: "object",
-    additionalProperties: { type: "number" },
-    description: "Video motion parameter overrides, parameter key to number."
+    description: "Styles only: corner radius in px baked into the CSS variables."
   }
 } as const;
 
 function stringOf(value: unknown): string | undefined {
   return typeof value === "string" && value.trim().length > 0 ? value.trim() : undefined;
-}
-
-function recordOf<T>(value: unknown, guard: (entry: unknown) => entry is T): Record<string, T> | undefined {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) {
-    return undefined;
-  }
-  const picked: Record<string, T> = {};
-  for (const [key, entry] of Object.entries(value)) {
-    if (guard(entry)) {
-      picked[key] = entry;
-    }
-  }
-  return picked;
 }
 
 export function readString(args: JsonObject, key: string): string | undefined {
@@ -101,26 +74,11 @@ export function readInteger(args: JsonObject, key: string): number | undefined {
 }
 
 export function readDeliveryOptions(args: JsonObject): DeliveryOptions {
-  const radius = readInteger(args, "radius");
-  const slots = recordOf(args.slots, (entry): entry is string => typeof entry === "string");
-  const params = recordOf(
-    args.params,
-    (entry): entry is number => typeof entry === "number" && Number.isFinite(entry)
-  );
   const skin = readString(args, "skin");
-  const mode = readString(args, "mode");
-  const format = readString(args, "format");
-  const aspect = readString(args, "aspect");
-  const locale = readString(args, "locale");
+  const radius = readInteger(args, "radius");
   return {
     ...(skin ? { skin } : {}),
-    ...(radius !== undefined ? { radius } : {}),
-    ...(mode ? { mode } : {}),
-    ...(format ? { format } : {}),
-    ...(aspect ? { aspect } : {}),
-    ...(locale ? { locale } : {}),
-    ...(slots ? { slots } : {}),
-    ...(params ? { params } : {})
+    ...(radius !== undefined ? { radius } : {})
   };
 }
 

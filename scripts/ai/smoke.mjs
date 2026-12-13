@@ -15,6 +15,11 @@ const base = (process.argv[2] ?? "http://127.0.0.1:3000").replace(/\/$/, "");
 const endpoint = `${base}/api/mcp`;
 const MODERN = "2026-07-28";
 const BYTE_CEILING = 60_000;
+const ALL_KINDS = ["brand", "style", "component", "template", "video"];
+/** Kinds that must stay on the shelf. Components were delisted on 2026-12-13 and may be absent. */
+const REQUIRED_KINDS = ["brand", "style", "template", "video"];
+/** A block taken off the shelf: its ref and Markdown twin must keep working for old links. */
+const DELISTED_SAMPLE = "component/inline-disclosure-list";
 const failures = [];
 const rows = [];
 
@@ -124,21 +129,32 @@ const overview = await callTool("search_assets (shelf overview)", "search_assets
 const search = await callTool('search_assets "dark fintech dashboard"', "search_assets", { query: "dark fintech dashboard" });
 const refs = (search.result?.structuredContent?.items ?? []).map((item) => item.ref);
 check(refs.length > 0, "search returned no items");
-for (const kind of ["brand", "style", "component", "template", "video"]) {
-  check(overview.text.includes(`- ${kind}/`), `shelf list has no ${kind}`);
-}
 check(
+
   (overview.result?.structuredContent?.items ?? []).length === overview.result?.structuredContent?.total,
   "shelf list does not carry every asset"
 );
 check(Buffer.byteLength(overview.text) <= 24_000, "shelf list is over 24 KB; list kinds first and page each kind");
 
+// Every kind with something on the shelf must show up in the full list; the required
+// kinds must have something. A delisted kind must be gone from both.
 const perKind = {};
-for (const kind of ["brand", "style", "component", "template", "video"]) {
+for (const kind of ALL_KINDS) {
   const listing = await callTool(`search_assets kind=${kind}`, "search_assets", { kind, limit: 25 });
   const items = listing.result?.structuredContent?.items ?? [];
-  check(items.length > 0, `no ${kind} on the shelf`);
-  perKind[kind] = items.map((item) => item.ref);
+  const inOverview = overview.text.includes(`- ${kind}/`);
+  if (items.length > 0) {
+    perKind[kind] = items.map((item) => item.ref);
+    check(inOverview, `shelf list has no ${kind}`);
+  } else {
+    check(!REQUIRED_KINDS.includes(kind), `no ${kind} on the shelf`);
+    check(!inOverview, `shelf list shows ${kind} but listing ${kind} is empty`);
+  }
+}
+const componentRef = perKind.component?.[0] ?? DELISTED_SAMPLE;
+if (!perKind.component) {
+  const delisted = await callTool(`get_asset ${DELISTED_SAMPLE} (delisted)`, "get_asset", { ref: DELISTED_SAMPLE });
+  check(delisted.result && !delisted.result.isError, `delisted ${DELISTED_SAMPLE} no longer resolves by ref`);
 }
 
 let largest = { ref: "", bytes: 0 };
@@ -193,7 +209,7 @@ if (skillEntry) {
 
 const twins = [
   ["/md/catalog/stripe.md", "DESIGN.md"],
-  [`/md/components/${perKind.component[0].split("/")[1]}.md`, "## Files"],
+  [`/md/components/${componentRef.split("/")[1]}.md`, "## Files"],
   [`/md/templates/${template.split("/")[1]}.md`, "## Files"],
   [`/md/videos/${perKind.video[0].split("/")[1]}.md`, "## Files"],
   ["/md/guides/setup.md", "Verify"],
@@ -211,7 +227,8 @@ for (const name of toolNames) {
 }
 const registryIndex = await get("/r/registry.json");
 const registryNames = registryIndex.status === 200 ? JSON.parse(registryIndex.text).items.map((item) => item.name) : [];
-check(registryNames.length > 20, "registry index is nearly empty");
+check(registryNames.some((name) => name.startsWith("style-")), "registry index lists no styles");
+check(registryNames.includes(`tpl-${template.split("/")[1]}`), "registry index lists no templates");
 for (const name of [registryNames[0], "design-stripe", `tpl-${template.split("/")[1]}`]) {
   const item = await get(`/r/${name}.json`);
   check(item.status === 200 && JSON.parse(item.text).files?.length > 0, `/r/${name}.json is missing or has no files`);

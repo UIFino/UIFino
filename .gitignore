@@ -24,3 +24,6 @@ content/videos/**/.gate/
 
 # local video toolchain, work copies and captures (vsetup.mjs builds it)
 .local/
+
+# 增长记录在 GrowthPipe 的 sites/<域名>/，这里只是本机链接，不进仓库
+/growth

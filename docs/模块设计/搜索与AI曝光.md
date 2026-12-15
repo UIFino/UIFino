@@ -45,7 +45,7 @@ src/app/...                 page.tsx 里 generateMetadata + <PageJsonLd>；独�
 ## 3. 关键决策
 - **单一数据源**：SEO 文案和页面清单全部从注册表拍平生成，新增资产自动进入 sitemap、`llms.txt`、元数据与分享卡片，不需要改 SEO 代码。
 - **canonical 去参数**：各频道大量用地址栏参数记录界面状态（`?mode=dark&tab=code`），正式网址一律只保留路径，避免被当成重复页。
-- **x-default 指向不带语言前缀的地址**：由中间件按访客语言跳转；同时关闭 `next-intl` 的 `alternateLinks` 响应头，避免它用 `zh` 而页面用 `zh-CN` 两套写法打架。
+- **x-default 指向英文页面**（`/en/<路径>`，首页为 `/en`）：它必须是一个直接返回 200 的真实页面。原先指向不带语言前缀的地址，那个地址会 307 跳转，Google 把它当成正式网址，反过来把 `/zh/` 页判为重复（网址检查报「重复网页，Google 选择了与用户不同的规范网页」，21 个抽样中文页只收录 5 个，12 个是这种状态）。同时，没有 `Accept-Language` 请求头的访问（Googlebot 就是这样抓取）由中间件按英文处理，使不带前缀的地址也跳到 `/en/...`，和 x-default 保持一致；带请求头的访客与语言 cookie 的行为不变，产品默认语言仍是中文。另外关闭 `next-intl` 的 `alternateLinks` 响应头，避免它用 `zh` 而页面用 `zh-CN` 两套写法打架。
 - **元数据强制写进 `<head>`**：Next 15 默认只对它认识的爬虫把元数据放进 `<head>`，对其余访客（包括 GPTBot、ClaudeBot、PerplexityBot）流式塞到 `<body>` 末尾。`next.config.ts` 设 `htmlLimitedBots: /.*/` 统一写进 `<head>`；元数据是同步计算的，不影响首屏速度。
 - **robots 用路由处理器写**：`app/robots.ts` 的元数据 API 写不出 `Content-Signal`，改为 `app/robots.txt/route.ts`。按用户拍板 `search=yes, ai-input=yes, ai-train=yes` 三项全开，并点名放行 16 个主流 AI 爬虫。
 - **预览画布用 noindex 而不是 robots 屏蔽**：被 robots 屏蔽的页面爬虫看不到 noindex，反而可能只凭外链收录一个空标题；所以 robots 只挡 `/api/`。
@@ -94,3 +94,4 @@ src/app/...                 page.tsx 里 generateMetadata + <PageJsonLd>；独�
 | 10 | 发布渠道 | Product Hunt、Hacker News「Show HN」；中文侧掘金、V2EX、少数派 | 未开始 |
 | 11 | llms.txt 目录站 | 提交到收录 llms.txt 的目录站 | 未开始 |
 | 12 | 百度 | 暂缓：站点在 Cloudflare 海外节点，百度抓取慢，收益有限 | 暂缓 |
+- 2026-12-15：修复中文页被 Google 判为重复。x-default 改指英文页面，无 `Accept-Language` 的请求跳英文（`src/middleware.ts`、`src/core/i18n/accept-language.ts`），并补了对应单测。

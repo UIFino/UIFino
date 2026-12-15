@@ -142,13 +142,14 @@ describe("site paths and hreflang", () => {
     expect(normalizeSitePath("styles")).toBe("/styles");
   });
 
-  it("emits both locales plus an unprefixed x-default", () => {
+  it("emits both locales plus an x-default pointing at the English page", () => {
     expect(buildHreflangAlternates("/catalog/stripe")).toEqual({
       "zh-CN": "https://uifino.com/zh/catalog/stripe",
       en: "https://uifino.com/en/catalog/stripe",
-      "x-default": "https://uifino.com/catalog/stripe"
+      "x-default": "https://uifino.com/en/catalog/stripe"
     });
     expect(buildHreflangAlternates("/")["zh-CN"]).toBe("https://uifino.com/zh");
+    expect(buildHreflangAlternates("/")["x-default"]).toBe("https://uifino.com/en");
   });
 });
 

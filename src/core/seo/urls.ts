@@ -3,6 +3,9 @@ import { SEO_LOCALES, type SeoLocale } from "./types";
 
 export const DEFAULT_SEO_LOCALE: SeoLocale = "zh";
 
+/** Locale whose page `x-default` points at. */
+export const X_DEFAULT_LOCALE: SeoLocale = "en";
+
 /** hreflang code per route locale; zh pages are Simplified Chinese (mainland). */
 export const HREFLANG_BY_LOCALE: Readonly<Record<SeoLocale, string>> = {
   zh: "zh-CN",
@@ -56,8 +59,8 @@ export function buildCanonicalUrl(locale: SeoLocale, path: string): string {
 
 /**
  * hreflang map for one page: every locale version plus `x-default`, which
- * points at the unprefixed path where the i18n middleware negotiates the
- * visitor's language.
+ * points at the English page. It must be a real 200 page: an unprefixed URL
+ * redirects, and Google then picked it as the canonical of the /zh/ page.
  */
 export function buildHreflangAlternates(path: string): Readonly<Record<string, string>> {
   const normalized = normalizeSitePath(path);
@@ -65,7 +68,7 @@ export function buildHreflangAlternates(path: string): Readonly<Record<string, s
   for (const locale of SEO_LOCALES) {
     languages[HREFLANG_BY_LOCALE[locale]] = buildCanonicalUrl(locale, normalized);
   }
-  languages["x-default"] = toAbsoluteUrl(normalized);
+  languages["x-default"] = buildCanonicalUrl(X_DEFAULT_LOCALE, normalized);
   return languages;
 }
 

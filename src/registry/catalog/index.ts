@@ -23,6 +23,7 @@ import { bellroySpec } from "./websites/bellroy";
 import { biomeSpec } from "./websites/biome";
 import { brexSpec } from "./websites/brex";
 import { brilliantSpec } from "./websites/brilliant";
+import { buildkiteSpec } from "./websites/buildkite";
 import { calComSpec } from "./websites/cal-com";
 import { cerbosSpec } from "./websites/cerbos";
 import { claudeSpec } from "./websites/claude";
@@ -51,6 +52,7 @@ import { functionHealthSpec } from "./websites/function-health";
 import { ghostSpec } from "./websites/ghost";
 import { hashnodeSpec } from "./websites/hashnode";
 import { headspaceSpec } from "./websites/headspace";
+import { hoppscotchSpec } from "./websites/hoppscotch";
 import { infisicalSpec } from "./websites/infisical";
 import { joshComeauSpec } from "./websites/josh-comeau";
 import { klimTypeSpec } from "./websites/klim-type";
@@ -148,6 +150,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   biomeSpec,
   brexSpec,
   brilliantSpec,
+  buildkiteSpec,
   calComSpec,
   cerbosSpec,
   claySpec,
@@ -175,6 +178,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ghostSpec,
   hashnodeSpec,
   headspaceSpec,
+  hoppscotchSpec,
   infisicalSpec,
   joshComeauSpec,
   klimTypeSpec,

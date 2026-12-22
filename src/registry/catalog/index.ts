@@ -99,6 +99,7 @@ import { stripePressSpec } from "./websites/stripe-press";
 import { substackSpec } from "./websites/substack";
 import { supabaseSpec } from "./websites/supabase";
 import { superhumanSpec } from "./websites/superhuman";
+import { svelteSpec } from "./websites/svelte";
 import { tailscaleSpec } from "./websites/tailscale";
 import { tailwindcssSpec } from "./websites/tailwindcss";
 import { teenageEngineeringSpec } from "./websites/teenage-engineering";
@@ -214,6 +215,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   stripePressSpec,
   substackSpec,
   superhumanSpec,
+  svelteSpec,
   tailscaleSpec,
   tailwindcssSpec,
   teenageEngineeringSpec,

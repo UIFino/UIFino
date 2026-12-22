@@ -67,6 +67,7 @@ export const BRAND_PREVIEW_THUMBS: Readonly<Record<string, BrandPreviewThumb>> =
   "northflank": { path: "/ai/previews/brand/northflank.jpg", width: 960, height: 1280, bytes: 107436, sourceHash: "a79f6196bc97" },
   "nothing": { path: "/ai/previews/brand/nothing.jpg", width: 960, height: 1280, bytes: 102997, sourceHash: "6cb5b00850c9" },
   "notion": { path: "/ai/previews/brand/notion.jpg", width: 960, height: 1280, bytes: 105099, sourceHash: "24a260137bda" },
+  "obsidian": { path: "/ai/previews/brand/obsidian.jpg", width: 960, height: 1280, bytes: 66508, sourceHash: "9a17f92028b8" },
   "ollama": { path: "/ai/previews/brand/ollama.jpg", width: 960, height: 1280, bytes: 47960, sourceHash: "2a3eb71bbf8a" },
   "oura": { path: "/ai/previews/brand/oura.jpg", width: 960, height: 1280, bytes: 99560, sourceHash: "9b598bba38c4" },
   "perplexity": { path: "/ai/previews/brand/perplexity.jpg", width: 960, height: 1280, bytes: 50684, sourceHash: "1944638e9903" },

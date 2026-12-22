@@ -69,6 +69,7 @@ import { neonSpec } from "./websites/neon";
 import { northflankSpec } from "./websites/northflank";
 import { nothingSpec } from "./websites/nothing";
 import { notionSpec } from "./websites/notion";
+import { obsidianSpec } from "./websites/obsidian";
 import { ollamaSpec } from "./websites/ollama";
 import { ouraSpec } from "./websites/oura";
 import { perplexitySpec } from "./websites/perplexity";
@@ -181,6 +182,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   neonSpec,
   northflankSpec,
   nothingSpec,
+  obsidianSpec,
   ollamaSpec,
   ouraSpec,
   perplexitySpec,

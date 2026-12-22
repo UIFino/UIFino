@@ -1,0 +1,40 @@
+Biome Docs — website capture attribution
+Captured 2026-12-22. This entry documents the public English documentation, not the marketing homepage or playground.
+Reference source revision inspected: biomejs/website cb96c67d64c822e288c51ccd7a5a26855e89b83a. The revision is a provenance reference; it is not an assertion about the exact live deployment revision.
+
+Live pages and corresponding upstream reference source:
+- Quick start: https://biomejs.dev/installation/quick-start/
+  https://github.com/biomejs/website/blob/cb96c67d64c822e288c51ccd7a5a26855e89b83a/src/content/docs/en/installation/quick-start.mdx
+- Formatter: https://biomejs.dev/guides/formatter/
+  https://github.com/biomejs/website/blob/cb96c67d64c822e288c51ccd7a5a26855e89b83a/src/content/docs/en/guides/formatter.mdx
+- Linter: https://biomejs.dev/guides/linter/
+  https://github.com/biomejs/website/blob/cb96c67d64c822e288c51ccd7a5a26855e89b83a/src/content/docs/en/guides/linter.mdx
+
+The screenshots are reference captures from public pages. We used native 2× desktop and mobile captures, tiled stitching, 4:4:4 JPEG encoding, and a 2:1 cover reduction from the Quick start viewport. To keep fixed UI from repeating across tiles, scrolling chrome was normalized for capture. The Depot and CodSpeed sponsor blocks were concealed in the capture without reflowing the layout; these logos are not included. No font binaries, website source code, or third-party assets are distributed as separate downloads. In-context platform icons and marks identify their respective owners and do not imply endorsement.
+
+The Biome mark identifies the site in the index; the upstream SVG geometry is retained, with a viewBox added for display scaling. Logo creator: Alexandru-Ștefan Gârleanu (https://biomejs.dev/internals/people-and-credits/).
+Mark source: https://github.com/biomejs/website/blob/cb96c67d64c822e288c51ccd7a5a26855e89b83a/src/assets/svg/logomark.svg
+No trademark rights are granted.
+Upstream documentation license: https://github.com/biomejs/website/blob/cb96c67d64c822e288c51ccd7a5a26855e89b83a/LICENSE
+
+MIT License
+
+Copyright (c) 2024 Biome
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

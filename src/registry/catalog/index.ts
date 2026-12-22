@@ -20,6 +20,7 @@ import { ashbySpec } from "./websites/ashby";
 import { asteriskMagSpec } from "./websites/asterisk-mag";
 import { axiomSpec } from "./websites/axiom";
 import { bellroySpec } from "./websites/bellroy";
+import { biomeSpec } from "./websites/biome";
 import { brexSpec } from "./websites/brex";
 import { brilliantSpec } from "./websites/brilliant";
 import { calComSpec } from "./websites/cal-com";
@@ -141,6 +142,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   asteriskMagSpec,
   axiomSpec,
   bellroySpec,
+  biomeSpec,
   brexSpec,
   brilliantSpec,
   calComSpec,

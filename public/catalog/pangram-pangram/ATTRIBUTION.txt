@@ -1,0 +1,14 @@
+Pangram Pangram Foundry · UIFino 设计图鉴 / Design reference
+记录日期 / Captured: 2026-12-22
+
+原始公开页面 / Original public pages
+1. 厂牌首页 / Foundry homepage: https://pangrampangram.com/
+2. 字体目录 / Font catalogue: https://pangrampangram.com/collections/fonts
+3. Neue Montreal 字体样张 / Typeface specimen: https://pangrampangram.com/products/neue-montreal
+
+图中 Stylo、Altera、Facet、Neue Montreal 等字族和厂牌标识来自 Pangram Pangram Foundry 的官网；具体字形设计及标识权利归相应设计者或权利人。页面中的客户案例、图像、商标和商业设计仍归各自权利人。UIFino 只在原网页界面语境中评论排版、响应式布局和试字工具。深色界面色板与开源字体建议均为 UIFino 的适配，不是原站视觉或原字体授权。
+
+The pages show the foundry’s Stylo, Altera, Facet and Neue Montreal specimens and its own branding. Rights in the type designs and marks remain with their respective designers or rights holders. Third-party projects, images and trademarks appearing within the original interfaces belong to their respective rights holders. UIFino’s notes discuss the original web layouts, responsive behaviour and specimen tools. Its dark palette and suggested open-source alternatives are adaptations, not a licence to the original typefaces.
+
+本条目不提供字体文件，也不单独分发客户作品。截图、字形和客户图稿不是开源素材；本条目不授予商业使用、独立复制或再分发许可，也不表示厂牌、设计师或客户对 UIFino 的授权、合作或背书。如需使用字体或作品，请向相关权利人取得许可。
+No font files or standalone client artworks are distributed. The screenshots, type designs and client artwork are not open-source assets. This entry does not grant commercial-use, reproduction or redistribution rights, nor imply authorisation, affiliation or endorsement by the foundry, designers or their clients. Seek the relevant rights holder’s permission before reusing these materials.

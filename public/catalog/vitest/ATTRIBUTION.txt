@@ -1,0 +1,40 @@
+Vitest Docs — website capture attribution
+Captured 2026-12-22. Reference covers the documentation portal, not the marketing site.
+Copyright (c) 2021-Present VoidZero Inc. and Vitest contributors.
+Project source revision inspected: https://github.com/vitest-dev/vitest/tree/d8257c3a38abda67ade5205adc70774c673fdea7/docs
+This is the upstream reference; the live production build is identified independently below.
+Source, live-build article module, and original page for each full-page desktop/mobile pair:
+- guide: https://vitest.dev/guide/
+  Source: https://github.com/vitest-dev/vitest/blob/d8257c3a38abda67ade5205adc70774c673fdea7/docs/guide/index.md
+  Build: /assets/guide_index.md.D6CNSyxH.lean.js; original HTML SHA256: 5cb75527a628fb60ddd94ebf162faa9d0151fc6bae56cf40b7372f589bc4c8a4
+- types: https://vitest.dev/api/expect-typeof
+  Source: https://github.com/vitest-dev/vitest/blob/d8257c3a38abda67ade5205adc70774c673fdea7/docs/api/expect-typeof.md
+  Build: /assets/api_expect-typeof.md.C1PbD6hv.lean.js; original HTML SHA256: 5532219828bd4100bb1f8ef2d82a9bfefaaa84c70312bab1826298c0028e3700
+- assert: https://vitest.dev/api/assert-type
+  Source: https://github.com/vitest-dev/vitest/blob/d8257c3a38abda67ade5205adc70774c673fdea7/docs/api/assert-type.md
+  Build: /assets/api_assert-type.md.BUzo-WgQ.lean.js; original HTML SHA256: 88528ab80d65335a1b2f2d42d0721fa96fb6e972158683478ec95e44b70ef05c
+Cover and sections: 2x viewport captures from https://vitest.dev/guide/; cover downsampled 2:1; section crops use real desktop coordinates. Long pages were captured in native 2x tiles, with fixed navigation pinned once at its original position, and JPEG-encoded. Normal documentation theme, no sponsor or marketing page included.
+Vitest mark: https://vitest.dev/logo-without-border.svg (official linked site icon). Trademarks identify their respective owners; no endorsement or grant of trademark rights. No fonts, font binaries, logos of marketing sponsors, or site source code are redistributed as downloadable UI components.
+The site source and documentation are MIT licensed; supplied as a study reference. Upstream license: https://github.com/vitest-dev/vitest/blob/d8257c3a38abda67ade5205adc70774c673fdea7/LICENSE
+
+MIT License
+
+Copyright (c) 2021-Present VoidZero Inc. and Vitest contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

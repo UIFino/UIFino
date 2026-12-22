@@ -73,6 +73,7 @@ import { notionSpec } from "./websites/notion";
 import { obsidianSpec } from "./websites/obsidian";
 import { ollamaSpec } from "./websites/ollama";
 import { ouraSpec } from "./websites/oura";
+import { pangramPangramSpec } from "./websites/pangram-pangram";
 import { perplexitySpec } from "./websites/perplexity";
 import { phantomSpec } from "./websites/phantom";
 import { plainSpec } from "./websites/plain";
@@ -101,6 +102,7 @@ import { tailscaleSpec } from "./websites/tailscale";
 import { tailwindcssSpec } from "./websites/tailwindcss";
 import { teenageEngineeringSpec } from "./websites/teenage-engineering";
 import { timescaleSpec } from "./websites/timescale";
+import { transitAppSpec } from "./websites/transit-app";
 import { trezorSpec } from "./websites/trezor";
 import { triggerDevSpec } from "./websites/trigger-dev";
 import { tursoSpec } from "./websites/turso";
@@ -110,6 +112,7 @@ import { ugmonkSpec } from "./websites/ugmonk";
 import { v0Spec } from "./websites/v0";
 import { vendureSpec } from "./websites/vendure";
 import { vercelSpec } from "./websites/vercel";
+import { vitestSpec } from "./websites/vitest";
 import { wakingUpSpec } from "./websites/waking-up";
 import { weaviateSpec } from "./websites/weaviate";
 import { wiseSpec } from "./websites/wise";
@@ -188,6 +191,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   obsidianSpec,
   ollamaSpec,
   ouraSpec,
+  pangramPangramSpec,
   perplexitySpec,
   phantomSpec,
   plainSpec,
@@ -212,6 +216,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   tailwindcssSpec,
   teenageEngineeringSpec,
   timescaleSpec,
+  transitAppSpec,
   trezorSpec,
   triggerDevSpec,
   tursoSpec,
@@ -220,6 +225,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ugmonkSpec,
   v0Spec,
   vendureSpec,
+  vitestSpec,
   wakingUpSpec,
   weaviateSpec,
   wiseSpec,

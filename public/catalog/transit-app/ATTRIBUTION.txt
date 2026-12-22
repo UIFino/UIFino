@@ -1,0 +1,20 @@
+Transit | UIFino design catalog / UIFino 设计图鉴
+
+Official public web pages / 官方公开网页
+Home / 官网首页: https://transitapp.com/
+NYC transit directory / 纽约交通运营方目录: https://transitapp.com/en/region/nyc
+Captured / 截图日期: 2026-12-22
+
+UIFino captured these public web pages at desktop and mobile viewport sizes
+for editorial design commentary. Full pages were assembled from browser captures;
+the cover and section details use crops or resizing of those captures.
+The website design, Transit brand and trademarks, illustrations, photographs,
+maps and other third-party material belong to their respective rights holders.
+This commentary is not a license to reuse the source material and does not imply
+affiliation with or endorsement by Transit or any participating agency.
+
+UIFino 为设计评论实拍上述公开网页的桌面和手机布局。整页长图由浏览器截图
+拼接；封面与局部切片取自实际截图，按展示需要裁切或缩放。原网站设计、Transit
+品牌与商标、插画、照片、地图及其他第三方内容的权益归相应权利人。
+本条目仅作设计评论，不提供原始素材再利用许可，也不表示得到 Transit 或相关
+交通机构的认可、赞助或背书。

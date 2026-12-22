@@ -1,0 +1,88 @@
+Remix v3.5.0 Documentation — UIFino visual reference
+Captured 2026-12-22 from the current, public, signed-out docs.remix.run site.
+This independent reference is not affiliated with, endorsed by, or sponsored
+by Shopify Inc. It is not a Remix v2 or React Router capture.
+
+Source and license
+The live site's version label was “Remix v3.5.0”. The MIT revision below
+(4d083615b41772527809874750dbd53dcc1bda91, remix-run/remix) identifies
+the matching source, not the asserted production deployment commit. The
+Routing text matches its source file. Introduction includes the public page
+heading and one expanded frame; Animation expands six first-party frames
+into their Markdown examples. The public Markdown views are linked below.
+The site renderer is in docs/site and shared web components are in docs/shared. Relevant source includes app/actions/public/docs.css,
+app/actions/public/api.css, app/ui/document.tsx, app/actions/guides/layout.tsx,
+app/actions/guides/examples, and app/routes.ts (under docs/site).
+https://github.com/remix-run/remix/tree/4d083615b41772527809874750dbd53dcc1bda91/docs/site
+https://github.com/remix-run/remix/blob/4d083615b41772527809874750dbd53dcc1bda91/LICENSE
+
+- Introduction and cover: https://docs.remix.run/
+  https://github.com/remix-run/remix/blob/4d083615b41772527809874750dbd53dcc1bda91/docs/site/app/actions/overview.md
+  Public source view: https://docs.remix.run/index.md
+- Animation: https://docs.remix.run/animation/
+  https://github.com/remix-run/remix/blob/4d083615b41772527809874750dbd53dcc1bda91/docs/site/app/actions/guides/chapters/08-animation.md
+  Public source view: https://docs.remix.run/animation.md
+- Routing and Controllers: https://docs.remix.run/routing-and-controllers/
+  https://github.com/remix-run/remix/blob/4d083615b41772527809874750dbd53dcc1bda91/docs/site/app/actions/guides/chapters/02-routing-and-controllers.md
+  Public source view: https://docs.remix.run/routing-and-controllers.md
+
+The catalogue mark is the unmodified, square official docs favicon, with its
+native dark badge and light lettering. The live SVG was byte-identical to
+the pinned source (SHA-256 3c92c015f5c628f626f9350f103a9c25f2b537019311f593b530c87a4ef90c97).
+It identifies the original website in this illustrated reference, not UIFino.
+https://remix.run/brand
+https://docs.remix.run/favicon.svg
+https://github.com/remix-run/remix/blob/4d083615b41772527809874750dbd53dcc1bda91/docs/shared/assets/favicon.svg
+Remix and its logos are trademarks of Shopify Inc. The screenshot's marks
+are the site's actual first-party assets, not independently created graphics.
+
+Exactly four externally branded footer symbols were hidden: GitHub, X,
+YouTube and Discord. This was a local visibility-only treatment of their
+original SVGs (identified by the named, first-party sprite references),
+leaving link locations, geometry, accessible descriptions, and other visuals
+unchanged. The wordmark, website links and attribution remain in place.
+Other product/service names remaining in prose and text links are text only.
+No videos, external illustrations, or account-only content are included.
+
+Actual Chrome faces at the Introduction capture: Inter for the main H1, Noto
+Sans for the main prose and H2, Liberation Mono in highlighted commands.
+No font files from the project or the OS are redistributed.
+https://github.com/rsms/inter/blob/master/LICENSE.txt
+https://github.com/notofonts/noto-fonts/blob/main/LICENSE
+https://github.com/liberationfonts/liberation-fonts/blob/main/LICENSE
+The portable code appearance uses Shiki (MIT):
+https://github.com/shikijs/shiki/blob/main/LICENSE
+
+Capture notes
+Native desktop reference 1440×900 CSS and mobile reference 390×844 CSS at
+devicePixelRatio 2, visual scale 1, light mode. All six original documents had
+viewport width equal to complete document scroll width with no page-level
+horizontal clipping. Long images and sections are true 2×, 4:4:4; the cover
+is captured from a 1440×1920 CSS viewport at 2× and reduced to 1440×1920.
+The long images use quality 92 from original lossless capture tiles.
+Native split navigation and code panes work as published. The UIFino dark
+semantic token set is an adaptation, not a separate dark screenshot.
+No documented commands or API examples were run.
+
+---- Remix MIT license (same revision) ----
+MIT License
+
+Copyright (c) 2025 Shopify Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

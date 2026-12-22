@@ -36,6 +36,7 @@ import { cosmosSpec } from "./websites/cosmos";
 import { craftSpec } from "./websites/craft";
 import { cursorSpec } from "./websites/cursor";
 import { daylightComputerSpec } from "./websites/daylight-computer";
+import { denoSpec } from "./websites/deno";
 import { dopplerSpec } from "./websites/doppler";
 import { dragonflySpec } from "./websites/dragonfly";
 import { drizzleSpec } from "./websites/drizzle";
@@ -45,6 +46,7 @@ import { elicitSpec } from "./websites/elicit";
 import { endelSpec } from "./websites/endel";
 import { everyToSpec } from "./websites/every-to";
 import { exaSpec } from "./websites/exa";
+import { excalidrawSpec } from "./websites/excalidraw";
 import { familyWalletSpec } from "./websites/family-wallet";
 import { flightySpec } from "./websites/flighty";
 import { folkSpec } from "./websites/folk";
@@ -63,6 +65,7 @@ import { langfuseSpec } from "./websites/langfuse";
 import { layersSpec } from "./websites/layers";
 import { lemonSqueezySpec } from "./websites/lemon-squeezy";
 import { linearSpec } from "./websites/linear";
+import { lottiefilesSpec } from "./websites/lottiefiles";
 import { lucideSpec } from "./websites/lucide";
 import { lumaSpec } from "./websites/luma";
 import { medusaSpec } from "./websites/medusa";
@@ -96,6 +99,7 @@ import { radixUiSpec } from "./websites/radix-ui";
 import { railwaySpec } from "./websites/railway";
 import { rampSpec } from "./websites/ramp";
 import { raycastSpec } from "./websites/raycast";
+import { remixSpec } from "./websites/remix";
 import { resendSpec } from "./websites/resend";
 import { riveSpec } from "./websites/rive";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
@@ -127,6 +131,7 @@ import { weaviateSpec } from "./websites/weaviate";
 import { wiseSpec } from "./websites/wise";
 import { workosSpec } from "./websites/workos";
 import { worksInProgressSpec } from "./websites/works-in-progress";
+import { zedSpec } from "./websites/zed";
 
 export * from "./_taxonomy";
 export * from "./portrait";
@@ -165,6 +170,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   craftSpec,
   cursorSpec,
   daylightComputerSpec,
+  denoSpec,
   dopplerSpec,
   dragonflySpec,
   drizzleSpec,
@@ -174,6 +180,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   endelSpec,
   everyToSpec,
   exaSpec,
+  excalidrawSpec,
   familyWalletSpec,
   flightySpec,
   folkSpec,
@@ -191,6 +198,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   langfuseSpec,
   layersSpec,
   lemonSqueezySpec,
+  lottiefilesSpec,
   lucideSpec,
   lumaSpec,
   medusaSpec,
@@ -222,6 +230,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   radixUiSpec,
   railwaySpec,
   rampSpec,
+  remixSpec,
   riveSpec,
   shadcnUiSpec,
   sketchSpec,
@@ -248,7 +257,8 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   weaviateSpec,
   wiseSpec,
   workosSpec,
-  worksInProgressSpec
+  worksInProgressSpec,
+  zedSpec
 ];
 
 export const APP_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [

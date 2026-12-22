@@ -1,0 +1,91 @@
+Deno Documentation — UIFino visual reference
+Captured 2026-12-22, signed out, from public Deno Runtime documentation.
+This independent visual catalog identifies the actual source; it does not imply
+affiliation with or endorsement by Deno or the other services named in the pages.
+
+Official source and license
+The Deno authors publish docs.deno.com from the public denoland/docs repository
+using Lume, with the common website templates, stylesheet, and documentation
+published from the same MIT-licensed project. The inspected source is pinned to
+3ded386c530356ac203dafe5cc50e3ca50854377, where README and the full MIT license
+are available:
+https://github.com/denoland/docs/blob/3ded386c530356ac203dafe5cc50e3ca50854377/README.md
+https://github.com/denoland/docs/blob/3ded386c530356ac203dafe5cc50e3ca50854377/LICENSE
+The common shell is _includes/layout.tsx and _includes/doc.tsx, with
+_components/Header.tsx, _components/Footer.tsx, and style.css at this revision.
+The option references use _includes/renderCommand.tsx and
+runtime/reference/cli/_commands_reference.json.
+
+- Format / cover: https://docs.deno.com/runtime/reference/cli/fmt/
+  https://github.com/denoland/docs/blob/3ded386c530356ac203dafe5cc50e3ca50854377/runtime/reference/cli/fmt.md
+- Type checking: https://docs.deno.com/runtime/reference/cli/check/
+  https://github.com/denoland/docs/blob/3ded386c530356ac203dafe5cc50e3ca50854377/runtime/reference/cli/check.md
+- Stability and releases: https://docs.deno.com/runtime/fundamentals/stability_and_releases/
+  https://github.com/denoland/docs/blob/3ded386c530356ac203dafe5cc50e3ca50854377/runtime/fundamentals/stability_and_releases.md
+
+The site identity is first-party. The catalog uses the original Deno dark,
+filled, 1:1 black-and-white mark for a potentially light or dark setting, as
+recommended in Deno's 2024 brand guide download:
+https://deno.com/brand#logo-usage
+https://deno.com/logos/deno_assets.zip
+Exact ZIP member: Deno Logo Assets/Deno Logo/Mark only/Dark (outlined)/Filled/mark_dark_filled.svg
+Only the XML/DOCTYPE wrapping was omitted to inline the original SVG; geometry,
+color, orientation, and proportions are unchanged.
+
+Inter and Liberation Mono are SIL OFL 1.1. The engine reported Inter SemiBold
+in the headings, Inter in prose, and the system Liberation Mono face in the
+sampled fenced command. No font binaries are redistributed.
+https://github.com/rsms/inter/blob/master/LICENSE.txt
+https://github.com/liberationfonts/liberation-fonts/blob/main/LICENSE
+
+The only third-party logo found in these states was the inline GitHub Octocat
+on the “Edit this page” control. Only that 16px SVG was hidden, retaining the
+surrounding native text, link, space and measurements. No other third-party
+media was published; the footer has normal text links. The AI-copy dropdown
+was not opened and its providers' marks were not captured.
+
+Capture notes
+Desktop 1440×900 CSS and mobile 390×844 CSS, both with true devicePixelRatio=2
+and visual scale 1; document scroll width matched the native viewport on
+all routes. Each long page was newly captured as lossless 2× PNG tiles and
+encoded once to quality 92 JPEG 4:4:4; no older JPEG was re-encoded. The
+retained section slices and cover use quality 93 and 94 respectively. No
+webpage content was resized or removed except the icon exclusion above. The 3:4 cover was an original 1440×1920 CSS viewport
+captured at 2× and then reduced to 1440×1920. Mobile document prose and its footer
+stay inside the native viewport. The separate horizontal tabs in the original
+mobile header retain their native initial scroll state, with the end of the
+last tab behind the component's right boundary. Native scroll inside code
+boxes is unchanged. Dark catalog tokens are adaptations; photos are light.
+Native pointer measurements observed a mint fill on “Copy page” hover and a
+subtle neutral background/border on Theme hover. No controls that change
+content were activated.
+
+Live CSS full-page dimensions, 2× with viewport scale 1:
+home-desktop       1440 × 8306 (document scroll width 1440)
+home-mobile        390 × 10093 (document scroll width 390)
+check-desktop      1440 × 6584 (document scroll width 1440)
+check-mobile       390 × 8494 (document scroll width 390)
+stability-desktop  1440 × 3557 (document scroll width 1440)
+stability-mobile   390 × 5780 (document scroll width 390)
+
+---- Deno Docs MIT license ----
+MIT License
+
+Copyright (c) 2018-2024 the Deno authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -1,0 +1,213 @@
+Excalidraw | Independent editorial UI study — 2026-12-22
+
+Public sources and scope
+1. https://libraries.excalidraw.com/ : native directory, light theme, ordinary search for “chart”. This search is a local UI state, not encoded in the URL. Seven matching results were visible; no gallery item was imported. The cover shows this directory, NOT the whiteboard homepage.
+2. https://excalidraw.com/ : the actual open-source whiteboard, fresh welcome state, nothing drawn, no account or shared session. Desktop and phone reflow/collapse differently. The original white canvas is intentionally empty.
+3. No commercial Excalidraw+ pages, docs, private content, analytics data or commercial trial screens were captured.
+
+Source and rights
+- Official whiteboard application and original on-screen vector: https://github.com/excalidraw/excalidraw/tree/master/excalidraw-app and https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/components/ExcalidrawLogo.tsx (source blob 8610249ba1bc4e04c8f1690e8c4c47cbbae0d142; LogoIcon). The small catalog icon retains the original vector contours and observed on-screen light-theme purple. The package icon's class-based coloring is resolved into the standalone SVG; no shape edits. Whiteboard and component license: https://github.com/excalidraw/excalidraw/blob/master/LICENSE.
+- Excalidraw's separate media repository: https://github.com/excalidraw/excalidraw-logo/blob/master/LICENSE (MIT). Names and logos identify their respective owners. This independent study is not an official Excalidraw service or endorsement. No trademark rights are transferred.
+- The library hosting and templates are explicitly MIT, https://github.com/excalidraw/excalidraw-libraries/blob/main/LICENSE . The live site's Source Code link points to this repository; its index.html, script.js and style.css match the directory's live controls. Its header separately identifies all listed libraries as MIT and links https://github.com/excalidraw/excalidraw-libs/blob/main/LICENSE . The library collection's own MIT text was independently retrieved from https://raw.githubusercontent.com/excalidraw/excalidraw-libs/main/LICENSE .
+- No library source files or font binaries are bundled. Visible previews are part of the official library directory, credited below. Dates, download counts, toolbar position and query ordering describe this capture only.
+
+Visible libraries (credit as published):
+  Data Viz — dbs-sticky; https://github.com/excalidraw/excalidraw-libs/blob/main/libraries/dbssticky/data-viz.excalidrawlib | visible preview: https://libraries.excalidraw.com/libraries/dbssticky/data-viz.png?v=2020-12-19
+  Universal UI kit — Manuel Ernesto Garcia; https://github.com/excalidraw/excalidraw-libs/blob/main/libraries/manuelernestog/universal-ui-kit.excalidrawlib | visible preview: https://libraries.excalidraw.com/libraries/manuelernestog/universal-ui-kit.jpg?v=2022-12-08
+  Charts — NicolasGoudry@G.Script; https://github.com/excalidraw/excalidraw-libs/blob/main/libraries/g-script/charts.excalidrawlib | visible preview: https://libraries.excalidraw.com/libraries/g-script/charts.png?v=2020-12-17
+  Organization Chart — Jorge Godoy; https://github.com/excalidraw/excalidraw-libs/blob/main/libraries/jgodoy/organization-chart.excalidrawlib | visible preview: https://libraries.excalidraw.com/libraries/jgodoy/organization-chart.jpg?v=2022-10-02
+  Dashboard Charts — datavizfairy; https://github.com/excalidraw/excalidraw-libs/blob/main/libraries/datavizfairy/dashboard-charts.excalidrawlib | visible preview: https://libraries.excalidraw.com/libraries/datavizfairy/dashboard-charts.jpg?v=2026-05-31
+  Flow Chart Symbols — Fin; https://github.com/excalidraw/excalidraw-libs/blob/main/libraries/finfin/flow-chart-symbols.excalidrawlib | visible preview: https://libraries.excalidraw.com/libraries/finfin/flow-chart-symbols.jpg?v=2024-10-11
+  IT icons — Mateusz Baran; https://github.com/excalidraw/excalidraw-libs/blob/main/libraries/mateuszbaransanok/it-icons.excalidrawlib | visible preview: https://libraries.excalidraw.com/libraries/mateuszbaransanok/it-icons.jpg?v=2023-08-29
+
+Whiteboard toolbar icon credits
+The official whiteboard icon source is https://github.com/excalidraw/excalidraw/blob/9743fa54f920249a594305c9306e8204b6dbeaf7/packages/excalidraw/components/icons.tsx . Its header credits Font Awesome, and individual comments identify Tabler toolbar glyphs and Feather-derived artwork in the upstream icon set. Examples in the captured toolbar include Tabler shape and drawing controls. The upstream Feather credit is not a claim that every Feather-derived icon is visible in the captured welcome state.
+Font Awesome Free vector icons are by Fonticons, Inc., under CC BY 4.0 (https://fontawesome.com/license/free and https://creativecommons.org/licenses/by/4.0/). Tabler Icons and Feather have separate MIT notices reproduced below. Toolbar glyphs appear only as pixels inside the complete documented interface: no SVG, icon font, icon library, or standalone third-party artwork is distributed. The separate catalog logo is the Excalidraw logo credited above.
+
+Production notes
+Original public pages were rendered at 1440 CSS px / DPR2 and 390 CSS px / DPR2 in Chromium. No styles were applied, no page data was injected, no images were obscured. Native scrolling loaded the previews. The 1440×1920 cover is a true 2:1 reduction from 2880×3840. JPEG screenshots and section excerpts use 4:4:4; section crops derive directly from the lossless DPR2 frame. All editorial descriptions and analytical overlays are independent. Dark palette is an analytical adaptation, not a capture. The muted and emphasis pairs in the published palette are accessibility-oriented; measuredColors keeps original CSS.
+Typography: in the directory, the declared Virgil font did not load on the capture; Chromium's platform-font report confirms Roboto in the title and lead. No imitation typeface was injected. The whiteboard uses Excalifont and Assistant as delivered (only raster glyphs). Excalifont OFL-1.1: https://plus.excalidraw.com/excalifont and https://github.com/excalidraw/excalidraw/discussions/11623 . Assistant: https://github.com/google/fonts/tree/main/ofl/assistant . The directory uses Open Color and Normalize.css.
+
+--- https://github.com/excalidraw/excalidraw-libraries/blob/main/LICENSE (blob 8a844bc750a313db95d147bea9e4c9537b2cebc0) ---
+MIT License
+
+Copyright (c) 2020 Excalidraw
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- https://github.com/excalidraw/excalidraw/blob/master/LICENSE (blob 8a844bc750a313db95d147bea9e4c9537b2cebc0) ---
+MIT License
+
+Copyright (c) 2020 Excalidraw
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- https://github.com/excalidraw/excalidraw-logo/blob/master/LICENSE (blob 8a844bc750a313db95d147bea9e4c9537b2cebc0) ---
+MIT License
+
+Copyright (c) 2020 Excalidraw
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- https://github.com/yeun/open-color/blob/master/LICENSE (blob e098b0319ce4e5e52487b2fc2552ad7ea1c9792e) ---
+MIT License
+
+Copyright (c) 2016 heeyeun
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- https://github.com/necolas/normalize.css/blob/master/LICENSE.md (blob 43b5ddcc90745e626ad2b68c6bf7e38691c4d643) ---
+# The MIT License (MIT)
+
+Copyright © Nicolas Gallagher and Jonathan Neal
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- https://raw.githubusercontent.com/excalidraw/excalidraw-libs/main/LICENSE (shared MIT text, copyright 2020 Excalidraw) ---
+MIT License
+
+Copyright (c) 2020 Excalidraw
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- https://github.com/tabler/tabler-icons/blob/main/LICENSE (MIT; Git blob 3e82379dab3fe93d9ee22251949604ed63ddea39) ---
+MIT License
+
+Copyright (c) 2020-2026 Paweł Kuna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- https://github.com/feathericons/feather/blob/main/LICENSE (MIT; Git blob 1f4f4336baff1185dc78ae9e78cac46628dcc869) ---
+The MIT License (MIT)
+
+Copyright (c) 2013-2023 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

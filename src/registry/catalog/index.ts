@@ -50,6 +50,7 @@ import { folkSpec } from "./websites/folk";
 import { framerSpec } from "./websites/framer";
 import { functionHealthSpec } from "./websites/function-health";
 import { ghostSpec } from "./websites/ghost";
+import { ghosttySpec } from "./websites/ghostty";
 import { gitbutlerSpec } from "./websites/gitbutler";
 import { hashnodeSpec } from "./websites/hashnode";
 import { headspaceSpec } from "./websites/headspace";
@@ -177,6 +178,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   framerSpec,
   functionHealthSpec,
   ghostSpec,
+  ghosttySpec,
   gitbutlerSpec,
   hashnodeSpec,
   headspaceSpec,

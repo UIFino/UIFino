@@ -1,0 +1,82 @@
+Scalar API Client | Independent editorial UI reference
+
+Source and scope
+The public offline-first Scalar API Client is captured in a fresh browser workspace on 2026-12-22. It is not Scalar's marketing website, Docs, or Registry. Only its publicly served, open-source client appears. No auth exchange, login, registration, file download, API request execution, input of any API URL, or data sharing occurred. Ordinary blank local UI was captured with its native visual affordances. The collection contains only the app's initial Drafts. No real response data or credentials appear.
+
+Three distinct views
+- Request workbench: https://client.scalar.com/ -> https://client.scalar.com/@local/default/document/drafts/path/%252F/method/get/example/default
+- Collection overview: https://client.scalar.com/@local/default/document/drafts/overview
+- Workspace home: https://client.scalar.com/@local/default/get-started
+The collection page keeps its own horizontally scrollable tab rail on mobile. Its screenshots show only the overview pane, not three purported pages made from tabs. Both the central ASCII art and blank lower work areas are the native intentional empty state. All three views carry no externally loaded image element, stock image, sponsor, integration logo or partner photo. Other Scalar services and SDK icon bars were not captured.
+
+Web app, callouts and artwork
+MIT, (c) 2023-present Scalar; repository code and viewed routes only. Official repository explicitly maps client.scalar.com to projects/scalar-app, whose package manifest says MIT; the deployment workflow builds its web target and publishes projects/scalar-app/dist/web. The checked source ref below corroborates the live public implementation and is not a claim of the live build commit:
+- Source inventory: https://github.com/scalar/scalar/blob/63c27efece3ddccbd467c90f7f662644d36d02f7/AGENTS.md
+- Web app: https://github.com/scalar/scalar/blob/63c27efece3ddccbd467c90f7f662644d36d02f7/projects/scalar-app/package.json
+- Web entry: https://github.com/scalar/scalar/blob/63c27efece3ddccbd467c90f7f662644d36d02f7/projects/scalar-app/entrypoints/web/index.html
+- Deployment: https://github.com/scalar/scalar/blob/63c27efece3ddccbd467c90f7f662644d36d02f7/.github/workflows/deploy-api-client.yml
+- Welcome view: https://github.com/scalar/scalar/blob/63c27efece3ddccbd467c90f7f662644d36d02f7/projects/scalar-app/src/features/collection/components/GetStarted.vue
+- ASCII artwork: https://github.com/scalar/scalar/blob/63c27efece3ddccbd467c90f7f662644d36d02f7/projects/scalar-app/src/assets/computer.ascii and https://github.com/scalar/scalar/blob/63c27efece3ddccbd467c90f7f662644d36d02f7/packages/api-client/src/assets/computer.ascii
+- ASCII renderer: https://github.com/scalar/scalar/blob/63c27efece3ddccbd467c90f7f662644d36d02f7/packages/api-client/src/components/ScalarAsciiArt/ScalarAsciiArt.vue
+- UI glyphs: https://github.com/scalar/scalar/blob/63c27efece3ddccbd467c90f7f662644d36d02f7/packages/icons/README.md; the Scalar Vue wrapper and first-party shapes are MIT, and the upstream family derives from Phosphor Icons: https://github.com/phosphor-icons/core/blob/main/LICENSE (MIT).
+- The UI's system sans is resolved by Chromium to Noto Sans for tested text, with native system monospace CSS for code and the ASCII artwork. Noto Sans copyright and OFL-1.1: https://github.com/notofonts/latin-greek-cyrillic . No font binary is included.
+
+Brand policy and independent editorial identification
+Official brand policy: https://scalar.com/brand/index . The policy provides project reference use and recommends its logomark in tight layouts (16px list and 18px inspector slots here), rather than a wordmark. The original official dark-on-light and light-on-dark SVG shapes and source fills are preserved, selected by the app's light/dark theme. The outer SVG only supplies proportional centering and compliant clear space. Neither standalone logo is recolored, stretched, outlined, layered, drawn over, combined with another mark, or represented as endorsed by Scalar. Scalar’s name and logo identify their source only; they remain proprietary. This independent UI study is not affiliated with or endorsed by Scalar.
+- Dark-on-light: https://scalar.com/brand/scalar-logomark-light.svg ; source https://github.com/scalar/scalar/blob/63c27efece3ddccbd467c90f7f662644d36d02f7/documentation/assets/brand/scalar-logomark-light.svg (blob bd11f43d56d0cffb32f140c28ed1f9f96e936536)
+- Light-on-dark: https://scalar.com/brand/scalar-logomark-dark.svg ; source https://github.com/scalar/scalar/blob/63c27efece3ddccbd467c90f7f662644d36d02f7/documentation/assets/brand/scalar-logomark-dark.svg (blob 2377665b67548c41ba15b842460cb0ca8ad69c8d)
+  16 CSS px light: glyph 5.12×5.12px; clear-space L/R/T/B 5.44/5.44/5.44/5.44px; witness text distance 11.44px; source fill rgb(27, 27, 27).
+  16 CSS px dark: glyph 5.12×5.12px; clear-space L/R/T/B 5.44/5.44/5.44/5.44px; witness text distance 11.44px; source fill rgb(255, 255, 255).
+  18 CSS px light: glyph 5.76×5.76px; clear-space L/R/T/B 6.12/6.12/6.12/6.12px; witness text distance 12.12px; source fill rgb(27, 27, 27).
+  18 CSS px dark: glyph 5.76×5.76px; clear-space L/R/T/B 6.12/6.12/6.12/6.12px; witness text distance 12.12px; source fill rgb(255, 255, 255).
+
+Capture specification
+- The original web app was rendered unmodified at 1440 and 390 CSS px, DPR 2, scale 1, in light mode. Background/ink are from observed CSS; the dark catalog theme is an analytical adaptation.
+- Desktop native workbench, overview and welcome: 1440×900 CSS each. Overview and welcome retain the native 390×844 mobile viewport. The mobile workbench was rendered 390×1398 CSS, using a taller native visual viewport so the response is exposed below the request, with no DOM, JS, CSS, page-data injection, masks, or forced desktop mode. Page width stayed 390 and its main scrolling request/response panes had no remaining vertical overflow.
+- Cover: native 1440×1920 viewport at DPR2 -> 2880×3840 lossless -> exact 2:1 Lanczos -> Q94 JPEG 4:4:4. All six page views: DPR2, Q92, 4:4:4. All four desktop slices: cropped directly from native lossless 2880px-wide frame at Q93, 4:4:4 and no resize. The desktop empty space and absence of a site footer are intentional workbench design.
+
+--- Scalar MIT ---
+MIT License
+
+Copyright (c) 2023-present Scalar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- Phosphor Icons MIT ---
+MIT License
+
+Copyright (c) 2023 Phosphor Icons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

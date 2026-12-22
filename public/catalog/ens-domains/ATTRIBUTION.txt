@@ -1,0 +1,181 @@
+ENS™ Governance Docs — independent UIFino visual reference
+The official ENS trademark policy supplies the credit “ENS is a trademark of ENS Labs.” UIFino is not affiliated with,
+endorsed by, or sponsored by ENS Labs, the ENS Foundation, or the ENS DAO.
+The original public ENS protocol governance documentation is the reference.
+This entry does not reproduce the marketing home, register names, connect a
+wallet, send blockchain requests or endorse, teach or enable transactions.
+
+Source and licenses
+The official docs repository identifies docs.ens.domains as its deployment:
+https://github.com/ensdomains/docs/tree/baedb09f6814035a1abdb847208094680ecda48e
+The pinned repository licenses its documentation and site config under CC0 1.0:
+https://github.com/ensdomains/docs/blob/baedb09f6814035a1abdb847208094680ecda48e/LICENSE
+https://creativecommons.org/publicdomain/zero/1.0/
+Pin denotes the verified corresponding public source tree, not a claim about
+the identity of the production deployment.
+
+Site layout, fonts, and colors: vocs.config.tsx, src/ and the small documented
+Vocs anchor patch, under the above source tree.
+Vocs 1.4.1 framework: MIT, weth, LLC.
+https://github.com/wevm/vocs/blob/vocs%401.4.1/src/LICENSE
+The active custom font observed for titles, paragraphs, and the outline is
+Geist. The site also declares Geist Mono; no font files are distributed.
+https://github.com/vercel/geist-font/blob/main/LICENSE.txt
+
+Actual captured public routes (2026-12-22, light theme)
+- Constitution: https://docs.ens.domains/dao/constitution/
+  https://github.com/ensdomains/docs/blob/baedb09f6814035a1abdb847208094680ecda48e/src/pages/dao/constitution.mdx
+- Governance welcome: https://docs.ens.domains/dao/
+  https://github.com/ensdomains/docs/blob/baedb09f6814035a1abdb847208094680ecda48e/src/pages/dao/index.mdx
+- Working group rules: https://docs.ens.domains/dao/wg/rules/
+  https://github.com/ensdomains/docs/blob/baedb09f6814035a1abdb847208094680ecda48e/src/pages/dao/wg/rules.mdx
+
+Marks
+Official policy permits identifying and linking to the original, unmodified
+ENS services, independently and without endorsement. This visual reference
+uses that specific provision, not an ecosystem partnership or course grant.
+https://ens.domains/legal/trademark-guidelines
+https://ens.domains/brand
+The registry icon is the unmodified official standalone Blue symbol, used
+in icon-sized placements with the project name beside it:
+https://ens.domains/assets/brand/mark/ens-mark-Blue.svg
+SHA-256: 419379e80bf69906237e6044882b8e4979575cbf88d614231f84557246531bd3
+The screenshots preserve the original blue site lockup, matching both
+the official brand asset and pinned docs original byte-for-byte:
+https://docs.ens.domains/img/logo-mark.svg
+https://ens.domains/assets/brand/logo/ens-logo-Blue.svg
+SHA-256: b5df401ac1671cc5c3691cb916d65da70005f25f14f475c76ca134cf61328fb6
+
+The visible desktop GitHub and Telegram sidebar glyphs and OpenAI glyph in
+the right-side action were locally hidden using only visibility, leaving
+identical geometry, labels, whitespace, and layout. These glyphs were
+not rendered by the native compact mobile layout. Generic icons and
+ordinary text references/links remain. No third-party link or AI prompt was
+opened, and no feedback or site requests besides public reading were sent.
+
+1440×900 and 390×844 CSS viewports captured at DPR 2, scale 1. Native desktop
+document heights: 2715, 997, 6317; mobile: 3855, 1171, 10182 CSS px.
+Desktop panels scroll independently and are shown once in the initial
+viewport, not duplicated along the article. The right outline intentionally
+ellipsizes long headings; the full text remains in the article. All three
+phone documents measured exactly 390 CSS px across. Cover: native 1440×1920
+CSS at 2×, exact 2:1 Lanczos to 1440×1920. Quality: Q94 cover, Q92 all
+long captures, Q93 slices, all 4:4:4 from original PNG. Dark tokens are
+a design adaptation, not a captured dark page.
+
+---- Vocs 1.4.1 MIT notice ----
+MIT License
+
+Copyright (c) 2024-present weth, LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---- Geist SIL Open Font License (font files not distributed) ----
+Copyright (c) 2023 Vercel, in collaboration with basement.studio
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION AND CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

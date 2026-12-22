@@ -37,6 +37,7 @@ import { craftSpec } from "./websites/craft";
 import { cursorSpec } from "./websites/cursor";
 import { daylightComputerSpec } from "./websites/daylight-computer";
 import { denoSpec } from "./websites/deno";
+import { discourseSpec } from "./websites/discourse";
 import { dopplerSpec } from "./websites/doppler";
 import { dragonflySpec } from "./websites/dragonfly";
 import { drizzleSpec } from "./websites/drizzle";
@@ -44,6 +45,7 @@ import { dubSpec } from "./websites/dub";
 import { elevenlabsSpec } from "./websites/elevenlabs";
 import { elicitSpec } from "./websites/elicit";
 import { endelSpec } from "./websites/endel";
+import { ensDomainsSpec } from "./websites/ens-domains";
 import { everyToSpec } from "./websites/every-to";
 import { exaSpec } from "./websites/exa";
 import { excalidrawSpec } from "./websites/excalidraw";
@@ -102,6 +104,7 @@ import { raycastSpec } from "./websites/raycast";
 import { remixSpec } from "./websites/remix";
 import { resendSpec } from "./websites/resend";
 import { riveSpec } from "./websites/rive";
+import { scalarSpec } from "./websites/scalar";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
 import { sketchSpec } from "./websites/sketch";
 import { splineSpec } from "./websites/spline";
@@ -118,6 +121,7 @@ import { timescaleSpec } from "./websites/timescale";
 import { transitAppSpec } from "./websites/transit-app";
 import { trezorSpec } from "./websites/trezor";
 import { triggerDevSpec } from "./websites/trigger-dev";
+import { turborepoSpec } from "./websites/turborepo";
 import { tursoSpec } from "./websites/turso";
 import { twentySpec } from "./websites/twenty";
 import { typstSpec } from "./websites/typst";
@@ -125,6 +129,7 @@ import { ugmonkSpec } from "./websites/ugmonk";
 import { v0Spec } from "./websites/v0";
 import { vendureSpec } from "./websites/vendure";
 import { vercelSpec } from "./websites/vercel";
+import { viteSpec } from "./websites/vite";
 import { vitestSpec } from "./websites/vitest";
 import { wakingUpSpec } from "./websites/waking-up";
 import { weaviateSpec } from "./websites/weaviate";
@@ -171,6 +176,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   cursorSpec,
   daylightComputerSpec,
   denoSpec,
+  discourseSpec,
   dopplerSpec,
   dragonflySpec,
   drizzleSpec,
@@ -178,6 +184,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   elevenlabsSpec,
   elicitSpec,
   endelSpec,
+  ensDomainsSpec,
   everyToSpec,
   exaSpec,
   excalidrawSpec,
@@ -232,6 +239,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   rampSpec,
   remixSpec,
   riveSpec,
+  scalarSpec,
   shadcnUiSpec,
   sketchSpec,
   splineSpec,
@@ -246,12 +254,14 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   transitAppSpec,
   trezorSpec,
   triggerDevSpec,
+  turborepoSpec,
   tursoSpec,
   twentySpec,
   typstSpec,
   ugmonkSpec,
   v0Spec,
   vendureSpec,
+  viteSpec,
   vitestSpec,
   wakingUpSpec,
   weaviateSpec,

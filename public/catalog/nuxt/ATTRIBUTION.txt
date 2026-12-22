@@ -1,0 +1,119 @@
+Nuxt Docs — website capture attribution
+Captured 2026-12-22. These public English Nuxt 4 docs are not the marketing homepage. Reference source revisions are nuxt/nuxt.com e2d5c7cbbf6cce7609017eb68552d62fbe472e71 (site shell) and nuxt/nuxt 7fc40311311bf39263a7a41b0b1050d49d28c2fa (4.x reference docs). They do not claim the exact live deployment revisions.
+
+Live captures and corresponding article reference sources:
+- https://nuxt.com/docs/4.x/getting-started/introduction
+  https://github.com/nuxt/nuxt/blob/7fc40311311bf39263a7a41b0b1050d49d28c2fa/docs/1.getting-started/01.introduction.md
+- https://nuxt.com/docs/4.x/getting-started/installation
+  https://github.com/nuxt/nuxt/blob/7fc40311311bf39263a7a41b0b1050d49d28c2fa/docs/1.getting-started/02.installation.md
+- https://nuxt.com/docs/4.x/getting-started/routing
+  https://github.com/nuxt/nuxt/blob/7fc40311311bf39263a7a41b0b1050d49d28c2fa/docs/1.getting-started/09.routing.md
+
+Captures use independent 2× desktop and mobile layouts, tiled stitching and 4:4:4 JPEG encoding. The Introduction cover is an exact 2:1 Lanczos reduction. Fixed chrome was normalized to avoid tile repeats. External social/platform and installation package-manager marks were concealed without reflow; textual identifiers remain and are not an endorsement. The small Open online glyph is Nuxt’s own mountain. Sponsor pages, external logos, font binaries, source code, and hosted previews are not distributed as assets.
+
+The unchanged green mountain mark identifies the reference. The official Nuxt Design Kit permits the mountain alone as an icon or badge. Nuxt and its logo are registered trademarks; no trademark license or endorsement is claimed.
+https://nuxt.com/design-kit
+https://nuxt.com/assets/design-kit/icon-green.svg
+https://github.com/nuxt/governance#branding-and-ownership
+
+Website shell and asset license:
+https://github.com/nuxt/nuxt.com/blob/e2d5c7cbbf6cce7609017eb68552d62fbe472e71/LICENSE
+
+MIT License
+
+Copyright (c) 2022-2023 NuxtLabs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Framework documentation license:
+https://github.com/nuxt/nuxt/blob/7fc40311311bf39263a7a41b0b1050d49d28c2fa/LICENSE
+
+The MIT License (MIT)
+
+Copyright (c) 2016-present - Nuxt Team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Interface pictograms shown in context:
+The Nuxt documentation navigation uses Lucide pictograms (article source
+front matter names include i-lucide-info, i-lucide-play, and
+i-lucide-milestone). The info pictogram is Feather-derived. These are present
+only as rasterized details of the original pages, not as separate assets.
+Lucide/Feather licensing provenance: https://lucide.dev/license
+https://github.com/lucide-icons/lucide/blob/b13ca521ef61ef05e1ec08b9535d45e082168c6d/LICENSE
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

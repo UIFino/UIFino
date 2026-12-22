@@ -58,6 +58,7 @@ import { langfuseSpec } from "./websites/langfuse";
 import { layersSpec } from "./websites/layers";
 import { lemonSqueezySpec } from "./websites/lemon-squeezy";
 import { linearSpec } from "./websites/linear";
+import { lucideSpec } from "./websites/lucide";
 import { lumaSpec } from "./websites/luma";
 import { medusaSpec } from "./websites/medusa";
 import { mercurySpec } from "./websites/mercury";
@@ -71,6 +72,7 @@ import { neonSpec } from "./websites/neon";
 import { northflankSpec } from "./websites/northflank";
 import { nothingSpec } from "./websites/nothing";
 import { notionSpec } from "./websites/notion";
+import { nuxtSpec } from "./websites/nuxt";
 import { obsidianSpec } from "./websites/obsidian";
 import { ollamaSpec } from "./websites/ollama";
 import { ouraSpec } from "./websites/oura";
@@ -179,6 +181,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   langfuseSpec,
   layersSpec,
   lemonSqueezySpec,
+  lucideSpec,
   lumaSpec,
   medusaSpec,
   mercurySpec,
@@ -191,6 +194,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   neonSpec,
   northflankSpec,
   nothingSpec,
+  nuxtSpec,
   obsidianSpec,
   ollamaSpec,
   ouraSpec,

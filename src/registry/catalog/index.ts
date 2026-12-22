@@ -49,6 +49,7 @@ import { framerSpec } from "./websites/framer";
 import { functionHealthSpec } from "./websites/function-health";
 import { ghostSpec } from "./websites/ghost";
 import { hashnodeSpec } from "./websites/hashnode";
+import { headspaceSpec } from "./websites/headspace";
 import { infisicalSpec } from "./websites/infisical";
 import { joshComeauSpec } from "./websites/josh-comeau";
 import { klimTypeSpec } from "./websites/klim-type";
@@ -80,6 +81,7 @@ import { playdateSpec } from "./websites/playdate";
 import { polarSpec } from "./websites/polar";
 import { posthogSpec } from "./websites/posthog";
 import { prefectSpec } from "./websites/prefect";
+import { puddingCoolSpec } from "./websites/pudding-cool";
 import { rabbitTechSpec } from "./websites/rabbit-tech";
 import { radixUiSpec } from "./websites/radix-ui";
 import { railwaySpec } from "./websites/railway";
@@ -164,6 +166,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   functionHealthSpec,
   ghostSpec,
   hashnodeSpec,
+  headspaceSpec,
   infisicalSpec,
   joshComeauSpec,
   klimTypeSpec,
@@ -193,6 +196,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   polarSpec,
   posthogSpec,
   prefectSpec,
+  puddingCoolSpec,
   rabbitTechSpec,
   radixUiSpec,
   railwaySpec,

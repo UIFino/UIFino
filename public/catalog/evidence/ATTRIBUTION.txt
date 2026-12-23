@@ -1,0 +1,23 @@
+Evidence Legacy Docs — independent reference / 独立设计观察
+Captured 2026-12-23, directly from official public URLs:
+https://legacy-docs.evidence.dev/components/charts/funnel-chart
+https://legacy-docs.evidence.dev/core-concepts/formatting
+The current Evidence Docs links to this separate Legacy Docs site; this is not a capture of the newer documentation host or Evidence Studio.
+Matched upstream pages, icon, and original license (Evidence legacy-docs branch):
+https://github.com/evidence-dev/evidence/blob/d12c865121a5f7aafa91fef70c4c96c540b4fbea/sites/docs/pages/components/charts/funnel-chart/index.md
+https://github.com/evidence-dev/evidence/blob/d12c865121a5f7aafa91fef70c4c96c540b4fbea/sites/docs/pages/core-concepts/formatting/index.md
+https://github.com/evidence-dev/evidence/blob/d12c865121a5f7aafa91fef70c4c96c540b4fbea/sites/docs/static/icon.svg
+https://github.com/evidence-dev/evidence/blob/d12c865121a5f7aafa91fef70c4c96c540b4fbea/LICENSE.md
+Source demo: four renderings of the same five-stage synthetic funnel; no private or customer data.
+The Evidence name and logo identify the source, not affiliation or permission to use trademarks. No font files or third-party software are redistributed.
+网页、字体及品牌标识仅用于识别和设计评论；不含新版 Mintlify 外壳与 Studio，不代表官方合作。
+
+MIT License
+
+Copyright (c) 2023 Evidence
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

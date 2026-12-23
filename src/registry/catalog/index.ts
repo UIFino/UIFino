@@ -49,6 +49,7 @@ import { elicitSpec } from "./websites/elicit";
 import { endelSpec } from "./websites/endel";
 import { ensDomainsSpec } from "./websites/ens-domains";
 import { everyToSpec } from "./websites/every-to";
+import { evidenceSpec } from "./websites/evidence";
 import { exaSpec } from "./websites/exa";
 import { excalidrawSpec } from "./websites/excalidraw";
 import { familyWalletSpec } from "./websites/family-wallet";
@@ -89,6 +90,7 @@ import { obsidianSpec } from "./websites/obsidian";
 import { ollamaSpec } from "./websites/ollama";
 import { ouraSpec } from "./websites/oura";
 import { pangramPangramSpec } from "./websites/pangram-pangram";
+import { penpotSpec } from "./websites/penpot";
 import { perplexitySpec } from "./websites/perplexity";
 import { phantomSpec } from "./websites/phantom";
 import { phosphorIconsSpec } from "./websites/phosphor-icons";
@@ -140,6 +142,7 @@ import { wiseSpec } from "./websites/wise";
 import { workosSpec } from "./websites/workos";
 import { worksInProgressSpec } from "./websites/works-in-progress";
 import { zedSpec } from "./websites/zed";
+import { zendeskSpec } from "./websites/zendesk";
 
 export * from "./_taxonomy";
 export * from "./portrait";
@@ -191,6 +194,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   endelSpec,
   ensDomainsSpec,
   everyToSpec,
+  evidenceSpec,
   exaSpec,
   excalidrawSpec,
   familyWalletSpec,
@@ -229,6 +233,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ollamaSpec,
   ouraSpec,
   pangramPangramSpec,
+  penpotSpec,
   perplexitySpec,
   phantomSpec,
   phosphorIconsSpec,
@@ -274,7 +279,8 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   wiseSpec,
   workosSpec,
   worksInProgressSpec,
-  zedSpec
+  zedSpec,
+  zendeskSpec
 ];
 
 export const APP_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [

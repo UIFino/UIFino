@@ -1,0 +1,36 @@
+Uber Base Web — time-selection and pagination documentation
+Independent educational commentary, measured 2026-12-23. Not Uber’s ride marketplace, not official or endorsed by Uber.
+独立图鉴仅讨论 Base Web 开源文档中的选时与分页控件；不是 Uber 打车官网，不表示 Uber 认可或合作。
+原生页面结构：桌面时段页正文到 y=2408、分页到 y=2662，左侧章节索引继续；两页页脚均从 y=4333 开始。手机折叠目录，正文到页脚仅留 72 CSS px。
+Native geometry: the desktop Time Picker article ends at y=2408 and Pagination at y=2662; the section index continues before both footers begin at y=4333. Both mobile layouts leave 72 CSS px between the last article line and the footer.
+Live pages: https://baseweb.design/components/time-picker/ and https://baseweb.design/components/pagination/
+Project and documentation-site source: https://github.com/uber/baseweb
+Docs: https://github.com/uber/baseweb/blob/ed21081e33f7db2770922b4e04d16dcf5bbdfa85/documentation-site/pages/components/time-picker.mdx
+https://github.com/uber/baseweb/blob/ed21081e33f7db2770922b4e04d16dcf5bbdfa85/documentation-site/pages/components/pagination.mdx
+Project pinned-tab icon: https://github.com/uber/baseweb/blob/ed21081e33f7db2770922b4e04d16dcf5bbdfa85/documentation-site/public/safari-pinned-tab.svg
+The identification mark uses the official Base Web pinned-tab paths, with theme-responsive ink. No claim to trademark rights. Uber and Base Web names/marks remain with their owners and identify the source, not a reusable brand kit. The corporate wordmark remains incidentally visible in the source footer; no standalone Uber corporate logo, font binary, company marketing page or third-party logo collection is supplied.
+The MIT notice below applies to the covered first-party software and associated documentation. Not a blanket license to marks, external fonts, linked sites or third-party content. Names of linked tools appear incidentally in the original interface.
+采集保留实际网页的归属和标识，不提供可商用的品牌包、字体文件或打车站营销素材。MIT 仅指上游软件及其随附文档；商标、外部字体与第三方内容不在此授权声明内。
+License: https://github.com/uber/baseweb/blob/ed21081e33f7db2770922b4e04d16dcf5bbdfa85/LICENSE
+
+MIT License
+
+Copyright (c) Uber Technologies, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

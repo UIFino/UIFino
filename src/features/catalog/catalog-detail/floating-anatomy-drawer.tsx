@@ -113,9 +113,11 @@ export function FloatingAnatomyDrawer({
         )}
       >
         <div className="flex items-center justify-between border-b border-hairline px-3.5 py-2.5">
-          <div className="flex items-center gap-2">
-            <span className="eyebrow-mono text-ink">{t("anatomyTitle")}</span>
-            <Badge>{activePagePath}</Badge>
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="eyebrow-mono shrink-0 text-ink">{t("anatomyTitle")}</span>
+            <Badge className="min-w-0" title={activePagePath}>
+              <span className="truncate">{activePagePath}</span>
+            </Badge>
           </div>
 
           {selectedIdx !== null ? (

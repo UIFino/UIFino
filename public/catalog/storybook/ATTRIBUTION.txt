@@ -1,0 +1,38 @@
+Storybook Tutorials — independent design-reference commentary / 独立课程页面设计观察
+Public pages captured 2026-12-23:
+https://storybook.js.org/tutorials/intro-to-storybook/
+https://storybook.js.org/tutorials/intro-to-storybook/react/en/get-started/
+These two Gatsby tutorial pages are from Chroma's Learn Storybook project, not the main marketing site, current API docs, Storybook app or Chromatic hosting interface. The source repository covers the content, shell and first-party course illustrations; its MIT notice follows.
+Source page data, source project and license:
+https://github.com/chromaui/learnstorybook.com/blob/0435e7252827da5e8cd9dd012e538892a30d3f78/content/intro-to-storybook/index.md
+https://github.com/chromaui/learnstorybook.com/blob/0435e7252827da5e8cd9dd012e538892a30d3f78/content/intro-to-storybook/react/en/get-started.md
+https://github.com/chromaui/learnstorybook.com/blob/0435e7252827da5e8cd9dd012e538892a30d3f78/package.json
+https://github.com/chromaui/learnstorybook.com/blob/0435e7252827da5e8cd9dd012e538892a30d3f78/LICENSE
+Official Storybook brand asset: icon/icon-storybook-default.svg, from the maintainers' brand collection for articles and websites. Unchanged; used only to identify the source, not as a mark for UIFino or an endorsement:
+https://github.com/storybookjs/brand/blob/92d14f36956244f79d5d9833386367e0e1e9bde5/README.md
+https://github.com/storybookjs/brand/blob/92d14f36956244f79d5d9833386367e0e1e9bde5/icon/icon-storybook-default.svg
+Manufacturer/product names, framework marks and contributor avatars retain their respective owners' rights. No standalone contributor photographs, framework icons, downloadable fonts or third-party assets are included. Do not extract or reuse such material. Course and chapter images are presented as contextual UI captures; interpretive text, splits, source crops and responsive measurements are by UIFino. Raw observed colors are listed separately from accessibility-tuned presentation palettes. Book layers in the hero are the source illustration, not duplicated screenshots.
+仅收录官方课程页；不推定第三方框架标、贡献者头像或网站其他内容受同一许可。所有图均为同一真实页面上下文，非官方合作。
+
+The MIT License (MIT)
+
+Copyright (c) 2018 Chroma Software Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+

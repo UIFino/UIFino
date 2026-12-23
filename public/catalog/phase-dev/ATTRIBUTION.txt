@@ -1,0 +1,14 @@
+Phase Console Docs – source and credits / Phase 控制台文档来源和署名
+Documentation website and first-party product figures: Phi Security Inc. and contributors.
+© 2025 Phi Security Inc. (MIT license); the live documentation footer credits © 2026 Phi Security Inc.
+Source project: https://github.com/phasehq/docs
+MIT license: https://github.com/phasehq/docs/blob/main/LICENSE (also LICENSE-MIT.txt alongside this notice).
+Captured on 2026-12-23: https://docs.phase.dev/console and https://docs.phase.dev/console/environments
+Original site media: https://github.com/phasehq/docs/tree/main/public/assets/images/console
+Official mark and usage guide: https://phase.dev/brand/
+UIFino captured both public pages at desktop and mobile viewport sizes with native 2x rendering. The cover was downsampled from the 2x screenshot; individual regions were cropped and all captures encoded as JPEG. Percentages, Chinese and English commentary, measurements and open-font recommendations are UIFino's. The screenshots depict the public guides, not a live account. No secrets, managed service or login were accessed.
+Phase and its logo identify the original publisher only. The official mark contour is preserved in monochrome. Trademarks and any incidental third-party marks are not sublicensed by this credit. This is an independent editorial reference and does not imply affiliation or endorsement.
+仅收录公开文档的双端实拍、编辑裁片及独立设计点评；正文含第一方示意截图。未登录控制台。原文档许可与品牌标志使用须分别遵循原发布方说明。
+Exact article sources (including embedded screenshots):
+https://github.com/phasehq/docs/blob/main/src/pages/console/index.mdx
+https://github.com/phasehq/docs/blob/main/src/pages/console/environments.mdx

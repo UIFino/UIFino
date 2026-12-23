@@ -93,6 +93,7 @@ import { pangramPangramSpec } from "./websites/pangram-pangram";
 import { penpotSpec } from "./websites/penpot";
 import { perplexitySpec } from "./websites/perplexity";
 import { phantomSpec } from "./websites/phantom";
+import { phaseDevSpec } from "./websites/phase-dev";
 import { phosphorIconsSpec } from "./websites/phosphor-icons";
 import { plainSpec } from "./websites/plain";
 import { planetscaleSpec } from "./websites/planetscale";
@@ -106,6 +107,7 @@ import { radixUiSpec } from "./websites/radix-ui";
 import { railwaySpec } from "./websites/railway";
 import { rampSpec } from "./websites/ramp";
 import { raycastSpec } from "./websites/raycast";
+import { razorpaySpec } from "./websites/razorpay";
 import { remixSpec } from "./websites/remix";
 import { resendSpec } from "./websites/resend";
 import { riveSpec } from "./websites/rive";
@@ -113,6 +115,7 @@ import { scalarSpec } from "./websites/scalar";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
 import { sketchSpec } from "./websites/sketch";
 import { splineSpec } from "./websites/spline";
+import { storybookSpec } from "./websites/storybook";
 import { stripeSpec } from "./websites/stripe";
 import { stripePressSpec } from "./websites/stripe-press";
 import { substackSpec } from "./websites/substack";
@@ -130,6 +133,7 @@ import { turborepoSpec } from "./websites/turborepo";
 import { tursoSpec } from "./websites/turso";
 import { twentySpec } from "./websites/twenty";
 import { typstSpec } from "./websites/typst";
+import { uberSpec } from "./websites/uber";
 import { ugmonkSpec } from "./websites/ugmonk";
 import { v0Spec } from "./websites/v0";
 import { vendureSpec } from "./websites/vendure";
@@ -236,6 +240,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   penpotSpec,
   perplexitySpec,
   phantomSpec,
+  phaseDevSpec,
   phosphorIconsSpec,
   plainSpec,
   planetscaleSpec,
@@ -248,12 +253,14 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   radixUiSpec,
   railwaySpec,
   rampSpec,
+  razorpaySpec,
   remixSpec,
   riveSpec,
   scalarSpec,
   shadcnUiSpec,
   sketchSpec,
   splineSpec,
+  storybookSpec,
   stripePressSpec,
   substackSpec,
   superhumanSpec,
@@ -269,6 +276,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   tursoSpec,
   twentySpec,
   typstSpec,
+  uberSpec,
   ugmonkSpec,
   v0Spec,
   vendureSpec,

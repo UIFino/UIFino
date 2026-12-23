@@ -1,0 +1,38 @@
+import type { CatalogBrandSpec } from "@/core/design-md";
+import { uberScrapedData } from "./scraped";
+
+export const uberSpec: CatalogBrandSpec = {
+  id: "uber",
+  slug: "baseweb.design",
+  siteUrl: "https://baseweb.design/components/time-picker/",
+  name: "Uber Base Web",
+  kind: "website",
+  defaultTheme: "light",
+  coverImg: "/catalog/uber/cover.jpg",
+  logoSvg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 808 808\"><g transform=\"translate(0.000000,808.000000) scale(0.100000,-0.100000)\" fill=\"currentColor\" stroke=\"none\"> <path d=\"M3957 8024 c-2 -2 -30 -6 -64 -8 -49 -5 -118 -24 -278 -80 -26 -8 -50 -20 -55 -26 -3 -3 -26 -17 -53 -30 -26 -14 -58 -34 -71 -45 -13 -11 -44 -36 -67 -55 -61 -49 -3023 -3012 -3085 -3085 -27 -33 -62 -78 -76 -100 -35 -54 -99 -175 -93 -175 3 0 -1 -12 -9 -27 -32 -64 -71 -279 -69 -383 5 -209 77 -426 201 -600 54 -77 3075 -3101 3169 -3173 34 -26 66 -47 71 -47 6 0 12 -4 14 -8 9 -24 214 -111 308 -132 138 -30 347 -33 455 -6 11 3 38 10 60 15 98 24 331 139 342 169 3 6 10 12 15 12 5 0 26 15 46 33 19 17 720 716 1557 1552 925 925 1539 1546 1568 1586 92 130 163 298 182 434 3 22 8 51 11 63 5 26 5 175 0 232 -3 29 -25 141 -31 160 -1 3 -6 20 -10 38 -4 18 -12 35 -16 38 -5 3 -9 13 -9 22 0 21 -71 160 -113 222 -17 24 -49 64 -72 89 -48 53 -3006 3011 -3061 3062 -78 71 -226 159 -322 190 -20 6 -41 14 -47 18 -5 3 -14 6 -20 7 -5 1 -46 9 -90 19 -68 14 -279 28 -288 19z m133 -1224 c0 -3 17 -6 38 -7 30 -2 63 -7 80 -12 1 -1 3 0 5 1 4 3 122 -65 154 -90 31 -23 2238 -2226 2296 -2291 15 -17 27 -35 27 -41 0 -5 4 -10 8 -10 7 0 36 -57 62 -125 30 -75 32 -203 6 -299 -23 -82 -62 -152 -121 -214 -113 -121 -2214 -2219 -2265 -2261 -77 -66 -138 -95 -240 -118 -39 -8 -170 -4 -210 7 -25 7 -46 11 -48 11 -1 -1 -35 15 -75 36 -67 35 -150 115 -1222 1188 -633 632 -1163 1167 -1178 1188 -30 40 -72 129 -83 174 -4 16 -8 71 -9 123 -3 112 21 197 81 289 23 34 487 506 1188 1207 1002 1002 1159 1155 1211 1181 69 35 113 50 170 59 22 3 41 7 42 7 4 5 83 1 83 -3z\"/> <path d=\"M4103 6219 c-50 -18 -47 87 -48 -2146 l0 -2091 24 -26 c30 -32 69 -33 107 -3 54 41 2049 2047 2062 2072 15 30 11 97 -9 122 -8 9 -473 477 -1034 1040 -720 722 -1029 1026 -1050 1032 -17 4 -40 5 -52 0z\"/> </g></svg>",
+  platformLabel: "Web · Mobility design system",
+  category: "Consumer & Travel",
+  tags: ["mobility design system", "time selection", "pagination", "component playground", "responsive controls", "design system docs"],
+  shortTagsZh: ["出行设计", "时段选择", "分页控制", "控件手册"],
+  shortTagsEn: ["Mobility design", "Time picker", "Pagination", "Component guide"],
+  goodForZh: ["预约表单", "分页检索", "控件文档"],
+  goodForEn: ["Booking forms", "Paginated search", "Component docs"],
+  notForZh: ["路线地图", "海报展示", "沉浸叙事"],
+  notForEn: ["Route maps", "Poster galleries", "Immersive stories"],
+  summaryZh: "这是 Uber 的 Base Web 开源设计系统，不是叫车首页。时间选择示例可对比不限时和设有上下限的输入；分页示例把受控状态、标签和样式覆盖分开展示。实拍为浅色，深色为图鉴适配。来源与许可：https://uifino.com/catalog/uber/ATTRIBUTION.txt。",
+  summaryEn: "This is Uber’s open-source Base Web design system, not its ride-booking homepage. Compare a general time field with a bounded one, then compare controlled pagination, labels and overrides. Light is captured; dark is a catalog adaptation. Sources: https://uifino.com/catalog/uber/ATTRIBUTION.txt.",
+  openFontAlt: "Inter + JetBrains Mono",
+  fonts: {"display": "UberMove", "body": "UberMoveText", "mono": "UberMoveMono", "tracking": "normal", "serif": false},
+  radiusScale: ["0px", "8px"],
+  defaultRadius: "8px",
+  spacingScale: [12, 16, 24],
+  archetype: "monochrome-transport-component-lab",
+  ctaLabel: "Show all props",
+  light: {"canvas": "#FFFFFF", "surface": "#F3F3F3", "elevated": "#FDFDFD", "border": "#A6A6A6", "ink": "#000000", "muted": "#5E5E5E", "accent": "#000000", "accentFg": "#FFFFFF"},
+  dark: {"canvas": "#101010", "surface": "#1C1C1C", "elevated": "#292929", "border": "#595959", "ink": "#FFFFFF", "muted": "#B8B8B8", "accent": "#FFFFFF", "accentFg": "#101010"},
+  rulesZh: ["在 1440px 视口保留 256px 侧栏和 640px 正文框；正文左右各缩进 24px，592px 留给真正的控件。", "先给可操作的示例，再让人看属性。桌面并列展示属性，390px 下搜索独占一行、右栏折成单列。", "文档标题按 28/36、24/32、20/28px 递减；正文用 16/24px，把强度留给可交互部分。", "分页按钮实测高 52px、圆角 8px；配置页签高 48px，当前页与总数均用文本明确表示。"],
+  rules: ["At 1440px, leave 256px for navigation and 640px for the article; 24px horizontal padding leaves 592px for working controls.", "Put a functioning example before its props. At 390px, property fields stack and the documentation search occupies a second toolbar row.", "Step down from 28/36 to 24/32 and 20/28px headings; keep the prose at 16/24px so the controls carry the visual emphasis.", "Use 52px-high pagination actions with 8px corners and 48px prop tabs; express position with a current page and a total."],
+  antiAiRulesZh: ["不要把图鉴描述成真实叫车流程：这两页是公开控件文档，没有行程、价格或乘客账户。", "不要把禁用的上一页偷偷隐藏；第一页仍显示灰色按钮，让人知道这里是边界。", "不要把示例的源码覆盖在控件上；可运行的控件在上，属性和可读代码跟在下面。", "不要把移动端挤成缩小的双栏桌面。保留 24px 侧距，属性切单列，侧边目录收进菜单。"],
+  antiAiRulesEn: ["Do not turn this into a ride-booking flow: these are component docs with no trips, fares or passenger accounts.", "Do not hide Previous at page one. Keep its muted disabled form visible to communicate the boundary.", "Do not place a code overlay on the working controls; the specimen leads, with props and readable source below.", "Do not shrink a desktop rail onto a phone. Retain 24px side insets, stack prop controls and collapse the chapter list into a menu."],
+  scraped: uberScrapedData
+};

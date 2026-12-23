@@ -1,0 +1,37 @@
+Razorpay Blade — independent UI design reference / 独立设计系统研究
+
+Official documentation (not Razorpay marketing, payments service, or transaction data):
+https://blade.razorpay.com/?path=/docs/guides-right-component-selection--docs
+https://blade.razorpay.com/?path=/docs/tokens-spacing--docs
+The 1440×1920 cover retains the original Storybook navigation. The two full page pairs use the public standalone document URLs supplied by that manager; section cuts derive from the native desktop captures.
+
+Original, unmodified document source links for the material depicted:
+https://github.com/razorpay/blade/blob/e94ce23d8ded1411ed4ee8423009e78ee5d433a4/packages/blade/docs/guides/ChoosingComponents.mdx
+https://github.com/razorpay/blade/blob/e94ce23d8ded1411ed4ee8423009e78ee5d433a4/packages/blade/docs/tokens/Spacing.mdx
+Project: https://github.com/razorpay/blade
+License: https://github.com/razorpay/blade/blob/e94ce23d8ded1411ed4ee8423009e78ee5d433a4/LICENSE.md
+Brand identification: the Blade mark used by the official documentation sidebar (https://raw.githubusercontent.com/razorpay/blade/348012984e5039265ff8197e73c258ec00c7606e/branding/blade-logo-name.min.svg). The directory icon keeps the official contours and inherits the local ink color for contrast in both UI themes. No endorsement; names and marks remain the property of their owners. The screenshot of the docs includes the Storybook interface as context. No font packages, third-party client artwork or checkout assets are supplied.
+
+中文：仅收录 Blade 官方文档的选择指南和间距标尺。封面保留原始文档目录；网页整图为独立公开文档视图。品牌标仅供标识来源，不代表官方背书。
+
+MIT License
+
+Copyright (c) 2020 Razorpay
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

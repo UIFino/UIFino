@@ -1,0 +1,23 @@
+Pulumi IaC Docs · 独立设计观察 / Independent design commentary
+This is an independent reference, not a Pulumi product, endorsement or partnership.
+这是对 Pulumi 公开文档的独立评论；与 Pulumi 不存在从属、合作或背书关系。
+
+Official public pages captured in their original context / 原页面
+How Pulumi IaC works: https://www.pulumi.com/docs/iac/guides/basics/how-pulumi-works/
+Resources: https://www.pulumi.com/docs/iac/concepts/resources/
+Apache-2.0 upstream documentation project (content, templates and first-party site assets):
+https://github.com/pulumi/docs
+Checked source revision: 3a0c26377be104c65a805c2e3baa8533e07fb46b
+https://github.com/pulumi/docs/blob/3a0c26377be104c65a805c2e3baa8533e07fb46b/content/docs/iac/guides/basics/how-pulumi-works.md
+https://github.com/pulumi/docs/blob/3a0c26377be104c65a805c2e3baa8533e07fb46b/content/docs/iac/concepts/resources/_index.md
+https://github.com/pulumi/docs/blob/3a0c26377be104c65a805c2e3baa8533e07fb46b/LICENSE
+Copyright Pulumi Corporation and project contributors. Copy of the upstream license: LICENSE-APACHE-2.0.txt.
+
+Editor’s modifications: screenshots taken in a browser with optional cookies rejected; native 2× rasterization, JPEG encoding, full-width contextual crops and a supersampled cover. Bilingual analysis, anatomical bounds and adapted dark theme are by UIFino. No original diagram, cloud-provider art or third-party logo is distributed as a separate asset. Typeface files are not redistributed.
+编辑说明：还原官网浏览器实际状态，在拒绝可选 Cookie 后以 2× 原生分辨率拍摄；输出为 JPEG 并截取整宽上下文切片。双语评论、解剖标注和适配暗色由 UIFino 制作。此处不单独分发架构图、云商图形、第三方商标或字体文件。
+
+The Pulumi name and logomark belong to Pulumi Corporation. The unmodified small icon identifies the subject of the article; it is not licensed to users as a generic app icon, template logo, or merchandise. Third-party names or marks visible incidentally in the interface remain their respective owners’ property. Apache-2.0 is not a trademark license.
+原色品牌小图标仅用于识别本文评论对象；不授予将其用作自有应用图标、模板商标或商品的权利。界面中顺带出现的名称或第三方标识归原权利人。Apache-2.0 不是商标许可。
+Official approved icon: https://brand.pulumi.com/media/images/logos/icon-rounded-16x16.svg
+Brand rules: https://brand.pulumi.com/identity/logo/
+Trademark policy: https://www.pulumi.com/trademark/

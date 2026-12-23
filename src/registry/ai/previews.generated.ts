@@ -9,6 +9,7 @@ export interface BrandPreviewThumb {
 
 export const BRAND_PREVIEW_THUMBS: Readonly<Record<string, BrandPreviewThumb>> = {
   "1password": { path: "/ai/previews/brand/1password.jpg", width: 960, height: 1280, bytes: 44952, sourceHash: "d19f850c706a" },
+  "aave": { path: "/ai/previews/brand/aave.jpg", width: 960, height: 1280, bytes: 52159, sourceHash: "b488bacfc376" },
   "airbnb": { path: "/ai/previews/brand/airbnb.jpg", width: 693, height: 924, bytes: 104215, sourceHash: "e18e86e00f38" },
   "airbyte": { path: "/ai/previews/brand/airbyte.jpg", width: 960, height: 1280, bytes: 72761, sourceHash: "f6bbbdbfca7a" },
   "analogue": { path: "/ai/previews/brand/analogue.jpg", width: 960, height: 1280, bytes: 102416, sourceHash: "d3396f26de12" },
@@ -34,6 +35,7 @@ export const BRAND_PREVIEW_THUMBS: Readonly<Record<string, BrandPreviewThumb>> =
   "codesandbox": { path: "/ai/previews/brand/codesandbox.jpg", width: 960, height: 1280, bytes: 62794, sourceHash: "55fd6f6066c9" },
   "cosmos": { path: "/ai/previews/brand/cosmos.jpg", width: 960, height: 1280, bytes: 100373, sourceHash: "83197ead3c70" },
   "craft": { path: "/ai/previews/brand/craft.jpg", width: 960, height: 1280, bytes: 99517, sourceHash: "8c9873314885" },
+  "culture-amp": { path: "/ai/previews/brand/culture-amp.jpg", width: 960, height: 1280, bytes: 67364, sourceHash: "0e5943d28b2b" },
   "cursor": { path: "/ai/previews/brand/cursor.jpg", width: 960, height: 1280, bytes: 100480, sourceHash: "87501e3fc15b" },
   "daylight-computer": { path: "/ai/previews/brand/daylight-computer.jpg", width: 816, height: 1088, bytes: 99748, sourceHash: "3bcbb7e7091c" },
   "deno": { path: "/ai/previews/brand/deno.jpg", width: 960, height: 1280, bytes: 66013, sourceHash: "3cfa4defff25" },
@@ -86,6 +88,7 @@ export const BRAND_PREVIEW_THUMBS: Readonly<Record<string, BrandPreviewThumb>> =
   "nuxt": { path: "/ai/previews/brand/nuxt.jpg", width: 960, height: 1280, bytes: 98169, sourceHash: "60d664c8f3d9" },
   "obsidian": { path: "/ai/previews/brand/obsidian.jpg", width: 960, height: 1280, bytes: 66508, sourceHash: "9a17f92028b8" },
   "ollama": { path: "/ai/previews/brand/ollama.jpg", width: 960, height: 1280, bytes: 47960, sourceHash: "2a3eb71bbf8a" },
+  "openai": { path: "/ai/previews/brand/openai.jpg", width: 960, height: 1280, bytes: 59985, sourceHash: "f155720df9b9" },
   "oura": { path: "/ai/previews/brand/oura.jpg", width: 960, height: 1280, bytes: 30619, sourceHash: "ec3b01d97155" },
   "pangram-pangram": { path: "/ai/previews/brand/pangram-pangram.jpg", width: 960, height: 1280, bytes: 70977, sourceHash: "7a0322f6646c" },
   "penpot": { path: "/ai/previews/brand/penpot.jpg", width: 960, height: 1280, bytes: 52779, sourceHash: "0e11a5edf118" },
@@ -99,7 +102,9 @@ export const BRAND_PREVIEW_THUMBS: Readonly<Record<string, BrandPreviewThumb>> =
   "polar": { path: "/ai/previews/brand/polar.jpg", width: 960, height: 1280, bytes: 101812, sourceHash: "c4ff1ac97984" },
   "posthog": { path: "/ai/previews/brand/posthog.jpg", width: 816, height: 1088, bytes: 106193, sourceHash: "dbc31353bfc5" },
   "prefect": { path: "/ai/previews/brand/prefect.jpg", width: 960, height: 1280, bytes: 108321, sourceHash: "fded425d84a5" },
+  "proton": { path: "/ai/previews/brand/proton.jpg", width: 960, height: 1280, bytes: 62089, sourceHash: "b583f201131b" },
   "pudding-cool": { path: "/ai/previews/brand/pudding-cool.jpg", width: 960, height: 1280, bytes: 101456, sourceHash: "46302a655709" },
+  "pulumi": { path: "/ai/previews/brand/pulumi.jpg", width: 960, height: 1280, bytes: 99278, sourceHash: "0a25dacfed8e" },
   "rabbit-tech": { path: "/ai/previews/brand/rabbit-tech.jpg", width: 960, height: 1280, bytes: 88497, sourceHash: "eaa67502bdd9" },
   "radix-ui": { path: "/ai/previews/brand/radix-ui.jpg", width: 960, height: 1280, bytes: 59705, sourceHash: "485a2bef05cc" },
   "railway": { path: "/ai/previews/brand/railway.jpg", width: 960, height: 1280, bytes: 107893, sourceHash: "2fab0dbd0d14" },

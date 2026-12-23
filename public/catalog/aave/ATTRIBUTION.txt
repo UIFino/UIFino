@@ -1,0 +1,13 @@
+Aave DAO Address Book / Aave DAO 地址目录
+An independent UIFino visual study of an open-source static search tool, not a study of the lending product or a market-data feed. 独立的设计实测，无官方合作或背书。NO wallet, signature, blockchain RPC, market lookup or transaction.
+Live static front end and its two directly linkable states:
+  https://aave-dao.github.io/aave-address-book/
+  https://aave-dao.github.io/aave-address-book/?q=GovernanceV3Eth
+These are one interface with two genuine UI states, not two different products/routes. The query had 19 public governance-contract records at capture. Neither data nor identifiers in the images should be relied upon for financial activity.
+Source at capture (static deployment manifest version 5.4.1):
+  https://aave-dao.github.io/aave-address-book/api/v1/manifest.json
+  https://github.com/aave-dao/aave-address-book/tree/6959f9df029db21c0ba7c087279a22c35125e6ca/ui
+  https://github.com/aave-dao/aave-address-book/blob/6959f9df029db21c0ba7c087279a22c35125e6ca/LICENSE
+MIT License, Copyright 2026 BGD Labs. The upstream license is reproduced in LICENSE-MIT.txt. The website's page.tsx explicitly imports the illustrated Aave Search lockup from ui/src/assets/logo.svg; the deployed file was byte-identical to that original. The logo identifies the referenced tool only. Presentation rules were expanded into vector attributes without altering artwork paths, proportions or colors, on its native white background. Aave brand usage: https://aave.com/brand
+Screenshots preserve context. Ethereum, Safe, social service names/marks and other third-party material visible within the site remain their respective owners' property; no standalone third-party art, font files, icons, account or wallet data are distributed or relicensed. No trademark rights or endorsement are claimed. Measured values refer to the original light UI; dark colors and increased muted-text contrast are UIFino adaptations.
+图鉴仅作为对原工具界面的独立评论。保留原始比例、几何与颜色；同一公开索引的两个状态不应被解释为借贷服务入口、行情或交易建议。未分发第三方独立素材或字体。

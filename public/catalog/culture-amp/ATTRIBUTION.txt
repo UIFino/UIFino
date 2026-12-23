@@ -1,0 +1,42 @@
+Culture Amp Kaizen | 来源与范围 / Source and scope
+Editorial design reference of the public Kaizen design-system documentation and its example canvases. This is not a capture of a customer tenant, employee records or Culture Amp's corporate marketing site. No records or form submissions were created.
+
+Cover, official desktop documentation:
+https://cultureamp.design/?path=/docs/components-likertscale--docs
+The standalone, responsive examples shown as page pairs:
+https://cultureamp.design/iframe.html?viewMode=story&id=components-likertscale--sticker-sheet-default
+https://cultureamp.design/iframe.html?viewMode=story&id=pages-workflow--playground
+Source (pinned public repository revision checked; not a claim that the live deployment uses this exact commit):
+https://github.com/cultureamp/kaizen-design-system
+https://github.com/cultureamp/kaizen-design-system/blob/2eb88f0c04494c3fa8942bff2d010012f8a7144b/packages/components/src/LikertScale/_docs/LikertScale.stickersheet.stories.tsx
+https://github.com/cultureamp/kaizen-design-system/blob/2eb88f0c04494c3fa8942bff2d010012f8a7144b/packages/components/src/Workflow/_docs/Workflow.stories.tsx
+https://github.com/cultureamp/kaizen-design-system/blob/2eb88f0c04494c3fa8942bff2d010012f8a7144b/LICENSE
+
+Story discovery: https://github.com/cultureamp/kaizen-design-system/blob/2eb88f0c04494c3fa8942bff2d010012f8a7144b/docs/.storybook/main.ts
+Docs build: https://github.com/cultureamp/kaizen-design-system/blob/2eb88f0c04494c3fa8942bff2d010012f8a7144b/docs/package.json (build:docs invokes storybook build --docs).
+The source repository identifies itself as the source of truth for Kaizen documentation; its MIT notice is reproduced below. This notice is not a general license to screenshots, trademarks, typefaces, the commercial platform or third-party works. The Kaizen mark is pictured as it appears on the official documentation rail on its own natural background, solely to identify this reference. Official source: https://cultureamp.design/static/media/kaizen-badge.svg . The Culture Amp horizontal mark appears only incidentally inside the published workflow, not as a separate asset. Product names and marks belong to their holders. No font files, third-party artwork, employee portraits, real employee information or social/customer logos are distributed separately. There is no claim of endorsement or permission to reuse these marks as your own identity. The official Storybook navigation appears in context on the cover; Storybook components retain their own notices: https://github.com/storybookjs/storybook/blob/next/LICENSE . Icons and font appearances within the original UI remain their respective owners' materials.
+
+图鉴引用公开 Kaizen 设计系统，而非营销官网或员工后台。封面保留官方文档界面；双端页为同一组件仓库的两个独立示例。原始站点只展示浅色，本条深色令牌由 UIFino 适配。未复制字体文件、未对商标作开放许可承诺、不代表原作者背书。
+
+Original Kaizen software and associated documentation notice:
+MIT License
+
+Copyright (c) 2019 Culture Amp Pty Ltd
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

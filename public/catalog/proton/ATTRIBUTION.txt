@@ -1,0 +1,23 @@
+Proton Design System / Proton 公开设计系统 · https://proton.me/
+UIFino editorial capture, 2026-12-23. Not affiliated with or endorsed by Proton AG.
+
+Captured from the public Storybook of Proton WebClients, not from an account, inbox or the marketing website:
+https://design-system.protontech.ch/?path=/docs/components-settings-toggle-row--docs
+https://design-system.protontech.ch/?path=/docs/core-concepts-theming-taxonomy--docs
+The cover shows the manager view. Full-page captures preserve the official standalone iframe.html documentation at desktop and mobile widths. They contain public sample preferences, not a private user session. No authenticator was enrolled and no real settings were changed.
+
+Official project: https://github.com/ProtonMail/WebClients/tree/5a3351530e61bd90be28f9da744ed2ebea77c5d8/applications/storybook
+Project license: GNU General Public License v3; full text included as LICENSE-GPL-3.0.txt. The public source for each illustrated document is also included verbatim:
+SOURCE-SettingsToggleRow.stories.tsx.txt (git blob e2ef083786ddbc748210e09d33b1811f00c8cbb5)
+SOURCE-Taxonomy.mdx.txt (git blob 8b6db175cac79f74740176e23a580cf8d41a327d)
+Repository source: https://github.com/ProtonMail/WebClients/tree/5a3351530e61bd90be28f9da744ed2ebea77c5d8
+Original components and documentation: Proton AG and contributors. Storybook presentation shell: Storybook and contributors, MIT (LICENSE-Storybook-MIT.txt). No application bundles, fonts, or independently extracted UI icon packs are distributed.
+
+Brand credit: Proton AG, https://proton.me/
+Official media kit: https://proton.me/media/kit
+Official file: Proton / Logotype / SVG / Purple / No shadow / Proton-logotype-purple-noborder.svg (original SHA-256: 43b586bdad17a9794b9ae459c32fa34c9fe6423b5daed23a39c0a6e84f66c704). The supplied 1965×500 proportion, paths and fills are preserved.
+The kit permits the use of its images and brand assets provided that the accompanying media refers back to proton.me. This is the identification mark in an independent catalog entry, not a new mark, a product affiliation, or a trademark license from the WebClients GPL.
+The original mark and reference link must remain together if the entry is used elsewhere. No permission is asserted for Proton marketing pages, user content, third-party brands, or account screens.
+
+UIFino changes: captured public pages at native 2× device scale, JPEG encoded and cropped selected regions for commentary; cover downsampled exactly 2:1. Bilingual analysis, anatomy labels and dark companion palette are UIFino additions. No upstream preferences or controls were modified.
+品牌来自 Proton 官方媒体包。本文仅收录公开组件示例与主题分类文档；不收录真实邮箱、账号或营销网站，也不代表 Proton 背书。原品牌出处 https://proton.me/ 。

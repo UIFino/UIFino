@@ -1,0 +1,36 @@
+Apps SDK UI — independent UI reference / 独立组件手册研究
+
+Publisher: OpenAI. No affiliation, sponsorship or endorsement. OpenAI marks belong to OpenAI, and are used only for accurate source identification, not as a design token or a reusable logo. The 512px square favicon is the original file shipped by this currently published Storybook; it is unmodified, including its blue background and built-in spacing. No standalone font files, ChatGPT screenshots or marketing material. Do not transplant the logo into another project.
+
+来源：OpenAI 官方开源示例。独立观察，不代表合作或背书。标志权利属于 OpenAI，仅用于标识来源；请勿当作可移用的设计资产。
+
+Cover: open calendar inside original Storybook manager. The two long pages show the standalone document frames in their own viewport, with date 12/15/26 selected and Failed active. No API calls to a product or private account. Dark tokens are UIFino adaptations.
+
+https://openai.github.io/apps-sdk-ui/?path=/docs/components-datepicker--docs
+https://openai.github.io/apps-sdk-ui/?path=/docs/components-segmentedcontrol--docs
+https://github.com/openai/apps-sdk-ui/blob/0f00143c7a639906f1621fe58e1b6be7b5bea46d/src/components/DatePicker/DatePicker.mdx
+https://github.com/openai/apps-sdk-ui/blob/0f00143c7a639906f1621fe58e1b6be7b5bea46d/src/components/SegmentedControl/SegmentedControl.mdx
+https://github.com/openai/apps-sdk-ui/blob/0f00143c7a639906f1621fe58e1b6be7b5bea46d/public/favicon.svg
+https://openai.github.io/apps-sdk-ui/favicon.svg
+https://openai.com/brand/
+https://github.com/openai/apps-sdk-ui/blob/0f00143c7a639906f1621fe58e1b6be7b5bea46d/LICENSE
+
+Copyright 2025 OpenAI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the “Software”), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

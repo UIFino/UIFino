@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Badge } from "@/components/primitives/badge";
 import { Button } from "@/components/primitives/button";
 import { SegmentedControl } from "@/components/primitives/segmented";
+import { splitSummaryLinks } from "@/core/design-md/summary-links";
 import type { CatalogBrandSpec } from "@/core/design-md";
 import type { ThemeMode } from "@/core/tokens";
 import { useClipboard } from "@/hooks/use-clipboard";
@@ -134,7 +135,14 @@ export function CatalogRightInspector({
       {/* Region 2: Concise Overview + Fit Lines */}
       <div className="grid gap-2.5 border-b border-hairline p-4">
         <p className="m-0 text-[12.5px] leading-[1.55] text-body">
-          {isZh ? item.summaryZh : item.summaryEn}
+          {splitSummaryLinks(isZh ? item.summaryZh : item.summaryEn).map((part, index) =>
+            part.href ? (
+              <a key={index} href={part.href} target="_blank" rel="noopener noreferrer"
+                className="underline underline-offset-2 [overflow-wrap:anywhere]">
+                {part.text}
+              </a>
+            ) : part.text
+          )}
         </p>
 
         <div className="grid gap-1.5 text-[11.5px]">

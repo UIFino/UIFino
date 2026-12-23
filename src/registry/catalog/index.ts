@@ -11,6 +11,7 @@ import { perplexityAppSpec } from "./apps/perplexity-app";
 import { stravaAppSpec } from "./apps/strava-app";
 import { things3AppSpec } from "./apps/things-3-app";
 import { onePasswordSpec } from "./websites/1password";
+import { aaveSpec } from "./websites/aave";
 import { airbnbSpec } from "./websites/airbnb";
 import { airbyteSpec } from "./websites/airbyte";
 import { analogueSpec } from "./websites/analogue";
@@ -36,6 +37,7 @@ import { cockroachdbSpec } from "./websites/cockroachdb";
 import { codeSandboxSpec } from "./websites/codesandbox";
 import { cosmosSpec } from "./websites/cosmos";
 import { craftSpec } from "./websites/craft";
+import { cultureAmpSpec } from "./websites/culture-amp";
 import { cursorSpec } from "./websites/cursor";
 import { daylightComputerSpec } from "./websites/daylight-computer";
 import { denoSpec } from "./websites/deno";
@@ -88,6 +90,7 @@ import { notionSpec } from "./websites/notion";
 import { nuxtSpec } from "./websites/nuxt";
 import { obsidianSpec } from "./websites/obsidian";
 import { ollamaSpec } from "./websites/ollama";
+import { openaiSpec } from "./websites/openai";
 import { ouraSpec } from "./websites/oura";
 import { pangramPangramSpec } from "./websites/pangram-pangram";
 import { penpotSpec } from "./websites/penpot";
@@ -101,7 +104,9 @@ import { playdateSpec } from "./websites/playdate";
 import { polarSpec } from "./websites/polar";
 import { posthogSpec } from "./websites/posthog";
 import { prefectSpec } from "./websites/prefect";
+import { protonSpec } from "./websites/proton";
 import { puddingCoolSpec } from "./websites/pudding-cool";
+import { pulumiSpec } from "./websites/pulumi";
 import { rabbitTechSpec } from "./websites/rabbit-tech";
 import { radixUiSpec } from "./websites/radix-ui";
 import { railwaySpec } from "./websites/railway";
@@ -161,6 +166,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   notionSpec,
   resendSpec,
   onePasswordSpec,
+  aaveSpec,
   airbnbSpec,
   airbyteSpec,
   analogueSpec,
@@ -185,6 +191,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   codeSandboxSpec,
   cosmosSpec,
   craftSpec,
+  cultureAmpSpec,
   cursorSpec,
   daylightComputerSpec,
   denoSpec,
@@ -235,6 +242,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   nuxtSpec,
   obsidianSpec,
   ollamaSpec,
+  openaiSpec,
   ouraSpec,
   pangramPangramSpec,
   penpotSpec,
@@ -248,7 +256,9 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   polarSpec,
   posthogSpec,
   prefectSpec,
+  protonSpec,
   puddingCoolSpec,
+  pulumiSpec,
   rabbitTechSpec,
   radixUiSpec,
   railwaySpec,

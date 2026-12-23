@@ -19,6 +19,7 @@ import { appleSpec } from "./websites/apple";
 import { ashbySpec } from "./websites/ashby";
 import { asteriskMagSpec } from "./websites/asterisk-mag";
 import { axiomSpec } from "./websites/axiom";
+import { basementStudioSpec } from "./websites/basement-studio";
 import { bellroySpec } from "./websites/bellroy";
 import { biomeSpec } from "./websites/biome";
 import { blenderSpec } from "./websites/blender";
@@ -32,6 +33,7 @@ import { claySpec } from "./websites/clay";
 import { clerkSpec } from "./websites/clerk";
 import { clickhouseSpec } from "./websites/clickhouse";
 import { cockroachdbSpec } from "./websites/cockroachdb";
+import { codeSandboxSpec } from "./websites/codesandbox";
 import { cosmosSpec } from "./websites/cosmos";
 import { craftSpec } from "./websites/craft";
 import { cursorSpec } from "./websites/cursor";
@@ -89,6 +91,7 @@ import { ouraSpec } from "./websites/oura";
 import { pangramPangramSpec } from "./websites/pangram-pangram";
 import { perplexitySpec } from "./websites/perplexity";
 import { phantomSpec } from "./websites/phantom";
+import { phosphorIconsSpec } from "./websites/phosphor-icons";
 import { plainSpec } from "./websites/plain";
 import { planetscaleSpec } from "./websites/planetscale";
 import { playdateSpec } from "./websites/playdate";
@@ -159,6 +162,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ashbySpec,
   asteriskMagSpec,
   axiomSpec,
+  basementStudioSpec,
   bellroySpec,
   biomeSpec,
   blenderSpec,
@@ -171,6 +175,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   clerkSpec,
   clickhouseSpec,
   cockroachdbSpec,
+  codeSandboxSpec,
   cosmosSpec,
   craftSpec,
   cursorSpec,
@@ -226,6 +231,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   pangramPangramSpec,
   perplexitySpec,
   phantomSpec,
+  phosphorIconsSpec,
   plainSpec,
   planetscaleSpec,
   playdateSpec,

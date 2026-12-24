@@ -1,0 +1,42 @@
+Open Food Facts — independent UI study of an open food classification guide and data-export guide
+Open Food Facts 独立界面设计观察：食品加工分类及开放数据导出指南。仅为信息设计研究；不是健康建议、营养优劣判断、商品背书或与该项目的合作声明。
+Actual public pages / 真实公开页面:
+https://world.openfoodfacts.org/nova
+https://world.openfoodfacts.org/data
+The first page presents the NOVA processing classification. The second is the public dataset export/reference guide. Neither is a product listing, personal profile or food-pack shot. This study does not offer a search form, a product dataset or a medical recommendation.
+
+Project-owned page material / 网页内容来源:
+https://github.com/openfoodfacts/openfoodfacts-web/blob/main/lang/en/texts/nova.html
+https://github.com/openfoodfacts/openfoodfacts-web/blob/main/lang/en/texts/data.html
+https://github.com/openfoodfacts/openfoodfacts-web/blob/main/LICENSE
+Website engine and assets / 网站渲染与标识源:
+https://github.com/openfoodfacts/openfoodfacts-server
+https://github.com/openfoodfacts/openfoodfacts-server/blob/main/LICENSE
+Project website software and public content repository are published under GNU AGPL v3. Consult the upstream notices for their exact scope. The distributed component contains an SVG embedding of the first-party project mark; upstream original editable SVGs and the guide pages are available at the above and following links. Both light and dark supplied SVG variants are preserved byte-for-byte in source-icon-light.svg and source-icon-dark.svg. The embedded display removes only editor metadata/nonvisual identifiers, selects the appropriate original variant, and keeps a clear surrounding margin. No shape or color has been redrawn. No software or website template from those projects is shipped. The included AGPL text concerns covered upstream materials; it does not relicense unrelated third-party material, the entire visual rendering, the UIFino application, or the project’s trademarks as a brand kit.
+https://github.com/openfoodfacts/openfoodfacts-server/blob/main/html/images/logos/off-logo-icon-light.svg
+https://static.openfoodfacts.org/images/logos/off-logo-icon-light.svg
+https://github.com/openfoodfacts/openfoodfacts-design
+Icon: Open Food Facts; 2022 identity design by Quentin Lagrange. The project’s icon is used to identify the source, without endorsement. Names and marks remain with their respective owners.
+数据条款见 https://world.openfoodfacts.org/terms-of-use 。整库采用 ODbL；单项数据内容另见 Database Contents Licence；项目对上传照片所持的权利一般按 CC BY-SA，第三方包装、商标权并不因此开放。本文没有导出产品数据库、产品照片、顾客记录或品牌包装。
+Data licensing: the Open Food Facts database is available under ODbL; individual contents under the Database Contents License; the project’s rights in supplied product photos are subject to CC BY-SA, not a blanket license for product packaging and trademarks. This study redistributes no product database or packaging photography.
+The ordinary project footer includes store and social-service marks, and the source project’s fundraising/community panel. The NOVA page contains a generic sample mobile interface labelled “Product” and “Brand, 250g” with rating labels. These remain incidental in full, unchanged page context, not isolated, available for independent reuse, or claimed as AGPL-licensed works. The NOVA numerals are shown alongside their educational context, not offered as a badge set. No user-specific or logged-in data was accessed. Original site theme: light; the dark catalog representation is an editorial adaptation.
+
+
+Editorial identification and source access / 媒体识别与可访问出处
+Open Food Facts explicitly offers its Media Assets Library (including brand logos) to content creators and journalists on its official press page. The project’s own design guide specifies its single-icon light/dark files at small sizes and the required surrounding safety area. These files identify Open Food Facts in an independent publication about the project; they do not imply sponsorship or authorize anyone to brand another product as Open Food Facts. The official 2022 identity is credited above. Project mark/first-party SVG source: GNU AGPLv3 (copy included). Third-party marks, if visible in a real page, are not covered by that statement.
+https://world.openfoodfacts.org/press
+https://world.openfoodfacts.org/media-assets
+https://github.com/openfoodfacts/openfoodfacts-web/blob/main/lang/en/texts/press.html
+https://github.com/openfoodfacts/openfoodfacts-web/blob/main/lang/en/texts/media-assets.html
+https://github.com/openfoodfacts/openfoodfacts-design/blob/main/DESIGN.md#5-logo-implementation--layout-constraints
+https://openfoodfacts.github.io/openfoodfacts-design/graphic-charter/BRAND%20GUIDELINES_OFF_V1.pdf
+https://github.com/openfoodfacts/openfoodfacts-server/blob/main/html/images/logos/off-logo-icon-dark.svg
+
+Four classification guide numbers appear only in the original annotated context of the NOVA guide (public project SVGs, indexed in the official media asset library). The classification itself is credited to Carlos Augusto Monteiro, Geoffrey Cannon, Jean-Claude Moubarac, Renata Bertazzi Levy, Maria Laura C. Louzada and Patrícia Constante Jaime, as named on the source page. The cited research is linked only; no paper or dietary dataset is included. Generic UI illustrations are not product photos or an independent licence to reproduce third-party Nutri-Score or other marks. Source page fragments & symbols:
+https://github.com/openfoodfacts/openfoodfacts-web/tree/main/lang/en/texts/processing
+https://github.com/openfoodfacts/openfoodfacts-server/tree/main/html/images/misc
+
+Capture-specific photo, promotional UI and marks
+The community group photograph at the foot of each full page is the Open Food Facts project’s donation-banner-group-photo.png, displayed by its own donation-banner component. It is credited here to the Open Food Facts project as displayed; no individual photographer or separate photography licence is asserted. It is incidentally visible in context only, not extracted, isolated, offered for re-use, or included in any section crop. Neither that photograph nor the app-store/social logos are relicensed under ODbL or the project's software licence here. The phone/QR panel belongs to the team's generic NOVA processing mobile-app illustration; Nutri-Score, Google Play, App Store, F-Droid, and other third-party marks are credited to their owners, solely as they appear on the original website. There are no contributor-uploaded product photos or photographs of identifiable product packaging in this asset.
+https://github.com/openfoodfacts/openfoodfacts-webcomponents/blob/main/web-components/src/components/donation-banner/donation-banner.ts
+https://github.com/openfoodfacts/openfoodfacts-web/blob/main/lang/en/texts/processing/mobile-app-promo-processing.html

@@ -1,0 +1,47 @@
+Standard Ebooks / 公开数字图书馆界面研究
+Publisher and official source: Standard Ebooks L³C (https://standardebooks.org). Independent editorial interface study; no sponsorship, affiliation, or trademark rights implied.
+Public catalog search: https://standardebooks.org/ebooks?query=jane+austen
+Edition record: https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice
+Website source: https://github.com/standardebooks/web (CC0 1.0 Universal).
+Catalog source: https://github.com/standardebooks/web/blob/master/www/ebooks/index.php
+Edition source: https://github.com/standardebooks/web/blob/master/www/ebooks/http-get.php
+Public-domain dedication and scope: https://standardebooks.org/about/standard-ebooks-and-the-public-domain
+Source license: https://github.com/standardebooks/web/blob/master/LICENSE.md
+Original 16px identification mark (unchanged artwork, color, proportions and background): https://standardebooks.org/images/favicons/favicon-16x16.svg ; identical file: https://github.com/standardebooks/web/blob/master/www/images/favicons/favicon-16x16.svg .
+The project dedicates its original editions and production work to the public domain via CC0 1.0. The underlying texts and cover artworks are believed to be in the United States public domain; copyright can persist elsewhere. Content not produced by/for Standard Ebooks and incidental third-party identifiers remain with their owners. CC0 does not waive trademark rights. The original icon identifies only the source.
+Only contextual website views are included, with title and author or interface surroundings. No standalone paintings, ebooks, text chapters, fonts, sponsor logos or commercial files are distributed. Recommendations varied naturally across the two viewports. Each original painting/edition source below is cited for verification. Sources are the publisher's official edition records, not a blanket international copyright representation.
+Chinese: 网站与本社原创制作部分依 CC0；原著和原画仅据出版社判断属于美国公共领域，不能直接外推至其他地区。仅作有出处的界面研究，书架不是任何个人的阅读历史。原站季节性募捐框通过其原生关闭按钮收起。UIFino 深色和对比度是适配值，不是官网色板。
+
+Cover art in the observed editions / 可见版本的原画与出处：
+Antic Hay — The cover page is adapted from James Vibert, Sculptor, a painting completed in 1907 by Ferdinand Hodler.
+https://github.com/standardebooks/aldous-huxley_antic-hay/blob/master/src/epub/text/colophon.xhtml
+Bellarion the Fortunate — The cover page is adapted from La Belle Dame sans Merci, a painting completed in 1893 by John William Waterhouse.
+https://github.com/standardebooks/rafael-sabatini_bellarion-the-fortunate/blob/master/src/epub/text/colophon.xhtml
+Emma — The cover page is adapted from Rica, a painting completed in 1894 by Frederick Goodall.
+https://github.com/standardebooks/jane-austen_emma/blob/master/src/epub/text/colophon.xhtml
+His Royal Nibs — The cover page is adapted from His Royal Nibs, a painting completed circa 1925 by An Unknown Artist.
+https://github.com/standardebooks/winnifred-eaton-reeve_his-royal-nibs/blob/master/src/epub/text/colophon.xhtml
+Lady Chatterley’s Lover — The cover page is adapted from Study of a Seated Woman, a painting completed in 1909 by Alice Pike Barney.
+https://github.com/standardebooks/d-h-lawrence_lady-chatterleys-lover/blob/master/src/epub/text/colophon.xhtml
+Le Morte d’Arthur — The cover page is adapted from And When They Came to the Sword That the Hand Held, King Arthur Took It Up, a painting completed in 1919 by N. C. Wyeth.
+https://github.com/standardebooks/thomas-malory_le-morte-darthur/blob/master/src/epub/text/colophon.xhtml
+Mansfield Park — The cover page is adapted from Portrait of Catherine Worlée, Princesse de Talleyrand-Périgord, a painting completed circa 1804 by François Gérard.
+https://github.com/standardebooks/jane-austen_mansfield-park/blob/master/src/epub/text/colophon.xhtml
+Mystery at Lynden Sands — The cover page is adapted from Hove Beach, a painting completed in 1920 by George Percy Jacomb-Hood.
+https://github.com/standardebooks/j-j-connington_mystery-at-lynden-sands/blob/master/src/epub/text/colophon.xhtml
+Night and Day — The cover page is adapted from March Evening, a painting completed in 1900 by Nils Kreuger.
+https://github.com/standardebooks/virginia-woolf_night-and-day/blob/master/src/epub/text/colophon.xhtml
+Northanger Abbey — The cover page is adapted from Before the Mirror, a painting completed in 1876 by Édouard Manet.
+https://github.com/standardebooks/jane-austen_northanger-abbey/blob/master/src/epub/text/colophon.xhtml
+Persuasion — The cover page is adapted from Woman at a Window, a painting completed in 1822 by Caspar David Friedrich.
+https://github.com/standardebooks/jane-austen_persuasion/blob/master/src/epub/text/colophon.xhtml
+Pride and Prejudice — The cover page is adapted from A Wet Sunday Morning, a painting completed in 1896 by Edmund Blair Leighton.
+https://github.com/standardebooks/jane-austen_pride-and-prejudice/blob/master/src/epub/text/colophon.xhtml
+Sense and Sensibility — The cover page is adapted from At the Mirror, a painting completed in 1827 by Georg Friedrich Kersting.
+https://github.com/standardebooks/jane-austen_sense-and-sensibility/blob/master/src/epub/text/colophon.xhtml
+Short Fiction — The cover page is adapted from Early Sunday Morning, a painting completed in 1930 by Edward Hopper.
+https://github.com/standardebooks/ring-lardner_short-fiction/blob/master/src/epub/text/colophon.xhtml
+The Dark Forest — The cover page is adapted from Scotty and His Beloved Sho-Sho Gun, a painting completed in 1919 by Gayle Porter Hoskins.
+https://github.com/standardebooks/hugh-walpole_the-dark-forest/blob/master/src/epub/text/colophon.xhtml
+The Starvel Hollow Tragedy — The cover page is adapted from The Starvel Hollow Tragedy, a painting completed in 1927 by Salomon van Abbé.
+https://github.com/standardebooks/freeman-wills-crofts_the-starvel-hollow-tragedy/blob/master/src/epub/text/colophon.xhtml

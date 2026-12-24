@@ -30,6 +30,7 @@ import { brexSpec } from "./websites/brex";
 import { brilliantSpec } from "./websites/brilliant";
 import { brunoSpec } from "./websites/bruno";
 import { buildkiteSpec } from "./websites/buildkite";
+import { bunSpec } from "./websites/bun";
 import { calComSpec } from "./websites/cal-com";
 import { capacitiesSpec } from "./websites/capacities";
 import { cerbosSpec } from "./websites/cerbos";
@@ -66,6 +67,7 @@ import { framerSpec } from "./websites/framer";
 import { functionHealthSpec } from "./websites/function-health";
 import { ghostSpec } from "./websites/ghost";
 import { ghosttySpec } from "./websites/ghostty";
+import { gimpSpec } from "./websites/gimp";
 import { gitbutlerSpec } from "./websites/gitbutler";
 import { hashnodeSpec } from "./websites/hashnode";
 import { headspaceSpec } from "./websites/headspace";
@@ -97,6 +99,7 @@ import { notionSpec } from "./websites/notion";
 import { nuxtSpec } from "./websites/nuxt";
 import { obsidianSpec } from "./websites/obsidian";
 import { ollamaSpec } from "./websites/ollama";
+import { openFoodFactsSpec } from "./websites/open-food-facts";
 import { openaiSpec } from "./websites/openai";
 import { ouraSpec } from "./websites/oura";
 import { pangramPangramSpec } from "./websites/pangram-pangram";
@@ -127,6 +130,7 @@ import { scalarSpec } from "./websites/scalar";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
 import { sketchSpec } from "./websites/sketch";
 import { splineSpec } from "./websites/spline";
+import { standardEbooksSpec } from "./websites/standard-ebooks";
 import { storybookSpec } from "./websites/storybook";
 import { stripeSpec } from "./websites/stripe";
 import { stripePressSpec } from "./websites/stripe-press";
@@ -193,6 +197,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   brilliantSpec,
   brunoSpec,
   buildkiteSpec,
+  bunSpec,
   calComSpec,
   capacitiesSpec,
   cerbosSpec,
@@ -228,6 +233,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   functionHealthSpec,
   ghostSpec,
   ghosttySpec,
+  gimpSpec,
   gitbutlerSpec,
   hashnodeSpec,
   headspaceSpec,
@@ -257,6 +263,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   nuxtSpec,
   obsidianSpec,
   ollamaSpec,
+  openFoodFactsSpec,
   openaiSpec,
   ouraSpec,
   pangramPangramSpec,
@@ -285,6 +292,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   shadcnUiSpec,
   sketchSpec,
   splineSpec,
+  standardEbooksSpec,
   storybookSpec,
   stripePressSpec,
   substackSpec,

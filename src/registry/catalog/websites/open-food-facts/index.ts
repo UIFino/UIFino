@@ -1,0 +1,38 @@
+import type { CatalogBrandSpec } from "@/core/design-md";
+import { openFoodFactsScrapedData } from "./scraped";
+
+export const openFoodFactsSpec: CatalogBrandSpec = {
+  id: "open-food-facts",
+  slug: "world.openfoodfacts.org",
+  siteUrl: "https://world.openfoodfacts.org/nova",
+  name: "Open Food Facts",
+  kind: "website",
+  defaultTheme: "light",
+  coverImg: "/catalog/open-food-facts/cover.jpg",
+  logoSvg: "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"off-source-mark\" viewBox=\"0 0 178 178\"><style>span:has(>.off-source-mark){margin:14px}.off-source-mark .off-dark-version{display:none}@media(prefers-color-scheme:dark){.off-source-mark .off-dark-version{display:inline}.off-source-mark .off-light-version{display:none}}html[data-theme=light] .off-source-mark .off-light-version,html[data-theme=dark] .off-source-mark .off-dark-version{display:inline}html[data-theme=dark] .off-source-mark .off-light-version,html[data-theme=light] .off-source-mark .off-dark-version{display:none}</style><g class=\"off-light-version\"><g><g transform=\"translate(-33.85,-30.075)\"><g><path d=\"m 61.62,122.32 c 0,-33.82 27.41,-61.23 61.23,-61.23 33.82,0 61.23,27.41 61.23,61.23 z\" style=\"fill:#ff8c14\"></path><path d=\"m 168.55,122.32 c 0,25.24 -20.46,45.71 -45.71,45.71 -25.24,0 -45.71,-20.46 -45.71,-45.71 z\" style=\"fill:#ffffff\"></path><circle cx=\"143.58\" cy=\"82.779999\" r=\"3.3699999\" style=\"fill:#8c3c00\"></circle><circle cx=\"159.98\" cy=\"97.839996\" r=\"3.3699999\" style=\"fill:#8c3c00\"></circle><circle cx=\"141.42999\" cy=\"101.52\" r=\"3.3699999\" style=\"fill:#8c3c00\"></circle></g><path d=\"m 93.15,175.84 -10.88,25.97 14.32,6 10.97,-26.19 c 4.89,1.26 10.01,1.93 15.29,1.93 33.76,0 61.23,-27.47 61.23,-61.23 h -15.52 c 0,25.2 -20.5,45.71 -45.71,45.71 -25.21,0 -45.71,-20.5 -45.71,-45.71 H 61.62 c 0,22.99 12.74,43.05 31.53,53.52 z\"></path><path d=\"m 148.17,30.34 c -12.04,0 -22.5,6.71 -27.88,16.59 4.14,3.86 7.27,8.79 8.89,14.38 14.01,-3.14 24.53,-15.53 24.77,-30.43 -1.87,-0.35 -3.8,-0.53 -5.78,-0.53 z\" style=\"fill:#00641e\"></path><path d=\"m 98.68,38.42 c -2.38,0 -4.7,0.27 -6.94,0.77 3.83,13.23 16.03,22.91 30.5,22.91 2.38,0 4.7,-0.27 6.94,-0.77 C 125.35,48.1 113.15,38.42 98.68,38.42 Z\" style=\"fill:#00961e\"></path></g></g></g><g class=\"off-dark-version\"><g stroke=\"none\" stroke-width=\"1\" fill=\"none\" fill-rule=\"evenodd\"><g transform=\"translate(27.77, 0.265)\" fill-rule=\"nonzero\"><g transform=\"translate(0, 30.75)\"><path d=\"M0,61.23 C0,27.41 27.41,-1.19949929e-24 61.23,-1.19949929e-24 C95.05,-1.19949929e-24 122.46,27.41 122.46,61.23 L0,61.23 Z\" fill=\"#FF8C14\"></path><circle fill=\"#8C3C00\" cx=\"81.96\" cy=\"21.689999\" r=\"3.3699999\"></circle><circle fill=\"#8C3C00\" cx=\"98.36\" cy=\"36.749996\" r=\"3.3699999\"></circle><circle fill=\"#8C3C00\" cx=\"79.80999\" cy=\"40.43\" r=\"3.3699999\"></circle></g><path d=\"M31.53,145.5 L20.65,171.47 L34.97,177.47 L45.94,151.28 C50.83,152.54 55.95,153.21 61.23,153.21 C94.99,153.21 122.46,125.74 122.46,91.98 L106.94,91.98 C106.94,117.18 86.44,137.69 61.23,137.69 C36.02,137.69 15.52,117.19 15.52,91.98 L0,91.98 C0,114.97 12.74,135.03 31.53,145.5 L31.53,145.5 Z\" fill=\"#FFFFFF\"></path><path d=\"M86.55,-3.55271368e-15 C74.51,-3.55271368e-15 64.05,6.71 58.67,16.59 C62.81,20.45 65.94,25.38 67.56,30.97 C81.57,27.83 92.09,15.44 92.33,0.54 C90.46,0.19 88.53,0.01 86.55,0.01 L86.55,-3.55271368e-15 Z\" fill=\"#00641E\"></path><path d=\"M37.06,8.08 C34.68,8.08 32.36,8.35 30.12,8.85 C33.95,22.08 46.15,31.76 60.62,31.76 C63,31.76 65.32,31.49 67.56,30.99 C63.73,17.76 51.53,8.08 37.06,8.08 Z\" fill=\"#00961E\"></path></g></g></g></svg>",
+  platformLabel: "Web · Open food data",
+  category: "Health",
+  tags: ["open food data", "classification key", "nutritional information design", "public data exports", "information architecture", "editorial reference"],
+  shortTagsZh: ["食品数据", "分级图例", "开放数据", "格式索引"],
+  shortTagsEn: ["Food data", "Level key", "Open data", "Format index"],
+  goodForZh: ["分类指南", "公共数据", "下载索引"],
+  goodForEn: ["Classification guides", "Public datasets", "Export indexes"],
+  notForZh: ["问诊处方", "个体评分", "商品实拍"],
+  notForEn: ["Medical advice", "Individual ratings", "Packshot catalogs"],
+  summaryZh: "这不是商品库抓取。采集的是两个公开界面：NOVA 帮助页用数字、色块和文字解释四组分类；数据页用格式标题和说明组织开放导出。图鉴讨论信息层次，不作健康判断。浅色是实拍，深色是图鉴适配。来源：https://uifino.com/catalog/open-food-facts/ATTRIBUTION.txt。",
+  summaryEn: "Two public reference pages, not a product scrape. The NOVA guide pairs numbers and color blocks with written group descriptions; the data portal introduces export formats with headings and notes. This is commentary on information design, not a health judgment. Light is captured, dark is adapted. Sources: https://uifino.com/catalog/open-food-facts/ATTRIBUTION.txt.",
+  openFontAlt: "Plus Jakarta Sans + Public Sans",
+  fonts: {"display": "Plus Jakarta Sans", "body": "Public Sans", "mono": "monospace", "tracking": "normal", "serif": false},
+  radiusScale: ["0px", "8px"],
+  defaultRadius: "8px",
+  spacingScale: [8, 16, 24],
+  archetype: "warm-public-food-data-reference",
+  ctaLabel: "Open Food Facts data exports",
+  light: {"canvas": "#F6F3F0", "surface": "#FFFFFF", "elevated": "#F2E9E4", "border": "#CFAC9E", "ink": "#201A17", "muted": "#52443D", "accent": "#341100", "accentFg": "#FFFFFF"},
+  dark: {"canvas": "#211B18", "surface": "#2D2521", "elevated": "#392E29", "border": "#776155", "ink": "#F8F3EF", "muted": "#C4B2A6", "accent": "#FFD5B8", "accentFg": "#341100"},
+  rulesZh: ["首层地区/语言工具条高 45px。下面才放品牌、检索框和项目入口；手机让 33px 高的搜索框另起一行。", "标题沿用 37/51.8px，二级标题桌面 31/43.4px，390px 视口为 16.8/23.52px；正文用 14/22.4px，避免与分类名争抢。", "把 1 至 4 同时写成数字、色块和有序文字，不让读者只靠红绿色差辨认类别。", "导出页按文件格式、实时接口和开发工具分区；每种格式的说明紧随其后，别汇成一个没有上下文的下载墙。"],
+  rules: ["Start with a 45px region and language strip. Place the brand and search beneath it; at 390px the 33px-high search box takes its own row.", "Keep the title at 37/51.8px. Section headings change from 31/43.4px to 16.8/23.52px on mobile; 14/22.4px body text stays quieter than classification names.", "Express 1–4 using numerals, color and ordered text, so the classes do not depend on red-green discrimination.", "Separate file exports, live interfaces and developer tools. Explain each format next to its heading instead of building a wall of unexplained download buttons."],
+  antiAiRulesZh: ["不要把加工分组偷换为营养优劣、诊断或个体建议；图鉴只描述分类信息怎样呈现。", "不要拆出四枚标识冒充可随意用在自己商品上的评价章；分组必须与标签、出处及说明一起阅读。", "不要伪造产品封面、交易价格、真实收据或样本统计。这里的手机预览只写通用 Product 与 Brand。", "不要把原站深咖文字统一刷成鲜绿。用绿黄橙红区分四级，把表格、链接和图例文字留在中性色层。"],
+  antiAiRulesEn: ["Do not turn processing groups into nutritional scores, diagnosis or personal recommendations; this is a classification presentation.", "Do not lift the four marks as reusable package badges. Keep the numbers with labels, the source and an explanation.", "Do not invent product packs, prices, receipts or sample statistics. The source phone illustration reads generic Product and Brand.", "Do not recolor the brown interface green. Reserve the green-to-red sequence for the classification and keep ordinary tables, links and labels neutral."],
+  scraped: openFoodFactsScrapedData
+};

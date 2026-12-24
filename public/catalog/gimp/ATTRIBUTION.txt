@@ -1,0 +1,35 @@
+GIMP — Heart Shape tutorial and project citation guide
+Captured 2026-12-24 UTC. Independent visual study by UIFino; no endorsement.
+Official site: https://www.gimp.org/
+Tutorial: https://www.gimp.org/tutorials/community/Heart_Shape/
+Article: https://www.gimp.org/about/linking.html
+Website by the GIMP Team (https://www.gimp.org/team.html), CC BY-SA 4.0,
+unless otherwise noted: https://creativecommons.org/licenses/by-sa/4.0/
+The Heart Shape tutorial specifically credits the GIMP Team and is licensed
+CC BY-SA 3.0 Unported (https://creativecommons.org/licenses/by-sa/3.0/).
+It contains twelve original illustrations of the dialogs and canvas.
+The license badge appears solely to identify the original license.
+The site’s navigation icons are Font Awesome under CC BY 4.0
+(https://fontawesome.com/; https://creativecommons.org/licenses/by/4.0/).
+Wilber (original vector, unmodified byte-for-byte): Aryeom Han, CC BY-SA 4.0.
+https://gitlab.gnome.org/GNOME/gimp-data/-/blob/main/images/logo/gimp-logo.svg
+SHA-256: f16e91ac7ad855e30e5bf7b14eb734ece683ea65c743fb5ccdb7514aa2f549c6
+The citation page expressly allows reuse of Wilber. The mark identifies the
+project only. Do not imply partnership or claim ownership of GIMP marks.
+Screenshots and cropped sections are adaptations with the underlying credits
+above. Shared here under CC BY-SA 4.0; the original tutorial remains under
+its 3.0 license. Changes: actual browser viewport captures, pixel-aligned
+section crops, JPEG recoding, and 2:1 downsampling of the dedicated cover.
+No source illustrations, font binaries or software downloads are bundled.
+Capture widths: 1440 or 390 CSS pixels, DPR 2. On a phone the genuine
+five-entry menu replaces the desktop navigation; all tutorial steps and
+images were retained. Color percentages are exact pixels in the native
+cover before JPEG encoding and can be zero for colors seen elsewhere.
+The original pages do not define these CSS variable names. The light palette follows the source; the action blue is slightly darkened
+from #497BAD to #4678A9 to improve contrast. Dark mode is an editorial adaptation, not a source-site theme.
+
+中文：GIMP 团队网站（CC BY-SA 4.0），教程《Heart Shape》（GIMP 团队，
+CC BY-SA 3.0），Wilber 原版矢量图（Aryeom Han，CC BY-SA 4.0），网站
+导航图标 Font Awesome（CC BY 4.0）。图鉴以原图、实拍和裁切研究两页
+布局；组合截图及切片按 CC BY-SA 4.0 分享。本站与 GIMP 无合作或背书关系。
+图鉴的自定义别名与深色配色不是 GIMP 的官方令牌或深色主题。

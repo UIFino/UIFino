@@ -1,0 +1,26 @@
+Bun — public API reference and official press kit (captured 2026-12-24 UTC)
+Official pages: https://bun.com/reference and https://bun.com/press-kit
+Source identity: © 2026 Anthropic, PBC (Bun website footer).
+Source for reference module names: https://github.com/oven-sh/bun/tree/main/packages/bun-types
+Bun project license/details: https://bun.com/docs/project/license
+Official press-kit logo, unchanged: https://bun.com/logo.svg
+SHA-256 of source and bundled SVG: 6395a2d7c1700c4397d0f0bf0ad466b6d01787dc22ad0a17cb0e1d45c31463a8
+The full-colour logo is used only to identify the source. The source kit supplies a
+separate monochrome icon; it has not been recoloured to simulate a dark variant.
+Do not stretch, recolour or otherwise alter the mark. Keep original attribution.
+This independent editorial case study documents two official public pages and
+quotes their layout in context; no independent grant or blanket open license
+for the website, brand, screenshots, or font files is asserted. Original rights
+and trademarks remain with their holders. The Bun runtime license is not a
+license to the entire website. No font files, software install, benchmark, AI
+service, chat, credentials, third-party art, or third-party portraits are included.
+The native small Ask AI launcher is visible in the source, never opened.
+The live directory was captured at 1440x900 and 390x844 CSS pixels (DPR 2).
+The 1440x1920 CSS cover was captured independently at DPR 2, then reduced 2:1.
+Source CSS color shares are exact matching RGB pixel percentages of the raw
+uncompressed cover, rounded to four decimal places; values not used on this
+cover remain zero. Source: light; dark design tokens are a UIFino adaptation.
+中文：本条目研究 Bun 官方接口索引和媒体包，不是营销主页或性能测评。
+品牌标志原样用于标明来源；未经改色或拉伸，不代表官方授权或背书。
+两页截图仅用于编辑性布局对照，不提供字体或客户作品的再利用授权。
+详情所示原站为浅色，深色为图鉴适配。未运行 Bun 或调用 Ask AI。

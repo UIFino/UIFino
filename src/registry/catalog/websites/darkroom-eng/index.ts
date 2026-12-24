@@ -1,0 +1,38 @@
+import type { CatalogBrandSpec } from "@/core/design-md";
+import { darkroomEngScrapedData } from "./scraped";
+
+export const darkroomEngSpec: CatalogBrandSpec = {
+  id: "darkroom-eng",
+  slug: "darkroom.engineering",
+  siteUrl: "https://darkroom.engineering/developers",
+  name: "Darkroom Engineering",
+  kind: "website",
+  defaultTheme: "dark",
+  coverImg: "/catalog/darkroom-eng/cover.jpg",
+  logoSvg: "<svg viewBox=\"0 0 510 141\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><mask><path d=\"M268.5 140H0V72.9h201.4V67H0V0h268.5z\"></path></mask><path d=\"M268.5 140H0V72.9h201.4V67H0V0h268.5z\" fill=\"currentColor\"></path><path d=\"M268.5 140v1h1v-1zM0 140h-1v1h1zm0-67.1v-1h-1v1zm201.4 0v1h1v-1zm0-5.8h1v-1h-1zM0 67.1h-1v1h1zM0 0v-1h-1v1zm268.5 0h1v-1h-1zm0 140v-1H0v2h268.5zM0 140h1V72.9h-2V140zm0-67.1v1h201.4v-2H0zm201.4 0h1V67h-2v6zm0-5.8v-1H0v2h201.4zM0 67.1h1V0h-2v67.1zM0 0v1h268.5v-2H0zm268.5 0h-1v140h2V0z\" fill=\"black\" mask=\"url(#path-1-inside-1_3656_10489currentColor\"></path><path d=\"M442.6 66h-3.8V0h3.8v10.5l5.7 15.5h4l5.8-15.6V0h3.7v66h-3.7V29.6l-5.8 15.6h-4l-5.7-15.6z\" fill=\"currentColor\"></path><path d=\"M431.2 66H422l-4.8-10.4V10.4L422 0h9.2l4.8 10.4v45.2zM421 45.3l2.9 6h5.6l2.9-6V20.7l-2.9-6h-5.6l-2.9 6z\" fill=\"currentColor\"></path><path d=\"M409.6 66h-9.3l-4.8-10.4V10.4L400.3 0h9.3l4.8 10.4v45.2zm-10.3-20.7 2.8 6h5.7l2.8-6V20.7l-2.8-6H402l-2.8 6z\" fill=\"currentColor\"></path><path d=\"M378 66h-3.8V0H387l5.7 9.2v24.4l-3.8 5.6v.8l3.8 5.6V66h-3.8V50.3l-3.8-5.6H378zm0-51.1v14.9h7.1L389 24v-3.5l-3.8-5.7z\" fill=\"currentColor\"></path><path d=\"M349.8 66H346V0h3.8v23.7h5.3L365.6 0h4.8L357 30.2 371.4 66H366l-11-27.4h-5.3z\" fill=\"currentColor\"></path><path d=\"M328.5 66h-3.8V0h12.8l5.7 9.2v24.4l-3.8 5.6v.8l3.8 5.6V66h-3.8V50.3l-3.8-5.6h-7.1zm0-51.1v14.9h7.1l3.8-5.7v-3.5l-3.8-5.7z\" fill=\"currentColor\"></path><path d=\"M306.4 66h-3.7V20.7L310.2 0h4l7.7 20.7V66h-3.8V52.3h-11.7zm0-36.8v8.2h11.7v-8.2L314.3 19h-4z\" fill=\"currentColor\"></path><path d=\"M295 66h-14V0h14l4.9 10.4v45.2zm-10.2-51.3v36.6h8.5l2.8-6V20.7l-2.8-6z\" fill=\"currentColor\"></path><path d=\"M504.9 140.2h-9.3l-4.8-10.4V84.4l4.8-10.4h9.3l4.8 10.4v10.4h-3.8l-2.8-6h-5.7l-2.8 6v24.6l2.8 6h5.7l2.8-6v-3.2h-6v-14.9h9.8v28.5z\" fill=\"currentColor\"></path><path d=\"M472.5 140.2h-3.8V74h3.8v7.7l11.7 24.6V74h3.8v66.2h-3.8v-9.5l-11.7-24.6z\" fill=\"currentColor\"></path><path d=\"M465.9 140.2h-14.3v-14.8h5.3V88.7h-5.3V74H466v14.7h-5.2v36.7h5.2z\" fill=\"currentColor\"></path><path d=\"M434 140.2h-3.7V74H443l5.7 9.3v24.3l-3.8 5.7v.8l3.8 5.6v20.5H445v-15.7l-3.8-5.7H434zm0-51.3v15h7.2l3.8-5.7v-3.6l-3.8-5.7z\" fill=\"currentColor\"></path><path d=\"M427.5 140.2h-19.3V74h18.4v14.7H412V99h11.3v14.7H412v11.8h15.5z\" fill=\"currentColor\"></path><path d=\"M405.4 140.2H386V74h18.4v14.7H390V99h11.3v14.7H390v11.8h15.5z\" fill=\"currentColor\"></path><path d=\"M367.8 140.2H364V74h3.8v7.7l11.7 24.6V74h3.8v66.2h-3.8v-9.5l-11.7-24.6z\" fill=\"currentColor\"></path><path d=\"M361.2 140.2h-14.3v-14.8h5.3V88.7h-5.3V74h14.3v14.7H356v36.7h5.2z\" fill=\"currentColor\"></path><path d=\"M339.3 140.2H330l-4.8-10.4V84.4L330 74h9.3l4.8 10.4v10.4h-3.8l-2.8-6h-5.7l-2.8 6v24.6l2.8 6h5.7l2.8-6v-3.2h-6v-14.9h9.8v28.5z\" fill=\"currentColor\"></path><path d=\"M306.9 140.2H303V74h3.8v7.7l11.7 24.6V74h3.8v66.2h-3.8v-9.5l-11.7-24.6z\" fill=\"currentColor\"></path><path d=\"M300.3 140.2H281V74h18.4v14.7h-14.6V99H296v14.7h-11.3v11.8h15.5z\" fill=\"currentColor\"></path><path d=\"M468 8c0-4.6 3.4-8 8-8s8 3.4 8 8-3.4 8-8 8a8 8 0 0 1-8-8m1.2 0c0 4 2.8 6.8 6.8 6.8s6.8-2.8 6.8-6.8-2.8-6.8-6.8-6.8-6.8 2.8-6.8 6.8m9.6-2.2q0-1.7-1.9-1.5h-2.7l-.4.3v2.5l.4.3h2.7q2 .2 1.9-1.6m-1 3.1L480 12v.6l-.3.3h-.3l-.6-.3-2.5-3.7-.6-.3h-1.5l-.4.3v3.7l-.3.3h-.9l-.3-.3V3.4l.3-.3h4.6q3 0 3.1 2.7c0 1-.3 2.5-2.5 2.8z\" fill=\"currentColor\"></path></svg>",
+  platformLabel: "Web · Creative studio & tool console",
+  category: "Design",
+  tags: ["creative studio", "developer resources", "type-led directory", "mono", "red and black", "tool console"],
+  shortTagsZh: ["创意工程", "红黑窄字", "模块清单", "折叠说明"],
+  shortTagsEn: ["Creative studio", "Condensed type", "Module inventory", "Disclosures"],
+  goodForZh: ["工具索引", "工作室资源", "模块说明"],
+  goodForEn: ["Tool indexes", "Studio resources", "Module references"],
+  notForZh: ["长篇阅读", "商品摄影", "账单表单"],
+  notForEn: ["Long-form reading", "Product photography", "Billing forms"],
+  summaryZh: "同一家工作室，两种阅读速度：官网以巨大的红色窄体字组织项目和公开接口；Lenis 工具台把安装、指标和折叠说明压进黑白参数面板。本条不是客户作品集，也不是 Lenis 营销首页。原站为深色，浅色为图鉴适配。来源：https://uifino.com/catalog/darkroom-eng/ATTRIBUTION.txt。",
+  summaryEn: "Two working speeds from one studio: the developer index pairs condensed red headings with API and project tables; the Lenis module console brings metrics, install and disclosures into a black-and-white instrument panel. Neither client portfolio nor Lenis marketing site. Dark is captured; light is a catalog adaptation. Sources: https://uifino.com/catalog/darkroom-eng/ATTRIBUTION.txt.",
+  openFontAlt: "Archivo + IBM Plex Mono",
+  fonts: {"display": "AS Therma", "body": "Replica Mono", "mono": "Replica Mono", "tracking": "-0.05em display; -0.01em studio body", "serif": false},
+  radiusScale: ["0px"],
+  defaultRadius: "0px",
+  spacingScale: [16, 20, 64],
+  archetype: "red-black-studio-directory-and-module-console",
+  ctaLabel: "Open source projects",
+  dark: {"canvas": "#000000", "surface": "#0D0D0D", "elevated": "#390205", "border": "#4D4D4D", "ink": "#FFFFFF", "muted": "#999999", "accent": "#F8312C", "accentFg": "#000000"},
+  light: {"canvas": "#F8F6F4", "surface": "#FFFFFF", "elevated": "#F0EBE8", "border": "#AAA09D", "ink": "#161413", "muted": "#615552", "accent": "#A51917", "accentFg": "#FFFFFF"},
+  rulesZh: ["桌面标题用 120px 窄体、96px 行高和 -6px 字距；让标题横跨清单，再用轻量 14px 等宽字解释。", "工作室用黑底、亮红字和暗红控制条分层；工具台保留黑底，用白色正文与红色当前模块区分状态。", "工作室在手机上让描述缩进，而不是把项目清单改为卡片。工具台将 300px 侧栏折入菜单，不挤压命令框。", "六项功能以原生披露控件排成一组，默认展开第一项；安装命令、复制、外链与性能数据不混排。"],
+  rules: ["Set desktop display at 120/96px with -6px tracking. Let the heading span the index, then explain with lightweight 14px mono text.", "Use bright red ink and oxblood controls against the black studio canvas. Keep the console black, using white for copy and red for the active module.", "On mobile, indent studio descriptions instead of building cards. Collapse the 300px console rail into a menu so it does not squeeze commands.", "Group six native disclosures with the first expanded; separate installation, copy, outbound links and statistics."],
+  antiAiRulesZh: ["不要给暗房工作室虚构作品缩略图：这里展示的是公开资源目录，不是客户案例墙。", "不要用红色填满工具台的每个按钮；只让当前模块、状态点和悬停边框使用红色。", "不要让桌面的三项指标在手机上硬挤成三栏：第三项会按原站自然分行。", "不要把巨型定制字当作随包字体；保留标题宽度、行高和紧字距，另外选开放字体适配。"],
+  antiAiRulesEn: ["Do not invent client artwork: this studio page is a developer directory, not a case-study wall.", "Do not fill every console button red. Reserve red for selected modules, status markers and hover borders.", "Do not squeeze all three console metrics into a single phone row: the language cell wraps on the source page.", "Do not imply that the custom display face ships with the study. Preserve the type proportions and supply an open alternative separately."],
+  scraped: darkroomEngScrapedData
+};

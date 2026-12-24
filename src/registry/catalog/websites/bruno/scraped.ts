@@ -1,0 +1,88 @@
+import type { CatalogScrapedData } from "@/core/design-md";
+
+export const brunoScrapedData: CatalogScrapedData = {
+  capturedAt: "2026-12-23",
+  containerMaxWidth: "1216px (reader frame at 1440px; fluid)",
+  pages: [
+    {
+      id: "collections",
+      path: "/bruno",
+      url: "https://backstage.usebruno.com/bruno",
+      titleZh: "集合目录",
+      titleEn: "Collection explorer",
+      desktopImg: "/catalog/bruno/pages/collections-desktop.jpg",
+      mobileImg: "/catalog/bruno/pages/collections-mobile.jpg",
+      anatomy: [
+        {"index": "01", "nameZh": "位置标记", "nameEn": "Location breadcrumb", "layoutZh": "路径单行", "layoutEn": "Location trail", "noteZh": "插件名称标明当前模块。桌面独立的深色侧栏持续存在，手机则让位给底部导航。", "noteEn": "The breadcrumb identifies the current plugin. A separate dark rail persists on desktop; on phones, navigation moves to the bottom.", "bounds": {"desktop": {"topPct": 0.0, "heightPct": 8.1111}, "mobile": {"topPct": 0.0, "heightPct": 7.0531}}},
+        {"index": "02", "nameZh": "集合目录", "nameEn": "Collection explorer", "layoutZh": "标题操作", "layoutEn": "Title and action", "noteZh": "一条工具标题搭配添加入口。手机把标题截短而不是把顶栏撑宽。", "noteEn": "One title pairs with the add action. The phone truncates the title rather than widening the page.", "bounds": {"desktop": {"topPct": 8.1111, "heightPct": 14.2778}, "mobile": {"topPct": 7.0531, "heightPct": 12.1347}}},
+        {"index": "03", "nameZh": "筛选与查找", "nameEn": "Filters and lookup", "layoutZh": "过滤工具", "layoutEn": "Filter tools", "noteZh": "桌面左侧筛选组与右侧表格搜索共存；手机保留搜索栏，把筛选组收进 Filters。", "noteEn": "Desktop separates the filter rail from table search. On phones, search remains visible and Filters opens the other controls.", "bounds": {"desktop": {"topPct": 22.3889, "heightPct": 8.8906}, "mobile": {"topPct": 19.1878, "heightPct": 18.2171}}},
+        {"index": "04", "nameZh": "七条示例", "nameEn": "Seven sample rows", "layoutZh": "条纹行表", "layoutEn": "Striped rows", "noteZh": "每行对应一个公开演示实体。两个同名 Ads 条目指向不同的实体，不是图像重复。手机表格在容器内横向滚动，窄列中个别单词断行。", "noteEn": "Each row is a public demo entity. The two Ads entries have distinct entity URLs; they are not a duplicated capture. The phone table pans inside its container; words can break inside narrow cells.", "bounds": {"desktop": {"topPct": 31.2795, "heightPct": 35.2778}, "mobile": {"topPct": 37.4049, "heightPct": 54.8792}}},
+        {"index": "05", "nameZh": "工作区边界", "nameEn": "Workspace remainder", "layoutZh": "留白收边", "layoutEn": "Workspace edge", "noteZh": "桌面短表格后是真实工作区留白；手机在最后一行后为底部导航保留空间。", "noteEn": "The desktop workspace stays empty below the short inventory. The phone reserves space for its bottom bar after the final row.", "bounds": {"desktop": {"topPct": 66.5573, "heightPct": 33.4427}, "mobile": {"topPct": 92.2841, "heightPct": 7.7159}}},
+      ],
+    },
+    {
+      id: "preview",
+      path: "/catalog/default/bruno/spotify-music-discovery-collection/collection",
+      url: "https://backstage.usebruno.com/catalog/default/bruno/spotify-music-discovery-collection/collection",
+      titleZh: "集合阅读器",
+      titleEn: "Collection preview",
+      desktopImg: "/catalog/bruno/pages/preview-desktop.jpg",
+      mobileImg: "/catalog/bruno/pages/preview-mobile.jpg",
+      anatomy: [
+        {"index": "01", "nameZh": "位置标记", "nameEn": "Location breadcrumb", "layoutZh": "路径单行", "layoutEn": "Location trail", "noteZh": "插件名称标明当前模块。桌面独立的深色侧栏持续存在，手机则让位给底部导航。", "noteEn": "The breadcrumb identifies the current plugin. A separate dark rail persists on desktop; on phones, navigation moves to the bottom.", "bounds": {"desktop": {"topPct": 0.0, "heightPct": 8.1111}, "mobile": {"topPct": 0.0, "heightPct": 8.1111}}},
+        {"index": "02", "nameZh": "集合身份", "nameEn": "Collection identity", "layoutZh": "标题标签", "layoutEn": "Entity and tabs", "noteZh": "实体名称、归属与 Overview / Collection 标签仍属于 Backstage，不是内嵌阅读器。", "noteEn": "The name, ownership and Overview / Collection tabs belong to Backstage, outside the embedded reader.", "bounds": {"desktop": {"topPct": 8.1111, "heightPct": 20.132}, "mobile": {"topPct": 8.1111, "heightPct": 24.5313}}},
+        {"index": "03", "nameZh": "阅读器入口", "nameEn": "Reader controls", "layoutZh": "双层工具", "layoutEn": "Reader controls", "noteZh": "内嵌区有独立的 52px 工具栏；桌面显示目录树，手机以 Docs 入口替代。", "noteEn": "The embedded view has its own 52px toolbar. The desktop folder rail is replaced by a Docs entry on the phone.", "bounds": {"desktop": {"topPct": 28.2431, "heightPct": 14.6649}, "mobile": {"topPct": 32.6424, "heightPct": 14.5538}}},
+        {"index": "04", "nameZh": "集合数量", "nameEn": "Collection counts", "layoutZh": "三项计数", "layoutEn": "Three counts", "noteZh": "20 个请求、7 个文件夹、1 个环境依次列在同一行，均来自公开演示，不是执行记录。", "noteEn": "The public fixture reports 20 requests, 7 folders and 1 environment in one row. These are inventory counts, not executed requests.", "bounds": {"desktop": {"topPct": 42.908, "heightPct": 10.1667}, "mobile": {"topPct": 47.1962, "heightPct": 10.1666}}},
+        {"index": "05", "nameZh": "阅读正文", "nameEn": "Overview content", "layoutZh": "窄列阅读", "layoutEn": "Reading column", "noteZh": "开头解释集合内容，后接配置。示例部分链接标签作字面文本显示，并非可点击。图示内层滚动区的初始状态。", "noteEn": "The opening explains what the sample contains, followed by configuration. Some link markup appears as literal fixture text, not a clickable link. The image shows the initial state of the scrollable reader.", "bounds": {"desktop": {"topPct": 53.0747, "heightPct": 46.9253}, "mobile": {"topPct": 57.3628, "heightPct": 42.6372}}},
+      ],
+    },
+    {
+      id: "form",
+      path: "/bruno/add",
+      url: "https://backstage.usebruno.com/bruno/add",
+      titleZh: "空白登记流程",
+      titleEn: "Empty registration wizard",
+      desktopImg: "/catalog/bruno/pages/form-desktop.jpg",
+      mobileImg: "/catalog/bruno/pages/form-mobile.jpg",
+      anatomy: [
+        {"index": "01", "nameZh": "登记标题", "nameEn": "Registration heading", "layoutZh": "单行标题", "layoutEn": "Page heading", "noteZh": "这是打开后还未填写的公开表单标题，没有注册任何集合。", "noteEn": "This is the public registration page before input; no collection was registered.", "bounds": {"desktop": {"topPct": 0.0, "heightPct": 12.1493}, "mobile": {"topPct": 0.0, "heightPct": 7.1327}}},
+        {"index": "02", "nameZh": "输入与说明", "nameEn": "Input and guidance", "layoutZh": "分栏表单", "layoutEn": "Form and guide", "noteZh": "第一个步骤展示集合 URL、分析与下一步；桌面把说明放在相邻栏，手机先呈现步骤。", "noteEn": "The first step contains the collection URL field, Analyze and Next. Instructions sit beside it on desktop; the phone puts the steps first.", "bounds": {"desktop": {"topPct": 12.1493, "heightPct": 31.2795}, "mobile": {"topPct": 7.1327, "heightPct": 21.1054}}},
+        {"index": "03", "nameZh": "后续步骤", "nameEn": "Later steps", "layoutZh": "折叠步骤", "layoutEn": "Collapsed steps", "noteZh": "第 2 到第 4 步只显示编号与标题。没有填入 URL，也不展示伪造的成功状态。", "noteEn": "Steps two to four show only their number and title. No URL was entered and no success state is implied.", "bounds": {"desktop": {"topPct": 43.4288, "heightPct": 22.0018}, "mobile": {"topPct": 28.2381, "heightPct": 12.9169}}},
+        {"index": "04", "nameZh": "说明与余白", "nameEn": "Guidance and remainder", "layoutZh": "辅助说明", "layoutEn": "Support panel", "noteZh": "桌面说明与步骤并列，底部保留自然空白；窄屏在步骤下方完整列出用途说明。", "noteEn": "Desktop instructions share the row with the wizard and give way to natural whitespace. On the phone the instruction card follows the steps.", "bounds": {"desktop": {"topPct": 65.4306, "heightPct": 34.5694}, "mobile": {"topPct": 41.155, "heightPct": 58.845}}},
+      ],
+    },
+  ],
+  sections: [
+    {"id": "location", "index": "01", "selector": ".bui-PluginHeader", "bbox": "x:0 y:0 w:1440 h:179", "nameZh": "模块路径和操作", "nameEn": "Context and actions", "img": "/catalog/bruno/sections/01-location.jpg", "noteZh": "顶层路径条与下方目录标题保留左侧应用导航，可辨认两套导航的职责。", "noteEn": "The location band and title retain the app rail, distinguishing global and local navigation."},
+    {"id": "table-head", "index": "02", "selector": ".MuiToolbar-root", "bbox": "x:0 y:199 w:1440 h:202", "nameZh": "查找与表头", "nameEn": "Search and column heads", "img": "/catalog/bruno/sections/02-table-head.jpg", "noteZh": "筛选组、查找框和交替底色的起始行保持原来相对位置。", "noteEn": "The filter rail, search box and first alternating rows stay in their original positions."},
+    {"id": "reader", "index": "03", "selector": "iframe", "bbox": "x:0 y:254 w:1440 h:229", "nameZh": "阅读器与计数", "nameEn": "Reader and counters", "img": "/catalog/bruno/sections/03-reader.jpg", "noteZh": "外壳下是内嵌阅读器的独立工具条、集合名和三项计数。", "noteEn": "Below the shell, the embedded reader has its own toolbar, collection title and three counts."},
+    {"id": "input", "index": "04", "selector": ".MuiStepper-root", "bbox": "x:0 y:91 w:1440 h:284", "nameZh": "首步输入", "nameEn": "First step field", "img": "/catalog/bruno/sections/04-input.jpg", "noteZh": "保留 URL 输入框、未触发的分析按钮，以及同排的用途说明。", "noteEn": "The URL field and untouched Analyze control sit alongside guidance."},
+    {"id": "steps", "index": "05", "selector": ".MuiCard-root", "bbox": "x:0 y:375 w:1440 h:349", "nameZh": "步骤和用途", "nameEn": "Steps and uses", "img": "/catalog/bruno/sections/05-steps.jpg", "noteZh": "在左右两栏中同时观察后续折叠步骤与用途说明，而不是把两组内容画成一张卡。", "noteEn": "Later collapsed steps and the explanation card remain side by side, not merged."},
+  ],
+  measuredColors: [
+    {"roleZh": "侧栏", "roleEn": "Navigation rail", "cssVar": "background-color", "hex": "#171717", "share": "14.98% (cover exact RGB)"},
+    {"roleZh": "表面", "roleEn": "Card surface", "cssVar": "background-color", "hex": "#FFFFFF", "share": "0.35% (cover exact RGB)"},
+    {"roleZh": "条纹", "roleEn": "Alternate rows", "cssVar": "background-color", "hex": "#F8F8F8", "share": "0.16% (cover exact RGB)"},
+    {"roleZh": "实体链接", "roleEn": "Entity links", "cssVar": "color", "hex": "#1F5493", "share": "0.00% (cover exact RGB)"},
+    {"roleZh": "列标题", "roleEn": "Secondary column heads", "cssVar": "color", "hex": "#6E6E6E", "share": "0.01% (cover exact RGB)"},
+    {"roleZh": "顶层文字", "roleEn": "Page headings", "cssVar": "color", "hex": "#000000", "share": "0.03% (cover exact RGB)"},
+    {"roleZh": "侧栏文字", "roleEn": "Rail labels", "cssVar": "color", "hex": "#B5B5B5", "share": "0.01% (cover exact RGB)"},
+  ],
+  measuredTypography: [
+    {"level": "PAGE TITLE", "detectedFamily": "system-ui", "freeAlternative": "Inter", "size": "24px", "weight": "600", "lineHeight": "33.6px", "tracking": "normal", "cssSnippet": "font-size:24px; font-weight:600; line-height:33.6px;"},
+    {"level": "TABLE TITLE", "detectedFamily": "\"Helvetica Neue\", Helvetica, Roboto, Arial, sans-serif", "freeAlternative": "Inter", "size": "24px", "weight": "700", "lineHeight": "32.016px", "tracking": "normal", "cssSnippet": "font-size:24px; font-weight:700; line-height:32.016px;"},
+    {"level": "COLUMN", "detectedFamily": "\"Helvetica Neue\", Helvetica, Roboto, Arial, sans-serif", "freeAlternative": "Inter", "size": "14px", "weight": "700", "lineHeight": "14px", "tracking": "normal", "cssSnippet": "font-size:14px; font-weight:700; line-height:14px;"},
+    {"level": "ENTITY LINK", "detectedFamily": "system-ui", "freeAlternative": "Inter", "size": "14px", "weight": "700", "lineHeight": "14px", "tracking": "normal", "cssSnippet": "font-size:14px; font-weight:700; line-height:14px;"},
+  ],
+  measuredGeometry: [
+    {"targetZh": "模块路径", "targetEn": "Plugin breadcrumb", "radius": "0px", "border": "color: rgb(0, 0, 0)", "shadow": "none", "extra": "1216.00 × 73.00 CSS px; padding: 16px 20px 0px", "cssSnippet": "border-radius:0px; border-color:rgb(0, 0, 0); box-shadow:none; padding:16px 20px 0px;"},
+    {"targetZh": "表格搜索", "targetEn": "Table search", "radius": "0px", "border": "color: rgba(0, 0, 0, 0.87)", "shadow": "none", "extra": "207.00 × 32.00 CSS px; padding: 6px 0px 7px", "cssSnippet": "border-radius:0px; border-color:rgba(0, 0, 0, 0.87); box-shadow:none; padding:6px 0px 7px;"},
+    {"targetZh": "列标签", "targetEn": "Column heading", "radius": "0px", "border": "color: rgb(213, 213, 213) rgb(0, 0, 0)", "shadow": "none", "extra": "219.39 × 35.00 CSS px; padding: 8px 16px 8px 20px", "cssSnippet": "border-radius:0px; border-color:rgb(213, 213, 213) rgb(0, 0, 0); box-shadow:none; padding:8px 16px 8px 20px;"},
+    {"targetZh": "底部导航", "targetEn": "Phone bottom navigation", "radius": "0px", "border": "color: rgb(56, 56, 56) rgb(181, 181, 181) rgb(181, 181, 181)", "shadow": "none", "extra": "390.00 × 56.00 CSS px; padding: 0px", "cssSnippet": "border-radius:0px; border-color:rgb(56, 56, 56) rgb(181, 181, 181) rgb(181, 181, 181); box-shadow:none; padding:0px;"},
+  ],
+  hoverDiffs: [
+    {"targetZh": "侧栏搜索", "targetEn": "Search", "restBg": "rgba(0, 0, 0, 0)", "restBorder": "rgb(181, 181, 181)", "restColor": "rgb(181, 181, 181)", "hoverBg": "rgb(64, 64, 64)", "hoverBorder": "rgb(181, 181, 181)", "hoverColor": "rgb(181, 181, 181)", "transition": "background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), border 0.25s cubic-bezier(0.4, 0, 0.2, 1)", "cssSnippet": "background-color:rgb(64, 64, 64); color:rgb(181, 181, 181); text-decoration-line:none;"},
+    {"targetZh": "目录导航", "targetEn": "Catalog", "restBg": "rgba(0, 0, 0, 0)", "restBorder": "rgb(181, 181, 181)", "restColor": "rgb(181, 181, 181)", "hoverBg": "rgb(64, 64, 64)", "hoverBorder": "rgb(181, 181, 181)", "hoverColor": "rgb(181, 181, 181)", "transition": "all", "cssSnippet": "background-color:rgb(64, 64, 64); color:rgb(181, 181, 181); text-decoration-line:none;"},
+    {"targetZh": "集合入口", "targetEn": "Bruno", "restBg": "rgba(0, 0, 0, 0)", "restBorder": "rgb(255, 255, 255) rgb(255, 255, 255) rgb(255, 255, 255) rgb(155, 240, 225)", "restColor": "rgb(255, 255, 255)", "hoverBg": "rgb(64, 64, 64)", "hoverBorder": "rgb(255, 255, 255) rgb(255, 255, 255) rgb(255, 255, 255) rgb(155, 240, 225)", "hoverColor": "rgb(255, 255, 255)", "transition": "all", "cssSnippet": "background-color:rgb(64, 64, 64); color:rgb(255, 255, 255); text-decoration-line:none;"},
+  ],
+};

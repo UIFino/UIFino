@@ -1,0 +1,10 @@
+Darkroom Engineering: studio resource index and Lenis OSS module console
+Independent editorial UI design study of two first-party public views from the same studio. One catalog entry; not a client portfolio or Lenis product homepage. Captured 2026-12-23. Not endorsed by the studio.
+独立界面设计观察，仅研究同一工作室的开发资源与 Lenis 模块工具台。不代表合作或认可；不含独立客户作品、字体文件或品牌资源包。
+Studio index and visible source links: https://darkroom.engineering/developers
+OSS toolkit and studio attribution: https://oss.darkroom.engineering/
+Actual module view with studio signature: https://oss.darkroom.engineering/lenis
+Lenis project: https://github.com/darkroomengineering/lenis (software license pertains to the code; no implication that the studio website, fonts, logos or screenshots are licensed under MIT).
+Published privacy information: https://darkroom.engineering/privacy
+The studio footer states all rights reserved. Screenshots are presented as contextual references alongside original bilingual criticism and measurements, not as openly licensed templates, standalone artwork, or authorization to reproduce the site. The single-color identification mark is the original inline SVG from the module console’s studio link, not a redrawn or reconstructed logo. Names, marks and typefaces belong to their respective owners.
+网站页脚保留权利。此条不宣称网页外观、商标或字体取得开放授权；工作室签名引用工具台页脚原始矢量，只用于辨识来源。图鉴浅色适配和建议替代字体不是官方主题或随附字体。

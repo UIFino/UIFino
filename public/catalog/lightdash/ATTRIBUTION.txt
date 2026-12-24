@@ -1,0 +1,12 @@
+Lightdash — public pricing and media-kit interface study / 公开界面设计研究
+
+Publisher: Telescope Technology Limited (Lightdash). Independent commentary; not sponsored or endorsed by Lightdash. These are contextual screenshots of two public marketing pages, not a reproduction of an authenticated analytics app. No customer instance, data, embed, query, subscription or sign-in was used. Third-party marks visible incidentally in site chrome remain with their owners; no standalone customer logos or third-party artwork are distributed.
+
+Pricing and feature comparison: https://www.lightdash.com/pricing
+Official media kit and logo usage: https://www.lightdash.com/media-kit
+Official favicon (used unchanged with its own square background, proportions and white bolt for source identification): https://www.lightdash.com/icon.svg?fe65d73f62252ae4
+Software agreement (subscribing customer product and documentation): https://www.lightdash.com/terms-of-service
+
+The brand media kit explicitly offers the original vector logos and a small-space bolt for identification; do not recolor, stretch, redraw or transplant them as your own identity. This does not constitute an open license for the website, marketing assets, marks or fonts. The open-source software license is not asserted to cover the website. No font binaries or site source files are distributed. Light-mode tokens are a UIFino interpretation; both captures show the real dark website.
+
+页面和商标权利归原权利人。截图仅用于带来源的界面评论；请勿将官方商标、字体或第三方徽章作为可再许可素材。未将 Lightdash 软件开源许可套用于网站。

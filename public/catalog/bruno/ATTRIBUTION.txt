@@ -1,0 +1,22 @@
+Bruno for Backstage | Public demo, independent UI study / Bruno 公开演示界面研究
+
+Original live pages (unmodified public website, no real account or Spotify API calls):
+Collection dashboard https://backstage.usebruno.com/bruno
+Collection reader https://backstage.usebruno.com/catalog/default/bruno/spotify-music-discovery-collection/collection
+Registration wizard, untouched initial step https://backstage.usebruno.com/bruno/add
+
+Bruno Software Inc.'s official plugin repository explicitly links all three pages in its README:
+https://github.com/usebruno/bruno-backstage-plugin/blob/eba38c270d7279e9c75d0dd1d68c44f76894684a/README.md
+Plugin source is MIT; source license included as LICENSE-BRUNO-PLUGIN.txt.
+Fixtures: Bruno Software Inc.'s separate MIT catalog-data repository (LICENSE-BRUNO-DEMO-DATA.txt):
+https://github.com/usebruno/bruno-backstage-plugin-demo-data/tree/0696389fb69fd0f1e6cacab2d92300af1829e2b1
+Pinned revisions identify sources reviewed, not a claim of exact deployed version. The Spotify names refer to sample API catalog entities, not live accounts or a Spotify integration operated by UIFino. The demo's Spotify references and all third-party marks retain their respective rights; no endorsement or trademark sublicense.
+Backstage public portal framework: https://github.com/backstage/backstage (Apache-2.0; see LICENSE-BACKSTAGE-APACHE-2.0.txt and NOTICE-BACKSTAGE.txt). Backstage is a trademark of The Linux Foundation; the portal's original mark remains inside its natural screenshot context only.
+Embedded docs: the plugin server integrates the first-party https://cdn.usebruno.com/api-docs/ renderer; see https://github.com/usebruno/bruno-backstage-plugin/blob/eba38c270d7279e9c75d0dd1d68c44f76894684a/plugins/bruno-backend/src/utils/brunoApiDocs.ts . OpenCollection is documented at https://www.opencollection.com/ . The Bruno core MIT license (LICENSE-BRUNO-CORE.txt) is separate; no claim is made that this license covers all CDN assets. No standalone application binaries, third-party fonts, API collections or request definitions distributed.
+
+Official identification image, mark.png: original, unchanged from:
+https://github.com/usebruno/bruno-backstage-plugin/blob/eba38c270d7279e9c75d0dd1d68c44f76894684a/assets/bruno-logo.png
+It exactly matches Bruno's own assets/images/logo-transparent.png. Bruno's README separately credits the dog symbol to OpenMoji contributors under CC BY-SA 4.0: https://github.com/usebruno/bruno/blob/cb1d1abdd9b8a545f9dc946b13e10bb6df5784bc/readme.md#trademark ; https://openmoji.org/library/emoji-1F436/ ; https://creativecommons.org/licenses/by-sa/4.0/ (LICENSE-OPENMOJI-CC-BY-SA-4.0.txt). Original Bruno file redistributed without any new changes to its pixels. The Bruno name is a trademark of Anoop M D.
+
+Screenshots are independent editorial observations. UIFino captured the original view, resized the cover 2:1, cropped context strips and encoded the resulting images as JPEG. Descriptions, measurements and translated notes are UIFino's own, not official design guidance. No private workspace, payment, command execution or API operation was used. Existing licenses on identifiable material remain with their respective holders. This study is not endorsed by Bruno, Spotify, Backstage or OpenMoji, and it does not grant permission to reproduce the entire commercial website or reuse their trademarks.
+中文：截图取自官方公共演示，集合是虚构目录，不是 Spotify 用户数据。只观察界面，未填写表单、创建 PR 或执行任何请求。犬标保留 OpenMoji CC BY-SA 4.0 署名，Bruno 软件、演示数据各有独立 MIT 声明，Backstage 为 Apache-2.0；不据此转授商标或第三方权益。

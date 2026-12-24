@@ -1,0 +1,30 @@
+OpenHands Index — public software-agent benchmark / 公开软件智能体评测站
+Pages pictured: https://openhands-openhands-index.hf.space/home and https://openhands-openhands-index.hf.space/about
+Maintainer/publisher: OpenHands Team. Canonical project results: https://github.com/OpenHands/openhands-index-results
+UIFino photographed the deployed standalone OpenHands application on 2026-12-23. This is not the Hugging Face platform interface, the OpenHands marketing home, a paid cloud session, or a live inference service.
+采集对象是独立部署的 OpenHands 评测站，不是 Hugging Face 平台外壳、营销首页或云端聊天产品。截图反映采集时的公开数据，并不提供实时排名；没有发起模型评测或运行付费操作。
+
+Source / 项目来源
+Project: https://huggingface.co/spaces/OpenHands/openhands-index
+Captured Space revision: 4918910a9560d57b2bb5c5ebf2ad9473faa08855
+License declaration (Apache-2.0): https://huggingface.co/spaces/OpenHands/openhands-index/blob/4918910a9560d57b2bb5c5ebf2ad9473faa08855/README.md
+Application routes and project navigation: https://huggingface.co/spaces/OpenHands/openhands-index/blob/4918910a9560d57b2bb5c5ebf2ad9473faa08855/app.py
+Overall leaderboard: https://huggingface.co/spaces/OpenHands/openhands-index/blob/4918910a9560d57b2bb5c5ebf2ad9473faa08855/main_page.py
+Methodology, citations and acknowledgement: https://huggingface.co/spaces/OpenHands/openhands-index/blob/4918910a9560d57b2bb5c5ebf2ad9473faa08855/about.py
+Shared UI: https://huggingface.co/spaces/OpenHands/openhands-index/blob/4918910a9560d57b2bb5c5ebf2ad9473faa08855/ui_components.py
+The methodology page credits the AstaBench Leaderboard by Allen Institute for AI as the basis of its interface. That project also declares Apache-2.0: https://huggingface.co/spaces/allenai/asta-bench-leaderboard/blob/main/README.md
+Framework: Gradio (https://github.com/gradio-app/gradio, Apache-2.0); the framework footer is incidental to the original site. Chart rendering: Plotly.js (https://github.com/plotly/plotly.js, MIT). No application code, framework bundle or charting library is redistributed.
+沿用官网的方法页署名：界面改编自 Allen Institute for AI 的 AstaBench Leaderboard。附 Apache 2.0 全文：LICENSE-APACHE-2.0.txt。
+
+Small project identifier / 小尺寸标识
+The unmodified hands icon in mark.svg is the small OpenHands harness identifier selected by the publisher for scatter markers. The 24×24 viewBox, three path shapes and fills are preserved; no recoloring or cropping.
+采用官方仓库中实际用于散点标记的 OpenHands 双手 SVG，未重绘。该文件三条路径与填色与 LobeHub 的 OpenHands color 图标一致，附 LobeHub MIT 版权许可：LICENSE-LOBEHUB-MIT.txt。
+Project source: https://huggingface.co/spaces/OpenHands/openhands-index/blob/4918910a9560d57b2bb5c5ebf2ad9473faa08855/assets/harnesses/openhands.svg
+Publisher's usage: https://huggingface.co/spaces/OpenHands/openhands-index/blob/4918910a9560d57b2bb5c5ebf2ad9473faa08855/assets/harnesses/README.md
+LobeHub icon: https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/openhands-color.svg
+LobeHub license: https://github.com/lobehub/lobe-icons/blob/master/LICENSE
+
+Scope / 使用范围
+UIFino's contribution: independent Chinese/English commentary, measured design notes, page segmentation, native desktop/mobile captures, layout crops, responsive cover sizing and JPEG encoding. The dark palette is a UIFino adaptation, not a measured dark capture. No interface element was redrawn.
+Names, results and marks in the screenshots identify their respective projects and the source of the observations only. Provider marks are not provided separately or relicensed. No commercial trademark permission, affiliation, official endorsement or license to third-party data, fonts or artwork is asserted. Apache License 2.0 §6 does not grant a general trademark license. This is independent editorial commentary on a public interface.
+项目与模型标志仅用于原始界面语境与出处识别。不得从图鉴推断任何商业商标许可、平台合作或品牌背书；开源软件许可不等于第三方商标、模型数据或所有网站素材的通用许可。

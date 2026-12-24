@@ -1,0 +1,339 @@
+openHAB | Independent interface reference / 独立界面研究
+Capture date: 2026-12-24. Official public demonstration of openHAB Main UI:
+https://www.openhab.org/docs/tutorial/pages_intro (the documentation explicitly links its public demo)
+https://demo.openhab.org/equipment/
+https://demo.openhab.org/properties/
+These two pages are anonymous, folded category catalogs only. No account was signed into, no card was expanded, and no device, edit, command, map, scene, household or personal view was operated or photographed. The names on the cards are general semantic category names, not individual device identifiers or real sensor readings. The source distribution documents the public simulation configuration and generates example states:
+https://github.com/openhab/openhab-distro/blob/7bcbcf5a2305f47dc3a1049adc19af6c6b4523cb/distributions/openhab-demo/src/main/resources/conf/items/demo.items
+https://github.com/openhab/openhab-distro/blob/7bcbcf5a2305f47dc3a1049adc19af6c6b4523cb/distributions/openhab-demo/src/main/resources/conf/rules/demo.rules
+No location photos, named rooms, occupant information, or external media are included.
+
+The observed UI's corresponding official open-source frontend is made available under the Eclipse Public License 2.0:
+https://github.com/openhab/openhab-webui/tree/edc67f9dc97fea6af06c5aeebf47c08db44599a7
+https://github.com/openhab/openhab-webui/blob/edc67f9dc97fea6af06c5aeebf47c08db44599a7/LICENSE
+https://github.com/openhab/openhab-webui/blob/edc67f9dc97fea6af06c5aeebf47c08db44599a7/bundles/org.openhab.ui/NOTICE
+The shared model tab and collapsed equipment card implementations (including 340px desktop width, 150px card height and optional glance slot):
+https://github.com/openhab/openhab-webui/blob/edc67f9dc97fea6af06c5aeebf47c08db44599a7/bundles/org.openhab.ui/web/src/pages/home/model-tab.vue
+https://github.com/openhab/openhab-webui/blob/edc67f9dc97fea6af06c5aeebf47c08db44599a7/bundles/org.openhab.ui/web/src/components/cards/equipment-card.vue
+The native UI intentionally displays the broad category colors without device data in its default collapsed states.
+
+The isolated browser allowed only ordinary read requests and the exact session-local SSE subscription endpoint automatically requested by the public application. All five accepted native subscriptions returned HTTP200 and their JSON item list was empty ([]), so no item-state values were subscribed. The official server implementation accepts a collection of item names and only updates a currently open SSE connection's tracked names, returning read-only event updates; command/state mutation endpoints are separate:
+https://github.com/openhab/openhab-core/blob/d26e8e75c8dc31a2e5f478994be868d5ad2840fc/bundles/org.openhab.core.io.rest.sse/src/main/java/org/openhab/core/io/rest/sse/SseResource.java#L226-L257
+https://github.com/openhab/openhab-webui/blob/edc67f9dc97fea6af06c5aeebf47c08db44599a7/bundles/org.openhab.ui/web/src/js/stores/useStatesStore.ts#L92-L152
+No writes to items, devices, commands, rules or user settings were permitted. The initial blocked-subscription captures are excluded; final originals show the native successful session. The desktop Equipment screenshot was recaptured once after the Floorplan sidebar glyph naturally loaded, without entering that page.
+
+The openHAB Foundation permits its Marks for accurate, non-misleading descriptive reference on websites, including an independent article. Neither UIFino nor these references are affiliated with or endorsed by the Foundation. The original mark shapes, colors and proportions are untouched.
+https://www.openhab.org/about/trademark.html (effective 1 March 2023)
+https://www.openhab.org/artwork.html
+Official original file bundle: https://www.openhab.org/openHAB-logo.zip
+Original square appicon assets from that bundle, preserved byte-for-byte as logo-light.svg and logo-dark.svg:
+openhab-logo/openHAB_appicon.svg SHA256 a9a2633943fa56b952126ca21c9c86a599620cbf9ebb8baf9a0e2a2db68e7c91
+openhab-logo/openHAB_darkBG_appicon.svg SHA256 1cce5b8645baafcb76a042a1845c19d76f16a414243d7297d7e5a15cc7274f1f
+Their original SVG bodies (no standalone XML declaration or DOCTYPE within inline SVG) are placed within a square visibility-only wrapper; CSS selects the correct original artwork for the actual UIFino shell theme. No original path, fill, dimension or proportion is changed. 16px and 18px reference pixels compare byte-identical to each official source under both shell and system themes.
+The desktop screenshot's live wordmark is https://demo.openhab.org/images/openhab-logo.svg and is byte-identical (SHA256 32affca458249815d0a7cdba12c4c7f1879d84eb87f1eed33757a2c90d92b19e) to:
+https://github.com/openhab/openhab-webui/blob/edc67f9dc97fea6af06c5aeebf47c08db44599a7/bundles/org.openhab.ui/web/src/images/openhab-logo.svg
+The project's original UI renders Framework7 Icons (MIT, copyright Vladimir Kharlampidi, https://github.com/framework7io/framework7-icons/blob/master/LICENSE), and the Floorplan link includes the Carbon icon (Apache 2.0, https://github.com/carbon-design-system/carbon/tree/main/packages/icons). They remain contextual within the original screenshots; no icon font, program source, non-public record, music, audio, or wake-word model is redistributed.
+
+All detail images are the real native application viewports at 1440×900 or 390×844 CSS px sampled at DPR2. The internal page scroll container remains exactly as published; the desktop Equipment and the phone lists can scroll, so individual screenshots do not claim all categories are simultaneously visible. The portrait cover is the native 1440×1920 top view, sampled from 2880×3840 to 1440×1920, and all fifteen Equipment labels naturally fit in its upper area. The unused lower canvas is genuine native space after the grid, not padding, montage or a fabricated page. All sections crop real full-width desktop images. Color shares measure exact native Equipment desktop pixels; the UIFino dark token palette is adapted, not a second captured site theme. Screens are the actual light application mode.
+中文：官方匿名模拟住宅的两个公开折叠分类页，未取得实际设备数据，所有正常SSE订阅列表均为空；未登录、未展开、未操作门锁灯具或任何命令。房间、人物姓名、照片、地图等全部排除。竖版原生封面网格下方的真实留白未进行任何修图。
+The original EPL-2.0 license and the frontend NOTICE follow.
+Eclipse Public License - v 2.0
+
+    THE ACCOMPANYING PROGRAM IS PROVIDED UNDER THE TERMS OF THIS ECLIPSE
+    PUBLIC LICENSE ("AGREEMENT"). ANY USE, REPRODUCTION OR DISTRIBUTION
+    OF THE PROGRAM CONSTITUTES RECIPIENT'S ACCEPTANCE OF THIS AGREEMENT.
+
+1. DEFINITIONS
+
+"Contribution" means:
+
+  a) in the case of the initial Contributor, the initial content
+     Distributed under this Agreement, and
+
+  b) in the case of each subsequent Contributor:
+     i) changes to the Program, and
+     ii) additions to the Program;
+  where such changes and/or additions to the Program originate from
+  and are Distributed by that particular Contributor. A Contribution
+  "originates" from a Contributor if it was added to the Program by
+  such Contributor itself or anyone acting on such Contributor's behalf.
+  Contributions do not include changes or additions to the Program that
+  are not Modified Works.
+
+"Contributor" means any person or entity that Distributes the Program.
+
+"Licensed Patents" mean patent claims licensable by a Contributor which
+are necessarily infringed by the use or sale of its Contribution alone
+or when combined with the Program.
+
+"Program" means the Contributions Distributed in accordance with this
+Agreement.
+
+"Recipient" means anyone who receives the Program under this Agreement
+or any Secondary License (as applicable), including Contributors.
+
+"Derivative Works" shall mean any work, whether in Source Code or other
+form, that is based on (or derived from) the Program and for which the
+editorial revisions, annotations, elaborations, or other modifications
+represent, as a whole, an original work of authorship.
+
+"Modified Works" shall mean any work in Source Code or other form that
+results from an addition to, deletion from, or modification of the
+contents of the Program, including, for purposes of clarity any new file
+in Source Code form that contains any contents of the Program. Modified
+Works shall not include works that contain only declarations,
+interfaces, types, classes, structures, or files of the Program solely
+in each case in order to link to, bind by name, or subclass the Program
+or Modified Works thereof.
+
+"Distribute" means the acts of a) distributing or b) making available
+in any manner that enables the transfer of a copy.
+
+"Source Code" means the form of a Program preferred for making
+modifications, including but not limited to software source code,
+documentation source, and configuration files.
+
+"Secondary License" means either the GNU General Public License,
+Version 2.0, or any later versions of that license, including any
+exceptions or additional permissions as identified by the initial
+Contributor.
+
+2. GRANT OF RIGHTS
+
+  a) Subject to the terms of this Agreement, each Contributor hereby
+  grants Recipient a non-exclusive, worldwide, royalty-free copyright
+  license to reproduce, prepare Derivative Works of, publicly display,
+  publicly perform, Distribute and sublicense the Contribution of such
+  Contributor, if any, and such Derivative Works.
+
+  b) Subject to the terms of this Agreement, each Contributor hereby
+  grants Recipient a non-exclusive, worldwide, royalty-free patent
+  license under Licensed Patents to make, use, sell, offer to sell,
+  import and otherwise transfer the Contribution of such Contributor,
+  if any, in Source Code or other form. This patent license shall
+  apply to the combination of the Contribution and the Program if, at
+  the time the Contribution is added by the Contributor, such addition
+  of the Contribution causes such combination to be covered by the
+  Licensed Patents. The patent license shall not apply to any other
+  combinations which include the Contribution. No hardware per se is
+  licensed hereunder.
+
+  c) Recipient understands that although each Contributor grants the
+  licenses to its Contributions set forth herein, no assurances are
+  provided by any Contributor that the Program does not infringe the
+  patent or other intellectual property rights of any other entity.
+  Each Contributor disclaims any liability to Recipient for claims
+  brought by any other entity based on infringement of intellectual
+  property rights or otherwise. As a condition to exercising the
+  rights and licenses granted hereunder, each Recipient hereby
+  assumes sole responsibility to secure any other intellectual
+  property rights needed, if any. For example, if a third party
+  patent license is required to allow Recipient to Distribute the
+  Program, it is Recipient's responsibility to acquire that license
+  before distributing the Program.
+
+  d) Each Contributor represents that to its knowledge it has
+  sufficient copyright rights in its Contribution, if any, to grant
+  the copyright license set forth in this Agreement.
+
+  e) Notwithstanding the terms of any Secondary License, no
+  Contributor makes additional grants to any Recipient (other than
+  those set forth in this Agreement) as a result of such Recipient's
+  receipt of the Program under the terms of a Secondary License
+  (if permitted under the terms of Section 3).
+
+3. REQUIREMENTS
+
+3.1 If a Contributor Distributes the Program in any form, then:
+
+  a) the Program must also be made available as Source Code, in
+  accordance with section 3.2, and the Contributor must accompany
+  the Program with a statement that the Source Code for the Program
+  is available under this Agreement, and informs Recipients how to
+  obtain it in a reasonable manner on or through a medium customarily
+  used for software exchange; and
+
+  b) the Contributor may Distribute the Program under a license
+  different than this Agreement, provided that such license:
+     i) effectively disclaims on behalf of all other Contributors all
+     warranties and conditions, express and implied, including
+     warranties or conditions of title and non-infringement, and
+     implied warranties or conditions of merchantability and fitness
+     for a particular purpose;
+
+     ii) effectively excludes on behalf of all other Contributors all
+     liability for damages, including direct, indirect, special,
+     incidental and consequential damages, such as lost profits;
+
+     iii) does not attempt to limit or alter the recipients' rights
+     in the Source Code under section 3.2; and
+
+     iv) requires any subsequent distribution of the Program by any
+     party to be under a license that satisfies the requirements
+     of this section 3.
+
+3.2 When the Program is Distributed as Source Code:
+
+  a) it must be made available under this Agreement, or if the
+  Program (i) is combined with other material in a separate file or
+  files made available under a Secondary License, and (ii) the initial
+  Contributor attached to the Source Code the notice described in
+  Exhibit A of this Agreement, then the Program may be made available
+  under the terms of such Secondary Licenses, and
+
+  b) a copy of this Agreement must be included with each copy of
+  the Program.
+
+3.3 Contributors may not remove or alter any copyright, patent,
+trademark, attribution notices, disclaimers of warranty, or limitations
+of liability ("notices") contained within the Program from any copy of
+the Program which they Distribute, provided that Contributors may add
+their own appropriate notices.
+
+4. COMMERCIAL DISTRIBUTION
+
+Commercial distributors of software may accept certain responsibilities
+with respect to end users, business partners and the like. While this
+license is intended to facilitate the commercial use of the Program,
+the Contributor who includes the Program in a commercial product
+offering should do so in a manner which does not create potential
+liability for other Contributors. Therefore, if a Contributor includes
+the Program in a commercial product offering, such Contributor
+("Commercial Contributor") hereby agrees to defend and indemnify every
+other Contributor ("Indemnified Contributor") against any losses,
+damages and costs (collectively "Losses") arising from claims, lawsuits
+and other legal actions brought by a third party against the Indemnified
+Contributor to the extent caused by the acts or omissions of such
+Commercial Contributor in connection with its distribution of the Program
+in a commercial product offering. The obligations in this section do not
+apply to any claims or Losses relating to any actual or alleged
+intellectual property infringement. In order to qualify, an Indemnified
+Contributor must: a) promptly notify the Commercial Contributor in
+writing of such claim, and b) allow the Commercial Contributor to control,
+and cooperate with the Commercial Contributor in, the defense and any
+related settlement negotiations. The Indemnified Contributor may
+participate in any such claim at its own expense.
+
+For example, a Contributor might include the Program in a commercial
+product offering, Product X. That Contributor is then a Commercial
+Contributor. If that Commercial Contributor then makes performance
+claims, or offers warranties related to Product X, those performance
+claims and warranties are such Commercial Contributor's responsibility
+alone. Under this section, the Commercial Contributor would have to
+defend claims against the other Contributors related to those performance
+claims and warranties, and if a court requires any other Contributor to
+pay any damages as a result, the Commercial Contributor must pay
+those damages.
+
+5. NO WARRANTY
+
+EXCEPT AS EXPRESSLY SET FORTH IN THIS AGREEMENT, AND TO THE EXTENT
+PERMITTED BY APPLICABLE LAW, THE PROGRAM IS PROVIDED ON AN "AS IS"
+BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR
+IMPLIED INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OR CONDITIONS OF
+TITLE, NON-INFRINGEMENT, MERCHANTABILITY OR FITNESS FOR A PARTICULAR
+PURPOSE. Each Recipient is solely responsible for determining the
+appropriateness of using and distributing the Program and assumes all
+risks associated with its exercise of rights under this Agreement,
+including but not limited to the risks and costs of program errors,
+compliance with applicable laws, damage to or loss of data, programs
+or equipment, and unavailability or interruption of operations.
+
+6. DISCLAIMER OF LIABILITY
+
+EXCEPT AS EXPRESSLY SET FORTH IN THIS AGREEMENT, AND TO THE EXTENT
+PERMITTED BY APPLICABLE LAW, NEITHER RECIPIENT NOR ANY CONTRIBUTORS
+SHALL HAVE ANY LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING WITHOUT LIMITATION LOST
+PROFITS), HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OR DISTRIBUTION OF THE PROGRAM OR THE
+EXERCISE OF ANY RIGHTS GRANTED HEREUNDER, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGES.
+
+7. GENERAL
+
+If any provision of this Agreement is invalid or unenforceable under
+applicable law, it shall not affect the validity or enforceability of
+the remainder of the terms of this Agreement, and without further
+action by the parties hereto, such provision shall be reformed to the
+minimum extent necessary to make such provision valid and enforceable.
+
+If Recipient institutes patent litigation against any entity
+(including a cross-claim or counterclaim in a lawsuit) alleging that the
+Program itself (excluding combinations of the Program with other software
+or hardware) infringes such Recipient's patent(s), then such Recipient's
+rights granted under Section 2(b) shall terminate as of the date such
+litigation is filed.
+
+All Recipient's rights under this Agreement shall terminate if it
+fails to comply with any of the material terms or conditions of this
+Agreement and does not cure such failure in a reasonable period of
+time after becoming aware of such noncompliance. If all Recipient's
+rights under this Agreement terminate, Recipient agrees to cease use
+and distribution of the Program as soon as reasonably practicable.
+However, Recipient's obligations under this Agreement and any licenses
+granted by Recipient relating to the Program shall continue and survive.
+
+Everyone is permitted to copy and distribute copies of this Agreement,
+but in order to avoid inconsistency the Agreement is copyrighted and
+may only be modified in the following manner. The Agreement Steward
+reserves the right to publish new versions (including revisions) of
+this Agreement from time to time. No one other than the Agreement
+Steward has the right to modify this Agreement. The Eclipse Foundation
+is the initial Agreement Steward. The Eclipse Foundation may assign the
+responsibility to serve as the Agreement Steward to a suitable separate
+entity. Each new version of the Agreement will be given a distinguishing
+version number. The Program (including Contributions) may always be
+Distributed subject to the version of the Agreement under which it was
+received. In addition, after a new version of the Agreement is published,
+Contributor may elect to Distribute the Program (including its
+Contributions) under the new version.
+
+Except as expressly stated in Sections 2(a) and 2(b) above, Recipient
+receives no rights or licenses to the intellectual property of any
+Contributor under this Agreement, whether expressly, by implication,
+estoppel or otherwise. All rights in the Program not expressly granted
+under this Agreement are reserved. Nothing in this Agreement is intended
+to be enforceable by any entity that is not a Contributor or Recipient.
+No third-party beneficiary rights are created under this Agreement.
+
+Exhibit A - Form of Secondary Licenses Notice
+
+"This Source Code may also be made available under the following 
+Secondary Licenses when the conditions for such availability set forth 
+in the Eclipse Public License, v. 2.0 are satisfied: {name license(s),
+version(s), and exceptions or additional permissions here}."
+
+  Simply including a copy of this Agreement, including this Exhibit A
+  is not sufficient to license the Source Code under Secondary Licenses.
+
+  If it is not possible or desirable to put the notice in a particular
+  file, then You may include the notice in a location (such as a LICENSE
+  file in a relevant directory) where a recipient would be likely to
+  look for such a notice.
+
+  You may add additional accurate notices of copyright ownership.
+This content is produced and maintained by the openHAB project.
+
+* Project home: https://www.openhab.org
+
+== Declared Project Licenses
+
+This program and the accompanying materials are made available under the terms
+of the Eclipse Public License 2.0 which is available at
+https://www.eclipse.org/legal/epl-2.0/.
+
+== Source Code
+
+https://github.com/openhab/openhab-webui
+
+== Third-party Content
+
+microWakeWord models alexa, hey_jarvis and hey_mycroft from the ESPHome micro_wake_word model collection (web/public/res/wakeword)
+* License: Apache License 2.0, see LICENSE-micro-wake-word-models and NOTICE-micro-wake-word-models
+* Project: https://github.com/esphome/micro-wake-word-models
+
+microWakeWord models hey_jeeves and hey_openhab (web/public/res/wakeword), trained by the jVoice project
+* License: Apache License 2.0
+* Project: https://github.com/jvoice-project/micro-wakeword4j

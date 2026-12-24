@@ -1,0 +1,62 @@
+Grocy — public software demo and household management design reference.
+Publisher and original software: Bernd Bestel (https://berrnd.de), Grocy.
+Official public demo invitation: https://grocy.info/ (link to en.demo.grocy.info).
+Original public example views, read-only observation only:
+  Shopping list: https://en.demo.grocy.info/shoppinglist
+  Chores overview: https://en.demo.grocy.info/choresoverview
+  Calendar: https://en.demo.grocy.info/calendar
+The example data is from the public shared demonstration, not an account
+of a real household, nor private data or real stocking prices. No item,
+done state, note, chore execution, price, user, demo, or sharing setting
+is changed; no accounts are created; no API keys, share links, or user
+management views are accessed. The final representation is a snapshot
+of actual dynamic synthetic demonstration values. The separate calendar
+cover and full-page captures show independently observed event counts;
+public demo product-due entries can change naturally between observations.
+
+Official Grocy v4.8.1 source release on the live UI:
+https://github.com/grocy/grocy/tree/v4.8.1
+Commit 6f3a1f6dd1ed5e1822a057600373c3e2d530cc7e.
+MIT License, © 2017–2026 Bernd Bestel (https://berrnd.de).
+https://github.com/grocy/grocy/blob/6f3a1f6dd1ed5e1822a057600373c3e2d530cc7e/LICENSE.md
+See the included exact MIT.txt.
+Official original sample source (fake Demo User accounts and household
+tasks/product names):
+https://github.com/grocy/grocy/blob/6f3a1f6dd1ed5e1822a057600373c3e2d530cc7e/services/DemoDataGeneratorService.php
+The displayed sample names and actual values are not personal records.
+No demo product or recipe photographs are included or distributed.
+The source demo image resources can have separate rights; their absence
+from the selected visible UI is verified.
+
+Brand identification:
+Official original icon from the same Grocy v4.8.1 MIT source:
+https://github.com/grocy/grocy/blob/6f3a1f6dd1ed5e1822a057600373c3e2d530cc7e/public/img/icon.svg
+The live official icon served at https://en.demo.grocy.info/img/icon.svg?v=4.8.1
+is byte-identical, SHA-256 c7d853a2e531bdfbb0ae95313eaaba6f44a2320bebed73057c87287c763c35ec.
+The live wordmark SVG from the same version also matches upstream,
+SHA-256 add08be0226ce9a9d52c7549cfa3322142180b941bcde343ea9b39698e0467a9.
+The exact source icon is stored as source-icon.svg. Its original path
+geometry, transform and blue #337AB7 are preserved in an embedded SVG
+while document declarations/metadata are omitted for safe inline display.
+The mark denotes the referenced Grocy public software; no affiliation
+or endorsement is claimed.
+
+Original UI includes third-party open-source dependencies; source code
+and their own respective licenses remain separate. Font Awesome Free 7.3.1
+glyphs by Fonticons, Inc. are retained in original interface context:
+https://fontawesome.com/license/free (CC BY 4.0 artwork; SIL OFL 1.1 fonts).
+Bootstrap 4.6.2 MIT and Summernote 0.9.1 MIT are used by the original interface:
+https://github.com/twbs/bootstrap/blob/main/LICENSE
+https://github.com/summernote/summernote/blob/develop/LICENSE
+FullCalendar 3.10.5 (MIT, https://github.com/fullcalendar/fullcalendar/tree/v3.10.5)
+is used only in original interface context, not separately distributed.
+DataTables 1.13.11 and its table extensions (MIT): https://datatables.net/license/mit
+Roboto font is rendered by the original UI through @fontsource/roboto 5.3.1
+(SIL OFL 1.1: https://github.com/googlefonts/roboto/blob/main/LICENSE);
+no fonts are separately distributed.
+Pinned application dependency declarations: https://github.com/grocy/grocy/blob/6f3a1f6dd1ed5e1822a057600373c3e2d530cc7e/package.json
+Other marks remain the property of their respective owners.
+No external ads, proprietary media, audio or separate fonts are
+included. The visible footer preserves the original project credit.
+Original captured interface is light; any dark tokens in UIFino are
+explicitly derived style adaptations, not a claim of native dark capture.

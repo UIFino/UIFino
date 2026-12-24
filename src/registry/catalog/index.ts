@@ -73,6 +73,7 @@ import { ghostSpec } from "./websites/ghost";
 import { ghosttySpec } from "./websites/ghostty";
 import { gimpSpec } from "./websites/gimp";
 import { gitbutlerSpec } from "./websites/gitbutler";
+import { grocySpec } from "./websites/grocy";
 import { hashnodeSpec } from "./websites/hashnode";
 import { headspaceSpec } from "./websites/headspace";
 import { hoppscotchSpec } from "./websites/hoppscotch";
@@ -106,7 +107,9 @@ import { nuxtSpec } from "./websites/nuxt";
 import { obsidianSpec } from "./websites/obsidian";
 import { ollamaSpec } from "./websites/ollama";
 import { openFoodFactsSpec } from "./websites/open-food-facts";
+import { openSourceDesignSpec } from "./websites/open-source-design";
 import { openaiSpec } from "./websites/openai";
+import { openhabSpec } from "./websites/openhab";
 import { ouraSpec } from "./websites/oura";
 import { pangramPangramSpec } from "./websites/pangram-pangram";
 import { penpotSpec } from "./websites/penpot";
@@ -248,6 +251,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ghosttySpec,
   gimpSpec,
   gitbutlerSpec,
+  grocySpec,
   hashnodeSpec,
   headspaceSpec,
   hoppscotchSpec,
@@ -279,7 +283,9 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   obsidianSpec,
   ollamaSpec,
   openFoodFactsSpec,
+  openSourceDesignSpec,
   openaiSpec,
+  openhabSpec,
   ouraSpec,
   pangramPangramSpec,
   penpotSpec,

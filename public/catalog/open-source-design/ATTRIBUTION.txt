@@ -1,0 +1,54 @@
+Open Source Design community — brand assets, open jobs and resource directory.
+Captured 2026-12-24 UTC in a public anonymous browser.
+Official pages:
+https://opensourcedesign.net/brand/
+https://opensourcedesign.net/jobs/?cat=ux-research
+https://opensourcedesign.net/resources/links/?cat=tools
+
+The site footer marks content CC BY 4.0 and the official production repository
+README specifies CC BY-SA 4.0 content (AGPLv3 code).
+https://github.com/opensourcedesign/opensourcedesign.net
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by-sa/4.0/
+All brand assets are explicitly licensed CC BY 4.0 on the brand page.
+Credit: Open Source Design community / https://opensourcedesign.net/
+Rendered screenshots and aligned crops are adaptations distributed under
+CC BY-SA 4.0 to retain the repository's more restrictive share-alike condition.
+The project brand assets retain their original CC BY 4.0.
+
+The catalog identification mark preserves both official safety-margin variants:
+https://opensourcedesign.net/images/brand/opensourcedesign-logo-margin.svg
+SHA256 d12c3dc82e918ffb5ee22c04da7645904d3a7623ae29627736c793513e94d718
+https://opensourcedesign.net/images/brand/opensourcedesign-logo-margin-inverted.svg
+SHA256 d95d8d6b42bdfb68ea1a77fbb0dd52ef4f4f4ff8aebe0dcb5ba9872427ef9aab
+Both files are byte-identical to the official source repository paths
+static/images/brand/opensourcedesign-logo-margin.svg and
+static/images/brand/opensourcedesign-logo-margin-inverted.svg respectively.
+Safe area, geometry, aspect ratio and original black/white color variants
+are unchanged. A presentation SVG selects the original light or inverted
+path according to the UIFino theme. Its CSS is only visibility selection.
+This is referential identification, not an affiliation or endorsement.
+
+The first page includes only the community's own promotional material,
+including a generic project business card (no personal contact details).
+The other two captures used the native public UX & research and Design tools
+filters, with five job summaries and eighteen tool links respectively. They
+do not include any applicant details, applications, contact records, or
+third-party portfolio imagery. Not a claim about validity of a job or licensing
+of any external tools. No external resource links were followed.
+Inter variable font rendered by the ordinary browser; no font files bundled.
+Third-party social icons in the original footer remain in context only.
+
+Changes: native 1440/390 CSS px captures at DPR 2, aligned section crops,
+JPEG compression (4:4:4) and dedicated portrait cover exact 2:1 downsampling.
+Color shares refer to exact native cover pixels before JPEG encoding; the
+job-only badge colors can have zero cover share. The documented brand color
+is #0F172A, while the browser-rendered dark panel pixels measure #0F172B.
+The dark palette is an editorial UIFino adaptation, not an original dark
+screenshot. No website code, font binaries, other third-party media or job
+applications are distributed in the catalog.
+
+中文：Open Source Design 社区站公开内容，页脚 CC BY 4.0，源仓内容
+CC BY-SA 4.0；本次截图和裁片按 CC BY-SA 4.0 共享，原版标志仍为 CC BY 4.0。
+使用官方安全区黑白标志，保留形状、比例、原色和安全留白，不表示合作。
+职位摘要仅显示公开项目和标签，无个人联系信息、申请表或第三方作品图。

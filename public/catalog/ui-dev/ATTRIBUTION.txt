@@ -1,0 +1,31 @@
+useHooks by ui.dev | independent educational interface study for UIFino
+
+Publisher: ui.dev. Public source: https://usehooks.com/ (not the current ui.dev/Fireship marketing website).
+Official source tree: https://github.com/uidotdev/usehooks/tree/945436df0037bc21133379a5e13f1bd73f1ffc36/usehooks.com
+License: https://github.com/uidotdev/usehooks/blob/945436df0037bc21133379a5e13f1bd73f1ffc36/LICENSE
+
+The project repository contains the Astro pages, HooksList and CodePreview components, the original lesson text and source examples. The catalog uses the homepage navigation's unaltered SVG, https://usehooks.com/img/ui-logo.svg (SHA-256 5746ebec5be55f7abf7660d2cb01b2215e5863457a890c37f2826ad8d45e804d). It is byte-identical to usehooks.com/public/img/ui-logo.svg in the pinned source. It is shown only to identify the source. No font file, stand-alone illustrations, external platform shell, package bundle or auth/account data is included. Trademarks remain with their owners; no endorsement or separate trademark or third-party artwork license is implied. react.gg callouts are part of the original layout, not independent assets.
+
+Images are captures of https://usehooks.com/, https://usehooks.com/usequeue and https://usehooks.com/usemeasure on 2026-12-24 (no local recreation). Sorting, queue changes, and desktop resizing were exercised in disposable browser contexts. The 3-item queue shows First: 2 and Last: 4 after one Add and one Remove. The ruler was dragged from 802 to 764 CSS px on desktop. Native demonstrations run inside the site's embedded Sandpack preview. Copyright and permission notice for the upstream software follows.
+
+MIT License
+
+Copyright (c) 2023 ui.dev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,76 @@
+import type { CatalogScrapedData } from "@/core/design-md";
+
+export const capacitiesScrapedData: CatalogScrapedData = {
+  capturedAt: "2026-12-24",
+  containerMaxWidth: "Roadmap 1216px at 1440px; 358px at 390px. Fact table 704px and 358px.",
+  pages: [
+    {
+      id: "home",
+      titleZh: "产品路线图",
+      titleEn: "Product roadmap",
+      path: "/roadmap",
+      url: "https://capacities.io/roadmap",
+      desktopImg: "/catalog/capacities/pages/home-desktop.jpg",
+      mobileImg: "/catalog/capacities/pages/home-mobile.jpg",
+      anatomy: [
+        {"index": "01", "nameZh": "顶栏", "nameEn": "Navigation", "layoutZh": "导航操作", "layoutEn": "Navigation row", "noteZh": "桌面把产品、学习、用例入口和登录操作排成一行；手机只保留标志与菜单。", "noteEn": "Desktop combines product, learning, use cases and account links; mobile retains the mark and menu.", "bounds": {"desktop": {"topPct": 0.0, "heightPct": 1.5909}, "mobile": {"topPct": 0.0, "heightPct": 1.0266}}},
+        {"index": "02", "nameZh": "路线图引言", "nameEn": "Roadmap introduction", "layoutZh": "标题说明", "layoutEn": "Title and intro", "noteZh": "浅绿色渐变与小地图徽记先引出路线图标题；桌面左对齐，手机居中。", "noteEn": "A pale green gradient and map badge precede the heading. Align left on desktop, then center it on phones.", "bounds": {"desktop": {"topPct": 1.5909, "heightPct": 7.2583}, "mobile": {"topPct": 1.0266, "heightPct": 4.4273}}},
+        {"index": "03", "nameZh": "产品进度", "nameEn": "Product roadmap", "layoutZh": "状态分组", "layoutEn": "Status groups", "noteZh": "计划中 4 项、进行中 1 项、近期发布 10 项。宽屏三列各自从顶端开始，较短列自然留白；手机按状态顺序叠放。", "noteEn": "Four planned, one in-progress and ten recently launched items use three independent desktop columns, with deliberate empty space in shorter lanes. Phones stack the groups in order.", "bounds": {"desktop": {"topPct": 8.8491, "heightPct": 41.1458}, "mobile": {"topPct": 5.454, "heightPct": 38.9289}}},
+        {"index": "04", "nameZh": "延伸阅读", "nameEn": "Further reading", "layoutZh": "资源卡片", "layoutEn": "Resource cards", "noteZh": "更新、下一步、暂不考虑和反馈四张引导卡在路线图后独立排列。", "noteEn": "Four separate link cards guide readers to updates, next steps, excluded priorities and feedback.", "bounds": {"desktop": {"topPct": 49.995, "heightPct": 10.6318}, "mobile": {"topPct": 44.3829, "heightPct": 9.185}}},
+        {"index": "05", "nameZh": "下一步", "nameEn": "Next step", "layoutZh": "行动卡片", "layoutEn": "Action panel", "noteZh": "很淡的渐变描边中并排放开始与查看价格；在手机上两枚按钮纵叠。", "noteEn": "A subdued gradient panel groups the start and pricing links. Phones stack the two actions.", "bounds": {"desktop": {"topPct": 60.6268, "heightPct": 20.4729}, "mobile": {"topPct": 53.5679, "heightPct": 12.1366}}},
+        {"index": "06", "nameZh": "页尾索引", "nameEn": "Footer links", "layoutZh": "多栏索引", "layoutEn": "Grouped links", "noteZh": "产品、学习、用例、指南、公司与法律链接分类收尾；手机缩为两列再单列。", "noteEn": "Grouped product, learning, use-case, guide, company and legal links close the page; phones reduce the number of columns.", "bounds": {"desktop": {"topPct": 81.0997, "heightPct": 18.9003}, "mobile": {"topPct": 65.7045, "heightPct": 34.2955}}},
+      ],
+    },
+    {
+      id: "facts",
+      titleZh: "对外事实资料",
+      titleEn: "Public fact sheet",
+      path: "/about/facts",
+      url: "https://capacities.io/about/facts",
+      desktopImg: "/catalog/capacities/pages/facts-desktop.jpg",
+      mobileImg: "/catalog/capacities/pages/facts-mobile.jpg",
+      anatomy: [
+        {"index": "01", "nameZh": "顶栏", "nameEn": "Navigation", "layoutZh": "导航操作", "layoutEn": "Navigation row", "noteZh": "桌面把产品、学习、用例入口和登录操作排成一行；手机只保留标志与菜单。", "noteEn": "Desktop combines product, learning, use cases and account links; mobile retains the mark and menu.", "bounds": {"desktop": {"topPct": 0.0, "heightPct": 0.8219}, "mobile": {"topPct": 0.0, "heightPct": 0.5596}}},
+        {"index": "02", "nameZh": "资料入口", "nameEn": "Facts introduction", "layoutZh": "导读区", "layoutEn": "Editorial intro", "noteZh": "公司把事实资料标明用途和更新时间，优先给出简短的产品定义。", "noteEn": "The publisher states the purpose and date of its reference, then introduces the product.", "bounds": {"desktop": {"topPct": 0.8219, "heightPct": 6.421}, "mobile": {"topPct": 0.5596, "heightPct": 5.2112}}},
+        {"index": "03", "nameZh": "功能事实", "nameEn": "Capability facts", "layoutZh": "分级正文", "layoutEn": "Reading outline", "noteZh": "以子标题分隔对象、链接、每日记录、专业功能、平台和开发者入口。", "noteEn": "Subheadings separate objects, links, daily notes, pro features, platforms and developer access.", "bounds": {"desktop": {"topPct": 7.2428, "heightPct": 15.2042}, "mobile": {"topPct": 5.7707, "heightPct": 14.0242}}},
+        {"index": "04", "nameZh": "产品差异", "nameEn": "Product distinctions", "layoutZh": "分级解释", "layoutEn": "Reading outline", "noteZh": "正文对比连接对象、个体使用、离线和数据可迁出等特点，不展示任何真实账户。", "noteEn": "The prose compares typed objects, individual use, offline access and export without displaying accounts.", "bounds": {"desktop": {"topPct": 22.4471, "heightPct": 10.8384}, "mobile": {"topPct": 19.795, "heightPct": 10.8417}}},
+        {"index": "05", "nameZh": "适用与团队", "nameEn": "Audience and team", "layoutZh": "介绍索引", "layoutEn": "Reading blocks", "noteZh": "列出适用读者、产品团队、支持及订阅机制，媒体资料保持为文字链接。", "noteEn": "Audience, team, support and subscription explanations preserve media materials as a text link.", "bounds": {"desktop": {"topPct": 33.2854, "heightPct": 21.0088}, "mobile": {"topPct": 30.6367, "heightPct": 18.7108}}},
+        {"index": "06", "nameZh": "事实速查", "nameEn": "Fact table", "layoutZh": "双栏表格", "layoutEn": "Two-column table", "noteZh": "统一事实／值两列：公司信息、平台与价格等分行展示。手机在 358px 的正文内换行，而非把表裁断。", "noteEn": "The two-column fact/value table separates company, platform and pricing information by row. It wraps within the 358px mobile content area.", "bounds": {"desktop": {"topPct": 54.2942, "heightPct": 14.8272}, "mobile": {"topPct": 49.3475, "heightPct": 14.4636}}},
+        {"index": "07", "nameZh": "公司与数据", "nameEn": "Company and data", "layoutZh": "正文分组", "layoutEn": "Text groups", "noteZh": "事实表后再列公开注册信息和数据政策，没有个人用户信息。", "noteEn": "Public company and data-policy information follows the table without personal-user records.", "bounds": {"desktop": {"topPct": 69.1214, "heightPct": 7.4479}, "mobile": {"topPct": 63.8111, "heightPct": 6.5399}}},
+        {"index": "08", "nameZh": "常见问答", "nameEn": "FAQ", "layoutZh": "折叠问答", "layoutEn": "Accordion", "noteZh": "真实点击离线模式问题使正文展开，其他问题保持收起；手机与桌面均保留展开状态。", "noteEn": "The offline-mode question was actually opened, with other questions collapsed. Both desktop and phone retain that state.", "bounds": {"desktop": {"topPct": 76.5693, "heightPct": 13.6704}, "mobile": {"topPct": 70.351, "heightPct": 10.9486}}},
+        {"index": "09", "nameZh": "页尾索引", "nameEn": "Footer links", "layoutZh": "多栏索引", "layoutEn": "Grouped links", "noteZh": "产品、学习、用例、指南、公司与法律链接分类收尾；手机缩为两列再单列。", "noteEn": "Grouped product, learning, use-case, guide, company and legal links close the page; phones reduce the number of columns.", "bounds": {"desktop": {"topPct": 90.2397, "heightPct": 9.7603}, "mobile": {"topPct": 81.2996, "heightPct": 18.7004}}},
+      ],
+    },
+  ],
+  sections: [
+    {"id": "intro", "index": "01", "nameZh": "路线图引言", "nameEn": "Roadmap introduction", "selector": "/roadmap full width CSS y=64–356", "bbox": "1440 × 292px", "img": "/catalog/capacities/sections/01-intro.jpg", "noteZh": "浅绿色渐变与小地图徽记先引出路线图标题；桌面左对齐，手机居中。", "noteEn": "A pale green gradient and map badge precede the heading. Align left on desktop, then center it on phones."},
+    {"id": "status", "index": "02", "nameZh": "产品进度", "nameEn": "Product roadmap", "selector": "/roadmap full width CSS y=356–2011", "bbox": "1440 × 1655px", "img": "/catalog/capacities/sections/02-status.jpg", "noteZh": "计划中 4 项、进行中 1 项、近期发布 10 项。宽屏三列各自从顶端开始，较短列自然留白；手机按状态顺序叠放。", "noteEn": "Four planned, one in-progress and ten recently launched items use three independent desktop columns, with deliberate empty space in shorter lanes. Phones stack the groups in order."},
+    {"id": "links", "index": "03", "nameZh": "延伸阅读", "nameEn": "Further reading", "selector": "/roadmap full width CSS y=2011–2439", "bbox": "1440 × 428px", "img": "/catalog/capacities/sections/03-links.jpg", "noteZh": "更新、下一步、暂不考虑和反馈四张引导卡在路线图后独立排列。", "noteEn": "Four separate link cards guide readers to updates, next steps, excluded priorities and feedback."},
+    {"id": "facts", "index": "04", "nameZh": "事实速查", "nameEn": "Fact table", "selector": "/about/facts full width CSS y=4228–5382", "bbox": "1440 × 1154px", "img": "/catalog/capacities/sections/04-facts.jpg", "noteZh": "统一事实／值两列：公司信息、平台与价格等分行展示。手机在 358px 的正文内换行，而非把表裁断。", "noteEn": "The two-column fact/value table separates company, platform and pricing information by row. It wraps within the 358px mobile content area."},
+    {"id": "faq", "index": "05", "nameZh": "常见问答", "nameEn": "FAQ", "selector": "/about/facts full width CSS y=5962–7027", "bbox": "1440 × 1065px", "img": "/catalog/capacities/sections/05-faq.jpg", "noteZh": "真实点击离线模式问题使正文展开，其他问题保持收起；手机与桌面均保留展开状态。", "noteEn": "The offline-mode question was actually opened, with other questions collapsed. Both desktop and phone retain that state."},
+  ],
+  measuredColors: [
+    {"roleZh": "页面底色", "roleEn": "Page canvas", "cssVar": "--landing-bg-page", "hex": "#FFFFFF", "share": "85.986% (cover RGB ±3/channel)"},
+    {"roleZh": "分区底色", "roleEn": "Section background", "cssVar": "--landing-bg-section", "hex": "#FBFAF9", "share": "1.486% (cover RGB ±3/channel)"},
+    {"roleZh": "标题墨色", "roleEn": "Heading ink", "cssVar": "--landing-text-heading", "hex": "#1A1A1D", "share": "0.074% (cover RGB ±3/channel)"},
+    {"roleZh": "正文色", "roleEn": "Body text", "cssVar": "--landing-text-body", "hex": "#5C5959", "share": "0.041% (cover RGB ±3/channel)"},
+    {"roleZh": "低调注释", "roleEn": "Muted text", "cssVar": "--landing-text-muted", "hex": "#A7A2A1", "share": "0.013% (cover RGB ±3/channel)"},
+    {"roleZh": "卡片边线", "roleEn": "Card border", "cssVar": "--landing-border", "hex": "#ECEBEA", "share": "0.514% (cover RGB ±3/channel)"},
+  ],
+  measuredTypography: [
+    {"level": "Roadmap title", "detectedFamily": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif", "freeAlternative": "Inter", "size": "48px", "weight": "700", "lineHeight": "48px", "tracking": "-1.2px", "cssSnippet": "font: 700 48px/48px system-ui; letter-spacing: -1.2px;"},
+    {"level": "Intro lead", "detectedFamily": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif", "freeAlternative": "Inter", "size": "20px", "weight": "400", "lineHeight": "28px", "tracking": "normal", "cssSnippet": "font: 400 20px/28px system-ui; letter-spacing: normal;"},
+    {"level": "Roadmap card title", "detectedFamily": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif", "freeAlternative": "Inter", "size": "15px", "weight": "600", "lineHeight": "18.75px", "tracking": "-0.375px", "cssSnippet": "font: 600 15px/18.75px system-ui; letter-spacing: -0.375px;"},
+    {"level": "Facts value cell", "detectedFamily": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif", "freeAlternative": "Inter", "size": "14px", "weight": "400", "lineHeight": "20px", "tracking": "normal", "cssSnippet": "font: 400 14px/20px system-ui; letter-spacing: normal;"},
+  ],
+  measuredGeometry: [
+    {"targetZh": "状态卡片", "targetEn": "Roadmap card", "radius": "12px", "border": "1px solid oklch(0.9406 0.0016 67.05)", "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.04) 0px 1px 2px 0px", "extra": "384.00 × 106.25 CSS px; padding 16px", "cssSnippet": "border: 1px solid oklch(0.9406 0.0016 67.05); border-radius: 12px; padding: 16px;"},
+    {"targetZh": "事实表格", "targetEn": "Fact table", "radius": "6px", "border": "0px solid oklch(0.3887 0.0052 301.05)", "shadow": "none", "extra": "704.00 × 1050.61 CSS px; padding 0px", "cssSnippet": "border: 0px solid oklch(0.3887 0.0052 301.05); border-radius: 6px; padding: 0px;"},
+    {"targetZh": "问答按钮", "targetEn": "FAQ button", "radius": "0px", "border": "0px solid oklch(0.3887 0.0052 301.05)", "shadow": "none", "extra": "702.00 × 64.28 CSS px; padding 20px 24px", "cssSnippet": "border: 0px solid oklch(0.3887 0.0052 301.05); border-radius: 0px; padding: 20px 24px;"},
+  ],
+  hoverDiffs: [
+    {"targetZh": "路线图状态卡", "targetEn": "Status card", "restBg": "oklch(1 0.0001 263.28)", "restBorder": "oklch(0.9406 0.0016 67.05)", "restColor": "oklch(0.3887 0.0052 301.05)", "hoverBg": "oklch(0.9916 0.0016 67)", "hoverBorder": "oklch(0.9163 0.0017 67.07)", "hoverColor": "oklch(0.3887 0.0052 301.05)", "transition": "0.2s cubic-bezier(0.4, 0, 0.2, 1)", "cssSnippet": "background-color: oklch(0.9916 0.0016 67); border-color: oklch(0.9163 0.0017 67.07); color: oklch(0.3887 0.0052 301.05);"},
+    {"targetZh": "开始使用", "targetEn": "Get started", "restBg": "oklch(0.3887 0.0052 301.05)", "restBorder": "oklch(0.9676 0.0016 67.02)", "restColor": "oklch(0.9676 0.0016 67.02)", "hoverBg": "oklch(0.4668 0.0039 16.75)", "hoverBorder": "oklch(1 0.0001 263.28)", "hoverColor": "oklch(1 0.0001 263.28)", "transition": "background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), color 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), filter 0.15s cubic-bezier(0.4, 0, 0.2, 1)", "cssSnippet": "background-color: oklch(0.4668 0.0039 16.75); border-color: oklch(1 0.0001 263.28); color: oklch(1 0.0001 263.28);"},
+    {"targetZh": "页尾价格链接", "targetEn": "Footer pricing link", "restBg": "rgba(0, 0, 0, 0)", "restBorder": "oklch(0.7161 0.006 30.59)", "restColor": "oklch(0.7161 0.006 30.59)", "hoverBg": "rgba(0, 0, 0, 0)", "hoverBorder": "oklch(0.2191 0.0058 285.84)", "hoverColor": "oklch(0.2191 0.0058 285.84)", "transition": "color 0.15s cubic-bezier(0.4, 0, 0.2, 1)", "cssSnippet": "background-color: rgba(0, 0, 0, 0); border-color: oklch(0.2191 0.0058 285.84); color: oklch(0.2191 0.0058 285.84);"},
+  ],
+};

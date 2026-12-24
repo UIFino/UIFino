@@ -1,0 +1,75 @@
+import type { CatalogScrapedData } from "@/core/design-md";
+
+export const bakkenBaeckScrapedData: CatalogScrapedData = {
+  capturedAt: "2026-12-24",
+  containerMaxWidth: "Index: 1408px desktop / 358px phone; role text: 608px desktop / 358px phone",
+  pages: [
+    {
+      id: "home",
+      titleZh: "工作室招聘",
+      titleEn: "Studio careers",
+      path: "/join",
+      url: "https://bakkenbaeck.com/join",
+      desktopImg: "/catalog/bakken-baeck/pages/home-desktop.jpg",
+      mobileImg: "/catalog/bakken-baeck/pages/home-mobile.jpg",
+      anatomy: [
+        {"index": "01", "nameZh": "浮动导航", "nameEn": "Floating nav", "layoutZh": "居中条带", "layoutEn": "Centered bar", "noteZh": "桌面导航收在 494px 宽的横条中；手机两侧各留 16px，保留联系与菜单入口。", "noteEn": "A 494px desktop bar gives way to contact and menu controls, inset 16px on a phone.", "bounds": {"desktop": {"topPct": 0.0, "heightPct": 2.562}, "mobile": {"topPct": 0.0, "heightPct": 1.8239}}},
+        {"index": "02", "nameZh": "招聘开篇", "nameEn": "Careers lead", "layoutZh": "通栏标题", "layoutEn": "Open headline", "noteZh": "留白把小导航和左对齐的大标题拉开；首行中的灰字点明页面用途。", "noteEn": "Whitespace separates the small navigation from a left-aligned headline; the gray lead-in names this page.", "bounds": {"desktop": {"topPct": 2.562, "heightPct": 12.1698}, "mobile": {"topPct": 1.8239, "heightPct": 9.0464}}},
+        {"index": "03", "nameZh": "招聘职位", "nameEn": "Open roles", "layoutZh": "四列索引", "layoutEn": "Four-column index", "noteZh": "七个真实职位按合同、团队与地点排列；手机每项用多行完整显示，地点标记保持联组。", "noteEn": "Seven roles align contract, team and place. Phones wrap each record onto several lines, keeping its place tags together.", "bounds": {"desktop": {"topPct": 14.7318, "heightPct": 12.811}, "mobile": {"topPct": 10.8703, "heightPct": 19.4643}}},
+        {"index": "04", "nameZh": "团队现场", "nameEn": "Studio life", "layoutZh": "连续图带", "layoutEn": "Inline photo strip", "noteZh": "四幅可见的竖向现场照片形成一个连续区段，在手机上缩为窄条；仅保留整页语境。", "noteEn": "Four visible studio photographs form one strip. The same strip narrows on phones and is retained only in page context.", "bounds": {"desktop": {"topPct": 27.5428, "heightPct": 23.5381}, "mobile": {"topPct": 30.3346, "heightPct": 4.9581}}},
+        {"index": "05", "nameZh": "协作原则", "nameEn": "Studio principles", "layoutZh": "标签并排", "layoutEn": "Labeled columns", "noteZh": "三块灰色题签下方各接一段正文；桌面使用三个相邻网格，手机按顺序堆叠。", "noteEn": "Three pale title strips each introduce one paragraph. Neighboring desktop columns stack in source order on phones.", "bounds": {"desktop": {"topPct": 51.0809, "heightPct": 15.0544}, "mobile": {"topPct": 35.2927, "heightPct": 15.5511}}},
+        {"index": "06", "nameZh": "文化索引", "nameEn": "Culture index", "layoutZh": "单块入口", "layoutEn": "Single CTA", "noteZh": "浅灰色区域预告 A–Z 文化索引，底部一条深色操作与说明分开。", "noteEn": "A pale panel introduces the A–Z culture index, with one dark action separate from the explanatory copy.", "bounds": {"desktop": {"topPct": 66.1353, "heightPct": 16.9736}, "mobile": {"topPct": 50.8438, "heightPct": 8.4996}}},
+        {"index": "07", "nameZh": "工作室页尾", "nameEn": "Studio footer", "layoutZh": "分组索引", "layoutEn": "Contact index", "noteZh": "公共联系入口与五个办公室地址分开；手机把横向分组排成一条纵向索引。", "noteEn": "Public contact channels sit apart from five studio addresses. The wide groups become one vertical index on a phone.", "bounds": {"desktop": {"topPct": 83.1089, "heightPct": 16.8911}, "mobile": {"topPct": 59.3434, "heightPct": 40.6566}}},
+      ],
+    },
+    {
+      id: "role",
+      titleZh: "资深品牌设计师岗位",
+      titleEn: "Senior Brand Designer role",
+      path: "/join/senior-brand-designer",
+      url: "https://bakkenbaeck.com/join/senior-brand-designer",
+      desktopImg: "/catalog/bakken-baeck/pages/role-desktop.jpg",
+      mobileImg: "/catalog/bakken-baeck/pages/role-mobile.jpg",
+      anatomy: [
+        {"index": "01", "nameZh": "浮动导航", "nameEn": "Floating nav", "layoutZh": "居中条带", "layoutEn": "Centered bar", "noteZh": "桌面导航收在 494px 宽的横条中；手机两侧各留 16px，保留联系与菜单入口。", "noteEn": "A 494px desktop bar gives way to contact and menu controls, inset 16px on a phone.", "bounds": {"desktop": {"topPct": 0.0, "heightPct": 1.6125}, "mobile": {"topPct": 0.0, "heightPct": 0.9866}}},
+        {"index": "02", "nameZh": "职位标题", "nameEn": "Role opening", "layoutZh": "居中标题", "layoutEn": "Centered heading", "noteZh": "居中标题直接写出岗位和地点；在手机相同句子改为更多行，而非截断。", "noteEn": "The centered heading identifies the role and locations. More lines, not truncation, accommodate it on a phone.", "bounds": {"desktop": {"topPct": 1.6125, "heightPct": 10.6828}, "mobile": {"topPct": 0.9866, "heightPct": 5.8702}}},
+        {"index": "03", "nameZh": "岗位背景", "nameEn": "Studio context", "layoutZh": "窄栏正文", "layoutEn": "Reading column", "noteZh": "桌面宽 608px 的正文字栏置中，手机从 16px 页边开始。先交代团队，再说明这份工作。", "noteEn": "The centered desktop text column is 608px wide and begins 16px in on a phone. Studio context precedes the role itself.", "bounds": {"desktop": {"topPct": 12.2953, "heightPct": 21.9836}, "mobile": {"topPct": 6.8568, "heightPct": 20.3623}}},
+        {"index": "04", "nameZh": "岗位职责", "nameEn": "Responsibilities", "layoutZh": "左右分项", "layoutEn": "Label and list", "noteZh": "左栏是小号标题，右栏分列具体职责；这个关系在手机上仍然保留。", "noteEn": "A small heading occupies the left; the responsibilities run down the right. That relationship survives on a phone.", "bounds": {"desktop": {"topPct": 34.2789, "heightPct": 10.6632}, "mobile": {"topPct": 27.2191, "heightPct": 9.9181}}},
+        {"index": "05", "nameZh": "任职条件", "nameEn": "Qualifications", "layoutZh": "平行列表", "layoutEn": "Paired grid", "noteZh": "任职条件继续使用相同栏宽和条目间距，让读者直接对照上一个模块。", "noteEn": "Qualifications reuse the preceding grid and item spacing, so the reader does not have to relearn the page.", "bounds": {"desktop": {"topPct": 44.9421, "heightPct": 11.1672}, "mobile": {"topPct": 37.1372, "heightPct": 10.2268}}},
+        {"index": "06", "nameZh": "福利与申请", "nameEn": "Benefits and apply", "layoutZh": "细目与行动", "layoutEn": "Details and CTA", "noteZh": "福利以多行说明展开，阅读到末尾才遇到横向深色申请入口；没有操作或提交。", "noteEn": "Benefit descriptions precede the dark application action at the end of the reading column. No application was opened.", "bounds": {"desktop": {"topPct": 56.1093, "heightPct": 33.2515}, "mobile": {"topPct": 47.364, "heightPct": 30.6505}}},
+        {"index": "07", "nameZh": "工作室页尾", "nameEn": "Studio footer", "layoutZh": "分组索引", "layoutEn": "Contact index", "noteZh": "公共联系入口与五个办公室地址分开；手机把横向分组排成一条纵向索引。", "noteEn": "Public contact channels sit apart from five studio addresses. The wide groups become one vertical index on a phone.", "bounds": {"desktop": {"topPct": 89.3608, "heightPct": 10.6392}, "mobile": {"topPct": 78.0145, "heightPct": 21.9855}}},
+      ],
+    },
+  ],
+  sections: [
+    {"id": "vacancies", "index": "01", "nameZh": "招聘职位", "nameEn": "Open roles", "selector": "/join, full document CSS y=380–688", "bbox": "1440 × 308px", "img": "/catalog/bakken-baeck/sections/01-vacancies.jpg", "noteZh": "七个真实职位按合同、团队与地点排列；手机每项用多行完整显示，地点标记保持联组。", "noteEn": "Seven roles align contract, team and place. Phones wrap each record onto several lines, keeping its place tags together."},
+    {"id": "principles", "index": "02", "nameZh": "协作原则", "nameEn": "Studio principles", "selector": "/join, full document CSS y=1276–1652", "bbox": "1440 × 376px", "img": "/catalog/bakken-baeck/sections/02-principles.jpg", "noteZh": "三块灰色题签下方各接一段正文；桌面使用三个相邻网格，手机按顺序堆叠。", "noteEn": "Three pale title strips each introduce one paragraph. Neighboring desktop columns stack in source order on phones."},
+    {"id": "culture-index", "index": "03", "nameZh": "文化索引", "nameEn": "Culture index", "selector": "/join, full document CSS y=1652–2076", "bbox": "1440 × 424px", "img": "/catalog/bakken-baeck/sections/03-culture-index.jpg", "noteZh": "浅灰色区域预告 A–Z 文化索引，底部一条深色操作与说明分开。", "noteEn": "A pale panel introduces the A–Z culture index, with one dark action separate from the explanatory copy."},
+    {"id": "responsibilities", "index": "04", "nameZh": "岗位职责", "nameEn": "Responsibilities", "selector": "/join/senior-brand-designer, full document CSS y=1361–1760", "bbox": "1440 × 399px", "img": "/catalog/bakken-baeck/sections/04-responsibilities.jpg", "noteZh": "左栏是小号标题，右栏分列具体职责；这个关系在手机上仍然保留。", "noteEn": "A small heading occupies the left; the responsibilities run down the right. That relationship survives on a phone."},
+    {"id": "qualifications", "index": "05", "nameZh": "任职条件", "nameEn": "Qualifications", "selector": "/join/senior-brand-designer, full document CSS y=1784–2204", "bbox": "1440 × 420px", "img": "/catalog/bakken-baeck/sections/05-qualifications.jpg", "noteZh": "任职条件继续使用相同栏宽和条目间距，让读者直接对照上一个模块。", "noteEn": "Qualifications reuse the preceding grid and item spacing, so the reader does not have to relearn the page."},
+  ],
+  measuredColors: [
+    {"roleZh": "白色画布", "roleEn": "Canvas", "cssVar": "--color-white", "hex": "#FFFFFF", "share": "60.6528%"},
+    {"roleZh": "题签灰", "roleEn": "Label surface", "cssVar": "--color-surface-secondary", "hex": "#F5F5F5", "share": "12.4693%"},
+    {"roleZh": "浅灰层", "roleEn": "Gray 200", "cssVar": "--color-grey-200", "hex": "#EDEDED", "share": "0.0044%"},
+    {"roleZh": "细灰层", "roleEn": "Gray 400", "cssVar": "--color-grey-400", "hex": "#E5E5E5", "share": "0.0056%"},
+    {"roleZh": "墨色正文", "roleEn": "Primary text", "cssVar": "--color-text-primary", "hex": "#121212", "share": "1.6518%"},
+    {"roleZh": "深色行动", "roleEn": "Action surface", "cssVar": "--color-surface-button-primary", "hex": "#2D2D2D", "share": "0.1487%"},
+    {"roleZh": "悬浮柠黄", "roleEn": "Row hover", "cssVar": "--color-surface-hover", "hex": "#E8F64F", "share": "0.0000%"},
+  ],
+  measuredTypography: [
+    {"level": "Desktop lead", "detectedFamily": "bbSans", "freeAlternative": "Inter", "size": "50px", "weight": "500", "lineHeight": "56px", "tracking": "-1px", "cssSnippet": "font: 500 50px/56px 'bbSans'; letter-spacing: -1px;"},
+    {"level": "Mobile lead", "detectedFamily": "bbSans", "freeAlternative": "Inter", "size": "28px", "weight": "500", "lineHeight": "31.36px", "tracking": "-1px", "cssSnippet": "font: 500 28px/31.36px 'bbSans'; letter-spacing: -1px;"},
+    {"level": "Section heading", "detectedFamily": "bbSans", "freeAlternative": "Inter", "size": "32px", "weight": "500", "lineHeight": "36px", "tracking": "-0.5px", "cssSnippet": "font: 500 32px/36px 'bbSans'; letter-spacing: -0.5px;"},
+    {"level": "Role copy", "detectedFamily": "bbSans", "freeAlternative": "Inter", "size": "14px", "weight": "500", "lineHeight": "20.02px", "tracking": "normal", "cssSnippet": "font: 500 14px/20.02px 'bbSans'; letter-spacing: normal;"},
+  ],
+  measuredGeometry: [
+    {"targetZh": "顶部导航", "targetEn": "Top navigation", "radius": "0px", "border": "0px solid rgb(245, 245, 245)", "shadow": "none", "extra": "494 × 48 CSS px; padding 0px", "cssSnippet": "height: 48px; padding: 0px; border-radius: 0px;"},
+    {"targetZh": "联系按钮", "targetEn": "Contact action", "radius": "0px", "border": "0px solid rgb(245, 245, 245)", "shadow": "none", "extra": "112 × 40 CSS px; padding 0px 16px", "cssSnippet": "height: 40px; padding: 0px 16px; border-radius: 0px;"},
+    {"targetZh": "原则题签", "targetEn": "Principle label", "radius": "2px", "border": "0px solid rgb(245, 245, 245)", "shadow": "none", "extra": "349 × 24 CSS px; padding 0px", "cssSnippet": "height: 24px; padding: 0px; border-radius: 2px;"},
+  ],
+  hoverDiffs: [
+    {"targetZh": "职位整行", "targetEn": "Vacancy row", "restBg": "rgba(0, 0, 0, 0)", "restBorder": "rgb(245, 245, 245)", "restColor": "rgb(18, 18, 18)", "hoverBg": "rgb(232, 246, 79)", "hoverBorder": "rgb(245, 245, 245)", "hoverColor": "rgb(18, 18, 18)", "transition": "all", "cssSnippet": "tr:hover { background-color: rgb(232, 246, 79); color: rgb(18, 18, 18); }"},
+    {"targetZh": "页尾联系", "targetEn": "Footer contact", "restBg": "rgba(0, 0, 0, 0)", "restBorder": "rgb(245, 245, 245)", "restColor": "rgb(18, 18, 18)", "hoverBg": "rgba(0, 0, 0, 0)", "hoverBorder": "rgb(245, 245, 245)", "hoverColor": "rgba(18, 18, 18, 0.4)", "transition": "color 0.3s cubic-bezier(0.4, 0, 0.2, 1)", "cssSnippet": "footer a:hover { background-color: rgba(0, 0, 0, 0); color: rgba(18, 18, 18, 0.4); }"},
+  ],
+};

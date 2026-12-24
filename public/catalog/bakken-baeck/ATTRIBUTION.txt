@@ -1,0 +1,32 @@
+Bakken & Bæck — public studio recruiting pages
+Original pages: https://bakkenbaeck.com/join
+                https://bakkenbaeck.com/join/senior-brand-designer
+Site copyright notice: © 2011–2026 Bakken & Bæck. Privacy: https://bakkenbaeck.com/privacy
+Site icon: https://bakkenbaeck.com/icon.svg — official yellow disc and dark star, unchanged.
+Source SVG SHA-256: 0e492658d3a1568273f49159d100b84b765d5b7e83c52d9d6b193765f683a0d9
+
+UIFino independently documented these public pages on 2026-12-24 UTC for
+editorial comparison of responsive vacancy listings and role descriptions.
+All screenshots show actual published layouts. Studio photographs remain
+in context within the careers-page captures; no photo, font file, or client
+artwork is provided as a separate asset. No job application, email or other
+form was opened or submitted. Vacancy data is a snapshot, not a live feed.
+The site icon is reproduced only to identify its source. This study is not an
+official theme or endorsement; rights remain with their respective holders.
+No open-source license for the website or its branding is asserted.
+
+Source viewports: 1440 × 900 and 390 × 844 CSS px, both at DPR 2.
+The dedicated 1440 × 1920 CSS px cover was sampled at DPR 2 and reduced 2:1.
+The mobile careers page was captured across successive actual scrolled
+viewports so its native lazy-loaded photographs were visible. No overlays,
+typography, fixed elements or original media were removed or redrawn.
+Percentages in the color table count exact sRGB pixels of the uncompressed
+native cover (including the photo strip), not the current page on hover.
+The yellow row highlight was separately measured from the native hover.
+Light mode reflects the original pages. The dark palette and named free
+font alternatives are UIFino adaptations; no source font files are supplied.
+
+中文：这是对 Bakken & Bæck 两个官方招聘页面的独立编辑性研究。
+图标仅用于识别来源。工作室原图只随整页显示，不单独提供摄影、客户作品
+或字体文件。职位是采集时的公开快照；没有打开或提交申请。
+品牌、原文、摄影及字体权利均归各自权利人；本项目不代表官网授权或背书。

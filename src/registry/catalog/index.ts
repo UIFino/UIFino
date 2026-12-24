@@ -21,6 +21,7 @@ import { appleSpec } from "./websites/apple";
 import { ashbySpec } from "./websites/ashby";
 import { asteriskMagSpec } from "./websites/asterisk-mag";
 import { axiomSpec } from "./websites/axiom";
+import { bakkenBaeckSpec } from "./websites/bakken-baeck";
 import { basementStudioSpec } from "./websites/basement-studio";
 import { bellroySpec } from "./websites/bellroy";
 import { biomeSpec } from "./websites/biome";
@@ -30,6 +31,7 @@ import { brilliantSpec } from "./websites/brilliant";
 import { brunoSpec } from "./websites/bruno";
 import { buildkiteSpec } from "./websites/buildkite";
 import { calComSpec } from "./websites/cal-com";
+import { capacitiesSpec } from "./websites/capacities";
 import { cerbosSpec } from "./websites/cerbos";
 import { claudeSpec } from "./websites/claude";
 import { claySpec } from "./websites/clay";
@@ -85,6 +87,7 @@ import { midjourneySpec } from "./websites/midjourney";
 import { milvusSpec } from "./websites/milvus";
 import { mintlifySpec } from "./websites/mintlify";
 import { mistralSpec } from "./websites/mistral";
+import { modalSpec } from "./websites/modal";
 import { morphoSpec } from "./websites/morpho";
 import { motherduckSpec } from "./websites/motherduck";
 import { neonSpec } from "./websites/neon";
@@ -144,6 +147,7 @@ import { twentySpec } from "./websites/twenty";
 import { typstSpec } from "./websites/typst";
 import { uberSpec } from "./websites/uber";
 import { ugmonkSpec } from "./websites/ugmonk";
+import { uiDevSpec } from "./websites/ui-dev";
 import { v0Spec } from "./websites/v0";
 import { vendureSpec } from "./websites/vendure";
 import { vercelSpec } from "./websites/vercel";
@@ -180,6 +184,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ashbySpec,
   asteriskMagSpec,
   axiomSpec,
+  bakkenBaeckSpec,
   basementStudioSpec,
   bellroySpec,
   biomeSpec,
@@ -189,6 +194,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   brunoSpec,
   buildkiteSpec,
   calComSpec,
+  capacitiesSpec,
   cerbosSpec,
   claySpec,
   clerkSpec,
@@ -242,6 +248,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   milvusSpec,
   mintlifySpec,
   mistralSpec,
+  modalSpec,
   morphoSpec,
   motherduckSpec,
   neonSpec,
@@ -296,6 +303,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   typstSpec,
   uberSpec,
   ugmonkSpec,
+  uiDevSpec,
   v0Spec,
   vendureSpec,
   viteSpec,

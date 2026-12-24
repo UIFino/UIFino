@@ -1,0 +1,16 @@
+Modal · LLM Engineer’s Almanac / 来源与采集说明
+Captured 2026-12-24. The publisher of both tool pages is Modal Labs, Inc.
+Spec Dec Roofline Model: https://modal.com/llm-almanac/spec-dec-roofline
+Quant Formats (FP8 E4M3; 0x38): https://modal.com/llm-almanac/quant-formats/e4::0x38
+
+These are UIFino’s editorial screenshots and independent measurements of two anonymous, public, interactive educational tools. They are not screenshots of the paid platform or a product endorsement. No GPU, model, account, API, external poem, training set, or model weights were used.
+
+Roofline: the original tool cites Fergus Finn (Doubleword) and his estimator as design references: https://fergusfinn.com/blog/economics-of-speculative-decoding/ . Two source defaults remain unchanged. Through its + control we added a third hypothetical autoregressive scenario, “Cost sensitivity example”: acceptance 75%, relative cost 12%, block size 1. Curves are analytical estimates, not measured benchmarks. This temporary local UI choice is not encoded in the public URL; a fresh visit starts with two scenarios. Low-contrast source controls and the narrow name inputs on phones are the original site’s behavior.
+
+The Quant Formats page credits https://float.exposed and the OCP Microscaling Formats specification (https://arxiv.org/abs/2310.10537). No third-party paper, graphics, or web font files are provided separately. Native screenshots retain the source references.
+
+Unmodified original identifying mark: https://modal.com/brand/modal-mark.svg
+Official media kit: https://modal.com/brand
+Modal retains rights in its brand and page artwork. Screenshots and identifying mark accompany criticism and design analysis, not a grant to rebrand, republish, or sublicense Modal’s material; no blanket open-source license for either website is claimed. The media kit is the source of the mark, not a license for the entire site. Modal’s service agreement (https://modal.com/legal/terms) concerns service orders/accounts; this capture did not create one. UIFino’s dark palette and contrast-adjusted secondary labels are editorial adaptations, not a documented source dark theme.
+
+实拍对象为 Modal 的两款免登录工具。第三组曲线为图鉴通过网页控件设置的示例，并非 Modal 发布的性能实测。截图保留原网站的署名和说明；品牌原标仅用于指明观察对象，不代表合作或可作白标素材再发行。

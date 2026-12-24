@@ -1,0 +1,69 @@
+OpenSloper — parametric sewing pattern design and measurement reference.
+Original OpenSloper authors, https://www.opensloper.com/
+Original software published under GNU GPL v3 or later:
+https://github.com/opensloper/opensloper/tree/6429c2314827151c774c39167be700f7b8ef4ed1
+Official release v0.15.0 commit 6429c2314827151c774c39167be700f7b8ef4ed1.
+See exact included GPL-3.0.txt. The actual HTML app shell at
+https://www.opensloper.com/design/ and https://www.opensloper.com/measurements/
+was byte-identical to fixed release web/src/design/index.html and
+web/src/measurements/index.html. Both are advertised as public browser
+applications; see official introduction https://www.opensloper.com/#browser.
+
+Selected official authored examples, provided through the app's Examples
+control, not by entering, loading or exposing any user's private measurements:
+* `tote-bag/tote-bag.sloper`: author-provided lined tote bag, no measurement
+  file, controlled purely by design variables; original public sample in
+  https://github.com/opensloper/opensloper/blob/6429c2314827151c774c39167be700f7b8ef4ed1/docs/examples/tote-bag/tote-bag.sloper
+* `measurements/size-table.slm`: author-provided sample named Women's sizes
+  8 to 16, expressly notes round example figures for testing the example
+  patterns, not a published sizing standard; not a real person's profile.
+  https://github.com/opensloper/opensloper/blob/6429c2314827151c774c39167be700f7b8ef4ed1/docs/examples/measurements/size-table.slm
+Source docs/examples license: © 2026 The OpenSloper authors, CC BY-SA 4.0
+https://github.com/opensloper/opensloper/blob/6429c2314827151c774c39167be700f7b8ef4ed1/docs/LICENSE
+https://creativecommons.org/licenses/by-sa/4.0/
+The included EXAMPLES-LICENSE.txt preserves this notice. Reproductions or
+adaptations of the CC BY-SA sample content within catalog image crops and
+captures remain under CC BY-SA 4.0. Original sample geometry and table
+values are not altered. Screenshots are actual visible original UI states;
+JPEG conversion, cover supersampling and crop are catalog presentation edits.
+The independent UIFino analysis is not an official sizing, drafting or
+fitting recommendation. No account, private file, cloud, save, upload,
+AI, export, sharing or external data is accessed or initiated. Only the
+original public local examples, selection of source-view controls and zoom
+may be observed in a new anonymous, disposable browser context.
+
+Official source project mark exact `resources/opensloper-icon.svg`:
+https://github.com/opensloper/opensloper/blob/6429c2314827151c774c39167be700f7b8ef4ed1/resources/opensloper-icon.svg
+https://www.opensloper.com/favicon.svg
+Source and live SHA-256 2e1ef9e438d1689a9d960d8ff961afb3a4330d4ce919634385526254063b6fb8.
+Included original source-mark.svg (original path geometry, fills, stroke,
+background and original source artwork). The XML declaration alone may be
+omitted if embedded in a webpage; no repaint, redrawing or modification.
+Use only for identification of the source project, no endorsement implied.
+Design-app specific mark source/live SHA-256
+10317ec6e31aee43c372cde6897d527ef0fc8e95d4d2a455b7282543803945ac.
+
+Original Tabler UI glyphs © 2020–2026 Paweł Kuna, MIT (included TABLER-MIT.txt),
+https://github.com/opensloper/opensloper/blob/6429c2314827151c774c39167be700f7b8ef4ed1/data/icons/LICENSE
+Other UI assets are retained only in original interface context. No independent
+third-party photographs, personal images, vendor logos or separate fonts are
+extracted or distributed. Any other color tokens are separately documented.
+
+Evidence of actual example loading (source and public response exact):
+https://www.opensloper.com/design/examples/tote-bag/tote-bag.sloper
+SHA-256 e6810aa7820fdc03f9a7627f4927546a93a1d3dc8a34cbbb332d886158b63988
+https://www.opensloper.com/measurements/examples/measurements/size-table.slm
+SHA-256 3342809555918521fe350a92d83988b3fe353e54db76bf0eee5b0ab9d977745d
+Measurement reference artwork is generated locally from anonymous example
+fields by the fixed original GPLv3+ code, not a photograph or data about
+an identified person:
+https://github.com/opensloper/opensloper/blob/6429c2314827151c774c39167be700f7b8ef4ed1/web/src/measurements/bodyFigure.ts
+https://github.com/opensloper/opensloper/blob/6429c2314827151c774c39167be700f7b8ef4ed1/src/output/sloper.output.bodyfiguresvg.pas
+The original browser actually loads a local engine-produced SVG Blob into
+the body-figure image. It remains only in context in the source screenshots
+and crops, not an extracted separate downloadable asset.
+
+Original interface shown in its actual light theme. Any UIFino dark color
+tokens are a derived design-reference palette, not an observed theme of
+the original software. Authentic app viewport space includes unused grid
+or empty property space; it has not been manufactured as padding or removed.

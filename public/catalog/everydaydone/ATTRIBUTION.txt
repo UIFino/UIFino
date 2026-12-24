@@ -1,0 +1,76 @@
+EverydayDone — independently sourced UIFino design-reference material
+Official project / source website: https://everydaydone.app/
+Official complete website code:
+https://github.com/asterfold/everydaydone/tree/d42658e474ff8759e578a3aeb4f3bab0710f1b2d
+Version 1.0.0. MIT Copyright (c) 2026 EverydayDone contributors. The website's
+live metadata and WebSite JSON-LD identify EverydayDone and the same official
+repository; the repository links the live public site and contains the actual
+app page, layout, branding, global CSS and both tool workspace sources. The
+source LICENSE is retained verbatim as LICENSE-MIT.txt.
+
+Actual public URL of the original native portrait cover:
+https://everydaydone.app/
+Only two independently captured desktop/mobile detail pages:
+https://everydaydone.app/tools/recipe-scaler
+https://everydaydone.app/tools/best-value-comparator
+The first is the source-authored 4→6 servings, 2 cups flour, 1½ cups milk and
+2 eggs example, showing ×1.5. The second is the source-authored illustrative
+unbranded Regular pack ($8.50/750g) and Family pack ($12.90/1.2kg) example.
+These are local default synthetic arithmetic examples, not actual user data,
+nutrition/health recommendations, market prices or transactions. A local
+recipe hydration check briefly used 8 target servings and restored the
+official 6-serving default before capture. No account, file upload, purchase,
+order, payment, real currency feed, export or unrelated tool was activated.
+
+Actual root and both tools answered 200 on 2026-12-24. The site's robots.txt
+allows these public paths; no restrictive Content-Signal header was observed.
+The visible site states tool inputs/selected files are not stored and discloses
+aggregate cookie-free analytics. There was no separate site-use restriction
+in the observed public pages. This reference is based on the complete official
+MIT website source plus the specific licenses of its visible components, not
+a claim that arbitrary third-party linked services or assets are licensed.
+Capture used only the three known public URLs and same-origin static resources.
+The initial acquisition allowed those resources, blocking analytics and
+nonessential requests; Cloudflare background JS detection was among the
+initial blocked requests. The actual UI fully rendered/hydrated without any
+challenge. A single separately authorized normal Recipe Scaler browser check
+then allowed the official Cloudflare security script and saw HTTP 200 success,
+no challenge or access error, and exact original full visible text, default
+values, mark and key DOM geometry compared to the native capture. Analytics
+alone was blocked in that check. No CAPTCHA was solved, no site protection
+was circumvented, no extra screenshot or repeated site probing followed.
+The private QA evidence records both runs and the actual status/geometry.
+
+Original icon: the official displayed tool header's existing CheckCircle
+glyph. Its exact SVG root/path are from the real rendered official header;
+the SVG alone has inherited fill=currentColor, so the file adds only
+style="color:#86d29c" to preserve the exact actual official dark-header color.
+This is not a separately published logo file, not a redraw, and not an implied
+affiliation. Original Brand component, CSS, source rendered SVG and Phosphor
+dependency bytes prove the exact geometry.
+Phosphor Icons (MIT, copyright 2020 Phosphor Icons), @phosphor-icons/react
+2.1.10 from the official source package-lock, with verified npm SHA512.
+All 35 unique SVG path outlines across the captured official directory and
+two tool pages were byte-matched to the published icon dependency's definitions.
+LICENSE-Phosphor-MIT.txt is retained verbatim.
+Official typography is Geist / Geist Mono; SIL Open Font License 1.1,
+Copyright 2026 The Geist Project Authors. Both primary faces were actually
+loaded in all views, no font binaries are published with this catalog asset.
+https://github.com/vercel/geist-font/blob/main/OFL.txt
+LICENSE-Geist-OFL.txt retained verbatim.
+
+Capture: real browser desktop 1440 CSS px × DPR 2, mobile 390 CSS px × DPR 2,
+four independent native full-page images and a separate homepage original
+1440×1920 CSS portrait screenshot (DPR 2) downsampled exact 2:1 Lanczos.
+All output JPEGs use 4:4:4; native section slices are exact source pixel crops.
+The actual tool panels reflow at mobile; no HTML/CSS edits, upscales or
+generated imagery. The initial source response and actual browser response
+bodies match after normalizing per-response CF ray/timestamp values only in
+the offline comparison. They are not represented as uncompiled TS byte matches.
+The CSS/values, rendered SVG paths and original pinned website source are
+documented in the private QA package. Measured color-share percentages use
+exact RGB counts in the original homepage cover and Recipe desktop PNG.
+All site imagery is authentic light state; the dark token palette is a
+UIFino design adaptation, not an original website theme or screenshot.
+
+No endorsement by EverydayDone, Phosphor Icons or the Geist authors is implied.

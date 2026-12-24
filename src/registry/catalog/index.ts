@@ -61,6 +61,7 @@ import { elicitSpec } from "./websites/elicit";
 import { endelSpec } from "./websites/endel";
 import { ensDomainsSpec } from "./websites/ens-domains";
 import { everyToSpec } from "./websites/every-to";
+import { everydayDoneSpec } from "./websites/everydaydone";
 import { evidenceSpec } from "./websites/evidence";
 import { exaSpec } from "./websites/exa";
 import { excalidrawSpec } from "./websites/excalidraw";
@@ -74,6 +75,7 @@ import { ghostSpec } from "./websites/ghost";
 import { ghosttySpec } from "./websites/ghostty";
 import { gimpSpec } from "./websites/gimp";
 import { gitbutlerSpec } from "./websites/gitbutler";
+import { graphisualSpec } from "./websites/graphisual";
 import { grocySpec } from "./websites/grocy";
 import { hashnodeSpec } from "./websites/hashnode";
 import { headspaceSpec } from "./websites/headspace";
@@ -113,6 +115,7 @@ import { openSourceDesignSpec } from "./websites/open-source-design";
 import { openWorldClockSpec } from "./websites/open-world-clock";
 import { openaiSpec } from "./websites/openai";
 import { openhabSpec } from "./websites/openhab";
+import { opensloperSpec } from "./websites/opensloper";
 import { ouraSpec } from "./websites/oura";
 import { pangramPangramSpec } from "./websites/pangram-pangram";
 import { penpotSpec } from "./websites/penpot";
@@ -243,6 +246,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   endelSpec,
   ensDomainsSpec,
   everyToSpec,
+  everydayDoneSpec,
   evidenceSpec,
   exaSpec,
   excalidrawSpec,
@@ -256,6 +260,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ghosttySpec,
   gimpSpec,
   gitbutlerSpec,
+  graphisualSpec,
   grocySpec,
   hashnodeSpec,
   headspaceSpec,
@@ -293,6 +298,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   openWorldClockSpec,
   openaiSpec,
   openhabSpec,
+  opensloperSpec,
   ouraSpec,
   pangramPangramSpec,
   penpotSpec,

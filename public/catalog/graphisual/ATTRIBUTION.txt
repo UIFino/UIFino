@@ -1,0 +1,35 @@
+Graphisual — independent editorial design reference of the official public MIT graph visualizer.
+Live: https://graphisual.app/
+Original copyright: 2020 Lakshya Thakur. Full first-party UI source: https://github.com/lakbychance/graphisual/tree/0df5421b15dfc6f0a9303dd9e42d8310c2572ad4
+Original MIT notice https://github.com/lakbychance/graphisual/blob/0df5421b15dfc6f0a9303dd9e42d8310c2572ad4/LICENSE (complete original copy below).
+Official favicon: https://graphisual.app/favicon.png — pinned public/favicon.png at 0df5421b15dfc6f0a9303dd9e42d8310c2572ad4; 48×48 PNG unchanged, 4,635 bytes, SHA-256 3244de6fdf273789c3c4dfd18068b3fce606c343ab2893b0f44056cee1b43c71. The public file, pinned raw file and Git blob are byte-identical. Used only to identify the source project; no endorsement or proprietary claim.
+
+Native Tree template source: https://github.com/lakbychance/graphisual/blob/0df5421b15dfc6f0a9303dd9e42d8310c2572ad4/src/components/ui/graph-generator/templates-tab.tsx — calls generateBinaryTree(4), using https://github.com/lakbychance/graphisual/blob/0df5421b15dfc6f0a9303dd9e42d8310c2572ad4/src/utils/graph/graphGenerator.ts — 15 nodes, 14 undirected tree edges, generated locally and deterministically. Official BFS adapter https://github.com/lakbychance/graphisual/blob/0df5421b15dfc6f0a9303dd9e42d8310c2572ad4/src/algorithms/adapters/bfs.ts and its local search engine; actual step 4/31 text and shown pseudocode are source-matched. Original CSS: https://github.com/lakbychance/graphisual/blob/0df5421b15dfc6f0a9303dd9e42d8310c2572ad4/src/theme/tokens.css and src/components/ui-sdk/ui-sdk.css. Source version association from public official repo HEAD and matching official metadata, exact original mark, actual source templates and interface; not a claim every minified deploy bit equals git source.
+
+Capture 2026-12-24: native Chromium DPR2 1440×900 desktop, 390×844 phone; desktop cover real 1440×1920 viewport, two native Zoom in presses to 150%, not a resized lateral crop. Real app root / is the only captured page: before running Generate > Tree, 15 labels and automatic native phone fit 69%, desktop 100%. In Step mode select BFS, tap real root node 1, advance three times to actual 4/31 ('3 is new, so it joins the queue'). Primary pair is same state at both native layouts: desktop original right notebook 360×736 at x1064/y88; phone native collapsed code/state drawer handle y735, readable caption and full graph. The actual initial tree on both viewports is in raw QA; a desktop supplemental slice shows the initial state, not a false route. Cover uses actual native larger scene. No DOM/CSS injection, screenshots composed, or browser state spoofing. The official linked /algorithm/bfs landing is a distinct scroll-pinned story (640vh source track) and is excluded rather than stitched or captured with external image omissions.
+
+Anonymous public built-in educational graph only; no account, private data, uploads, external graph, cloud data/AI, export, link sharing, external OG asset or audio. Browser used public first-party GET and blocked non-GET, media, analytics, external services and fetch/XHR. No source font files copied into catalog; actual Outfit loaded and mono fallback is source style, UIFino alternative JetBrains Mono. Measured colors are source token values with exact raw cover pixel shares; light palette is a contrast-safe source-inspired equivalent, not a capture of the light theme. Tactile cap gradients and STEP hover are computed real UI values.
+
+Original complete MIT notice follows.
+
+MIT License
+
+Copyright (c) 2020 Lakshya Thakur
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

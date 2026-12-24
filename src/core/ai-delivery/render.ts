@@ -105,7 +105,7 @@ export function renderSearchResult(result: AssetSearchResult, request: AssetSear
     return [
       `No ${scope} match${query ? ` "${query}"` : ""}.`,
       `The shelf holds ${shelfSentence(result.shelf)}.`,
-      `Try fewer or broader words, or call ${AI_TOOL_NAMES.search} with no arguments to list every asset and pick yourself.`
+      `Try fewer or broader words, or call ${AI_TOOL_NAMES.search} with no arguments to browse the shelf, then choose a kind and follow its nextCursor if the shelf is large.`
     ].join("\n");
   }
 

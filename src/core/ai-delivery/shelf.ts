@@ -12,8 +12,8 @@ import { ASSET_KINDS, type AssetCard, type AssetKind } from "./types";
  */
 
 /**
- * Ceiling for the full list, about 6k tokens. A test fails the gate past it,
- * which is the signal to list kinds and counts first and page each kind.
+ * Ceiling for the full list, about 6k tokens. Past it, list kinds and counts
+ * first and page each kind instead of exceeding the budget.
  */
 export const SHELF_LIST_BYTE_LIMIT = 24_000;
 
@@ -71,7 +71,7 @@ function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-/** Every asset in one answer, grouped by kind, one short line each. */
+/** Candidate full list, grouped by kind, one short line each. */
 export function renderShelfList(cards: readonly AssetCard[]): string {
   const lines = [
     `UIFino shelf: ${shelfSentence(countShelf(cards))}.`,
@@ -90,6 +90,30 @@ export function renderShelfList(cards: readonly AssetCard[]): string {
     `Next: ${AI_TOOL_NAMES.get} with a ref for the spec or code. To compare one kind with a one-line summary each, call ${AI_TOOL_NAMES.search} with only "kind". ${AI_TOOL_NAMES.preview} shows a screenshot.`
   );
   return lines.join("\n");
+}
+
+export type ShelfOverview =
+  | { readonly mode: "full"; readonly text: string }
+  | { readonly mode: "kinds"; readonly text: string; readonly kindCounts: Readonly<Record<AssetKind, number>> };
+
+/** Keep the original full response for small shelves; above the byte limit,
+ * give exact counts and a way to traverse each kind without losing any asset. */
+export function renderShelfOverview(cards: readonly AssetCard[]): ShelfOverview {
+  const full = renderShelfList(cards);
+  if (byteLength(full) <= SHELF_LIST_BYTE_LIMIT) {
+    return { mode: "full", text: full };
+  }
+
+  const kindCounts = countShelf(cards);
+  const text = [
+    `UIFino shelf: ${cards.length} assets. The full list exceeds ${SHELF_LIST_BYTE_LIMIT.toLocaleString("en-US")} bytes, so browse by kind.`,
+    "",
+    ...ASSET_KINDS.map((kind) => `- ${kind}: ${kindCounts[kind]} ${kindCounts[kind] === 1 ? KIND_LABELS[kind].one : KIND_LABELS[kind].many}`),
+    "",
+    `Call ${AI_TOOL_NAMES.search} with a kind, for example {"kind":"brand"}, to list its assets with summaries. If nextCursor is returned, call again with the same kind and cursor until there is no nextCursor.`,
+    `Pick refs yourself and pass them to ${AI_TOOL_NAMES.get}. To filter known keywords, use query; ${AI_TOOL_NAMES.preview} shows a screenshot.`
+  ].join("\n");
+  return { mode: "kinds", text, kindCounts };
 }
 
 export interface KindListRequest {

@@ -6,6 +6,8 @@ import {
   buildAgentsSnippet,
   buildSkillMarkdown,
   byteLength,
+  countShelf,
+  SHELF_LIST_BYTE_LIMIT,
   DELIVERY_BYTE_BUDGET,
   estimateTokens,
   getAiGuides,
@@ -165,8 +167,16 @@ describe("tools", () => {
   it("describes the shelf when search is called without arguments", async () => {
     const overview = await callTool(AI_TOOL_NAMES.search);
     expect(overview.isError).toBe(false);
-    for (const card of catalog.cards) {
-      expect(overview.text).toContain(`${card.ref}`);
+    expect(byteLength(overview.text)).toBeLessThanOrEqual(SHELF_LIST_BYTE_LIMIT);
+    expect(overview.structured?.total).toBe(catalog.cards.length);
+    if (overview.structured?.mode === "kinds") {
+      expect(overview.structured?.items).toEqual([]);
+      expect(overview.structured?.kindCounts).toEqual(countShelf(catalog.cards));
+      expect(overview.text).toContain("nextCursor");
+    } else {
+      for (const card of catalog.cards) {
+        expect(overview.text).toContain(`${card.ref}`);
+      }
     }
   });
 

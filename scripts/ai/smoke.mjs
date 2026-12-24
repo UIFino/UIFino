@@ -129,28 +129,66 @@ const overview = await callTool("search_assets (shelf overview)", "search_assets
 const search = await callTool('search_assets "dark fintech dashboard"', "search_assets", { query: "dark fintech dashboard" });
 const refs = (search.result?.structuredContent?.items ?? []).map((item) => item.ref);
 check(refs.length > 0, "search returned no items");
-check(
-
-  (overview.result?.structuredContent?.items ?? []).length === overview.result?.structuredContent?.total,
-  "shelf list does not carry every asset"
-);
-check(Buffer.byteLength(overview.text) <= 24_000, "shelf list is over 24 KB; list kinds first and page each kind");
-
-// Every kind with something on the shelf must show up in the full list; the required
-// kinds must have something. A delisted kind must be gone from both.
-const perKind = {};
-for (const kind of ALL_KINDS) {
-  const listing = await callTool(`search_assets kind=${kind}`, "search_assets", { kind, limit: 25 });
-  const items = listing.result?.structuredContent?.items ?? [];
-  const inOverview = overview.text.includes(`- ${kind}/`);
-  if (items.length > 0) {
-    perKind[kind] = items.map((item) => item.ref);
-    check(inOverview, `shelf list has no ${kind}`);
-  } else {
-    check(!REQUIRED_KINDS.includes(kind), `no ${kind} on the shelf`);
-    check(!inOverview, `shelf list shows ${kind} but listing ${kind} is empty`);
-  }
+const overviewData = overview.result?.structuredContent ?? {};
+const overviewItems = overviewData.items ?? [];
+const kindMode = overviewData.mode === "kinds";
+check(!overview.result?.isError, "shelf overview returned a tool error");
+check(Buffer.byteLength(overview.text) <= 24_000, "shelf overview is over 24 KB");
+if (kindMode) {
+  check(overviewItems.length === 0, "kind overview must not dump assets into the structured twin");
+  const counts = overviewData.kindCounts ?? {};
+  check(Object.keys(counts).length === ALL_KINDS.length && ALL_KINDS.every((kind) => Number.isInteger(counts[kind]) && counts[kind] >= 0), "kind overview has invalid counts");
+  check(ALL_KINDS.reduce((sum, kind) => sum + (counts[kind] ?? 0), 0) === overviewData.total, "kind counts do not sum to shelf total");
+  check(overview.text.includes("nextCursor"), "kind overview does not explain how to continue browsing");
+} else {
+  check(overviewData.mode === undefined, "unknown shelf overview mode");
+  check(overviewItems.length === overviewData.total, "full shelf list does not carry every asset");
 }
+
+// Traverse every kind via its public cursor. Keep the first page as the
+// get_asset smoke sample, rather than fetching a growing shelf's full specs
+// in one run (the latter can exhaust the MCP request-rate limit).
+const perKind = {};
+const allRefs = [];
+for (const kind of ALL_KINDS) {
+  const kindRefs = [];
+  const seenCursors = new Set();
+  let cursor;
+  let total;
+  for (let page = 0; page < 100; page += 1) {
+    const listing = await callTool(`search_assets kind=${kind}${cursor ? ` page=${page + 1}` : ""}`, "search_assets", { kind, limit: 25, ...(cursor ? { cursor } : {}) });
+    const data = listing.result?.structuredContent ?? {};
+    const items = data.items ?? [];
+    check(!listing.result?.isError && Number.isInteger(data.total), `invalid kind response ${kind}`);
+    check(Buffer.byteLength(listing.text) <= 41_000, `kind page ${kind} exceeds its text budget`);
+    if (page === 0) {
+      total = data.total;
+      if (items.length > 0) perKind[kind] = items.map((item) => item.ref);
+    }
+    check(data.total === total, `kind ${kind} total changed across pages`);
+    check(items.every((item) => item.kind === kind && item.ref.startsWith(`${kind}/`)), `kind ${kind} returned wrong refs`);
+    kindRefs.push(...items.map((item) => item.ref));
+    cursor = data.nextCursor;
+    if (!cursor) break;
+    if (seenCursors.has(cursor) || items.length === 0) {
+      check(false, `kind ${kind} cursor did not advance`);
+      break;
+    }
+    seenCursors.add(cursor);
+  }
+  check(!cursor, `kind ${kind} pagination did not finish`);
+  check(kindRefs.length === total && new Set(kindRefs).size === kindRefs.length, `kind ${kind} pagination has omissions or duplicates`);
+  check(kindRefs.length > 0 || !REQUIRED_KINDS.includes(kind), `no ${kind} on the shelf`);
+  if (kindMode) {
+    check(overviewData.kindCounts?.[kind] === kindRefs.length, `overview ${kind} count does not match paginated listing`);
+  } else {
+    const fullRefs = overviewItems.filter((item) => item.kind === kind).map((item) => item.ref).sort();
+    check(JSON.stringify(fullRefs) === JSON.stringify([...kindRefs].sort()), `full shelf ${kind} does not match paginated listing`);
+    check(kindRefs.every((ref) => overview.text.includes(`- ${ref}: `) || overview.text.split("\n").includes(`- ${ref}`)), `full shelf text is missing a ${kind} ref`);
+  }
+  allRefs.push(...kindRefs);
+}
+check(allRefs.length === overviewData.total && new Set(allRefs).size === allRefs.length, "paginated kinds do not match unique shelf total");
 const componentRef = perKind.component?.[0] ?? DELISTED_SAMPLE;
 if (!perKind.component) {
   const delisted = await callTool(`get_asset ${DELISTED_SAMPLE} (delisted)`, "get_asset", { ref: DELISTED_SAMPLE });

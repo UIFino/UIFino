@@ -1,0 +1,87 @@
+BookBrainz — genuine public website UI design reference, captured 2026-12-24.
+Publisher/operator: MetaBrainz Foundation and BookBrainz project contributors.
+Source pages (read-only public records, no account actions):
+  Beatrix Potter (Author): https://bookbrainz.org/author/956824ea-f78c-4349-9f13-585082e45632
+  The Tale of Peter Rabbit (Work): https://bookbrainz.org/work/c373bd9f-d436-4273-b76d-cc7238f4870f
+
+Data rights:
+  Official licensing: https://bookbrainz.org/licensing
+  Core data (author, work, edition and relationship metadata) is CC0 1.0:
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Other publicly available data is CC BY-SA 4.0:
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Credit BookBrainz and its contributors and retain source record links.
+  Both selected records have no reviews. During final true-browser capture the
+  author record loaded the public Wikipedia lead text and original CC BY-SA
+  credit. This differs from the earlier lighter SSR/preflight; it is original
+  live content, not a change made by UIFino. Credit English Wikipedia
+  contributors, “Beatrix Potter”, https://en.wikipedia.org/wiki/Beatrix_Potter
+  Full author/revision history: https://en.wikipedia.org/w/index.php?title=Beatrix_Potter&action=history
+  The text is available under CC BY-SA 4.0; see Wikimedia Terms of Use,
+  https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+  The literal original “Continue reading at Wikipedia” and CC BY-SA line
+  remain visible in the author page. No separate Wikipedia text or image
+  asset is provided. The exact source revision was not exposed in the
+  embedded BookBrainz page, so no specific oldid is claimed.
+  The work record has no Wikipedia excerpt.
+  No book text, book-cover art, portrait photographs, accounts, personal
+  records of living users, audio files or music are collected; no editing,
+  voting, registration, personal collection or review action was performed.
+  The interface's original placeholder author/work glyphs, relationships,
+  bibliographic titles, ISBN identifiers and linked versions are retained.
+
+Software/source:
+  The live footer identifies BookBrainz version v-2026-12-17.0.
+  https://github.com/metabrainz/bookbrainz-site/tree/v-2026-12-17.0
+  The repository contains the GNU General Public License, version 2, June 1991:
+  https://github.com/metabrainz/bookbrainz-site/blob/v-2026-12-17.0/LICENSE
+  See the accompanying unmodified GPL-2.0.txt. The reference is not a
+  redistribution of the BookBrainz server or a claim to own its software.
+  Separate UIFino metadata describes measured appearance and anatomy.
+The visible original generic entity and action SVG glyphs include Font
+Awesome Free solid icons (user, pen-nib, plus, and other UI controls) by
+Fonticons, Inc., CC BY 4.0, as shown by the original data-prefix="fas" and
+data-icon attributes. https://fontawesome.com/license/free
+https://creativecommons.org/licenses/by/4.0/
+These icons remain within the original page screenshots and are not
+redistributed independently.
+
+Logo attribution:
+  BookBrainz icon by MetaBrainz Foundation and logo contributors.
+  Official current design-system asset (unchanged source SVG):
+  https://github.com/metabrainz/design-system/blob/5b5d1c57a3064f1ca9e75520acbbdcc71d3f2193/brand/logos/BookBrainz/SVG/BookBrainz_logo_icon.svg
+  SHA-256 f7f77148743b9f1f7ba32f31f8bb99d881a213f180a989267e02ea4ee122c718
+  Byte-identical openly licensed earlier official asset:
+  https://github.com/metabrainz/metabrainz-logos/blob/185711c2a5f38844711d5016244b090c93c80167/logos/BookBrainz/SVG/BookBrainz_logo_icon.svg
+  License stated by the copyright holder's archived repository:
+  https://github.com/metabrainz/metabrainz-logos/blob/185711c2a5f38844711d5016244b090c93c80167/README.md#license
+  Creative Commons Attribution-ShareAlike 4.0:
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Current brand guidelines:
+  https://github.com/metabrainz/design-system/blob/5b5d1c57a3064f1ca9e75520acbbdcc71d3f2193/guidelines/design-guidelines.md#logo
+  The official no-minimum-size icon is used instead of small or full wordmarks.
+  The original two polygons, coordinates, brown #754E37 and orange #EB743B,
+  and full opacity are unchanged. An enlarged viewBox provides protective
+  clearspace of at least half a honeycomb in all directions, with a neutral
+  white presentation field. CSS classes are translated into the exact
+  original fill attributes to avoid collisions with surrounding application
+  CSS. This presentation of the icon is CC BY-SA 4.0. source-icon.svg is
+  the exact original. The icon only identifies the referenced project.
+  The actual site uses the mini wordmark; its two honeycomb polygons match
+  the original icon geometry translated by 1 SVG unit on the x axis.
+  This is not a BookBrainz service, an endorsement, or a replacement brand.
+
+The real site credits the background photo named “Bookshelf” by Stewart
+Butterfield, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Bookshelf.jpg
+https://creativecommons.org/licenses/by/2.0/
+The source's credit is retained in the unmodified screenshots. No
+independent book-spine/photo file is extracted or republished.
+The site footer's BrowserStack mark appears only in its original context
+as support/testing attribution; no BrowserStack logo is separately
+extracted or claimed to be covered by BookBrainz's open licenses. Any
+other third-party marks remain the property of their respective owners.
+
+The screenshots show the real responsive original reading and metadata
+views, not an account or imitation. The captured public original UI is
+light. Dark style tokens are an explicitly derived UIFino adaptation,
+not a claim that BookBrainz's real site was captured in an alternate theme.

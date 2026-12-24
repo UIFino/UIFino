@@ -55,7 +55,7 @@ With the MCP server \`${MCP_SERVER_NAME}\` connected:
 
 | Need | Tool |
 | :--- | :--- |
-| See every asset and pick | \`${AI_TOOL_NAMES.search}\` with no arguments; only \`kind\` for one-line summaries of one kind |
+| Browse the shelf and pick | \`${AI_TOOL_NAMES.search}\` with no arguments; for a large shelf use \`kind\` and follow its \`nextCursor\` to list that kind with one-line summaries |
 | The spec, the code or a project manifest | \`${AI_TOOL_NAMES.get}\` (\`ref\`) |
 | Single files of a template or video | \`${AI_TOOL_NAMES.files}\` |
 | Look at a real screenshot | \`${AI_TOOL_NAMES.preview}\` |

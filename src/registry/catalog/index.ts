@@ -27,6 +27,7 @@ import { basementStudioSpec } from "./websites/basement-studio";
 import { bellroySpec } from "./websites/bellroy";
 import { biomeSpec } from "./websites/biome";
 import { blenderSpec } from "./websites/blender";
+import { bookbrainzSpec } from "./websites/bookbrainz";
 import { brexSpec } from "./websites/brex";
 import { brilliantSpec } from "./websites/brilliant";
 import { brunoSpec } from "./websites/bruno";
@@ -84,6 +85,7 @@ import { layersSpec } from "./websites/layers";
 import { lemonSqueezySpec } from "./websites/lemon-squeezy";
 import { lightdashSpec } from "./websites/lightdash";
 import { linearSpec } from "./websites/linear";
+import { localSendSpec } from "./websites/localsend";
 import { lottiefilesSpec } from "./websites/lottiefiles";
 import { lucideSpec } from "./websites/lucide";
 import { lumaSpec } from "./websites/luma";
@@ -131,6 +133,7 @@ import { remixSpec } from "./websites/remix";
 import { resendSpec } from "./websites/resend";
 import { riveSpec } from "./websites/rive";
 import { scalarSpec } from "./websites/scalar";
+import { scienceArtSpec } from "./websites/science-art";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
 import { sketchSpec } from "./websites/sketch";
 import { splineSpec } from "./websites/spline";
@@ -143,6 +146,7 @@ import { supabaseSpec } from "./websites/supabase";
 import { superProductivitySpec } from "./websites/super-productivity";
 import { superhumanSpec } from "./websites/superhuman";
 import { svelteSpec } from "./websites/svelte";
+import { svgomgSpec } from "./websites/svgomg";
 import { tailscaleSpec } from "./websites/tailscale";
 import { tailwindcssSpec } from "./websites/tailwindcss";
 import { teenageEngineeringSpec } from "./websites/teenage-engineering";
@@ -199,6 +203,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   bellroySpec,
   biomeSpec,
   blenderSpec,
+  bookbrainzSpec,
   brexSpec,
   brilliantSpec,
   brunoSpec,
@@ -254,6 +259,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   layersSpec,
   lemonSqueezySpec,
   lightdashSpec,
+  localSendSpec,
   lottiefilesSpec,
   lucideSpec,
   lumaSpec,
@@ -298,6 +304,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   remixSpec,
   riveSpec,
   scalarSpec,
+  scienceArtSpec,
   shadcnUiSpec,
   sketchSpec,
   splineSpec,
@@ -308,6 +315,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   superProductivitySpec,
   superhumanSpec,
   svelteSpec,
+  svgomgSpec,
   tailscaleSpec,
   tailwindcssSpec,
   teenageEngineeringSpec,

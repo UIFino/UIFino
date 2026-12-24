@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+  <title>Geometry fixture for native optimizer</title>
+  <desc>UIFino test data; no trademark, photograph or external resources.</desc>
+  <g id="scene">
+    <rect x="16" y="16" width="288" height="208" rx="24" fill="#EBF6FB"/>
+    <circle cx="237" cy="65" r="28" fill="#F7BC57"/>
+    <path d="M32 192 L100 72 L159 162 L192 114 L288 192 Z" fill="#8DBE9A"/>
+    <path d="M32 192 L96 148 L152 176 L210 132 L288 192 Z" fill="#477B97"/>
+    <rect x="48" y="198" width="224" height="8" rx="4" fill="#264E67"/>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+SVGOMG | Independent interface reference / 独立界面研究
+Capture date: 2026-12-24. Official live application https://jakearchibald.github.io/svgomg/
+The application reports SVGOMG 1.17.0 and "Powered by SVGO v4.0.0". The corresponding public source is the complete MIT website/application:
+https://github.com/jakearchibald/svgomg/tree/f925656d40a507c512bf95ee14ad16445a4ad3ed
+https://github.com/jakearchibald/svgomg/blob/f925656d40a507c512bf95ee14ad16445a4ad3ed/LICENSE.md
+https://github.com/jakearchibald/svgomg/blob/f925656d40a507c512bf95ee14ad16445a4ad3ed/src/index.html
+https://github.com/jakearchibald/svgomg/blob/f925656d40a507c512bf95ee14ad16445a4ad3ed/src/js/page/main-controller.js
+https://github.com/jakearchibald/svgomg/blob/f925656d40a507c512bf95ee14ad16445a4ad3ed/src/js/page/ui/main-menu.js
+Original project mark as seen in its own entry menu:
+https://github.com/jakearchibald/svgomg/blob/f925656d40a507c512bf95ee14ad16445a4ad3ed/src/partials/icons/logo.svg
+Pinned raw source SHA256 759cf0adcbd94c0a8b0313fe3d9d4eecf8bcaa218adbc98b07179731217eba67. The live SVG root attributes and all four path attribute sets compare identical to this source; the only inline adaptation adds the standard SVG XML namespace. Its original geometry, proportions and colors are retained for factual source identification, not affiliation or endorsement.
+SVGOMG is by Jake Archibald. SVGO source: https://github.com/svg/svgo (MIT). Inconsolata appears in the original rendered code, not as a redistributed font file. Original website MIT license follows.
+
+Two native views of one single-page application at the SAME stable link: Image and Markup. They are not distinct routes, separately counted websites, or reconstructed demo images. To reproduce: open the official URL, choose Paste markup in the entry menu, use text from the newly authored simple geometric fixture provided alongside this notice (fixture.svg), leave the original default settings, and switch the Image/Markup tabs. Fixture SHA256 cbdd6aaf43127fe77900b1cb7ba44e828f49041b6a2f968bb04847c4f004b187. The geometric artwork is original to this UIFino observation, not the official Demo or any third-party image. The built-in demonstration and user files were never opened. The app's actual local optimizer produced matching markup on both devices (SHA256 dee7915237bb7a86e4d21e2658acc162f62ddec416167111802f0a73dd189750). Default Compare gzipped display was 377 bytes to 346 bytes, 91.78% remained. This is not a claim about raw file sizes, all SVGs, or remote processing.
+
+Only harmless local SVG fixture input and native view changes were performed. No actual file upload, account, AI generation, third-party resource, download, or copy action was initiated. The isolated browser deliberately disabled the optional PWA service worker (which otherwise prefetches the unused official demo) and blocked unrelated analytics/network hosts. The browser logged the corresponding sandbox/offline-registration and analytics warnings, but the two observed native views and their actual optimization, syntax highlighting, icons, and controls rendered correctly; no application crash or broken capture is concealed.
+Desktop 1440×900 and mobile 390×844 CSS px, native DPR 2. Fixed application canvases are documented at their actual visible viewport; settings scroll inside their native panel. The complete SVG fixture is visible in the Image view; the complete optimized text is visible in Markup. The portrait cover is its own authentic 1440×1920 CSS px Image viewport sampled 2:1 from 2880×3840. In-context sections crop original 2880px-wide desktop captures. Image-view colors are measured from DOM and exact pixel shares in the real desktop PNG. The distinct dark code workspace is captured as part of Markup, not an invented whole-app dark theme; the UIFino dark swatch is an adaptation. No audio, video, fonts, external picture or other user data is included.
+中文：同一路径的 Image 与 Markup 两个真实原生状态；测试图为本次原创几何样例，非受保护图像、非官方内置 Demo、非真实用户文件。浏览器内处理，真实 gzip 比较保留91.78%；实际可视区截取，不把内部滚动列表拼成长图。两个状态只算一个网站。
+The MIT License (MIT)
+
+Copyright (c) 2015 Jake Archibald
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -71,6 +71,7 @@ import { folkSpec } from "./websites/folk";
 import { fontsourceSpec } from "./websites/fontsource";
 import { framerSpec } from "./websites/framer";
 import { functionHealthSpec } from "./websites/function-health";
+import { gardenerSpec } from "./websites/gardener";
 import { ghostSpec } from "./websites/ghost";
 import { ghosttySpec } from "./websites/ghostty";
 import { gimpSpec } from "./websites/gimp";
@@ -79,10 +80,12 @@ import { graphisualSpec } from "./websites/graphisual";
 import { grocySpec } from "./websites/grocy";
 import { hashnodeSpec } from "./websites/hashnode";
 import { headspaceSpec } from "./websites/headspace";
+import { homeboxSpec } from "./websites/homebox";
 import { hoppscotchSpec } from "./websites/hoppscotch";
 import { infisicalSpec } from "./websites/infisical";
 import { itToolsSpec } from "./websites/it-tools";
 import { joshComeauSpec } from "./websites/josh-comeau";
+import { kanaPracticeSpec } from "./websites/kana-practice";
 import { klimTypeSpec } from "./websites/klim-type";
 import { langfuseSpec } from "./websites/langfuse";
 import { layersSpec } from "./websites/layers";
@@ -144,6 +147,7 @@ import { riveSpec } from "./websites/rive";
 import { scalarSpec } from "./websites/scalar";
 import { scienceArtSpec } from "./websites/science-art";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
+import { shoelaceSpec } from "./websites/shoelace";
 import { sketchSpec } from "./websites/sketch";
 import { splineSpec } from "./websites/spline";
 import { standardEbooksSpec } from "./websites/standard-ebooks";
@@ -157,6 +161,7 @@ import { superProductivitySpec } from "./websites/super-productivity";
 import { superhumanSpec } from "./websites/superhuman";
 import { svelteSpec } from "./websites/svelte";
 import { svgomgSpec } from "./websites/svgomg";
+import { sympySpec } from "./websites/sympy";
 import { tailscaleSpec } from "./websites/tailscale";
 import { tailwindcssSpec } from "./websites/tailwindcss";
 import { teenageEngineeringSpec } from "./websites/teenage-engineering";
@@ -256,6 +261,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   fontsourceSpec,
   framerSpec,
   functionHealthSpec,
+  gardenerSpec,
   ghostSpec,
   ghosttySpec,
   gimpSpec,
@@ -264,10 +270,12 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   grocySpec,
   hashnodeSpec,
   headspaceSpec,
+  homeboxSpec,
   hoppscotchSpec,
   infisicalSpec,
   itToolsSpec,
   joshComeauSpec,
+  kanaPracticeSpec,
   klimTypeSpec,
   langfuseSpec,
   layersSpec,
@@ -325,6 +333,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   scalarSpec,
   scienceArtSpec,
   shadcnUiSpec,
+  shoelaceSpec,
   sketchSpec,
   splineSpec,
   standardEbooksSpec,
@@ -336,6 +345,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   superhumanSpec,
   svelteSpec,
   svgomgSpec,
+  sympySpec,
   tailscaleSpec,
   tailwindcssSpec,
   teenageEngineeringSpec,

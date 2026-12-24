@@ -1,0 +1,73 @@
+Homebox — public documentation design-reference captures
+Captured 2026-12-24 by UIFino from these exact official public pages:
+https://homebox.software/en/
+https://homebox.software/en/user-guide/entity-types/
+These are product/documentation pages, not the logged-in application, a demo
+inventory or real household data. No account, demo or management action used.
+
+Homebox: original project by hay-kot; maintained by sysadminsmedia and the
+Homebox contributors. Original Homebox design/box logo by lakotelman, as
+credited in official README. The official standalone box vector is preserved
+unaltered, byte-identical to both the public favicon and hero SVG, and to
+all three checked source paths (original colors, nine paths):
+https://homebox.software/favicon.svg
+https://github.com/sysadminsmedia/homebox/blob/1c4bda3d116527049f8a478139c9379dc757d11e/docs/public/favicon.svg
+
+Corresponding public source revision:
+https://github.com/sysadminsmedia/homebox/tree/1c4bda3d116527049f8a478139c9379dc757d11e
+Original documentation source (the two actual content pages):
+https://github.com/sysadminsmedia/homebox/blob/1c4bda3d116527049f8a478139c9379dc757d11e/docs/src/content/docs/en/index.mdx
+https://github.com/sysadminsmedia/homebox/blob/1c4bda3d116527049f8a478139c9379dc757d11e/docs/src/content/docs/en/user-guide/entity-types.mdx
+Actual public website configuration and original source artwork/mark along
+with README and licensing are in that same official repository. The exact
+AGPL-3.0 source license accompanies this catalog (LICENSE-Homebox-AGPL-3.0.txt).
+The captured Homebox-covered material is retained under its applicable
+AGPL-3.0 terms; these links give corresponding unmodified original source.
+UIFino has not modified the source, distributed the executable application or
+claimed any separate blanket rights over third-party trademarks. Capture,
+lossless PNGs to JPEG, full-width sectional cuts and exact 2:1 cover
+supersampling are the only visual asset derivations.
+
+Theme portions derive from Starlight Nova (Copyright (c) 2025 ocavue) and
+Astro Starlight (Copyright (c) 2023 Astro contributors), both MIT, as stated
+by the original project in its unchanged theme NOTICE-Starlight-MIT.txt.
+https://github.com/sysadminsmedia/homebox/blob/1c4bda3d116527049f8a478139c9379dc757d11e/docs/src/components/theme/NOTICE.md
+Home feature illustrations: Google Material Symbols, Apache License 2.0.
+https://github.com/google/material-design-icons
+https://github.com/google/material-design-icons/blob/master/LICENSE
+Standard Apache-2.0 terms included in LICENSE-Apache-2.0.txt.
+Small third-party social link glyphs (Discord, GitHub, Mastodon, Reddit,
+Lemmy) appear only in their original incidental documentation navigation.
+The source uses Simple Icons, CC0-1.0 for the icon set; CC0 does not waive
+third-party trademark rights. No third-party logo is isolated or provided as
+a separate brand asset. All marks identify the original services, with no
+affiliation, sponsorship, endorsement or trademark transfer asserted.
+https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md
+Atkinson Hyperlegible Next and Mono, Braille Institute (free font family);
+website declares both, Next loaded and Mono not loaded in selected screens.
+No font software or standalone third-party images are published in this
+catalog entry.
+https://www.brailleinstitute.org/freefont/
+
+Capture notes: genuine 1440 and 390 CSS viewports at device DPR2. Actual
+desktop rails are independently scrollable and their native first viewport
+ends at 900px; the four long images retain complete central content. Phone
+retains the original low-contrast search glyph (#383B30 on #2D2F28, about
+1.19:1), while central content is fully readable. Original hover states:
+Get Started and Try it out (neither clicked). No source markup, CSS,
+protection or layout modification. A preflight capture stopped before PNG
+on a missing allowlist entry for the site's ordinary CF speculation rules;
+the authorized continuation permitted those normal security requests,
+observed 76 successful HTTP200 and 5 normal Cloudflare script redirects,
+no challenge and no browser page errors. Only nonessential analytics were
+blocked in the completed capture. The original website stayed light even
+when browser media preference changed; UIFino's dark palette is a design
+adaptation, not a native dark capture.
+
+Actual service usage signal: https://homebox.software/robots.txt was
+retrieved once and returned HTTP 200, 1,248 bytes. Its text consists only of
+explanatory Content Signals comments, with no active directives; no
+Content-Signal response header was present. An unspecified signal grants
+no separate rights and imposes no restriction through that mechanism;
+applicable source license and attribution above remain controlling.

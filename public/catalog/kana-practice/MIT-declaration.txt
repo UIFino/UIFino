@@ -1,0 +1,33 @@
+Kana Practice — actual licensing declaration by the project author, GitHub account davidbelesp.
+
+Repository: https://github.com/davidbelesp/kana-practice
+Fixed source commit: a4221f81c680ba4099c567e3417ddcd6d7f84447
+Exact publisher README: https://github.com/davidbelesp/kana-practice/blob/a4221f81c680ba4099c567e3417ddcd6d7f84447/README.md
+
+Verbatim publisher statement:
+This project is open source and available under the [MIT License](LICENSE).
+
+The fixed source commit does not include the linked LICENSE file; neither its copyright notice nor copyright year is stated there. We preserve this actual explicit MIT declaration without inventing an original licence file, legal name, copyright year or ownership statement. The canonical MIT licence wording is at https://opensource.org/license/mit. The scoped website UI, navigation, basic kana selection interface and factual character/romanization arrays are the original public project; no independent proprietary teaching material, dictionary, listening material, audio, accounts, server data or protected media are collected. Third-party rights are documented in ATTRIBUTION.txt and their exact notices.
+
+
+Canonical MIT License — standard permission and disclaimer wording, reference only
+Source: https://opensource.org/license/mit
+The following is the standard MIT permission/disclaimer text for the actual author's README declaration above. It is not the missing original project LICENSE file. The project revision does not provide a copyright line, legal name or copyright year; none is invented or attributed here.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

@@ -1,0 +1,54 @@
+Gardener — source application by Matthias Niedermaier.
+MIT License © 2026 Matthias Niedermaier (exact text MIT.txt).
+Official publisher's static live demo:
+https://mniedermaier.github.io/gardener/
+https://mniedermaier.github.io/gardener/#/plants
+https://mniedermaier.github.io/gardener/#/companions
+Official repository at 01341fb2badc3b85c383d57b291e67bb3cbb7fed:
+https://github.com/mniedermaier/gardener/tree/01341fb2badc3b85c383d57b291e67bb3cbb7fed
+The public demo HTML was deployed Oct 10 2026, the date of the fixed
+release revision; the source privacy notice and live favicon/PWA 192 icon
+were byte-identical. Actual source application states and original rendered
+visuals are captured; no source UI fabrication.
+The 47 built-in plant rows and hand-drawn SVG illustrations are
+the project's MIT-covered data and component code:
+https://github.com/mniedermaier/gardener/blob/01341fb2badc3b85c383d57b291e67bb3cbb7fed/src/data/plants.json
+https://github.com/mniedermaier/gardener/blob/01341fb2badc3b85c383d57b291e67bb3cbb7fed/src/components/ui/PlantIcon.tsx
+https://github.com/mniedermaier/gardener/blob/01341fb2badc3b85c383d57b291e67bb3cbb7fed/src/components/dashboard/starterGarden.ts
+Only the publisher-provided example garden (3 example beds, 14 plants)
+was created in a disposable anonymous browser context through the original
+UI; no personal information, actual home/garden entries, device coordinates
+or location input, no backups, no user photos or uploads, no sync or backend
+configuration, no external weather, no transaction and no account. All
+actual requests limited to GET/HEAD on publisher's static origin, with no
+outside data source requested.
+The actual privacy policy, identical to fixed source:
+https://mniedermaier.github.io/gardener/privacy.html
+Plant relationships, sowing and spacing are original UI references, not
+independently verified horticultural recommendations.
+
+Original brand identity from actual page sidebar beside the project name:
+source https://github.com/mniedermaier/gardener/blob/01341fb2badc3b85c383d57b291e67bb3cbb7fed/src/components/layout/Sidebar.tsx
+Observed 32×32 CSS px garden-green #2F6B3A 8px radius badge, centered
+18×18 CSS px white Lucide Sprout. The actual three source path geometries,
+stroke=white, round caps/joins and stroke-width=2 (24px icon viewBox)
+match the actual deployed DOM, and the corresponding lockfile-verified
+lucide-react v1.50.0 original package source. source-brand.svg is a
+faithful vector representation of the original HTML container and inner
+original SVG paths using the exact measured translation (7,7), scale
+(18/24), dimensions, corner radius and color; no new design, tracing,
+recoloring, path rewriting, alternate invented mark or emoji conversion.
+The original phone topbar uses the same path glyph, white on the same
+garden-green with a naturally smaller 28px container.
+It differs from the browser-tab emoji favicon and separate native mobile
+app art. Those distinct variants are not reused as the catalog mark.
+Mark is for identification only; no project endorsement implied.
+Lucide Icons and Contributors ©2026 ISC, original Feather MIT notices
+preserved in exact LUCIDE-LICENSE.txt, lockfile pinned lucide-react v1.50.0:
+https://registry.npmjs.org/lucide-react/-/lucide-react-1.50.0.tgz
+Inter font ©2016 The Inter Project Authors, SIL OFL-1.1 (exact
+INTER-OFL.txt); lockfile pinned @fontsource/inter v5.3.0:
+https://registry.npmjs.org/@fontsource/inter/-/inter-5.3.0.tgz
+No separate font files or third-party photos/icons extracted or reused
+except the exact actual in-app brand glyph as described, and all original
+other icons remain only in the context of actual UI images.

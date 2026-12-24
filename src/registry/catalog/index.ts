@@ -27,6 +27,7 @@ import { basementStudioSpec } from "./websites/basement-studio";
 import { bellroySpec } from "./websites/bellroy";
 import { biomeSpec } from "./websites/biome";
 import { blenderSpec } from "./websites/blender";
+import { blockbenchSpec } from "./websites/blockbench";
 import { bookbrainzSpec } from "./websites/bookbrainz";
 import { brexSpec } from "./websites/brex";
 import { brilliantSpec } from "./websites/brilliant";
@@ -106,8 +107,10 @@ import { notionSpec } from "./websites/notion";
 import { nuxtSpec } from "./websites/nuxt";
 import { obsidianSpec } from "./websites/obsidian";
 import { ollamaSpec } from "./websites/ollama";
+import { openCircuitsSpec } from "./websites/open-circuits";
 import { openFoodFactsSpec } from "./websites/open-food-facts";
 import { openSourceDesignSpec } from "./websites/open-source-design";
+import { openWorldClockSpec } from "./websites/open-world-clock";
 import { openaiSpec } from "./websites/openai";
 import { openhabSpec } from "./websites/openhab";
 import { ouraSpec } from "./websites/oura";
@@ -141,6 +144,7 @@ import { shadcnUiSpec } from "./websites/shadcn-ui";
 import { sketchSpec } from "./websites/sketch";
 import { splineSpec } from "./websites/spline";
 import { standardEbooksSpec } from "./websites/standard-ebooks";
+import { statscapybaraSpec } from "./websites/statscapybara";
 import { storybookSpec } from "./websites/storybook";
 import { stripeSpec } from "./websites/stripe";
 import { stripePressSpec } from "./websites/stripe-press";
@@ -206,6 +210,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   bellroySpec,
   biomeSpec,
   blenderSpec,
+  blockbenchSpec,
   bookbrainzSpec,
   brexSpec,
   brilliantSpec,
@@ -282,8 +287,10 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   nuxtSpec,
   obsidianSpec,
   ollamaSpec,
+  openCircuitsSpec,
   openFoodFactsSpec,
   openSourceDesignSpec,
+  openWorldClockSpec,
   openaiSpec,
   openhabSpec,
   ouraSpec,
@@ -315,6 +322,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   sketchSpec,
   splineSpec,
   standardEbooksSpec,
+  statscapybaraSpec,
   storybookSpec,
   stripePressSpec,
   substackSpec,

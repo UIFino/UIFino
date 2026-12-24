@@ -1,0 +1,60 @@
+Blockbench — genuine generic-model PWA workspace snapshots.
+Source: https://web.blockbench.net/  |  actual runtime version 5.2.4.
+Developer: JannisX11 and Blockbench contributors.
+Official software: GNU GPL-3.0-or-later; full GPL text in GPL-3.0.txt.
+Fixed upstream: https://github.com/JannisX11/blockbench/tree/a9603c8f144de07ef2fad03102fe0ef648ff014e
+The pinned package is 5.2.4, and the online index document matches the fixed
+index except for the hosting service's statistics script. Runtime confirmed
+version 5.2.4; no claim is made that the full live bundled JS is byte-identical
+to that source commit. Copyright/license and underlying source are attributed
+here, not substituted with an independently reconstructed UI.
+
+The 128 × 128 mark is the original official web favicon:
+https://web.blockbench.net/favicon.png
+https://github.com/JannisX11/blockbench/blob/a9603c8f144de07ef2fad03102fe0ef648ff014e/favicon.png
+Both byte hashes SHA-256
+94b250c457ee212cc93194be8ef3ee01e5e2d49f634a8dcf865e3a06d1e4111b
+It is used to credit and link to Blockbench as permitted by the official guide:
+https://blockbench.net/wiki/blockbench/logos/
+No modification, no mark assigned to another product, no implied affiliation.
+
+The screenshots show a newly created local Generic Model in ordinary Blockbench,
+with one native Add Mesh Cuboid of diameter 16, height 8 (size 16 × 8 × 16).
+No third-party artwork, model file, account, plugin, uploads, sharing sessions,
+or application records appear. The startup splash is not included. The two
+captures show the same mesh in the native Solid and Colored Solid view modes.
+Both states are rendered at one public URL; they do not represent separate
+public pages. The official FAQ confirms that creators retain their created
+models: https://blockbench.net/wiki/blockbench/faq/
+The viewport appearance and its controls are source UI, not a fake redesign.
+Capture task created only the generic geometric example through the visible
+ordinary editor. The actual view-mode values solid and colored_solid were
+observed after the documented Z shortcut; the runner used an earlier local
+filename "wireframe" for the latter, which was not wireframe.
+https://blockbench.net/wiki/guides/blockbench-overview-tips/
+
+UI uses Assistant and Montserrat, Material Icons, Font Awesome, and source
+iconography. Underlying copyright and license notices remain with each project
+(SIL OFL, Apache 2.0, CC BY 4.0/Font Awesome font license, and application GPL
+as applicable). Project source and official notices are at:
+https://github.com/googlefonts/Assistant
+https://github.com/JulietaUla/Montserrat
+https://github.com/google/material-design-icons
+https://fontawesome.com/license/free
+No fonts, separate icon libraries, other client media, or application code
+are redistributed here. The capture depicts the licensed app interface with
+its original contextual icons. The creator owns the example cuboid.
+The original Blockbench mark and UI remain subject to their upstream terms.
+
+Capture: 1440×900 desktop, 390×844 phone, DPR 2; native 1440×1920 @2x portrait
+cover downsampled exactly 2:1 with Lanczos. Crops are aligned source pixels
+re-encoded in 4:4:4 JPEG. One native browser-rendered WebGL canvas on both
+viewports with no overflow; the phone layout is not a crop. Dark UI is actual
+source, light palette is an editorial UIFino adaptation. Color shares count
+exact native cover pixels, and aliases are measured not official variable
+names. File menu had no measured change on hover; viewport menu text brightened.
+
+中文：Blockbench 官网 5.2.4 公开编辑器，原版图标与固定源码完全同字节，
+官网允许引用和链接；独立站点，不表示合作。仅通过原生 UI 本地创建一个
+16×8×16 长方体，记录 Solid 和 Colored Solid 两种状态，不分发字体二进制、
+外部作品、客户模型、账户资料或上传链接。启动页第三方获奖插画未入图或包。

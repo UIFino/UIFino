@@ -1,0 +1,40 @@
+Open World Clock | Independent interface reference / 独立界面研究
+Official public web utilities:
+https://openworldclock.com/meeting-planner
+https://openworldclock.com/world-map
+Original author: João Carvalho. Open World Clock, including its website, is licensed under the MIT License.
+The official privacy policy explicitly distinguishes the website/Windows MIT license from separate mobile app terms:
+https://openworldclock.com/privacy
+The official press page publishes first-party screenshots, original logo files and product facts:
+https://openworldclock.com/press
+The site's own robots policy welcomes search engines and AI assistants, with search/ai-input/ai-train permissions and the sole path exclusion /ingest (analytics); the site and source robots.txt compare byte-for-byte. No training is performed for this interface reference.
+https://openworldclock.com/robots.txt
+Official complete source at commit 1e51401087a6407713e73174f706efa30fcee60f:
+https://github.com/joaoCarvalho1000/open-world-clock-windows/tree/1e51401087a6407713e73174f706efa30fcee60f
+https://github.com/joaoCarvalho1000/open-world-clock-windows/blob/1e51401087a6407713e73174f706efa30fcee60f/LICENSE
+https://github.com/joaoCarvalho1000/open-world-clock-windows/blob/1e51401087a6407713e73174f706efa30fcee60f/site/privacy.html
+https://github.com/joaoCarvalho1000/open-world-clock-windows/blob/1e51401087a6407713e73174f706efa30fcee60f/site/meeting-planner.html
+https://github.com/joaoCarvalho1000/open-world-clock-windows/blob/1e51401087a6407713e73174f706efa30fcee60f/site/world-map.html
+The website's two distinct public routes host the native app in the developer's iframe. Their own tool-page.js automatically opens the actual named planner or map, rather than a mocked picture. The site app shell at /app/ is not a separate catalog page; the source explains it is the genuine Windows renderer adapted for the browser, and a direct non-framed app navigation naturally redirects to the homepage. The actual served app shell (version 1.4.2) is byte-identical to source site/app/index.html, SHA256 88738294a7c6a234ceae4851c858cc8184fcdb912ba70df8b928c0ebd93075a5.
+https://github.com/joaoCarvalho1000/open-world-clock-windows/blob/1e51401087a6407713e73174f706efa30fcee60f/site/assets/tool-page.js
+https://github.com/joaoCarvalho1000/open-world-clock-windows/blob/1e51401087a6407713e73174f706efa30fcee60f/site/app/shim.js
+https://github.com/joaoCarvalho1000/open-world-clock-windows/blob/1e51401087a6407713e73174f706efa30fcee60f/site/app/index.html
+The original `logo.svg` here is the official square logo-small.svg listed as the site favicon and rendered in the original site navigation, preserved byte-for-byte without recoloring, modification or path reconstruction. Source and website SHA256 36974476d725fce6cb0d5c3a3ee2f4ea2b715aae8c9fccda90302f142d8fb49e.
+https://openworldclock.com/assets/logo-small.svg
+https://github.com/joaoCarvalho1000/open-world-clock-windows/blob/1e51401087a6407713e73174f706efa30fcee60f/site/assets/logo-small.svg
+Retained original LICENSE-MIT.txt, THIRD_PARTY_NOTICES.md and OFL-Outfit.txt include the full required copyright and license notices. Third-party notices explicitly identify site/app renderer illustrations, icons and logo artwork as project-created, plus underlying cartography from Natural Earth (public domain) via world-atlas (ISC), SunCalc mathematical formulas (BSD-2-Clause), Outfit font (SIL OFL 1.1), geographic country names through Unicode CLDR (Unicode License v3), and IANA time zone database (public domain). No font/map tile/external package binaries or executables are separately redistributed.
+https://github.com/joaoCarvalho1000/open-world-clock-windows/blob/1e51401087a6407713e73174f706efa30fcee60f/THIRD_PARTY_NOTICES.md
+https://www.naturalearthdata.com/about/terms-of-use/
+https://github.com/topojson/world-atlas/
+https://github.com/mourner/suncalc
+https://github.com/Outfitio/Outfit-Fonts
+https://cldr.unicode.org/
+https://www.iana.org/time-zones
+Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.
+The app uses public city names, local time arithmetic and example working hours. The captured public example uses existing native public link-hash input format only: the planner shows London, New York, Singapore; the world map shows Los Angeles, London, Tokyo; both use a synthetic 2026-12-24 14:00 London time (not a real meeting or real location). These public states need no saved data or account. The isolated browser uses UTC, no location permission and no private saved cities; no account, transaction, system install, purchase, donation, share action, clipboard or private location data is used. /ingest and all third-party requests, non-read HTTP methods and media downloads are blocked. The Windows, Microsoft Store and Ko-fi names in the genuine interface describe the creator's own links; UIFino does not claim their marks or endorsement. All actual screenshot visuals remain in their original context. No affiliation with or endorsement by the original developer is implied.
+
+Capture evidence (2026-12-24): the two live public routes use synthetic native link hashes listed below; actual statics (23 unique request URLs / 82 reads) were directly compared to the selected exact source bytes, including both root pages, all necessary app/frontend code, original mark, font and first-party planner example artwork.
+https://openworldclock.com/meeting-planner#c=Europe/London,America/New_York,Asia/Singapore&t=2026-12-24T14:00&z=Europe/London
+https://openworldclock.com/world-map#c=America/Los_Angeles,Europe/London,Asia/Tokyo&t=2026-12-24T14:00&z=Europe/London
+The real pages use content-visibility:auto; ordinary native scrolling was used to unskip each section before native 2× device-scale document clipping. Desktop page heights: 7234px planner, 4812px map; phone heights: 9929px planner, 6355px map (390 CSS px wide). The final originals contain 48 native section tiles and 44 exact pixel-equal overlap tests with no fixed-header duplication. The first page tile contains the actual 64px header only once. The source Ko-fi/download/legal links are visible only as original context; not clicked. No CSS/content changes or artificial pixel filling were performed; the only image processing is exact native strip placement and the prescribed JPEG encoding/cover downsample. The phone app is built with intentionally horizontally scrollable inner timelines/maps: planner 334px viewport / 1079px content, verified native scrollLeft 463→745; map 334px viewport / 885px content, verified native scrollLeft 276→551. These are not cropped substitutes for desktop. The cover is the native 1440×1920 CSS viewport at device pixel ratio 2 exactly downsampled by 2:1 Lanczos. Other deliverable JPEGs preserve native physical width and 4:4:4 encoding. Earlier 1× or incomplete lazy-render tests were excluded.
+All catalog images are the genuine light theme. The dark palette is derived from the actual website computed style after switching the browser system color scheme (no dark screenshot is claimed). The rendered map shades are explicit UIFino pixel samples at recorded image coordinates, not invented source CSS variable names. Two native public-site hover measurements were taken: one on an inactive tool tab during original capture and one separately on the visible original download navigation link (hover only, no click). The second measurement verified all 20 actual loaded source file hashes, with /ingest as the sole blocked request.

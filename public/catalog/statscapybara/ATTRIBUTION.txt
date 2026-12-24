@@ -1,0 +1,49 @@
+StatsCapybara — an openly licensed statistics curriculum by Hakan Karsilar.
+Original project: https://statscapybara.com/
+Attribution: From StatsCapybara by Hakan Karsilar, licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Specific original UI pages:
+https://statscapybara.com/tables.html — Statistical Tables & Calculators
+https://statscapybara.com/distributions.html — Distribution Playground
+Original license and reuse statement: https://statscapybara.com/license.html
+University of Groningen's official Open Research case study:
+https://www.rug.nl/research/openscience/open-research-award/case-studies-list-2026/statscapybara-an-open-statistics-curriculum-for-the-course-students-fearmost?lang=en
+
+Upstream project code: MIT, © 2026 Hakan Karsilar, see exact MIT.txt.
+https://github.com/hkarsilar/Stats-Site-V1/tree/9f41b8c77a06339838fd642474f50badade45691
+Fixed commit 9f41b8c77a06339838fd642474f50badade45691. The actual live
+pages tables.html and distributions.html, official license page, site.js,
+styles.css and SVG favicon were byte-equal to the pinned project source.
+Official license applies CC BY 4.0 to teaching content, tool copy and
+capybara artwork, MIT to code. It explicitly allows commercial or
+noncommercial reuse subject to credit and no false affiliation.
+The selected pages contain authored instructional text, generated
+probability visualizations, generated statistical tables, and control
+UI, not externally sourced photos, personal accounts, or protected music.
+The original author embeds a small lazy-loaded Ko-fi support button in
+their footer; it appears only in the original screenshot context, retains
+its original size/design, and is not separately extracted or distributed.
+Ko-fi rights remain with Ko-fi; the original author uses its provided
+creator-support badge (official terms/brand information: https://help.ko-fi.com/hc/en-us/articles/360007169493-Can-I-use-the-Ko-fi-logo-to-promote-my-page
+and https://more.ko-fi.com/brand-assets). No UIFino Ko-fi link or donation
+action, no implication of affiliation.
+Two dice demonstrations are purely mathematical probability exercises.
+No account, payment, wagering, uploads, external media, or form submissions.
+No independent third-party media is distributed; Google Analytics requests
+are excluded solely for privacy and do not change visible UI.
+Original UI locally hosts Inter (SIL Open Font License 1.1); no fonts
+are separately distributed: https://github.com/rsms/inter/blob/master/LICENSE.txt
+
+Original mark: https://statscapybara.com/assets/favicon.svg
+https://github.com/hkarsilar/Stats-Site-V1/blob/9f41b8c77a06339838fd642474f50badade45691/assets/favicon.svg
+Included exact original official SVG (source-mark.svg).
+Source and live SHA-256: 56b3ca97ec6397587e24e314c807192b3adc4f5c46f4e4ada6de871f785bf267.
+The original indigo rounded backing and capybara geometry/colors remain
+unchanged (official ellipse, circle and rounded rectangles). The mark
+is used to identify the referenced source only, not to claim affiliation
+or endorsement. It is not used to brand UIFino or a derivative course.
+Page captures are unmodified visible source UI snapshots; screenshot
+format and size are converted to catalog JPEG and sections are cropped,
+and bilingual UIFino analysis, tokens and selection descriptions are
+independently prepared. Original content remains CC BY 4.0. No claim
+is made that UIFino verifies pedagogical or statistical accuracy.

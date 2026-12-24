@@ -1,0 +1,30 @@
+Color.js Apps — interactive contrast experiment and directory, captured 2026-12-24 UTC.
+Experiment: https://apps.colorjs.io/blackwhite/
+Directory: https://apps.colorjs.io/
+App markup, original logic and styles: https://github.com/color-js/apps
+Core project, site styling and original project logo: https://github.com/color-js/color.js
+MIT License. Copyright (c) 2021 Lea Verou, Chris Lilley. Both sources supply
+the same MIT notice, preserved verbatim in LICENSE.txt alongside this file.
+https://github.com/color-js/apps/blob/main/LICENSE
+https://github.com/color-js/color.js/blob/main/LICENSE
+Site credits also name Isaac Muse, Jonny Gerig Meyer, Adam Thompson-Sharpe
+and the Color.js contributor community.
+Original project logo (not redrawn, modified or recolored):
+https://colorjs.io/logo.svg ; https://github.com/color-js/color.js/blob/main/logo.svg
+SHA-256 of each: d9c2c4a510ed74aa582663bb190c32ec27096f808bd1af619eb0c792798b1064.
+Use of the project name and mark identifies the source only. No partnership or
+endorsement is implied. No font binaries or third-party project assets are included.
+
+The screenshot is the ordinary public experiment, not a reconstruction. A native
+range setting of 1048 generated 1331 sRGB samples. Switching APCA to WCAG21
+changed the chosen foreground on 368 samples; the dashed outlines flag differences,
+not a conformance rating. Order: Lightness. Captures: 1440 or 390 CSS px at DPR 2;
+the dedicated 1440 × 1920 cover was captured at DPR 2, then downsampled by 2.
+Section images are aligned crops; all outputs encoded as JPEG with 4:4:4 chroma.
+Color shares are exact pre-encoding pixel shares in the cover, so directory-only
+colors may have zero share. The alias names and dark palette are UIFino editorial
+adaptations, not official Color.js tokens or an official dark mode.
+
+中文：官网对比实验与工具目录由 Color.js 项目提供，源代码与项目标志见以上
+来源及随附 MIT 许可。保留 Lea Verou 与 Chris Lilley 的原始版权说明。
+字色变化不等于 WCAG 通过率。深色展示和语义别名属于 UIFino，不代表官方认可。

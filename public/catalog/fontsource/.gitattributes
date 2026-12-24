@@ -1,0 +1,2 @@
+# Preserve the complete upstream OFL notice verbatim, including its existing trailing space.
+Doto-OFL.txt -text !eol whitespace=-blank-at-eol

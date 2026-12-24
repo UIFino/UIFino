@@ -1,0 +1,85 @@
+import type { CatalogScrapedData } from "@/core/design-md";
+
+export const superProductivityScrapedData: CatalogScrapedData = {
+  capturedAt: "2026-12-24",
+  containerMaxWidth: "Desktop: 260px dock + 1180px workspace; phone: 390px canvas with 56px bottom navigation",
+  pages: [
+    {
+      id: "settings",
+      path: "/#/config",
+      url: "https://app.super-productivity.com/#/config",
+      titleZh: "全局设置",
+      titleEn: "Global preferences",
+      desktopImg: "/catalog/super-productivity/pages/settings-desktop.jpg",
+      mobileImg: "/catalog/super-productivity/pages/settings-mobile.jpg",
+      anatomy: [
+        {"index": "01", "nameZh": "设置工具栏", "nameEn": "Preferences toolbar", "layoutZh": "页面上下文", "layoutEn": "Route context", "noteZh": "顶栏先标明全局设置，使用与今日相同的工作区框架。", "noteEn": "Global Settings is named in the same application shell as Today.", "bounds": {"desktop": {"topPct": 0.0, "heightPct": 5.7778}, "mobile": {"topPct": 0.0, "heightPct": 6.7536}}},
+        {"index": "02", "nameZh": "搜索与分类", "nameEn": "Find a preference", "layoutZh": "搜索框与标签", "layoutEn": "Search and tabs", "noteZh": "可搜索设置，也可在常规、任务、时间等六类中切换；这里停在常规。", "noteEn": "Search spans the settings area; six tabs also organize it. The capture stays on General.", "bounds": {"desktop": {"topPct": 5.7778, "heightPct": 14.6666}, "mobile": {"topPct": 6.7536, "heightPct": 16.7061}}},
+        {"index": "03", "nameZh": "外观设置", "nameEn": "Appearance controls", "layoutZh": "模式与主题", "layoutEn": "Mode and theme", "noteZh": "原生外观组把系统、暗、亮三个选项并排，另设主题和壁纸。", "noteEn": "The appearance group puts System, Dark and Light together, with theme and wallpaper controls beneath.", "bounds": {"desktop": {"topPct": 20.4444, "heightPct": 32.8889}, "mobile": {"topPct": 23.4597, "heightPct": 50.7109}}},
+        {"index": "04", "nameZh": "逐项功能开关", "nameEn": "Feature switches", "layoutZh": "图标与解释", "layoutEn": "Labeled switches", "noteZh": "每行在图标旁解释一项功能，右侧开关保留原始默认状态。手机可视区较短。", "noteEn": "Each row explains one feature beside an icon and leaves the default switch on the right. The phone viewport shows fewer rows.", "bounds": {"desktop": {"topPct": 53.3333, "heightPct": 46.6667}, "mobile": {"topPct": 74.1706, "heightPct": 25.8294}}},
+      ],
+    },
+    {
+      id: "planner",
+      path: "/#/planner",
+      url: "https://app.super-productivity.com/#/planner",
+      titleZh: "跨日期计划",
+      titleEn: "Multi-day planner",
+      desktopImg: "/catalog/super-productivity/pages/planner-desktop.jpg",
+      mobileImg: "/catalog/super-productivity/pages/planner-mobile.jpg",
+      anatomy: [
+        {"index": "01", "nameZh": "计划工具栏", "nameEn": "Planner toolbar", "layoutZh": "视图名称", "layoutEn": "Route title", "noteZh": "当前所在计划页在顶部标明；手机的主路线在底部。", "noteEn": "The current route is named at the top; primary phone navigation stays below.", "bounds": {"desktop": {"topPct": 0.0, "heightPct": 5.7778}, "mobile": {"topPct": 0.0, "heightPct": 6.7536}}},
+        {"index": "02", "nameZh": "选日与容量", "nameEn": "Day selection and capacity", "layoutZh": "列头与日期条", "layoutEn": "Day or week strip", "noteZh": "桌面各列直接写日期和可用时间；手机先提供当周可见日期条。", "noteEn": "Desktop places dates and available time at each column head; phone begins with a visible week strip.", "bounds": {"desktop": {"topPct": 5.7778, "heightPct": 7.2222}, "mobile": {"topPct": 6.7536, "heightPct": 14.3364}}},
+        {"index": "03", "nameZh": "分日任务位", "nameEn": "Daily task slots", "layoutZh": "空任务与添加", "layoutEn": "Empty drop target", "noteZh": "桌面并排的每日位置下有添加按钮；手机在日期条下依次堆叠日卡。", "noteEn": "Days sit side by side on desktop; below the week strip the phone stacks day cards.", "bounds": {"desktop": {"topPct": 13.0, "heightPct": 10.1111}, "mobile": {"topPct": 21.09, "heightPct": 18.7204}}},
+        {"index": "04", "nameZh": "日程浏览区", "nameEn": "Planning workspace", "layoutZh": "连续浏览", "layoutEn": "Ongoing browsing", "noteZh": "无待办时桌面留空；手机按天往下滚动。默认日期来自浏览器当天。", "noteEn": "Desktop stays open when no tasks exist. The phone scrolls between consecutive days. Dates come from the browser’s captured day.", "bounds": {"desktop": {"topPct": 23.1111, "heightPct": 76.8889}, "mobile": {"topPct": 39.8104, "heightPct": 60.1896}}},
+      ],
+    },
+    {
+      id: "today",
+      path: "/#/tag/TODAY/tasks",
+      url: "https://app.super-productivity.com/#/tag/TODAY/tasks",
+      titleZh: "首次打开的今日任务",
+      titleEn: "Today with no tasks",
+      desktopImg: "/catalog/super-productivity/pages/today-desktop.jpg",
+      mobileImg: "/catalog/super-productivity/pages/today-mobile.jpg",
+      anatomy: [
+        {"index": "01", "nameZh": "任务工具栏", "nameEn": "Task toolbar", "layoutZh": "当前视图", "layoutEn": "Current route", "noteZh": "桌面在侧栏旁显示今日标题和操作，手机版顶端只留上下文。", "noteEn": "The desktop toolbar sits beside the rail. The phone retains the route title and contextual controls.", "bounds": {"desktop": {"topPct": 0.0, "heightPct": 5.7778}, "mobile": {"topPct": 0.0, "heightPct": 6.7536}}},
+        {"index": "02", "nameZh": "日出空态", "nameEn": "Sunrise empty state", "layoutZh": "插图与留白", "layoutEn": "Illustration space", "noteZh": "没有任务时，应用只显示原生的日出小插图，不填充示例卡片。", "noteEn": "The built-in sunrise and open space mark an empty workspace rather than sample cards.", "bounds": {"desktop": {"topPct": 5.7778, "heightPct": 19.2222}, "mobile": {"topPct": 6.7536, "heightPct": 19.5497}}},
+        {"index": "03", "nameZh": "添加首项", "nameEn": "First-task action", "layoutZh": "提问与按钮", "layoutEn": "Prompt and action", "noteZh": "一句问题和一句解释后放单个蓝按钮；未实际点击提交任务。", "noteEn": "A question and supporting line lead to one blue action. No task was submitted.", "bounds": {"desktop": {"topPct": 25.0, "heightPct": 17.8889}, "mobile": {"topPct": 26.3033, "heightPct": 18.9574}}},
+        {"index": "04", "nameZh": "任务画布", "nameEn": "Task canvas", "layoutZh": "空白工作区", "layoutEn": "Empty workspace", "noteZh": "桌面刻意保留未填满的工作区；手机底部有五个主要入口。", "noteEn": "Desktop leaves the workspace unfilled. Five destinations/actions sit at the phone’s lower edge.", "bounds": {"desktop": {"topPct": 42.8889, "heightPct": 57.1111}, "mobile": {"topPct": 45.2607, "heightPct": 54.7393}}},
+      ],
+    },
+  ],
+  sections: [
+    {"id": "search-groups", "index": "01", "nameZh": "搜索与分类", "nameEn": "Find a preference", "selector": "settings viewport y=51..182", "bbox": "1440 × 131px", "img": "/catalog/super-productivity/sections/01-search-groups.jpg", "noteZh": "可搜索设置，也可在常规、任务、时间等六类中切换；这里停在常规。", "noteEn": "Search spans the settings area; six tabs also organize it. The capture stays on General."},
+    {"id": "appearance", "index": "02", "nameZh": "外观设置", "nameEn": "Appearance controls", "selector": "settings viewport y=193..474", "bbox": "1440 × 281px", "img": "/catalog/super-productivity/sections/02-appearance.jpg", "noteZh": "原生外观组把系统、暗、亮三个选项并排，另设主题和壁纸。", "noteEn": "The appearance group puts System, Dark and Light together, with theme and wallpaper controls beneath."},
+    {"id": "feature-switches", "index": "03", "nameZh": "逐项功能开关", "nameEn": "Feature switches", "selector": "settings viewport y=477..743", "bbox": "1440 × 266px", "img": "/catalog/super-productivity/sections/03-feature-switches.jpg", "noteZh": "每行在图标旁解释一项功能，右侧开关保留原始默认状态。手机可视区较短。", "noteEn": "Each row explains one feature beside an icon and leaves the default switch on the right. The phone viewport shows fewer rows."},
+    {"id": "day-board", "index": "04", "nameZh": "分日任务位", "nameEn": "Daily task slots", "selector": "planner viewport y=54..210", "bbox": "1440 × 156px", "img": "/catalog/super-productivity/sections/04-day-board.jpg", "noteZh": "桌面并排的每日位置下有添加按钮；手机在日期条下依次堆叠日卡。", "noteEn": "Days sit side by side on desktop; below the week strip the phone stacks day cards."},
+    {"id": "first-task", "index": "05", "nameZh": "添加首项", "nameEn": "First-task action", "selector": "today viewport y=118..385", "bbox": "1440 × 267px", "img": "/catalog/super-productivity/sections/05-first-task.jpg", "noteZh": "一句问题和一句解释后放单个蓝按钮；未实际点击提交任务。", "noteEn": "A question and supporting line lead to one blue action. No task was submitted."},
+  ],
+  measuredColors: [
+    {"roleZh": "画布", "roleEn": "Canvas", "cssVar": "--bg", "hex": "#F8F8F7", "share": "51.6017%"},
+    {"roleZh": "面板", "roleEn": "Panel", "cssVar": "--bg-lighter", "hex": "#FFFFFF", "share": "23.5399%"},
+    {"roleZh": "次级底色", "roleEn": "Secondary fill", "cssVar": "--bg-darker", "hex": "#EBEBEB", "share": "0.0065%"},
+    {"roleZh": "正文", "roleEn": "Body", "cssVar": "--text-color", "hex": "#2C2C2C", "share": "0.1848%"},
+    {"roleZh": "标题", "roleEn": "Heading", "cssVar": "--text-color-most-intense", "hex": "#000000", "share": "0.0816%"},
+    {"roleZh": "功能蓝", "roleEn": "Primary", "cssVar": "--c-primary", "hex": "#6495ED", "share": "0.0253%"},
+    {"roleZh": "浅蓝色阶", "roleEn": "Light blue tone", "cssVar": "--palette-primary-300", "hex": "#93B5F2", "share": "0.0128%"},
+  ],
+  measuredTypography: [
+    {"level": "Empty-state heading", "detectedFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI Variable Text\", \"Segoe UI\", Roboto, Inter, \"Open Sans\", \"Helvetica Neue\", Arial, \"Noto Sans\", \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\", \"Android Emoji\", EmojiSymbols, sans-serif", "freeAlternative": "Inter", "size": "22px", "weight": "600", "lineHeight": "29.7px", "tracking": "-0.44px", "cssSnippet": "font-size: 22px; font-weight: 600; line-height: 29.7px;"},
+    {"level": "Settings subsection", "detectedFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI Variable Text\", \"Segoe UI\", Roboto, Inter, \"Open Sans\", \"Helvetica Neue\", Arial, \"Noto Sans\", \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\", \"Android Emoji\", EmojiSymbols, sans-serif", "freeAlternative": "Inter", "size": "16px", "weight": "600", "lineHeight": "21.6px", "tracking": "-0.16px", "cssSnippet": "font-size: 16px; font-weight: 600; line-height: 21.6px;"},
+    {"level": "Form label", "detectedFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI Variable Text\", \"Segoe UI\", Roboto, Inter, \"Open Sans\", \"Helvetica Neue\", Arial, \"Noto Sans\", \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\", \"Android Emoji\", EmojiSymbols, sans-serif", "freeAlternative": "Inter", "size": "14px", "weight": "400", "lineHeight": "21px", "tracking": "normal", "cssSnippet": "font-size: 14px; font-weight: 400; line-height: 21px;"},
+    {"level": "Available-time label", "detectedFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI Variable Text\", \"Segoe UI\", Roboto, Inter, \"Open Sans\", \"Helvetica Neue\", Arial, \"Noto Sans\", \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\", \"Android Emoji\", EmojiSymbols, sans-serif", "freeAlternative": "Inter", "size": "12px", "weight": "400", "lineHeight": "16.2px", "tracking": "normal", "cssSnippet": "font-size: 12px; font-weight: 400; line-height: 16.2px;"},
+  ],
+  measuredGeometry: [
+    {"targetZh": "首次添加按钮", "targetEn": "First task action", "radius": "4px", "border": "0px none rgb(0, 0, 0)", "shadow": "none", "extra": "160 × 36 CSS px; padding 0px 16px", "cssSnippet": "height: 36px; padding: 0px 16px; border-radius: 4px;"},
+    {"targetZh": "日期添加按钮", "targetEn": "Add on a day", "radius": "4px", "border": "0px none rgba(0, 0, 0, 0.87)", "shadow": "none", "extra": "64.69 × 36 CSS px; padding 0px 8px", "cssSnippet": "height: 36px; padding: 0px 8px; border-radius: 4px;"},
+    {"targetZh": "主题切换组", "targetEn": "Mode segment group", "radius": "8px", "border": "1px solid rgba(0, 0, 0, 0.12)", "shadow": "none", "extra": "664.5 × 42 CSS px; padding 0px", "cssSnippet": "height: 42px; padding: 0px; border-radius: 8px;"},
+  ],
+  hoverDiffs: [
+    {"targetZh": "计划入口", "targetEn": "Planner link", "restBg": "rgba(0, 0, 0, 0)", "restBorder": "rgba(44, 44, 44, 0.9)", "restColor": "rgba(44, 44, 44, 0.9)", "hoverBg": "rgba(205, 205, 205, 0.35)", "hoverBorder": "rgb(0, 0, 0)", "hoverColor": "rgb(0, 0, 0)", "transition": "0.225s cubic-bezier(0.4, 0, 0.2, 1)", "cssSnippet": "a[href=\"#/planner\"]:hover { background-color: rgba(205, 205, 205, 0.35); color: rgb(0, 0, 0); }"},
+    {"targetZh": "搜索入口", "targetEn": "Search link", "restBg": "rgba(0, 0, 0, 0)", "restBorder": "rgba(44, 44, 44, 0.9)", "restColor": "rgba(44, 44, 44, 0.9)", "hoverBg": "rgba(205, 205, 205, 0.35)", "hoverBorder": "rgb(0, 0, 0)", "hoverColor": "rgb(0, 0, 0)", "transition": "0.225s cubic-bezier(0.4, 0, 0.2, 1)", "cssSnippet": "a[href=\"#/search\"]:hover { background-color: rgba(205, 205, 205, 0.35); color: rgb(0, 0, 0); }"},
+    {"targetZh": "当前设置入口", "targetEn": "Active settings link", "restBg": "color(srgb 0.360784 0.552941 0.921569 / 0.18)", "restBorder": "rgba(44, 44, 44, 0.9)", "restColor": "rgba(44, 44, 44, 0.9)", "hoverBg": "color(srgb 0.360784 0.552941 0.921569 / 0.18)", "hoverBorder": "rgb(0, 0, 0)", "hoverColor": "rgb(0, 0, 0)", "transition": "0.225s cubic-bezier(0.4, 0, 0.2, 1)", "cssSnippet": "a[href=\"#/config\"]:hover { background-color: color(srgb 0.360784 0.552941 0.921569 / 0.18); color: rgb(0, 0, 0); }"},
+  ],
+};

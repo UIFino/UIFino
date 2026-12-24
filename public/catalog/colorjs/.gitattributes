@@ -1,0 +1,2 @@
+# Preserve the upstream mark verbatim; CRLF is a line ending, not trailing whitespace.
+logo.svg -text !eol whitespace=cr-at-eol

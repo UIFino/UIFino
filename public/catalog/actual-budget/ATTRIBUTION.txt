@@ -1,0 +1,29 @@
+ACTUAL BUDGET | Independent public interface study, 24 Dec 2026
+Sources:
+https://demo.actualbudget.org/  (choose “Try the demo” in a clean browser)
+https://demo.actualbudget.org/budget
+https://demo.actualbudget.org/reports
+https://actualbudget.org/docs/reports/sankey-report/
+The product is a public, browser-local sample; no bank, sync server, user account or payment was accessed. Reports redirects to a locally generated dashboard ID, so the entry links above intentionally use stable routes instead of another browser’s data ID. Names of banks and amounts occur inside the application’s synthetic fixtures, not as account records or separately reproduced marks. Desktop and mobile used independently generated samples and their amounts need not agree.
+The two app screenshots per device show true, fixed 1440×900 and 390×844 CSS-pixel workspaces, including their native internal scroll containers. They do not claim to expose the entire scrollable ledger/dashboard. The guide screenshots are complete documents; its 1440×1920 native-DPR2 cover is downsampled 2:1 without padding. All six section images are in-context crops of original desktop captures. The chart in the guide is the original published example, not a locally reconstructed chart. All screenshots are light mode, and the contrasting dark reference palette and open font alternatives are UIFino adaptations. Color shares refer to exact pixels in the native desktop Reports screenshot, not to the guide cover or a portfolio as a whole.
+
+App version reported by its public entry: v26.12.0. Versioned source:
+https://github.com/actualbudget/actual/blob/50f3cd0c43cf728ea6d3902bc0b71db97b7cd237/packages/desktop-client/src/components/budget/BudgetTable.tsx
+https://github.com/actualbudget/actual/blob/50f3cd0c43cf728ea6d3902bc0b71db97b7cd237/packages/desktop-client/src/components/mobile/budget/BudgetPage.tsx
+https://github.com/actualbudget/actual/blob/50f3cd0c43cf728ea6d3902bc0b71db97b7cd237/packages/desktop-client/src/components/reports/Overview.tsx
+Mark: original SvgLogo (two currentColor paths; unchanged), used only for source identification, without endorsement:
+https://github.com/actualbudget/actual/blob/50f3cd0c43cf728ea6d3902bc0b71db97b7cd237/packages/component-library/src/icons/logo/Logo.tsx
+Website and Sankey example, with the chart as published on the page:
+https://github.com/actualbudget/actual/blob/0b6656b02af50e52f31e2c7aae8e30463fb23368/packages/docs/docs/reports/sankey-report.md
+https://github.com/actualbudget/actual/blob/0b6656b02af50e52f31e2c7aae8e30463fb23368/packages/docs/static/img/reports/sankey/sankey-report-overview.png
+The complete MIT notice from the release and current website repo follows. No third-party font file, standalone photo, bank mark, or transaction export is distributed.
+
+Copyright James Long
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+中文：预算及报表采自官方生成的本机虚构示例，非真实用户资产；完整图文指南与报告界面用途不同，档内没有替用户接入银行或执行交易。标志仅用于说明来源，非官方合作背书。

@@ -21,6 +21,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readScrapedSummary } from "./read-scraped-summary.mjs";
 
 const VALID_STATUSES = new Set(["已完成", "进行中", "待采集", "受阻跳过"]);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -65,13 +66,12 @@ function readBrandScrapedSummary(brandId) {
   if (!fs.existsSync(scrapedPath) || !fs.existsSync(coverPath)) return null;
   const src = fs.readFileSync(scrapedPath, "utf8");
   const indexSrc = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, "utf8") : "";
-  const dateMatch = src.match(/capturedAt:\s*["']([^"']+)["']/);
-  const themeMatch = indexSrc.match(/defaultTheme:\s*["'](dark|light)["']/);
-  const pageMatches = [...src.matchAll(/\bdesktopImg:\s*["']([^"']+)["']/g)];
+  const info = readScrapedSummary(src, indexSrc);
+  if (!info) return null;
   return {
-    capturedAt: dateMatch ? dateMatch[1] : new Date().toISOString().slice(0, 10),
-    pageCount: pageMatches.length,
-    defaultTheme: themeMatch ? themeMatch[1] : null
+    capturedAt: info.capturedAt ?? new Date().toISOString().slice(0, 10),
+    pageCount: info.pageCount,
+    defaultTheme: info.defaultTheme
   };
 }
 

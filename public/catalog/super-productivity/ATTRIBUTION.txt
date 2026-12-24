@@ -1,0 +1,47 @@
+Super Productivity | Independent interface reference / 独立界面研究
+Capture date: 2026-12-24, fresh English-language browser sessions, light mode.
+Official, account-free public web app: https://app.super-productivity.com/
+Today (fresh empty state): https://app.super-productivity.com/#/tag/TODAY/tasks
+Planner: https://app.super-productivity.com/#/planner
+Global Settings → General: https://app.super-productivity.com/#/config
+The settings footer identified the deployed app as 20.4.0WB. The versioned application, including its own templates and their inline illustrations, is MIT licensed by Johannes Millan. This is a study of the public application itself, not of its marketing website or privately hosted accounts.
+Release: https://github.com/super-productivity/super-productivity/releases/tag/v20.4.0
+Corresponding immutable tree: https://github.com/super-productivity/super-productivity/tree/a675fd10994a5ebf259a026057a16590a153a584
+Today and its inline welcome illustration: https://github.com/super-productivity/super-productivity/blob/a675fd10994a5ebf259a026057a16590a153a584/src/app/features/work-view/work-view.component.html
+Planner: https://github.com/super-productivity/super-productivity/blob/a675fd10994a5ebf259a026057a16590a153a584/src/app/features/planner/planner.component.html
+Settings: https://github.com/super-productivity/super-productivity/blob/a675fd10994a5ebf259a026057a16590a153a584/src/app/pages/config-page/config-page.component.html
+Application license: https://github.com/super-productivity/super-productivity/blob/a675fd10994a5ebf259a026057a16590a153a584/LICENSE
+Google Material Symbols appear in the original rendered interface (Apache 2.0, https://github.com/google/material-design-icons); no fonts, sound, video, code bundles or third-party photography are distributed by this entry.
+The original marks are used only to identify this independent article. The official press kit expressly permits marks in articles, videos and listings and asks that colors and proportions be retained: https://super-productivity.com/press-kit/
+For a light background: https://super-productivity.com/_astro/ico.DkGMphxB.svg
+SHA256 ee0cc72e165d6e787789fa914b7aaf9321663c9347c6d94e95af1524828ae21a
+(Official label Primary Logo (Color); the downloaded original is an unfilled path and thus renders black by default.)
+For a dark background: https://super-productivity.com/_astro/ico-white.DWu3WHgZ.svg
+SHA256 64d0f95f123a0f43398839c151f981a83d9aefafe9dbcb421fb37a579194d2fd
+(Official label Primary Logo (Monochrome); path filled white.)
+Exact original SVG documents are preserved alongside this attribution as press-light.svg and press-dark.svg. Identical vector bodies (without standalone XML declarations) are nested within a square 1:1 SVG wrapper that only switches their visibility for the actual UIFino shell theme. The light mark retains its default black, and the dark mark retains its original white. No change to either original geometry, color or proportions. No other press-kit media is distributed.
+UIFino is not affiliated with or endorsed by Super Productivity.
+
+Desktop and phone are independently loaded at 1440×900 and 390×844 CSS px with deviceScaleFactor 2. These are fixed, native application viewports, not full exports of each internal scroll container. The three modules were captured from live routes, not rebuilt from illustrative press screenshots. The full-height portrait cover is a separate 1440×1920 native viewport of the real Settings view, sampled from 2880×3840 to 1440×1920. The planner changes layout on mobile: a single visible week and vertically stacked days instead of desktop columns. The 15 days represented in the desktop DOM are not all on screen. No test task, imported content, bank/account, integration, payment, time-tracking session or synchronization was created or initiated. Only the optional tip was closed; all feature switches were left at the defaults. Color shares refer to exact pixels in the 2x desktop Settings PNG. The dark palette and open font alternatives are editorial adaptations, not additional captured themes.
+中文：三页均来自全新未登录会话，不是拼装演示数据。桌面横排与手机日期条是同一路径的真实响应式布局；只展示各内部滚动区的可见位置。不分发字体、音频或视频，不代表项目官方背书。
+MIT License
+
+Copyright (c) 2018 Johannes Millan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -12,6 +12,7 @@ import { stravaAppSpec } from "./apps/strava-app";
 import { things3AppSpec } from "./apps/things-3-app";
 import { onePasswordSpec } from "./websites/1password";
 import { aaveSpec } from "./websites/aave";
+import { actualBudgetSpec } from "./websites/actual-budget";
 import { airbnbSpec } from "./websites/airbnb";
 import { airbyteSpec } from "./websites/airbyte";
 import { allHandsSpec } from "./websites/all-hands";
@@ -40,6 +41,7 @@ import { clerkSpec } from "./websites/clerk";
 import { clickhouseSpec } from "./websites/clickhouse";
 import { cockroachdbSpec } from "./websites/cockroachdb";
 import { codeSandboxSpec } from "./websites/codesandbox";
+import { colorjsSpec } from "./websites/colorjs";
 import { cosmosSpec } from "./websites/cosmos";
 import { craftSpec } from "./websites/craft";
 import { cultureAmpSpec } from "./websites/culture-amp";
@@ -63,6 +65,7 @@ import { excalidrawSpec } from "./websites/excalidraw";
 import { familyWalletSpec } from "./websites/family-wallet";
 import { flightySpec } from "./websites/flighty";
 import { folkSpec } from "./websites/folk";
+import { fontsourceSpec } from "./websites/fontsource";
 import { framerSpec } from "./websites/framer";
 import { functionHealthSpec } from "./websites/function-health";
 import { ghostSpec } from "./websites/ghost";
@@ -73,6 +76,7 @@ import { hashnodeSpec } from "./websites/hashnode";
 import { headspaceSpec } from "./websites/headspace";
 import { hoppscotchSpec } from "./websites/hoppscotch";
 import { infisicalSpec } from "./websites/infisical";
+import { itToolsSpec } from "./websites/it-tools";
 import { joshComeauSpec } from "./websites/josh-comeau";
 import { klimTypeSpec } from "./websites/klim-type";
 import { langfuseSpec } from "./websites/langfuse";
@@ -136,6 +140,7 @@ import { stripeSpec } from "./websites/stripe";
 import { stripePressSpec } from "./websites/stripe-press";
 import { substackSpec } from "./websites/substack";
 import { supabaseSpec } from "./websites/supabase";
+import { superProductivitySpec } from "./websites/super-productivity";
 import { superhumanSpec } from "./websites/superhuman";
 import { svelteSpec } from "./websites/svelte";
 import { tailscaleSpec } from "./websites/tailscale";
@@ -179,6 +184,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   resendSpec,
   onePasswordSpec,
   aaveSpec,
+  actualBudgetSpec,
   airbnbSpec,
   airbyteSpec,
   allHandsSpec,
@@ -206,6 +212,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   clickhouseSpec,
   cockroachdbSpec,
   codeSandboxSpec,
+  colorjsSpec,
   cosmosSpec,
   craftSpec,
   cultureAmpSpec,
@@ -229,6 +236,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   familyWalletSpec,
   flightySpec,
   folkSpec,
+  fontsourceSpec,
   framerSpec,
   functionHealthSpec,
   ghostSpec,
@@ -239,6 +247,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   headspaceSpec,
   hoppscotchSpec,
   infisicalSpec,
+  itToolsSpec,
   joshComeauSpec,
   klimTypeSpec,
   langfuseSpec,
@@ -296,6 +305,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   storybookSpec,
   stripePressSpec,
   substackSpec,
+  superProductivitySpec,
   superhumanSpec,
   svelteSpec,
   tailscaleSpec,

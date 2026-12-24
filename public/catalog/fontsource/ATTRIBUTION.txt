@@ -1,0 +1,40 @@
+Fontsource — Doto font record, original preview and glyph explorer.
+Captured 2026-12-24 UTC at 1440 and 390 CSS px, DPR 2.
+Official pages:
+https://fontsource.org/fonts/doto/about
+https://fontsource.org/fonts/doto
+https://fontsource.org/fonts/doto/glyphs
+
+Website / project source: https://github.com/fontsource/fontsource (website directory).
+Copyright (c) 2024 Ayuhito, MIT; original notice reproduced in LICENSE.txt.
+Original PNG identification mark from https://fontsource.org/favicon-32x32.png;
+byte-identical to https://github.com/fontsource/fontsource/blob/main/website/public/favicon-32x32.png
+SHA-256 cc1199254501fc54bb2f0f11c43c7212d1d2ba8625cc2ee80e045392b21ea728.
+The logo identifies the referenced project only; no endorsement or partnership.
+
+Doto: designer Óliver Lalan; Copyright 2024 The Doto Project Authors,
+https://github.com/oliverlalan/Doto, SIL OFL 1.1. Full text Doto-OFL.txt.
+Source revision reported by site:
+https://github.com/google/fonts/tree/638909beadb2b3ed442b5c248750684d1ef91263/ofl/doto
+The interface renders IBM Plex Sans and Source Code Pro (SIL OFL); ordinary
+browser font rendering only, no independent font binaries are distributed.
+UI components: Mantine, Copyright (c) 2021 Vitaly Rtishchev, MIT.
+Icons: Tabler, Copyright (c) 2020-2026 Paweł Kuna, MIT.
+Notices preserved alongside this file. Third-party service glyphs occur only
+in context in the original header/footer; no marks from those services are
+repackaged as assets, and no related affiliation is claimed.
+
+These are three authentic readonly rendered page states. The desktop preview
+shows native controls and the phone collapses settings; glyphs retain the
+unselected detail state. The character grid and language/license boxes have
+their original internal scroll areas; the phone glyph-category strip can
+scroll horizontally inside its own bounds. No source fonts or downloads
+are included. Changes: pixel-aligned crops and JPEG encoding, plus exact
+2:1 Lanczos downsampling of the 1440 × 1920 @2x cover. Cover color shares are
+exact pre-encoding pixel counts; an alias may have zero cover share.
+Color aliases and the dark theme are UIFino adaptations, not official site
+theme names. Underlying licenses and trademarks remain as stated above.
+
+中文：官网页面代码 MIT（Ayuhito），原版项目小图标与官方仓库逐字节相同；
+Doto 作者 Óliver Lalan 及字体项目原始 OFL 许可完整保留。保留 Mantine 和
+Tabler 的 MIT 署名。只存真实界面渲染和必要的识别标志，不分发任何字体二进制。

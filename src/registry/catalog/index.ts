@@ -102,6 +102,7 @@ import { groqSpec } from "./websites/groq";
 import { hashnodeSpec } from "./websites/hashnode";
 import { heliconeSpec } from "./websites/helicone";
 import { hexSpec } from "./websites/hex";
+import { hugeiconsSpec } from "./websites/hugeicons";
 import { huggingfaceSpec } from "./websites/huggingface";
 import { infisicalSpec } from "./websites/infisical";
 import { inngestSpec } from "./websites/inngest";
@@ -139,6 +140,7 @@ import { northflankSpec } from "./websites/northflank";
 import { nothingSpec } from "./websites/nothing";
 import { notionSpec } from "./websites/notion";
 import { novuSpec } from "./websites/novu";
+import { nucleoIconsSpec } from "./websites/nucleo-icons";
 import { ollamaSpec } from "./websites/ollama";
 import { oneMedicalSpec } from "./websites/one-medical";
 import { openrouterSpec } from "./websites/openrouter";
@@ -334,6 +336,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   hashnodeSpec,
   heliconeSpec,
   hexSpec,
+  hugeiconsSpec,
   huggingfaceSpec,
   infisicalSpec,
   inngestSpec,
@@ -369,6 +372,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   northflankSpec,
   nothingSpec,
   novuSpec,
+  nucleoIconsSpec,
   ollamaSpec,
   oneMedicalSpec,
   openrouterSpec,

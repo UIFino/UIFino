@@ -38,6 +38,7 @@ import { clickhouseSpec } from "./websites/clickhouse";
 import { cockroachdbSpec } from "./websites/cockroachdb";
 import { cohereSpec } from "./websites/cohere";
 import { commercetoolsSpec } from "./websites/commercetools";
+import { convexSpec } from "./websites/convex";
 import { cosmosSpec } from "./websites/cosmos";
 import { craftSpec } from "./websites/craft";
 import { cursorSpec } from "./websites/cursor";
@@ -101,6 +102,7 @@ import { radixUiSpec } from "./websites/radix-ui";
 import { railwaySpec } from "./websites/railway";
 import { rampSpec } from "./websites/ramp";
 import { raycastSpec } from "./websites/raycast";
+import { renderSpec } from "./websites/render";
 import { replicateSpec } from "./websites/replicate";
 import { resendSpec } from "./websites/resend";
 import { riveSpec } from "./websites/rive";
@@ -174,6 +176,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   cockroachdbSpec,
   cohereSpec,
   commercetoolsSpec,
+  convexSpec,
   cosmosSpec,
   craftSpec,
   cursorSpec,
@@ -234,6 +237,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   radixUiSpec,
   railwaySpec,
   rampSpec,
+  renderSpec,
   replicateSpec,
   riveSpec,
   shadcnUiSpec,

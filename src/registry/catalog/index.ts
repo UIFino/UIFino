@@ -20,6 +20,7 @@ import { appleSpec } from "./websites/apple";
 import { ashbySpec } from "./websites/ashby";
 import { asteriskMagSpec } from "./websites/asterisk-mag";
 import { axiomSpec } from "./websites/axiom";
+import { balanceAppSpec } from "./websites/balance-app";
 import { bellroySpec } from "./websites/bellroy";
 import { brexSpec } from "./websites/brex";
 import { brilliantSpec } from "./websites/brilliant";
@@ -73,6 +74,7 @@ import { northflankSpec } from "./websites/northflank";
 import { nothingSpec } from "./websites/nothing";
 import { notionSpec } from "./websites/notion";
 import { ollamaSpec } from "./websites/ollama";
+import { oneMedicalSpec } from "./websites/one-medical";
 import { ouraSpec } from "./websites/oura";
 import { perplexitySpec } from "./websites/perplexity";
 import { phantomSpec } from "./websites/phantom";
@@ -107,6 +109,7 @@ import { tursoSpec } from "./websites/turso";
 import { twentySpec } from "./websites/twenty";
 import { typstSpec } from "./websites/typst";
 import { ugmonkSpec } from "./websites/ugmonk";
+import { ultrahumanSpec } from "./websites/ultrahuman";
 import { v0Spec } from "./websites/v0";
 import { vendureSpec } from "./websites/vendure";
 import { vercelSpec } from "./websites/vercel";
@@ -139,6 +142,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ashbySpec,
   asteriskMagSpec,
   axiomSpec,
+  balanceAppSpec,
   bellroySpec,
   brexSpec,
   brilliantSpec,
@@ -189,6 +193,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   northflankSpec,
   nothingSpec,
   ollamaSpec,
+  oneMedicalSpec,
   ouraSpec,
   perplexitySpec,
   phantomSpec,
@@ -219,6 +224,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   twentySpec,
   typstSpec,
   ugmonkSpec,
+  ultrahumanSpec,
   v0Spec,
   vendureSpec,
   wakingUpSpec,

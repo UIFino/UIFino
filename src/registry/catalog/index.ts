@@ -68,6 +68,7 @@ import { craftSpec } from "./websites/craft";
 import { cursorSpec } from "./websites/cursor";
 import { dashlaneSpec } from "./websites/dashlane";
 import { daylightComputerSpec } from "./websites/daylight-computer";
+import { dbtLabsSpec } from "./websites/dbt-labs";
 import { desmosSpec } from "./websites/desmos";
 import { devinSpec } from "./websites/devin";
 import { dopplerSpec } from "./websites/doppler";
@@ -126,6 +127,7 @@ import { mavenClinicSpec } from "./websites/maven-clinic";
 import { mavenCourseSpec } from "./websites/maven-course";
 import { medusaSpec } from "./websites/medusa";
 import { mercurySpec } from "./websites/mercury";
+import { metabaseSpec } from "./websites/metabase";
 import { metronomeSpec } from "./websites/metronome";
 import { midjourneySpec } from "./websites/midjourney";
 import { milvusSpec } from "./websites/milvus";
@@ -156,6 +158,7 @@ import { permitIoSpec } from "./websites/permit-io";
 import { perplexitySpec } from "./websites/perplexity";
 import { phantomSpec } from "./websites/phantom";
 import { pilotComSpec } from "./websites/pilot-com";
+import { pineconeSpec } from "./websites/pinecone";
 import { plaidSpec } from "./websites/plaid";
 import { plainSpec } from "./websites/plain";
 import { planetscaleSpec } from "./websites/planetscale";
@@ -194,6 +197,7 @@ import { shiftnudgeSpec } from "./websites/shiftnudge";
 import { shipbobSpec } from "./websites/shipbob";
 import { sketchSpec } from "./websites/sketch";
 import { sourcegraphSpec } from "./websites/sourcegraph";
+import { spaceliftSpec } from "./websites/spacelift";
 import { speakAppSpec } from "./websites/speak-app";
 import { splineSpec } from "./websites/spline";
 import { spotheroSpec } from "./websites/spothero";
@@ -306,6 +310,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   cursorSpec,
   dashlaneSpec,
   daylightComputerSpec,
+  dbtLabsSpec,
   desmosSpec,
   devinSpec,
   dopplerSpec,
@@ -363,6 +368,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   mavenCourseSpec,
   medusaSpec,
   mercurySpec,
+  metabaseSpec,
   metronomeSpec,
   midjourneySpec,
   milvusSpec,
@@ -392,6 +398,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   perplexitySpec,
   phantomSpec,
   pilotComSpec,
+  pineconeSpec,
   plaidSpec,
   plainSpec,
   planetscaleSpec,
@@ -428,6 +435,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   shipbobSpec,
   sketchSpec,
   sourcegraphSpec,
+  spaceliftSpec,
   speakAppSpec,
   splineSpec,
   spotheroSpec,

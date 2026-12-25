@@ -118,7 +118,9 @@ import { lemonSqueezySpec } from "./websites/lemon-squeezy";
 import { linearSpec } from "./websites/linear";
 import { lithicSpec } from "./websites/lithic";
 import { loomSpec } from "./websites/loom";
+import { loopReturnsSpec } from "./websites/loop-returns";
 import { loopsSpec } from "./websites/loops";
+import { looxSpec } from "./websites/loox";
 import { lumaSpec } from "./websites/luma";
 import { mavenClinicSpec } from "./websites/maven-clinic";
 import { mavenCourseSpec } from "./websites/maven-course";
@@ -163,6 +165,7 @@ import { plumGuideSpec } from "./websites/plum-guide";
 import { polarSpec } from "./websites/polar";
 import { polestarSpec } from "./websites/polestar";
 import { posthogSpec } from "./websites/posthog";
+import { postscriptSpec } from "./websites/postscript";
 import { prefectSpec } from "./websites/prefect";
 import { prismaSpec } from "./websites/prisma";
 import { privySpec } from "./websites/privy";
@@ -188,6 +191,7 @@ import { secureframeSpec } from "./websites/secureframe";
 import { semgrepSpec } from "./websites/semgrep";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
 import { shiftnudgeSpec } from "./websites/shiftnudge";
+import { shipbobSpec } from "./websites/shipbob";
 import { sketchSpec } from "./websites/sketch";
 import { sourcegraphSpec } from "./websites/sourcegraph";
 import { speakAppSpec } from "./websites/speak-app";
@@ -351,7 +355,9 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   lemonSqueezySpec,
   lithicSpec,
   loomSpec,
+  loopReturnsSpec,
   loopsSpec,
+  looxSpec,
   lumaSpec,
   mavenClinicSpec,
   mavenCourseSpec,
@@ -395,6 +401,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   polarSpec,
   polestarSpec,
   posthogSpec,
+  postscriptSpec,
   prefectSpec,
   prismaSpec,
   privySpec,
@@ -418,6 +425,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   semgrepSpec,
   shadcnUiSpec,
   shiftnudgeSpec,
+  shipbobSpec,
   sketchSpec,
   sourcegraphSpec,
   speakAppSpec,

@@ -33,9 +33,11 @@ import { bitwardenSpec } from "./websites/bitwarden";
 import { boltNewSpec } from "./websites/bolt-new";
 import { brexSpec } from "./websites/brex";
 import { brilliantSpec } from "./websites/brilliant";
+import { bufferSpec } from "./websites/buffer";
 import { busuuSpec } from "./websites/busuu";
 import { buttondownSpec } from "./websites/buttondown";
 import { calComSpec } from "./websites/cal-com";
+import { carrdSpec } from "./websites/carrd";
 import { cerbosSpec } from "./websites/cerbos";
 import { checklySpec } from "./websites/checkly";
 import { chronicleSpec } from "./websites/chronicle";
@@ -110,6 +112,7 @@ import { mintlifySpec } from "./websites/mintlify";
 import { mistralSpec } from "./websites/mistral";
 import { morphoSpec } from "./websites/morpho";
 import { motherduckSpec } from "./websites/motherduck";
+import { mymindSpec } from "./websites/mymind";
 import { neonSpec } from "./websites/neon";
 import { nextjsSpec } from "./websites/nextjs";
 import { ngrokSpec } from "./websites/ngrok";
@@ -173,6 +176,7 @@ import { swellStoreSpec } from "./websites/swell-store";
 import { synthesisSpec } from "./websites/synthesis";
 import { tailscaleSpec } from "./websites/tailscale";
 import { tailwindcssSpec } from "./websites/tailwindcss";
+import { tallySpec } from "./websites/tally";
 import { tanaSpec } from "./websites/tana";
 import { teenageEngineeringSpec } from "./websites/teenage-engineering";
 import { teleportSpec } from "./websites/teleport";
@@ -236,9 +240,11 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   boltNewSpec,
   brexSpec,
   brilliantSpec,
+  bufferSpec,
   busuuSpec,
   buttondownSpec,
   calComSpec,
+  carrdSpec,
   cerbosSpec,
   checklySpec,
   chronicleSpec,
@@ -311,6 +317,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   mistralSpec,
   morphoSpec,
   motherduckSpec,
+  mymindSpec,
   neonSpec,
   nextjsSpec,
   ngrokSpec,
@@ -369,6 +376,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   synthesisSpec,
   tailscaleSpec,
   tailwindcssSpec,
+  tallySpec,
   tanaSpec,
   teenageEngineeringSpec,
   teleportSpec,

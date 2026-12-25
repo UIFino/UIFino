@@ -20,6 +20,7 @@ import { analogueSpec } from "./websites/analogue";
 import { anyscaleSpec } from "./websites/anyscale";
 import { appleSpec } from "./websites/apple";
 import { arkUiSpec } from "./websites/ark-ui";
+import { asciiFlowSpec } from "./websites/asciiflow";
 import { ashbySpec } from "./websites/ashby";
 import { asteriskMagSpec } from "./websites/asterisk-mag";
 import { axiomSpec } from "./websites/axiom";
@@ -123,6 +124,7 @@ import { openaiSpec } from "./websites/openai";
 import { openhabSpec } from "./websites/openhab";
 import { opensloperSpec } from "./websites/opensloper";
 import { ouraSpec } from "./websites/oura";
+import { p7osSpec } from "./websites/p7os";
 import { pangramPangramSpec } from "./websites/pangram-pangram";
 import { penpotSpec } from "./websites/penpot";
 import { perplexitySpec } from "./websites/perplexity";
@@ -217,6 +219,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   anyscaleSpec,
   appleSpec,
   arkUiSpec,
+  asciiFlowSpec,
   ashbySpec,
   asteriskMagSpec,
   axiomSpec,
@@ -317,6 +320,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   openhabSpec,
   opensloperSpec,
   ouraSpec,
+  p7osSpec,
   pangramPangramSpec,
   penpotSpec,
   perplexitySpec,

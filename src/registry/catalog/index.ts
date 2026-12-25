@@ -13,6 +13,7 @@ import { things3AppSpec } from "./apps/things-3-app";
 import { onePasswordSpec } from "./websites/1password";
 import { airbnbSpec } from "./websites/airbnb";
 import { airbyteSpec } from "./websites/airbyte";
+import { amieSpec } from "./websites/amie";
 import { analogueSpec } from "./websites/analogue";
 import { anyscaleSpec } from "./websites/anyscale";
 import { appleSpec } from "./websites/apple";
@@ -24,6 +25,7 @@ import { brexSpec } from "./websites/brex";
 import { brilliantSpec } from "./websites/brilliant";
 import { calComSpec } from "./websites/cal-com";
 import { cerbosSpec } from "./websites/cerbos";
+import { chronicleSpec } from "./websites/chronicle";
 import { claudeSpec } from "./websites/claude";
 import { claySpec } from "./websites/clay";
 import { clerkSpec } from "./websites/clerk";
@@ -56,6 +58,7 @@ import { langfuseSpec } from "./websites/langfuse";
 import { layersSpec } from "./websites/layers";
 import { lemonSqueezySpec } from "./websites/lemon-squeezy";
 import { linearSpec } from "./websites/linear";
+import { loomSpec } from "./websites/loom";
 import { lumaSpec } from "./websites/luma";
 import { medusaSpec } from "./websites/medusa";
 import { mercurySpec } from "./websites/mercury";
@@ -109,6 +112,7 @@ import { vendureSpec } from "./websites/vendure";
 import { vercelSpec } from "./websites/vercel";
 import { wakingUpSpec } from "./websites/waking-up";
 import { weaviateSpec } from "./websites/weaviate";
+import { whimsicalSpec } from "./websites/whimsical";
 import { wiseSpec } from "./websites/wise";
 import { workosSpec } from "./websites/workos";
 import { worksInProgressSpec } from "./websites/works-in-progress";
@@ -128,6 +132,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   onePasswordSpec,
   airbnbSpec,
   airbyteSpec,
+  amieSpec,
   analogueSpec,
   anyscaleSpec,
   appleSpec,
@@ -139,6 +144,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   brilliantSpec,
   calComSpec,
   cerbosSpec,
+  chronicleSpec,
   claySpec,
   clerkSpec,
   clickhouseSpec,
@@ -169,6 +175,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   langfuseSpec,
   layersSpec,
   lemonSqueezySpec,
+  loomSpec,
   lumaSpec,
   medusaSpec,
   mercurySpec,
@@ -216,6 +223,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   vendureSpec,
   wakingUpSpec,
   weaviateSpec,
+  whimsicalSpec,
   wiseSpec,
   workosSpec,
   worksInProgressSpec

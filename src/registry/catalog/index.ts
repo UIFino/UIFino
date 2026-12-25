@@ -17,13 +17,16 @@ import { amieSpec } from "./websites/amie";
 import { analogueSpec } from "./websites/analogue";
 import { anyscaleSpec } from "./websites/anyscale";
 import { appleSpec } from "./websites/apple";
+import { arenaSpec } from "./websites/arena";
 import { ashbySpec } from "./websites/ashby";
 import { asteriskMagSpec } from "./websites/asterisk-mag";
 import { axiomSpec } from "./websites/axiom";
 import { balanceAppSpec } from "./websites/balance-app";
+import { beehiivSpec } from "./websites/beehiiv";
 import { bellroySpec } from "./websites/bellroy";
 import { brexSpec } from "./websites/brex";
 import { brilliantSpec } from "./websites/brilliant";
+import { buttondownSpec } from "./websites/buttondown";
 import { calComSpec } from "./websites/cal-com";
 import { cerbosSpec } from "./websites/cerbos";
 import { chronicleSpec } from "./websites/chronicle";
@@ -32,6 +35,7 @@ import { claySpec } from "./websites/clay";
 import { clerkSpec } from "./websites/clerk";
 import { clickhouseSpec } from "./websites/clickhouse";
 import { cockroachdbSpec } from "./websites/cockroachdb";
+import { cohereSpec } from "./websites/cohere";
 import { cosmosSpec } from "./websites/cosmos";
 import { craftSpec } from "./websites/craft";
 import { cursorSpec } from "./websites/cursor";
@@ -51,9 +55,11 @@ import { folkSpec } from "./websites/folk";
 import { framerSpec } from "./websites/framer";
 import { functionHealthSpec } from "./websites/function-health";
 import { ghostSpec } from "./websites/ghost";
+import { groqSpec } from "./websites/groq";
 import { hashnodeSpec } from "./websites/hashnode";
 import { infisicalSpec } from "./websites/infisical";
 import { joshComeauSpec } from "./websites/josh-comeau";
+import { kitEmailSpec } from "./websites/kit-email";
 import { klimTypeSpec } from "./websites/klim-type";
 import { langfuseSpec } from "./websites/langfuse";
 import { layersSpec } from "./websites/layers";
@@ -76,19 +82,23 @@ import { notionSpec } from "./websites/notion";
 import { ollamaSpec } from "./websites/ollama";
 import { oneMedicalSpec } from "./websites/one-medical";
 import { ouraSpec } from "./websites/oura";
+import { paddleSpec } from "./websites/paddle";
 import { perplexitySpec } from "./websites/perplexity";
 import { phantomSpec } from "./websites/phantom";
+import { plaidSpec } from "./websites/plaid";
 import { plainSpec } from "./websites/plain";
 import { planetscaleSpec } from "./websites/planetscale";
 import { playdateSpec } from "./websites/playdate";
 import { polarSpec } from "./websites/polar";
 import { posthogSpec } from "./websites/posthog";
 import { prefectSpec } from "./websites/prefect";
+import { pylonSpec } from "./websites/pylon";
 import { rabbitTechSpec } from "./websites/rabbit-tech";
 import { radixUiSpec } from "./websites/radix-ui";
 import { railwaySpec } from "./websites/railway";
 import { rampSpec } from "./websites/ramp";
 import { raycastSpec } from "./websites/raycast";
+import { replicateSpec } from "./websites/replicate";
 import { resendSpec } from "./websites/resend";
 import { riveSpec } from "./websites/rive";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
@@ -139,13 +149,16 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   analogueSpec,
   anyscaleSpec,
   appleSpec,
+  arenaSpec,
   ashbySpec,
   asteriskMagSpec,
   axiomSpec,
   balanceAppSpec,
+  beehiivSpec,
   bellroySpec,
   brexSpec,
   brilliantSpec,
+  buttondownSpec,
   calComSpec,
   cerbosSpec,
   chronicleSpec,
@@ -153,6 +166,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   clerkSpec,
   clickhouseSpec,
   cockroachdbSpec,
+  cohereSpec,
   cosmosSpec,
   craftSpec,
   cursorSpec,
@@ -172,9 +186,11 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   framerSpec,
   functionHealthSpec,
   ghostSpec,
+  groqSpec,
   hashnodeSpec,
   infisicalSpec,
   joshComeauSpec,
+  kitEmailSpec,
   klimTypeSpec,
   langfuseSpec,
   layersSpec,
@@ -195,18 +211,22 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ollamaSpec,
   oneMedicalSpec,
   ouraSpec,
+  paddleSpec,
   perplexitySpec,
   phantomSpec,
+  plaidSpec,
   plainSpec,
   planetscaleSpec,
   playdateSpec,
   polarSpec,
   posthogSpec,
   prefectSpec,
+  pylonSpec,
   rabbitTechSpec,
   radixUiSpec,
   railwaySpec,
   rampSpec,
+  replicateSpec,
   riveSpec,
   shadcnUiSpec,
   sketchSpec,

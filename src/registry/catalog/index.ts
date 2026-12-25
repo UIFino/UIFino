@@ -42,6 +42,8 @@ import { carrdSpec } from "./websites/carrd";
 import { cerbosSpec } from "./websites/cerbos";
 import { checklySpec } from "./websites/checkly";
 import { chronicleSpec } from "./websites/chronicle";
+import { citizenmSpec } from "./websites/citizenm";
+import { citymapperSpec } from "./websites/citymapper";
 import { claudeSpec } from "./websites/claude";
 import { claySpec } from "./websites/clay";
 import { cleanshotSpec } from "./websites/cleanshot";
@@ -99,6 +101,7 @@ import { joshComeauSpec } from "./websites/josh-comeau";
 import { khanAcademySpec } from "./websites/khan-academy";
 import { kitEmailSpec } from "./websites/kit-email";
 import { klimTypeSpec } from "./websites/klim-type";
+import { komootSpec } from "./websites/komoot";
 import { langfuseSpec } from "./websites/langfuse";
 import { layersSpec } from "./websites/layers";
 import { lemonSqueezySpec } from "./websites/lemon-squeezy";
@@ -172,6 +175,7 @@ import { sketchSpec } from "./websites/sketch";
 import { sourcegraphSpec } from "./websites/sourcegraph";
 import { speakAppSpec } from "./websites/speak-app";
 import { splineSpec } from "./websites/spline";
+import { spotheroSpec } from "./websites/spothero";
 import { stackblitzSpec } from "./websites/stackblitz";
 import { stripeSpec } from "./websites/stripe";
 import { stripePressSpec } from "./websites/stripe-press";
@@ -256,6 +260,8 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   cerbosSpec,
   checklySpec,
   chronicleSpec,
+  citizenmSpec,
+  citymapperSpec,
   claySpec,
   cleanshotSpec,
   clerkSpec,
@@ -312,6 +318,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   khanAcademySpec,
   kitEmailSpec,
   klimTypeSpec,
+  komootSpec,
   langfuseSpec,
   layersSpec,
   lemonSqueezySpec,
@@ -381,6 +388,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   sourcegraphSpec,
   speakAppSpec,
   splineSpec,
+  spotheroSpec,
   stackblitzSpec,
   stripePressSpec,
   substackSpec,

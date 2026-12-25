@@ -39,6 +39,7 @@ export const BRAND_PREVIEW_THUMBS: Readonly<Record<string, BrandPreviewThumb>> =
   "clerk": { path: "/ai/previews/brand/clerk.jpg", width: 960, height: 1280, bytes: 98464, sourceHash: "1e066368dd76" },
   "clickhouse": { path: "/ai/previews/brand/clickhouse.jpg", width: 960, height: 1280, bytes: 100995, sourceHash: "3e8d54c796bd" },
   "close-crm": { path: "/ai/previews/brand/close-crm.jpg", width: 960, height: 1280, bytes: 69939, sourceHash: "a78c4c6a5339" },
+  "clue-app": { path: "/ai/previews/brand/clue-app.jpg", width: 960, height: 1280, bytes: 74110, sourceHash: "689a0c7e4c26" },
   "cockroachdb": { path: "/ai/previews/brand/cockroachdb.jpg", width: 960, height: 1280, bytes: 103914, sourceHash: "71d3234d6cc9" },
   "cohere": { path: "/ai/previews/brand/cohere.jpg", width: 960, height: 1280, bytes: 85060, sourceHash: "265370d4f823" },
   "commercetools": { path: "/ai/previews/brand/commercetools.jpg", width: 960, height: 1280, bytes: 36522, sourceHash: "2ffa12601126" },
@@ -86,6 +87,7 @@ export const BRAND_PREVIEW_THUMBS: Readonly<Record<string, BrandPreviewThumb>> =
   "linear": { path: "/ai/previews/brand/linear.jpg", width: 960, height: 1280, bytes: 108880, sourceHash: "9c26ba8e3c75" },
   "loom": { path: "/ai/previews/brand/loom.jpg", width: 960, height: 1280, bytes: 67199, sourceHash: "a4361f614a6b" },
   "luma": { path: "/ai/previews/brand/luma.jpg", width: 960, height: 1280, bytes: 102305, sourceHash: "e9d3b51063b9" },
+  "maven-clinic": { path: "/ai/previews/brand/maven-clinic.jpg", width: 960, height: 1280, bytes: 85794, sourceHash: "f63c5251437f" },
   "maven-course": { path: "/ai/previews/brand/maven-course.jpg", width: 960, height: 1280, bytes: 98653, sourceHash: "6e5a602633da" },
   "medusa": { path: "/ai/previews/brand/medusa.jpg", width: 960, height: 1280, bytes: 98641, sourceHash: "0da625ca4df6" },
   "mercury": { path: "/ai/previews/brand/mercury.jpg", width: 960, height: 1280, bytes: 102097, sourceHash: "c4732cf75069" },
@@ -175,5 +177,6 @@ export const BRAND_PREVIEW_THUMBS: Readonly<Record<string, BrandPreviewThumb>> =
   "whimsical": { path: "/ai/previews/brand/whimsical.jpg", width: 960, height: 1280, bytes: 73974, sourceHash: "92fef7185f36" },
   "wise": { path: "/ai/previews/brand/wise.jpg", width: 960, height: 1280, bytes: 99597, sourceHash: "538d22dd039b" },
   "workos": { path: "/ai/previews/brand/workos.jpg", width: 960, height: 1280, bytes: 104204, sourceHash: "739d5d9b5fc0" },
-  "works-in-progress": { path: "/ai/previews/brand/works-in-progress.jpg", width: 960, height: 1280, bytes: 104738, sourceHash: "ab4392b4b113" }
+  "works-in-progress": { path: "/ai/previews/brand/works-in-progress.jpg", width: 960, height: 1280, bytes: 104738, sourceHash: "ab4392b4b113" },
+  "zero-fasting": { path: "/ai/previews/brand/zero-fasting.jpg", width: 960, height: 1280, bytes: 84886, sourceHash: "04c99a27dcc6" }
 };

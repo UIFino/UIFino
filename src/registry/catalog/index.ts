@@ -41,6 +41,7 @@ import { cleanshotSpec } from "./websites/cleanshot";
 import { clerkSpec } from "./websites/clerk";
 import { clickhouseSpec } from "./websites/clickhouse";
 import { closeCrmSpec } from "./websites/close-crm";
+import { clueAppSpec } from "./websites/clue-app";
 import { cockroachdbSpec } from "./websites/cockroachdb";
 import { cohereSpec } from "./websites/cohere";
 import { commercetoolsSpec } from "./websites/commercetools";
@@ -88,6 +89,7 @@ import { lemonSqueezySpec } from "./websites/lemon-squeezy";
 import { linearSpec } from "./websites/linear";
 import { loomSpec } from "./websites/loom";
 import { lumaSpec } from "./websites/luma";
+import { mavenClinicSpec } from "./websites/maven-clinic";
 import { mavenCourseSpec } from "./websites/maven-course";
 import { medusaSpec } from "./websites/medusa";
 import { mercurySpec } from "./websites/mercury";
@@ -178,6 +180,7 @@ import { whimsicalSpec } from "./websites/whimsical";
 import { wiseSpec } from "./websites/wise";
 import { workosSpec } from "./websites/workos";
 import { worksInProgressSpec } from "./websites/works-in-progress";
+import { zeroFastingSpec } from "./websites/zero-fasting";
 
 export * from "./_taxonomy";
 export * from "./portrait";
@@ -221,6 +224,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   clerkSpec,
   clickhouseSpec,
   closeCrmSpec,
+  clueAppSpec,
   cockroachdbSpec,
   cohereSpec,
   commercetoolsSpec,
@@ -267,6 +271,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   lemonSqueezySpec,
   loomSpec,
   lumaSpec,
+  mavenClinicSpec,
   mavenCourseSpec,
   medusaSpec,
   mercurySpec,
@@ -350,7 +355,8 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   whimsicalSpec,
   wiseSpec,
   workosSpec,
-  worksInProgressSpec
+  worksInProgressSpec,
+  zeroFastingSpec
 ];
 
 export const APP_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [

@@ -36,6 +36,7 @@ import { clerkSpec } from "./websites/clerk";
 import { clickhouseSpec } from "./websites/clickhouse";
 import { cockroachdbSpec } from "./websites/cockroachdb";
 import { cohereSpec } from "./websites/cohere";
+import { commercetoolsSpec } from "./websites/commercetools";
 import { cosmosSpec } from "./websites/cosmos";
 import { craftSpec } from "./websites/craft";
 import { cursorSpec } from "./websites/cursor";
@@ -167,6 +168,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   clickhouseSpec,
   cockroachdbSpec,
   cohereSpec,
+  commercetoolsSpec,
   cosmosSpec,
   craftSpec,
   cursorSpec,

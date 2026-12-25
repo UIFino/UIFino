@@ -34,6 +34,7 @@ export const BRAND_PREVIEW_THUMBS: Readonly<Record<string, BrandPreviewThumb>> =
   "clickhouse": { path: "/ai/previews/brand/clickhouse.jpg", width: 960, height: 1280, bytes: 100995, sourceHash: "3e8d54c796bd" },
   "cockroachdb": { path: "/ai/previews/brand/cockroachdb.jpg", width: 960, height: 1280, bytes: 103914, sourceHash: "71d3234d6cc9" },
   "cohere": { path: "/ai/previews/brand/cohere.jpg", width: 960, height: 1280, bytes: 85060, sourceHash: "265370d4f823" },
+  "commercetools": { path: "/ai/previews/brand/commercetools.jpg", width: 960, height: 1280, bytes: 36522, sourceHash: "2ffa12601126" },
   "cosmos": { path: "/ai/previews/brand/cosmos.jpg", width: 960, height: 1280, bytes: 100373, sourceHash: "83197ead3c70" },
   "craft": { path: "/ai/previews/brand/craft.jpg", width: 960, height: 1280, bytes: 99517, sourceHash: "8c9873314885" },
   "cursor": { path: "/ai/previews/brand/cursor.jpg", width: 960, height: 1280, bytes: 100480, sourceHash: "87501e3fc15b" },

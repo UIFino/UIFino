@@ -11,6 +11,7 @@ import { perplexityAppSpec } from "./apps/perplexity-app";
 import { stravaAppSpec } from "./apps/strava-app";
 import { things3AppSpec } from "./apps/things-3-app";
 import { onePasswordSpec } from "./websites/1password";
+import { abcdinamoSpec } from "./websites/abcdinamo";
 import { aeonSpec } from "./websites/aeon";
 import { affineSpec } from "./websites/affine";
 import { aikidoSecSpec } from "./websites/aikido-sec";
@@ -48,6 +49,7 @@ import { bufferSpec } from "./websites/buffer";
 import { busuuSpec } from "./websites/busuu";
 import { buttondownSpec } from "./websites/buttondown";
 import { calComSpec } from "./websites/cal-com";
+import { cannySpec } from "./websites/canny";
 import { carrdSpec } from "./websites/carrd";
 import { cartesiaSpec } from "./websites/cartesia";
 import { celestiaSpec } from "./websites/celestia";
@@ -130,6 +132,7 @@ import { gitbookSpec } from "./websites/gitbook";
 import { gongSpec } from "./websites/gong";
 import { gorgiasSpec } from "./websites/gorgias";
 import { granolaSpec } from "./websites/granola";
+import { grilliTypeSpec } from "./websites/grilli-type";
 import { groqSpec } from "./websites/groq";
 import { hardcoverSpec } from "./websites/hardcover";
 import { hashnodeSpec } from "./websites/hashnode";
@@ -208,6 +211,7 @@ import { overcastSpec } from "./websites/overcast";
 import { paddleSpec } from "./websites/paddle";
 import { parafinSpec } from "./websites/parafin";
 import { paragraphSpec } from "./websites/paragraph";
+import { pasteAppSpec } from "./websites/paste-app";
 import { peakDesignSpec } from "./websites/peak-design";
 import { permitIoSpec } from "./websites/permit-io";
 import { perplexitySpec } from "./websites/perplexity";
@@ -221,6 +225,7 @@ import { planeSpec } from "./websites/plane";
 import { planetscaleSpec } from "./websites/planetscale";
 import { playdateSpec } from "./websites/playdate";
 import { playwrightSpec } from "./websites/playwright";
+import { pleoSpec } from "./websites/pleo";
 import { plumGuideSpec } from "./websites/plum-guide";
 import { pocketCastsSpec } from "./websites/pocket-casts";
 import { podiaSpec } from "./websites/podia";
@@ -235,6 +240,7 @@ import { privySpec } from "./websites/privy";
 import { prusa3dSpec } from "./websites/prusa-3d";
 import { puzzleIoSpec } from "./websites/puzzle-io";
 import { pylonSpec } from "./websites/pylon";
+import { qontoSpec } from "./websites/qonto";
 import { quantaMagSpec } from "./websites/quanta-mag";
 import { rabbitTechSpec } from "./websites/rabbit-tech";
 import { rabbySpec } from "./websites/rabby";
@@ -281,6 +287,7 @@ import { spotheroSpec } from "./websites/spothero";
 import { springHealthSpec } from "./websites/spring-health";
 import { stackblitzSpec } from "./websites/stackblitz";
 import { stanStoreSpec } from "./websites/stan-store";
+import { starlingBankSpec } from "./websites/starling-bank";
 import { stripeSpec } from "./websites/stripe";
 import { stripePressSpec } from "./websites/stripe-press";
 import { substackSpec } from "./websites/substack";
@@ -350,6 +357,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   notionSpec,
   resendSpec,
   onePasswordSpec,
+  abcdinamoSpec,
   aeonSpec,
   affineSpec,
   aikidoSecSpec,
@@ -387,6 +395,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   busuuSpec,
   buttondownSpec,
   calComSpec,
+  cannySpec,
   carrdSpec,
   cartesiaSpec,
   celestiaSpec,
@@ -468,6 +477,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   gongSpec,
   gorgiasSpec,
   granolaSpec,
+  grilliTypeSpec,
   groqSpec,
   hardcoverSpec,
   hashnodeSpec,
@@ -544,6 +554,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   paddleSpec,
   parafinSpec,
   paragraphSpec,
+  pasteAppSpec,
   peakDesignSpec,
   permitIoSpec,
   perplexitySpec,
@@ -557,6 +568,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   planetscaleSpec,
   playdateSpec,
   playwrightSpec,
+  pleoSpec,
   plumGuideSpec,
   pocketCastsSpec,
   podiaSpec,
@@ -571,6 +583,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   prusa3dSpec,
   puzzleIoSpec,
   pylonSpec,
+  qontoSpec,
   quantaMagSpec,
   rabbitTechSpec,
   rabbySpec,
@@ -615,6 +628,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   springHealthSpec,
   stackblitzSpec,
   stanStoreSpec,
+  starlingBankSpec,
   stripePressSpec,
   substackSpec,
   superhumanSpec,

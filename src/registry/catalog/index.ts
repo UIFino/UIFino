@@ -27,6 +27,7 @@ import { asteriskMagSpec } from "./websites/asterisk-mag";
 import { astroSpec } from "./websites/astro";
 import { augmentCodeSpec } from "./websites/augment-code";
 import { axiomSpec } from "./websites/axiom";
+import { babbelSpec } from "./websites/babbel";
 import { balanceAppSpec } from "./websites/balance-app";
 import { basetenSpec } from "./websites/baseten";
 import { beehiivSpec } from "./websites/beehiiv";
@@ -38,6 +39,7 @@ import { boltNewSpec } from "./websites/bolt-new";
 import { bootDevSpec } from "./websites/boot-dev";
 import { braintrustSpec } from "./websites/braintrust";
 import { brexSpec } from "./websites/brex";
+import { bridgeXyzSpec } from "./websites/bridge-xyz";
 import { brilliantSpec } from "./websites/brilliant";
 import { bufferSpec } from "./websites/buffer";
 import { busuuSpec } from "./websites/busuu";
@@ -45,6 +47,7 @@ import { buttondownSpec } from "./websites/buttondown";
 import { calComSpec } from "./websites/cal-com";
 import { carrdSpec } from "./websites/carrd";
 import { cartesiaSpec } from "./websites/cartesia";
+import { celestiaSpec } from "./websites/celestia";
 import { cerbosSpec } from "./websites/cerbos";
 import { chainguardSpec } from "./websites/chainguard";
 import { chatwootSpec } from "./websites/chatwoot";
@@ -89,6 +92,7 @@ import { elicitSpec } from "./websites/elicit";
 import { encoreSpec } from "./websites/encore";
 import { endelSpec } from "./websites/endel";
 import { epicwebDevSpec } from "./websites/epicweb-dev";
+import { eraserSpec } from "./websites/eraser";
 import { everyToSpec } from "./websites/every-to";
 import { exaSpec } from "./websites/exa";
 import { exercismSpec } from "./websites/exercism";
@@ -108,6 +112,7 @@ import { frontendMastersSpec } from "./websites/frontend-masters";
 import { functionHealthSpec } from "./websites/function-health";
 import { futureFitSpec } from "./websites/future-fit";
 import { ghostSpec } from "./websites/ghost";
+import { gitbookSpec } from "./websites/gitbook";
 import { gongSpec } from "./websites/gong";
 import { gorgiasSpec } from "./websites/gorgias";
 import { granolaSpec } from "./websites/granola";
@@ -128,6 +133,7 @@ import { joshComeauSpec } from "./websites/josh-comeau";
 import { khanAcademySpec } from "./websites/khan-academy";
 import { kitEmailSpec } from "./websites/kit-email";
 import { klimTypeSpec } from "./websites/klim-type";
+import { knowtSpec } from "./websites/knowt";
 import { koFiSpec } from "./websites/ko-fi";
 import { kolideSpec } from "./websites/kolide";
 import { komootSpec } from "./websites/komoot";
@@ -155,6 +161,7 @@ import { milvusSpec } from "./websites/milvus";
 import { mintlifySpec } from "./websites/mintlify";
 import { mistralSpec } from "./websites/mistral";
 import { modernTreasurySpec } from "./websites/modern-treasury";
+import { monadSpec } from "./websites/monad";
 import { monzoSpec } from "./websites/monzo";
 import { morphoSpec } from "./websites/morpho";
 import { motherduckSpec } from "./websites/motherduck";
@@ -169,11 +176,13 @@ import { novuSpec } from "./websites/novu";
 import { nucleoIconsSpec } from "./websites/nucleo-icons";
 import { ollamaSpec } from "./websites/ollama";
 import { oneMedicalSpec } from "./websites/one-medical";
+import { onxmapsSpec } from "./websites/onxmaps";
 import { openrouterSpec } from "./websites/openrouter";
 import { orbBillingSpec } from "./websites/orb-billing";
 import { origamiStudioSpec } from "./websites/origami-studio";
 import { osoHqSpec } from "./websites/oso-hq";
 import { ouraSpec } from "./websites/oura";
+import { outlineSpec } from "./websites/outline";
 import { overcastSpec } from "./websites/overcast";
 import { paddleSpec } from "./websites/paddle";
 import { paragraphSpec } from "./websites/paragraph";
@@ -220,6 +229,7 @@ import { remoteComSpec } from "./websites/remote-com";
 import { renderSpec } from "./websites/render";
 import { replicateSpec } from "./websites/replicate";
 import { resendSpec } from "./websites/resend";
+import { resySpec } from "./websites/resy";
 import { riveSpec } from "./websites/rive";
 import { runwaySpec } from "./websites/runway";
 import { secureframeSpec } from "./websites/secureframe";
@@ -228,6 +238,7 @@ import { shadcnUiSpec } from "./websites/shadcn-ui";
 import { shiftnudgeSpec } from "./websites/shiftnudge";
 import { shipbobSpec } from "./websites/shipbob";
 import { sketchSpec } from "./websites/sketch";
+import { sliteSpec } from "./websites/slite";
 import { snipdSpec } from "./websites/snipd";
 import { sonderSpec } from "./websites/sonder";
 import { sourcegraphSpec } from "./websites/sourcegraph";
@@ -236,6 +247,7 @@ import { spanIoSpec } from "./websites/span-io";
 import { speakAppSpec } from "./websites/speak-app";
 import { splineSpec } from "./websites/spline";
 import { spotheroSpec } from "./websites/spothero";
+import { springHealthSpec } from "./websites/spring-health";
 import { stackblitzSpec } from "./websites/stackblitz";
 import { stanStoreSpec } from "./websites/stan-store";
 import { stripeSpec } from "./websites/stripe";
@@ -280,6 +292,7 @@ import { wealthfrontSpec } from "./websites/wealthfront";
 import { weaviateSpec } from "./websites/weaviate";
 import { whimsicalSpec } from "./websites/whimsical";
 import { wiseSpec } from "./websites/wise";
+import { withingsSpec } from "./websites/withings";
 import { workLouderSpec } from "./websites/work-louder";
 import { workosSpec } from "./websites/workos";
 import { worksInProgressSpec } from "./websites/works-in-progress";
@@ -316,6 +329,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   astroSpec,
   augmentCodeSpec,
   axiomSpec,
+  babbelSpec,
   balanceAppSpec,
   basetenSpec,
   beehiivSpec,
@@ -327,6 +341,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   bootDevSpec,
   braintrustSpec,
   brexSpec,
+  bridgeXyzSpec,
   brilliantSpec,
   bufferSpec,
   busuuSpec,
@@ -334,6 +349,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   calComSpec,
   carrdSpec,
   cartesiaSpec,
+  celestiaSpec,
   cerbosSpec,
   chainguardSpec,
   chatwootSpec,
@@ -377,6 +393,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   encoreSpec,
   endelSpec,
   epicwebDevSpec,
+  eraserSpec,
   everyToSpec,
   exaSpec,
   exercismSpec,
@@ -396,6 +413,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   functionHealthSpec,
   futureFitSpec,
   ghostSpec,
+  gitbookSpec,
   gongSpec,
   gorgiasSpec,
   granolaSpec,
@@ -416,6 +434,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   khanAcademySpec,
   kitEmailSpec,
   klimTypeSpec,
+  knowtSpec,
   koFiSpec,
   kolideSpec,
   komootSpec,
@@ -442,6 +461,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   mintlifySpec,
   mistralSpec,
   modernTreasurySpec,
+  monadSpec,
   monzoSpec,
   morphoSpec,
   motherduckSpec,
@@ -455,11 +475,13 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   nucleoIconsSpec,
   ollamaSpec,
   oneMedicalSpec,
+  onxmapsSpec,
   openrouterSpec,
   orbBillingSpec,
   origamiStudioSpec,
   osoHqSpec,
   ouraSpec,
+  outlineSpec,
   overcastSpec,
   paddleSpec,
   paragraphSpec,
@@ -504,6 +526,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   remoteComSpec,
   renderSpec,
   replicateSpec,
+  resySpec,
   riveSpec,
   runwaySpec,
   secureframeSpec,
@@ -512,6 +535,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   shiftnudgeSpec,
   shipbobSpec,
   sketchSpec,
+  sliteSpec,
   snipdSpec,
   sonderSpec,
   sourcegraphSpec,
@@ -520,6 +544,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   speakAppSpec,
   splineSpec,
   spotheroSpec,
+  springHealthSpec,
   stackblitzSpec,
   stanStoreSpec,
   stripePressSpec,
@@ -561,6 +586,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   weaviateSpec,
   whimsicalSpec,
   wiseSpec,
+  withingsSpec,
   workLouderSpec,
   workosSpec,
   worksInProgressSpec,

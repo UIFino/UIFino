@@ -27,6 +27,7 @@ import { balanceAppSpec } from "./websites/balance-app";
 import { basetenSpec } from "./websites/baseten";
 import { beehiivSpec } from "./websites/beehiiv";
 import { bellroySpec } from "./websites/bellroy";
+import { betterstackSpec } from "./websites/betterstack";
 import { bitwardenSpec } from "./websites/bitwarden";
 import { boltNewSpec } from "./websites/bolt-new";
 import { brexSpec } from "./websites/brex";
@@ -34,6 +35,7 @@ import { brilliantSpec } from "./websites/brilliant";
 import { buttondownSpec } from "./websites/buttondown";
 import { calComSpec } from "./websites/cal-com";
 import { cerbosSpec } from "./websites/cerbos";
+import { checklySpec } from "./websites/checkly";
 import { chronicleSpec } from "./websites/chronicle";
 import { claudeSpec } from "./websites/claude";
 import { claySpec } from "./websites/clay";
@@ -125,6 +127,7 @@ import { polarSpec } from "./websites/polar";
 import { polestarSpec } from "./websites/polestar";
 import { posthogSpec } from "./websites/posthog";
 import { prefectSpec } from "./websites/prefect";
+import { prismaSpec } from "./websites/prisma";
 import { privySpec } from "./websites/privy";
 import { prusa3dSpec } from "./websites/prusa-3d";
 import { pylonSpec } from "./websites/pylon";
@@ -211,6 +214,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   basetenSpec,
   beehiivSpec,
   bellroySpec,
+  betterstackSpec,
   bitwardenSpec,
   boltNewSpec,
   brexSpec,
@@ -218,6 +222,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   buttondownSpec,
   calComSpec,
   cerbosSpec,
+  checklySpec,
   chronicleSpec,
   claySpec,
   cleanshotSpec,
@@ -306,6 +311,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   polestarSpec,
   posthogSpec,
   prefectSpec,
+  prismaSpec,
   privySpec,
   prusa3dSpec,
   pylonSpec,

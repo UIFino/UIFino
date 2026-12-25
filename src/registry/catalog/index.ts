@@ -50,6 +50,7 @@ import { bufferSpec } from "./websites/buffer";
 import { busuuSpec } from "./websites/busuu";
 import { buttondownSpec } from "./websites/buttondown";
 import { calComSpec } from "./websites/cal-com";
+import { campsiteBioSpec } from "./websites/campsite-bio";
 import { cannySpec } from "./websites/canny";
 import { carrdSpec } from "./websites/carrd";
 import { cartesiaSpec } from "./websites/cartesia";
@@ -151,6 +152,7 @@ import { infisicalSpec } from "./websites/infisical";
 import { inngestSpec } from "./websites/inngest";
 import { itsNiceThatSpec } from "./websites/its-nice-that";
 import { joshComeauSpec } from "./websites/josh-comeau";
+import { kapwingSpec } from "./websites/kapwing";
 import { keychronSpec } from "./websites/keychron";
 import { khanAcademySpec } from "./websites/khan-academy";
 import { kitEmailSpec } from "./websites/kit-email";
@@ -269,6 +271,7 @@ import { replicateSpec } from "./websites/replicate";
 import { resendSpec } from "./websites/resend";
 import { resySpec } from "./websites/resy";
 import { riveSpec } from "./websites/rive";
+import { riversideSpec } from "./websites/riverside";
 import { robinPoweredSpec } from "./websites/robin-powered";
 import { runwaySpec } from "./websites/runway";
 import { sardineSpec } from "./websites/sardine";
@@ -308,6 +311,7 @@ import { tailscaleSpec } from "./websites/tailscale";
 import { tailwindcssSpec } from "./websites/tailwindcss";
 import { tallySpec } from "./websites/tally";
 import { tanaSpec } from "./websites/tana";
+import { taplioSpec } from "./websites/taplio";
 import { teenageEngineeringSpec } from "./websites/teenage-engineering";
 import { teleportSpec } from "./websites/teleport";
 import { thoropassSpec } from "./websites/thoropass";
@@ -407,6 +411,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   busuuSpec,
   buttondownSpec,
   calComSpec,
+  campsiteBioSpec,
   cannySpec,
   carrdSpec,
   cartesiaSpec,
@@ -507,6 +512,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   inngestSpec,
   itsNiceThatSpec,
   joshComeauSpec,
+  kapwingSpec,
   keychronSpec,
   khanAcademySpec,
   kitEmailSpec,
@@ -621,6 +627,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   replicateSpec,
   resySpec,
   riveSpec,
+  riversideSpec,
   robinPoweredSpec,
   runwaySpec,
   sardineSpec,
@@ -658,6 +665,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   tailwindcssSpec,
   tallySpec,
   tanaSpec,
+  taplioSpec,
   teenageEngineeringSpec,
   teleportSpec,
   thoropassSpec,

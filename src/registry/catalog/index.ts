@@ -11,6 +11,7 @@ import { perplexityAppSpec } from "./apps/perplexity-app";
 import { stravaAppSpec } from "./apps/strava-app";
 import { things3AppSpec } from "./apps/things-3-app";
 import { onePasswordSpec } from "./websites/1password";
+import { affineSpec } from "./websites/affine";
 import { aikidoSecSpec } from "./websites/aikido-sec";
 import { airbnbSpec } from "./websites/airbnb";
 import { airbyteSpec } from "./websites/airbyte";
@@ -72,6 +73,7 @@ import { dashlaneSpec } from "./websites/dashlane";
 import { daylightComputerSpec } from "./websites/daylight-computer";
 import { dbtLabsSpec } from "./websites/dbt-labs";
 import { deepseekSpec } from "./websites/deepseek";
+import { depotSpec } from "./websites/depot";
 import { desmosSpec } from "./websites/desmos";
 import { devinSpec } from "./websites/devin";
 import { dopplerSpec } from "./websites/doppler";
@@ -103,6 +105,7 @@ import { functionHealthSpec } from "./websites/function-health";
 import { ghostSpec } from "./websites/ghost";
 import { gorgiasSpec } from "./websites/gorgias";
 import { groqSpec } from "./websites/groq";
+import { hardcoverSpec } from "./websites/hardcover";
 import { hashnodeSpec } from "./websites/hashnode";
 import { heliconeSpec } from "./websites/helicone";
 import { hexSpec } from "./websites/hex";
@@ -171,6 +174,7 @@ import { planetscaleSpec } from "./websites/planetscale";
 import { playdateSpec } from "./websites/playdate";
 import { playwrightSpec } from "./websites/playwright";
 import { plumGuideSpec } from "./websites/plum-guide";
+import { pocketCastsSpec } from "./websites/pocket-casts";
 import { polarSpec } from "./websites/polar";
 import { polestarSpec } from "./websites/polestar";
 import { poolsideSpec } from "./websites/poolside";
@@ -182,15 +186,18 @@ import { privySpec } from "./websites/privy";
 import { prusa3dSpec } from "./websites/prusa-3d";
 import { puzzleIoSpec } from "./websites/puzzle-io";
 import { pylonSpec } from "./websites/pylon";
+import { quantaMagSpec } from "./websites/quanta-mag";
 import { rabbitTechSpec } from "./websites/rabbit-tech";
 import { rabbySpec } from "./websites/rabby";
 import { radixUiSpec } from "./websites/radix-ui";
 import { railwaySpec } from "./websites/railway";
 import { rampSpec } from "./websites/ramp";
 import { raycastSpec } from "./websites/raycast";
+import { readwiseSpec } from "./websites/readwise";
 import { rechargeSpec } from "./websites/recharge";
 import { recraftSpec } from "./websites/recraft";
 import { refactoringUiSpec } from "./websites/refactoring-ui";
+import { reflectNotesSpec } from "./websites/reflect-notes";
 import { remoteComSpec } from "./websites/remote-com";
 import { renderSpec } from "./websites/render";
 import { replicateSpec } from "./websites/replicate";
@@ -230,6 +237,7 @@ import { totalTypescriptSpec } from "./websites/total-typescript";
 import { trezorSpec } from "./websites/trezor";
 import { triggerDevSpec } from "./websites/trigger-dev";
 import { tripleWhaleSpec } from "./websites/triple-whale";
+import { trunkSpec } from "./websites/trunk";
 import { turnkeySpec } from "./websites/turnkey";
 import { tursoSpec } from "./websites/turso";
 import { twentySpec } from "./websites/twenty";
@@ -262,6 +270,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   notionSpec,
   resendSpec,
   onePasswordSpec,
+  affineSpec,
   aikidoSecSpec,
   airbnbSpec,
   airbyteSpec,
@@ -322,6 +331,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   daylightComputerSpec,
   dbtLabsSpec,
   deepseekSpec,
+  depotSpec,
   desmosSpec,
   devinSpec,
   dopplerSpec,
@@ -353,6 +363,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ghostSpec,
   gorgiasSpec,
   groqSpec,
+  hardcoverSpec,
   hashnodeSpec,
   heliconeSpec,
   hexSpec,
@@ -419,6 +430,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   playdateSpec,
   playwrightSpec,
   plumGuideSpec,
+  pocketCastsSpec,
   polarSpec,
   polestarSpec,
   poolsideSpec,
@@ -430,14 +442,17 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   prusa3dSpec,
   puzzleIoSpec,
   pylonSpec,
+  quantaMagSpec,
   rabbitTechSpec,
   rabbySpec,
   radixUiSpec,
   railwaySpec,
   rampSpec,
+  readwiseSpec,
   rechargeSpec,
   recraftSpec,
   refactoringUiSpec,
+  reflectNotesSpec,
   remoteComSpec,
   renderSpec,
   replicateSpec,
@@ -474,6 +489,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   trezorSpec,
   triggerDevSpec,
   tripleWhaleSpec,
+  trunkSpec,
   turnkeySpec,
   tursoSpec,
   twentySpec,

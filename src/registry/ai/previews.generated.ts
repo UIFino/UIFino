@@ -95,6 +95,7 @@ export const BRAND_PREVIEW_THUMBS: Readonly<Record<string, BrandPreviewThumb>> =
   "notion": { path: "/ai/previews/brand/notion.jpg", width: 960, height: 1280, bytes: 105099, sourceHash: "24a260137bda" },
   "ollama": { path: "/ai/previews/brand/ollama.jpg", width: 960, height: 1280, bytes: 47960, sourceHash: "2a3eb71bbf8a" },
   "one-medical": { path: "/ai/previews/brand/one-medical.jpg", width: 960, height: 1280, bytes: 82739, sourceHash: "1222fbd1e063" },
+  "origami-studio": { path: "/ai/previews/brand/origami-studio.jpg", width: 960, height: 1280, bytes: 63807, sourceHash: "e801477ddaf3" },
   "oura": { path: "/ai/previews/brand/oura.jpg", width: 960, height: 1280, bytes: 99560, sourceHash: "9b598bba38c4" },
   "paddle": { path: "/ai/previews/brand/paddle.jpg", width: 960, height: 1280, bytes: 66103, sourceHash: "13c123f5aa4f" },
   "peak-design": { path: "/ai/previews/brand/peak-design.jpg", width: 960, height: 1280, bytes: 49815, sourceHash: "b034621e6418" },

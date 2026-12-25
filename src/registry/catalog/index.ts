@@ -97,6 +97,7 @@ import { nothingSpec } from "./websites/nothing";
 import { notionSpec } from "./websites/notion";
 import { ollamaSpec } from "./websites/ollama";
 import { oneMedicalSpec } from "./websites/one-medical";
+import { origamiStudioSpec } from "./websites/origami-studio";
 import { ouraSpec } from "./websites/oura";
 import { paddleSpec } from "./websites/paddle";
 import { peakDesignSpec } from "./websites/peak-design";
@@ -257,6 +258,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   nothingSpec,
   ollamaSpec,
   oneMedicalSpec,
+  origamiStudioSpec,
   ouraSpec,
   paddleSpec,
   peakDesignSpec,

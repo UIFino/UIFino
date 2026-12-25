@@ -39,6 +39,7 @@ import { bettermodeSpec } from "./websites/bettermode";
 import { betterstackSpec } from "./websites/betterstack";
 import { bitwardenSpec } from "./websites/bitwarden";
 import { blackForestLabsSpec } from "./websites/black-forest-labs";
+import { blueBottleSpec } from "./websites/blue-bottle";
 import { boltNewSpec } from "./websites/bolt-new";
 import { bootDevSpec } from "./websites/boot-dev";
 import { braintrustSpec } from "./websites/braintrust";
@@ -109,6 +110,7 @@ import { exaSpec } from "./websites/exa";
 import { exercismSpec } from "./websites/exercism";
 import { falAiSpec } from "./websites/fal-ai";
 import { familyWalletSpec } from "./websites/family-wallet";
+import { fellowCoffeeSpec } from "./websites/fellow-coffee";
 import { feltSpec } from "./websites/felt";
 import { fernSpec } from "./websites/fern";
 import { feverUpSpec } from "./websites/fever-up";
@@ -188,6 +190,7 @@ import { monadSpec } from "./websites/monad";
 import { monzoSpec } from "./websites/monzo";
 import { morphoSpec } from "./websites/morpho";
 import { motherduckSpec } from "./websites/motherduck";
+import { mutinySpec } from "./websites/mutiny";
 import { mymindSpec } from "./websites/mymind";
 import { navanSpec } from "./websites/navan";
 import { neonSpec } from "./websites/neon";
@@ -198,6 +201,7 @@ import { nothingSpec } from "./websites/nothing";
 import { notionSpec } from "./websites/notion";
 import { novuSpec } from "./websites/novu";
 import { nucleoIconsSpec } from "./websites/nucleo-icons";
+import { olipopSpec } from "./websites/olipop";
 import { ollamaSpec } from "./websites/ollama";
 import { oneMedicalSpec } from "./websites/one-medical";
 import { onxmapsSpec } from "./websites/onxmaps";
@@ -208,8 +212,10 @@ import { osoHqSpec } from "./websites/oso-hq";
 import { ouraSpec } from "./websites/oura";
 import { outlineSpec } from "./websites/outline";
 import { overcastSpec } from "./websites/overcast";
+import { oxcSpec } from "./websites/oxc";
 import { paddleSpec } from "./websites/paddle";
 import { parafinSpec } from "./websites/parafin";
+import { paraformSpec } from "./websites/paraform";
 import { paragraphSpec } from "./websites/paragraph";
 import { pasteAppSpec } from "./websites/paste-app";
 import { peakDesignSpec } from "./websites/peak-design";
@@ -263,6 +269,7 @@ import { replicateSpec } from "./websites/replicate";
 import { resendSpec } from "./websites/resend";
 import { resySpec } from "./websites/resy";
 import { riveSpec } from "./websites/rive";
+import { robinPoweredSpec } from "./websites/robin-powered";
 import { runwaySpec } from "./websites/runway";
 import { sardineSpec } from "./websites/sardine";
 import { secureframeSpec } from "./websites/secureframe";
@@ -313,6 +320,7 @@ import { trezorSpec } from "./websites/trezor";
 import { triggerDevSpec } from "./websites/trigger-dev";
 import { tripleWhaleSpec } from "./websites/triple-whale";
 import { tropicSpec } from "./websites/tropic";
+import { trpcSpec } from "./websites/trpc";
 import { trunkSpec } from "./websites/trunk";
 import { turnkeySpec } from "./websites/turnkey";
 import { tursoSpec } from "./websites/turso";
@@ -326,6 +334,7 @@ import { upstashSpec } from "./websites/upstash";
 import { v0Spec } from "./websites/v0";
 import { vendureSpec } from "./websites/vendure";
 import { vercelSpec } from "./websites/vercel";
+import { verveCoffeeSpec } from "./websites/verve-coffee";
 import { wakingUpSpec } from "./websites/waking-up";
 import { wallpaperMagSpec } from "./websites/wallpaper-mag";
 import { wanderSpec } from "./websites/wander";
@@ -340,9 +349,11 @@ import { workLouderSpec } from "./websites/work-louder";
 import { workosSpec } from "./websites/workos";
 import { worksInProgressSpec } from "./websites/works-in-progress";
 import { xataSpec } from "./websites/xata";
+import { yotpoSpec } from "./websites/yotpo";
 import { youformSpec } from "./websites/youform";
 import { zeroFastingSpec } from "./websites/zero-fasting";
 import { zipHqSpec } from "./websites/zip-hq";
+import { zodSpec } from "./websites/zod";
 
 export * from "./_taxonomy";
 export * from "./portrait";
@@ -385,6 +396,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   betterstackSpec,
   bitwardenSpec,
   blackForestLabsSpec,
+  blueBottleSpec,
   boltNewSpec,
   bootDevSpec,
   braintrustSpec,
@@ -454,6 +466,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   exercismSpec,
   falAiSpec,
   familyWalletSpec,
+  fellowCoffeeSpec,
   feltSpec,
   fernSpec,
   feverUpSpec,
@@ -532,6 +545,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   monzoSpec,
   morphoSpec,
   motherduckSpec,
+  mutinySpec,
   mymindSpec,
   navanSpec,
   neonSpec,
@@ -541,6 +555,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   nothingSpec,
   novuSpec,
   nucleoIconsSpec,
+  olipopSpec,
   ollamaSpec,
   oneMedicalSpec,
   onxmapsSpec,
@@ -551,8 +566,10 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ouraSpec,
   outlineSpec,
   overcastSpec,
+  oxcSpec,
   paddleSpec,
   parafinSpec,
+  paraformSpec,
   paragraphSpec,
   pasteAppSpec,
   peakDesignSpec,
@@ -604,6 +621,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   replicateSpec,
   resySpec,
   riveSpec,
+  robinPoweredSpec,
   runwaySpec,
   sardineSpec,
   secureframeSpec,
@@ -652,6 +670,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   triggerDevSpec,
   tripleWhaleSpec,
   tropicSpec,
+  trpcSpec,
   trunkSpec,
   turnkeySpec,
   tursoSpec,
@@ -664,6 +683,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   upstashSpec,
   v0Spec,
   vendureSpec,
+  verveCoffeeSpec,
   wakingUpSpec,
   wallpaperMagSpec,
   wanderSpec,
@@ -678,9 +698,11 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   workosSpec,
   worksInProgressSpec,
   xataSpec,
+  yotpoSpec,
   youformSpec,
   zeroFastingSpec,
-  zipHqSpec
+  zipHqSpec,
+  zodSpec
 ];
 
 export const APP_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [

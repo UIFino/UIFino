@@ -22,6 +22,7 @@ import { arenaSpec } from "./websites/arena";
 import { ashbySpec } from "./websites/ashby";
 import { asteriskMagSpec } from "./websites/asterisk-mag";
 import { astroSpec } from "./websites/astro";
+import { augmentCodeSpec } from "./websites/augment-code";
 import { axiomSpec } from "./websites/axiom";
 import { balanceAppSpec } from "./websites/balance-app";
 import { basetenSpec } from "./websites/baseten";
@@ -57,6 +58,7 @@ import { cursorSpec } from "./websites/cursor";
 import { dashlaneSpec } from "./websites/dashlane";
 import { daylightComputerSpec } from "./websites/daylight-computer";
 import { desmosSpec } from "./websites/desmos";
+import { devinSpec } from "./websites/devin";
 import { dopplerSpec } from "./websites/doppler";
 import { dragonflySpec } from "./websites/dragonfly";
 import { drizzleSpec } from "./websites/drizzle";
@@ -85,6 +87,7 @@ import { gorgiasSpec } from "./websites/gorgias";
 import { groqSpec } from "./websites/groq";
 import { hashnodeSpec } from "./websites/hashnode";
 import { hexSpec } from "./websites/hex";
+import { huggingfaceSpec } from "./websites/huggingface";
 import { infisicalSpec } from "./websites/infisical";
 import { joshComeauSpec } from "./websites/josh-comeau";
 import { khanAcademySpec } from "./websites/khan-academy";
@@ -222,6 +225,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ashbySpec,
   asteriskMagSpec,
   astroSpec,
+  augmentCodeSpec,
   axiomSpec,
   balanceAppSpec,
   basetenSpec,
@@ -256,6 +260,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   dashlaneSpec,
   daylightComputerSpec,
   desmosSpec,
+  devinSpec,
   dopplerSpec,
   dragonflySpec,
   drizzleSpec,
@@ -284,6 +289,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   groqSpec,
   hashnodeSpec,
   hexSpec,
+  huggingfaceSpec,
   infisicalSpec,
   joshComeauSpec,
   khanAcademySpec,

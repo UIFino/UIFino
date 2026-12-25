@@ -1,0 +1,33 @@
+lipu Linku · website design reference (captured 2026-12-25 UTC)
+Source: https://linku.la/
+Color / Grid: https://linku.la/?q=color
+Animal / Compact: https://linku.la/?q=animal
+The layout mode is a native local view preference; the URL alone does not select Compact. Two views of one website. Not affiliated with or endorsed by Linku.
+
+Interface and original brand assets: lipu Linku contributors / the Toki Pona community. GPL-3.0. Source revision and notice:
+https://github.com/lipu-linku/lipu/tree/f30b397705f686a7069948738a4990f62d6fa9f4
+https://github.com/lipu-linku/lipu/blob/f30b397705f686a7069948738a4990f62d6fa9f4/LICENSE
+The two unmodified site PNGs are source files themselves. The inline SVG merely switches between the genuine light/dark variants in the catalog theme; it does not trace the logo. Their source is src/lib/assets/icon-light.png and icon-dark.png at that revision. Names and marks identify the reference only; no trademark rights are asserted.
+
+Community-generated definitions, labels and dictionary data: sona Linku contributors and translators. CC BY-SA 4.0 International. The dictionary data as shown, including their cropped presentation, remain under CC BY-SA 4.0. The surrounding interface and separately credited elements retain their respective licenses. This is not a relicensing of upstream software, brands, fonts or third-party elements.
+https://github.com/lipu-linku/sona/tree/6b33efd2db7ee3c05d49c9bacc582ba1dba48931
+https://creativecommons.org/licenses/by-sa/4.0/
+Changes: ordinary browser captures of the public English root and native search/view choices, JPEG conversion, a 2:1 reduction of the cover, and rectangular section crops. No altered definitions or rendered glyphs; no complete data export. Headwords, usage category and usage percentages appear in their original interface context. Root cards do not reproduce the separate book-definition fields.
+
+Rendered scripts:
+- Toki Pona and sitelen pona were created by Sonja Lang. No pages or illustrations have been extracted from books. The sitelen pona shapes seen here are the website's rendered glyphs from sitelen seli kiwen mono asuki, by jan Lepeka / Rebecca G. Bettencourt, Copyright (c) 2022 Kreative Software. SIL Open Font License 1.1. No font files are distributed.
+  https://github.com/kreativekorp/sitelen-seli-kiwen
+  https://www.kreativekorp.com/software/fonts/sitelenselikiwen/
+  https://openfontlicense.org/open-font-license-official-text/
+- The secondary script sample in the desktop settings uses sitelen sitelen open. Encoding: jan lili Enta; original glyphs: jan Josan / Jonathan Gabel. CC BY 4.0. Only the incidental label is present in the original screen, not the font or a standalone graphic.
+  https://github.com/lipu-linku/sona/blob/6b33efd2db7ee3c05d49c9bacc582ba1dba48931/data/fonts/sitelen%20sitelen%20open.toml
+  https://github.com/AromaticWaffle/AromaticWaffle.github.io/tree/main/sp-font-maker
+  https://jonathangabel.com/license/
+  https://creativecommons.org/licenses/by/4.0/
+- The Latin body uses the browser's actual system-sans stack; no system fonts are redistributed.
+
+Navigation and controls: Lucide contributors (ISC), including the applicable Feather icon copyrights (MIT, Cole Bemis), https://lucide.dev/license ; Pictogrammers' Material Design Icons, visible format-font and wrench-outline, used incidentally in their original UI; Apache 2.0 and the collection notice: https://github.com/Templarian/MaterialDesign/blob/master/LICENSE . No icon pack, audio, hand signs, animation, hidden serialized book metadata, remote font file or third-party book content is republished.
+
+Coverage: the cover is the first 1920 CSS pixels of the unfiltered 129-entry grid, not a complete copy. On the original 390 × 844 unfiltered view the fixed bottom controls obstruct part of the final entry. The two selected learning searches include ALL four or six matches with room above the bottom controls; none of their text is hidden. Native source whitespace and the source's pale compact-category color are retained, not filled or retouched. The CSS border in the dark companion palette is the translucent white boundary composited onto the source canvas.
+
+Compact mobile preview recapture: the animal search uses a real tall 390 × 1040 CSS-pixel viewport (780 × 2080 DPR2), rather than an ordinary 390 × 844 phone viewport, to allow the narrow catalog overlay to be scrolled clear of the final definition. The original 390 × 844 capture remains in the QA evidence. All six entries keep their exact text, geometry, font and color; the first 429 CSS pixels match the original native image RGB pixels exactly. The source bottom controls naturally move from y=780 to y=976 with the viewport, remain 48px tall, and the native menu focus ring from choosing Compact is shown. No DOM or CSS changes, image padding, scaling, stitching, extra words or books.

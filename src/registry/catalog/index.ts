@@ -19,6 +19,7 @@ import { allHandsSpec } from "./websites/all-hands";
 import { analogueSpec } from "./websites/analogue";
 import { anyscaleSpec } from "./websites/anyscale";
 import { appleSpec } from "./websites/apple";
+import { arkUiSpec } from "./websites/ark-ui";
 import { ashbySpec } from "./websites/ashby";
 import { asteriskMagSpec } from "./websites/asterisk-mag";
 import { axiomSpec } from "./websites/axiom";
@@ -92,6 +93,7 @@ import { layersSpec } from "./websites/layers";
 import { lemonSqueezySpec } from "./websites/lemon-squeezy";
 import { lightdashSpec } from "./websites/lightdash";
 import { linearSpec } from "./websites/linear";
+import { linkuSpec } from "./websites/linku";
 import { localSendSpec } from "./websites/localsend";
 import { lottiefilesSpec } from "./websites/lottiefiles";
 import { lucideSpec } from "./websites/lucide";
@@ -212,6 +214,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   analogueSpec,
   anyscaleSpec,
   appleSpec,
+  arkUiSpec,
   ashbySpec,
   asteriskMagSpec,
   axiomSpec,
@@ -283,6 +286,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   layersSpec,
   lemonSqueezySpec,
   lightdashSpec,
+  linkuSpec,
   localSendSpec,
   lottiefilesSpec,
   lucideSpec,

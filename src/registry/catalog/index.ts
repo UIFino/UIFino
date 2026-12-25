@@ -33,6 +33,7 @@ import { balanceAppSpec } from "./websites/balance-app";
 import { basetenSpec } from "./websites/baseten";
 import { beehiivSpec } from "./websites/beehiiv";
 import { bellroySpec } from "./websites/bellroy";
+import { bettermentSpec } from "./websites/betterment";
 import { betterstackSpec } from "./websites/betterstack";
 import { bitwardenSpec } from "./websites/bitwarden";
 import { blackForestLabsSpec } from "./websites/black-forest-labs";
@@ -105,6 +106,7 @@ import { falAiSpec } from "./websites/fal-ai";
 import { familyWalletSpec } from "./websites/family-wallet";
 import { feltSpec } from "./websites/felt";
 import { fernSpec } from "./websites/fern";
+import { fiberySpec } from "./websites/fibery";
 import { filloutSpec } from "./websites/fillout";
 import { fireshipSpec } from "./websites/fireship";
 import { fivetranSpec } from "./websites/fivetran";
@@ -125,6 +127,7 @@ import { granolaSpec } from "./websites/granola";
 import { groqSpec } from "./websites/groq";
 import { hardcoverSpec } from "./websites/hardcover";
 import { hashnodeSpec } from "./websites/hashnode";
+import { hasselbladSpec } from "./websites/hasselblad";
 import { heliconeSpec } from "./websites/helicone";
 import { hexSpec } from "./websites/hex";
 import { hugeiconsSpec } from "./websites/hugeicons";
@@ -136,6 +139,7 @@ import { infisicalSpec } from "./websites/infisical";
 import { inngestSpec } from "./websites/inngest";
 import { itsNiceThatSpec } from "./websites/its-nice-that";
 import { joshComeauSpec } from "./websites/josh-comeau";
+import { keychronSpec } from "./websites/keychron";
 import { khanAcademySpec } from "./websites/khan-academy";
 import { kitEmailSpec } from "./websites/kit-email";
 import { klimTypeSpec } from "./websites/klim-type";
@@ -172,6 +176,7 @@ import { monzoSpec } from "./websites/monzo";
 import { morphoSpec } from "./websites/morpho";
 import { motherduckSpec } from "./websites/motherduck";
 import { mymindSpec } from "./websites/mymind";
+import { navanSpec } from "./websites/navan";
 import { neonSpec } from "./websites/neon";
 import { nextjsSpec } from "./websites/nextjs";
 import { ngrokSpec } from "./websites/ngrok";
@@ -191,6 +196,7 @@ import { ouraSpec } from "./websites/oura";
 import { outlineSpec } from "./websites/outline";
 import { overcastSpec } from "./websites/overcast";
 import { paddleSpec } from "./websites/paddle";
+import { parafinSpec } from "./websites/parafin";
 import { paragraphSpec } from "./websites/paragraph";
 import { peakDesignSpec } from "./websites/peak-design";
 import { permitIoSpec } from "./websites/permit-io";
@@ -229,6 +235,7 @@ import { raycastSpec } from "./websites/raycast";
 import { readwiseSpec } from "./websites/readwise";
 import { rechargeSpec } from "./websites/recharge";
 import { recraftSpec } from "./websites/recraft";
+import { recurlySpec } from "./websites/recurly";
 import { refactoringUiSpec } from "./websites/refactoring-ui";
 import { reflectNotesSpec } from "./websites/reflect-notes";
 import { remoteComSpec } from "./websites/remote-com";
@@ -244,12 +251,15 @@ import { senjaSpec } from "./websites/senja";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
 import { shiftnudgeSpec } from "./websites/shiftnudge";
 import { shipbobSpec } from "./websites/shipbob";
+import { shortcutSpec } from "./websites/shortcut";
 import { sketchSpec } from "./websites/sketch";
 import { sliteSpec } from "./websites/slite";
+import { snapmakerSpec } from "./websites/snapmaker";
 import { snipdSpec } from "./websites/snipd";
 import { sonderSpec } from "./websites/sonder";
 import { sourcegraphSpec } from "./websites/sourcegraph";
 import { spaceliftSpec } from "./websites/spacelift";
+import { spacexSpec } from "./websites/spacex";
 import { spanIoSpec } from "./websites/span-io";
 import { speakAppSpec } from "./websites/speak-app";
 import { splineSpec } from "./websites/spline";
@@ -274,6 +284,7 @@ import { teenageEngineeringSpec } from "./websites/teenage-engineering";
 import { teleportSpec } from "./websites/teleport";
 import { tiaHealthSpec } from "./websites/tia-health";
 import { timescaleSpec } from "./websites/timescale";
+import { todoistSpec } from "./websites/todoist";
 import { togetherAiSpec } from "./websites/together-ai";
 import { totalTypescriptSpec } from "./websites/total-typescript";
 import { trezorSpec } from "./websites/trezor";
@@ -342,6 +353,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   basetenSpec,
   beehiivSpec,
   bellroySpec,
+  bettermentSpec,
   betterstackSpec,
   bitwardenSpec,
   blackForestLabsSpec,
@@ -413,6 +425,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   familyWalletSpec,
   feltSpec,
   fernSpec,
+  fiberySpec,
   filloutSpec,
   fireshipSpec,
   fivetranSpec,
@@ -433,6 +446,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   groqSpec,
   hardcoverSpec,
   hashnodeSpec,
+  hasselbladSpec,
   heliconeSpec,
   hexSpec,
   hugeiconsSpec,
@@ -444,6 +458,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   inngestSpec,
   itsNiceThatSpec,
   joshComeauSpec,
+  keychronSpec,
   khanAcademySpec,
   kitEmailSpec,
   klimTypeSpec,
@@ -479,6 +494,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   morphoSpec,
   motherduckSpec,
   mymindSpec,
+  navanSpec,
   neonSpec,
   nextjsSpec,
   ngrokSpec,
@@ -497,6 +513,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   outlineSpec,
   overcastSpec,
   paddleSpec,
+  parafinSpec,
   paragraphSpec,
   peakDesignSpec,
   permitIoSpec,
@@ -534,6 +551,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   readwiseSpec,
   rechargeSpec,
   recraftSpec,
+  recurlySpec,
   refactoringUiSpec,
   reflectNotesSpec,
   remoteComSpec,
@@ -548,12 +566,15 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   shadcnUiSpec,
   shiftnudgeSpec,
   shipbobSpec,
+  shortcutSpec,
   sketchSpec,
   sliteSpec,
+  snapmakerSpec,
   snipdSpec,
   sonderSpec,
   sourcegraphSpec,
   spaceliftSpec,
+  spacexSpec,
   spanIoSpec,
   speakAppSpec,
   splineSpec,
@@ -576,6 +597,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   teleportSpec,
   tiaHealthSpec,
   timescaleSpec,
+  todoistSpec,
   togetherAiSpec,
   totalTypescriptSpec,
   trezorSpec,

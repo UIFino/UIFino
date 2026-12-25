@@ -135,6 +135,7 @@ import { prefectSpec } from "./websites/prefect";
 import { protonSpec } from "./websites/proton";
 import { puddingCoolSpec } from "./websites/pudding-cool";
 import { pulumiSpec } from "./websites/pulumi";
+import { quizfreelySpec } from "./websites/quizfreely";
 import { rabbitTechSpec } from "./websites/rabbit-tech";
 import { radixUiSpec } from "./websites/radix-ui";
 import { railwaySpec } from "./websites/railway";
@@ -160,6 +161,7 @@ import { supabaseSpec } from "./websites/supabase";
 import { superProductivitySpec } from "./websites/super-productivity";
 import { superhumanSpec } from "./websites/superhuman";
 import { svelteSpec } from "./websites/svelte";
+import { svgPathEditorSpec } from "./websites/svg-path-editor";
 import { svgomgSpec } from "./websites/svgomg";
 import { sympySpec } from "./websites/sympy";
 import { tailscaleSpec } from "./websites/tailscale";
@@ -323,6 +325,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   protonSpec,
   puddingCoolSpec,
   pulumiSpec,
+  quizfreelySpec,
   rabbitTechSpec,
   radixUiSpec,
   railwaySpec,
@@ -344,6 +347,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   superProductivitySpec,
   superhumanSpec,
   svelteSpec,
+  svgPathEditorSpec,
   svgomgSpec,
   sympySpec,
   tailscaleSpec,

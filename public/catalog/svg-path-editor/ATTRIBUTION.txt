@@ -1,0 +1,84 @@
+SVG Path Editor — genuine native vector editing and Preview study.
+Source app: https://yqnn.github.io/svg-path-editor/
+Author: Yann Armelin and contributors (the original page names Yann Armelin).
+Upstream software and its source artwork: GNU Affero GPL version 3
+(the actual current AGPL-3.0 license; not an earlier Apache license).
+Full upstream license reproduced unchanged in AGPL-3.0.txt. No endorsement.
+Fixed corresponding source, before the actual deployment:
+https://github.com/Yqnn/svg-path-editor/tree/30b6b463a8b1142da00fabdae87f1cf40b07ec05
+Source at 2026-12-23 12:18:04 CET.
+Deployment commit: https://github.com/Yqnn/svg-path-editor/tree/f1b12e6a718ca53d51721dfea5cccc3fff5d0ea3
+2026-12-23 12:57:17 CET, built from master. Live index HTML and deployed
+index are byte-identical (SHA-256 9a935c5cf3e28bb57fd1213f27f7a9adb4d9ebac77ef679dd02174fa37476bfb).
+Live stylesheet and deployed stylesheet are byte-identical:
+0504e452db00d54d98da9e9d9ddf010961da40c48d99c96cb0d4ae99e24db4fa.
+The source deployment script builds master and records the resulting pages
+tree. A later 2026-12-23 source commit e33257ebfe67620ffb3a546ca7e58ff2ad1e26a0
+followed the deployment; both source LICENSE files have SHA-256
+2d9b3ed58a0acfbc1197291d1aebfdf40c585fc242768131e69f8d5c904cfe1a.
+We do not claim a byte match between the whole compiled app and a later
+source revision. The fixed upstream source is publicly available, and this
+visual study is not a modified or redistributed running network version.
+The study preserves applicable upstream rights/licensing for depicted UI;
+no font binary, source application bundle, or separate icon library is
+redistributed in the gallery.
+
+The gallery mark.png is the actual 152px public official app icon, not a
+reconstruction. It is used unchanged to identify the original project and
+link to its source, not to name or brand UIFino or an affiliated service.
+https://yqnn.github.io/svg-path-editor/assets/icons/icon-152x152-cropped.png
+https://github.com/Yqnn/svg-path-editor/blob/e33257ebfe67620ffb3a546ca7e58ff2ad1e26a0/public/assets/icons/icon-152x152-cropped.png
+Both have SHA-256 825e40692636c496638738625907e4d364d30cd13be39db1c701517ff8fb66ff.
+The live official favicon.ico also exactly matches deployment and corresponding
+source, SHA-256 4ef967b5d62fbe0b97cf03ff1b455a80a69ce8d63995bf03e90ede06f5874b9a.
+No separate mark exclusion was identified in the upstream source; no broader
+trademark rights are asserted. The icon is only the original project identifier.
+
+The source UI uses Roboto (SIL OFL 1.1) and Google Material Icons (Apache 2.0).
+The original upstream license notices are reproduced in ROBOTO-OFL.txt and
+MATERIAL-ICONS-LICENSE.txt. Font/icon source projects:
+https://github.com/google/fonts/tree/main/ofl/roboto
+https://github.com/google/material-design-icons
+The original footer includes a contextual GitHub project link and sponsor
+heart icon, not third-party client or partner art; it was not extracted or
+used as a gallery mark. The source link points to the original GitHub project.
+GitHub retains its trademarks and artwork; its brand guidance permits the
+original mark as a GitHub project link. No upstream AGPL claim is made over
+GitHub's own mark; no endorsement or separate GitHub branding is intended.
+https://brand.github.com/foundations/logo
+https://docs.github.com/en/site-policy/other-site-policies/github-logo-policy
+
+One harmless ordinary closed quadratic curve was entered through the actual
+native text field (no external artwork). Editing uses the gray grid and
+source control lines; Preview uses the same black filled curve on white.
+Two genuine native states of one public URL, not two public routes.
+At 1440x900 CSS px the original 310px inspector remains on the left;
+at 390x844 it alternates legitimately between the full-width inspector
+and full-width canvas. A genuine mobile editing-canvas QA image confirms
+the alternate state before selecting Preview. The original mobile floating action controls stay at the top. In one native
+mobile correction, the visible viewBox Y field changed from 19 to -30;
+actual native viewBox 9 -30 82 177.5 retains the exact same path. The full
+contour is now clear at x4.76–385.23 and y237.81–428.05 CSS px, with the
+original top controls ending by y60 and bottom tools starting at y624.
+The selected original inspector capture remains unchanged at its initial
+Zoom to Fit state; the new mobile Preview and its supplementary native
+editing-canvas QA show the repositioned viewBox. No DOM,
+stylesheet, viewport capture, overlay or path renderer was artificially
+changed. The usual source app's automatic analytics and fonts loaded;
+no links to outside works, account, file upload, export, or sharing were
+activated. No default drawing appears in these visual captures.
+
+Captured 2026-12-24 at actual DPR 2, CSS 1440x900 desktop and 390x844
+mobile. Full 4:4:4 JPEG screenshots derive from complete native viewport
+pixels. The cover is actual 1440x1920 CSS portrait viewport at DPR2,
+downsampled exactly 2:1 with Lanczos. Slices are native full-width
+desktop bands, not independently rendered reproductions. The measured
+color aliases are not official developer CSS variable names. The dark
+grid and white preview canvas are genuine; editorial light palette is
+not a claim of a separately captured source application theme.
+
+中文：原版 SVG Path Editor 官方工作台（GNU AGPLv3），原标识与明确上游源码
+及完整许可保留。仅普通本地闭合曲线，真实编辑和填充预览两态，同一地址、
+不重复计数。手机由原生箭头切换完整的面板与画布，不裁桌面拼接。没有外部
+作品、上传、分享、账户资料、字体二进制或独立第三方图标再分发。原站底部
+真实 GitHub 出处链接仅以完整上下文出现，原权利仍归 GitHub。

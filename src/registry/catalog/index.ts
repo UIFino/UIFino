@@ -32,6 +32,7 @@ import { bitwardenSpec } from "./websites/bitwarden";
 import { boltNewSpec } from "./websites/bolt-new";
 import { brexSpec } from "./websites/brex";
 import { brilliantSpec } from "./websites/brilliant";
+import { busuuSpec } from "./websites/busuu";
 import { buttondownSpec } from "./websites/buttondown";
 import { calComSpec } from "./websites/cal-com";
 import { cerbosSpec } from "./websites/cerbos";
@@ -84,6 +85,7 @@ import { hashnodeSpec } from "./websites/hashnode";
 import { hexSpec } from "./websites/hex";
 import { infisicalSpec } from "./websites/infisical";
 import { joshComeauSpec } from "./websites/josh-comeau";
+import { khanAcademySpec } from "./websites/khan-academy";
 import { kitEmailSpec } from "./websites/kit-email";
 import { klimTypeSpec } from "./websites/klim-type";
 import { langfuseSpec } from "./websites/langfuse";
@@ -150,6 +152,7 @@ import { runwaySpec } from "./websites/runway";
 import { secureframeSpec } from "./websites/secureframe";
 import { semgrepSpec } from "./websites/semgrep";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
+import { shiftnudgeSpec } from "./websites/shiftnudge";
 import { sketchSpec } from "./websites/sketch";
 import { sourcegraphSpec } from "./websites/sourcegraph";
 import { speakAppSpec } from "./websites/speak-app";
@@ -169,6 +172,7 @@ import { teenageEngineeringSpec } from "./websites/teenage-engineering";
 import { teleportSpec } from "./websites/teleport";
 import { timescaleSpec } from "./websites/timescale";
 import { togetherAiSpec } from "./websites/together-ai";
+import { totalTypescriptSpec } from "./websites/total-typescript";
 import { trezorSpec } from "./websites/trezor";
 import { triggerDevSpec } from "./websites/trigger-dev";
 import { turnkeySpec } from "./websites/turnkey";
@@ -224,6 +228,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   boltNewSpec,
   brexSpec,
   brilliantSpec,
+  busuuSpec,
   buttondownSpec,
   calComSpec,
   cerbosSpec,
@@ -275,6 +280,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   hexSpec,
   infisicalSpec,
   joshComeauSpec,
+  khanAcademySpec,
   kitEmailSpec,
   klimTypeSpec,
   langfuseSpec,
@@ -337,6 +343,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   secureframeSpec,
   semgrepSpec,
   shadcnUiSpec,
+  shiftnudgeSpec,
   sketchSpec,
   sourcegraphSpec,
   speakAppSpec,
@@ -354,6 +361,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   teleportSpec,
   timescaleSpec,
   togetherAiSpec,
+  totalTypescriptSpec,
   trezorSpec,
   triggerDevSpec,
   turnkeySpec,

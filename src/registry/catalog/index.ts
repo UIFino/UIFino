@@ -75,6 +75,7 @@ import { exaSpec } from "./websites/exa";
 import { falAiSpec } from "./websites/fal-ai";
 import { familyWalletSpec } from "./websites/family-wallet";
 import { feltSpec } from "./websites/felt";
+import { fernSpec } from "./websites/fern";
 import { fireshipSpec } from "./websites/fireship";
 import { flightySpec } from "./websites/flighty";
 import { flipperZeroSpec } from "./websites/flipper-zero";
@@ -100,6 +101,7 @@ import { layersSpec } from "./websites/layers";
 import { lemonSqueezySpec } from "./websites/lemon-squeezy";
 import { linearSpec } from "./websites/linear";
 import { loomSpec } from "./websites/loom";
+import { loopsSpec } from "./websites/loops";
 import { lumaSpec } from "./websites/luma";
 import { mavenClinicSpec } from "./websites/maven-clinic";
 import { mavenCourseSpec } from "./websites/maven-course";
@@ -119,6 +121,7 @@ import { ngrokSpec } from "./websites/ngrok";
 import { northflankSpec } from "./websites/northflank";
 import { nothingSpec } from "./websites/nothing";
 import { notionSpec } from "./websites/notion";
+import { novuSpec } from "./websites/novu";
 import { ollamaSpec } from "./websites/ollama";
 import { oneMedicalSpec } from "./websites/one-medical";
 import { openrouterSpec } from "./websites/openrouter";
@@ -172,6 +175,7 @@ import { stripePressSpec } from "./websites/stripe-press";
 import { substackSpec } from "./websites/substack";
 import { supabaseSpec } from "./websites/supabase";
 import { superhumanSpec } from "./websites/superhuman";
+import { svixSpec } from "./websites/svix";
 import { swellStoreSpec } from "./websites/swell-store";
 import { synthesisSpec } from "./websites/synthesis";
 import { tailscaleSpec } from "./websites/tailscale";
@@ -281,6 +285,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   falAiSpec,
   familyWalletSpec,
   feltSpec,
+  fernSpec,
   fireshipSpec,
   flightySpec,
   flipperZeroSpec,
@@ -305,6 +310,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   layersSpec,
   lemonSqueezySpec,
   loomSpec,
+  loopsSpec,
   lumaSpec,
   mavenClinicSpec,
   mavenCourseSpec,
@@ -323,6 +329,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ngrokSpec,
   northflankSpec,
   nothingSpec,
+  novuSpec,
   ollamaSpec,
   oneMedicalSpec,
   openrouterSpec,
@@ -372,6 +379,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   stripePressSpec,
   substackSpec,
   superhumanSpec,
+  svixSpec,
   swellStoreSpec,
   synthesisSpec,
   tailscaleSpec,

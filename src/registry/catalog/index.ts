@@ -31,6 +31,7 @@ import { bellroySpec } from "./websites/bellroy";
 import { betterstackSpec } from "./websites/betterstack";
 import { bitwardenSpec } from "./websites/bitwarden";
 import { boltNewSpec } from "./websites/bolt-new";
+import { braintrustSpec } from "./websites/braintrust";
 import { brexSpec } from "./websites/brex";
 import { brilliantSpec } from "./websites/brilliant";
 import { bufferSpec } from "./websites/buffer";
@@ -89,9 +90,11 @@ import { ghostSpec } from "./websites/ghost";
 import { gorgiasSpec } from "./websites/gorgias";
 import { groqSpec } from "./websites/groq";
 import { hashnodeSpec } from "./websites/hashnode";
+import { heliconeSpec } from "./websites/helicone";
 import { hexSpec } from "./websites/hex";
 import { huggingfaceSpec } from "./websites/huggingface";
 import { infisicalSpec } from "./websites/infisical";
+import { inngestSpec } from "./websites/inngest";
 import { joshComeauSpec } from "./websites/josh-comeau";
 import { khanAcademySpec } from "./websites/khan-academy";
 import { kitEmailSpec } from "./websites/kit-email";
@@ -242,6 +245,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   betterstackSpec,
   bitwardenSpec,
   boltNewSpec,
+  braintrustSpec,
   brexSpec,
   brilliantSpec,
   bufferSpec,
@@ -299,9 +303,11 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   gorgiasSpec,
   groqSpec,
   hashnodeSpec,
+  heliconeSpec,
   hexSpec,
   huggingfaceSpec,
   infisicalSpec,
+  inngestSpec,
   joshComeauSpec,
   khanAcademySpec,
   kitEmailSpec,

@@ -114,6 +114,7 @@ import { hexSpec } from "./websites/hex";
 import { hugeiconsSpec } from "./websites/hugeicons";
 import { huggingfaceSpec } from "./websites/huggingface";
 import { humeAiSpec } from "./websites/hume-ai";
+import { hypefurySpec } from "./websites/hypefury";
 import { increaseSpec } from "./websites/increase";
 import { infisicalSpec } from "./websites/infisical";
 import { inngestSpec } from "./websites/inngest";
@@ -121,6 +122,7 @@ import { joshComeauSpec } from "./websites/josh-comeau";
 import { khanAcademySpec } from "./websites/khan-academy";
 import { kitEmailSpec } from "./websites/kit-email";
 import { klimTypeSpec } from "./websites/klim-type";
+import { koFiSpec } from "./websites/ko-fi";
 import { kolideSpec } from "./websites/kolide";
 import { komootSpec } from "./websites/komoot";
 import { langfuseSpec } from "./websites/langfuse";
@@ -165,6 +167,7 @@ import { origamiStudioSpec } from "./websites/origami-studio";
 import { osoHqSpec } from "./websites/oso-hq";
 import { ouraSpec } from "./websites/oura";
 import { paddleSpec } from "./websites/paddle";
+import { paragraphSpec } from "./websites/paragraph";
 import { peakDesignSpec } from "./websites/peak-design";
 import { permitIoSpec } from "./websites/permit-io";
 import { perplexitySpec } from "./websites/perplexity";
@@ -221,6 +224,7 @@ import { speakAppSpec } from "./websites/speak-app";
 import { splineSpec } from "./websites/spline";
 import { spotheroSpec } from "./websites/spothero";
 import { stackblitzSpec } from "./websites/stackblitz";
+import { stanStoreSpec } from "./websites/stan-store";
 import { stripeSpec } from "./websites/stripe";
 import { stripePressSpec } from "./websites/stripe-press";
 import { substackSpec } from "./websites/substack";
@@ -380,6 +384,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   hugeiconsSpec,
   huggingfaceSpec,
   humeAiSpec,
+  hypefurySpec,
   increaseSpec,
   infisicalSpec,
   inngestSpec,
@@ -387,6 +392,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   khanAcademySpec,
   kitEmailSpec,
   klimTypeSpec,
+  koFiSpec,
   kolideSpec,
   komootSpec,
   langfuseSpec,
@@ -429,6 +435,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   osoHqSpec,
   ouraSpec,
   paddleSpec,
+  paragraphSpec,
   peakDesignSpec,
   permitIoSpec,
   perplexitySpec,
@@ -483,6 +490,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   splineSpec,
   spotheroSpec,
   stackblitzSpec,
+  stanStoreSpec,
   stripePressSpec,
   substackSpec,
   superhumanSpec,

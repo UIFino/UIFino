@@ -1,0 +1,19 @@
+PSE-info — Periodic table and ordinary Phases of matter design reference
+Source website: https://pse-info.de/en/
+Public phase page: https://pse-info.de/en/list/phase
+Capture date: 2026-12-25 UTC. Independent UIFino design-study reference; not authored, sponsored or endorsed by PSE-info.
+
+PSE-info website source code and associated documentation: Copyright (c) 2023-2026 Paul Köhler, MIT.
+https://github.com/komed3/periodic-table/tree/2f29ba7344b49a082c9d46eb86e546185d7b28df
+https://github.com/komed3/periodic-table/blob/2f29ba7344b49a082c9d46eb86e546185d7b28df/LICENSE
+Public source data/license explanation: https://pse-info.de/en/data
+
+The exact original 32×32 atom SVG from public/resources/atom.svg at this revision is unmodified, byte-identical with the real /res/atom.svg used by the original header and footer. Its surrounding text mark is not imitated. Use it only to identify the referenced project. There is no standalone data export or independently distributed typeface. The source declares its data open under MIT and notes that factual information is compiled from reference books, Wikipedia, WebElements and other sources. That statement does not grant any separate rights in such books, sites or images. Here only ordinary element names/symbols/atomic numbers, states of matter, general historical/contextual statements, original UI and the author's public ordinary description are shown. No copied book or proprietary graphical asset is distributed separately; no external user data, audio or external media. No clicking or execution of nuclear, hazardous chemical, calculation, quiz or detailed element/nuclide tools. Static topic navigation names remain only in their original homepage context.
+
+Original fonts and icons naturally rendered by the published website:
+- Roboto — Copyright 2011 The Roboto Project Authors; SIL Open Font License 1.1. The actual source stylesheet loads Roboto from Google Fonts. https://github.com/google/fonts/tree/main/ofl/roboto
+- Roboto Mono — Copyright 2015 The Roboto Mono Project Authors; SIL OFL 1.1, declared in the original source stylesheet, but the captured ordinary pages used naturally loaded Roboto for visible text. https://github.com/googlefonts/RobotoMono
+- Material Symbols Outlined by Google, Apache License 2.0. Only the source's naturally displayed icons appear; no font/icon pack is redistributed. https://github.com/google/material-design-icons
+Original author and exact license notices are retained; no third-party font files in the deliverable.
+
+Capture integrity: original public pages, real 1440 and 390 CSS widths at DPR2, no DOM/CSS overrides. Ordinary 390×844 mobile home has a native 370px independent table scroller containing a 980px table; right end is reachable after 610px normal horizontal scroll. The published default full mobile view is honest: it shows the initial left columns, not a panorama of the entire periodic table. A separate right-end native viewport capture is retained in internal QA. The second page's compact table preserves all 118 cells, 10px font on the ordinary phone, with glyph bounds entirely within each cell. The source intentionally marks the fourteen undefined physical states with prop=undefined and uses opacity .25 plus blur(1px); only the 104 classified states are claimed to be legible. Unknown values are not selectively sharpened or misrepresented. JPEG files use native 4:4:4; cover is a 2:1 Lanczos reduction of actual 2880×3840 source. All section files are rectangular crops of exact native desktop captures. The dark companion skin derives colors from the actual deployed stylesheet; no claim of a dark screenshot. Source hover changes only the text-decoration on conventional links; masks, simulated states, generated artwork and destructive interactions are not used.

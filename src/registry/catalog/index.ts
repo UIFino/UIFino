@@ -102,6 +102,7 @@ import { medusaSpec } from "./websites/medusa";
 import { mercurySpec } from "./websites/mercury";
 import { midjourneySpec } from "./websites/midjourney";
 import { milvusSpec } from "./websites/milvus";
+import { miniPaintSpec } from "./websites/minipaint";
 import { mintlifySpec } from "./websites/mintlify";
 import { mistralSpec } from "./websites/mistral";
 import { modalSpec } from "./websites/modal";
@@ -135,6 +136,7 @@ import { polarSpec } from "./websites/polar";
 import { posthogSpec } from "./websites/posthog";
 import { prefectSpec } from "./websites/prefect";
 import { protonSpec } from "./websites/proton";
+import { pseInfoSpec } from "./websites/pse-info";
 import { puddingCoolSpec } from "./websites/pudding-cool";
 import { pulumiSpec } from "./websites/pulumi";
 import { quizfreelySpec } from "./websites/quizfreely";
@@ -295,6 +297,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   mercurySpec,
   midjourneySpec,
   milvusSpec,
+  miniPaintSpec,
   mintlifySpec,
   mistralSpec,
   modalSpec,
@@ -327,6 +330,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   posthogSpec,
   prefectSpec,
   protonSpec,
+  pseInfoSpec,
   puddingCoolSpec,
   pulumiSpec,
   quizfreelySpec,

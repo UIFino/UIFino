@@ -44,6 +44,7 @@ import { carrdSpec } from "./websites/carrd";
 import { cartesiaSpec } from "./websites/cartesia";
 import { cerbosSpec } from "./websites/cerbos";
 import { chainguardSpec } from "./websites/chainguard";
+import { chatwootSpec } from "./websites/chatwoot";
 import { checklySpec } from "./websites/checkly";
 import { chronicleSpec } from "./websites/chronicle";
 import { citizenmSpec } from "./websites/citizenm";
@@ -65,10 +66,12 @@ import { convexSpec } from "./websites/convex";
 import { coolifySpec } from "./websites/coolify";
 import { cosmosSpec } from "./websites/cosmos";
 import { craftSpec } from "./websites/craft";
+import { crispSpec } from "./websites/crisp";
 import { cursorSpec } from "./websites/cursor";
 import { dashlaneSpec } from "./websites/dashlane";
 import { daylightComputerSpec } from "./websites/daylight-computer";
 import { dbtLabsSpec } from "./websites/dbt-labs";
+import { deepseekSpec } from "./websites/deepseek";
 import { desmosSpec } from "./websites/desmos";
 import { devinSpec } from "./websites/devin";
 import { dopplerSpec } from "./websites/doppler";
@@ -105,6 +108,7 @@ import { heliconeSpec } from "./websites/helicone";
 import { hexSpec } from "./websites/hex";
 import { hugeiconsSpec } from "./websites/hugeicons";
 import { huggingfaceSpec } from "./websites/huggingface";
+import { humeAiSpec } from "./websites/hume-ai";
 import { infisicalSpec } from "./websites/infisical";
 import { inngestSpec } from "./websites/inngest";
 import { joshComeauSpec } from "./websites/josh-comeau";
@@ -114,6 +118,7 @@ import { klimTypeSpec } from "./websites/klim-type";
 import { kolideSpec } from "./websites/kolide";
 import { komootSpec } from "./websites/komoot";
 import { langfuseSpec } from "./websites/langfuse";
+import { latticeSpec } from "./websites/lattice";
 import { layersSpec } from "./websites/layers";
 import { lemonSqueezySpec } from "./websites/lemon-squeezy";
 import { linearSpec } from "./websites/linear";
@@ -159,6 +164,7 @@ import { perplexitySpec } from "./websites/perplexity";
 import { phantomSpec } from "./websites/phantom";
 import { pilotComSpec } from "./websites/pilot-com";
 import { pineconeSpec } from "./websites/pinecone";
+import { pipedriveSpec } from "./websites/pipedrive";
 import { plaidSpec } from "./websites/plaid";
 import { plainSpec } from "./websites/plain";
 import { planetscaleSpec } from "./websites/planetscale";
@@ -167,6 +173,7 @@ import { playwrightSpec } from "./websites/playwright";
 import { plumGuideSpec } from "./websites/plum-guide";
 import { polarSpec } from "./websites/polar";
 import { polestarSpec } from "./websites/polestar";
+import { poolsideSpec } from "./websites/poolside";
 import { posthogSpec } from "./websites/posthog";
 import { postscriptSpec } from "./websites/postscript";
 import { prefectSpec } from "./websites/prefect";
@@ -209,6 +216,7 @@ import { supabaseSpec } from "./websites/supabase";
 import { superhumanSpec } from "./websites/superhuman";
 import { svixSpec } from "./websites/svix";
 import { swellStoreSpec } from "./websites/swell-store";
+import { synthesiaSpec } from "./websites/synthesia";
 import { synthesisSpec } from "./websites/synthesis";
 import { tailscaleSpec } from "./websites/tailscale";
 import { tailwindcssSpec } from "./websites/tailwindcss";
@@ -287,6 +295,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   cartesiaSpec,
   cerbosSpec,
   chainguardSpec,
+  chatwootSpec,
   checklySpec,
   chronicleSpec,
   citizenmSpec,
@@ -307,10 +316,12 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   coolifySpec,
   cosmosSpec,
   craftSpec,
+  crispSpec,
   cursorSpec,
   dashlaneSpec,
   daylightComputerSpec,
   dbtLabsSpec,
+  deepseekSpec,
   desmosSpec,
   devinSpec,
   dopplerSpec,
@@ -347,6 +358,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   hexSpec,
   hugeiconsSpec,
   huggingfaceSpec,
+  humeAiSpec,
   infisicalSpec,
   inngestSpec,
   joshComeauSpec,
@@ -356,6 +368,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   kolideSpec,
   komootSpec,
   langfuseSpec,
+  latticeSpec,
   layersSpec,
   lemonSqueezySpec,
   lithicSpec,
@@ -399,6 +412,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   phantomSpec,
   pilotComSpec,
   pineconeSpec,
+  pipedriveSpec,
   plaidSpec,
   plainSpec,
   planetscaleSpec,
@@ -407,6 +421,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   plumGuideSpec,
   polarSpec,
   polestarSpec,
+  poolsideSpec,
   posthogSpec,
   postscriptSpec,
   prefectSpec,
@@ -445,6 +460,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   superhumanSpec,
   svixSpec,
   swellStoreSpec,
+  synthesiaSpec,
   synthesisSpec,
   tailscaleSpec,
   tailwindcssSpec,

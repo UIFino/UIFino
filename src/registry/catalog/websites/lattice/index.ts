@@ -1,0 +1,85 @@
+import type { CatalogBrandSpec } from "@/core/design-md";
+import { latticeScrapedData } from "./scraped";
+
+export const latticeSpec: CatalogBrandSpec = {
+  id: "lattice",
+  slug: "lattice.com",
+  siteUrl: "https://lattice.com",
+  name: "Lattice",
+  kind: "website",
+  defaultTheme: "light",
+  coverImg: "/catalog/lattice/cover.jpg",
+  logoSvg:
+    "<svg viewBox=\"0 0 112 21\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M8.66021 14.8448L3.69117 9.853C2.84682 9.00473 1.47787 9.00473 0.633258 9.853C-0.211086 10.7012 -0.211086 12.0764 0.633258 12.9249L7.13125 19.4527C7.9756 20.3009 9.34486 20.3009 10.1892 19.4527L16.3053 13.3083L13.2476 10.2364L8.66021 14.8448Z\" fill=\"#16B8A2\"/> <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M27.3903 5.24561L17.8353 14.8445L8.27906 5.24452C7.43445 4.39603 6.06549 4.39603 5.22115 5.24452C4.37681 6.09274 4.37681 7.46798 5.22115 8.31647L16.3063 19.4524C17.1506 20.3007 18.5196 20.3007 19.3642 19.4524L30.4483 8.31755C31.2926 7.46906 31.2926 6.09383 30.4483 5.24561C29.6036 4.39739 28.2346 4.39739 27.3903 5.24561Z\" fill=\"#FFB41F\"/> <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M35.0352 12.9258L28.5382 19.4525C27.6939 20.3007 26.325 20.3007 25.4806 19.4525L9.80809 3.70804C8.96371 2.85982 8.96371 1.48459 9.80809 0.636369C10.6527 -0.212123 12.0216 -0.212123 12.8659 0.636369L27.0093 14.8446L31.9773 9.85382C32.8218 9.00561 34.1908 9.00561 35.0352 9.85382C35.8795 10.7024 35.8795 12.0776 35.0352 12.9258Z\" fill=\"#F56358\"/> <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M25.8601 0.637508C25.0157 -0.210712 23.6468 -0.210712 22.8021 0.637508L13.2471 10.2365L16.305 13.3084L25.8601 3.70945C26.7045 2.86096 26.7045 1.48573 25.8601 0.637508Z\" fill=\"#16B8A2\"/> <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M46.8621 2.1374H44.2031V17.8282H53.9455V15.4586H46.8621V2.1374ZM59.7002 6.85531C61.3169 6.85531 62.4017 7.51709 62.9974 8.32833L63.1249 7.06879H65.4223V17.8282H63.1249L62.9974 16.5687C62.4017 17.3799 61.3169 18.0416 59.7002 18.0416C56.7859 18.0416 54.8077 15.672 54.8077 12.4485C54.8077 9.20355 56.7859 6.85531 59.7002 6.85531ZM60.2533 9.1182C58.5941 9.1182 57.4028 10.4205 57.4028 12.4485C57.4028 14.4766 58.5941 15.7788 60.2533 15.7788C61.5296 15.7788 62.2954 15.0956 62.8697 14.1777V10.7193C62.2954 9.80138 61.5296 9.1182 60.2533 9.1182ZM71.8577 3.46097H69.3051V7.06879H67.2842V9.24632H69.3051V14.0283C69.3051 16.6327 70.8579 18.0416 73.3042 18.0416C74.3677 18.0416 75.1548 17.7428 75.6866 17.4012L75.0059 15.3946C74.6868 15.5867 74.2188 15.7361 73.5382 15.7361C72.5383 15.7361 71.8577 15.0956 71.8577 14.0069V9.24632H75.0909V7.06879H71.8577V3.46097ZM80.6542 3.46097H78.1016V7.06879H76.0807V9.24632H78.1016V14.0283C78.1016 16.6327 79.6544 18.0416 82.1007 18.0416C83.1642 18.0416 83.9513 17.7428 84.4831 17.4012L83.8024 15.3946C83.4833 15.5867 83.0154 15.7361 82.3346 15.7361C81.3348 15.7361 80.6542 15.0956 80.6542 14.0069V9.24632H83.8875V7.06879H80.6542V3.46097ZM88.7487 7.06879H86.1961V17.8282H88.7487V7.06879ZM87.4724 2.052C86.579 2.052 85.8983 2.71379 85.8983 3.63175C85.8983 4.54972 86.579 5.21151 87.4724 5.21151C88.3871 5.21151 89.0678 4.54972 89.0678 3.63175C89.0678 2.71379 88.3871 2.052 87.4724 2.052ZM96.4607 6.85531C93.1632 6.85531 90.9725 9.20355 90.9725 12.4485C90.9725 15.672 93.1849 18.0416 96.4815 18.0416C98.4173 18.0416 99.8847 17.1664 100.842 15.672L99.0131 14.2418C98.5022 15.0956 97.6731 15.8002 96.5032 15.8002C94.6099 15.8002 93.5674 14.3271 93.5674 12.4485C93.5674 10.5485 94.5674 9.09686 96.4815 9.09686C97.6731 9.09686 98.4597 9.77995 98.9489 10.6339L100.8 9.22498C99.8422 7.73058 98.4172 6.85531 96.4607 6.85531ZM107.086 6.85531C110.384 6.85531 112 9.33167 112 12.3418V13.2383H104.427C104.491 14.9462 105.512 15.8855 107.299 15.8855C108.554 15.8855 109.469 15.3304 109.958 14.6474L111.724 16.099C110.659 17.3799 109.256 18.0416 107.278 18.0416C103.96 18.0416 101.832 15.6934 101.832 12.4698C101.832 9.22498 104.002 6.85531 107.086 6.85531ZM107.044 8.90472C105.534 8.90472 104.512 9.90807 104.427 11.4025H109.49C109.426 9.92941 108.575 8.90472 107.044 8.90472Z\" fill=\"currentColor\"/> </svg>",
+  platformLabel: "Web · People & HR Platform",
+  category: "Enterprise",
+  tags: ["enterprise", "hr", "pastel", "emerald", "people-ops"],
+  shortTagsZh: ["企业服务", "人力绩效", "粉彩分区", "森林绿标"],
+  shortTagsEn: ["Enterprise", "HR Suite", "Pastel Grid", "Emerald CTA"],
+  goodForZh: ["人力协作官网", "企业套件定价", "智能效能产品", "多模块展示页"],
+  goodForEn: ["HR Platforms", "Suite Pricing", "People Ops", "Modular SaaS"],
+  notForZh: ["暗黑极客终端", "游戏电竞门户", "硬核财经报表"],
+  notForEn: ["Dark Terminals", "Esports Portals", "Quant Ledgers"],
+  summaryZh:
+    "在高度纯净的白底（#FFFFFF）主画布上引入柔雾冰蓝（#E2F5FE）、薄荷青（#E4FDE7）、蜜桃粉（#FEEDED）与樱花粉（#FEECF6）粉彩分色系统，配合 72px 紧凑大标题与森林绿（#027653）按钮，让企业级 HR 套件轻盈且条理井然。",
+  summaryEn:
+    "Organizes an enterprise people platform on a bright #FFFFFF canvas with gentle pastel suite coding (ice blue, mint, blush, rose), tight 72px typography, and grounded #027653 forest-emerald CTAs for warm human clarity.",
+  openFontAlt: "Plus Jakarta Sans + Inter",
+  fonts: {
+    display: "Matter",
+    body: "Matter",
+    mono: "JetBrains Mono",
+    tracking: "-0.024em",
+    serif: false
+  },
+  radiusScale: ["0px", "12px", "13px", "16px", "9999px"],
+  defaultRadius: "16px",
+  spacingScale: [4, 8, 12, 16, 24, 32, 48, 64],
+  archetype: "pastel-emerald-people-suite",
+  ctaLabel: "Request a demo",
+  light: {
+    canvas: "#FFFFFF",
+    surface: "#FAF8F8",
+    elevated: "#E4FDE7",
+    border: "#DDDCE3",
+    ink: "#1A1F2E",
+    muted: "#50565D",
+    accent: "#027653",
+    accentFg: "#FFFFFF"
+  },
+  dark: {
+    canvas: "#0E121B",
+    surface: "#171D2B",
+    elevated: "#212A3D",
+    border: "#34405A",
+    ink: "#FFFFFF",
+    muted: "#B8C1D1",
+    accent: "#5EE6B8",
+    accentFg: "#0E121B"
+  },
+  rules: [
+    "Keep over 80% of the canvas pure #FFFFFF or #FAF8F8 so pastel suite cards (#E2F5FE, #E4FDE7, #FEEDED, #FEECF6) feel intentional rather than sugary.",
+    "Anchor primary conversion actions in grounded forest emerald (#027653) with crisp light ink rather than neon green.",
+    "Set Matter-style headings tightly at 0.90 line-height and -0.024em tracking to give pastel blocks crisp editorial tension.",
+    "Limit saturated indigo to one full-bleed ecosystem integration strip as the mid-page rhythm break."
+  ],
+  rulesZh: [
+    "维持 80% 以上纯白（#FFFFFF）与暖米白（#FAF8F8）留白，让冰蓝、薄荷、蜜桃、樱粉模块显得克制高级。",
+    "主转化按钮统一使用沉稳森林绿（#027653）搭配高对比浅字，避免浮夸荧光绿。",
+    "展示大标题采用 0.90 紧凑行高与 -0.024em 负字距，赋予柔彩卡片利落的编辑张力。",
+    "高饱和靛紫仅用作全页唯一一次生态集成横带，制造清晰视觉锚点。"
+  ],
+  antiAiRulesEn: [
+    "NEVER stack full-saturation pastel blocks edge-to-edge without #FFFFFF breathing room.",
+    "NEVER place dark text on #027653 forest emerald or white text on bright #5EE6B8 dark-mode mint.",
+    "NEVER add heavy drop shadows beneath 16px rounded pastel tiles; use delicate 1px hairline tints.",
+    "NEVER substitute Lattice's tri-color geometric mark with generic HR silhouette icons."
+  ],
+  antiAiRulesZh: [
+    "严禁把高饱和粉彩块无留白满屏紧贴拼接，必须保持充足纯白缓冲空间。",
+    "严禁在森林绿（#027653）主按钮上用深字，或在暗色亮薄荷（#5EE6B8）按钮上用白字。",
+    "严禁在 16px 圆角粉彩卡片下方叠加厚重黑投影，统一使用极浅细边框。",
+    "严禁用通用人形剪影图标替代 Lattice 标志性三色几何标志。"
+  ],
+  scraped: latticeScrapedData
+};

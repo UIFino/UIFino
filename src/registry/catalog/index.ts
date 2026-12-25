@@ -15,6 +15,7 @@ import { affineSpec } from "./websites/affine";
 import { aikidoSecSpec } from "./websites/aikido-sec";
 import { airbnbSpec } from "./websites/airbnb";
 import { airbyteSpec } from "./websites/airbyte";
+import { almaTherapySpec } from "./websites/alma-therapy";
 import { amieSpec } from "./websites/amie";
 import { analogueSpec } from "./websites/analogue";
 import { anyscaleSpec } from "./websites/anyscale";
@@ -102,6 +103,7 @@ import { fourthwallSpec } from "./websites/fourthwall";
 import { framerSpec } from "./websites/framer";
 import { frontendMastersSpec } from "./websites/frontend-masters";
 import { functionHealthSpec } from "./websites/function-health";
+import { futureFitSpec } from "./websites/future-fit";
 import { ghostSpec } from "./websites/ghost";
 import { gorgiasSpec } from "./websites/gorgias";
 import { groqSpec } from "./websites/groq";
@@ -112,6 +114,7 @@ import { hexSpec } from "./websites/hex";
 import { hugeiconsSpec } from "./websites/hugeicons";
 import { huggingfaceSpec } from "./websites/huggingface";
 import { humeAiSpec } from "./websites/hume-ai";
+import { increaseSpec } from "./websites/increase";
 import { infisicalSpec } from "./websites/infisical";
 import { inngestSpec } from "./websites/inngest";
 import { joshComeauSpec } from "./websites/josh-comeau";
@@ -141,6 +144,7 @@ import { midjourneySpec } from "./websites/midjourney";
 import { milvusSpec } from "./websites/milvus";
 import { mintlifySpec } from "./websites/mintlify";
 import { mistralSpec } from "./websites/mistral";
+import { modernTreasurySpec } from "./websites/modern-treasury";
 import { monzoSpec } from "./websites/monzo";
 import { morphoSpec } from "./websites/morpho";
 import { motherduckSpec } from "./websites/motherduck";
@@ -210,6 +214,7 @@ import { shadcnUiSpec } from "./websites/shadcn-ui";
 import { shiftnudgeSpec } from "./websites/shiftnudge";
 import { shipbobSpec } from "./websites/shipbob";
 import { sketchSpec } from "./websites/sketch";
+import { sonderSpec } from "./websites/sonder";
 import { sourcegraphSpec } from "./websites/sourcegraph";
 import { spaceliftSpec } from "./websites/spacelift";
 import { speakAppSpec } from "./websites/speak-app";
@@ -231,6 +236,7 @@ import { tallySpec } from "./websites/tally";
 import { tanaSpec } from "./websites/tana";
 import { teenageEngineeringSpec } from "./websites/teenage-engineering";
 import { teleportSpec } from "./websites/teleport";
+import { tiaHealthSpec } from "./websites/tia-health";
 import { timescaleSpec } from "./websites/timescale";
 import { togetherAiSpec } from "./websites/together-ai";
 import { totalTypescriptSpec } from "./websites/total-typescript";
@@ -244,12 +250,14 @@ import { twentySpec } from "./websites/twenty";
 import { typstSpec } from "./websites/typst";
 import { ugmonkSpec } from "./websites/ugmonk";
 import { ultrahumanSpec } from "./websites/ultrahuman";
+import { unitCoSpec } from "./websites/unit-co";
 import { upstashSpec } from "./websites/upstash";
 import { v0Spec } from "./websites/v0";
 import { vendureSpec } from "./websites/vendure";
 import { vercelSpec } from "./websites/vercel";
 import { wakingUpSpec } from "./websites/waking-up";
 import { watershedSpec } from "./websites/watershed";
+import { wealthfrontSpec } from "./websites/wealthfront";
 import { weaviateSpec } from "./websites/weaviate";
 import { whimsicalSpec } from "./websites/whimsical";
 import { wiseSpec } from "./websites/wise";
@@ -274,6 +282,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   aikidoSecSpec,
   airbnbSpec,
   airbyteSpec,
+  almaTherapySpec,
   amieSpec,
   analogueSpec,
   anyscaleSpec,
@@ -360,6 +369,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   framerSpec,
   frontendMastersSpec,
   functionHealthSpec,
+  futureFitSpec,
   ghostSpec,
   gorgiasSpec,
   groqSpec,
@@ -370,6 +380,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   hugeiconsSpec,
   huggingfaceSpec,
   humeAiSpec,
+  increaseSpec,
   infisicalSpec,
   inngestSpec,
   joshComeauSpec,
@@ -398,6 +409,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   milvusSpec,
   mintlifySpec,
   mistralSpec,
+  modernTreasurySpec,
   monzoSpec,
   morphoSpec,
   motherduckSpec,
@@ -464,6 +476,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   shiftnudgeSpec,
   shipbobSpec,
   sketchSpec,
+  sonderSpec,
   sourcegraphSpec,
   spaceliftSpec,
   speakAppSpec,
@@ -483,6 +496,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   tanaSpec,
   teenageEngineeringSpec,
   teleportSpec,
+  tiaHealthSpec,
   timescaleSpec,
   togetherAiSpec,
   totalTypescriptSpec,
@@ -496,11 +510,13 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   typstSpec,
   ugmonkSpec,
   ultrahumanSpec,
+  unitCoSpec,
   upstashSpec,
   v0Spec,
   vendureSpec,
   wakingUpSpec,
   watershedSpec,
+  wealthfrontSpec,
   weaviateSpec,
   whimsicalSpec,
   wiseSpec,

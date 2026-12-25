@@ -43,17 +43,20 @@ import { cockroachdbSpec } from "./websites/cockroachdb";
 import { cohereSpec } from "./websites/cohere";
 import { commercetoolsSpec } from "./websites/commercetools";
 import { convexSpec } from "./websites/convex";
+import { coolifySpec } from "./websites/coolify";
 import { cosmosSpec } from "./websites/cosmos";
 import { craftSpec } from "./websites/craft";
 import { cursorSpec } from "./websites/cursor";
 import { dashlaneSpec } from "./websites/dashlane";
 import { daylightComputerSpec } from "./websites/daylight-computer";
+import { desmosSpec } from "./websites/desmos";
 import { dopplerSpec } from "./websites/doppler";
 import { dragonflySpec } from "./websites/dragonfly";
 import { drizzleSpec } from "./websites/drizzle";
 import { dubSpec } from "./websites/dub";
 import { elevenlabsSpec } from "./websites/elevenlabs";
 import { elicitSpec } from "./websites/elicit";
+import { encoreSpec } from "./websites/encore";
 import { endelSpec } from "./websites/endel";
 import { everyToSpec } from "./websites/every-to";
 import { exaSpec } from "./websites/exa";
@@ -88,6 +91,7 @@ import { morphoSpec } from "./websites/morpho";
 import { motherduckSpec } from "./websites/motherduck";
 import { neonSpec } from "./websites/neon";
 import { nextjsSpec } from "./websites/nextjs";
+import { ngrokSpec } from "./websites/ngrok";
 import { northflankSpec } from "./websites/northflank";
 import { nothingSpec } from "./websites/nothing";
 import { notionSpec } from "./websites/notion";
@@ -95,6 +99,7 @@ import { ollamaSpec } from "./websites/ollama";
 import { oneMedicalSpec } from "./websites/one-medical";
 import { ouraSpec } from "./websites/oura";
 import { paddleSpec } from "./websites/paddle";
+import { peakDesignSpec } from "./websites/peak-design";
 import { perplexitySpec } from "./websites/perplexity";
 import { phantomSpec } from "./websites/phantom";
 import { plaidSpec } from "./websites/plaid";
@@ -103,10 +108,13 @@ import { planetscaleSpec } from "./websites/planetscale";
 import { playdateSpec } from "./websites/playdate";
 import { plumGuideSpec } from "./websites/plum-guide";
 import { polarSpec } from "./websites/polar";
+import { polestarSpec } from "./websites/polestar";
 import { posthogSpec } from "./websites/posthog";
 import { prefectSpec } from "./websites/prefect";
+import { privySpec } from "./websites/privy";
 import { pylonSpec } from "./websites/pylon";
 import { rabbitTechSpec } from "./websites/rabbit-tech";
+import { rabbySpec } from "./websites/rabby";
 import { radixUiSpec } from "./websites/radix-ui";
 import { railwaySpec } from "./websites/railway";
 import { rampSpec } from "./websites/ramp";
@@ -119,12 +127,15 @@ import { runwaySpec } from "./websites/runway";
 import { secureframeSpec } from "./websites/secureframe";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
 import { sketchSpec } from "./websites/sketch";
+import { speakAppSpec } from "./websites/speak-app";
 import { splineSpec } from "./websites/spline";
 import { stripeSpec } from "./websites/stripe";
 import { stripePressSpec } from "./websites/stripe-press";
 import { substackSpec } from "./websites/substack";
 import { supabaseSpec } from "./websites/supabase";
 import { superhumanSpec } from "./websites/superhuman";
+import { swellStoreSpec } from "./websites/swell-store";
+import { synthesisSpec } from "./websites/synthesis";
 import { tailscaleSpec } from "./websites/tailscale";
 import { tailwindcssSpec } from "./websites/tailwindcss";
 import { tanaSpec } from "./websites/tana";
@@ -132,6 +143,7 @@ import { teenageEngineeringSpec } from "./websites/teenage-engineering";
 import { timescaleSpec } from "./websites/timescale";
 import { trezorSpec } from "./websites/trezor";
 import { triggerDevSpec } from "./websites/trigger-dev";
+import { turnkeySpec } from "./websites/turnkey";
 import { tursoSpec } from "./websites/turso";
 import { twentySpec } from "./websites/twenty";
 import { typstSpec } from "./websites/typst";
@@ -142,6 +154,7 @@ import { v0Spec } from "./websites/v0";
 import { vendureSpec } from "./websites/vendure";
 import { vercelSpec } from "./websites/vercel";
 import { wakingUpSpec } from "./websites/waking-up";
+import { watershedSpec } from "./websites/watershed";
 import { weaviateSpec } from "./websites/weaviate";
 import { whimsicalSpec } from "./websites/whimsical";
 import { wiseSpec } from "./websites/wise";
@@ -192,17 +205,20 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   cohereSpec,
   commercetoolsSpec,
   convexSpec,
+  coolifySpec,
   cosmosSpec,
   craftSpec,
   cursorSpec,
   dashlaneSpec,
   daylightComputerSpec,
+  desmosSpec,
   dopplerSpec,
   dragonflySpec,
   drizzleSpec,
   dubSpec,
   elevenlabsSpec,
   elicitSpec,
+  encoreSpec,
   endelSpec,
   everyToSpec,
   exaSpec,
@@ -236,12 +252,14 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   motherduckSpec,
   neonSpec,
   nextjsSpec,
+  ngrokSpec,
   northflankSpec,
   nothingSpec,
   ollamaSpec,
   oneMedicalSpec,
   ouraSpec,
   paddleSpec,
+  peakDesignSpec,
   perplexitySpec,
   phantomSpec,
   plaidSpec,
@@ -250,10 +268,13 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   playdateSpec,
   plumGuideSpec,
   polarSpec,
+  polestarSpec,
   posthogSpec,
   prefectSpec,
+  privySpec,
   pylonSpec,
   rabbitTechSpec,
+  rabbySpec,
   radixUiSpec,
   railwaySpec,
   rampSpec,
@@ -264,10 +285,13 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   secureframeSpec,
   shadcnUiSpec,
   sketchSpec,
+  speakAppSpec,
   splineSpec,
   stripePressSpec,
   substackSpec,
   superhumanSpec,
+  swellStoreSpec,
+  synthesisSpec,
   tailscaleSpec,
   tailwindcssSpec,
   tanaSpec,
@@ -275,6 +299,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   timescaleSpec,
   trezorSpec,
   triggerDevSpec,
+  turnkeySpec,
   tursoSpec,
   twentySpec,
   typstSpec,
@@ -284,6 +309,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   v0Spec,
   vendureSpec,
   wakingUpSpec,
+  watershedSpec,
   weaviateSpec,
   whimsicalSpec,
   wiseSpec,

@@ -76,10 +76,12 @@ import { flightySpec } from "./websites/flighty";
 import { flipperZeroSpec } from "./websites/flipper-zero";
 import { flyIoSpec } from "./websites/fly-io";
 import { folkSpec } from "./websites/folk";
+import { fourthwallSpec } from "./websites/fourthwall";
 import { framerSpec } from "./websites/framer";
 import { frontendMastersSpec } from "./websites/frontend-masters";
 import { functionHealthSpec } from "./websites/function-health";
 import { ghostSpec } from "./websites/ghost";
+import { gorgiasSpec } from "./websites/gorgias";
 import { groqSpec } from "./websites/groq";
 import { hashnodeSpec } from "./websites/hashnode";
 import { hexSpec } from "./websites/hex";
@@ -143,6 +145,7 @@ import { radixUiSpec } from "./websites/radix-ui";
 import { railwaySpec } from "./websites/railway";
 import { rampSpec } from "./websites/ramp";
 import { raycastSpec } from "./websites/raycast";
+import { rechargeSpec } from "./websites/recharge";
 import { remoteComSpec } from "./websites/remote-com";
 import { renderSpec } from "./websites/render";
 import { replicateSpec } from "./websites/replicate";
@@ -175,6 +178,7 @@ import { togetherAiSpec } from "./websites/together-ai";
 import { totalTypescriptSpec } from "./websites/total-typescript";
 import { trezorSpec } from "./websites/trezor";
 import { triggerDevSpec } from "./websites/trigger-dev";
+import { tripleWhaleSpec } from "./websites/triple-whale";
 import { turnkeySpec } from "./websites/turnkey";
 import { tursoSpec } from "./websites/turso";
 import { twentySpec } from "./websites/twenty";
@@ -271,10 +275,12 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   flipperZeroSpec,
   flyIoSpec,
   folkSpec,
+  fourthwallSpec,
   framerSpec,
   frontendMastersSpec,
   functionHealthSpec,
   ghostSpec,
+  gorgiasSpec,
   groqSpec,
   hashnodeSpec,
   hexSpec,
@@ -335,6 +341,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   radixUiSpec,
   railwaySpec,
   rampSpec,
+  rechargeSpec,
   remoteComSpec,
   renderSpec,
   replicateSpec,
@@ -364,6 +371,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   totalTypescriptSpec,
   trezorSpec,
   triggerDevSpec,
+  tripleWhaleSpec,
   turnkeySpec,
   tursoSpec,
   twentySpec,

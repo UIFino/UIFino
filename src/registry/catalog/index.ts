@@ -32,6 +32,7 @@ import { cerbosSpec } from "./websites/cerbos";
 import { chronicleSpec } from "./websites/chronicle";
 import { claudeSpec } from "./websites/claude";
 import { claySpec } from "./websites/clay";
+import { cleanshotSpec } from "./websites/cleanshot";
 import { clerkSpec } from "./websites/clerk";
 import { clickhouseSpec } from "./websites/clickhouse";
 import { cockroachdbSpec } from "./websites/cockroachdb";
@@ -58,6 +59,7 @@ import { functionHealthSpec } from "./websites/function-health";
 import { ghostSpec } from "./websites/ghost";
 import { groqSpec } from "./websites/groq";
 import { hashnodeSpec } from "./websites/hashnode";
+import { hexSpec } from "./websites/hex";
 import { infisicalSpec } from "./websites/infisical";
 import { joshComeauSpec } from "./websites/josh-comeau";
 import { kitEmailSpec } from "./websites/kit-email";
@@ -112,6 +114,7 @@ import { supabaseSpec } from "./websites/supabase";
 import { superhumanSpec } from "./websites/superhuman";
 import { tailscaleSpec } from "./websites/tailscale";
 import { tailwindcssSpec } from "./websites/tailwindcss";
+import { tanaSpec } from "./websites/tana";
 import { teenageEngineeringSpec } from "./websites/teenage-engineering";
 import { timescaleSpec } from "./websites/timescale";
 import { trezorSpec } from "./websites/trezor";
@@ -121,6 +124,7 @@ import { twentySpec } from "./websites/twenty";
 import { typstSpec } from "./websites/typst";
 import { ugmonkSpec } from "./websites/ugmonk";
 import { ultrahumanSpec } from "./websites/ultrahuman";
+import { upstashSpec } from "./websites/upstash";
 import { v0Spec } from "./websites/v0";
 import { vendureSpec } from "./websites/vendure";
 import { vercelSpec } from "./websites/vercel";
@@ -164,6 +168,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   cerbosSpec,
   chronicleSpec,
   claySpec,
+  cleanshotSpec,
   clerkSpec,
   clickhouseSpec,
   cockroachdbSpec,
@@ -190,6 +195,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ghostSpec,
   groqSpec,
   hashnodeSpec,
+  hexSpec,
   infisicalSpec,
   joshComeauSpec,
   kitEmailSpec,
@@ -238,6 +244,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   superhumanSpec,
   tailscaleSpec,
   tailwindcssSpec,
+  tanaSpec,
   teenageEngineeringSpec,
   timescaleSpec,
   trezorSpec,
@@ -247,6 +254,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   typstSpec,
   ugmonkSpec,
   ultrahumanSpec,
+  upstashSpec,
   v0Spec,
   vendureSpec,
   wakingUpSpec,

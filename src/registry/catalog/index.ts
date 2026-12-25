@@ -47,6 +47,7 @@ import { clueAppSpec } from "./websites/clue-app";
 import { cockroachdbSpec } from "./websites/cockroachdb";
 import { cohereSpec } from "./websites/cohere";
 import { commercetoolsSpec } from "./websites/commercetools";
+import { commonRoomSpec } from "./websites/common-room";
 import { convexSpec } from "./websites/convex";
 import { coolifySpec } from "./websites/coolify";
 import { cosmosSpec } from "./websites/cosmos";
@@ -95,6 +96,7 @@ import { mavenClinicSpec } from "./websites/maven-clinic";
 import { mavenCourseSpec } from "./websites/maven-course";
 import { medusaSpec } from "./websites/medusa";
 import { mercurySpec } from "./websites/mercury";
+import { metronomeSpec } from "./websites/metronome";
 import { midjourneySpec } from "./websites/midjourney";
 import { milvusSpec } from "./websites/milvus";
 import { mintlifySpec } from "./websites/mintlify";
@@ -110,6 +112,7 @@ import { notionSpec } from "./websites/notion";
 import { ollamaSpec } from "./websites/ollama";
 import { oneMedicalSpec } from "./websites/one-medical";
 import { openrouterSpec } from "./websites/openrouter";
+import { orbBillingSpec } from "./websites/orb-billing";
 import { origamiStudioSpec } from "./websites/origami-studio";
 import { ouraSpec } from "./websites/oura";
 import { paddleSpec } from "./websites/paddle";
@@ -130,6 +133,7 @@ import { prefectSpec } from "./websites/prefect";
 import { prismaSpec } from "./websites/prisma";
 import { privySpec } from "./websites/privy";
 import { prusa3dSpec } from "./websites/prusa-3d";
+import { puzzleIoSpec } from "./websites/puzzle-io";
 import { pylonSpec } from "./websites/pylon";
 import { rabbitTechSpec } from "./websites/rabbit-tech";
 import { rabbySpec } from "./websites/rabby";
@@ -137,6 +141,7 @@ import { radixUiSpec } from "./websites/radix-ui";
 import { railwaySpec } from "./websites/railway";
 import { rampSpec } from "./websites/ramp";
 import { raycastSpec } from "./websites/raycast";
+import { remoteComSpec } from "./websites/remote-com";
 import { renderSpec } from "./websites/render";
 import { replicateSpec } from "./websites/replicate";
 import { resendSpec } from "./websites/resend";
@@ -233,6 +238,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   cockroachdbSpec,
   cohereSpec,
   commercetoolsSpec,
+  commonRoomSpec,
   convexSpec,
   coolifySpec,
   cosmosSpec,
@@ -280,6 +286,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   mavenCourseSpec,
   medusaSpec,
   mercurySpec,
+  metronomeSpec,
   midjourneySpec,
   milvusSpec,
   mintlifySpec,
@@ -294,6 +301,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ollamaSpec,
   oneMedicalSpec,
   openrouterSpec,
+  orbBillingSpec,
   origamiStudioSpec,
   ouraSpec,
   paddleSpec,
@@ -314,12 +322,14 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   prismaSpec,
   privySpec,
   prusa3dSpec,
+  puzzleIoSpec,
   pylonSpec,
   rabbitTechSpec,
   rabbySpec,
   radixUiSpec,
   railwaySpec,
   rampSpec,
+  remoteComSpec,
   renderSpec,
   replicateSpec,
   riveSpec,

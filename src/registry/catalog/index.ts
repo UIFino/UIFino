@@ -38,6 +38,7 @@ import { auth0Spec } from "./websites/auth0";
 import { axiomSpec } from "./websites/axiom";
 import { babbelSpec } from "./websites/babbel";
 import { balanceAppSpec } from "./websites/balance-app";
+import { baseUiSpec } from "./websites/base-ui";
 import { basementStudioSpec } from "./websites/basement-studio";
 import { basetenSpec } from "./websites/baseten";
 import { bearNotesSpec } from "./websites/bear-notes";
@@ -155,6 +156,7 @@ import { flyIoSpec } from "./websites/fly-io";
 import { focusriteSpec } from "./websites/focusrite";
 import { folkSpec } from "./websites/folk";
 import { footprintSpec } from "./websites/footprint";
+import { foundryEthSpec } from "./websites/foundry-eth";
 import { fourthwallSpec } from "./websites/fourthwall";
 import { framerSpec } from "./websites/framer";
 import { frontSpec } from "./websites/front";
@@ -176,6 +178,7 @@ import { hashnodeSpec } from "./websites/hashnode";
 import { hasselbladSpec } from "./websites/hasselblad";
 import { heartbeatChatSpec } from "./websites/heartbeat-chat";
 import { heliconeSpec } from "./websites/helicone";
+import { heliusSpec } from "./websites/helius";
 import { hevyAppSpec } from "./websites/hevy-app";
 import { hexSpec } from "./websites/hex";
 import { heygenSpec } from "./websites/heygen";
@@ -215,6 +218,7 @@ import { loomSpec } from "./websites/loom";
 import { loopReturnsSpec } from "./websites/loop-returns";
 import { loopsSpec } from "./websites/loops";
 import { looxSpec } from "./websites/loox";
+import { lottiefilesSpec } from "./websites/lottiefiles";
 import { lucideSpec } from "./websites/lucide";
 import { lumaSpec } from "./websites/luma";
 import { lunchMoneySpec } from "./websites/lunch-money";
@@ -323,6 +327,7 @@ import { rampSpec } from "./websites/ramp";
 import { raphaSpec } from "./websites/rapha";
 import { raycastSpec } from "./websites/raycast";
 import { readwiseSpec } from "./websites/readwise";
+import { realtimeColorsSpec } from "./websites/realtime-colors";
 import { rechargeSpec } from "./websites/recharge";
 import { reclaimAiSpec } from "./websites/reclaim-ai";
 import { recraftSpec } from "./websites/recraft";
@@ -425,7 +430,9 @@ import { veedSpec } from "./websites/veed";
 import { vendureSpec } from "./websites/vendure";
 import { vercelSpec } from "./websites/vercel";
 import { verveCoffeeSpec } from "./websites/verve-coffee";
+import { viemSpec } from "./websites/viem";
 import { viteSpec } from "./websites/vite";
+import { wagmiSpec } from "./websites/wagmi";
 import { wakingUpSpec } from "./websites/waking-up";
 import { wallpaperMagSpec } from "./websites/wallpaper-mag";
 import { wanderSpec } from "./websites/wander";
@@ -446,6 +453,7 @@ import { ynabSpec } from "./websites/ynab";
 import { yotpoSpec } from "./websites/yotpo";
 import { youformSpec } from "./websites/youform";
 import { zedSpec } from "./websites/zed";
+import { zeplinSpec } from "./websites/zeplin";
 import { zeroFastingSpec } from "./websites/zero-fasting";
 import { zipHqSpec } from "./websites/zip-hq";
 import { zodSpec } from "./websites/zod";
@@ -491,6 +499,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   axiomSpec,
   babbelSpec,
   balanceAppSpec,
+  baseUiSpec,
   basementStudioSpec,
   basetenSpec,
   bearNotesSpec,
@@ -607,6 +616,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   focusriteSpec,
   folkSpec,
   footprintSpec,
+  foundryEthSpec,
   fourthwallSpec,
   framerSpec,
   frontSpec,
@@ -628,6 +638,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   hasselbladSpec,
   heartbeatChatSpec,
   heliconeSpec,
+  heliusSpec,
   hevyAppSpec,
   hexSpec,
   heygenSpec,
@@ -666,6 +677,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   loopReturnsSpec,
   loopsSpec,
   looxSpec,
+  lottiefilesSpec,
   lucideSpec,
   lumaSpec,
   lunchMoneySpec,
@@ -772,6 +784,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   rampSpec,
   raphaSpec,
   readwiseSpec,
+  realtimeColorsSpec,
   rechargeSpec,
   reclaimAiSpec,
   recraftSpec,
@@ -870,7 +883,9 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   veedSpec,
   vendureSpec,
   verveCoffeeSpec,
+  viemSpec,
   viteSpec,
+  wagmiSpec,
   wakingUpSpec,
   wallpaperMagSpec,
   wanderSpec,
@@ -891,6 +906,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   yotpoSpec,
   youformSpec,
   zedSpec,
+  zeplinSpec,
   zeroFastingSpec,
   zipHqSpec,
   zodSpec,

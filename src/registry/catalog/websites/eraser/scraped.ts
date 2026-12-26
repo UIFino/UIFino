@@ -10,7 +10,7 @@ export const eraserScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.eraser.io/",
-      desktopImg: "/catalog/eraser/pages/home-desktop.jpg",
+      desktopImg: "/catalog/eraser/pages/home-desktop.webp",
       mobileImg: "/catalog/eraser/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -112,8 +112,8 @@ export const eraserScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.eraser.io/pricing",
-      desktopImg: "/catalog/eraser/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/eraser/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/eraser/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/eraser/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -178,7 +178,7 @@ export const eraserScrapedData: CatalogScrapedData = {
       nameEn: "Architecture Hero Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/eraser/sections/01-header.jpg",
+      img: "/catalog/eraser/sections/01-header.webp",
       noteZh: "78px Inter 紧凑大标题与纯黑按钮置于温润 #FCFBF9 画布，视觉沉稳锐利。",
       noteEn: "78px tightly tracked Inter display title and obsidian button on warm #FCFBF9 paper."
     },
@@ -189,7 +189,7 @@ export const eraserScrapedData: CatalogScrapedData = {
       nameEn: "Customer Logo Grid",
       selector: "<div>",
       bbox: "1440 × 460px (y: 1340px)",
-      img: "/catalog/eraser/sections/02-div.jpg",
+      img: "/catalog/eraser/sections/02-div.webp",
       noteZh: "单色灰阶品牌标识阵列整齐舒朗，突出工程团队背书。",
       noteEn: "Restrained monochrome customer logo grid reinforcing engineering adoption."
     },
@@ -200,7 +200,7 @@ export const eraserScrapedData: CatalogScrapedData = {
       nameEn: "Current State Intro",
       selector: "<section>",
       bbox: "1440 × 294px (y: 1800px)",
-      img: "/catalog/eraser/sections/03-section.jpg",
+      img: "/catalog/eraser/sections/03-section.webp",
       noteZh: "简洁居中 44px 标题清晰切分长页叙事节奏。",
       noteEn: "Centered 44px section heading providing deliberate pacing across the page."
     },
@@ -211,7 +211,7 @@ export const eraserScrapedData: CatalogScrapedData = {
       nameEn: "Unified System Model",
       selector: "<article>",
       bbox: "1440 × 512px (y: 2094px)",
-      img: "/catalog/eraser/sections/04-article.jpg",
+      img: "/catalog/eraser/sections/04-article.webp",
       noteZh: "细线框定的拓扑图示与等宽标签展现代码级准确性。",
       noteEn: "Hairline-framed diagram and monospace metadata emphasizing grounded accuracy."
     },
@@ -222,7 +222,7 @@ export const eraserScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Level Maps Tile",
       selector: "<article>",
       bbox: "1440 × 506px (y: 2606px)",
-      img: "/catalog/eraser/sections/05-article.jpg",
+      img: "/catalog/eraser/sections/05-article.webp",
       noteZh: "呈现可缩放、可审计的多层级系统图谱交互预览。",
       noteEn: "Shows interactive drill-down maps linking high-level domains to services."
     },
@@ -233,7 +233,7 @@ export const eraserScrapedData: CatalogScrapedData = {
       nameEn: "Target State Intro",
       selector: "<section>",
       bbox: "1440 × 265px (y: 3112px)",
-      img: "/catalog/eraser/sections/06-section.jpg",
+      img: "/catalog/eraser/sections/06-section.webp",
       noteZh: "干净利落的章节转场，引导读者进入治理与评审流程。",
       noteEn: "Crisp editorial heading transitioning smoothly into target-state governance."
     }

@@ -8,7 +8,7 @@ export const wakingUpSpec: CatalogBrandSpec = {
   name: "Waking Up",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/waking-up/cover.jpg",
+  coverImg: "/catalog/waking-up/cover.webp",
   logoUrl: "/catalog/waking-up/logo.png",
   platformLabel: "Web · Contemplative Meditation & Audio Platform",
   category: "Health",

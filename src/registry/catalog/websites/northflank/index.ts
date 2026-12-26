@@ -8,7 +8,7 @@ export const northflankSpec: CatalogBrandSpec = {
   name: "Northflank",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/northflank/cover.jpg",
+  coverImg: "/catalog/northflank/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 21.5L9.8 6.5H13.4L14.8 14.5L18.2 6.5H23L18.2 21.5H14.6L13.2 13.5L9.8 21.5H5Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>',
   platformLabel: "Web · Autonomous Runtime",

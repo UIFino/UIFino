@@ -10,8 +10,8 @@ export const lmstudioScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://lmstudio.ai/",
-      desktopImg: "/catalog/lmstudio/pages/home-desktop.jpg",
-      mobileImg: "/catalog/lmstudio/pages/home-mobile.jpg",
+      desktopImg: "/catalog/lmstudio/pages/home-desktop.webp",
+      mobileImg: "/catalog/lmstudio/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const lmstudioScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://lmstudio.ai/pricing",
-      desktopImg: "/catalog/lmstudio/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/lmstudio/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/lmstudio/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/lmstudio/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const lmstudioScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://lmstudio.ai/changelog",
-      desktopImg: "/catalog/lmstudio/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/lmstudio/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/lmstudio/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/lmstudio/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -186,8 +186,8 @@ export const lmstudioScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://lmstudio.ai/docs",
-      desktopImg: "/catalog/lmstudio/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/lmstudio/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/lmstudio/pages/docs-desktop.webp",
+      mobileImg: "/catalog/lmstudio/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -239,7 +239,7 @@ export const lmstudioScrapedData: CatalogScrapedData = {
       nameEn: "Minimal White Header",
       selector: "<header>",
       bbox: "1440 × 109px (y: 0px)",
-      img: "/catalog/lmstudio/sections/01-header.jpg",
+      img: "/catalog/lmstudio/sections/01-header.webp",
       noteZh: "清爽无边线白底顶栏搭配 16px 圆角创建账号胶囊。",
       noteEn: "Borderless white header featuring navigation and the 16px account pill."
     },
@@ -250,7 +250,7 @@ export const lmstudioScrapedData: CatalogScrapedData = {
       nameEn: "Bionic Desktop Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 109px)",
-      img: "/catalog/lmstudio/sections/02-section.jpg",
+      img: "/catalog/lmstudio/sections/02-section.webp",
       noteZh: "大留白上托起 64px 紧凑标题与实景壁纸上的桌面应用界面。",
       noteEn: "Tight 64px headline anchored above the framed desktop app showcase."
     },
@@ -261,7 +261,7 @@ export const lmstudioScrapedData: CatalogScrapedData = {
       nameEn: "Manifesto Headline Band",
       selector: "<section>",
       bbox: "1440 × 428px (y: 1352px)",
-      img: "/catalog/lmstudio/sections/03-section.jpg",
+      img: "/catalog/lmstudio/sections/03-section.webp",
       noteZh: "纯净白底仅保留克制双行标语建立呼吸节奏。",
       noteEn: "Minimal white divider highlighting a crisp two-line product statement."
     },
@@ -272,7 +272,7 @@ export const lmstudioScrapedData: CatalogScrapedData = {
       nameEn: "Work & Code Feature Card",
       selector: "<article>",
       bbox: "1440 × 740px (y: 1780px)",
-      img: "/catalog/lmstudio/sections/04-article.jpg",
+      img: "/catalog/lmstudio/sections/04-article.webp",
       noteZh: "翡翠绿至靛蓝柔光框承载多模态文档与代码协作演示。",
       noteEn: "Emerald-to-indigo aurora frame presenting document and coding workflows."
     },
@@ -283,7 +283,7 @@ export const lmstudioScrapedData: CatalogScrapedData = {
       nameEn: "Voice Transcription Card",
       selector: "<article>",
       bbox: "1440 × 740px (y: 2520px)",
-      img: "/catalog/lmstudio/sections/05-article.jpg",
+      img: "/catalog/lmstudio/sections/05-article.webp",
       noteZh: "洋红至紫光晕衬托端侧实时语音转录体验。",
       noteEn: "Magenta-to-violet gradient card showcasing on-device voice transcription."
     },
@@ -294,7 +294,7 @@ export const lmstudioScrapedData: CatalogScrapedData = {
       nameEn: "Natively Local Card",
       selector: "<article>",
       bbox: "1440 × 740px (y: 3260px)",
-      img: "/catalog/lmstudio/sections/06-article.jpg",
+      img: "/catalog/lmstudio/sections/06-article.webp",
       noteZh: "强调零云端隐私泄漏的本地模型推理能力。",
       noteEn: "Clean spotlight emphasizing private, zero-cloud local model execution."
     }

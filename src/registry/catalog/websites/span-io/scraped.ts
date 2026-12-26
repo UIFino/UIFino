@@ -115,7 +115,7 @@ export const spanIoScrapedData: CatalogScrapedData = {
       nameEn: "Architectural Hero Stage",
       selector: "<div>",
       bbox: "1440 × 804px (y: 0px)",
-      img: "/catalog/span-io/sections/01-div.jpg",
+      img: "/catalog/span-io/sections/01-div.webp",
       noteZh: "804px 首屏以极净住宅实拍承载 Harness your power 巨型白字标题。",
       noteEn: "804px dark residential hero highlighting the crisp Harness your power display statement."
     },
@@ -126,7 +126,7 @@ export const spanIoScrapedData: CatalogScrapedData = {
       nameEn: "What Is SPAN Intro Band",
       selector: "<div>",
       bbox: "1440 × 408px (y: 804px)",
-      img: "/catalog/span-io/sections/02-div.jpg",
+      img: "/catalog/span-io/sections/02-div.webp",
       noteZh: "纯白底板左置 68px 粗体问句，右置简洁副标与 2px 描边圆角按钮。",
       noteEn: "Crisp white intro pairing a 68px headline with concise positioning copy and a bordered pill CTA."
     },
@@ -137,7 +137,7 @@ export const spanIoScrapedData: CatalogScrapedData = {
       nameEn: "SPAN Panel Product Family",
       selector: "<div>",
       bbox: "1440 × 810px (y: 1212px)",
-      img: "/catalog/span-io/sections/03-div.jpg",
+      img: "/catalog/span-io/sections/03-div.webp",
       noteZh: "四款暗灰金属机身立面抠图等距排列，工业精度一目了然。",
       noteEn: "Balanced studio lineup of the matte-dark SPAN electrical panel hardware family."
     },
@@ -148,7 +148,7 @@ export const spanIoScrapedData: CatalogScrapedData = {
       nameEn: "Residential Use-Case Cards",
       selector: "<div>",
       bbox: "1440 × 840px (y: 2022px)",
-      img: "/catalog/span-io/sections/04-div.jpg",
+      img: "/catalog/span-io/sections/04-div.webp",
       noteZh: "三列现代住宅实景摄影直述全屋电气化、备用电源与快充协同场景。",
       noteEn: "Three-column architectural home photography showcasing solar, backup, and EV charging."
     },
@@ -159,7 +159,7 @@ export const spanIoScrapedData: CatalogScrapedData = {
       nameEn: "Mobile App Control Split",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3044px)",
-      img: "/catalog/span-io/sections/05-section.jpg",
+      img: "/catalog/span-io/sections/05-section.webp",
       noteZh: "左侧清晰列举功能清单，右侧暗色手机实机界面演示实时回路调控。",
       noteEn: "Split software-meets-hardware showcase highlighting real-time circuit control via mobile app."
     },
@@ -170,7 +170,7 @@ export const spanIoScrapedData: CatalogScrapedData = {
       nameEn: "Dark Editorial Quote Band",
       selector: "<section>",
       bbox: "1440 × 488px (y: 4061px)",
-      img: "/catalog/span-io/sections/06-section.jpg",
+      img: "/catalog/span-io/sections/06-section.webp",
       noteZh: "488px 炭黑过渡带居中反白业主原话，有力断开前后白色内容。",
       noteEn: "488px moody charcoal band giving strong vertical pacing between white hardware sections."
     }

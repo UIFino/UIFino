@@ -8,7 +8,7 @@ export const footprintSpec: CatalogBrandSpec = {
   name: "Footprint",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/footprint/cover.jpg",
+  coverImg: "/catalog/footprint/cover.webp",
   logoUrl: "/catalog/footprint/logo.svg",
   platformLabel: "Web · AI Risk & KYC OS",
   category: "Security",

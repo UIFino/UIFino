@@ -10,7 +10,7 @@ export const dbtLabsScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.getdbt.com/",
-      desktopImg: "/catalog/dbt-labs/pages/home-desktop.jpg",
+      desktopImg: "/catalog/dbt-labs/pages/home-desktop.webp",
       mobileImg: "/catalog/dbt-labs/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -99,7 +99,7 @@ export const dbtLabsScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.getdbt.com/pricing",
-      desktopImg: "/catalog/dbt-labs/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/dbt-labs/pages/pricing-desktop.webp",
       mobileImg: "/catalog/dbt-labs/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -178,7 +178,7 @@ export const dbtLabsScrapedData: CatalogScrapedData = {
       nameEn: "Hero & Gradient IDE Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/dbt-labs/sections/01-header.jpg",
+      img: "/catalog/dbt-labs/sections/01-header.webp",
       noteZh: "纯白底配 64px 粗体标题，下方嵌入式暗黑 SQL 控制台叠放于橙紫撞色底板之上。",
       noteEn: "Crisp white hero with 64px bold type anchoring a dark SQL IDE over a vivid orange-violet slab."
     },
@@ -189,7 +189,7 @@ export const dbtLabsScrapedData: CatalogScrapedData = {
       nameEn: "Customer Logo Strip",
       selector: "<section>",
       bbox: "1440 × 200px (y: 1160px)",
-      img: "/catalog/dbt-labs/sections/02-section.jpg",
+      img: "/catalog/dbt-labs/sections/02-section.webp",
       noteZh: "单色清爽横排主流数据团队标志。",
       noteEn: "Balanced monochrome strip showcasing leading enterprise data teams."
     },
@@ -200,7 +200,7 @@ export const dbtLabsScrapedData: CatalogScrapedData = {
       nameEn: "Dark Ecosystem Announcement",
       selector: "<section>",
       bbox: "1440 × 343px (y: 1360px)",
-      img: "/catalog/dbt-labs/sections/03-section.jpg",
+      img: "/catalog/dbt-labs/sections/03-section.webp",
       noteZh: "高对比 #030711 黑底卡片传达 Fivetran + dbt 生态整合动态。",
       noteEn: "High-contrast #030711 announcement band highlighting the Fivetran + dbt merger."
     },
@@ -211,7 +211,7 @@ export const dbtLabsScrapedData: CatalogScrapedData = {
       nameEn: "Productivity Headline Band",
       selector: "<section>",
       bbox: "1440 × 204px (y: 1703px)",
-      img: "/catalog/dbt-labs/sections/04-section.jpg",
+      img: "/catalog/dbt-labs/sections/04-section.webp",
       noteZh: "居中 32px 标题高效引出三大工程演示模块。",
       noteEn: "Centered 32px section intro setting up the SQL, lineage, and refactor demos."
     },
@@ -222,7 +222,7 @@ export const dbtLabsScrapedData: CatalogScrapedData = {
       nameEn: "SQL Transformation Split",
       selector: "<section>",
       bbox: "1440 × 553px (y: 1907px)",
-      img: "/catalog/dbt-labs/sections/05-section.jpg",
+      img: "/catalog/dbt-labs/sections/05-section.webp",
       noteZh: "左文右码呈现 SQL 模型开发与实时校验体验。",
       noteEn: "Split layout illustrating modular SQL modeling with instant validation feedback."
     },
@@ -233,7 +233,7 @@ export const dbtLabsScrapedData: CatalogScrapedData = {
       nameEn: "Column-Level Lineage Demo",
       selector: "<section>",
       bbox: "1440 × 591px (y: 2460px)",
-      img: "/catalog/dbt-labs/sections/06-section.jpg",
+      img: "/catalog/dbt-labs/sections/06-section.webp",
       noteZh: "展示跨项目与列级依赖可视化 DAG 拓扑图。",
       noteEn: "Visual DAG showcase mapping cross-project and column-level data lineage."
     }

@@ -10,8 +10,8 @@ export const infisicalScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://infisical.com/",
-      desktopImg: "/catalog/infisical/pages/home-desktop.jpg",
-      mobileImg: "/catalog/infisical/pages/home-mobile.jpg",
+      desktopImg: "/catalog/infisical/pages/home-desktop.webp",
+      mobileImg: "/catalog/infisical/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const infisicalScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://infisical.com/pricing",
-      desktopImg: "/catalog/infisical/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/infisical/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/infisical/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/infisical/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -149,8 +149,8 @@ export const infisicalScrapedData: CatalogScrapedData = {
       titleEn: "Secrets Mgmt",
       path: "/platform/secrets-management",
       url: "https://infisical.com/platform/secrets-management",
-      desktopImg: "/catalog/infisical/pages/features-desktop.jpg",
-      mobileImg: "/catalog/infisical/pages/features-mobile.jpg",
+      desktopImg: "/catalog/infisical/pages/features-desktop.webp",
+      mobileImg: "/catalog/infisical/pages/features-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -212,8 +212,8 @@ export const infisicalScrapedData: CatalogScrapedData = {
       titleEn: "Agent Vault",
       path: "/platform/agent-vault",
       url: "https://infisical.com/platform/agent-vault",
-      desktopImg: "/catalog/infisical/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/infisical/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/infisical/pages/docs-desktop.webp",
+      mobileImg: "/catalog/infisical/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -278,7 +278,7 @@ export const infisicalScrapedData: CatalogScrapedData = {
       nameEn: "Zero-Radius Swiss White Navbar",
       selector: "<header>",
       bbox: "1440 × 56px (y: 0px)",
-      img: "/catalog/infisical/sections/01-header.jpg",
+      img: "/catalog/infisical/sections/01-header.webp",
       noteZh: "56px 纯白顶栏配 1px 底边细线，右侧并列 #EEEEEE 浅灰与 #000000 纯黑直角按钮。",
       noteEn: "56px white header with 1px bottom border, GitHub star count, and crisp 0px #EEEEEE / #000000 buttons."
     },
@@ -289,7 +289,7 @@ export const infisicalScrapedData: CatalogScrapedData = {
       nameEn: "Highlighter Headline & 4-Layer Stack",
       selector: "<section>",
       bbox: "1440 × 944px (y: 56px)",
-      img: "/catalog/infisical/sections/02-section.jpg",
+      img: "/catalog/infisical/sections/02-section.webp",
       noteZh: "左列 #F7FE62 荧光黄词块突出核心对象，右列阶梯叠放 PKI、密钥、代理金库与 PAM 实时审计表。",
       noteEn: "#F7FE62 highlighter blocks on 'Developers' and 'Agents' paired with 4 cascaded security product tables."
     },
@@ -300,7 +300,7 @@ export const infisicalScrapedData: CatalogScrapedData = {
       nameEn: "Crosshair Grid Intro & Secrets Bento",
       selector: "<section>",
       bbox: "1440 × 1320px (y: 1120px)",
-      img: "/catalog/infisical/sections/03-section.jpg",
+      img: "/catalog/infisical/sections/03-section.webp",
       noteZh: "1px 工程网格与虚线标尺框定导语，下方左列三栏权限说明、右列青柠衬底多环境密钥表。",
       noteEn: "1px architectural crosshair frame above a 2-column Secrets Management bento over dithered lime art."
     },
@@ -311,7 +311,7 @@ export const infisicalScrapedData: CatalogScrapedData = {
       nameEn: "Pixel-Stepped #111111 Agent Vault Band",
       selector: "<section>",
       bbox: "1440 × 1071px (y: 2464px)",
-      img: "/catalog/infisical/sections/04-section.jpg",
+      img: "/catalog/infisical/sections/04-section.webp",
       noteZh: "上下边缘以黑白像素方块错位咬合，#111111 深黑底展示值班代理对话窗与三项零泄露守则。",
       noteEn: "Pixel-notched #111111 dark contrast band showcasing an on-call agent thread and 3 zero-leakage pillars."
     },
@@ -322,7 +322,7 @@ export const infisicalScrapedData: CatalogScrapedData = {
       nameEn: "10-Billion ASCII Wave & Compliance Row",
       selector: "<section>",
       bbox: "1440 × 960px (y: 6300px)",
-      img: "/catalog/infisical/sections/05-section.jpg",
+      img: "/catalog/infisical/sections/05-section.webp",
       noteZh: "荧光黄高亮 10 billion 数字，下方铺开精细字符点阵山脊波纹与四格 SOC 2 / FIPS 140-3 合规承诺。",
       noteEn: "#F7FE62 '10 billion' highlight above a full-width ASCII dither wave and 4-column enterprise compliance grid."
     },
@@ -333,7 +333,7 @@ export const infisicalScrapedData: CatalogScrapedData = {
       nameEn: "Lime Dither CTA & 6-Column White Footer",
       selector: "<footer-cta>",
       bbox: "1440 × 1075px (y: 9254px)",
-      img: "/catalog/infisical/sections/06-footer.jpg",
+      img: "/catalog/infisical/sections/06-footer.webp",
       noteZh: "高明度青柠颗粒纹理框定居中起步口号与 0px 黑按钮，底部衔接六列清爽白底站点索引。",
       noteEn: "Textured lime-yellow CTA card with 0px solid black button above a clean 6-column #FFFFFF footer."
     }

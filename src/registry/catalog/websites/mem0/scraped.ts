@@ -99,8 +99,8 @@ export const mem0ScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://mem0.ai/pricing",
-      desktopImg: "/catalog/mem0/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/mem0/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/mem0/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/mem0/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -152,7 +152,7 @@ export const mem0ScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Memory Hero",
       selector: "<section>",
       bbox: "1440 × 667px (y: 0px)",
-      img: "/catalog/mem0/sections/01-section.jpg",
+      img: "/catalog/mem0/sections/01-section.webp",
       noteZh: "52px Geist 标题搭配右侧淡薰衣草紫（#CBB2FF）跨会话记忆架构示意。",
       noteEn: "52px Geist headline paired with a soft-lavender (#CBB2FF) cross-session memory diagram."
     },
@@ -163,7 +163,7 @@ export const mem0ScrapedData: CatalogScrapedData = {
       nameEn: "Core Scale Metrics",
       selector: "<section>",
       bbox: "1440 × 304px (y: 667px)",
-      img: "/catalog/mem0/sections/02-section.jpg",
+      img: "/catalog/mem0/sections/02-section.webp",
       noteZh: "干净通栏呈现开源社区热度与亿级调用规模数字。",
       noteEn: "Clean typographic strip quantifying developer adoption and production call volume."
     },
@@ -174,7 +174,7 @@ export const mem0ScrapedData: CatalogScrapedData = {
       nameEn: "Dark Problem Chapter",
       selector: "<section>",
       bbox: "1440 × 729px (y: 971px)",
-      img: "/catalog/mem0/sections/03-section.jpg",
+      img: "/catalog/mem0/sections/03-section.webp",
       noteZh: "高对比暗黑底板凸显上下文膨胀痛点与传统 RAG 局限。",
       noteEn: "High-contrast dark band contrasting bloated context windows with scoped user memory."
     },
@@ -185,7 +185,7 @@ export const mem0ScrapedData: CatalogScrapedData = {
       nameEn: "Extract Scope Retrieve",
       selector: "<section>",
       bbox: "1440 × 794px (y: 1700px)",
-      img: "/catalog/mem0/sections/04-section.jpg",
+      img: "/catalog/mem0/sections/04-section.webp",
       noteZh: "浅灰细线框三列清晰展示记忆抽取、作用域隔离与精准召回步骤。",
       noteEn: "Hairline-bordered 3-column flow explaining extraction, scoping, and retrieval."
     },
@@ -196,7 +196,7 @@ export const mem0ScrapedData: CatalogScrapedData = {
       nameEn: "SDK Integration Paths",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2494px)",
-      img: "/catalog/mem0/sections/05-section.jpg",
+      img: "/catalog/mem0/sections/05-section.webp",
       noteZh: "清晰分栏提供托管 API 与开源自托管两条分钟级集成路径及代码样例。",
       noteEn: "Split developer showcase contrasting managed API and self-hosted SDK quickstarts."
     },
@@ -207,7 +207,7 @@ export const mem0ScrapedData: CatalogScrapedData = {
       nameEn: "Memory Benchmark Grid",
       selector: "<section>",
       bbox: "1440 × 804px (y: 4210px)",
-      img: "/catalog/mem0/sections/06-section.jpg",
+      img: "/catalog/mem0/sections/06-section.webp",
       noteZh: "纯黑底板上以利落数字与横向柱条突显 92.5 分行业评测优势。",
       noteEn: "Dark benchmark readout featuring bold Geist figures comparing accuracy across memory systems."
     }

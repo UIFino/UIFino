@@ -86,7 +86,7 @@ export const taplioScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://taplio.com/pricing",
-      desktopImg: "/catalog/taplio/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/taplio/pages/pricing-desktop.webp",
       mobileImg: "/catalog/taplio/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -139,7 +139,7 @@ export const taplioScrapedData: CatalogScrapedData = {
       nameEn: "Clean Light Navbar",
       selector: "<header>",
       bbox: "1440 × 88px (y: 0px)",
-      img: "/catalog/taplio/sections/01-header.jpg",
+      img: "/catalog/taplio/sections/01-header.webp",
       noteZh: "88px 纯白顶部导航栏配清晰品牌徽标、功能菜单与高对比免费试用按钮。",
       noteEn: "88px crisp white top bar pairing the Taplio mark with clean menus and a high-contrast trial CTA."
     },
@@ -150,7 +150,7 @@ export const taplioScrapedData: CatalogScrapedData = {
       nameEn: "Royal-Blue Split Hero",
       selector: "<section>",
       bbox: "1440 × 832px (y: 88px)",
-      img: "/catalog/taplio/sections/02-hero.jpg",
+      img: "/catalog/taplio/sections/02-hero.webp",
       noteZh: "皇家蓝分屏舞台突出 LinkedIn 增长定位文案与实时数据看板预览。",
       noteEn: "Royal-blue split stage showcasing LinkedIn growth messaging alongside a live analytics preview."
     },
@@ -161,7 +161,7 @@ export const taplioScrapedData: CatalogScrapedData = {
       nameEn: "Ask Taplio Showcase",
       selector: "<section>",
       bbox: "1440 × 880px (y: 1220px)",
-      img: "/catalog/taplio/sections/03-ask-ai.jpg",
+      img: "/catalog/taplio/sections/03-ask-ai.webp",
       noteZh: "演示以对话方式批量生成选题灵感、优化钩子与拟定帖子草稿的 AI 工作流。",
       noteEn: "Interactive showcase of conversational AI ideation, hook refinement, and rapid post drafting."
     },
@@ -172,7 +172,7 @@ export const taplioScrapedData: CatalogScrapedData = {
       nameEn: "Writing Feature Cards",
       selector: "<section>",
       bbox: "1440 × 860px (y: 3360px)",
-      img: "/catalog/taplio/sections/04-features.jpg",
+      img: "/catalog/taplio/sections/04-features.webp",
       noteZh: "冰蓝与纯白圆角卡片并列拆解爆款灵感库、定时发布与互动管理功能。",
       noteEn: "Ice-blue and white rounded cards breaking down viral inspiration, scheduling, and engagement queues."
     },
@@ -183,7 +183,7 @@ export const taplioScrapedData: CatalogScrapedData = {
       nameEn: "Growth Metrics Banner",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5380px)",
-      img: "/catalog/taplio/sections/05-metrics.jpg",
+      img: "/catalog/taplio/sections/05-metrics.webp",
       noteZh: "高对比蓝底数据带集中呈现创作者触达量、互动提升幅度与活跃用户规模。",
       noteEn: "High-contrast blue metrics band highlighting creator impressions, engagement lift, and user scale."
     },
@@ -194,7 +194,7 @@ export const taplioScrapedData: CatalogScrapedData = {
       nameEn: "Blue CTA & White Footer",
       selector: "<footer>",
       bbox: "1440 × 954px (y: 11260px)",
-      img: "/catalog/taplio/sections/06-footer.jpg",
+      img: "/catalog/taplio/sections/06-footer.webp",
       noteZh: "蓝色收尾行动带自然衔接纯白多列目录页脚，汇总工具入口与合规声明。",
       noteEn: "Blue closing CTA flowing into a structured white sitemap footer with tools and legal links."
     }

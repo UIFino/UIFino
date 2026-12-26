@@ -73,7 +73,7 @@ export const reclaimAiScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://reclaim.ai/pricing",
-      desktopImg: "/catalog/reclaim-ai/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/reclaim-ai/pages/pricing-desktop.webp",
       mobileImg: "/catalog/reclaim-ai/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -126,7 +126,7 @@ export const reclaimAiScrapedData: CatalogScrapedData = {
       nameEn: "AI Calendar Hero",
       selector: "<main>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/reclaim-ai/sections/01-main.jpg",
+      img: "/catalog/reclaim-ai/sections/01-main.webp",
       noteZh: "90px Sharp Grotesk 大字与 #0061FE 电光蓝焦点字直击时间管理主题。",
       noteEn: "90px geometric headline with electric-blue accent establishing instant calendar clarity."
     },
@@ -137,7 +137,7 @@ export const reclaimAiScrapedData: CatalogScrapedData = {
       nameEn: "Time Optimization Metrics",
       selector: "<section>",
       bbox: "1440 × 900px (y: 1400px)",
-      img: "/catalog/reclaim-ai/sections/02-metrics.jpg",
+      img: "/catalog/reclaim-ai/sections/02-metrics.webp",
       noteZh: "高对比黑底数值卡片（7.6h / 2.3 / 49%）强化量化价值主张。",
       noteEn: "Bold dark KPI blocks (7.6h, 2.3, 49%) grounding the productivity promise in numbers."
     },
@@ -148,7 +148,7 @@ export const reclaimAiScrapedData: CatalogScrapedData = {
       nameEn: "Focus Time & Smart Habits",
       selector: "<section>",
       bbox: "1440 × 900px (y: 2800px)",
-      img: "/catalog/reclaim-ai/sections/03-features.jpg",
+      img: "/catalog/reclaim-ai/sections/03-features.webp",
       noteZh: "浅灰细线框定真实日历界面，展现自动避让会议与弹性排期逻辑。",
       noteEn: "Crisp light calendar frames demonstrating conflict-free focus blocks and habit scheduling."
     },
@@ -159,7 +159,7 @@ export const reclaimAiScrapedData: CatalogScrapedData = {
       nameEn: "Dark Productivity Analytics",
       selector: "<section>",
       bbox: "1440 × 900px (y: 5400px)",
-      img: "/catalog/reclaim-ai/sections/04-analytics.jpg",
+      img: "/catalog/reclaim-ai/sections/04-analytics.webp",
       noteZh: "骤然切入 #181D25 深色仪表盘区，形成鲜明视觉停顿与数据聚焦。",
       noteEn: "High-contrast #181D25 dark band spotlighting weekly meeting load and focus analytics."
     },
@@ -170,7 +170,7 @@ export const reclaimAiScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Security & Trust",
       selector: "<section>",
       bbox: "1440 × 900px (y: 9200px)",
-      img: "/catalog/reclaim-ai/sections/05-security.jpg",
+      img: "/catalog/reclaim-ai/sections/05-security.webp",
       noteZh: "清晰呈现合规认证、SSO 权限控制与 Google/Outlook 双生态联动。",
       noteEn: "Concise security certifications, SSO controls, and Google/Outlook calendar sync highlights."
     },
@@ -181,7 +181,7 @@ export const reclaimAiScrapedData: CatalogScrapedData = {
       nameEn: "Closing CTA & Footer",
       selector: "<footer>",
       bbox: "1440 × 1384px (y: 11300px)",
-      img: "/catalog/reclaim-ai/sections/06-footer.jpg",
+      img: "/catalog/reclaim-ai/sections/06-footer.webp",
       noteZh: "鲜明电光蓝收尾卡片搭配秩序井然的多列站点地图页脚。",
       noteEn: "Vibrant blue closing banner flowing seamlessly into a balanced sitemap footer."
     }

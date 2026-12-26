@@ -10,8 +10,8 @@ export const ouraScrapedData: CatalogScrapedData = {
       titleEn: "Oura Ring Home",
       path: "/",
       url: "https://ouraring.com/",
-      desktopImg: "/catalog/oura/pages/home-desktop.jpg",
-      mobileImg: "/catalog/oura/pages/home-mobile.jpg",
+      desktopImg: "/catalog/oura/pages/home-desktop.webp",
+      mobileImg: "/catalog/oura/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const ouraScrapedData: CatalogScrapedData = {
       titleEn: "Why Oura",
       path: "/why-oura",
       url: "https://ouraring.com/why-oura",
-      desktopImg: "/catalog/oura/pages/why-desktop.jpg",
-      mobileImg: "/catalog/oura/pages/why-mobile.jpg",
+      desktopImg: "/catalog/oura/pages/why-desktop.webp",
+      mobileImg: "/catalog/oura/pages/why-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const ouraScrapedData: CatalogScrapedData = {
       titleEn: "How It Works",
       path: "/how-it-works",
       url: "https://ouraring.com/how-it-works",
-      desktopImg: "/catalog/oura/pages/how-desktop.jpg",
-      mobileImg: "/catalog/oura/pages/how-mobile.jpg",
+      desktopImg: "/catalog/oura/pages/how-desktop.webp",
+      mobileImg: "/catalog/oura/pages/how-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -199,8 +199,8 @@ export const ouraScrapedData: CatalogScrapedData = {
       titleEn: "Membership",
       path: "/membership",
       url: "https://ouraring.com/membership",
-      desktopImg: "/catalog/oura/pages/membership-desktop.jpg",
-      mobileImg: "/catalog/oura/pages/membership-mobile.jpg",
+      desktopImg: "/catalog/oura/pages/membership-desktop.webp",
+      mobileImg: "/catalog/oura/pages/membership-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -265,7 +265,7 @@ export const ouraScrapedData: CatalogScrapedData = {
       nameEn: "Nordic Sandstone Promo & Navbar",
       selector: "<header>",
       bbox: "1440 × 114px (y: 0px)",
-      img: "/catalog/oura/sections/01-header.jpg",
+      img: "/catalog/oura/sections/01-header.webp",
       noteZh: "#EFE6DB 浅燕麦权益条搭配 #F7F1E8 暖米无框导航栏，最右以 1px 细圆环收纳购物车图标。",
       noteEn: "114px two-tier header pairing an #EFE6DB announcement strip with the #F7F1E8 `ŌURA` bar and circular cart icon."
     },
@@ -276,7 +276,7 @@ export const ouraScrapedData: CatalogScrapedData = {
       nameEn: "Silk-Ribbon Gold & Silver Ring Hero",
       selector: "<section>",
       bbox: "1440 × 880px (y: 114px)",
-      img: "/catalog/oura/sections/02-section.jpg",
+      img: "/catalog/oura/sections/02-section.webp",
       noteZh: "80px -4px 紧字距 Editorial New 衬线标题下，香槟金与拉丝银指环立于柔光丝带之上，内壁传感器清晰可见。",
       noteEn: "80px `-0.05em` `Editorial New` headline above brushed gold and silver Oura Ring 5 units showing inner optical sensors."
     },
@@ -287,7 +287,7 @@ export const ouraScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Manifesto & 3-Up Cards",
       selector: "<section>",
       bbox: "1440 × 920px (y: 1020px)",
-      img: "/catalog/oura/sections/03-section.jpg",
+      img: "/catalog/oura/sections/03-section.webp",
       noteZh: "68px 衬线宣言配两枚 #4A4741 岩石褐胶囊钮，下方并排睡眠、长寿与运动三张暖色圆角摄影卡。",
       noteEn: "68px serif statement and dual #4A4741 pills above 20px-radius Sleep, Longevity, and Fitness photography cards."
     },
@@ -298,7 +298,7 @@ export const ouraScrapedData: CatalogScrapedData = {
       nameEn: "86% Proof & 5-Screen Biometric Fan",
       selector: "<section>",
       bbox: "1440 × 920px (y: 2340px)",
-      img: "/catalog/oura/sections/04-section.jpg",
+      img: "/catalog/oura/sections/04-section.webp",
       noteZh: "五台手机暗色界面呈对称扇面展开，直观对比日间压力、症状雷达、心血管年龄与睡眠分期曲线。",
       noteEn: "Symmetrical 5-iPhone fan contrasting dark-mode Daytime Stress, Symptom Radar, Cardiovascular Age, and Sleep stages."
     },
@@ -309,7 +309,7 @@ export const ouraScrapedData: CatalogScrapedData = {
       nameEn: "Espresso Dark Press & Validation",
       selector: "<section>",
       bbox: "1440 × 920px (y: 4130px)",
-      img: "/catalog/oura/sections/05-section.jpg",
+      img: "/catalog/oura/sections/05-section.webp",
       noteZh: "#1C1B1A 深咖底左置睡眠准确度深度图文卡，右叠卫报、时尚先生与 CNET 三枚 #F7F1E8 暖米评测卡。",
       noteEn: "#1C1B1A dark chapter pairing a sleep validation feature card with 3 #F7F1E8 press quote cards (Guardian, Esquire, CNET)."
     },
@@ -320,7 +320,7 @@ export const ouraScrapedData: CatalogScrapedData = {
       nameEn: "Espresso 4-Column & Newsletter Foot",
       selector: "<footer>",
       bbox: "1440 × 700px (y: 5154px)",
-      img: "/catalog/oura/sections/06-footer.jpg",
+      img: "/catalog/oura/sections/06-footer.webp",
       noteZh: "左置衬线订阅语与圆角邮箱框，右分四列导航与支付徽标，底栏配细框胶囊语言选择器。",
       noteEn: "Espresso footer pairing a serif newsletter prompt and pill input with 4 link columns and outlined `English` selector."
     }

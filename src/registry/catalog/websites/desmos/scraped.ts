@@ -10,8 +10,8 @@ export const desmosScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.desmos.com/",
-      desktopImg: "/catalog/desmos/pages/home-desktop.jpg",
-      mobileImg: "/catalog/desmos/pages/home-mobile.jpg",
+      desktopImg: "/catalog/desmos/pages/home-desktop.webp",
+      mobileImg: "/catalog/desmos/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const desmosScrapedData: CatalogScrapedData = {
       nameEn: "Graphing Hero & 7-Tool Dock",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/desmos/sections/01-div.jpg",
+      img: "/catalog/desmos/sections/01-div.webp",
       noteZh: "50px 紧凑顶栏下方无缝承接蓝白双分首屏，左侧 42px 纤细无衬线标语与右侧实时坐标系曲线并置，底部展开七彩工具图标行。",
       noteEn: "50px compact navbar over a blue-and-white split hero pairing 42px light sans copy with a live sine-wave canvas and 7 color-coded tool tiles."
     },
@@ -113,7 +113,7 @@ export const desmosScrapedData: CatalogScrapedData = {
       nameEn: "Compact Light-Gray Footer",
       selector: "<footer>",
       bbox: "1440 × 311px (y: 3815px)",
-      img: "/catalog/desmos/sections/02-footer.jpg",
+      img: "/catalog/desmos/sections/02-footer.webp",
       noteZh: "浅灰底（#EFF2F3）搭配品牌标、Company 与 Products 两列规整蓝字链接及极简底边版权带，克制零装饰。",
       noteEn: "Restrained light-gray (#EFF2F3) footer uniting the Desmos wordmark, two clean Company/Products link columns, and a thin legal bar."
     }

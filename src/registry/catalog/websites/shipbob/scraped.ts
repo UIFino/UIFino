@@ -102,7 +102,7 @@ export const shipbobScrapedData: CatalogScrapedData = {
       nameEn: "White Navbar & Split Hero",
       selector: "<article>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/shipbob/sections/01-article.jpg",
+      img: "/catalog/shipbob/sections/01-article.webp",
       noteZh: "清爽白底配合 #0A083B 粗体主标、双胶囊操作钮与实景仓配叠加界面，信任感极强。",
       noteEn: "Clean white hero pairing midnight-indigo typography with live warehouse and order dashboard mockups."
     },
@@ -113,7 +113,7 @@ export const shipbobScrapedData: CatalogScrapedData = {
       nameEn: "Fulfillment & 2-Day Shipping Band",
       selector: "<section>",
       bbox: "1440 × 820px (y: 1800px)",
-      img: "/catalog/shipbob/sections/02-fulfillment.jpg",
+      img: "/catalog/shipbob/sections/02-fulfillment.webp",
       noteZh: "清透 #F3F6FF 冰蓝底面承托分仓发货优势说明与简洁功能模块。",
       noteEn: "Soft #F3F6FF cool-sky band presenting end-to-end fulfillment automation and shipping speed."
     },
@@ -124,7 +124,7 @@ export const shipbobScrapedData: CatalogScrapedData = {
       nameEn: "50+ Integrations & Steps Grid",
       selector: "<section>",
       bbox: "1440 × 820px (y: 3700px)",
-      img: "/catalog/shipbob/sections/03-integrations.jpg",
+      img: "/catalog/shipbob/sections/03-integrations.webp",
       noteZh: "高留白展示 Shopify/Amazon 等生态无缝衔接及四步快速上线指引。",
       noteEn: "Airy layout displaying ecommerce marketplace integrations and a structured onboarding flow."
     },
@@ -135,7 +135,7 @@ export const shipbobScrapedData: CatalogScrapedData = {
       nameEn: "Midnight-Indigo 5-Col Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 7943px)",
-      img: "/catalog/shipbob/sections/04-footer.jpg",
+      img: "/catalog/shipbob/sections/04-footer.webp",
       noteZh: "整块 #0A083B 深靛青收束咨询入口、多列目录与品牌等距标志。",
       noteEn: "Authoritative #0A083B footer consolidating the demo prompt, 5 link groups, and cube mark."
     }

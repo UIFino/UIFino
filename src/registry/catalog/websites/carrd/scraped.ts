@@ -10,8 +10,8 @@ export const carrdScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://carrd.co/",
-      desktopImg: "/catalog/carrd/pages/home-desktop.jpg",
-      mobileImg: "/catalog/carrd/pages/home-mobile.jpg",
+      desktopImg: "/catalog/carrd/pages/home-desktop.webp",
+      mobileImg: "/catalog/carrd/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const carrdScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://carrd.co/docs",
-      desktopImg: "/catalog/carrd/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/carrd/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/carrd/pages/docs-desktop.webp",
+      mobileImg: "/catalog/carrd/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -139,7 +139,7 @@ export const carrdScrapedData: CatalogScrapedData = {
       nameEn: "Transparent Minimal Header",
       selector: "<header>",
       bbox: "1440 × 56px (y: 0px)",
-      img: "/catalog/carrd/sections/01-header.jpg",
+      img: "/catalog/carrd/sections/01-header.webp",
       noteZh: "56px 零干扰顶部留白栏，仅于右上保留 Log In 轻量链接。",
       noteEn: "56px distraction-free header keeping only the subtle top-right Log In link."
     },
@@ -150,7 +150,7 @@ export const carrdScrapedData: CatalogScrapedData = {
       nameEn: "Low-Poly Slate Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 56px)",
-      img: "/catalog/carrd/sections/02-hero.jpg",
+      img: "/catalog/carrd/sections/02-hero.webp",
       noteZh: "经典暗蓝紫低多边形背景上居中排布 Carrd 标题、精炼副标与 #32ADAA 青绿行动钮。",
       noteEn: "Signature low-poly slate-violet stage with centered Carrd title and #32ADAA teal CTA."
     },
@@ -161,7 +161,7 @@ export const carrdScrapedData: CatalogScrapedData = {
       nameEn: "Mini-Site Showcase Strip",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1100px)",
-      img: "/catalog/carrd/sections/03-showcase.jpg",
+      img: "/catalog/carrd/sections/03-showcase.webp",
       noteZh: "深炭灰 #25252D 底板上以无边框微缩网页截图错落展示单页模板多样性。",
       noteEn: "Dark #25252D backdrop showcasing crisp borderless one-page site thumbnails."
     },
@@ -172,7 +172,7 @@ export const carrdScrapedData: CatalogScrapedData = {
       nameEn: "Go Pro 2-Column Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3442px)",
-      img: "/catalog/carrd/sections/04-pro-features.jpg",
+      img: "/catalog/carrd/sections/04-pro-features.webp",
       noteZh: "以极淡细线分割主卖点区与 Go Pro 进阶特权，青绿勾选符号提亮深灰阅读面。",
       noteEn: "Subtle 7%-white hairline rule introduces a crisp 2-column Pro perks checklist with teal ticks."
     },
@@ -183,7 +183,7 @@ export const carrdScrapedData: CatalogScrapedData = {
       nameEn: "Closing Conversion Block",
       selector: "<section>",
       bbox: "1440 × 526px (y: 4750px)",
-      img: "/catalog/carrd/sections/05-closing-cta.jpg",
+      img: "/catalog/carrd/sections/05-closing-cta.webp",
       noteZh: "Sound good? 轻量收尾仅用一句邀请语和一枚 #32ADAA 按钮完成全页转化。",
       noteEn: "Compact Sound good? prompt pairing one clear headline with the primary teal button."
     },
@@ -194,7 +194,7 @@ export const carrdScrapedData: CatalogScrapedData = {
       nameEn: "Single-Row Footer",
       selector: "<footer>",
       bbox: "1440 × 131px (y: 5276px)",
-      img: "/catalog/carrd/sections/06-footer.jpg",
+      img: "/catalog/carrd/sections/06-footer.webp",
       noteZh: "高 131px，零冗余列阵，居中收敛四个基础信息链接。",
       noteEn: "131px airy footer presenting four clean legal and navigation links."
     }

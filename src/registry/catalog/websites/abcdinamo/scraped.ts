@@ -102,7 +102,7 @@ export const abcdinamoScrapedData: CatalogScrapedData = {
       nameEn: "Geometric Foundry Header",
       selector: "<header>",
       bbox: "1440 × 98px (y: 0px)",
-      img: "/catalog/abcdinamo/sections/01-header.jpg",
+      img: "/catalog/abcdinamo/sections/01-header.webp",
       noteZh: "高辨识度导航条与锐利柏林独立字厂秩序。",
       noteEn: "Stark high-contrast navigation framing Dinamo's unmistakable foundry identity."
     },
@@ -113,7 +113,7 @@ export const abcdinamoScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Type Poster Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 248px)",
-      img: "/catalog/abcdinamo/sections/02-div.jpg",
+      img: "/catalog/abcdinamo/sections/02-div.webp",
       noteZh: "无修饰 0px 满幅图文构成极具张力的视觉杂志开篇。",
       noteEn: "Raw 0px full-bleed collage establishing an unmistakable independent type studio voice."
     },
@@ -124,7 +124,7 @@ export const abcdinamoScrapedData: CatalogScrapedData = {
       nameEn: "Yellow Customizer Manifesto",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1198px)",
-      img: "/catalog/abcdinamo/sections/03-customizer.jpg",
+      img: "/catalog/abcdinamo/sections/03-customizer.webp",
       noteZh: "高饱和 #FFEA00 纯色背景承载大字号 Monument Grotesk 排印。",
       noteEn: "Flat #FFEA00 neon yellow canvas delivering maximum typographic punch."
     },
@@ -135,7 +135,7 @@ export const abcdinamoScrapedData: CatalogScrapedData = {
       nameEn: "Dinamo Hardware Merch",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2649px)",
-      img: "/catalog/abcdinamo/sections/04-hardware.jpg",
+      img: "/catalog/abcdinamo/sections/04-hardware.webp",
       noteZh: "黑底与纯白交替托起 foNTS 文化衫、水壶与帽饰实拍。",
       noteEn: "Stark black-and-white product photography showcasing Dinamo Hardware editions."
     },
@@ -146,7 +146,7 @@ export const abcdinamoScrapedData: CatalogScrapedData = {
       nameEn: "Variable Axes & Lavender",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5802px)",
-      img: "/catalog/abcdinamo/sections/05-variable.jpg",
+      img: "/catalog/abcdinamo/sections/05-variable.webp",
       noteZh: "粗犷暗黑字重演练无缝切入 #D497FE 亮紫电台海报。",
       noteEn: "Interactive variable-axis darkness cutting straight into vibrant #D497FE lavender."
     },
@@ -157,7 +157,7 @@ export const abcdinamoScrapedData: CatalogScrapedData = {
       nameEn: "Licensing & Studio Footer",
       selector: "<footer>",
       bbox: "1440 × 1100px (y: 11515px)",
-      img: "/catalog/abcdinamo/sections/06-footer.jpg",
+      img: "/catalog/abcdinamo/sections/06-footer.webp",
       noteZh: "轻松直观的授权说明与紧凑柏林工作室联系入口收尾。",
       noteEn: "Plain-spoken licensing reassurance grounded by a clean studio footer."
     }

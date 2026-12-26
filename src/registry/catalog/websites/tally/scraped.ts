@@ -99,8 +99,8 @@ export const tallyScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://tally.so/pricing",
-      desktopImg: "/catalog/tally/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/tally/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/tally/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/tally/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -162,8 +162,8 @@ export const tallyScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login",
       url: "https://tally.so/login",
-      desktopImg: "/catalog/tally/pages/login-desktop.jpg",
-      mobileImg: "/catalog/tally/pages/login-mobile.jpg",
+      desktopImg: "/catalog/tally/pages/login-desktop.webp",
+      mobileImg: "/catalog/tally/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -189,7 +189,7 @@ export const tallyScrapedData: CatalogScrapedData = {
       nameEn: "Minimal White Header",
       selector: "<header>",
       bbox: "1440 × 60px (y: 0px)",
-      img: "/catalog/tally/sections/01-header.jpg",
+      img: "/catalog/tally/sections/01-header.webp",
       noteZh: "实测高 60px，零投影纯白背景配 Tally 星标字标、紧凑导航链接与 7px 圆角 #0070D7 主按钮。",
       noteEn: "Measured 60px pure-white bar pairing the Tally mark, minimal nav links, and 7px-radius #0070D7 button."
     },
@@ -200,7 +200,7 @@ export const tallyScrapedData: CatalogScrapedData = {
       nameEn: "Hero & Doc-Style Form Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 60px)",
-      img: "/catalog/tally/sections/02-hero.jpg",
+      img: "/catalog/tally/sections/02-hero.webp",
       noteZh: "64px 粗体 Inter 紧凑大标题叠加粉彩手绘圈线，紧贴实时交互文档感表单界面预览。",
       noteEn: "64px tight-tracked Inter headline with sketch accents framing an interactive Notion-like form canvas."
     },
@@ -211,7 +211,7 @@ export const tallyScrapedData: CatalogScrapedData = {
       nameEn: "Form Builder Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1300px)",
-      img: "/catalog/tally/sections/03-form-builder.jpg",
+      img: "/catalog/tally/sections/03-form-builder.webp",
       noteZh: "展示输入即建表的轻盈操作流，辅以粉色手绘标注箭头与 9% 暖黑透明细框卡片。",
       noteEn: "Illustrates type-to-build blocks annotated by playful pink sketch arrows inside 9%-ink hairline frames."
     },
@@ -222,7 +222,7 @@ export const tallyScrapedData: CatalogScrapedData = {
       nameEn: "Logic & Smart Features",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4200px)",
-      img: "/catalog/tally/sections/04-features.jpg",
+      img: "/catalog/tally/sections/04-features.webp",
       noteZh: "以极简暖灰字色与细框条件卡片演示计算字段、跳转分支与自定义页面样式。",
       noteEn: "Clean hairline cards demonstrating conditional logic, calculated fields, and custom form styling."
     },
@@ -233,7 +233,7 @@ export const tallyScrapedData: CatalogScrapedData = {
       nameEn: "Free & Paid Pricing Tiers",
       selector: "<section>",
       bbox: "1440 × 840px (/pricing y: 60px)",
-      img: "/catalog/tally/sections/05-pricing.jpg",
+      img: "/catalog/tally/sections/05-pricing.webp",
       noteZh: "清晰呈现无限免费基础层与 Pro/Business 进阶权益，局部用高辨识度洋红与亮蓝手绘下划线导视。",
       noteEn: "Highlights unlimited free forms alongside Pro and Business tiers punctuated by pink and blue accents."
     },
@@ -244,7 +244,7 @@ export const tallyScrapedData: CatalogScrapedData = {
       nameEn: "5-Column Minimal Footer",
       selector: "<footer>",
       bbox: "1440 × 636px (y: 14539px)",
-      img: "/catalog/tally/sections/06-footer.jpg",
+      img: "/catalog/tally/sections/06-footer.webp",
       noteZh: "纯白底板上均匀排布品牌星标与五列灰字（#5F5E5A）站点导航，延续文档级克制呼吸感。",
       noteEn: "Airy white footer balancing the Tally mark and five tidy sitemap columns in #5F5E5A muted ink."
     }

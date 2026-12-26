@@ -165,7 +165,7 @@ export const granolaScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Paper Header",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/granola/sections/01-header.jpg",
+      img: "/catalog/granola/sections/01-header.webp",
       noteZh: "64px 高度轻量无边框顶栏，配圆角胶囊下载按钮与清晰的菜单间距。",
       noteEn: "64px borderless header anchoring the brand mark and pill Download button."
     },
@@ -176,7 +176,7 @@ export const granolaScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Notepad Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 64px)",
-      img: "/catalog/granola/sections/02-hero.jpg",
+      img: "/catalog/granola/sections/02-hero.webp",
       noteZh: "86px 优雅衬线大字与真实笔记软件界面并置，传递温润克制质感。",
       noteEn: "86px editorial serif headline paired directly with the real desktop notepad UI."
     },
@@ -187,7 +187,7 @@ export const granolaScrapedData: CatalogScrapedData = {
       nameEn: "Doers Feature Highlights",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2110px)",
-      img: "/catalog/granola/sections/03-features.jpg",
+      img: "/catalog/granola/sections/03-features.webp",
       noteZh: "暖米纸底色承接真实会议纪要对比，零冗余装饰。",
       noteEn: "Warm paper canvas presenting side-by-side raw and AI-enhanced notes."
     },
@@ -198,7 +198,7 @@ export const granolaScrapedData: CatalogScrapedData = {
       nameEn: "Olive-Lime Memory Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5503px)",
-      img: "/catalog/granola/sections/04-memory.jpg",
+      img: "/catalog/granola/sections/04-memory.webp",
       noteZh: "高辨识度 #B2C248 橄榄绿大色块与深炭灰引语区强反差过渡。",
       noteEn: "Signature #B2C248 olive-lime section cutting sharply into deep #292929 charcoal."
     },
@@ -209,7 +209,7 @@ export const granolaScrapedData: CatalogScrapedData = {
       nameEn: "Cross-Platform Ecosystem",
       selector: "<section>",
       bbox: "1440 × 840px (y: 7237px)",
-      img: "/catalog/granola/sections/05-apps.jpg",
+      img: "/catalog/granola/sections/05-apps.webp",
       noteZh: "清晰呈现视频会议平台与笔记工具的双向协同体验。",
       noteEn: "Clean layout detailing seamless sync across conferencing and knowledge tools."
     },
@@ -220,7 +220,7 @@ export const granolaScrapedData: CatalogScrapedData = {
       nameEn: "Oversized Wordmark Footer",
       selector: "<footer>",
       bbox: "1440 × 1100px (y: 13978px)",
-      img: "/catalog/granola/sections/06-footer.jpg",
+      img: "/catalog/granola/sections/06-footer.webp",
       noteZh: "顶部转化横幅与底部巨幅纯黑 granola 字标收束整站美学。",
       noteEn: "Conversion banner flowing cleanly into the giant black granola footer wordmark."
     }

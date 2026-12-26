@@ -8,7 +8,7 @@ export const bettermodeSpec: CatalogBrandSpec = {
   name: "Bettermode",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/bettermode/cover.jpg",
+  coverImg: "/catalog/bettermode/cover.webp",
   logoUrl: "/catalog/bettermode/logo.png",
   platformLabel: "Web · Community",
   category: "Content & Community",

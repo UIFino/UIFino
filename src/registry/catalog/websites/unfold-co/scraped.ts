@@ -63,7 +63,7 @@ export const unfoldCoScrapedData: CatalogScrapedData = {
       nameEn: "Charcoal Display Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/unfold-co/sections/01-div.jpg",
+      img: "/catalog/unfold-co/sections/01-div.webp",
       noteZh: "138px 超细字重 FK Grotesk 搭配高辨识工作室实景插画海报。",
       noteEn: "Hairline 138px FK Grotesk headline layered over bespoke editorial poster art."
     },
@@ -74,7 +74,7 @@ export const unfoldCoScrapedData: CatalogScrapedData = {
       nameEn: "Selected Works Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1100px)",
-      img: "/catalog/unfold-co/sections/01b-work.jpg",
+      img: "/catalog/unfold-co/sections/01b-work.webp",
       noteZh: "高冷 #F0F0F0 展厅白底衬托全彩品牌识别、包装与产品设计案例。",
       noteEn: "Quiet #F0F0F0 gallery stone framing vivid brand identity, packaging, and digital product work."
     },
@@ -85,7 +85,7 @@ export const unfoldCoScrapedData: CatalogScrapedData = {
       nameEn: "Studio Metrics & Sectors",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2250px)",
-      img: "/catalog/unfold-co/sections/01c-stats.jpg",
+      img: "/catalog/unfold-co/sections/01c-stats.webp",
       noteZh: "纤细巨数字与整齐暗黑行业菜单展现极强瑞士国际排版秩序。",
       noteEn: "Airy KPI numerals paired with a disciplined dark sector index evoke Swiss editorial rigor."
     },
@@ -96,7 +96,7 @@ export const unfoldCoScrapedData: CatalogScrapedData = {
       nameEn: "Capabilities Accordion",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4150px)",
-      img: "/catalog/unfold-co/sections/01d-capabilities.jpg",
+      img: "/catalog/unfold-co/sections/01d-capabilities.webp",
       noteZh: "展开式能力清单左配精致细线分割，右托高饱和作品预览。",
       noteEn: "Expandable capability ledger paired with vibrant inline project previews."
     },
@@ -107,7 +107,7 @@ export const unfoldCoScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Insights Strip",
       selector: "<article>",
       bbox: "1440 × 840px (y: 8387px)",
-      img: "/catalog/unfold-co/sections/02-article.jpg",
+      img: "/catalog/unfold-co/sections/02-article.webp",
       noteZh: "紧凑三列暗调图文卡片分享品牌设计与图标规范研究。",
       noteEn: "Clean three-column dark article strip highlighting brand systems and craft essays."
     },
@@ -118,7 +118,7 @@ export const unfoldCoScrapedData: CatalogScrapedData = {
       nameEn: "Watermark Dark Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 9297px)",
-      img: "/catalog/unfold-co/sections/03-footer.jpg",
+      img: "/catalog/unfold-co/sections/03-footer.webp",
       noteZh: "以低对比超大刊名水印作为视觉收束，保持整洁四列联络导航。",
       noteEn: "Monochrome dark footer anchored by a ghosted oversized wordmark and tidy directory links."
     }

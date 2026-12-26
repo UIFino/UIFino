@@ -73,8 +73,8 @@ export const typesenseScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://typesense.org/docs",
-      desktopImg: "/catalog/typesense/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/typesense/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/typesense/pages/docs-desktop.webp",
+      mobileImg: "/catalog/typesense/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -113,7 +113,7 @@ export const typesenseScrapedData: CatalogScrapedData = {
       nameEn: "Acid-Lime Hero & Search",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/typesense/sections/01-div.jpg",
+      img: "/catalog/typesense/sections/01-div.webp",
       noteZh: "大面积荧光酸橙 #CFFC75 铺底托起黑色大标题、带 -4px 4px 硬偏移阴影的 Quick Start 胶囊按钮与实时检索演示。",
       noteEn: "Electric #CFFC75 lime hero pairing display black type, a -4px 4px hard-shadow Quick Start pill, and a live search demo."
     },
@@ -124,7 +124,7 @@ export const typesenseScrapedData: CatalogScrapedData = {
       nameEn: "Developer Experience Card",
       selector: "<section>",
       bbox: "1440 × 840px (y: 8191px)",
-      img: "/catalog/typesense/sections/02-section.jpg",
+      img: "/catalog/typesense/sections/02-section.webp",
       noteZh: "酸橙背景上嵌套纯白圆角容器，清晰展示 Docker 一键启动与开箱即用 API 代码示例。",
       noteEn: "High-energy lime band framing crisp white cards with Docker quickstart and developer API snippets."
     },
@@ -135,7 +135,7 @@ export const typesenseScrapedData: CatalogScrapedData = {
       nameEn: "Platform Integrations",
       selector: "<div>",
       bbox: "1440 × 840px (y: 10389px)",
-      img: "/catalog/typesense/sections/03-div.jpg",
+      img: "/catalog/typesense/sections/03-div.webp",
       noteZh: "切换至 #FAFAFA 浅灰阅读带，以皇家靛蓝 #353FD7 标题与多语言框架集成徽标网格收拢。",
       noteEn: "Calm #FAFAFA section anchored by royal indigo #353FD7 headings and multi-framework SDK integration cards."
     },
@@ -146,7 +146,7 @@ export const typesenseScrapedData: CatalogScrapedData = {
       nameEn: "White Directory Footer",
       selector: "<footer>",
       bbox: "1440 × 709px (y: 16286px)",
-      img: "/catalog/typesense/sections/04-footer.jpg",
+      img: "/catalog/typesense/sections/04-footer.webp",
       noteZh: "纯白 #FFFFFF 四栏结构呈现 typesense| 字标、Pages/Libraries/Support 索引、酸橙 Slack 图标与商标声明。",
       noteEn: "Crisp #FFFFFF 4-column directory footer with the typesense| mark, Pages/Libraries/Support links, lime Slack badge, and trademark notice."
     }

@@ -165,7 +165,7 @@ export const orbBillingScrapedData: CatalogScrapedData = {
       nameEn: "Announcement Strip & Cream Nav",
       selector: "<header>",
       bbox: "1440 × 149px (y: 0px)",
-      img: "/catalog/orb-billing/sections/01-header.jpg",
+      img: "/catalog/orb-billing/sections/01-header.webp",
       noteZh: "顶部活动公告条与暖燕麦纸导航栏自然衔接，黑色细框按钮强化出版物级精致度。",
       noteEn: "Top event strip stacked over the oat-paper navbar with crisp 1px charcoal-outlined triggers."
     },
@@ -176,7 +176,7 @@ export const orbBillingScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Serif Hero Title",
       selector: '<section class="hero-copy">',
       bbox: "1440 × 421px (y: 149px)",
-      img: "/catalog/orb-billing/sections/02-section.jpg",
+      img: "/catalog/orb-billing/sections/02-section.webp",
       noteZh: "72px ABC Marist 纤细人文衬线在 #FBF8F0 暖纸底上展现极高辨识度的编辑金融品格。",
       noteEn: "72px fine-weight serif headline bringing editorial poise to AI usage-based billing."
     },
@@ -187,7 +187,7 @@ export const orbBillingScrapedData: CatalogScrapedData = {
       nameEn: "Woodcut Mountain Engraving Band",
       selector: '<section class="engraving-art">',
       bbox: "1440 × 279px (y: 570px)",
-      img: "/catalog/orb-billing/sections/03-section.jpg",
+      img: "/catalog/orb-billing/sections/03-section.webp",
       noteZh: "以精细木刻版画风山脊取代千篇一律的科技紫渐变插图，奠定复古现代纸媒气韵。",
       noteEn: "Detailed woodcut mountain artwork replacing generic SaaS gradients with tactile print warmth."
     },
@@ -198,7 +198,7 @@ export const orbBillingScrapedData: CatalogScrapedData = {
       nameEn: "Pricing Velocity KPI Strip",
       selector: '<section class="kpi-strip">',
       bbox: "1440 × 408px (y: 913px)",
-      img: "/catalog/orb-billing/sections/05-section.jpg",
+      img: "/catalog/orb-billing/sections/05-section.webp",
       noteZh: "左列衬线主张与右侧 50% / 5.6 days 纤细大数字形成克制而有力的数据对比。",
       noteEn: "Balanced editorial thesis paired with clean 50% and 5.6 days velocity indicators."
     },
@@ -209,7 +209,7 @@ export const orbBillingScrapedData: CatalogScrapedData = {
       nameEn: "Revenue Design Canvas Section",
       selector: '<section class="design-canvas">',
       bbox: "1440 × 840px (y: 1321px)",
-      img: "/catalog/orb-billing/sections/06-section.jpg",
+      img: "/catalog/orb-billing/sections/06-section.webp",
       noteZh: "纯白底板上左侧陈述可变定价哲学，右侧嵌放细腻几何示意卡片。",
       noteEn: "White canvas pairing product positioning copy with clean geometric pricing architecture cards."
     },
@@ -220,7 +220,7 @@ export const orbBillingScrapedData: CatalogScrapedData = {
       nameEn: "Sage Mint Gradient CTA Banner",
       selector: '<section class="cta-mint">',
       bbox: "1440 × 840px (y: 7400px)",
-      img: "/catalog/orb-billing/sections/07-cta.jpg",
+      img: "/catalog/orb-billing/sections/07-cta.webp",
       noteZh: "柔绿淡雾背景承托居中衬线号召语与深墨色锐利按钮，收尾温润却不失果断。",
       noteEn: "Airy sage-mint wash framing a centered serif headline and decisive charcoal CTA button."
     },
@@ -231,7 +231,7 @@ export const orbBillingScrapedData: CatalogScrapedData = {
       nameEn: "Cream Paper 4-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 1107px (y: 8240px)",
-      img: "/catalog/orb-billing/sections/08-footer.jpg",
+      img: "/catalog/orb-billing/sections/08-footer.webp",
       noteZh: "高留白多列站点地图延续全站纸面秩序，收束清爽。",
       noteEn: "Generously spaced multi-column footer maintaining tactile paper clarity."
     }

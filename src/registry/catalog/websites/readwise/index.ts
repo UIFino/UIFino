@@ -8,7 +8,7 @@ export const readwiseSpec: CatalogBrandSpec = {
   name: "Readwise",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/readwise/cover.jpg",
+  coverImg: "/catalog/readwise/cover.webp",
   logoUrl: "/catalog/readwise/logo.png",
   platformLabel: "Web · Reading & Highlights Platform",
   category: "Media",

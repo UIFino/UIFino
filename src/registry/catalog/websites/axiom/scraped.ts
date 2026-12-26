@@ -10,8 +10,8 @@ export const axiomScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://axiom.co/",
-      desktopImg: "/catalog/axiom/pages/home-desktop.jpg",
-      mobileImg: "/catalog/axiom/pages/home-mobile.jpg",
+      desktopImg: "/catalog/axiom/pages/home-desktop.webp",
+      mobileImg: "/catalog/axiom/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -112,8 +112,8 @@ export const axiomScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://axiom.co/pricing",
-      desktopImg: "/catalog/axiom/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/axiom/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/axiom/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/axiom/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -188,8 +188,8 @@ export const axiomScrapedData: CatalogScrapedData = {
       titleEn: "Customers",
       path: "/customers",
       url: "https://axiom.co/customers",
-      desktopImg: "/catalog/axiom/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/axiom/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/axiom/pages/docs-desktop.webp",
+      mobileImg: "/catalog/axiom/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -225,8 +225,8 @@ export const axiomScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login",
       url: "https://axiom.co/login",
-      desktopImg: "/catalog/axiom/pages/login-desktop.jpg",
-      mobileImg: "/catalog/axiom/pages/login-mobile.jpg",
+      desktopImg: "/catalog/axiom/pages/login-desktop.webp",
+      mobileImg: "/catalog/axiom/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -252,7 +252,7 @@ export const axiomScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Sticky Header",
       selector: "<header>",
       bbox: "1440 × 65px (y: 0px)",
-      img: "/catalog/axiom/sections/01-header.jpg",
+      img: "/catalog/axiom/sections/01-header.webp",
       noteZh: "实测高 65px，#0B0B0B 纯黑底配 1px 暗边框与紧凑 28px 高 #DA5C2B 主按钮。",
       noteEn: "Measured 65px #0B0B0B header with 1px dark rule and compact 28px #DA5C2B primary button."
     },
@@ -263,7 +263,7 @@ export const axiomScrapedData: CatalogScrapedData = {
       nameEn: "Diagonal-Ray Hero & Event Workbench",
       selector: "<section>",
       bbox: "1440 × 840px (y: 65px)",
-      img: "/catalog/axiom/sections/02-section.jpg",
+      img: "/catalog/axiom/sections/02-section.webp",
       noteZh: "64px Geist 500 负字距标题叠加极淡斜向橙色光束，下方嵌入高密度日志时间轴与 CLI 代理窗口。",
       noteEn: "64px Geist 500 headline with subtle diagonal orange light rays above a live event histogram and agent terminal."
     },
@@ -274,7 +274,7 @@ export const axiomScrapedData: CatalogScrapedData = {
       nameEn: "Engineering Customer Logo Strip",
       selector: "<section>",
       bbox: "1440 × 370px (y: 1330px)",
-      img: "/catalog/axiom/sections/03-section.jpg",
+      img: "/catalog/axiom/sections/03-section.webp",
       noteZh: "低对比单色徽标矩阵突出云原生与基础设施客户背书。",
       noteEn: "Low-glare monochrome logo strip showcasing cloud-native customer adoption."
     },
@@ -285,7 +285,7 @@ export const axiomScrapedData: CatalogScrapedData = {
       nameEn: "Petabyte Scale Statement Band",
       selector: "<section>",
       bbox: "1440 × 352px (y: 1700px)",
-      img: "/catalog/axiom/sections/04-section.jpg",
+      img: "/catalog/axiom/sections/04-section.webp",
       noteZh: "40px Geist 紧排大标题对比 TB 与 PB 规模下的可观测性拐点。",
       noteEn: "40px Geist tight-tracked section header framing the terabyte-to-petabyte inflection point."
     },
@@ -296,7 +296,7 @@ export const axiomScrapedData: CatalogScrapedData = {
       nameEn: "3-Column Dark Problem Cards",
       selector: "<article>",
       bbox: "1440 × 473px (y: 2052px)",
-      img: "/catalog/axiom/sections/05-article.jpg",
+      img: "/catalog/axiom/sections/05-article.webp",
       noteZh: "#121212 卡片配 10.6px 圆角与极暗细边框，以极简排版拆解三大扩展瓶颈。",
       noteEn: "#121212 cards with 10.6px radius and fine borders breaking down visibility, cost, and ops bottlenecks."
     },
@@ -307,7 +307,7 @@ export const axiomScrapedData: CatalogScrapedData = {
       nameEn: "No Data Left Behind Panel",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2525px)",
-      img: "/catalog/axiom/sections/06-section.jpg",
+      img: "/catalog/axiom/sections/06-section.webp",
       noteZh: "深炭交互演示区呈现无模式事件流与等宽遥测字段索引。",
       noteEn: "Dark interactive panel highlighting schema-less event streams and monospace telemetry indexing."
     }

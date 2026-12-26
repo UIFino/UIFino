@@ -10,7 +10,7 @@ export const codecraftersScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://codecrafters.io/",
-      desktopImg: "/catalog/codecrafters/pages/home-desktop.jpg",
+      desktopImg: "/catalog/codecrafters/pages/home-desktop.webp",
       mobileImg: "/catalog/codecrafters/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -86,8 +86,8 @@ export const codecraftersScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://codecrafters.io/pricing",
-      desktopImg: "/catalog/codecrafters/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/codecrafters/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/codecrafters/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/codecrafters/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -139,7 +139,7 @@ export const codecraftersScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Serif Hero Stage",
       selector: "<div>",
       bbox: "1440 × 833px (y: 0px)",
-      img: "/catalog/codecrafters/sections/01-div.jpg",
+      img: "/catalog/codecrafters/sections/01-div.webp",
       noteZh: "64px Source Serif 4 标题配 #F4F4F5 银白高反差按钮与深青微光氛围，极富极客书卷感。",
       noteEn: "64px Source Serif 4 headline paired with crisp #F4F4F5 CTA over subtle deep-teal atmospheric glow."
     },
@@ -150,7 +150,7 @@ export const codecraftersScrapedData: CatalogScrapedData = {
       nameEn: "Git-Push Test Workflow",
       selector: "<section>",
       bbox: "1440 × 766px (y: 833px)",
-      img: "/catalog/codecrafters/sections/02-section.jpg",
+      img: "/catalog/codecrafters/sections/02-section.webp",
       noteZh: "以暗绿（#002C22）微光终端窗口直观演示本地 git push 触发自动化测试绿灯流。",
       noteEn: "Refined dark terminal card illustrating the git-push automated test feedback loop."
     },
@@ -161,7 +161,7 @@ export const codecraftersScrapedData: CatalogScrapedData = {
       nameEn: "3-Col Systems Challenge Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1599px)",
-      img: "/catalog/codecrafters/sections/03-section.jpg",
+      img: "/catalog/codecrafters/sections/03-section.webp",
       noteZh: "细线框整齐排布 Redis / Git / SQLite / Docker 挑战卡，点缀等宽亮薄荷 Popular 角标。",
       noteEn: "Uniform hairline cards cataloging Redis, Git, SQLite, and HTTP tracks with mint monospace badges."
     },
@@ -172,7 +172,7 @@ export const codecraftersScrapedData: CatalogScrapedData = {
       nameEn: "Principal Engineer Logo Bar",
       selector: "<section>",
       bbox: "1440 × 601px (y: 3017px)",
-      img: "/catalog/codecrafters/sections/04-section.jpg",
+      img: "/catalog/codecrafters/sections/04-section.webp",
       noteZh: "低饱和单色企业标志矩阵铺陈于暗夜背景，保持极度克制的工程权威。",
       noteEn: "Low-opacity monochrome engineering employer logos arranged calmly across dark obsidian canvas."
     },
@@ -183,7 +183,7 @@ export const codecraftersScrapedData: CatalogScrapedData = {
       nameEn: "Developer Testimonials Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3618px)",
-      img: "/catalog/codecrafters/sections/05-section.jpg",
+      img: "/catalog/codecrafters/sections/05-section.webp",
       noteZh: "Geist 无衬线短评与微光 1px 冰青边框组合，兼顾高密度与阅读舒适。",
       noteEn: "Clean Geist testimonial cards bordered by 8%-opacity #93E8FF hairlines."
     },
@@ -194,7 +194,7 @@ export const codecraftersScrapedData: CatalogScrapedData = {
       nameEn: "Member Leaderboard Preview",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4718px)",
-      img: "/catalog/codecrafters/sections/06-section.jpg",
+      img: "/catalog/codecrafters/sections/06-section.webp",
       noteZh: "紧凑深色面板以等宽数字清晰呈现成员完成进度与代码提交热度。",
       noteEn: "Tabular dark leaderboard highlighting real member progress and engineering rigor."
     }

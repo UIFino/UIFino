@@ -10,8 +10,8 @@ export const vercelScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://vercel.com/",
-      desktopImg: "/catalog/vercel/pages/home-desktop.jpg",
-      mobileImg: "/catalog/vercel/pages/home-mobile.jpg",
+      desktopImg: "/catalog/vercel/pages/home-desktop.webp",
+      mobileImg: "/catalog/vercel/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -162,8 +162,8 @@ export const vercelScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://vercel.com/changelog",
-      desktopImg: "/catalog/vercel/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/vercel/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/vercel/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/vercel/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -225,7 +225,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://vercel.com/docs",
-      desktopImg: "/catalog/vercel/pages/docs-desktop.jpg",
+      desktopImg: "/catalog/vercel/pages/docs-desktop.webp",
       mobileImg: "/catalog/vercel/pages/docs-mobile.jpg",
       anatomy: [
         {
@@ -304,7 +304,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Top Header",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/vercel/sections/01-header.jpg",
+      img: "/catalog/vercel/sections/01-header.webp",
       noteZh: "实测高度 64px，左侧实心黑三角与 4 项精简导航，右侧 32px 高、6px 圆角白底细框按钮配 #171717 Sign Up。",
       noteEn: "Measured 64px header with monochrome triangle mark, 4 links, and 32px 6px-radius white/black control cluster."
     },
@@ -315,7 +315,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       nameEn: "3-Column Hero & Logo Strip",
       selector: "<section>",
       bbox: "1440 × 836px (y: 64px)",
-      img: "/catalog/vercel/sections/02-hero.jpg",
+      img: "/catalog/vercel/sections/02-hero.webp",
       noteZh: "64px GeistSans（-3.84px 紧字距）左对齐主标题与 40px 全圆角双胶囊，中轴黑三角配右侧 Geist Mono 宣言，底部 6 枚单色客户标。",
       noteEn: "64px tight-tracked GeistSans hero with 40px pills, centered black triangle anchor, Geist Mono bullets, and 6 monochrome logos."
     },
@@ -326,7 +326,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       nameEn: "Notion AI Customer Showcase",
       selector: "<section>",
       bbox: "1440 × 820px (y: 1120px)",
-      img: "/catalog/vercel/sections/03-showcase.jpg",
+      img: "/catalog/vercel/sections/03-showcase.webp",
       noteZh: "56px（450 字重、-3.36px 字距）大标题领衔，下方展示纯白 1px 细框真实软件对话界面，右侧紧排 24px 导语与 Features 列表。",
       noteEn: "56px 450-weight section heading over a crisp white real-app preview paired with 24px summary copy and feature links."
     },
@@ -337,7 +337,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       nameEn: "Recently Shipped 1+2 Bento",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3680px)",
-      img: "/catalog/vercel/sections/04-bento.jpg",
+      img: "/catalog/vercel/sections/04-bento.webp",
       noteZh: "纯白底色与 1px #EBEBEB 细框构建左 1 右 2 便当格，仅在左下折角点缀一抹克制蓝，其余全部保持极致黑白灰。",
       noteEn: "1+2 white hairline bento grid keeping >95% neutral monochrome surfaces with a single restrained blue corner accent."
     },
@@ -348,7 +348,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       nameEn: "3-Tier Hairline Pricing Grid",
       selector: "<section>",
       bbox: "1440 × 836px (/pricing y: 64px)",
-      img: "/catalog/vercel/sections/05-pricing-tiers.jpg",
+      img: "/catalog/vercel/sections/05-pricing-tiers.webp",
       noteZh: "Hobby / Pro / Enterprise 三列共框 1px 细线分割，大号等宽价格数字醒目对齐，仅主推 Pro 档使用纯黑实心按钮。",
       noteEn: "3-column border-collapsed pricing grid with crisp tabular prices and a single #171717 solid pill CTA on Pro."
     },
@@ -359,7 +359,7 @@ export const vercelScrapedData: CatalogScrapedData = {
       nameEn: "2×6 Directory Footer & Status",
       selector: "<footer>",
       bbox: "1440 × 846px (y: 4906px)",
-      img: "/catalog/vercel/sections/06-footer.jpg",
+      img: "/catalog/vercel/sections/06-footer.webp",
       noteZh: "两排 6 列无修饰文字目录覆盖 12 个业务域，底部用 #0072F5 蓝色等宽体显示 ALL SYSTEMS NORMAL. 并附三态主题切换器。",
       noteEn: "12-column two-tier sitemap anchored by a #0072F5 monospace status badge and compact 3-mode theme switcher."
     }

@@ -10,7 +10,7 @@ export const falAiScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://fal.ai/",
-      desktopImg: "/catalog/fal-ai/pages/home-desktop.jpg",
+      desktopImg: "/catalog/fal-ai/pages/home-desktop.webp",
       mobileImg: "/catalog/fal-ai/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -112,7 +112,7 @@ export const falAiScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://fal.ai/pricing",
-      desktopImg: "/catalog/fal-ai/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/fal-ai/pages/pricing-desktop.webp",
       mobileImg: "/catalog/fal-ai/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -188,8 +188,8 @@ export const falAiScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login",
       url: "https://fal.ai/login",
-      desktopImg: "/catalog/fal-ai/pages/login-desktop.jpg",
-      mobileImg: "/catalog/fal-ai/pages/login-mobile.jpg",
+      desktopImg: "/catalog/fal-ai/pages/login-desktop.webp",
+      mobileImg: "/catalog/fal-ai/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -241,7 +241,7 @@ export const falAiScrapedData: CatalogScrapedData = {
       nameEn: "Dark Olive & Acid-Lime Hero",
       selector: "<section>",
       bbox: "1440 × 800px (y: 0px)",
-      img: "/catalog/fal-ai/sections/01-section.jpg",
+      img: "/catalog/fal-ai/sections/01-section.webp",
       noteZh: "#403700 深橄榄画布撞色 #99EDFF 冰青 81px 大标题与 2px 锐角 #ADFF00 荧光绿按钮。",
       noteEn: "#403700 olive canvas clashing cleanly with #99EDFF cyan 81px type and sharp #ADFF00 acid-lime CTAs."
     },
@@ -252,7 +252,7 @@ export const falAiScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Customer Strip",
       selector: "<section>",
       bbox: "1440 × 188px (y: 800px)",
-      img: "/catalog/fal-ai/sections/02-section.jpg",
+      img: "/catalog/fal-ai/sections/02-section.webp",
       noteZh: "纯白底承接简洁黑白合作团队标志，衔接深色首屏与亮色模块。",
       noteEn: "Crisp white transition bar displaying monochrome partner logos."
     },
@@ -263,7 +263,7 @@ export const falAiScrapedData: CatalogScrapedData = {
       nameEn: "Deploy & Train Capability Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 988px)",
-      img: "/catalog/fal-ai/sections/03-section.jpg",
+      img: "/catalog/fal-ai/sections/03-section.webp",
       noteZh: "59px Focal Web 紧字距标题配合冰青与淡紫几何标签，呈现全栈媒体基础设施。",
       noteEn: "59px tight-tracked display copy accented by pastel cyan and lavender infrastructure blocks."
     },
@@ -274,7 +274,7 @@ export const falAiScrapedData: CatalogScrapedData = {
       nameEn: "1500+ Model Thumbnail Gallery",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1899px)",
-      img: "/catalog/fal-ai/sections/04-section.jpg",
+      img: "/catalog/fal-ai/sections/04-section.webp",
       noteZh: "高密度高清生成静帧横排陈列，直观展现视频、图像与音频模型生态丰富度。",
       noteEn: "Rich generative stills showcasing breadth across video, image, and audio foundation models."
     },
@@ -285,7 +285,7 @@ export const falAiScrapedData: CatalogScrapedData = {
       nameEn: "Why Choose fal Bento Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2939px)",
-      img: "/catalog/fal-ai/sections/05-section.jpg",
+      img: "/catalog/fal-ai/sections/05-section.webp",
       noteZh: "1px 微透黑线分隔的浅色便当卡，将速度指标与 Hal Timezone Mono SDK 示例融为一体。",
       noteEn: "Light hairline bento tiles blending latency benchmarks with monospace client code."
     },
@@ -296,7 +296,7 @@ export const falAiScrapedData: CatalogScrapedData = {
       nameEn: "Black Enterprise Scale Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4144px)",
-      img: "/catalog/fal-ai/sections/06-section.jpg",
+      img: "/catalog/fal-ai/sections/06-section.webp",
       noteZh: "纯黑 #000000 全幅带点缀 #99EDFF 冰蓝像素块，强调高可用私有推理能力。",
       noteEn: "Full-bleed #000000 enterprise showcase punctuated by #99EDFF cyan pixel decals."
     }

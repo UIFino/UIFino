@@ -115,7 +115,7 @@ export const thoropassScrapedData: CatalogScrapedData = {
       nameEn: "Ice-Blue Compliance Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/thoropass/sections/01-div.jpg",
+      img: "/catalog/thoropass/sections/01-div.webp",
       noteZh: "80px 居中大标题搭配明亮人像与柔和冰雾蓝光晕。",
       noteEn: "Centered 80px display title framed by bright portrait photography and soft blue aura."
     },
@@ -126,7 +126,7 @@ export const thoropassScrapedData: CatalogScrapedData = {
       nameEn: "Customer Logo Proof Strip",
       selector: "<section>",
       bbox: "1440 × 282px (y: 1045px)",
-      img: "/catalog/thoropass/sections/02-section.jpg",
+      img: "/catalog/thoropass/sections/02-section.webp",
       noteZh: "单色轻量排布安全审计标杆企业客户徽标。",
       noteEn: "Restrained monochrome customer logo bar anchored on crisp white."
     },
@@ -137,7 +137,7 @@ export const thoropassScrapedData: CatalogScrapedData = {
       nameEn: "Product Core Visual Frame",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1327px)",
-      img: "/catalog/thoropass/sections/03-div.jpg",
+      img: "/catalog/thoropass/sections/03-div.webp",
       noteZh: "极简居中展示多框架合规控制核心卡片。",
       noteEn: "Centered colorful visual spotlighting unified automated compliance monitoring."
     },
@@ -148,7 +148,7 @@ export const thoropassScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Framework Grid Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2227px)",
-      img: "/catalog/thoropass/sections/04-section.jpg",
+      img: "/catalog/thoropass/sections/04-section.webp",
       noteZh: "浅紫蓝背景突出 30+ 国际安全审计认证支持能力。",
       noteEn: "Soft lavender band showcasing 30+ global security audit frameworks."
     },
@@ -159,7 +159,7 @@ export const thoropassScrapedData: CatalogScrapedData = {
       nameEn: "Color-Blocked Expert Roster",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3502px)",
-      img: "/catalog/thoropass/sections/05-section.jpg",
+      img: "/catalog/thoropass/sections/05-section.webp",
       noteZh: "黄、蓝、珊瑚高饱和肖像卡片传递真实专家温度。",
       noteEn: "Vibrant amber, cobalt, and coral portrait cards introducing accredited auditors."
     },
@@ -170,7 +170,7 @@ export const thoropassScrapedData: CatalogScrapedData = {
       nameEn: "Amber Testimonial Highlight",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4891px)",
-      img: "/catalog/thoropass/sections/06-section.jpg",
+      img: "/catalog/thoropass/sections/06-section.webp",
       noteZh: "大号引语配实拍高管人像，以暖黄撞色强化品牌记忆点。",
       noteEn: "Large quote typography beside executive portrait set in bold amber and slate."
     }

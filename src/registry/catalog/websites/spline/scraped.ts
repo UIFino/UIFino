@@ -10,8 +10,8 @@ export const splineScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://spline.design/",
-      desktopImg: "/catalog/spline/pages/home-desktop.jpg",
-      mobileImg: "/catalog/spline/pages/home-mobile.jpg",
+      desktopImg: "/catalog/spline/pages/home-desktop.webp",
+      mobileImg: "/catalog/spline/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const splineScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://spline.design/pricing",
-      desktopImg: "/catalog/spline/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/spline/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/spline/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/spline/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -149,8 +149,8 @@ export const splineScrapedData: CatalogScrapedData = {
       titleEn: "3D Editor",
       path: "/3d-design",
       url: "https://spline.design/3d-design",
-      desktopImg: "/catalog/spline/pages/features-desktop.jpg",
-      mobileImg: "/catalog/spline/pages/features-mobile.jpg",
+      desktopImg: "/catalog/spline/pages/features-desktop.webp",
+      mobileImg: "/catalog/spline/pages/features-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -212,8 +212,8 @@ export const splineScrapedData: CatalogScrapedData = {
       titleEn: "Spline MCP",
       path: "/mcp",
       url: "https://spline.design/mcp",
-      desktopImg: "/catalog/spline/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/spline/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/spline/pages/docs-desktop.webp",
+      mobileImg: "/catalog/spline/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -278,7 +278,7 @@ export const splineScrapedData: CatalogScrapedData = {
       nameEn: "Subscriber Promo Strip & Pill Navbar",
       selector: "<header>",
       bbox: "1440 × 107px (y: 0px)",
-      img: "/catalog/spline/sections/01-header.jpg",
+      img: "/catalog/spline/sections/01-header.webp",
       noteZh: "42px 暗绿促销横条叠搭 65px 纯黑导航栏，右侧并列暗框与亮白双胶囊按钮。",
       noteEn: "42px emerald promo strip above a 65px #000000 navbar pairing the prismatic Spline orb with dual 999px pill CTAs."
     },
@@ -289,7 +289,7 @@ export const splineScrapedData: CatalogScrapedData = {
       nameEn: "3D Bounding-Box Hero & Point-Cloud Stage",
       selector: "<section>",
       bbox: "1440 × 1389px (y: 107px)",
-      img: "/catalog/spline/sections/02-section.jpg",
+      img: "/catalog/spline/sections/02-section.webp",
       noteZh: "72px 双色紧字距标题配三维顶点控制框，下方全宽呈现代理实时生成地形点云网格的三维视口。",
       noteEn: "72px two-tone Geist headline with 3D selection handles above a live terrain point-cloud editor viewport."
     },
@@ -300,7 +300,7 @@ export const splineScrapedData: CatalogScrapedData = {
       nameEn: "Prompt-to-Production 4-Card Pipeline",
       selector: "<section>",
       bbox: "1440 × 836px (y: 1626px)",
-      img: "/catalog/spline/sections/03-section.jpg",
+      img: "/catalog/spline/sections/03-section.webp",
       noteZh: "四张 #101010 圆角暗卡依次串联外部代理、Spline MCP 协议、实时编辑器与全端发布。",
       noteEn: "Four #101010 rounded cards illustrating the Agent -> Spline MCP -> Editor -> Multi-Platform workflow."
     },
@@ -311,7 +311,7 @@ export const splineScrapedData: CatalogScrapedData = {
       nameEn: "Interactive Mars Rover Scene Gallery",
       selector: "<section>",
       bbox: "1440 × 1086px (y: 2462px)",
-      img: "/catalog/spline/sections/04-section.jpg",
+      img: "/catalog/spline/sections/04-section.webp",
       noteZh: "顶部圆润胶囊筛选条切换六大行业场景，中央聚焦赤红沙丘实时物理驾驶火星车作品。",
       noteEn: "Pill filter bar framing an interactive Mars Rover physics game showcase with adjacent 3D scene previews."
     },
@@ -322,7 +322,7 @@ export const splineScrapedData: CatalogScrapedData = {
       nameEn: "3D Inspector Viewport & Capability Split",
       selector: "<section>",
       bbox: "1440 × 860px (y: 3548px)",
-      img: "/catalog/spline/sections/05-section.jpg",
+      img: "/catalog/spline/sections/05-section.webp",
       noteZh: "左列微距展示机器人场景右侧材质与光照参数面板，右列精炼罗列建模、材质、物理动效与高帧性能。",
       noteEn: "Left close-up of Spline's material/lighting inspector beside a structured 4-pillar 3D capability breakdown."
     },
@@ -333,7 +333,7 @@ export const splineScrapedData: CatalogScrapedData = {
       nameEn: "Agent Status CTA & 5-Column Dark Footer",
       selector: "<footer-cta>",
       bbox: "1440 × 1171px (y: 7531px)",
-      img: "/catalog/spline/sections/06-footer.jpg",
+      img: "/catalog/spline/sections/06-footer.webp",
       noteZh: "左列 Start building in 3D 双胶囊钮对照右侧四枚递进建模状态胶囊，底部收束为五栏纯黑站点索引。",
       noteEn: "Split final CTA with stacked agent status pills ('Reading scene...', 'Modeling...') above a 5-column #000000 footer."
     }

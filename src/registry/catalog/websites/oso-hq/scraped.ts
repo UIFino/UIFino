@@ -10,8 +10,8 @@ export const osoHqScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.osohq.com/",
-      desktopImg: "/catalog/oso-hq/pages/home-desktop.jpg",
-      mobileImg: "/catalog/oso-hq/pages/home-mobile.jpg",
+      desktopImg: "/catalog/oso-hq/pages/home-desktop.webp",
+      mobileImg: "/catalog/oso-hq/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const osoHqScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.osohq.com/pricing",
-      desktopImg: "/catalog/oso-hq/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/oso-hq/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/oso-hq/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/oso-hq/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const osoHqScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://www.osohq.com/docs",
-      desktopImg: "/catalog/oso-hq/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/oso-hq/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/oso-hq/pages/docs-desktop.webp",
+      mobileImg: "/catalog/oso-hq/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -186,8 +186,8 @@ export const osoHqScrapedData: CatalogScrapedData = {
       titleEn: "Product",
       path: "/product",
       url: "https://www.osohq.com/product",
-      desktopImg: "/catalog/oso-hq/pages/features-desktop.jpg",
-      mobileImg: "/catalog/oso-hq/pages/features-mobile.jpg",
+      desktopImg: "/catalog/oso-hq/pages/features-desktop.webp",
+      mobileImg: "/catalog/oso-hq/pages/features-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -239,7 +239,7 @@ export const osoHqScrapedData: CatalogScrapedData = {
       nameEn: "Royal Indigo Agent Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/oso-hq/sections/01-div.jpg",
+      img: "/catalog/oso-hq/sections/01-div.webp",
       noteZh: "#392396 皇室靛紫背景托起 56px Poppins 标题与 #D9D4F0 柔和紫光胶囊入口。",
       noteEn: "Rich #392396 indigo canvas framing 56px Poppins display copy and glowing pill CTAs."
     },
@@ -250,7 +250,7 @@ export const osoHqScrapedData: CatalogScrapedData = {
       nameEn: "Agent Access Control Console",
       selector: "<section>",
       bbox: "1440 × 800px (y: 920px)",
-      img: "/catalog/oso-hq/sections/03-integrations.jpg",
+      img: "/catalog/oso-hq/sections/03-integrations.webp",
       noteZh: "纯白底板搭配 Discover / Monitor / Detect 左侧导航与清爽右侧智能体清单界面。",
       noteEn: "Clean white band pairing stepped access tabs with a crisp live agent permissions table."
     },
@@ -261,7 +261,7 @@ export const osoHqScrapedData: CatalogScrapedData = {
       nameEn: "AI Exploit Registry Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1900px)",
-      img: "/catalog/oso-hq/sections/04-features.jpg",
+      img: "/catalog/oso-hq/sections/04-features.webp",
       noteZh: "左文右紫调机器人警告插画卡片，生动阐明智能体最小权限防护价值。",
       noteEn: "Two-column split featuring bold indigo rogue-agent artwork and security registry link."
     },
@@ -272,7 +272,7 @@ export const osoHqScrapedData: CatalogScrapedData = {
       nameEn: "Featured Press & Testimonials",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3720px)",
-      img: "/catalog/oso-hq/sections/05-testimonials.jpg",
+      img: "/catalog/oso-hq/sections/05-testimonials.webp",
       noteZh: "浅薰衣草底单色媒体徽标条下接多列深靛紫圆角工程团队背书卡片。",
       noteEn: "Soft lavender press strip positioned cleanly above deep-indigo customer quote cards."
     },
@@ -283,7 +283,7 @@ export const osoHqScrapedData: CatalogScrapedData = {
       nameEn: "Deep Indigo Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 591px (y: 5517px)",
-      img: "/catalog/oso-hq/sections/02-footer.jpg",
+      img: "/catalog/oso-hq/sections/02-footer.webp",
       noteZh: "稳重深紫夜色底面排列反白小熊品牌标与四列简洁站点导航目录。",
       noteEn: "Deep indigo footer anchoring the white Oso bear mark and four balanced sitemap columns."
     }

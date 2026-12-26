@@ -8,7 +8,7 @@ export const podiaSpec: CatalogBrandSpec = {
   name: "Podia",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/podia/cover.jpg",
+  coverImg: "/catalog/podia/cover.webp",
   logoUrl: "/catalog/podia/logo.png",
   platformLabel: "Web · Online Courses & Creator Hub",
   category: "Education",

@@ -8,7 +8,7 @@ export const verveCoffeeSpec: CatalogBrandSpec = {
   name: "Verve Coffee Roasters",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/verve-coffee/cover.jpg",
+  coverImg: "/catalog/verve-coffee/cover.webp",
   logoUrl: "/catalog/verve-coffee/logo.png",
   platformLabel: "Web · Commerce",
   category: "Commerce",

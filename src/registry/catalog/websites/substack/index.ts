@@ -8,7 +8,7 @@ export const substackSpec: CatalogBrandSpec = {
   name: "Substack",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/substack/cover.jpg",
+  coverImg: "/catalog/substack/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"2.4\" fill=\"#FF6719\"/><rect x=\"4\" y=\"7.2\" width=\"16\" height=\"2.4\" fill=\"#FF6719\"/><path d=\"M4 11.4H20V21L12 16.4L4 21V11.4Z\" fill=\"#FF6719\"/></svg>",
   platformLabel: "Web · Independent Media & Notes",
   category: "Content & Community",

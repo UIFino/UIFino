@@ -10,8 +10,8 @@ export const shadcnUiScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://ui.shadcn.com/",
-      desktopImg: "/catalog/shadcn-ui/pages/home-desktop.jpg",
-      mobileImg: "/catalog/shadcn-ui/pages/home-mobile.jpg",
+      desktopImg: "/catalog/shadcn-ui/pages/home-desktop.webp",
+      mobileImg: "/catalog/shadcn-ui/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const shadcnUiScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://ui.shadcn.com/docs",
-      desktopImg: "/catalog/shadcn-ui/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/shadcn-ui/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/shadcn-ui/pages/docs-desktop.webp",
+      mobileImg: "/catalog/shadcn-ui/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -123,8 +123,8 @@ export const shadcnUiScrapedData: CatalogScrapedData = {
       titleEn: "Blocks",
       path: "/blocks",
       url: "https://ui.shadcn.com/blocks",
-      desktopImg: "/catalog/shadcn-ui/pages/blocks-desktop.jpg",
-      mobileImg: "/catalog/shadcn-ui/pages/blocks-mobile.jpg",
+      desktopImg: "/catalog/shadcn-ui/pages/blocks-desktop.webp",
+      mobileImg: "/catalog/shadcn-ui/pages/blocks-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -173,8 +173,8 @@ export const shadcnUiScrapedData: CatalogScrapedData = {
       titleEn: "Colors",
       path: "/colors",
       url: "https://ui.shadcn.com/colors",
-      desktopImg: "/catalog/shadcn-ui/pages/colors-desktop.jpg",
-      mobileImg: "/catalog/shadcn-ui/pages/colors-mobile.jpg",
+      desktopImg: "/catalog/shadcn-ui/pages/colors-desktop.webp",
+      mobileImg: "/catalog/shadcn-ui/pages/colors-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -226,7 +226,7 @@ export const shadcnUiScrapedData: CatalogScrapedData = {
       nameEn: "Borderless Utility Header",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/shadcn-ui/sections/01-header.jpg",
+      img: "/catalog/shadcn-ui/sections/01-header.webp",
       noteZh: "零底边线，全靠 #F5F5F5 浅灰搜索槽与右侧 #000000 + New 按钮收束视觉重心。",
       noteEn: "Zero bottom border; anchored by a #F5F5F5 search input pill and solid #000000 + New action."
     },
@@ -237,7 +237,7 @@ export const shadcnUiScrapedData: CatalogScrapedData = {
       nameEn: "Manifesto & Specimen Grid",
       selector: "<div>",
       bbox: "1440 × 840px (y: 64px)",
-      img: "/catalog/shadcn-ui/sections/02-div.jpg",
+      img: "/catalog/shadcn-ui/sections/02-div.webp",
       noteZh: "48px Geist 标题下紧接四列纯黑白 UI 标本（胶囊按钮组、灰度柱状图、财务目标表单、二维码卡片）。",
       noteEn: "48px Geist headline leading directly into a 4-column monochrome specimen grid."
     },
@@ -248,7 +248,7 @@ export const shadcnUiScrapedData: CatalogScrapedData = {
       nameEn: "Dense Financial & Auth Cards",
       selector: "<div>",
       bbox: "1440 × 860px (y: 920px)",
-      img: "/catalog/shadcn-ui/sections/04-cards.jpg",
+      img: "/catalog/shadcn-ui/sections/04-cards.webp",
       noteZh: "仅用字重对比、#F5F5F5 输入槽与 1px #E5E5E5 描边清晰承载余额明细、滑块阈值、AI 对话框与密码修改。",
       noteEn: "Demonstrates typographic hierarchy and #F5F5F5 subtle surfaces across balance ledgers, sliders, and chat cards."
     },
@@ -259,7 +259,7 @@ export const shadcnUiScrapedData: CatalogScrapedData = {
       nameEn: "Dashboard Block Sandbox",
       selector: "<section>",
       bbox: "1440 × 820px (/blocks y: 120px)",
-      img: "/catalog/shadcn-ui/sections/05-blocks.jpg",
+      img: "/catalog/shadcn-ui/sections/05-blocks.webp",
       noteZh: "顶部工具条集成 Preview/Code 页签、三档设备宽度切换、`npx shadcn add` 命令胶囊与 Open in v0 黑钮。",
       noteEn: "Block toolbar combining Preview/Code tabs, responsive toggles, `npx shadcn add` CLI pill, and Open in v0 button."
     },
@@ -270,7 +270,7 @@ export const shadcnUiScrapedData: CatalogScrapedData = {
       nameEn: "Neutral 11-Stop Swatch Scale",
       selector: "<section>",
       bbox: "1440 × 820px (/colors y: 64px)",
-      img: "/catalog/shadcn-ui/sections/06-colors.jpg",
+      img: "/catalog/shadcn-ui/sections/06-colors.webp",
       noteZh: "50～950 共 11 枚大圆角纵向色块并排陈列，底部居中标注 Geist Mono 等宽色阶名。",
       noteEn: "11-column 50–950 Neutral & Stone swatch cards labeled in centered Geist Mono."
     },
@@ -281,7 +281,7 @@ export const shadcnUiScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Attribution Footer",
       selector: "<footer>",
       bbox: "1440 × 96px (y: 1797px)",
-      img: "/catalog/shadcn-ui/sections/03-footer.jpg",
+      img: "/catalog/shadcn-ui/sections/03-footer.webp",
       noteZh: "摒弃多列冗长页脚，全站统一以单行 #737373 居中开源署名收尾。",
       noteEn: "Replaces bloated multi-column sitemaps with one clean centered attribution line."
     }

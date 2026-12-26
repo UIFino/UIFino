@@ -10,7 +10,7 @@ export const humeAiScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.hume.ai/",
-      desktopImg: "/catalog/hume-ai/pages/home-desktop.jpg",
+      desktopImg: "/catalog/hume-ai/pages/home-desktop.webp",
       mobileImg: "/catalog/hume-ai/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -128,7 +128,7 @@ export const humeAiScrapedData: CatalogScrapedData = {
       nameEn: "Warm Charcoal Header Bar",
       selector: "<header>",
       bbox: "1440 × 92px (y: 0px)",
-      img: "/catalog/hume-ai/sections/01-header.jpg",
+      img: "/catalog/hume-ai/sections/01-header.webp",
       noteZh: "顶部细公告条叠接 #1E1E1D 导航栏，点阵品牌标配白底胶囊 Talk to Hume 按钮。",
       noteEn: "Announcement bar paired with #1E1E1D navbar, dotted hume logo, and crisp pill CTA."
     },
@@ -139,7 +139,7 @@ export const humeAiScrapedData: CatalogScrapedData = {
       nameEn: "Audio-Native Serif Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 92px)",
-      img: "/catalog/hume-ai/sections/02-section.jpg",
+      img: "/catalog/hume-ai/sections/02-section.webp",
       noteZh: "58px 轻字重衬线标题居中呈现，底部穿插微暖玻璃态交互演示卡。",
       noteEn: "Centered 58px light serif title floating above layered voice decision cards."
     },
@@ -150,7 +150,7 @@ export const humeAiScrapedData: CatalogScrapedData = {
       nameEn: "Voice Beyond Words Split",
       selector: "<section>",
       bbox: "1440 × 805px (y: 1561px)",
-      img: "/catalog/hume-ai/sections/03-section.jpg",
+      img: "/catalog/hume-ai/sections/03-section.webp",
       noteZh: "暖白画布左侧克制短句配右侧真人对话纪实摄影。",
       noteEn: "Warm white canvas pairing editorial copy with documentary portrait photography."
     },
@@ -161,7 +161,7 @@ export const humeAiScrapedData: CatalogScrapedData = {
       nameEn: "Pipeline Shift Section Title",
       selector: "<section>",
       bbox: "1440 × 323px (y: 2366px)",
-      img: "/catalog/hume-ai/sections/04-section.jpg",
+      img: "/catalog/hume-ai/sections/04-section.webp",
       noteZh: "充裕留白下的轻量衬线标题过渡带。",
       noteEn: "Airy warm-paper transition band anchored by a 32px serif heading."
     },
@@ -172,7 +172,7 @@ export const humeAiScrapedData: CatalogScrapedData = {
       nameEn: "Architecture Comparison Card",
       selector: "<article>",
       bbox: "1440 × 578px (y: 2689px)",
-      img: "/catalog/hume-ai/sections/05-article.jpg",
+      img: "/catalog/hume-ai/sections/05-article.webp",
       noteZh: "清晰对比传统多模型串联与单一结构化模型输出差异。",
       noteEn: "Side-by-side comparison visualizing fragmented pipelines vs single structured model."
     },
@@ -183,7 +183,7 @@ export const humeAiScrapedData: CatalogScrapedData = {
       nameEn: "Dark Evaluation Console",
       selector: "<section>",
       bbox: "1440 × 794px (y: 3267px)",
-      img: "/catalog/hume-ai/sections/06-section.jpg",
+      img: "/catalog/hume-ai/sections/06-section.webp",
       noteZh: "深炭背景下直观呈现多维度语音评测与人类反馈界面。",
       noteEn: "Deep charcoal showcase framing the interactive audio evaluation console."
     }

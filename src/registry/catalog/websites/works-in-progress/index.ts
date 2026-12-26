@@ -8,7 +8,7 @@ export const worksInProgressSpec: CatalogBrandSpec = {
   name: "Works in Progress",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/works-in-progress/cover.jpg",
+  coverImg: "/catalog/works-in-progress/cover.webp",
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none"><rect x="3" y="4" width="30" height="28" stroke="currentColor" stroke-width="1.8"/><path d="M9 12h18M9 18h18M9 24h11" stroke="currentColor" stroke-width="1.8"/><circle cx="25.5" cy="24" r="2.5" fill="currentColor"/></svg>',
   platformLabel: "Web · Media",

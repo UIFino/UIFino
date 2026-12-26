@@ -8,7 +8,7 @@ export const riversideSpec: CatalogBrandSpec = {
   name: "Riverside",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/riverside/cover.jpg",
+  coverImg: "/catalog/riverside/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#9671FF" d="M7 10.242a3.242 3.242 0 1 0 0-6.484 3.242 3.242 0 0 0 0 6.484Z"/><path fill="#9671FF" d="M7 1.566A5.437 5.437 0 0 1 12.434 7 5.447 5.447 0 0 1 7 12.434 5.447 5.447 0 0 1 1.566 7 5.447 5.447 0 0 1 7 1.566ZM7 0C3.132 0 0 3.132 0 7s3.132 7 7 7 7-3.132 7-7-3.132-7-7-7Z"/></svg>',
   platformLabel: "Web · Video Studio",

@@ -8,7 +8,7 @@ export const daylightComputerSpec: CatalogBrandSpec = {
   name: "Daylight Computer",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/daylight-computer/cover.jpg",
+  coverImg: "/catalog/daylight-computer/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" fill=\"#FAF5F2\"/><circle cx=\"12\" cy=\"12\" r=\"6.2\" fill=\"#18190F\"/><path d=\"M12 5.8a6.2 6.2 0 0 1 0 12.4V5.8Z\" fill=\"#FF9D00\"/></svg>",
   platformLabel: "Calm Sunlight-Readable Hardware & Tablet",
   category: "Consumer & Travel",

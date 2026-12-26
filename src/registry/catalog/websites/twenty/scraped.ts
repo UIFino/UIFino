@@ -10,8 +10,8 @@ export const twentyScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://twenty.com/",
-      desktopImg: "/catalog/twenty/pages/home-desktop.jpg",
-      mobileImg: "/catalog/twenty/pages/home-mobile.jpg",
+      desktopImg: "/catalog/twenty/pages/home-desktop.webp",
+      mobileImg: "/catalog/twenty/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const twentyScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://twenty.com/pricing",
-      desktopImg: "/catalog/twenty/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/twenty/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/twenty/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/twenty/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -149,8 +149,8 @@ export const twentyScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/releases",
       url: "https://twenty.com/releases",
-      desktopImg: "/catalog/twenty/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/twenty/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/twenty/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/twenty/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -199,8 +199,8 @@ export const twentyScrapedData: CatalogScrapedData = {
       titleEn: "Features",
       path: "/product",
       url: "https://twenty.com/product",
-      desktopImg: "/catalog/twenty/pages/features-desktop.jpg",
-      mobileImg: "/catalog/twenty/pages/features-mobile.jpg",
+      desktopImg: "/catalog/twenty/pages/features-desktop.webp",
+      mobileImg: "/catalog/twenty/pages/features-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -265,7 +265,7 @@ export const twentyScrapedData: CatalogScrapedData = {
       nameEn: "Monospace Topbar & Chamfered CTAs",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/twenty/sections/01-header.jpg",
+      img: "/catalog/twenty/sections/01-header.webp",
       noteZh: "#F4F4F4 工程浅灰底条承载 20 方标、Azeret Mono 大写导航、星标计数与右下斜切角按钮。",
       noteEn: "#F4F4F4 bar pairing the 20 monogram, uppercase Azeret Mono links, GitHub stars, and chamfered CTAs."
     },
@@ -276,7 +276,7 @@ export const twentyScrapedData: CatalogScrapedData = {
       nameEn: "Mixed-Serif Hero & Live CRM Table",
       selector: "<section>",
       bbox: "1440 × 840px (y: 64px)",
-      img: "/catalog/twenty/sections/02-section.jpg",
+      img: "/catalog/twenty/sections/02-section.webp",
       noteZh: "60px 细衬线混排无衬线大标，下方在钴蓝半调点阵上展示完整多列客户数据表。",
       noteEn: "60px mixed slab-serif and sans headline above a live multi-column CRM Companies table over blue halftone art."
     },
@@ -287,7 +287,7 @@ export const twentyScrapedData: CatalogScrapedData = {
       nameEn: "Crosshair-Pinned Customer Strip",
       selector: "<section>",
       bbox: "1440 × 201px (y: 1173px)",
-      img: "/catalog/twenty/sections/03-section.jpg",
+      img: "/catalog/twenty/sections/03-section.webp",
       noteZh: "四角锚定 #3E63DD 十字准星符号，1px 细线分格陈列单色企业标志与 +10K 计数。",
       noteEn: "1px hairline grid pinned at all four corners by #3E63DD crosshairs displaying monochrome logos."
     },
@@ -298,7 +298,7 @@ export const twentyScrapedData: CatalogScrapedData = {
       nameEn: "Halftone Monolith Tradeoff Split",
       selector: "<section>",
       bbox: "1440 × 724px (y: 1374px)",
-      img: "/catalog/twenty/sections/04-section.jpg",
+      img: "/catalog/twenty/sections/04-section.webp",
       noteZh: "左列高反差水平扫描线摩天楼插画，右列虚线分割剖析封闭套件与自研负担。",
       noteEn: "Left dithered scanline skyscraper paired with dashed-rule analysis of legacy monoliths vs custom builds."
     },
@@ -309,7 +309,7 @@ export const twentyScrapedData: CatalogScrapedData = {
       nameEn: "Folder-Tab Chamfered Case Trio",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2098px)",
-      img: "/catalog/twenty/sections/05-section.jpg",
+      img: "/catalog/twenty/sections/05-section.webp",
       noteZh: "三张顶部文件夹折角白卡内嵌 #3E63DD 钴蓝半调钻石图形与企业迁移实证。",
       noteEn: "Three folder-tabbed white cards featuring #3E63DD halftone ASCII motifs and migration case studies."
     },
@@ -320,7 +320,7 @@ export const twentyScrapedData: CatalogScrapedData = {
       nameEn: "Dark Chamfered Data-Model Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2989px)",
-      img: "/catalog/twenty/sections/06-section.jpg",
+      img: "/catalog/twenty/sections/06-section.webp",
       noteZh: "左侧带 01 编号导轨，右侧切入暗炭黑积木仓拆解自定义对象、字段与命令。",
       noteEn: "Indexed 01 rail on the left paired with a notched dark stage exposing custom objects, fields, and views."
     }

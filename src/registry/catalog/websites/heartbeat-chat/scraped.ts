@@ -89,7 +89,7 @@ export const heartbeatChatScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Top Navbar",
       selector: "<header>",
       bbox: "1440 × 92px (y: 0px)",
-      img: "/catalog/heartbeat-chat/sections/01-header.jpg",
+      img: "/catalog/heartbeat-chat/sections/01-header.webp",
       noteZh: "92px 宽松暖白顶部栏，突出粉红爱心徽标与极简导航项，降低首屏压迫感。",
       noteEn: "92px airy header highlighting the pink heart wordmark and streamlined navigation links."
     },
@@ -100,7 +100,7 @@ export const heartbeatChatScrapedData: CatalogScrapedData = {
       nameEn: "Hero & Leader Portraits",
       selector: "<section>",
       bbox: "1440 × 840px (y: 92px)",
-      img: "/catalog/heartbeat-chat/sections/02-section.jpg",
+      img: "/catalog/heartbeat-chat/sections/02-section.webp",
       noteZh: "轻盈衬线感大标题搭配真实社区主理人肖像横排，营造有温度的会员社群气质。",
       noteEn: "Airy display headline paired with real community leader portraits conveying human warmth."
     },
@@ -111,7 +111,7 @@ export const heartbeatChatScrapedData: CatalogScrapedData = {
       nameEn: "Tab Consolidation Band",
       selector: "<section>",
       bbox: "1440 × 641px (y: 1437px)",
-      img: "/catalog/heartbeat-chat/sections/03-section.jpg",
+      img: "/catalog/heartbeat-chat/sections/03-section.webp",
       noteZh: "以对比图示说明将聊天、课程、日历与支付整合进单一社区工作台的价值。",
       noteEn: "Comparison band illustrating consolidation of chat, courses, events, and payments into one workspace."
     },
@@ -122,7 +122,7 @@ export const heartbeatChatScrapedData: CatalogScrapedData = {
       nameEn: "Revenue Growth Steps",
       selector: "<section>",
       bbox: "1440 × 692px (y: 2078px)",
-      img: "/catalog/heartbeat-chat/sections/04-section.jpg",
+      img: "/catalog/heartbeat-chat/sections/04-section.webp",
       noteZh: "三栏节奏拆解拉新转化、留存互动与复购增收的会员运营闭环。",
       noteEn: "Three-step sequence breaking down member onboarding, engagement rituals, and recurring revenue."
     },
@@ -133,7 +133,7 @@ export const heartbeatChatScrapedData: CatalogScrapedData = {
       nameEn: "Unified Platform Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2770px)",
-      img: "/catalog/heartbeat-chat/sections/05-section.jpg",
+      img: "/catalog/heartbeat-chat/sections/05-section.webp",
       noteZh: "模块化网格完整陈列帖子流、私信群聊、直播活动与自动化匹配功能。",
       noteEn: "Modular capability grid covering threads, direct messaging, live events, and member matchmaking."
     },
@@ -144,7 +144,7 @@ export const heartbeatChatScrapedData: CatalogScrapedData = {
       nameEn: "Dark Chapter Callout",
       selector: "<section>",
       bbox: "1440 × 554px (y: 3759px)",
-      img: "/catalog/heartbeat-chat/sections/06-section.jpg",
+      img: "/catalog/heartbeat-chat/sections/06-section.webp",
       noteZh: "深曜石黑（#0A0D12）色块切换视觉张力，突出深度协作与高粘性社群体验。",
       noteEn: "Obsidian (#0A0D12) tonal break adding dramatic contrast around deep collaboration capabilities."
     }

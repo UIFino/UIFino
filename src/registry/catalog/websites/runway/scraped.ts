@@ -10,7 +10,7 @@ export const runwayScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://runwayml.com/",
-      desktopImg: "/catalog/runway/pages/home-desktop.jpg",
+      desktopImg: "/catalog/runway/pages/home-desktop.webp",
       mobileImg: "/catalog/runway/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -112,8 +112,8 @@ export const runwayScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://runwayml.com/pricing",
-      desktopImg: "/catalog/runway/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/runway/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/runway/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/runway/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -188,8 +188,8 @@ export const runwayScrapedData: CatalogScrapedData = {
       titleEn: "Features",
       path: "/product",
       url: "https://runwayml.com/product",
-      desktopImg: "/catalog/runway/pages/features-desktop.jpg",
-      mobileImg: "/catalog/runway/pages/features-mobile.jpg",
+      desktopImg: "/catalog/runway/pages/features-desktop.webp",
+      mobileImg: "/catalog/runway/pages/features-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -267,7 +267,7 @@ export const runwayScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Gallery Header",
       selector: "<header>",
       bbox: "1440 × 60px (y: 0px)",
-      img: "/catalog/runway/sections/01-header.jpg",
+      img: "/catalog/runway/sections/01-header.webp",
       noteZh: "实测 60px 高，#FCFCFC 浅白底板搭配几何 runway 字标与 29px 超紧凑全胶囊纯黑按钮。",
       noteEn: "Measured 60px #FCFCFC header pairing the geometric runway logotype with a 29px full-pill black CTA."
     },
@@ -278,7 +278,7 @@ export const runwayScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Title & Cinema Frame",
       selector: "<section>",
       bbox: "1440 × 840px (y: 60px)",
-      img: "/catalog/runway/sections/02-section.jpg",
+      img: "/catalog/runway/sections/02-section.webp",
       noteZh: "47.52px 400-weight 优雅克制标题配大面积纯白呼吸感，将全部视觉张力留给下方高对比电影画幅。",
       noteEn: "Restrained 47.52px regular-weight headline with ample white space letting the widescreen cinema frame breathe."
     },
@@ -289,7 +289,7 @@ export const runwayScrapedData: CatalogScrapedData = {
       nameEn: "Ad Creative Workflow Split",
       selector: "<section>",
       bbox: "1440 × 498px (y: 1632px)",
-      img: "/catalog/runway/sections/03-section.jpg",
+      img: "/catalog/runway/sections/03-section.webp",
       noteZh: "极简白底与左侧精炼文案衬托右侧暗黑圆角成片演示窗，结构干脆利落。",
       noteEn: "Clean white gallery field pairing concise left-aligned copy with a dark rounded ad preview window."
     },
@@ -300,7 +300,7 @@ export const runwayScrapedData: CatalogScrapedData = {
       nameEn: "Reusable Team Apps Showcase",
       selector: "<article>",
       bbox: "1440 × 568px (y: 2202px)",
-      img: "/catalog/runway/sections/04-article.jpg",
+      img: "/catalog/runway/sections/04-article.webp",
       noteZh: "三枚等高影像缩略卡配 1px #E4E5E6 极细描边，凸显工具型创意平台秩序感。",
       noteEn: "Three balanced preview cards framed by 1px #E4E5E6 hairlines highlighting studio workflow repeatability."
     }

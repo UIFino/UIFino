@@ -8,7 +8,7 @@ export const fernSpec: CatalogBrandSpec = {
   name: "Fern",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/fern/cover.jpg",
+  coverImg: "/catalog/fern/cover.webp",
   logoUrl: "/catalog/fern/logo.png",
   platformLabel: "Web · DevTools",
   category: "DevTools",

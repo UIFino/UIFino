@@ -10,8 +10,8 @@ export const openrouterScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://openrouter.ai/",
-      desktopImg: "/catalog/openrouter/pages/home-desktop.jpg",
-      mobileImg: "/catalog/openrouter/pages/home-mobile.jpg",
+      desktopImg: "/catalog/openrouter/pages/home-desktop.webp",
+      mobileImg: "/catalog/openrouter/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const openrouterScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://openrouter.ai/pricing",
-      desktopImg: "/catalog/openrouter/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/openrouter/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/openrouter/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/openrouter/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -149,7 +149,7 @@ export const openrouterScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://openrouter.ai/docs",
-      desktopImg: "/catalog/openrouter/pages/docs-desktop.jpg",
+      desktopImg: "/catalog/openrouter/pages/docs-desktop.webp",
       mobileImg: "/catalog/openrouter/pages/docs-mobile.jpg",
       anatomy: [
         {
@@ -199,8 +199,8 @@ export const openrouterScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/sign-in",
       url: "https://openrouter.ai/sign-in",
-      desktopImg: "/catalog/openrouter/pages/login-desktop.jpg",
-      mobileImg: "/catalog/openrouter/pages/login-mobile.jpg",
+      desktopImg: "/catalog/openrouter/pages/login-desktop.webp",
+      mobileImg: "/catalog/openrouter/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -226,7 +226,7 @@ export const openrouterScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Model Split Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/openrouter/sections/01-div.jpg",
+      img: "/catalog/openrouter/sections/01-div.webp",
       noteZh: "72px Gordita 大标题左对齐配 #7624F4 紫钮 Get API key，右侧呈现多模型实时连线拓扑图。",
       noteEn: "72px tight-tracked headline paired with a #7624F4 Get API key CTA and live multi-model routing diagram."
     },
@@ -237,7 +237,7 @@ export const openrouterScrapedData: CatalogScrapedData = {
       nameEn: "Speed & Privacy Feature Band",
       selector: "<section>",
       bbox: "1440 × 822px (y: 1387px)",
-      img: "/catalog/openrouter/sections/03-features.jpg",
+      img: "/catalog/openrouter/sections/03-features.webp",
       noteZh: "浅白底搭配简洁双栏结构与细描边图示，强调零日志隐私合规与智能故障转移。",
       noteEn: "Minimal light two-column cards illustrating automatic failover and privacy-first routing."
     },
@@ -248,7 +248,7 @@ export const openrouterScrapedData: CatalogScrapedData = {
       nameEn: "Token Telemetry Bar Charts",
       selector: "<section>",
       bbox: "1440 × 822px (y: 2261px)",
-      img: "/catalog/openrouter/sections/04-charts.jpg",
+      img: "/catalog/openrouter/sections/04-charts.webp",
       noteZh: "蓝 #0088FE / 青绿 #00C49F / 琥珀 #FFBB28 三色堆叠柱状图干净直观呈现模型调用分布。",
       noteEn: "Stacked #0088FE, #00C49F, and #FFBB28 telemetry bars visualizing multi-model token volume."
     },
@@ -259,7 +259,7 @@ export const openrouterScrapedData: CatalogScrapedData = {
       nameEn: "5-Column White Footer",
       selector: "<footer>",
       bbox: "1440 × 667px (y: 4473px)",
-      img: "/catalog/openrouter/sections/02-footer.jpg",
+      img: "/catalog/openrouter/sections/02-footer.webp",
       noteZh: "实测 667px 浅白页脚，结构清晰、零装饰干扰，延续克制开发者平台质感。",
       noteEn: "Measured 667px clean white footer organizing five well-spaced sitemap columns."
     }

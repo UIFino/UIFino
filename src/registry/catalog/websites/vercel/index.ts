@@ -8,7 +8,7 @@ export const vercelSpec: CatalogBrandSpec = {
   name: "Vercel",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/vercel/cover.jpg",
+  coverImg: "/catalog/vercel/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 115 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M57.5 0 115 100H0z" clip-rule="evenodd"/></svg>',
   platformLabel: "Web · Cloud Infra",

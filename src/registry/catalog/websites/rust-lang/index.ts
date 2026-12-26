@@ -8,7 +8,7 @@ export const rustLangSpec: CatalogBrandSpec = {
   name: "Rust",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/rust-lang/cover.jpg",
+  coverImg: "/catalog/rust-lang/cover.webp",
   logoUrl: "/catalog/rust-lang/logo.svg",
   platformLabel: "Web · DevTools",
   category: "DevTools",

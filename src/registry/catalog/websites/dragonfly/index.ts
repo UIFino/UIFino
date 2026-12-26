@@ -8,7 +8,7 @@ export const dragonflySpec: CatalogBrandSpec = {
   name: "Dragonfly",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/dragonfly/cover.jpg",
+  coverImg: "/catalog/dragonfly/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="22" height="22" rx="6" fill="currentColor"/><path d="M14 8V20M8 11.5L14 13.5L20 11.5M9.5 15.5L14 14.5L18.5 15.5" stroke="#05040C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   platformLabel: "Web · Multi-Threaded In-Memory Data Store",

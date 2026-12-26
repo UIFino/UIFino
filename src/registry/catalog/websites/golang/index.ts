@@ -8,7 +8,7 @@ export const golangSpec: CatalogBrandSpec = {
   name: "Go",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/golang/cover.jpg",
+  coverImg: "/catalog/golang/cover.webp",
   logoUrl: "/catalog/golang/logo.svg",
   platformLabel: "Web · DevTools",
   category: "DevTools",

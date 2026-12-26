@@ -10,8 +10,8 @@ export const deepseekScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.deepseek.com/",
-      desktopImg: "/catalog/deepseek/pages/home-desktop.jpg",
-      mobileImg: "/catalog/deepseek/pages/home-mobile.jpg",
+      desktopImg: "/catalog/deepseek/pages/home-desktop.webp",
+      mobileImg: "/catalog/deepseek/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -63,7 +63,7 @@ export const deepseekScrapedData: CatalogScrapedData = {
       nameEn: "Into the Unknown Prompt Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/deepseek/sections/01-section.jpg",
+      img: "/catalog/deepseek/sections/01-section.webp",
       noteZh: "整屏雾白配淡蓝径向光晕，中央仅留标题、大圆角对话卡片与三个快捷胶囊。",
       noteEn: "Full-bleed mist-white hero with soft cerulean wash, calm headline, rounded prompt box, and three quick chips."
     },
@@ -74,7 +74,7 @@ export const deepseekScrapedData: CatalogScrapedData = {
       nameEn: "Four-Column Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 606px (y: 900px)",
-      img: "/catalog/deepseek/sections/02-footer.jpg",
+      img: "/catalog/deepseek/sections/02-footer.webp",
       noteZh: "纯白底配极淡分隔线，清晰分类开源模型代际、API 平台与开发者入口。",
       noteEn: "Pure white footer with subtle hairline structure organizing products, models, and docs."
     }

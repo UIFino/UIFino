@@ -10,8 +10,8 @@ export const folkScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.folk.app/",
-      desktopImg: "/catalog/folk/pages/home-desktop.jpg",
-      mobileImg: "/catalog/folk/pages/home-mobile.jpg",
+      desktopImg: "/catalog/folk/pages/home-desktop.webp",
+      mobileImg: "/catalog/folk/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const folkScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.folk.app/pricing",
-      desktopImg: "/catalog/folk/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/folk/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/folk/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/folk/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -149,8 +149,8 @@ export const folkScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://www.folk.app/changelog",
-      desktopImg: "/catalog/folk/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/folk/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/folk/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/folk/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -199,8 +199,8 @@ export const folkScrapedData: CatalogScrapedData = {
       titleEn: "AI Assistants",
       path: "/products/ai-sales-assistants",
       url: "https://www.folk.app/products/ai-sales-assistants",
-      desktopImg: "/catalog/folk/pages/features-desktop.jpg",
-      mobileImg: "/catalog/folk/pages/features-mobile.jpg",
+      desktopImg: "/catalog/folk/pages/features-desktop.webp",
+      mobileImg: "/catalog/folk/pages/features-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -252,7 +252,7 @@ export const folkScrapedData: CatalogScrapedData = {
       nameEn: "Bracketed Eyebrow & CRM Stage Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/folk/sections/01-section.jpg",
+      img: "/catalog/folk/sections/01-section.webp",
       noteZh: "72px 紧字距标题配 #202020 胶囊黑钮，下方噪点深灰画框衬托高保真客户互动抽屉。",
       noteEn: "72px tight grotesque headline and #202020 pill button above a grained charcoal mat framing the CRM drawer."
     },
@@ -263,7 +263,7 @@ export const folkScrapedData: CatalogScrapedData = {
       nameEn: "1px Hairline Bordered Logo Matrix",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1400px)",
-      img: "/catalog/folk/sections/02-section.jpg",
+      img: "/catalog/folk/sections/02-section.webp",
       noteZh: "0px 直角 1px #202020 实线将评分背书与 16 枚客户标志锁入严谨四行表格。",
       noteEn: "0px-radius 1px solid #202020 architectural grid locking ratings and 16 customer marks into crisp cells."
     },
@@ -274,7 +274,7 @@ export const folkScrapedData: CatalogScrapedData = {
       nameEn: "Warm Stone Shared-Memory Orbit",
       selector: "<section>",
       bbox: "1440 × 840px (y: 6040px)",
-      img: "/catalog/folk/sections/03-section.jpg",
+      img: "/catalog/folk/sections/03-section.webp",
       noteZh: "左列精炼标题文案，右列暖米纸纹方框围绕微笑中心排布公司、商机与 MCP 胶囊。",
       noteEn: "Split band pairing clean left copy with a warm paper-grained radial diagram of CRM objects and MCP pills."
     },
@@ -285,7 +285,7 @@ export const folkScrapedData: CatalogScrapedData = {
       nameEn: "5-Column Geometric Replacement Grid",
       selector: "<section>",
       bbox: "1440 × 763px (y: 8432px)",
-      img: "/catalog/folk/sections/04-section.jpg",
+      img: "/catalog/folk/sections/04-section.webp",
       noteZh: "五等列 1px 黑框卡片以包豪斯式黑白点线圆环图形呈现被整合替代的五类销售工具。",
       noteEn: "5-column 1px-bordered grid using Bauhaus dot-and-line diagrams to show consolidated sales tools."
     },
@@ -296,7 +296,7 @@ export const folkScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Closer Testimonial Rows",
       selector: "<section>",
       bbox: "1440 × 840px (y: 9195px)",
-      img: "/catalog/folk/sections/05-section.jpg",
+      img: "/catalog/folk/sections/05-section.webp",
       noteZh: "全宽 1px 横线逐行分隔真实客户引语，右侧配柔和彩底方形人像与职位。",
       noteEn: "Full-width 1px horizontal rules separating large editorial quotes paired with tinted square portraits."
     },
@@ -307,7 +307,7 @@ export const folkScrapedData: CatalogScrapedData = {
       nameEn: "Architectural Graph-Paper CTA & Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 10334px)",
-      img: "/catalog/folk/sections/06-footer.jpg",
+      img: "/catalog/folk/sections/06-footer.webp",
       noteZh: "密集 1px 坐标方格网内嵌纯白大标题框与黑底行动钮，下方展开四列清爽页脚。",
       noteEn: "Signature 1px coordinate graph-paper banner housing a crisp white headline block and #202020 CTA."
     }

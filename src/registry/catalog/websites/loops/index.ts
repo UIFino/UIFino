@@ -8,7 +8,7 @@ export const loopsSpec: CatalogBrandSpec = {
   name: "Loops",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/loops/cover.jpg",
+  coverImg: "/catalog/loops/cover.webp",
   logoUrl: "/catalog/loops/logo.png",
   platformLabel: "Web · DevTools",
   category: "DevTools",

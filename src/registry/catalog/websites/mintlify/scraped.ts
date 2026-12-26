@@ -135,7 +135,7 @@ export const mintlifyScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://mintlify.com/pricing",
-      desktopImg: "/catalog/mintlify/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/mintlify/pages/pricing-desktop.webp",
       mobileImg: "/catalog/mintlify/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -222,7 +222,7 @@ export const mintlifyScrapedData: CatalogScrapedData = {
       titleEn: "Blog",
       path: "/blog",
       url: "https://mintlify.com/blog",
-      desktopImg: "/catalog/mintlify/pages/changelog-desktop.jpg",
+      desktopImg: "/catalog/mintlify/pages/changelog-desktop.webp",
       mobileImg: "/catalog/mintlify/pages/changelog-mobile.jpg",
       anatomy: [
         {
@@ -290,7 +290,7 @@ export const mintlifyScrapedData: CatalogScrapedData = {
       titleEn: "Customers",
       path: "/customers",
       url: "https://mintlify.com/customers",
-      desktopImg: "/catalog/mintlify/pages/docs-desktop.jpg",
+      desktopImg: "/catalog/mintlify/pages/docs-desktop.webp",
       mobileImg: "/catalog/mintlify/pages/docs-mobile.jpg",
       anatomy: [
         {
@@ -361,7 +361,7 @@ export const mintlifyScrapedData: CatalogScrapedData = {
       nameEn: "Pure-White Header & Monochrome CTAs",
       selector: "<header>",
       bbox: "1440 × 65px (y: 0px)",
-      img: "/catalog/mintlify/sections/01-header.jpg",
+      img: "/catalog/mintlify/sections/01-header.webp",
       noteZh: "实测高度 65px，1088px 居中对齐，1px #F1F0EE 极淡分隔线配双绿渐变叶标、4 项导航与 4px 锐角纯黑主按钮。",
       noteEn: "Measured 65px centered header with 1px #F1F0EE hairline, dual-green leaf mark, 4 menu links, and 4px #08090A primary button."
     },
@@ -372,7 +372,7 @@ export const mintlifyScrapedData: CatalogScrapedData = {
       nameEn: "Serif Hero, Emerald Waves & Live Docs UI",
       selector: "<section>",
       bbox: "1440 × 840px (y: 65px)",
-      img: "/catalog/mintlify/sections/02-hero.jpg",
+      img: "/catalog/mintlify/sections/02-hero.webp",
       noteZh: "50px 刃口衬线主标题配浅绿数据眉标，斜穿而过的翠绿曲线托起高保真三栏文档实景窗口。",
       noteEn: "50px flared-serif headline and emerald telemetry badge paired with sweeping green sine ribbons and an embedded 3-pane docs window."
     },
@@ -383,7 +383,7 @@ export const mintlifyScrapedData: CatalogScrapedData = {
       nameEn: "Warm-Ivory Knowledge Stack Bento Grid",
       selector: "<section>",
       bbox: "1440 × 820px (y: 1655px)",
-      img: "/catalog/mintlify/sections/03-section.jpg",
+      img: "/catalog/mintlify/sections/03-section.webp",
       noteZh: "两列 #F9F6F3 暖米白圆角卡片展示流动绿线托起的 Ask AI anything 胶囊输入与自动文档更新流。",
       noteEn: "Two-column #F9F6F3 warm-ivory bento cards showcasing the emerald-ribbon Ask AI input and self-updating checklist flows."
     },
@@ -394,7 +394,7 @@ export const mintlifyScrapedData: CatalogScrapedData = {
       nameEn: "Agent Traffic Curve & Reliability Stats",
       selector: "<section>",
       bbox: "1440 × 820px (y: 4100px)",
-      img: "/catalog/mintlify/sections/04-section.jpg",
+      img: "/catalog/mintlify/sections/04-section.webp",
       noteZh: "以翠绿与石墨双曲线对比呈现 Agents vs People 流量跃升，下方三列对齐 1.4B+ / 2B+ / 99.99% 可靠性数字。",
       noteEn: "Editorial Agents vs People spline chart paired with three hairline-divided scale KPIs (1.4B+, 2B+, 99.99%)."
     },
@@ -405,7 +405,7 @@ export const mintlifyScrapedData: CatalogScrapedData = {
       nameEn: "Warm-Ivory Serif Pricing Cards",
       selector: "<section>",
       bbox: "1440 × 840px (/pricing y: 110px)",
-      img: "/catalog/mintlify/sections/05-pricing-tiers.jpg",
+      img: "/catalog/mintlify/sections/05-pricing-tiers.webp",
       noteZh: "衬线标题 Pricing on your terms 下排布 Free / Pro / Enterprise 三列 #F9F6F3 卡片与月/年翡翠切换器。",
       noteEn: "Editorial serif heading above Free, Pro ($450/mo), and Enterprise ivory cards with an emerald Monthly/Annual switch."
     },
@@ -416,7 +416,7 @@ export const mintlifyScrapedData: CatalogScrapedData = {
       nameEn: "5-Column Dot-Grid Footer & Theme Toggle",
       selector: "<footer>",
       bbox: "1440 × 677px (y: 8581px)",
-      img: "/catalog/mintlify/sections/06-footer.jpg",
+      img: "/catalog/mintlify/sections/06-footer.webp",
       noteZh: "左右极淡点阵纹理收边，中间五列高留白目录配绿点运行状态卡与底栏亮/暗/自动主题切换开关。",
       noteEn: "Flanked by subtle side dot patterns, balancing 5 airy columns, a bordered status indicator, and a bottom-left theme switcher."
     }

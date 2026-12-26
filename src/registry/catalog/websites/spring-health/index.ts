@@ -8,7 +8,7 @@ export const springHealthSpec: CatalogBrandSpec = {
   name: "Spring Health",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/spring-health/cover.jpg",
+  coverImg: "/catalog/spring-health/cover.webp",
   logoUrl: "/catalog/spring-health/logo.png",
   platformLabel: "Web · Health",
   category: "Health",

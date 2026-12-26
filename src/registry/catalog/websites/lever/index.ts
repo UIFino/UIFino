@@ -8,7 +8,7 @@ export const leverSpec: CatalogBrandSpec = {
   name: "Lever",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/lever/cover.jpg",
+  coverImg: "/catalog/lever/cover.webp",
   logoUrl: "/catalog/lever/logo.png",
   platformLabel: "Web · Modern Recruiting ATS",
   category: "Enterprise",

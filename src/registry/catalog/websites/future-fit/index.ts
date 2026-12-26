@@ -8,7 +8,7 @@ export const futureFitSpec: CatalogBrandSpec = {
   name: "Future",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/future-fit/cover.jpg",
+  coverImg: "/catalog/future-fit/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 18 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.25 0V3.88412C2.60188 6.80118 3.2238 10.0756 3.2238 10.0756C3.12537 12.435 14.0011 9.97235 14.0011 9.97235V13.1171C3.48075 17.0956 2.87713 24 2.87713 24H0.478308C1.23088 17.8518 6.15568 14.3321 6.15568 14.3321C0.245744 14.4776 -0.00685558 10.7338 0.00446782 10.0791C0.00446782 10.0791 -0.747231 3.29382 17.25 0Z" fill="currentColor"/></svg>',
   platformLabel: "Web · Health",

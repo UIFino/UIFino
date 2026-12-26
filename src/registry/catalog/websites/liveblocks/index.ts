@@ -8,7 +8,7 @@ export const liveblocksSpec: CatalogBrandSpec = {
   name: "Liveblocks",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/liveblocks/cover.jpg",
+  coverImg: "/catalog/liveblocks/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" fill-rule="evenodd" d="M20.125 10H5l4 5v6l11.125-11ZM12 23h15l-4-4v-7L12 23Z" clip-rule="evenodd"/></svg>',
   platformLabel: "Web · Realtime Sync",

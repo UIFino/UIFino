@@ -99,7 +99,7 @@ export const affineScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://affine.pro/pricing",
-      desktopImg: "/catalog/affine/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/affine/pages/pricing-desktop.webp",
       mobileImg: "/catalog/affine/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -165,7 +165,7 @@ export const affineScrapedData: CatalogScrapedData = {
       nameEn: "90px Tight Hero & Workspace",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/affine/sections/01-footer.jpg",
+      img: "/catalog/affine/sections/01-footer.webp",
       noteZh: "90px Inter 紧负字距（-6.3px）大字配天蓝点缀词与简洁双按钮，视觉张力饱满。",
       noteEn: "90px aggressively tracked (-6.3px) Inter headline paired with sky-blue highlights and clean dual CTAs."
     },
@@ -176,7 +176,7 @@ export const affineScrapedData: CatalogScrapedData = {
       nameEn: "Merged Docs & Canvas View",
       selector: "<section>",
       bbox: "1440 × 1063px (y: 2924px)",
-      img: "/catalog/affine/sections/02-canvas.jpg",
+      img: "/catalog/affine/sections/02-canvas.webp",
       noteZh: "直观展示文档与无界白板在同一工作台内无缝切换。",
       noteEn: "Illustrates seamless switching between structured pages and infinite edgeless whiteboards."
     },
@@ -187,7 +187,7 @@ export const affineScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Use Template Gallery",
       selector: "<section>",
       bbox: "1440 × 1063px (y: 5981px)",
-      img: "/catalog/affine/sections/03-bento.jpg",
+      img: "/catalog/affine/sections/03-bento.webp",
       noteZh: "纯白 1px 10% 黑细线卡片规整陈列个人笔记、项目管理与团队协作模板。",
       noteEn: "Clean white cards framed with 10%-black hairlines showcasing project and note templates."
     },
@@ -198,7 +198,7 @@ export const affineScrapedData: CatalogScrapedData = {
       nameEn: "Full-Bleed Sky-Blue Footer",
       selector: "<footer>",
       bbox: "1440 × 1330px (y: 11962px)",
-      img: "/catalog/affine/sections/04-footer.jpg",
+      img: "/catalog/affine/sections/04-footer.webp",
       noteZh: "标志性 #1E96EB 天蓝满幅页脚托举开源订阅框与巨幅 AFFiNE 字标。",
       noteEn: "Full-width #1E96EB sky-blue anchor holding newsletter signup, sitemap columns, and giant AFFiNE wordmark."
     }

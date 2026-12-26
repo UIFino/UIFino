@@ -10,8 +10,8 @@ export const eggheadScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://egghead.io/",
-      desktopImg: "/catalog/egghead/pages/home-desktop.jpg",
-      mobileImg: "/catalog/egghead/pages/home-mobile.jpg",
+      desktopImg: "/catalog/egghead/pages/home-desktop.webp",
+      mobileImg: "/catalog/egghead/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const eggheadScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://egghead.io/pricing",
-      desktopImg: "/catalog/egghead/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/egghead/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/egghead/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/egghead/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const eggheadScrapedData: CatalogScrapedData = {
       titleEn: "Login",
       path: "/login",
       url: "https://egghead.io/login",
-      desktopImg: "/catalog/egghead/pages/login-desktop.jpg",
-      mobileImg: "/catalog/egghead/pages/login-mobile.jpg",
+      desktopImg: "/catalog/egghead/pages/login-desktop.webp",
+      mobileImg: "/catalog/egghead/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -176,7 +176,7 @@ export const eggheadScrapedData: CatalogScrapedData = {
       nameEn: "Course Spotlight Hero",
       selector: "<article>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/egghead/sections/01-article.jpg",
+      img: "/catalog/egghead/sections/01-article.webp",
       noteZh: "眼镜蛋头经典图标配直白粗黑主标，直观展现开发短视频课定位。",
       noteEn: "Signature bespectacled egg icon paired with bold developer-focused headline and course art."
     },
@@ -187,7 +187,7 @@ export const eggheadScrapedData: CatalogScrapedData = {
       nameEn: "Developer Resource Stream",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1366px)",
-      img: "/catalog/egghead/sections/02-div.jpg",
+      img: "/catalog/egghead/sections/02-div.webp",
       noteZh: "细边框白卡配清晰插画，按技术栈与难度有序组织课程条目。",
       noteEn: "Crisp hairline cards surfacing bite-sized AI and web development lessons by topic."
     },
@@ -198,7 +198,7 @@ export const eggheadScrapedData: CatalogScrapedData = {
       nameEn: "Catalog Divider Strip",
       selector: "<div>",
       bbox: "1440 × 137px (y: 3032px)",
-      img: "/catalog/egghead/sections/03-div.jpg",
+      img: "/catalog/egghead/sections/03-div.webp",
       noteZh: "轻盈过渡带承上启下，避免长页面直接跌落页脚。",
       noteEn: "Calm horizontal breathing strip transitioning from resource lists into the site footer."
     },
@@ -209,7 +209,7 @@ export const eggheadScrapedData: CatalogScrapedData = {
       nameEn: "Structured Course Footer",
       selector: "<footer>",
       bbox: "1440 × 472px (y: 3169px)",
-      img: "/catalog/egghead/sections/04-footer.jpg",
+      img: "/catalog/egghead/sections/04-footer.webp",
       noteZh: "层次分明的 #F9FAFB 底板整齐归档热门标签、支持文档与版权声明。",
       noteEn: "Orderly #F9FAFB footer organizing course tracks, instructor links, and legal info."
     }

@@ -112,8 +112,8 @@ export const cleanshotScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://cleanshot.com/pricing",
-      desktopImg: "/catalog/cleanshot/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/cleanshot/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/cleanshot/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/cleanshot/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -191,7 +191,7 @@ export const cleanshotScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Pure-White Header",
       selector: "<header>",
       bbox: "1440 × 88px (y: 0px)",
-      img: "/catalog/cleanshot/sections/01-header.jpg",
+      img: "/catalog/cleanshot/sections/01-header.webp",
       noteZh: "实测高 88px，零阴影纯白顶栏搭配 CleanShot 蓝色折角应用标、四项主导航与皇室蓝圆角购买按钮。",
       noteEn: "Measured 88px pure-white header pairing the blue peel-corner mark, 4 centered links, and a crisp royal-blue Buy now button."
     },
@@ -202,7 +202,7 @@ export const cleanshotScrapedData: CatalogScrapedData = {
       nameEn: "Centered Display Hero Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 88px)",
-      img: "/catalog/cleanshot/sections/02-hero.jpg",
+      img: "/catalog/cleanshot/sections/02-hero.webp",
       noteZh: "60px 粗体双行主标题将核心品牌词以 #0D44E8 蓝色点亮，下方展示精致 macOS 窗口截图与快捷悬浮卡片。",
       noteEn: "60px semibold two-line headline highlighting CleanShot in #0D44E8 royal blue above an authentic macOS capture preview."
     },
@@ -213,7 +213,7 @@ export const cleanshotScrapedData: CatalogScrapedData = {
       nameEn: "Screen Recording Bento Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1930px)",
-      img: "/catalog/cleanshot/sections/03-recording.jpg",
+      img: "/catalog/cleanshot/sections/03-recording.webp",
       noteZh: "40px 左对齐章节标题配右上角探索胶囊，下方以浅蓝、紫蓝渐变与深色微件卡组合呈现画中画与音频可视化。",
       noteEn: "40px section header over an asymmetric bento grid mixing cool sky gradients and dark UI cards for webcam and audio controls."
     },
@@ -224,7 +224,7 @@ export const cleanshotScrapedData: CatalogScrapedData = {
       nameEn: "CleanShot Cloud Dark Bento",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4120px)",
-      img: "/catalog/cleanshot/sections/04-cloud.jpg",
+      img: "/catalog/cleanshot/sections/04-cloud.webp",
       noteZh: "在浅白画布上用深蓝黑大圆角卡片矩阵凸显云端秒传、品牌域名与安全控制，建立极强明暗视觉锚点。",
       noteEn: "Contrasts dark midnight-blue rounded cards against the white canvas to anchor cloud sharing, custom domains, and team security."
     },
@@ -235,7 +235,7 @@ export const cleanshotScrapedData: CatalogScrapedData = {
       nameEn: "Dark Glow Closing CTA & Footer",
       selector: "<footer>",
       bbox: "1440 × 1184px (y: 10286px)",
-      img: "/catalog/cleanshot/sections/05-footer.jpg",
+      img: "/catalog/cleanshot/sections/05-footer.webp",
       noteZh: "#0F0F12 深炭黑全宽底部承载居中品牌标、微弱冷蓝顶光、高反差白底主按钮及紧凑四栏目录。",
       noteEn: "Full-bleed #0F0F12 closing band pairing the app mark, subtle blue top halo, inverse white CTA, newsletter bar, and 4-col footer."
     }

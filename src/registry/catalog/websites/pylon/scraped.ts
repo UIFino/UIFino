@@ -10,8 +10,8 @@ export const pylonScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.usepylon.com/",
-      desktopImg: "/catalog/pylon/pages/home-desktop.jpg",
-      mobileImg: "/catalog/pylon/pages/home-mobile.jpg",
+      desktopImg: "/catalog/pylon/pages/home-desktop.webp",
+      mobileImg: "/catalog/pylon/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -191,7 +191,7 @@ export const pylonScrapedData: CatalogScrapedData = {
       nameEn: "Banner, Floating Nav & Violet Hero",
       selector: "<section>",
       bbox: "1440 × 675px (y: 0px)",
-      img: "/catalog/pylon/sections/01-section.jpg",
+      img: "/catalog/pylon/sections/01-section.webp",
       noteZh: "深靛紫公告条 + 纯黑悬浮导航 + 电光紫 #5D4DFC 动感横向光束首屏，左下 72px 白字主标题配右下邮箱表单。",
       noteEn: "Indigo announcement bar + black floating nav over an electric violet #5D4DFC motion hero with 72px headline and email input."
     },
@@ -202,7 +202,7 @@ export const pylonScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome B2B Logo Strip",
       selector: "<section>",
       bbox: "1440 × 246px (y: 675px)",
-      img: "/catalog/pylon/sections/02-section.jpg",
+      img: "/catalog/pylon/sections/02-section.webp",
       noteZh: "纯白 #FFFFFF 画布两端渐隐的单色灰度客户标墙，标注 1,800+ B2B 企业背书。",
       noteEn: "Pure #FFFFFF canvas with edge-faded grayscale B2B customer logos anchoring 1,800+ enterprise proof."
     },
@@ -213,7 +213,7 @@ export const pylonScrapedData: CatalogScrapedData = {
       nameEn: "Radial Violet Agent Prompt Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 921px)",
-      img: "/catalog/pylon/sections/03-section.jpg",
+      img: "/catalog/pylon/sections/03-section.webp",
       noteZh: "电光紫放射光束承载居中自然语言指令输入框与半透明白细线指令列表，下方配四段细线进度标签。",
       noteEn: "Violet starburst panel hosting a centered prompt box, translucent hairline command rows, and 4-tab progress rail below."
     },
@@ -224,7 +224,7 @@ export const pylonScrapedData: CatalogScrapedData = {
       nameEn: "3-Column Dashed Integration Table",
       selector: "<section>",
       bbox: "1440 × 676px (y: 2587px)",
-      img: "/catalog/pylon/sections/04-section.jpg",
+      img: "/catalog/pylon/sections/04-section.webp",
       noteZh: "以极细虚线框规整排列 23 项渠道、CRM 与 AI 工具图标，右侧以等宽大写微标标注系统类别。",
       noteEn: "Crisp dashed-border 3-column grid indexing 23 connectors with right-aligned uppercase mono category labels."
     },
@@ -235,7 +235,7 @@ export const pylonScrapedData: CatalogScrapedData = {
       nameEn: "Radial Periwinkle Testimonial Card",
       selector: "<section>",
       bbox: "1440 × 704px (y: 3263px)",
-      img: "/catalog/pylon/sections/05-section.jpg",
+      img: "/catalog/pylon/sections/05-section.webp",
       noteZh: "淡薰衣草蓝 #DBE1FF 放射透视底纹内嵌纯白直角卡片，左文右紫调摄影形成鲜明层次。",
       noteEn: "Periwinkle #DBE1FF radial perspective backdrop framing an inset white quote card with violet duotone photography."
     },
@@ -246,7 +246,7 @@ export const pylonScrapedData: CatalogScrapedData = {
       nameEn: "3-Column Hairline Releases Grid",
       selector: "<section>",
       bbox: "1440 × 573px (y: 3967px)",
-      img: "/catalog/pylon/sections/06-section.jpg",
+      img: "/catalog/pylon/sections/06-section.webp",
       noteZh: "零阴影、1px #DFDFDF 细灰边框三列等宽卡片，大写微标配右下 45 度跳转箭头。",
       noteEn: "Zero-shadow 1px #DFDFDF hairline 3-column cards pairing uppercase category labels with diagonal jump arrows."
     }

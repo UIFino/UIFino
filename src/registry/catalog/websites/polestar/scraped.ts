@@ -10,8 +10,8 @@ export const polestarScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/us/",
       url: "https://www.polestar.com/us/",
-      desktopImg: "/catalog/polestar/pages/home-desktop.jpg",
-      mobileImg: "/catalog/polestar/pages/home-mobile.jpg",
+      desktopImg: "/catalog/polestar/pages/home-desktop.webp",
+      mobileImg: "/catalog/polestar/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -112,8 +112,8 @@ export const polestarScrapedData: CatalogScrapedData = {
       titleEn: "Offers",
       path: "/us/offers/",
       url: "https://www.polestar.com/us/offers/",
-      desktopImg: "/catalog/polestar/pages/offers-desktop.jpg",
-      mobileImg: "/catalog/polestar/pages/offers-mobile.jpg",
+      desktopImg: "/catalog/polestar/pages/offers-desktop.webp",
+      mobileImg: "/catalog/polestar/pages/offers-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -191,7 +191,7 @@ export const polestarScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Nav & Polestar 3 Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/polestar/sections/01-section.jpg",
+      img: "/catalog/polestar/sections/01-section.webp",
       noteZh: "60px 透明顶栏无缝融入浅灰建筑展厅，左侧 400 轻字重紧字距标题与 0px 直角线框钮衬托右侧暗灰车头。",
       noteEn: "60px transparent navbar over a neutral studio-gray stage framing left-aligned Polestar Unica copy and the Polestar 3 front profile."
     },
@@ -202,7 +202,7 @@ export const polestarScrapedData: CatalogScrapedData = {
       nameEn: "Polestar 4 & 2 Showroom Row",
       selector: "<section>",
       bbox: "1440 × 497px (y: 900px)",
-      img: "/catalog/polestar/sections/02-section.jpg",
+      img: "/catalog/polestar/sections/02-section.webp",
       noteZh: "纯白画布双列展卡以精准留白分离车型卖点与底部齐平的纯侧视棚拍车身，零冗余角标与边框。",
       noteEn: "Two-column white showroom showcase aligning concise model specs above crisp, uncropped side-profile vehicle studio shots."
     },
@@ -213,7 +213,7 @@ export const polestarScrapedData: CatalogScrapedData = {
       nameEn: "Full-Width Swiss Action Directory",
       selector: "<section>",
       bbox: "1440 × 522px (y: 1397px)",
-      img: "/catalog/polestar/sections/03-section.jpg",
+      img: "/catalog/polestar/sections/03-section.webp",
       noteZh: "超大号左对齐行动短语配 1px 细横线与右置尖角箭头，以极高字号落差替代传统彩色营销横幅。",
       noteEn: "Oversized left-aligned actions divided by 1px architectural rules with right-aligned chevrons in pure Swiss grid fashion."
     },
@@ -224,7 +224,7 @@ export const polestarScrapedData: CatalogScrapedData = {
       nameEn: "Polestar Promise Dark Slate Band",
       selector: "<section>",
       bbox: "1440 × 765px (y: 1919px)",
-      img: "/catalog/polestar/sections/04-section.jpg",
+      img: "/catalog/polestar/sections/04-section.webp",
       noteZh: "中段唯一深色石板灰通栏，右侧层叠陈列三款纯电车顶弧线，左侧以反白轻字与直角钮承载售后保障。",
       noteEn: "Sole dark slate section on the homepage stacking three EV silhouettes beside crisp white service-promise typography."
     },
@@ -235,7 +235,7 @@ export const polestarScrapedData: CatalogScrapedData = {
       nameEn: "Oversized Arrow Charging Split",
       selector: "<section>",
       bbox: "1440 × 272px (y: 2684px)",
-      img: "/catalog/polestar/sections/05-section.jpg",
+      img: "/catalog/polestar/sections/05-section.webp",
       noteZh: "左列箭头符号配大号 Charging 标题，右列以克制单栏正文简述北美公共快充接入体系。",
       noteEn: "Left arrow-prefixed Charging display label balanced against concise single-column EV charging network copy on pure white."
     },
@@ -246,7 +246,7 @@ export const polestarScrapedData: CatalogScrapedData = {
       nameEn: "3-Column Ruled Utility Strip",
       selector: "<section>",
       bbox: "1440 × 144px (y: 2956px)",
-      img: "/catalog/polestar/sections/06-section.jpg",
+      img: "/catalog/polestar/sections/06-section.webp",
       noteZh: "三条等宽顶细线规整排布服务网点、车队商务与邮件订阅快捷链接，右侧以细矢量箭头保持统一手势。",
       noteEn: "Three equal hairline-topped utility links (service points, fleet, newsletter) with uniform right-pointing vector arrows."
     }

@@ -8,7 +8,7 @@ export const typesenseSpec: CatalogBrandSpec = {
   name: "Typesense",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/typesense/cover.jpg",
+  coverImg: "/catalog/typesense/cover.webp",
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><g fill="currentColor" clip-path="url(#typesense-clip)"><path d="M6.633 9.488c-1.044 0-1.89.847-1.89 1.891v4.73a1.891 1.891 0 0 0 3.78 0v-4.73c0-1.044-.847-1.89-1.89-1.89M.014 11.379a1.893 1.893 0 0 0 3.784 0V9.486H1.906A1.893 1.893 0 0 0 .014 11.38M6.635 0h-.003a1.893 1.893 0 0 0 0 3.785h1.891V1.889A1.89 1.89 0 0 0 6.635 0M1.894 8.527h4.739a1.893 1.893 0 0 0 0-3.785H1.894a1.893 1.893 0 0 0 0 3.785M16.092 4.742a1.89 1.89 0 0 0-1.889 1.889v1.896h1.89a1.893 1.893 0 0 0 0-3.785zM9.48 1.89v4.745a1.891 1.891 0 0 0 3.782 0V1.89a1.891 1.891 0 0 0-3.782 0M13.262 16.106c0-1.044-.847-1.891-1.89-1.891H9.48v1.892a1.89 1.89 0 0 0 3.782-.001M16.11 9.486h-4.74a1.893 1.893 0 0 0 0 3.785h4.74a1.893 1.893 0 0 0 0-3.785"/></g><defs><clipPath id="typesense-clip"><path fill="#fff" d="M0 0h18v18H0z"/></clipPath></defs></svg>',
   platformLabel: "Web · Open-Source Search",

@@ -10,8 +10,8 @@ export const parafinScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.parafin.com/",
-      desktopImg: "/catalog/parafin/pages/home-desktop.jpg",
-      mobileImg: "/catalog/parafin/pages/home-mobile.jpg",
+      desktopImg: "/catalog/parafin/pages/home-desktop.webp",
+      mobileImg: "/catalog/parafin/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const parafinScrapedData: CatalogScrapedData = {
       nameEn: "Embedded Financing Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/parafin/sections/01-section.jpg",
+      img: "/catalog/parafin/sections/01-section.webp",
       noteZh: "80px Inter 紧字距标题与翡翠绿 #42B184 主按钮衬托真实授信 UI 卡片。",
       noteEn: "Tight-tracked 80px Inter headline anchored by authentic approval widgets and #42B184 emerald CTA."
     },
@@ -113,7 +113,7 @@ export const parafinScrapedData: CatalogScrapedData = {
       nameEn: "Platform Partner Logo Rail",
       selector: "<div>",
       bbox: "1440 × 157px (y: 1287px)",
-      img: "/catalog/parafin/sections/02-div.jpg",
+      img: "/catalog/parafin/sections/02-div.webp",
       noteZh: "TikTok Shop、DoorDash、Mindbody 等单排合作方徽标清晰规整。",
       noteEn: "Balanced single-row logo bar showcasing major marketplace partners."
     },
@@ -124,7 +124,7 @@ export const parafinScrapedData: CatalogScrapedData = {
       nameEn: "Ready-to-Launch Solutions Intro",
       selector: "<section>",
       bbox: "1440 × 542px (y: 1444px)",
-      img: "/catalog/parafin/sections/03-section.jpg",
+      img: "/catalog/parafin/sections/03-section.webp",
       noteZh: "清爽暖白底板引入模块化融资、企业卡与分期产品矩阵。",
       noteEn: "Warm off-white transition introducing modular capital and card primitives."
     },
@@ -135,7 +135,7 @@ export const parafinScrapedData: CatalogScrapedData = {
       nameEn: "Deep Pine Capability Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1986px)",
-      img: "/catalog/parafin/sections/04-section.jpg",
+      img: "/catalog/parafin/sections/04-section.webp",
       noteZh: "#223C3E 深墨青松与 #4FD19D 亮薄荷形成极具机构信赖感的现代银行视觉。",
       noteEn: "#223C3E deep pine paired with #4FD19D mint highlights evoking calm institutional trust."
     },
@@ -146,7 +146,7 @@ export const parafinScrapedData: CatalogScrapedData = {
       nameEn: "Scale Metrics 3-Col Strip",
       selector: "<section>",
       bbox: "1440 × 479px (y: 3845px)",
-      img: "/catalog/parafin/sections/05-section.jpg",
+      img: "/catalog/parafin/sections/05-section.webp",
       noteZh: "$35B+ / 50,000+ / 84 大号数据在留白画布上一目了然。",
       noteEn: "Clean typographic display of $35B+, 50,000+, and 84 platform milestones."
     },
@@ -157,7 +157,7 @@ export const parafinScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Proof Story Card",
       selector: "<section>",
       bbox: "1440 × 542px (y: 4324px)",
-      img: "/catalog/parafin/sections/06-section.jpg",
+      img: "/catalog/parafin/sections/06-section.webp",
       noteZh: "DoorDash 与 Mindbody 客户背书切换简洁清晰，强化 B2B 信任。",
       noteEn: "Crisp enterprise proof band spotlighting DoorDash and Mindbody outcomes."
     }

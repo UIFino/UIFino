@@ -8,7 +8,7 @@ export const granolaSpec: CatalogBrandSpec = {
   name: "Granola",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/granola/cover.jpg",
+  coverImg: "/catalog/granola/cover.webp",
   logoUrl: "/catalog/granola/logo.png",
   platformLabel: "Web · AI Meeting Notepad",
   category: "Productivity",

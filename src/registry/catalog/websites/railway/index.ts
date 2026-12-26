@@ -8,7 +8,7 @@ export const railwaySpec: CatalogBrandSpec = {
   name: "Railway",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/railway/cover.jpg",
+  coverImg: "/catalog/railway/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12c0 2.04.61 3.93 1.66 5.51h16.68A9.95 9.95 0 0 0 22 12c0-5.52-4.48-10-10-10Zm5.2 12.2H6.4a6.4 6.4 0 0 1 6.1-4.6h5.1c.26.75.4 1.56.4 2.4 0 .77-.12 1.51-.34 2.2h-.46ZM12 22c3.27 0 6.17-1.57 8-4H4c1.83 2.43 4.73 4 8 4Z"/></svg>',
   platformLabel: "Web · Full-Stack Cloud",

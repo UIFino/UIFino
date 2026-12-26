@@ -10,8 +10,8 @@ export const pocketCastsScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://pocketcasts.com/",
-      desktopImg: "/catalog/pocket-casts/pages/home-desktop.jpg",
-      mobileImg: "/catalog/pocket-casts/pages/home-mobile.jpg",
+      desktopImg: "/catalog/pocket-casts/pages/home-desktop.webp",
+      mobileImg: "/catalog/pocket-casts/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const pocketCastsScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/plans",
       url: "https://pocketcasts.com/plans",
-      desktopImg: "/catalog/pocket-casts/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/pocket-casts/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/pocket-casts/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/pocket-casts/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -139,7 +139,7 @@ export const pocketCastsScrapedData: CatalogScrapedData = {
       nameEn: "White Navbar & Red Mark",
       selector: "<header>",
       bbox: "1440 × 87px (y: 0px)",
-      img: "/catalog/pocket-casts/sections/01-header.jpg",
+      img: "/catalog/pocket-casts/sections/01-header.webp",
       noteZh: "87px 纯白顶栏以极高辨识红圆标志搭配深炭灰（#292B2E）网页收听主按钮。",
       noteEn: "87px pure-white navbar pairs the iconic red emblem with a compact #292B2E Listen on web action."
     },
@@ -150,7 +150,7 @@ export const pocketCastsScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Audio Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 87px)",
-      img: "/catalog/pocket-casts/sections/02-div.jpg",
+      img: "/catalog/pocket-casts/sections/02-div.webp",
       noteZh: "64px 紧凑无衬线白字悬于深黑 #121212 画布，突显精致彩色播客封面与原生音频控件。",
       noteEn: "Bold 64px white display type anchors a moody #121212 stage highlighting vibrant podcast cover art and player UI."
     },
@@ -161,7 +161,7 @@ export const pocketCastsScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Press Quote",
       selector: "<section>",
       bbox: "1440 × 700px (y: 3080px)",
-      img: "/catalog/pocket-casts/sections/03-section.jpg",
+      img: "/catalog/pocket-casts/sections/03-section.webp",
       noteZh: "大方留白托举高字重引号金句，塑造清晰可靠的音频产品信任感。",
       noteEn: "Generously spaced testimonial band spotlighting press praise and listener endorsements."
     },
@@ -172,7 +172,7 @@ export const pocketCastsScrapedData: CatalogScrapedData = {
       nameEn: "Platform Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 544px (y: 3780px)",
-      img: "/catalog/pocket-casts/sections/04-footer.jpg",
+      img: "/catalog/pocket-casts/sections/04-footer.webp",
       noteZh: "工整分列产品、下载平台、帮助与品牌信息，视觉重心平稳落地。",
       noteEn: "Clean multi-column footer organizing app downloads, help docs, and company links."
     }

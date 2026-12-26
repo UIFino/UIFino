@@ -10,8 +10,8 @@ export const veedScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.veed.io/",
-      desktopImg: "/catalog/veed/pages/home-desktop.jpg",
-      mobileImg: "/catalog/veed/pages/home-mobile.jpg",
+      desktopImg: "/catalog/veed/pages/home-desktop.webp",
+      mobileImg: "/catalog/veed/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -89,7 +89,7 @@ export const veedScrapedData: CatalogScrapedData = {
       nameEn: "Clean Minimal Topbar",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/veed/sections/01-header.jpg",
+      img: "/catalog/veed/sections/01-header.webp",
       noteZh: "64px 纯白顶栏，左侧几何 VEED 字标搭配精简菜单与黑色全胶囊注册按钮。",
       noteEn: "64px pure-white navbar pairing the geometric VEED wordmark with concise links and a black pill CTA."
     },
@@ -100,7 +100,7 @@ export const veedScrapedData: CatalogScrapedData = {
       nameEn: "Video Agent Hero Grid",
       selector: "<section>",
       bbox: "1440 × 856px (y: 64px)",
-      img: "/catalog/veed/sections/02-hero.jpg",
+      img: "/catalog/veed/sections/02-hero.webp",
       noteZh: "紧凑展示标题居中排版，下方衔接竖版 AI 视频成片画廊与客户徽标横条。",
       noteEn: "Tight-tracked headline centered above vertical AI video creator cards and enterprise logo strip."
     },
@@ -111,7 +111,7 @@ export const veedScrapedData: CatalogScrapedData = {
       nameEn: "Dark Brand Video Stage",
       selector: "<section>",
       bbox: "1440 × 860px (y: 1280px)",
-      img: "/catalog/veed/sections/03-dark-stage.jpg",
+      img: "/catalog/veed/sections/03-dark-stage.webp",
       noteZh: "深炭黑（#121212）高对比底板衬托多风格实拍人像与动态字幕效果。",
       noteEn: "High-contrast #121212 dark showcase presenting talking-head edits and animated captions."
     },
@@ -122,7 +122,7 @@ export const veedScrapedData: CatalogScrapedData = {
       nameEn: "Feed-Ready Video UI",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2420px)",
-      img: "/catalog/veed/sections/04-agent.jpg",
+      img: "/catalog/veed/sections/04-agent.webp",
       noteZh: "直观演示 AI 代理剪辑界面与多比例社媒成片快速生成流程。",
       noteEn: "Product showcase detailing the AI agent workflow and feed-ready social format output."
     },
@@ -133,7 +133,7 @@ export const veedScrapedData: CatalogScrapedData = {
       nameEn: "Lime Reviews & Awards",
       selector: "<section>",
       bbox: "1440 × 860px (y: 3260px)",
-      img: "/catalog/veed/sections/05-reviews.jpg",
+      img: "/catalog/veed/sections/05-reviews.webp",
       noteZh: "浅青柠（#D6FFA6）创作者证言卡片阵列，配黑底金框 G2 行业榜单徽章。",
       noteEn: "Soft acid-lime (#D6FFA6) creator testimonial grid paired with dark G2 award badges."
     },
@@ -144,7 +144,7 @@ export const veedScrapedData: CatalogScrapedData = {
       nameEn: "Tools Directory Footer",
       selector: "<footer>",
       bbox: "1440 × 872px (y: 4935px)",
-      img: "/catalog/veed/sections/06-footer.jpg",
+      img: "/catalog/veed/sections/06-footer.webp",
       noteZh: "白底多列索引系统聚合音视频 AI 工具、资源链接与多语言切换栏。",
       noteEn: "Clean white multi-column directory organizing AI video tools, resources, and legal links."
     }

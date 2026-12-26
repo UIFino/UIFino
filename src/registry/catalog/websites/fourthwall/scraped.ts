@@ -86,7 +86,7 @@ export const fourthwallScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://fourthwall.com/pricing",
-      desktopImg: "/catalog/fourthwall/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/fourthwall/pages/pricing-desktop.webp",
       mobileImg: "/catalog/fourthwall/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -152,7 +152,7 @@ export const fourthwallScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Nav & Creator Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/fourthwall/sections/01-div.jpg",
+      img: "/catalog/fourthwall/sections/01-div.webp",
       noteZh: "纯黑背景衬托 57.6px 紧凑 Saans 大字主标、创作者实景切片与利落白底行动按钮。",
       noteEn: "Stark #0A0A0A hero uniting tight 57.6px typography with dynamic creator photography."
     },
@@ -163,7 +163,7 @@ export const fourthwallScrapedData: CatalogScrapedData = {
       nameEn: "Product Design Studio Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4986px)",
-      img: "/catalog/fourthwall/sections/02-header.jpg",
+      img: "/catalog/fourthwall/sections/02-header.webp",
       noteZh: "纯白底板对称陈列原创服饰印花样机卡片，清晰传达零门槛定制生产力。",
       noteEn: "Clean white studio row showcasing custom apparel mockups and intuitive design controls."
     },
@@ -174,7 +174,7 @@ export const fourthwallScrapedData: CatalogScrapedData = {
       nameEn: "Crimson Conversion CTA Strip",
       selector: "<section>",
       bbox: "1440 × 513px (y: 12836px)",
-      img: "/catalog/fourthwall/sections/03-section.jpg",
+      img: "/catalog/fourthwall/sections/03-section.webp",
       noteZh: "高辨识度绯红渐变底幕居中落字，在全站黑白克制基调中形成强烈收尾爆点。",
       noteEn: "Signature crimson-magenta gradient band providing a bold closing contrast against monochrome UI."
     },
@@ -185,7 +185,7 @@ export const fourthwallScrapedData: CatalogScrapedData = {
       nameEn: "Compact Dark Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 362px (y: 13349px)",
-      img: "/catalog/fourthwall/sections/04-footer.jpg",
+      img: "/catalog/fourthwall/sections/04-footer.webp",
       noteZh: "362px 精炼黑底栏整洁排列品牌目录、移动端下载入口与基础合规链接。",
       noteEn: "Compact 362px #0A0A0A footer housing structured sitemap columns and utility links."
     },
@@ -196,7 +196,7 @@ export const fourthwallScrapedData: CatalogScrapedData = {
       nameEn: "Oversized Brand Wordmark Band",
       selector: "<section>",
       bbox: "1440 × 456px (y: 13711px)",
-      img: "/catalog/fourthwall/sections/05-section.jpg",
+      img: "/catalog/fourthwall/sections/05-section.webp",
       noteZh: "纯黑底栏延展铺设满幅极简品牌大字标，强化现代独立站平台识别度。",
       noteEn: "Edge-to-edge monochrome wordmark seal completing the dark architectural page base."
     }

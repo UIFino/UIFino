@@ -8,7 +8,7 @@ export const overleafSpec: CatalogBrandSpec = {
   name: "Overleaf",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/overleaf/cover.jpg",
+  coverImg: "/catalog/overleaf/cover.webp",
   logoUrl: "/catalog/overleaf/logo.png",
   platformLabel: "Web · Collaborative LaTeX Editor",
   category: "Education",

@@ -8,7 +8,7 @@ export const senjaSpec: CatalogBrandSpec = {
   name: "Senja",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/senja/cover.jpg",
+  coverImg: "/catalog/senja/cover.webp",
   logoUrl: "/catalog/senja/logo.png",
   platformLabel: "Web · Social Proof",
   category: "Content & Community",

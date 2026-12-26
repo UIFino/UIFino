@@ -8,7 +8,7 @@ export const zodSpec: CatalogBrandSpec = {
   name: "Zod",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/zod/cover.jpg",
+  coverImg: "/catalog/zod/cover.webp",
   logoUrl: "/catalog/zod/logo.png",
   platformLabel: "Web · DevTools",
   category: "DevTools",

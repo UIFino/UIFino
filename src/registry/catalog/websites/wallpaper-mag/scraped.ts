@@ -89,7 +89,7 @@ export const wallpaperMagScrapedData: CatalogScrapedData = {
       nameEn: "Masthead & Architecture Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/wallpaper-mag/sections/01-section.jpg",
+      img: "/catalog/wallpaper-mag/sections/01-section.webp",
       noteZh: "极净纯白报头衔接高清建筑泳池摄影，呈现顶级纸媒视野。",
       noteEn: "Gallery-white masthead flowing directly into wide-format architectural photography."
     },
@@ -100,7 +100,7 @@ export const wallpaperMagScrapedData: CatalogScrapedData = {
       nameEn: "Latest News 4-Col Grid",
       selector: "<section>",
       bbox: "1440 × 820px (y: 2280px)",
-      img: "/catalog/wallpaper-mag/sections/02-latest.jpg",
+      img: "/catalog/wallpaper-mag/sections/02-latest.webp",
       noteZh: "1px 浅灰分隔线整齐组织最新设计资讯与摄影缩略图。",
       noteEn: "Crisp hairline dividers aligning latest design stories and square thumbnails."
     },
@@ -111,7 +111,7 @@ export const wallpaperMagScrapedData: CatalogScrapedData = {
       nameEn: "Editor's Picks Showcase",
       selector: "<section>",
       bbox: "1440 × 820px (y: 3700px)",
-      img: "/catalog/wallpaper-mag/sections/03-editors.jpg",
+      img: "/catalog/wallpaper-mag/sections/03-editors.webp",
       noteZh: "衬线栏目头配合均衡留白突显精选长文与文化评论。",
       noteEn: "Serif chapter headings and generous whitespace spotlighting curated feature essays."
     },
@@ -122,7 +122,7 @@ export const wallpaperMagScrapedData: CatalogScrapedData = {
       nameEn: "Design & Interiors Grid",
       selector: "<section>",
       bbox: "1440 × 820px (y: 5300px)",
-      img: "/catalog/wallpaper-mag/sections/04-design.jpg",
+      img: "/catalog/wallpaper-mag/sections/04-design.webp",
       noteZh: "大比例高清室内设计摄影以 0px 直切边缘整齐排列。",
       noteEn: "Sharp 0px rectangular frames showcasing international interior and object design."
     },
@@ -133,7 +133,7 @@ export const wallpaperMagScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Print Footer",
       selector: "<footer>",
       bbox: "1440 × 796px (y: 9900px)",
-      img: "/catalog/wallpaper-mag/sections/05-footer.jpg",
+      img: "/catalog/wallpaper-mag/sections/05-footer.webp",
       noteZh: "#18181B 深灰黑页脚稳重收尾，呈现白色星标与版权链接。",
       noteEn: "Grounded #18181B footer featuring the white asterisk lockup and imprint directory."
     }

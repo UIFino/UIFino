@@ -10,8 +10,8 @@ export const resyScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://resy.com/",
-      desktopImg: "/catalog/resy/pages/home-desktop.jpg",
-      mobileImg: "/catalog/resy/pages/home-mobile.jpg",
+      desktopImg: "/catalog/resy/pages/home-desktop.webp",
+      mobileImg: "/catalog/resy/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const resyScrapedData: CatalogScrapedData = {
       nameEn: "Red Logo & Search Header",
       selector: "<header>",
       bbox: "1440 × 99px (y: 0px)",
-      img: "/catalog/resy/sections/01-header.jpg",
+      img: "/catalog/resy/sections/01-header.webp",
       noteZh: "99px 轻量顶栏将红块 RESY 标志、城市筛选、搜索框与红边登录钮精准排布一行。",
       noteEn: "99px crisp white utility header uniting the red RESY badge, city selector, search input, and outlined Log in button."
     },
@@ -113,7 +113,7 @@ export const resyScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Guides Hero Split",
       selector: "<div>",
       bbox: "1440 × 674px (y: 99px)",
-      img: "/catalog/resy/sections/02-div.jpg",
+      img: "/catalog/resy/sections/02-div.webp",
       noteZh: "极具纸媒品味的摆盘摄影主图与右侧白底精选导读并排，克制留白凸显餐厅格调。",
       noteEn: "Magazine-grade plated photography paired asymmetrically with a curated editorial reading list on pure white."
     },
@@ -124,7 +124,7 @@ export const resyScrapedData: CatalogScrapedData = {
       nameEn: "Three-Column Curated Lists",
       selector: "<article>",
       bbox: "1440 × 681px (y: 773px)",
-      img: "/catalog/resy/sections/03-article.jpg",
+      img: "/catalog/resy/sections/03-article.webp",
       noteZh: "以极细 #EAEAEA 灰框与紧凑缩略图清晰呈现 Climbing、Top Rated、New on Resy 榜单。",
       noteEn: "Structured three-column restaurant rankings relying on tight thumbnails, crisp Beatrice titles, and #EAEAEA hairlines."
     },
@@ -135,7 +135,7 @@ export const resyScrapedData: CatalogScrapedData = {
       nameEn: "Book Tonight Carousel",
       selector: "<article>",
       bbox: "1440 × 527px (y: 1454px)",
-      img: "/catalog/resy/sections/04-article.jpg",
+      img: "/catalog/resy/sections/04-article.webp",
       noteZh: "横向五列实景菜品照片带蓝色 Notify 链接与菜系短签，高效完成即时种草。",
       noteEn: "Five-column dining row pairing rich food photography with concise metadata and #336DDE booking actions."
     },
@@ -146,7 +146,7 @@ export const resyScrapedData: CatalogScrapedData = {
       nameEn: "Signature Red App Promo",
       selector: "<article>",
       bbox: "1440 × 530px (y: 1981px)",
-      img: "/catalog/resy/sections/05-article.jpg",
+      img: "/catalog/resy/sections/05-article.webp",
       noteZh: "鲜明番茄红（#EB1700）打破全站 90% 留白克制节奏，突出移动订座核心转化。",
       noteEn: "Signature #EB1700 red band breaking the 90% white gallery rhythm to spotlight the iOS/Android booking app."
     },
@@ -157,7 +157,7 @@ export const resyScrapedData: CatalogScrapedData = {
       nameEn: "Soft Gray Directory Footer",
       selector: "<footer>",
       bbox: "1440 × 466px (y: 2511px)",
-      img: "/catalog/resy/sections/06-footer.jpg",
+      img: "/catalog/resy/sections/06-footer.webp",
       noteZh: "以极轻 #FAFAFA 底板承载全站分类与法律声明，视觉收束清爽通透。",
       noteEn: "Airy #FAFAFA footer balancing multi-column site links with clean Resy Network legal copy."
     }

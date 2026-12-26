@@ -10,8 +10,8 @@ export const dbrandScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://dbrand.com/",
-      desktopImg: "/catalog/dbrand/pages/home-desktop.jpg",
-      mobileImg: "/catalog/dbrand/pages/home-mobile.jpg",
+      desktopImg: "/catalog/dbrand/pages/home-desktop.webp",
+      mobileImg: "/catalog/dbrand/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const dbrandScrapedData: CatalogScrapedData = {
       nameEn: "Pure Black Global Header",
       selector: "<header>",
       bbox: "1440 × 80px (y: 0px)",
-      img: "/catalog/dbrand/sections/01-header.jpg",
+      img: "/catalog/dbrand/sections/01-header.webp",
       noteZh: "高 80px，极黑底板整齐呈现 dbrand 字标与核心品类。",
       noteEn: "80px black top bar uniting the white dbrand logo, product links, and utility icons."
     },
@@ -113,7 +113,7 @@ export const dbrandScrapedData: CatalogScrapedData = {
       nameEn: "iPhone Duo Hero Stage",
       selector: "<section>",
       bbox: "1440 × 710px (y: 80px)",
-      img: "/catalog/dbrand/sections/02-hero.jpg",
+      img: "/catalog/dbrand/sections/02-hero.webp",
       noteZh: "左侧白底孤立折叠壳与右侧亮黄按钮形成凌厉对比。",
       noteEn: "Dark rounded frame pairing an isolated product cutout with crisp copy and a #FFBB00 button."
     },
@@ -124,7 +124,7 @@ export const dbrandScrapedData: CatalogScrapedData = {
       nameEn: "Popular Devices Shelf",
       selector: "<section>",
       bbox: "1440 × 640px (y: 790px)",
-      img: "/catalog/dbrand/sections/03-devices.jpg",
+      img: "/catalog/dbrand/sections/03-devices.webp",
       noteZh: "四张发光白卡整齐聚焦主流手机、掌机与耳机品类。",
       noteEn: "Four high-contrast white tiles spotlighting Switch 2, iPhone, Galaxy, and AirPods."
     },
@@ -135,7 +135,7 @@ export const dbrandScrapedData: CatalogScrapedData = {
       nameEn: "Global Customer Wall",
       selector: "<section>",
       bbox: "1440 × 630px (y: 1430px)",
-      img: "/catalog/dbrand/sections/04-social.jpg",
+      img: "/catalog/dbrand/sections/04-social.webp",
       noteZh: "真实用户开箱照片与推文原话直陈 2300 万用户背书。",
       noteEn: "Authentic buyer photography and quote tiles validating 23M+ global customers."
     },
@@ -146,7 +146,7 @@ export const dbrandScrapedData: CatalogScrapedData = {
       nameEn: "Cases Showcase Row",
       selector: "<section>",
       bbox: "1440 × 740px (y: 2060px)",
-      img: "/catalog/dbrand/sections/05-cases.jpg",
+      img: "/catalog/dbrand/sections/05-cases.webp",
       noteZh: "极简白底壳体特写延续整站黑黄陈列韵律。",
       noteEn: "Clean product showcase framing flagship transparent and rugged cases on pure white."
     },
@@ -157,7 +157,7 @@ export const dbrandScrapedData: CatalogScrapedData = {
       nameEn: "Yellow-Accented Footer",
       selector: "<footer>",
       bbox: "1440 × 1048px (y: 4800px)",
-      img: "/catalog/dbrand/sections/06-footer.jpg",
+      img: "/catalog/dbrand/sections/06-footer.webp",
       noteZh: "高亮琥珀黄标题组织海量设备索引、订阅框与支付图标。",
       noteEn: "Comprehensive obsidian footer organizing device directories with punchy #FFBB00 headers."
     }

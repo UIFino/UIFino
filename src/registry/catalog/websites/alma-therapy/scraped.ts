@@ -10,7 +10,7 @@ export const almaTherapyScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://helloalma.com/",
-      desktopImg: "/catalog/alma-therapy/pages/home-desktop.jpg",
+      desktopImg: "/catalog/alma-therapy/pages/home-desktop.webp",
       mobileImg: "/catalog/alma-therapy/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -112,8 +112,8 @@ export const almaTherapyScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login/",
       url: "https://helloalma.com/login/",
-      desktopImg: "/catalog/alma-therapy/pages/login-desktop.jpg",
-      mobileImg: "/catalog/alma-therapy/pages/login-mobile.jpg",
+      desktopImg: "/catalog/alma-therapy/pages/login-desktop.webp",
+      mobileImg: "/catalog/alma-therapy/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -152,7 +152,7 @@ export const almaTherapyScrapedData: CatalogScrapedData = {
       nameEn: "Crisp White Brand Header",
       selector: "<header>",
       bbox: "1440 × 80px (y: 0px)",
-      img: "/catalog/alma-therapy/sections/01-header.jpg",
+      img: "/catalog/alma-therapy/sections/01-header.webp",
       noteZh: "80px 白底顶栏，墨绿主钮克制利落，零花哨渐变。",
       noteEn: "80px white header anchored by the forest-green Alma mark and flat #2F5B3D pill CTA."
     },
@@ -163,7 +163,7 @@ export const almaTherapyScrapedData: CatalogScrapedData = {
       nameEn: "Warm Portrait Hero Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 80px)",
-      img: "/catalog/alma-therapy/sections/02-hero.jpg",
+      img: "/catalog/alma-therapy/sections/02-hero.webp",
       noteZh: "60px 细字重 Tiempos 衬线标语居中压印于柔和暗调人像之上，配合纯净白预约入口。",
       noteEn: "60px light Tiempos display serif centered over warm intimate photography with a crisp white CTA."
     },
@@ -174,7 +174,7 @@ export const almaTherapyScrapedData: CatalogScrapedData = {
       nameEn: "Deep Teal Cost Estimate Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1420px)",
-      img: "/catalog/alma-therapy/sections/03-care.jpg",
+      img: "/catalog/alma-therapy/sections/03-care.webp",
       noteZh: "全幅 #0C474A 深青绿营造安心私密氛围，左右分栏直观对比医保报销预估。",
       noteEn: "Full-bleed #0C474A teal panel creating a grounded, confidential space for insurance coverage estimates."
     },
@@ -185,7 +185,7 @@ export const almaTherapyScrapedData: CatalogScrapedData = {
       nameEn: "Deep Pine Directory Footer",
       selector: "<footer>",
       bbox: "1440 × 900px (y: 5500px)",
-      img: "/catalog/alma-therapy/sections/04-footer.jpg",
+      img: "/catalog/alma-therapy/sections/04-footer.webp",
       noteZh: "深沉 #02291C 墨绿底板有序收束全国分州与专科治疗师链接索引。",
       noteEn: "Deep #02291C forest footer organizing nationwide care directories with quiet #769188 muted links."
     }

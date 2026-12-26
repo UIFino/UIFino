@@ -10,7 +10,7 @@ export const boltNewScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://bolt.new/",
-      desktopImg: "/catalog/bolt-new/pages/home-desktop.jpg",
+      desktopImg: "/catalog/bolt-new/pages/home-desktop.webp",
       mobileImg: "/catalog/bolt-new/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -112,8 +112,8 @@ export const boltNewScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://bolt.new/pricing",
-      desktopImg: "/catalog/bolt-new/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/bolt-new/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/bolt-new/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/bolt-new/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -191,7 +191,7 @@ export const boltNewScrapedData: CatalogScrapedData = {
       nameEn: "Dark Transparent Header",
       selector: "<header>",
       bbox: "1440 × 68px (y: 0px)",
-      img: "/catalog/bolt-new/sections/01-header.jpg",
+      img: "/catalog/bolt-new/sections/01-header.webp",
       noteZh: "实测 68px 透明顶栏，配斜体 bolt.new 标志与 6px 微圆角 #1488FC 电光蓝 Get Started 按钮。",
       noteEn: "Measured 68px transparent header pairing the bolt.new mark with a 6px-radius #1488FC Get Started CTA."
     },
@@ -202,7 +202,7 @@ export const boltNewScrapedData: CatalogScrapedData = {
       nameEn: "Horizon Arc Prompt Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 68px)",
-      img: "/catalog/bolt-new/sections/02-footer.jpg",
+      img: "/catalog/bolt-new/sections/02-footer.webp",
       noteZh: "极具辨识度的深空蓝弧行星地平线光效托起中央 AI 构建输入框与 48px 紧字距白字主标题。",
       noteEn: "Signature electric-blue planetary horizon arc illuminating the centered AI prompt composer and 48px headline."
     },
@@ -213,7 +213,7 @@ export const boltNewScrapedData: CatalogScrapedData = {
       nameEn: "Efficiency Metrics Bento Grid",
       selector: "<section>",
       bbox: "1440 × 839px (y: 1556px)",
-      img: "/catalog/bolt-new/sections/03-metrics.jpg",
+      img: "/catalog/bolt-new/sections/03-metrics.webp",
       noteZh: "深炭 #171719 便当卡片以 1px #3C3C41 细框分隔，用 98% 与 1000x 超大号指标直击工程提效价值。",
       noteEn: "Dark #171719 bento cards framed by 1px #3C3C41 hairlines spotlighting 98% and 1000x builder speed stats."
     },
@@ -224,7 +224,7 @@ export const boltNewScrapedData: CatalogScrapedData = {
       nameEn: "Oversized bolt Watermark Footer",
       selector: "<footer>",
       bbox: "1440 × 812px (y: 5955px)",
-      img: "/catalog/bolt-new/sections/04-footer-mark.jpg",
+      img: "/catalog/bolt-new/sections/04-footer-mark.webp",
       noteZh: "极简暗黑底板横跨通栏淡灰 bolt 超大字标，收束整站力量感。",
       noteEn: "Minimal dark footer anchored by a monumental low-contrast bolt watermark spanning the canvas."
     }

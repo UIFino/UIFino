@@ -10,8 +10,8 @@ export const upstashScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://upstash.com/",
-      desktopImg: "/catalog/upstash/pages/home-desktop.jpg",
-      mobileImg: "/catalog/upstash/pages/home-mobile.jpg",
+      desktopImg: "/catalog/upstash/pages/home-desktop.webp",
+      mobileImg: "/catalog/upstash/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -125,8 +125,8 @@ export const upstashScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://upstash.com/docs",
-      desktopImg: "/catalog/upstash/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/upstash/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/upstash/pages/docs-desktop.webp",
+      mobileImg: "/catalog/upstash/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -204,7 +204,7 @@ export const upstashScrapedData: CatalogScrapedData = {
       nameEn: "Emerald Top Header",
       selector: "<header>",
       bbox: "1440 × 117px (y: 0px)",
-      img: "/catalog/upstash/sections/01-header.jpg",
+      img: "/catalog/upstash/sections/01-header.webp",
       noteZh: "无底边透明画布顶栏，左侧 Upstash 双环标志，右侧 12px 圆角深翡翠登录操作。",
       noteEn: "Borderless transparent header over #F5F5F5 canvas with Upstash mark and 12px-radius emerald Login action."
     },
@@ -215,7 +215,7 @@ export const upstashScrapedData: CatalogScrapedData = {
       nameEn: "Oversized Emerald Display Hero",
       selector: "<section>",
       bbox: "1440 × 507px (y: 117px)",
-      img: "/catalog/upstash/sections/02-section.jpg",
+      img: "/catalog/upstash/sections/02-section.webp",
       noteZh: "128px Inter Tight 700 超紧字距翡翠绿主标题配合浅绿柔和光晕，直接点明无服务数据平台定位。",
       noteEn: "128px Inter Tight 700 tight-tracked emerald headline over subtle mint ambiance defining the serverless data identity."
     },
@@ -226,7 +226,7 @@ export const upstashScrapedData: CatalogScrapedData = {
       nameEn: "7-Product Tab Bar & Summary",
       selector: "<section>",
       bbox: "1440 × 266px (y: 624px)",
-      img: "/catalog/upstash/sections/03-section.jpg",
+      img: "/catalog/upstash/sections/03-section.webp",
       noteZh: "单行白底卡片切换 Redis、QStash、Workflow、Vector 等全系服务，下方配居中 24px 墨绿副标与实心按钮。",
       noteEn: "Horizontal 7-product tab strip paired with a centered 24px deep-emerald summary and solid green CTA."
     },
@@ -237,7 +237,7 @@ export const upstashScrapedData: CatalogScrapedData = {
       nameEn: "3-Col Pillars & Dark SDK Frame",
       selector: "<article>",
       bbox: "1440 × 798px (y: 890px)",
-      img: "/catalog/upstash/sections/04-article.jpg",
+      img: "/catalog/upstash/sections/04-article.webp",
       noteZh: "白底三栏特性说明紧贴纯黑 #09090B 终端代码面板，用强烈明暗反差突出开发者实操代码。",
       noteEn: "Three crisp white capability columns anchored directly above a #09090B black SDK code window."
     },
@@ -248,7 +248,7 @@ export const upstashScrapedData: CatalogScrapedData = {
       nameEn: "Fast Anywhere Metric Banner",
       selector: "<section>",
       bbox: "1440 × 580px (y: 1688px)",
-      img: "/catalog/upstash/sections/05-section.jpg",
+      img: "/catalog/upstash/sections/05-section.webp",
       noteZh: "淡翡翠巨型背景字叠放四项等宽数字吞吐指标，零冗余装饰。",
       noteEn: "Oversized mint display typography backing four clean monospace throughput and reliability metrics."
     }

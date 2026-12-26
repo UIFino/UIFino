@@ -8,7 +8,7 @@ export const crispSpec: CatalogBrandSpec = {
   name: "Crisp",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/crisp/cover.jpg",
+  coverImg: "/catalog/crisp/cover.webp",
   logoUrl: "/catalog/crisp/logo.png",
   platformLabel: "Web · AI Customer Support",
   category: "Enterprise",

@@ -10,8 +10,8 @@ export const wearecollinsScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.wearecollins.com/",
-      desktopImg: "/catalog/wearecollins/pages/home-desktop.jpg",
-      mobileImg: "/catalog/wearecollins/pages/home-mobile.jpg",
+      desktopImg: "/catalog/wearecollins/pages/home-desktop.webp",
+      mobileImg: "/catalog/wearecollins/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -76,7 +76,7 @@ export const wearecollinsScrapedData: CatalogScrapedData = {
       nameEn: "COLLINS Espresso Navbar",
       selector: "<header>",
       bbox: "1440 × 74px (y: 0px)",
-      img: "/catalog/wearecollins/sections/01-header.jpg",
+      img: "/catalog/wearecollins/sections/01-header.webp",
       noteZh: "74px 深棕黑顶栏仅留干净字标与极简导航入口，气场极强。",
       noteEn: "74px #140700 top bar stripped down strictly to the wordmark and compact navigation."
     },
@@ -87,7 +87,7 @@ export const wearecollinsScrapedData: CatalogScrapedData = {
       nameEn: "Rewrite Your Worth Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 74px)",
-      img: "/catalog/wearecollins/sections/02-hero.jpg",
+      img: "/catalog/wearecollins/sections/02-hero.webp",
       noteZh: "柔和象牙白衬线大标与暖调浓黑底面形成电影海报级视觉张力。",
       noteEn: "Ivory serif display floating across warm espresso-black evokes prestige editorial cinema."
     },
@@ -98,7 +98,7 @@ export const wearecollinsScrapedData: CatalogScrapedData = {
       nameEn: "Brand Programs Ledger",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1650px)",
-      img: "/catalog/wearecollins/sections/03-programs.jpg",
+      img: "/catalog/wearecollins/sections/03-programs.webp",
       noteZh: "紧凑全胶囊象牙白按钮搭配清晰 1px 细线服务目录。",
       noteEn: "Rounded ivory pill CTA paired with hairline-separated brand transformation programs."
     },
@@ -109,7 +109,7 @@ export const wearecollinsScrapedData: CatalogScrapedData = {
       nameEn: "Signature Case Studies",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2650px)",
-      img: "/catalog/wearecollins/sections/04-cases.jpg",
+      img: "/catalog/wearecollins/sections/04-cases.webp",
       noteZh: "无缝陈列 Red Wing、Bose 等标志性重塑项目的高对比摄影。",
       noteEn: "Vibrant campaign plates showcase iconic brand reimaginings against deep dark borders."
     },
@@ -120,7 +120,7 @@ export const wearecollinsScrapedData: CatalogScrapedData = {
       nameEn: "Vermilion Culture Feature",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3700px)",
-      img: "/catalog/wearecollins/sections/05-orange.jpg",
+      img: "/catalog/wearecollins/sections/05-orange.webp",
       noteZh: "全幅 #FF4500 高饱和色块瞬间制造页面视觉高潮。",
       noteEn: "Full-bleed #FF4500 vermilion band creates an unmistakable focal climax."
     },
@@ -131,7 +131,7 @@ export const wearecollinsScrapedData: CatalogScrapedData = {
       nameEn: "Monumental Dark Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 4562px)",
-      img: "/catalog/wearecollins/sections/06-footer.jpg",
+      img: "/catalog/wearecollins/sections/06-footer.webp",
       noteZh: "居中大号衬线导航（Case Studies / Programs / Arts & Culture）与简洁邮件订阅。",
       noteEn: "Centered oversized serif navigation paired with a quiet single-line newsletter field."
     }

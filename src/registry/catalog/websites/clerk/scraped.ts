@@ -10,8 +10,8 @@ export const clerkScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://clerk.com/",
-      desktopImg: "/catalog/clerk/pages/home-desktop.jpg",
-      mobileImg: "/catalog/clerk/pages/home-mobile.jpg",
+      desktopImg: "/catalog/clerk/pages/home-desktop.webp",
+      mobileImg: "/catalog/clerk/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -99,8 +99,8 @@ export const clerkScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://clerk.com/pricing",
-      desktopImg: "/catalog/clerk/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/clerk/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/clerk/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/clerk/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -162,8 +162,8 @@ export const clerkScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://clerk.com/changelog",
-      desktopImg: "/catalog/clerk/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/clerk/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/clerk/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/clerk/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -212,8 +212,8 @@ export const clerkScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://clerk.com/docs",
-      desktopImg: "/catalog/clerk/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/clerk/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/clerk/pages/docs-desktop.webp",
+      mobileImg: "/catalog/clerk/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -278,7 +278,7 @@ export const clerkScrapedData: CatalogScrapedData = {
       nameEn: "Chamfered Banner & Pill Header",
       selector: "<header>",
       bbox: "1440 × 98px (y: 0px)",
-      img: "/catalog/clerk/sections/01-header.jpg",
+      img: "/catalog/clerk/sections/01-header.webp",
       noteZh: "顶部 #131316 机械斜切条展示 MCP 安装入口，下方悬浮 1px 浅灰描边白底圆角导航栏。",
       noteEn: "Top #131316 chamfered MCP banner paired with a floating 1px-bordered #FFFFFF rounded navbar."
     },
@@ -289,7 +289,7 @@ export const clerkScrapedData: CatalogScrapedData = {
       nameEn: "Tactile SignUp Component Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 115px)",
-      img: "/catalog/clerk/sections/02-hero.jpg",
+      img: "/catalog/clerk/sections/02-hero.webp",
       noteZh: "Clerk 标志性的多层微投影白卡登录框：含 Last used 角标、OAuth 按钮细高光与真实光标焦点。",
       noteEn: "Clerk's signature multi-shadow <SignUp /> card showcasing 'Last used' micro-badge, tactile OAuth buttons, and live input focus."
     },
@@ -300,7 +300,7 @@ export const clerkScrapedData: CatalogScrapedData = {
       nameEn: "Agent CLI Command Pill Cloud",
       selector: "<div>",
       bbox: "1440 × 856px (y: 4180px)",
-      img: "/catalog/clerk/sections/03-div.jpg",
+      img: "/catalog/clerk/sections/03-div.webp",
       noteZh: "左右渐隐遮罩内交错排布带微投影的白底等宽终端指令胶囊，底部配三列紧凑工程说明。",
       noteEn: "Edge-faded rows of elevated white monospace CLI command pills above a crisp 3-column MCP/CLI breakdown."
     },
@@ -311,7 +311,7 @@ export const clerkScrapedData: CatalogScrapedData = {
       nameEn: "Dark 1px Framework Matrices",
       selector: "<div>",
       bbox: "1440 × 880px (y: 5036px)",
-      img: "/catalog/clerk/sections/04-div.jpg",
+      img: "/catalog/clerk/sections/04-div.webp",
       noteZh: "#131316 暗黑底板上用微弱十字延长虚线与 1px 实线围合出左右两组 3×2 单线徽标格。",
       noteEn: "Twin 3x2 1px hairline grids with subtle architectural dashed guide extensions on #131316 dark canvas."
     },
@@ -322,7 +322,7 @@ export const clerkScrapedData: CatalogScrapedData = {
       nameEn: "Dark Inner-Lit Security Bento",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1420px)",
-      img: "/catalog/clerk/sections/05-bento.jpg",
+      img: "/catalog/clerk/sections/05-bento.webp",
       noteZh: "#212126 炭灰圆角卡配顶部 1px 微亮边，内嵌 6 位验证码槽、设备会话列表与防欺诈终端流。",
       noteEn: "#212126 dark bento cards with 1px top-edge specular highlights housing OTP slots, device lists, and fraud logs."
     },
@@ -333,7 +333,7 @@ export const clerkScrapedData: CatalogScrapedData = {
       nameEn: "Dot-Matrix 6-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 413px (y: 7282px)",
-      img: "/catalog/clerk/sections/06-footer.jpg",
+      img: "/catalog/clerk/sections/06-footer.webp",
       noteZh: "品牌标周围与底部铺设细腻灰点阵网格，右侧五列清晰分类链接无多余表单噪音。",
       noteEn: "Subtle dot-matrix grid texture anchoring the Clerk mark and five crisp navigation columns."
     }

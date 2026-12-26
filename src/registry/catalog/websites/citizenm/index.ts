@@ -8,7 +8,7 @@ export const citizenmSpec: CatalogBrandSpec = {
   name: "citizenM",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/citizenm/cover.jpg",
+  coverImg: "/catalog/citizenm/cover.webp",
   logoUrl: "/catalog/citizenm/logo.png",
   platformLabel: "Web · Consumer & Travel",
   category: "Consumer & Travel",

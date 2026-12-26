@@ -8,7 +8,7 @@ export const missiveSpec: CatalogBrandSpec = {
   name: "Missive",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/missive/cover.jpg",
+  coverImg: "/catalog/missive/cover.webp",
   logoUrl: "/catalog/missive/logo.png",
   platformLabel: "Web · Productivity",
   category: "Productivity",

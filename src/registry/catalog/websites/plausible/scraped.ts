@@ -10,7 +10,7 @@ export const plausibleScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://plausible.io/",
-      desktopImg: "/catalog/plausible/pages/home-desktop.jpg",
+      desktopImg: "/catalog/plausible/pages/home-desktop.webp",
       mobileImg: "/catalog/plausible/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -73,8 +73,8 @@ export const plausibleScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://plausible.io/docs",
-      desktopImg: "/catalog/plausible/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/plausible/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/plausible/pages/docs-desktop.webp",
+      mobileImg: "/catalog/plausible/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -126,7 +126,7 @@ export const plausibleScrapedData: CatalogScrapedData = {
       nameEn: "Privacy Analytics Hero",
       selector: "<div>",
       bbox: "1440 × 562px (y: 0px)",
-      img: "/catalog/plausible/sections/01-div.jpg",
+      img: "/catalog/plausible/sections/01-div.webp",
       noteZh: "高对比深石板大标题与靛紫（#5850EC）高亮按钮清晰传递轻量化定位。",
       noteEn: "Crisp bold hero framing privacy-first positioning with the signature #5850EC CTA."
     },
@@ -137,7 +137,7 @@ export const plausibleScrapedData: CatalogScrapedData = {
       nameEn: "Live Traffic Graph Preview",
       selector: "<div>",
       bbox: "1440 × 419px (y: 562px)",
-      img: "/catalog/plausible/sections/02-div.jpg",
+      img: "/catalog/plausible/sections/02-div.webp",
       noteZh: "柔雾阴影托起极简单页流量波形图，一眼看懂核心指标。",
       noteEn: "Lightly shadowed single-page dashboard preview visualizing real-time analytics."
     },
@@ -148,7 +148,7 @@ export const plausibleScrapedData: CatalogScrapedData = {
       nameEn: "Why Plausible Overview",
       selector: "<div>",
       bbox: "1440 × 840px (y: 981px)",
-      img: "/catalog/plausible/sections/03-div.jpg",
+      img: "/catalog/plausible/sections/03-div.webp",
       noteZh: "简洁排版搭配清晰功能要点与社区信赖标识。",
       noteEn: "Scannable editorial overview highlighting lightweight, cookie-free tracking."
     },
@@ -159,7 +159,7 @@ export const plausibleScrapedData: CatalogScrapedData = {
       nameEn: "Scale KPIs & Quotes Wall",
       selector: "<div>",
       bbox: "1440 × 840px (y: 2273px)",
-      img: "/catalog/plausible/sections/04-div.jpg",
+      img: "/catalog/plausible/sections/04-div.webp",
       noteZh: "高亮靛紫展示 23k、332B 与 99.99% 运营数据，辅以真实用户推文卡。",
       noteEn: "Indigo-accented 23k/332B/99.99% scale stats anchored above real user quotes."
     },
@@ -170,7 +170,7 @@ export const plausibleScrapedData: CatalogScrapedData = {
       nameEn: "Ditch Complex Analytics",
       selector: "<div>",
       bbox: "1440 × 840px (y: 3193px)",
-      img: "/catalog/plausible/sections/05-div.jpg",
+      img: "/catalog/plausible/sections/05-div.webp",
       noteZh: "图文并列突出极速脚本体积、免 Cookie 弹窗与 GDPR 合规体验。",
       noteEn: "Side-by-side breakdown contrasting tiny script footprint and zero cookie banners."
     },
@@ -181,7 +181,7 @@ export const plausibleScrapedData: CatalogScrapedData = {
       nameEn: "Traffic-Based Pricing Band",
       selector: "<div>",
       bbox: "1440 × 838px (y: 4693px)",
-      img: "/catalog/plausible/sections/06-div.jpg",
+      img: "/catalog/plausible/sections/06-div.webp",
       noteZh: "高对比深石板（#252F3F）卡片直观展示按流量阶梯计费滑块与权益清单。",
       noteEn: "Bold #252F3F pricing showcase featuring interactive traffic tiers and clear perks."
     }

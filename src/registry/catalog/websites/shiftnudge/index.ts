@@ -8,7 +8,7 @@ export const shiftnudgeSpec: CatalogBrandSpec = {
   name: "Shift Nudge",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/shiftnudge/cover.jpg",
+  coverImg: "/catalog/shiftnudge/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.667 1V12H4L14.667 1Z" fill="currentColor"/><path d="M9.333 23V12H20L9.333 23Z" fill="currentColor"/></svg>',
   platformLabel: "Web · Interface Design Training",

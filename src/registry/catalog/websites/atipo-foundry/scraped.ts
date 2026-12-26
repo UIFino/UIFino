@@ -10,7 +10,7 @@ export const atipoFoundryScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.atipofoundry.com/",
-      desktopImg: "/catalog/atipo-foundry/pages/home-desktop.jpg",
+      desktopImg: "/catalog/atipo-foundry/pages/home-desktop.webp",
       mobileImg: "/catalog/atipo-foundry/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -76,7 +76,7 @@ export const atipoFoundryScrapedData: CatalogScrapedData = {
       nameEn: "Inverse Black Header",
       selector: "<header>",
       bbox: "1440 × 60px (y: 0px)",
-      img: "/catalog/atipo-foundry/sections/01-header.jpg",
+      img: "/catalog/atipo-foundry/sections/01-header.webp",
       noteZh: "整幅纯黑反白顶栏与暖米画布形成锐利高对比开篇。",
       noteEn: "Full-bleed pure black header delivering razor-sharp contrast above the warm paper canvas."
     },
@@ -87,7 +87,7 @@ export const atipoFoundryScrapedData: CatalogScrapedData = {
       nameEn: "Upper Specimen Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 60px)",
-      img: "/catalog/atipo-foundry/sections/02-specimen-top.jpg",
+      img: "/catalog/atipo-foundry/sections/02-specimen-top.webp",
       noteZh: "纯粹 1px #000000 细线框定每款原创字体名称与巨型预览。",
       noteEn: "Crisp 1px #000000 horizontal rules framing each custom typeface name and bold specimen."
     },
@@ -98,7 +98,7 @@ export const atipoFoundryScrapedData: CatalogScrapedData = {
       nameEn: "Mid Foundry Index Rows",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1400px)",
-      img: "/catalog/atipo-foundry/sections/03-specimen-mid.jpg",
+      img: "/catalog/atipo-foundry/sections/03-specimen-mid.webp",
       noteZh: "黑白双色极简体系下每款字体的几何性格一览无余。",
       noteEn: "Stark monochrome framing lets the distinct geometric voice of each typeface shine."
     },
@@ -109,7 +109,7 @@ export const atipoFoundryScrapedData: CatalogScrapedData = {
       nameEn: "Lower Typeface Specimens",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2800px)",
-      img: "/catalog/atipo-foundry/sections/04-specimen-low.jpg",
+      img: "/catalog/atipo-foundry/sections/04-specimen-low.webp",
       noteZh: "延续严谨瑞士栅格韵律，每行右侧标注字重与许可信息。",
       noteEn: "Consistent Swiss-grid rhythm pairing giant letterforms with concise weight counts."
     },
@@ -120,7 +120,7 @@ export const atipoFoundryScrapedData: CatalogScrapedData = {
       nameEn: "Closing Index & Colophon",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 3717px)",
-      img: "/catalog/atipo-foundry/sections/05-footer.jpg",
+      img: "/catalog/atipo-foundry/sections/05-footer.webp",
       noteZh: "暖米底板俐落收尾，完整呈现工作室联络、许可条款与社媒入口。",
       noteEn: "Warm ivory close gathering licensing rules, studio contacts, and foundry links."
     }

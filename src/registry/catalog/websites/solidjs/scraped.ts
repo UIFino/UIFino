@@ -128,7 +128,7 @@ export const solidjsScrapedData: CatalogScrapedData = {
       nameEn: "Clean Borderless Navbar",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/solidjs/sections/01-header.jpg",
+      img: "/catalog/solidjs/sections/01-header.webp",
       noteZh: "64px 清爽白底顶栏配合品牌立方体徽标与克制外链图标。",
       noteEn: "64px airy white navigation bar anchored by the classic stacked-blue Solid emblem."
     },
@@ -139,7 +139,7 @@ export const solidjsScrapedData: CatalogScrapedData = {
       nameEn: "Royal Blue Stacked Hero",
       selector: "<section>",
       bbox: "1440 × 814px (y: 64px)",
-      img: "/catalog/solidjs/sections/02-section.jpg",
+      img: "/catalog/solidjs/sections/02-section.webp",
       noteZh: "72px Geist 粗标搭配 #0A4593 梯度蓝景与右侧三维层叠响应式模型。",
       noteEn: "High-impact #0A4593 hero uniting 72px Geist typography with isometric blue reactivity layers."
     },
@@ -150,7 +150,7 @@ export const solidjsScrapedData: CatalogScrapedData = {
       nameEn: "Why Solid 2.0 Section Intro",
       selector: "<section>",
       bbox: "1440 × 188px (y: 982px)",
-      img: "/catalog/solidjs/sections/03-why.jpg",
+      img: "/catalog/solidjs/sections/03-why.webp",
       noteZh: "纯白留白托起紧凑清晰的 60px 大标题与单句副标。",
       noteEn: "Generous white breathing room framing the 60px Why Solid 2.0? architectural title."
     },
@@ -161,7 +161,7 @@ export const solidjsScrapedData: CatalogScrapedData = {
       nameEn: "Reactivity Graph Comparison",
       selector: "<article>",
       bbox: "1440 × 377px (y: 1170px)",
-      img: "/catalog/solidjs/sections/04-reactivity.jpg",
+      img: "/catalog/solidjs/sections/04-reactivity.webp",
       noteZh: "极简蓝灰节点示意图直白拆解 Virtual DOM 与精确信号更新差异。",
       noteEn: "Clean side-by-side node trees comparing Virtual DOM diffing against Solid's direct signal updates."
     },
@@ -172,7 +172,7 @@ export const solidjsScrapedData: CatalogScrapedData = {
       nameEn: "Native Async Graph Code",
       selector: "<article>",
       bbox: "1440 × 315px (y: 1547px)",
-      img: "/catalog/solidjs/sections/05-async.jpg",
+      img: "/catalog/solidjs/sections/05-async.webp",
       noteZh: "Geist Mono 清晰呈现内置加载态、错误与草稿状态推导。",
       noteEn: "Geist Mono snippet showcasing built-in async loading, error, and transition handling."
     },
@@ -183,7 +183,7 @@ export const solidjsScrapedData: CatalogScrapedData = {
       nameEn: "Monumental Solid Footer",
       selector: "<footer>",
       bbox: "1440 × 670px (y: 9900px)",
-      img: "/catalog/solidjs/sections/06-footer.jpg",
+      img: "/catalog/solidjs/sections/06-footer.webp",
       noteZh: "高辨识度满幅深海蓝底部水印与简洁多栏开源目录。",
       noteEn: "Full-bleed deep-blue footer uniting documentation links with an oversized solid wordmark."
     }

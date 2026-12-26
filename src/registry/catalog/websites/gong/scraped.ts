@@ -10,7 +10,7 @@ export const gongScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.gong.io/",
-      desktopImg: "/catalog/gong/pages/home-desktop.jpg",
+      desktopImg: "/catalog/gong/pages/home-desktop.webp",
       mobileImg: "/catalog/gong/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -86,8 +86,8 @@ export const gongScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.gong.io/pricing",
-      desktopImg: "/catalog/gong/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/gong/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/gong/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/gong/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -139,7 +139,7 @@ export const gongScrapedData: CatalogScrapedData = {
       nameEn: "Lavender Hero & Magenta CTA",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/gong/sections/01-header.jpg",
+      img: "/catalog/gong/sections/01-header.webp",
       noteZh: "84px 深梅紫大字配浅薰衣草科技光晕画面，电洋红胶囊按钮成为全场视觉焦点。",
       noteEn: "84px plum headline balanced by glowing lavender visuals and the signature #FD63FE pill."
     },
@@ -150,7 +150,7 @@ export const gongScrapedData: CatalogScrapedData = {
       nameEn: "5,000+ Revenue Teams Logos",
       selector: "<section>",
       bbox: "1440 × 164px (y: 848px)",
-      img: "/catalog/gong/sections/02-section.jpg",
+      img: "/catalog/gong/sections/02-section.webp",
       noteZh: "纯白底面等距陈列 Shopify、LinkedIn 等企业标志，节奏紧凑克制。",
       noteEn: "Tidy monochrome customer strip validating enterprise scale across revenue teams."
     },
@@ -161,7 +161,7 @@ export const gongScrapedData: CatalogScrapedData = {
       nameEn: "GTM Teams Statement Band",
       selector: "<section>",
       bbox: "1440 × 149px (y: 1012px)",
-      img: "/catalog/gong/sections/03-section.jpg",
+      img: "/catalog/gong/sections/03-section.webp",
       noteZh: "高对比深梅紫横条引出下方量化成效卡片与人物视频。",
       noteEn: "Crisp dark-plum title strip introducing customer ROI cards and video stories."
     },
@@ -172,7 +172,7 @@ export const gongScrapedData: CatalogScrapedData = {
       nameEn: "KPI Cards & Video Split",
       selector: "<section>",
       bbox: "1440 × 706px (y: 1161px)",
-      img: "/catalog/gong/sections/04-section.jpg",
+      img: "/catalog/gong/sections/04-section.webp",
       noteZh: "大号紫色百分比数字搭配实拍高管访谈封面，强化真实业务回报感知。",
       noteEn: "Bold percentage metrics paired with executive video thumbnails for high trust."
     },
@@ -183,7 +183,7 @@ export const gongScrapedData: CatalogScrapedData = {
       nameEn: "Revenue Engine Heading",
       selector: "<section>",
       bbox: "1440 × 369px (y: 1867px)",
-      img: "/catalog/gong/sections/05-section.jpg",
+      img: "/catalog/gong/sections/05-section.webp",
       noteZh: "居中大字标题配合充沛紫雾呼吸感，流畅衔接到多列产品矩阵。",
       noteEn: "Centered plum display statement framing the multi-column AI platform grid."
     },
@@ -194,7 +194,7 @@ export const gongScrapedData: CatalogScrapedData = {
       nameEn: "AI Workflow Module Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2236px)",
-      img: "/catalog/gong/sections/06-section.jpg",
+      img: "/catalog/gong/sections/06-section.webp",
       noteZh: "规整圆角紫框卡片分别呈现线索挖掘、对话洞察与交易预测界面预览。",
       noteEn: "Structured cards combining crisp #8237E1 outlines with workflow previews."
     }

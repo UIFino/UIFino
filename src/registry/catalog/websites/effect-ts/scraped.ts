@@ -125,8 +125,8 @@ export const effectTsScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs/",
       url: "https://effect.website/docs/",
-      desktopImg: "/catalog/effect-ts/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/effect-ts/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/effect-ts/pages/docs-desktop.webp",
+      mobileImg: "/catalog/effect-ts/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -178,7 +178,7 @@ export const effectTsScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Dark Navbar",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/effect-ts/sections/01-header.jpg",
+      img: "/catalog/effect-ts/sections/01-header.webp",
       noteZh: "零多余色彩的 64px 纯黑工具栏配锐利文字链接与 Ctrl+K 搜索。",
       noteEn: "Ultra-clean 64px obsidian bar balancing the Effect mark with monochrome navigation."
     },
@@ -189,7 +189,7 @@ export const effectTsScrapedData: CatalogScrapedData = {
       nameEn: "Zero-Radius Architectural Hero",
       selector: "<div>",
       bbox: "1440 × 563px (y: 64px)",
-      img: "/catalog/effect-ts/sections/02-div.jpg",
+      img: "/catalog/effect-ts/sections/02-div.webp",
       noteZh: "高反差纯白主标与锐角深灰操作框打造极客建筑秩序。",
       noteEn: "Stark #FAFAFA display typography framed inside crisp zero-radius zinc borders."
     },
@@ -200,7 +200,7 @@ export const effectTsScrapedData: CatalogScrapedData = {
       nameEn: "Hairline Code Preview Panel",
       selector: "<section>",
       bbox: "1440 × 640px (y: 627px)",
-      img: "/catalog/effect-ts/sections/03-section.jpg",
+      img: "/catalog/effect-ts/sections/03-section.webp",
       noteZh: "极薄 #3F3F47 描边包裹真实并发控制代码与类型提示。",
       noteEn: "Whisper-thin #3F3F47 frame spotlighting typed TypeScript execution flows."
     },
@@ -211,7 +211,7 @@ export const effectTsScrapedData: CatalogScrapedData = {
       nameEn: "Production Systems Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1267px)",
-      img: "/catalog/effect-ts/sections/04-section.jpg",
+      img: "/catalog/effect-ts/sections/04-section.webp",
       noteZh: "暗夜人像与工程引述建立硬核生产级信服力。",
       noteEn: "Real-world team portraits and case quotes validating reliability at scale."
     },
@@ -222,7 +222,7 @@ export const effectTsScrapedData: CatalogScrapedData = {
       nameEn: "Built-In Primitives Overview",
       selector: "<section>",
       bbox: "1440 × 464px (y: 2790px)",
-      img: "/catalog/effect-ts/sections/05-section.jpg",
+      img: "/catalog/effect-ts/sections/05-section.webp",
       noteZh: "紧凑标题搭配锐角标签矩阵直击工程痛点。",
       noteEn: "Crisp monochrome header organizing core runtime capabilities without visual clutter."
     },
@@ -233,7 +233,7 @@ export const effectTsScrapedData: CatalogScrapedData = {
       nameEn: "Typed Errors Detail Row",
       selector: "<article>",
       bbox: "1440 × 270px (y: 3254px)",
-      img: "/catalog/effect-ts/sections/06-article.jpg",
+      img: "/catalog/effect-ts/sections/06-article.webp",
       noteZh: "270px 高密度黑底分栏清爽呈现错误通道核心概念。",
       noteEn: "Dense 270px dark grid clearly separating typed error semantics and examples."
     }

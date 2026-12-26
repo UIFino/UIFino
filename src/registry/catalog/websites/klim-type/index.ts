@@ -8,7 +8,7 @@ export const klimTypeSpec: CatalogBrandSpec = {
   name: "Klim Type Foundry",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/klim-type/cover.jpg",
+  coverImg: "/catalog/klim-type/cover.webp",
   logoUrl: "/catalog/klim-type/logo.png",
   platformLabel: "Web · Independent Type Foundry & Specimen Archive",
   category: "Design",

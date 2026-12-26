@@ -8,7 +8,7 @@ export const bootDevSpec: CatalogBrandSpec = {
   name: "Boot.dev",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/boot-dev/cover.jpg",
+  coverImg: "/catalog/boot-dev/cover.webp",
   logoUrl: "/catalog/boot-dev/logo.png",
   platformLabel: "Web · Gamified Backend Academy",
   category: "Education",

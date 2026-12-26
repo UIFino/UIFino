@@ -8,7 +8,7 @@ export const hugeiconsSpec: CatalogBrandSpec = {
   name: "Hugeicons",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/hugeicons/cover.jpg",
+  coverImg: "/catalog/hugeicons/cover.webp",
   logoUrl: "/catalog/hugeicons/logo.svg",
   platformLabel: "Web · Multi-Style Icon System",
   category: "Design",

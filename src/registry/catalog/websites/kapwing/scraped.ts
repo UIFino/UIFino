@@ -73,7 +73,7 @@ export const kapwingScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.kapwing.com/pricing",
-      desktopImg: "/catalog/kapwing/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/kapwing/pages/pricing-desktop.webp",
       mobileImg: "/catalog/kapwing/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -126,7 +126,7 @@ export const kapwingScrapedData: CatalogScrapedData = {
       nameEn: "Magenta Prompt Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/kapwing/sections/01-hero.jpg",
+      img: "/catalog/kapwing/sections/01-hero.webp",
       noteZh: "高饱和洋红与炽橙视觉背景托出核心提示词输入框，营造鲜明 AI 创作张力。",
       noteEn: "Vibrant magenta and orange hero framing a prominent prompt bar for instant AI video creation."
     },
@@ -137,7 +137,7 @@ export const kapwingScrapedData: CatalogScrapedData = {
       nameEn: "Idea-to-Draft Block",
       selector: "<section>",
       bbox: "1440 × 860px (y: 1500px)",
-      img: "/catalog/kapwing/sections/02-draft.jpg",
+      img: "/catalog/kapwing/sections/02-draft.webp",
       noteZh: "分步展示从文稿或提示词自动生成分镜、配音与可编辑初稿的时间线过程。",
       noteEn: "Walkthrough showing automatic scene generation, voiceover, and editable draft timelines from scripts."
     },
@@ -148,7 +148,7 @@ export const kapwingScrapedData: CatalogScrapedData = {
       nameEn: "Chatbot Video Bridge",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3200px)",
-      img: "/catalog/kapwing/sections/03-chatbot.jpg",
+      img: "/catalog/kapwing/sections/03-chatbot.webp",
       noteZh: "白底清晰界面演示通过自然语言指令完成裁切、配乐与字幕调整的互动。",
       noteEn: "Clean product preview showing natural-language commands driving trims, music, and subtitle edits."
     },
@@ -159,7 +159,7 @@ export const kapwingScrapedData: CatalogScrapedData = {
       nameEn: "Core Editing Suite",
       selector: "<section>",
       bbox: "1440 × 860px (y: 5220px)",
-      img: "/catalog/kapwing/sections/04-edit.jpg",
+      img: "/catalog/kapwing/sections/04-edit.webp",
       noteZh: "规整功能卡片完整汇总多轨剪辑、智能抠像、翻译配音与团队批注工具。",
       noteEn: "Structured grid cataloging multi-track editing, background removal, dubbing, and review comments."
     },
@@ -170,7 +170,7 @@ export const kapwingScrapedData: CatalogScrapedData = {
       nameEn: "Team Video Spotlight",
       selector: "<section>",
       bbox: "1440 × 840px (y: 7200px)",
-      img: "/catalog/kapwing/sections/05-pricing.jpg",
+      img: "/catalog/kapwing/sections/05-pricing.webp",
       noteZh: "以真实市场营销与内容团队案例展示协作提效成果与品牌模板复用能力。",
       noteEn: "Customer spotlight showcasing marketing teams scaling branded video output with shared templates."
     },
@@ -181,7 +181,7 @@ export const kapwingScrapedData: CatalogScrapedData = {
       nameEn: "Giant Wordmark Footer",
       selector: "<footer>",
       bbox: "1440 × 833px (y: 9200px)",
-      img: "/catalog/kapwing/sections/06-footer.jpg",
+      img: "/catalog/kapwing/sections/06-footer.webp",
       noteZh: "纯黑底色上以超宽幅白色 KAPWING 字标压阵收尾，搭配规整多列站点索引。",
       noteEn: "Stark obsidian footer anchored by an oversized white KAPWING wordmark below clean directory links."
     }

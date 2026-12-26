@@ -10,8 +10,8 @@ export const joshComeauScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.joshwcomeau.com/",
-      desktopImg: "/catalog/josh-comeau/pages/home-desktop.jpg",
-      mobileImg: "/catalog/josh-comeau/pages/home-mobile.jpg",
+      desktopImg: "/catalog/josh-comeau/pages/home-desktop.webp",
+      mobileImg: "/catalog/josh-comeau/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const joshComeauScrapedData: CatalogScrapedData = {
       titleEn: "About Josh",
       path: "/about-josh/",
       url: "https://www.joshwcomeau.com/about-josh/",
-      desktopImg: "/catalog/josh-comeau/pages/about-josh-desktop.jpg",
-      mobileImg: "/catalog/josh-comeau/pages/about-josh-mobile.jpg",
+      desktopImg: "/catalog/josh-comeau/pages/about-josh-desktop.webp",
+      mobileImg: "/catalog/josh-comeau/pages/about-josh-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const joshComeauScrapedData: CatalogScrapedData = {
       titleEn: "Blog Archive",
       path: "/blog/",
       url: "https://www.joshwcomeau.com/blog/",
-      desktopImg: "/catalog/josh-comeau/pages/blog-desktop.jpg",
-      mobileImg: "/catalog/josh-comeau/pages/blog-mobile.jpg",
+      desktopImg: "/catalog/josh-comeau/pages/blog-desktop.webp",
+      mobileImg: "/catalog/josh-comeau/pages/blog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -187,7 +187,7 @@ export const joshComeauScrapedData: CatalogScrapedData = {
       index: "01",
       selector: "<header>",
       bbox: "1440 × 72px (y: 0px)",
-      img: "/catalog/josh-comeau/sections/01-header.jpg",
+      img: "/catalog/josh-comeau/sections/01-header.webp",
       nameZh: "晴空蓝手绘标志顶栏",
       nameEn: "Sky-Blue Signature Header",
       noteZh: "实测高度 72px，晴空蓝底配钴蓝 Josh W Comeau 标、四项主链接与轻巧功能图标。",
@@ -198,7 +198,7 @@ export const joshComeauScrapedData: CatalogScrapedData = {
       index: "02",
       selector: "<section>",
       bbox: "1440 × 660px (y: 72px)",
-      img: "/catalog/josh-comeau/sections/02-hero-wave.jpg",
+      img: "/catalog/josh-comeau/sections/02-hero-wave.webp",
       nameZh: "云浪点阵虹弧与首篇教程",
       nameEn: "Cloud Wave Arc & Lead Article",
       noteZh: "柔白云浪托起蓝粉渐层点阵弧线，下接洋红眉标首篇文章与右侧浅蓝分类标签云。",
@@ -209,7 +209,7 @@ export const joshComeauScrapedData: CatalogScrapedData = {
       index: "03",
       selector: "<section>",
       bbox: "1440 × 840px (y: 732px)",
-      img: "/catalog/josh-comeau/sections/03-article-feed.jpg",
+      img: "/catalog/josh-comeau/sections/03-article-feed.webp",
       nameZh: "纯排版教程流与热门箭头榜",
       nameEn: "Editorial Feed & Popular Rail",
       noteZh: "零冗余边框的纯白宽栏排布前端深度长文摘要，右栏以利落箭头串联 10 篇经典交互指南。",
@@ -220,7 +220,7 @@ export const joshComeauScrapedData: CatalogScrapedData = {
       index: "04",
       selector: "<footer>",
       bbox: "1440 × 662px (y: 3450px)",
-      img: "/catalog/josh-comeau/sections/04-footer-wave.jpg",
+      img: "/catalog/josh-comeau/sections/04-footer-wave.webp",
       nameZh: "云浪电子报与三列目录页脚",
       nameEn: "Cloud Wave Newsletter Footer",
       noteZh: "云浪切回晴空蓝（#A0D4EE），左嵌白底订阅输入框配深色发送钮，右展分类与交互课程导航。",

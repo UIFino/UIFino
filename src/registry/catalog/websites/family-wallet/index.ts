@@ -8,7 +8,7 @@ export const familyWalletSpec: CatalogBrandSpec = {
   name: "Family",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/family-wallet/cover.jpg",
+  coverImg: "/catalog/family-wallet/cover.webp",
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M13.87 7.8H10.13A2.33 2.33 0 0 0 7.8 10.13v3.74a2.33 2.33 0 0 0 2.33 2.33h3.74a2.33 2.33 0 0 0 2.33-2.33v-3.74A2.33 2.33 0 0 0 13.87 7.8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22.5 12c0-1.7-1.21-3.12-2.82-3.45a.04.04 0 0 1 0-.08C21.29 8.15 22.5 6.73 22.5 5.02A3.52 3.52 0 0 0 18.98 1.5c-1.69 0-3.09 1.18-3.44 2.76a.05.05 0 0 1-.1 0C15.09 2.68 13.68 1.5 12 1.5s-3.09 1.18-3.44 2.76a.05.05 0 0 1-.1 0C8.11 2.68 6.7 1.5 5.02 1.5A3.52 3.52 0 0 0 1.5 5.02c0 1.7 1.21 3.12 2.82 3.45a.04.04 0 0 1 0 .08C2.71 8.88 1.5 10.3 1.5 12s1.21 3.13 2.82 3.45a.04.04 0 0 1 0 .08C2.71 15.86 1.5 17.28 1.5 18.98A3.52 3.52 0 0 0 5.02 22.5c1.68 0 3.09-1.18 3.44-2.77a.05.05 0 0 1 .1 0c.35 1.58 1.76 2.77 3.44 2.77s3.1-1.18 3.44-2.77a.05.05 0 0 1 .1 0c.35 1.58 1.76 2.77 3.44 2.77a3.52 3.52 0 0 0 3.52-3.52c0-1.7-1.21-3.12-2.82-3.45a.04.04 0 0 1 0-.08c1.61-.32 2.82-1.75 2.82-3.45Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   platformLabel: "Web · Crypto",

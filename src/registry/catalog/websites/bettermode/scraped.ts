@@ -89,7 +89,7 @@ export const bettermodeScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Cream Navbar",
       selector: "<header>",
       bbox: "1440 × 72px (y: 0px)",
-      img: "/catalog/bettermode/sections/01-header.jpg",
+      img: "/catalog/bettermode/sections/01-header.webp",
       noteZh: "72px 暖米色单行导航栏，配品牌开关标志、核心入口与高对比行动按钮。",
       noteEn: "72px warm ivory header combining the Bettermode toggle mark with focused links and a crisp CTA."
     },
@@ -100,7 +100,7 @@ export const bettermodeScrapedData: CatalogScrapedData = {
       nameEn: "Bold Display Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 72px)",
-      img: "/catalog/bettermode/sections/02-div.jpg",
+      img: "/catalog/bettermode/sections/02-div.webp",
       noteZh: "暖米纸感画布上以大号深蓝无衬线标题搭配酸柠绿胶囊按钮与社区界面预览。",
       noteEn: "Warm ivory stage combining bold navy display copy, lime pill CTAs, and live community UI."
     },
@@ -111,7 +111,7 @@ export const bettermodeScrapedData: CatalogScrapedData = {
       nameEn: "Market Shift Statement",
       selector: "<section>",
       bbox: "1440 × 299px (y: 1000px)",
-      img: "/catalog/bettermode/sections/03-section.jpg",
+      img: "/catalog/bettermode/sections/03-section.webp",
       noteZh: "精炼居中引言承上启下，阐述搜索与 AI 回答时代品牌社区的战略价值。",
       noteEn: "Concise editorial divider framing why owned brand communities matter in the AI-answer era."
     },
@@ -122,7 +122,7 @@ export const bettermodeScrapedData: CatalogScrapedData = {
       nameEn: "AI Answer Visibility",
       selector: "<article>",
       bbox: "1440 × 638px (y: 1299px)",
-      img: "/catalog/bettermode/sections/04-article.jpg",
+      img: "/catalog/bettermode/sections/04-article.webp",
       noteZh: "双栏圆角卡片呈现结构化知识沉淀如何提升大模型检索引用表现。",
       noteEn: "Split rounded feature card showing how structured community threads improve AI citation visibility."
     },
@@ -133,7 +133,7 @@ export const bettermodeScrapedData: CatalogScrapedData = {
       nameEn: "Eight Marketing Jobs",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1937px)",
-      img: "/catalog/bettermode/sections/05-section.jpg",
+      img: "/catalog/bettermode/sections/05-section.webp",
       noteZh: "规整卡片网格归纳产品反馈、客户支持、案例沉淀等八类社区运营场景。",
       noteEn: "Structured grid cataloging eight community workflows across support, product feedback, and advocacy."
     },
@@ -144,7 +144,7 @@ export const bettermodeScrapedData: CatalogScrapedData = {
       nameEn: "Navy AI Tool Bridge",
       selector: "<section>",
       bbox: "1440 × 835px (y: 2864px)",
-      img: "/catalog/bettermode/sections/06-section.jpg",
+      img: "/catalog/bettermode/sections/06-section.webp",
       noteZh: "深藏青色大色块反转节奏，展示与工作流工具及 AI 助手的数据联动能力。",
       noteEn: "Deep navy tonal chapter illustrating automated sync with enterprise tools and AI assistants."
     }

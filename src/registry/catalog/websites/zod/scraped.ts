@@ -10,8 +10,8 @@ export const zodScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://zod.dev/",
-      desktopImg: "/catalog/zod/pages/home-desktop.jpg",
-      mobileImg: "/catalog/zod/pages/home-mobile.jpg",
+      desktopImg: "/catalog/zod/pages/home-desktop.webp",
+      mobileImg: "/catalog/zod/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -76,7 +76,7 @@ export const zodScrapedData: CatalogScrapedData = {
       nameEn: "Docs Hero & Diamond Mark",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/zod/sections/01-div.jpg",
+      img: "/catalog/zod/sections/01-div.webp",
       noteZh: "左树目录、中居中文档与右页内大纲组成现代极简 Fumadocs 三栏骨架。",
       noteEn: "Classic Fumadocs three-column skeleton balancing sidebar tree, central intro, and on-page outline."
     },
@@ -87,7 +87,7 @@ export const zodScrapedData: CatalogScrapedData = {
       nameEn: "Features & Code Overview",
       selector: "<section>",
       bbox: "1440 × 840px (y: 840px)",
-      img: "/catalog/zod/sections/02-intro.jpg",
+      img: "/catalog/zod/sections/02-intro.webp",
       noteZh: "紧凑清晰的 #0A0A0A 黑字排版搭配轻灰细线边框代码块。",
       noteEn: "Sharp #0A0A0A prose rhythm framed by whisper-thin #E5E5E5 code containers."
     },
@@ -98,7 +98,7 @@ export const zodScrapedData: CatalogScrapedData = {
       nameEn: "Ecosystem & Usage Guide",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1680px)",
-      img: "/catalog/zod/sections/03-ecosystem.jpg",
+      img: "/catalog/zod/sections/03-ecosystem.webp",
       noteZh: "以洋红（#B81481）细节高亮强调版本节点与生态链接。",
       noteEn: "Minimal #B81481 magenta highlights guiding readers through ecosystem integrations and Zod 4 notes."
     },
@@ -109,7 +109,7 @@ export const zodScrapedData: CatalogScrapedData = {
       nameEn: "Sponsors & Community Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3400px)",
-      img: "/catalog/zod/sections/04-sponsors.jpg",
+      img: "/catalog/zod/sections/04-sponsors.webp",
       noteZh: "纯白底简洁排布 Trigger.dev、CodeRabbit 与多行社区赞助标识。",
       noteEn: "Clean white sponsor showcase highlighting Trigger.dev, CodeRabbit, and open-source supporters."
     }

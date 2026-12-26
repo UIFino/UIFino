@@ -11,7 +11,7 @@ export const linearScrapedData: CatalogScrapedData = {
       path: "/",
       url: "https://linear.app/",
       desktopImg: "/catalog/linear/pages/home-desktop.jpg",
-      mobileImg: "/catalog/linear/pages/home-mobile.jpg",
+      mobileImg: "/catalog/linear/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -99,8 +99,8 @@ export const linearScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://linear.app/pricing",
-      desktopImg: "/catalog/linear/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/linear/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/linear/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/linear/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -162,8 +162,8 @@ export const linearScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://linear.app/changelog",
-      desktopImg: "/catalog/linear/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/linear/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/linear/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/linear/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -225,8 +225,8 @@ export const linearScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login",
       url: "https://linear.app/login",
-      desktopImg: "/catalog/linear/pages/login-desktop.jpg",
-      mobileImg: "/catalog/linear/pages/login-mobile.jpg",
+      desktopImg: "/catalog/linear/pages/login-desktop.webp",
+      mobileImg: "/catalog/linear/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -252,7 +252,7 @@ export const linearScrapedData: CatalogScrapedData = {
       nameEn: "Sticky Blur Header",
       selector: "<header>",
       bbox: "1440 × 73px (y: 0px)",
-      img: "/catalog/linear/sections/01-header.jpg",
+      img: "/catalog/linear/sections/01-header.webp",
       noteZh: "实测 backdrop-filter: blur(20px)，底部 1px rgba(255,255,255,0.08) 分割线，胶囊形 Sign up 主按钮。",
       noteEn: "Measured blur(20px) header with 1px 8%-white hairline and #E5E5E6 pill Sign up button."
     },
@@ -263,7 +263,7 @@ export const linearScrapedData: CatalogScrapedData = {
       nameEn: "Hero & Layered Workspace Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 220px)",
-      img: "/catalog/linear/sections/02-section.jpg",
+      img: "/catalog/linear/sections/02-section.webp",
       noteZh: "64px Inter Variable 标题左对齐，下方嵌套真实暗色三栏应用界面与右下角 Agent 审查浮窗。",
       noteEn: "64px tight-tracked Inter Variable title above a multi-pane dark product UI and floating Agent review card."
     },
@@ -274,7 +274,7 @@ export const linearScrapedData: CatalogScrapedData = {
       nameEn: "Intake & Kanban Split Section",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2520px)",
-      img: "/catalog/linear/sections/03-section.jpg",
+      img: "/catalog/linear/sections/03-section.webp",
       noteZh: "48px 标题与灰白导语左右分栏，下方前景悬浮讨论串卡片、背景平铺多列任务看板。",
       noteEn: "2-column split heading above an elevated foreground thread card overlapping a dark kanban grid."
     },
@@ -285,7 +285,7 @@ export const linearScrapedData: CatalogScrapedData = {
       nameEn: "Planning & Timeline Telemetry",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3820px)",
-      img: "/catalog/linear/sections/04-section.jpg",
+      img: "/catalog/linear/sections/04-section.webp",
       noteZh: "极低饱和度暗色甘特时间轴与折线指标卡，仅靠微亮描边与小圆点标识关键节点。",
       noteEn: "Restrained dark timeline & cycle telemetry cards accented only by subtle hairline borders."
     },
@@ -296,7 +296,7 @@ export const linearScrapedData: CatalogScrapedData = {
       nameEn: "4-Tier Hairline Pricing Grid",
       selector: "<section>",
       bbox: "1440 × 820px (/pricing y: 73px)",
-      img: "/catalog/linear/sections/05-pricing-tiers.jpg",
+      img: "/catalog/linear/sections/05-pricing-tiers.webp",
       noteZh: "四档套餐零独立方框背景，共用纵向 1px 细分割线，靛紫色仅用于年付开关拨片。",
       noteEn: "Border-collapsed 4-tier pricing columns; #5E6AD2 reserved for billing switches and inverse white pill on Business."
     },
@@ -307,7 +307,7 @@ export const linearScrapedData: CatalogScrapedData = {
       nameEn: "6-Column Architectural Footer",
       selector: "<footer>",
       bbox: "1440 × 524px (y: 9466px)",
-      img: "/catalog/linear/sections/06-footer.jpg",
+      img: "/catalog/linear/sections/06-footer.webp",
       noteZh: "左侧单色圆标，右侧五列紧凑目录（#8A8F98），无社交花哨彩标与订阅大输入框。",
       noteEn: "Monochrome mark on the left + 5 clean sitemap columns in #8A8F98 muted gray."
     }

@@ -8,7 +8,7 @@ export const raycastSpec: CatalogBrandSpec = {
   name: "Raycast",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/raycast/cover.jpg",
+  coverImg: "/catalog/raycast/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6.4 15.1L4 17.5L6.5 20L8.9 17.6L6.4 15.1ZM12.5 3L10 5.5L15.4 10.9H11.5L9 13.4H17.9V17.9L20.4 15.4V8.5L12.5 3ZM3 11.5L5.5 14L10.6 8.9L8.1 6.4L3 11.5Z\" fill=\"#FF6363\"/></svg>",
   platformLabel: "Web · Extensible Command Launcher",
   category: "Productivity",

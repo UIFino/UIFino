@@ -8,7 +8,7 @@ export const raindropIoSpec: CatalogBrandSpec = {
   name: "Raindrop.io",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/raindrop-io/cover.jpg",
+  coverImg: "/catalog/raindrop-io/cover.webp",
   logoUrl: "/catalog/raindrop-io/logo.png",
   platformLabel: "Web · Bookmarks",
   category: "Content & Community",

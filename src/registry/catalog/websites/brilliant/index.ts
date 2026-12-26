@@ -8,7 +8,7 @@ export const brilliantSpec: CatalogBrandSpec = {
   name: "Brilliant",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/brilliant/cover.jpg",
+  coverImg: "/catalog/brilliant/cover.webp",
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="2.8"/><path d="M24 10 35 24 24 38 13 24Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/></svg>',
   platformLabel: "Web · Education",

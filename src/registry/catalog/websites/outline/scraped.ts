@@ -10,7 +10,7 @@ export const outlineScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.getoutline.com/",
-      desktopImg: "/catalog/outline/pages/home-desktop.jpg",
+      desktopImg: "/catalog/outline/pages/home-desktop.webp",
       mobileImg: "/catalog/outline/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -60,8 +60,8 @@ export const outlineScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.getoutline.com/pricing",
-      desktopImg: "/catalog/outline/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/outline/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/outline/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/outline/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -123,8 +123,8 @@ export const outlineScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://www.getoutline.com/changelog",
-      desktopImg: "/catalog/outline/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/outline/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/outline/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/outline/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -189,7 +189,7 @@ export const outlineScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Top Navbar",
       selector: "<header>",
       bbox: "1440 × 75px (y: 0px)",
-      img: "/catalog/outline/sections/01-header.jpg",
+      img: "/catalog/outline/sections/01-header.webp",
       noteZh: "75px 极净留白导航栏，左置 Outline 立体书本图标与字标，右置清晰行动按钮。",
       noteEn: "75px airy navbar pairing the isometric book emblem with uncluttered text links and action buttons."
     },
@@ -200,7 +200,7 @@ export const outlineScrapedData: CatalogScrapedData = {
       nameEn: "Hero & Wiki App Preview",
       selector: "<div>",
       bbox: "1440 × 840px (y: 75px)",
-      img: "/catalog/outline/sections/02-div.jpg",
+      img: "/catalog/outline/sections/02-div.webp",
       noteZh: "64px HK Grotesk 醒目大字直击痛点，紧接干净阴影框定的真实 Wiki 工作台界面。",
       noteEn: "64px HK Grotesk headline sitting directly above a crisp live workspace UI window."
     },
@@ -211,7 +211,7 @@ export const outlineScrapedData: CatalogScrapedData = {
       nameEn: "Intuitive Editing Showcase",
       selector: "<section>",
       bbox: "1440 × 900px (y: 1800px)",
-      img: "/catalog/outline/sections/03-editing.jpg",
+      img: "/catalog/outline/sections/03-editing.webp",
       noteZh: "左右交错图文演示 Markdown 快捷键、斜杠菜单与多人实时协同光圈。",
       noteEn: "Alternating editorial band highlighting Markdown ergonomics, slash commands, and multiplayer editing."
     },
@@ -222,7 +222,7 @@ export const outlineScrapedData: CatalogScrapedData = {
       nameEn: "Instant Search & Permissions",
       selector: "<section>",
       bbox: "1440 × 900px (y: 2850px)",
-      img: "/catalog/outline/sections/04-search.jpg",
+      img: "/catalog/outline/sections/04-search.webp",
       noteZh: "以浅云灰底衬托快捷搜索弹框与集合级访问控制界面。",
       noteEn: "Cool mist backdrop framing the instant command-search modal and granular collection permissions."
     },
@@ -233,7 +233,7 @@ export const outlineScrapedData: CatalogScrapedData = {
       nameEn: "Slack Sync & Public Sharing",
       selector: "<section>",
       bbox: "1440 × 900px (y: 3950px)",
-      img: "/catalog/outline/sections/05-slack.jpg",
+      img: "/catalog/outline/sections/05-slack.webp",
       noteZh: "展现 Slack 一键归档联动、公开文档分享链接与图标特性网格。",
       noteEn: "Showcases deep Slack integration, public sharing links, and clean monochrome feature icons."
     },
@@ -244,7 +244,7 @@ export const outlineScrapedData: CatalogScrapedData = {
       nameEn: "Minimal 4-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 388px (y: 5713px)",
-      img: "/catalog/outline/sections/06-footer.jpg",
+      img: "/catalog/outline/sections/06-footer.webp",
       noteZh: "浅灰顶线收束全页，四栏规整排版保持开源产品克制优雅的尾韵。",
       noteEn: "Fine hairline rule introducing a restrained four-column footer matching Outline's calm aesthetic."
     }

@@ -8,7 +8,7 @@ export const quantaMagSpec: CatalogBrandSpec = {
   name: "Quanta Magazine",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/quanta-mag/cover.jpg",
+  coverImg: "/catalog/quanta-mag/cover.webp",
   logoUrl: "/catalog/quanta-mag/logo.png",
   platformLabel: "Web · Science & Math Journalism",
   category: "Media",

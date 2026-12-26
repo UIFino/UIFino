@@ -154,7 +154,7 @@ export const plumGuideScrapedData: CatalogScrapedData = {
       nameEn: "Transparent Floating Header",
       selector: "<header>",
       bbox: "1440 × 68px (y: 0px)",
-      img: "/catalog/plum-guide/sections/01-header.jpg",
+      img: "/catalog/plum-guide/sections/01-header.webp",
       noteZh: "68px 无底色全透明顶栏，正中双行大字距衬线标，右侧圆胶囊切换币种与登录。",
       noteEn: "68px borderless transparent bar centering the stacked PLUM GUIDE serif wordmark over the hero sky."
     },
@@ -165,7 +165,7 @@ export const plumGuideScrapedData: CatalogScrapedData = {
       nameEn: "Hillside Villa Hero & Search",
       selector: "<section>",
       bbox: "1440 × 840px (y: 68px)",
-      img: "/catalog/plum-guide/sections/02-section.jpg",
+      img: "/catalog/plum-guide/sections/02-section.webp",
       noteZh: "72px 窄体衬线大标配纯白直角搜索框与 #FDBB30 金黄主钮，底部拼接深海蓝 IHG 品牌合作通栏。",
       noteEn: "72px narrow display serif above a crisp white search bar with #FDBB30 gold CTA and deep navy IHG strip."
     },
@@ -176,7 +176,7 @@ export const plumGuideScrapedData: CatalogScrapedData = {
       nameEn: "Peach FT Weekend Promo Band",
       selector: "<section>",
       bbox: "1440 × 459px (y: 2237px)",
-      img: "/catalog/plum-guide/sections/03-section.jpg",
+      img: "/catalog/plum-guide/sections/03-section.webp",
       noteZh: "暖杏 #FFD8BC 色块在米白长卷中提供温和情绪停顿，右列精致叠放旅宿杂志图文卡。",
       noteEn: "Warm #FFD8BC apricot block breaking up the alabaster rhythm with clean editorial copy and card previews."
     },
@@ -187,7 +187,7 @@ export const plumGuideScrapedData: CatalogScrapedData = {
       nameEn: "Awards & 4-Column Villa Row",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2696px)",
-      img: "/catalog/plum-guide/sections/04-section.jpg",
+      img: "/catalog/plum-guide/sections/04-section.webp",
       noteZh: "黑白圆章与 Tripadvisor 绿章居中背书，下方四列零圆角摄影卡片突出建筑空间美学。",
       noteEn: "Centered circular award medallions perched above four sharp-cornered architectural villa photographs."
     },
@@ -198,7 +198,7 @@ export const plumGuideScrapedData: CatalogScrapedData = {
       nameEn: "Full-Bleed Editorial Quote Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3884px)",
-      img: "/catalog/plum-guide/sections/05-section.jpg",
+      img: "/catalog/plum-guide/sections/05-section.webp",
       noteZh: "全幅暖木餐厅实景图做沉浸画布，正中压印纯白纤细衬线体媒评，零多余装饰按钮。",
       noteEn: "Full-bleed warm interior photograph carrying a single centered white serif press quote with zero UI clutter."
     },
@@ -209,7 +209,7 @@ export const plumGuideScrapedData: CatalogScrapedData = {
       nameEn: "Curated Destinations Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4944px)",
-      img: "/catalog/plum-guide/sections/06-section.jpg",
+      img: "/catalog/plum-guide/sections/06-section.webp",
       noteZh: "斜体混排主标配四张风格迥异的实拍旅居场景卡片，底部用微字距大写标签与下划线外链收口。",
       noteEn: "Mixed-italic serif header above four sunlit travel collection cards finished with uppercase labels and subtle links."
     }

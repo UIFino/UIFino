@@ -8,7 +8,7 @@ export const elicitSpec: CatalogBrandSpec = {
   name: "Elicit",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/elicit/cover.jpg",
+  coverImg: "/catalog/elicit/cover.webp",
   logoUrl: "/catalog/elicit/logo.png",
   platformLabel: "Web · AI Scientific Literature & Evidence Engine",
   category: "Education",

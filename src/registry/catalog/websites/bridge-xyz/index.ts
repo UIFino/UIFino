@@ -8,7 +8,7 @@ export const bridgeXyzSpec: CatalogBrandSpec = {
   name: "Bridge",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/bridge-xyz/cover.jpg",
+  coverImg: "/catalog/bridge-xyz/cover.webp",
   logoUrl: "/catalog/bridge-xyz/logo.png",
   platformLabel: "Web · Stablecoin API",
   category: "Crypto",

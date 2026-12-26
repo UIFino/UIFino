@@ -8,7 +8,7 @@ export const posthogSpec: CatalogBrandSpec = {
   name: "PostHog",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/posthog/cover.jpg",
+  coverImg: "/catalog/posthog/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 5L9 5L14 20H7L2 5Z" fill="#1D4AFF"/><path d="M9 5L16 5L21 20H14L9 5Z" fill="#F54E00"/><path d="M16 5L23 5L28 20H21L16 5Z" fill="#F9BD2B"/><path d="M23 5L38 20H28L23 5Z" fill="#111111"/><circle cx="30.5" cy="15.5" r="1.4" fill="#FFFFFF"/></svg>',
   platformLabel: "Web · Product OS & Context Layer",

@@ -8,7 +8,7 @@ export const eraserSpec: CatalogBrandSpec = {
   name: "Eraser",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/eraser/cover.jpg",
+  coverImg: "/catalog/eraser/cover.webp",
   logoUrl: "/catalog/eraser/logo.png",
   platformLabel: "Web · Productivity",
   category: "Productivity",

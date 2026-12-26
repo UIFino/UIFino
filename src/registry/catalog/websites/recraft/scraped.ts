@@ -151,8 +151,8 @@ export const recraftScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.recraft.ai/pricing",
-      desktopImg: "/catalog/recraft/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/recraft/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/recraft/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/recraft/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -217,7 +217,7 @@ export const recraftScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Hero & Floating Nav",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/recraft/sections/01-section.jpg",
+      img: "/catalog/recraft/sections/01-section.webp",
       noteZh: "电紫公告条配悬浮黑底胶囊顶栏，下方大片级红白夹克人像叠置斜体粗标与 #FFFF00 Start creating 按钮。",
       noteEn: "Violet top bar, floating black pill navigation, editorial portrait, bold italic hero title, and #FFFF00 primary CTA."
     },
@@ -228,7 +228,7 @@ export const recraftScrapedData: CatalogScrapedData = {
       nameEn: "Trusted Designer Logo Strip",
       selector: "<section>",
       bbox: "1440 × 194px (y: 900px)",
-      img: "/catalog/recraft/sections/02-section.jpg",
+      img: "/catalog/recraft/sections/02-section.webp",
       noteZh: "纯黑底色极简灰白客户标志带，留白充分、节奏利落。",
       noteEn: "Minimal monochrome client logo strip anchored on pure #000000."
     },
@@ -239,7 +239,7 @@ export const recraftScrapedData: CatalogScrapedData = {
       nameEn: "Mockups & API Integration Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1094px)",
-      img: "/catalog/recraft/sections/03-section.jpg",
+      img: "/catalog/recraft/sections/03-section.webp",
       noteZh: "三列等宽亮白大圆角卡片，对比展示帆布包样机、Python API 与 MCP 矢量出图。",
       noteEn: "Three bright white rounded cards highlighting brand mockups, Python SDK, and MCP vector generation."
     },
@@ -250,7 +250,7 @@ export const recraftScrapedData: CatalogScrapedData = {
       nameEn: "Vector Generation Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2179px)",
-      img: "/catalog/recraft/sections/04-section.jpg",
+      img: "/catalog/recraft/sections/04-section.webp",
       noteZh: "鲜红撞色矢量艺术画作横跨屏幕中央，视觉冲击力极强。",
       noteEn: "Vivid crimson vector illustration showcasing crisp editable SVG generation."
     },
@@ -261,7 +261,7 @@ export const recraftScrapedData: CatalogScrapedData = {
       nameEn: "Aesthetic Mastery Gallery",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3046px)",
-      img: "/catalog/recraft/sections/05-section.jpg",
+      img: "/catalog/recraft/sections/05-section.webp",
       noteZh: "戏剧化黑白雕塑光影构图，突出高端杂志级默认美学。",
       noteEn: "Dramatic monochrome studio photography highlighting built-in art direction."
     },
@@ -272,7 +272,7 @@ export const recraftScrapedData: CatalogScrapedData = {
       nameEn: "Prompt Understanding Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4034px)",
-      img: "/catalog/recraft/sections/06-section.jpg",
+      img: "/catalog/recraft/sections/06-section.webp",
       noteZh: "青灰调群像摄影检验多人构图与复杂提示词还原能力。",
       noteEn: "Teal-toned group photography demonstrating complex multi-subject prompt fidelity."
     }

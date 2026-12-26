@@ -73,7 +73,7 @@ export const sliteScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://slite.com/pricing",
-      desktopImg: "/catalog/slite/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/slite/pages/pricing-desktop.webp",
       mobileImg: "/catalog/slite/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -110,7 +110,7 @@ export const sliteScrapedData: CatalogScrapedData = {
       titleEn: "Features",
       path: "/features",
       url: "https://slite.com/features",
-      desktopImg: "/catalog/slite/pages/features-desktop.jpg",
+      desktopImg: "/catalog/slite/pages/features-desktop.webp",
       mobileImg: "/catalog/slite/pages/features-mobile.jpg",
       anatomy: [
         {
@@ -150,7 +150,7 @@ export const sliteScrapedData: CatalogScrapedData = {
       nameEn: "Warm Cream Navbar",
       selector: "<header>",
       bbox: "1440 × 92px (y: 0px)",
-      img: "/catalog/slite/sections/01-header.jpg",
+      img: "/catalog/slite/sections/01-header.webp",
       noteZh: "柔和 #FDF9F4 底色与极简炭黑胶囊按钮构建亲切不失专业的入口。",
       noteEn: "Warm #FDF9F4 header bar paired with calm typography and a compact charcoal pill CTA."
     },
@@ -161,7 +161,7 @@ export const sliteScrapedData: CatalogScrapedData = {
       nameEn: "Hero Headline & CTAs",
       selector: "<div>",
       bbox: "1440 × 525px (y: 92px)",
-      img: "/catalog/slite/sections/02-div.jpg",
+      img: "/catalog/slite/sections/02-div.webp",
       noteZh: "56px 友好无衬线大字搭配陶土橙强调按钮，明确传达可靠团队知识库定位。",
       noteEn: "56px approachable headline with terracotta pill CTA clarifying team AI knowledge accuracy."
     },
@@ -172,7 +172,7 @@ export const sliteScrapedData: CatalogScrapedData = {
       nameEn: "Live Workspace Showcase",
       selector: "<div>",
       bbox: "1440 × 840px (y: 617px)",
-      img: "/catalog/slite/sections/03-div.jpg",
+      img: "/catalog/slite/sections/03-div.webp",
       noteZh: "细边浅色文档界面窗口直接演示知识库目录、验证状态与智能问答。",
       noteEn: "Hairline-framed light editor window demonstrating document structure, trust badges, and AI answers."
     },
@@ -183,7 +183,7 @@ export const sliteScrapedData: CatalogScrapedData = {
       nameEn: "Knowledge Verification Band",
       selector: "<section>",
       bbox: "1440 × 900px (y: 2600px)",
-      img: "/catalog/slite/sections/04-knowledge.jpg",
+      img: "/catalog/slite/sections/04-knowledge.webp",
       noteZh: "浅杏色衬底突出过期提醒与自动校对工作流，降低信息陈旧焦虑。",
       noteEn: "Warm apricot wash framing stale-doc alerts and automated accuracy workflows."
     },
@@ -194,7 +194,7 @@ export const sliteScrapedData: CatalogScrapedData = {
       nameEn: "Integrations & Testimonials",
       selector: "<section>",
       bbox: "1440 × 900px (y: 5400px)",
-      img: "/catalog/slite/sections/05-integrations.jpg",
+      img: "/catalog/slite/sections/05-integrations.webp",
       noteZh: "简洁网格汇总 Slack、Linear、Notion 等联动生态与真实团队证言。",
       noteEn: "Clean grid uniting Slack, Linear, and Notion integrations alongside team endorsements."
     },
@@ -205,7 +205,7 @@ export const sliteScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 597px (y: 11305px)",
-      img: "/catalog/slite/sections/06-footer.jpg",
+      img: "/catalog/slite/sections/06-footer.webp",
       noteZh: "延续温暖纸感配色收束全页，层次分明且留白充裕。",
       noteEn: "Balanced multi-column footer preserving Slite's warm, calm paper palette."
     }

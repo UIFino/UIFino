@@ -10,8 +10,8 @@ export const anyscaleScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.anyscale.com/",
-      desktopImg: "/catalog/anyscale/pages/home-desktop.jpg",
-      mobileImg: "/catalog/anyscale/pages/home-mobile.jpg",
+      desktopImg: "/catalog/anyscale/pages/home-desktop.webp",
+      mobileImg: "/catalog/anyscale/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -76,7 +76,7 @@ export const anyscaleScrapedData: CatalogScrapedData = {
       nameEn: "52px Geist Cobalt-Accented Hero & Ice-Blue Ray Compute Blocks",
       selector: "<section>",
       bbox: "1440 × 820px (y: 0px)",
-      img: "/catalog/anyscale/sections/hero.jpg",
+      img: "/catalog/anyscale/sections/hero.webp",
       noteZh: "#FAFAFA 清爽工程浅灰底配 #2563EB 钴蓝重点短语、4px 锐洁按钮与右侧冰蓝 #CDE1FF 层叠分布式算力几何构图，理性利落。",
       noteEn: "#FAFAFA crisp engineering canvas pairing #2563EB cobalt emphasis, sharp 4px buttons, and layered #CDE1FF ice-blue geometric Ray compute blocks."
     },
@@ -87,7 +87,7 @@ export const anyscaleScrapedData: CatalogScrapedData = {
       nameEn: "Unified Distributed AI Compute Stack & Multimodal Pipelines",
       selector: "<section>",
       bbox: "1440 × 760px (y: 2028px)",
-      img: "/catalog/anyscale/sections/features.jpg",
+      img: "/catalog/anyscale/sections/features.webp",
       noteZh: "在 #FFFFFF 卡片与 #EBEBEB 细灰网格中清晰拆解数据处理、分布式训练与低延迟推理的统一 Ray 运行时。",
       noteEn: "Details unified Ray Data, Train, and Serve runtimes inside crisp #FFFFFF hairline-bordered grid cards."
     },
@@ -98,7 +98,7 @@ export const anyscaleScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Cloud GPU Orchestration & Frontier Model Customer Proof",
       selector: "<section>",
       bbox: "1440 × 760px (y: 4368px)",
-      img: "/catalog/anyscale/sections/showcase.jpg",
+      img: "/catalog/anyscale/sections/showcase.webp",
       noteZh: "以理性工程指标展示大规模 GPU 集群利用率提升、异构芯片调度与零停机容错恢复。",
       noteEn: "Presents hard engineering telemetry around GPU cluster utilization, heterogeneous scaling, and fault recovery."
     },
@@ -109,7 +109,7 @@ export const anyscaleScrapedData: CatalogScrapedData = {
       nameEn: "Dark Charcoal Distributed Compute Ecosystem Footer",
       selector: "<footer>",
       bbox: "1440 × 660px (y: 7140px)",
-      img: "/catalog/anyscale/sections/footer.jpg",
+      img: "/catalog/anyscale/sections/footer.webp",
       noteZh: "以深炭 #161616 多栏页脚收束 Ray 开源文档、云平台、Ray Summit 与企业支持通道。",
       noteEn: "Closes on #161616 charcoal indexing Ray open-source docs, cloud console, Ray Summit, and enterprise support."
     }

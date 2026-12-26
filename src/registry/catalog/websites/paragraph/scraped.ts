@@ -86,7 +86,7 @@ export const paragraphScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://paragraph.com/pricing",
-      desktopImg: "/catalog/paragraph/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/paragraph/pages/pricing-desktop.webp",
       mobileImg: "/catalog/paragraph/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -152,7 +152,7 @@ export const paragraphScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Dark Navbar",
       selector: "<header>",
       bbox: "1440 × 79px (y: 0px)",
-      img: "/catalog/paragraph/sections/01-header.jpg",
+      img: "/catalog/paragraph/sections/01-header.webp",
       noteZh: "曜石黑透明顶栏陈列星芒标识、精简导航与克制白色行动按钮。",
       noteEn: "Minimal obsidian navbar housing the starburst mark, concise nav links, and crisp monochrome actions."
     },
@@ -163,7 +163,7 @@ export const paragraphScrapedData: CatalogScrapedData = {
       nameEn: "Light-Weight Hero Stage",
       selector: "<section>",
       bbox: "1440 × 781px (y: 79px)",
-      img: "/catalog/paragraph/sections/02-hero.jpg",
+      img: "/catalog/paragraph/sections/02-hero.webp",
       noteZh: "以纤细无衬线主标题搭配 7% 白细边编辑器演示窗，确立冷静出版美学。",
       noteEn: "Light-weight sans headline anchored above a 7%-white hairline editor preview for calm editorial precision."
     },
@@ -174,7 +174,7 @@ export const paragraphScrapedData: CatalogScrapedData = {
       nameEn: "Agent Templates Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2300px)",
-      img: "/catalog/paragraph/sections/03-agents.jpg",
+      img: "/catalog/paragraph/sections/03-agents.webp",
       noteZh: "暗黑细描边卡片网格展示写作、校对与分发自动化代理模板。",
       noteEn: "Dark hairline-framed matrix detailing automated drafting, editing, and distribution agent templates."
     },
@@ -185,7 +185,7 @@ export const paragraphScrapedData: CatalogScrapedData = {
       nameEn: "Workflow Integration",
       selector: "<section>",
       bbox: "1440 × 860px (y: 3530px)",
-      img: "/catalog/paragraph/sections/04-workflow.jpg",
+      img: "/catalog/paragraph/sections/04-workflow.webp",
       noteZh: "沉浸式模拟跨应用协作与长文排期流程，保持纯暗底低噪点层次。",
       noteEn: "Immersive workspace stage illustrating cross-tool publishing and collaborative scheduling on pure obsidian."
     },
@@ -196,7 +196,7 @@ export const paragraphScrapedData: CatalogScrapedData = {
       nameEn: "Approvals & Metrics",
       selector: "<section>",
       bbox: "1440 × 860px (y: 5950px)",
-      img: "/catalog/paragraph/sections/05-approvals.jpg",
+      img: "/catalog/paragraph/sections/05-approvals.webp",
       noteZh: "集中呈现发布前审校步骤与等宽字体渲染的订阅增长指标仪表盘。",
       noteEn: "Pairs pre-publish approval gates with crisp tabular-mono subscriber analytics inside hairline frames."
     },
@@ -207,7 +207,7 @@ export const paragraphScrapedData: CatalogScrapedData = {
       nameEn: "Watermark Footer",
       selector: "<footer>",
       bbox: "1440 × 721px (y: 9950px)",
-      img: "/catalog/paragraph/sections/06-footer.jpg",
+      img: "/catalog/paragraph/sections/06-footer.webp",
       noteZh: "底部以多栏链接与铺满屏宽的低对比巨幅 Paragraph 暗纹字标稳重收尾。",
       noteEn: "Multi-column directory anchored by a full-width low-contrast Paragraph watermark wordmark."
     }

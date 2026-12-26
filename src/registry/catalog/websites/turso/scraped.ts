@@ -10,8 +10,8 @@ export const tursoScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://turso.tech/",
-      desktopImg: "/catalog/turso/pages/home-desktop.jpg",
-      mobileImg: "/catalog/turso/pages/home-mobile.jpg",
+      desktopImg: "/catalog/turso/pages/home-desktop.webp",
+      mobileImg: "/catalog/turso/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -135,8 +135,8 @@ export const tursoScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://turso.tech/pricing",
-      desktopImg: "/catalog/turso/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/turso/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/turso/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/turso/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -222,8 +222,8 @@ export const tursoScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/blog",
       url: "https://turso.tech/blog",
-      desktopImg: "/catalog/turso/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/turso/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/turso/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/turso/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -290,8 +290,8 @@ export const tursoScrapedData: CatalogScrapedData = {
       titleEn: "About",
       path: "/about",
       url: "https://turso.tech/about",
-      desktopImg: "/catalog/turso/pages/about-desktop.jpg",
-      mobileImg: "/catalog/turso/pages/about-mobile.jpg",
+      desktopImg: "/catalog/turso/pages/about-desktop.webp",
+      mobileImg: "/catalog/turso/pages/about-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -361,7 +361,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       nameEn: "Slate-Teal Navbar & Mint Pill CTA",
       selector: "<header>",
       bbox: "1440 × 84px (y: 40px)",
-      img: "/catalog/turso/sections/01-header.jpg",
+      img: "/catalog/turso/sections/01-header.webp",
       noteZh: "实测高度 84px，#0D1318 深海墨青底板两侧以 1px #283944 竖线收边，右侧高辨识度 #4FF8D2 荧光青胶囊搭配纯黑粗字。",
       noteEn: "Measured 84px #0D1318 navbar framed by vertical #283944 rail lines and anchored by a vivid #4FF8D2 pill button."
     },
@@ -372,7 +372,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       nameEn: "ExtraBold Dual-Tone Hero & Code Card",
       selector: "<section>",
       bbox: "1440 × 760px (y: 124px)",
-      img: "/catalog/turso/sections/02-hero.jpg",
+      img: "/catalog/turso/sections/02-hero.webp",
       noteZh: "左侧 60px Inter 800 极粗标题用纯白+青绿撞色强化记忆，右侧 setup.ts 代码框直示单行创建数据库 API。",
       noteEn: "60px 800-weight Inter headline pairing white and #4FF8D2 ink opposite an interactive setup.ts dark code window."
     },
@@ -383,7 +383,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       nameEn: "Centralized vs Fleet Control Plane",
       selector: "<section>",
       bbox: "1440 × 820px (y: 1060px)",
-      img: "/catalog/turso/sections/03-section.jpg",
+      img: "/catalog/turso/sections/03-section.webp",
       noteZh: "大圆角暗卡（#101317 + 1px #283944）左右对比传统单库与每租户独立 SQLite 舰队模型，极简线条不添炫光。",
       noteEn: "Rounded dark container (#101317, 1px #283944 border) cleanly contrasting shared single-DB tenancy with isolated per-tenant DBs."
     },
@@ -394,7 +394,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       nameEn: "Embedded Sync & 3-Col Agent Cases",
       selector: "<section>",
       bbox: "1440 × 820px (y: 3200px)",
-      img: "/catalog/turso/sections/04-section.jpg",
+      img: "/catalog/turso/sections/04-section.webp",
       noteZh: "上方左右分栏呈现本地零延迟同步与 CTO 评语，下方三列细框卡片顶部各配一条青绿短下划线聚焦标杆数据。",
       noteEn: "Split embedded-replication narrative and CTO quote over a 3-column case grid accented by crisp #4FF8D2 underlines."
     },
@@ -405,7 +405,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       nameEn: "5-Tier Mint-Bordered Pricing Grid",
       selector: "<section>",
       bbox: "1440 × 840px (/pricing y: 110px)",
-      img: "/catalog/turso/sections/05-pricing-tiers.jpg",
+      img: "/catalog/turso/sections/05-pricing-tiers.webp",
       noteZh: "居中大标题与 #4FF8D2 焦点词引导 Monthly/Yearly 胶囊切换，下方五档套餐卡采用微青绿顶边细框呈现。",
       noteEn: "Centered pricing hero with Monthly/Yearly pill toggle above 5 subtle teal-bordered tier cards."
     },
@@ -416,7 +416,7 @@ export const tursoScrapedData: CatalogScrapedData = {
       nameEn: "4-Column Mint-Headed Footer",
       selector: "<footer>",
       bbox: "1440 × 575px (y: 7655px)",
-      img: "/catalog/turso/sections/06-footer.jpg",
+      img: "/catalog/turso/sections/06-footer.webp",
       noteZh: "延续页面左右垂直结构线，四列目录用青绿小标题引导，底部左标右 6 枚社交图标利落收尾。",
       noteEn: "Preserves the page's outer vertical rail borders around 4 mint-titled columns and a compact copyright/social footer row."
     }

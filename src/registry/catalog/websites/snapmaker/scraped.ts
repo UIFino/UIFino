@@ -10,8 +10,8 @@ export const snapmakerScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.snapmaker.com/",
-      desktopImg: "/catalog/snapmaker/pages/home-desktop.jpg",
-      mobileImg: "/catalog/snapmaker/pages/home-mobile.jpg",
+      desktopImg: "/catalog/snapmaker/pages/home-desktop.webp",
+      mobileImg: "/catalog/snapmaker/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -115,7 +115,7 @@ export const snapmakerScrapedData: CatalogScrapedData = {
       nameEn: "Dark Filament Hero Banner",
       selector: "<article>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/snapmaker/sections/01-article.jpg",
+      img: "/catalog/snapmaker/sections/01-article.webp",
       noteZh: "840px 暗场首屏聚焦多彩耗材卷轴与蓝色胶囊 Store 入口。",
       noteEn: "840px dark hero spotlighting filament spools beneath the cobalt Store pill navbar."
     },
@@ -126,7 +126,7 @@ export const snapmakerScrapedData: CatalogScrapedData = {
       nameEn: "Models & Software Bento Pair",
       selector: "<article>",
       bbox: "1440 × 658px (y: 1518px)",
-      img: "/catalog/snapmaker/sections/02-article.jpg",
+      img: "/catalog/snapmaker/sections/02-article.webp",
       noteZh: "双列浅灰圆角卡片并置 U1 可打印模型生态与切片软件界面。",
       noteEn: "Twin tinted rounded cards pairing printable U1 model assets with multi-device software previews."
     },
@@ -137,7 +137,7 @@ export const snapmakerScrapedData: CatalogScrapedData = {
       nameEn: "Home & Toys Use-Case Row",
       selector: "<article>",
       bbox: "1440 × 383px (y: 2176px)",
-      img: "/catalog/snapmaker/sections/03-article.jpg",
+      img: "/catalog/snapmaker/sections/03-article.webp",
       noteZh: "两列满幅生活摄影直述 3D 打印实用器物与多彩潮玩。",
       noteEn: "Vibrant two-column lifestyle photography illustrating household tools and printed toys."
     },
@@ -148,7 +148,7 @@ export const snapmakerScrapedData: CatalogScrapedData = {
       nameEn: "DIY Grid & Black Transition",
       selector: "<article>",
       bbox: "1440 × 840px (y: 2559px)",
-      img: "/catalog/snapmaker/sections/04-article.jpg",
+      img: "/catalog/snapmaker/sections/04-article.webp",
       noteZh: "下方纯黑横幅 Make Something Colorful 强力切换视觉情绪。",
       noteEn: "Secondary use-case tiles opening onto a stark pure-black headline transition band."
     },
@@ -159,7 +159,7 @@ export const snapmakerScrapedData: CatalogScrapedData = {
       nameEn: "Creator Spotlights & Press",
       selector: "<article>",
       bbox: "1440 × 840px (y: 3870px)",
-      img: "/catalog/snapmaker/sections/05-article.jpg",
+      img: "/catalog/snapmaker/sections/05-article.webp",
       noteZh: "横向展示真实创客装机视频与 Tom's Hardware 等权威标志。",
       noteEn: "Social-proof showcase pairing real maker videos with tech publication wordmarks."
     },
@@ -170,7 +170,7 @@ export const snapmakerScrapedData: CatalogScrapedData = {
       nameEn: "Press Metrics & Featured Blogs",
       selector: "<article>",
       bbox: "1440 × 840px (y: 4867px)",
-      img: "/catalog/snapmaker/sections/06-article.jpg",
+      img: "/catalog/snapmaker/sections/06-article.webp",
       noteZh: "红蓝高亮评测数据卡紧接四列教程图文卡片。",
       noteEn: "Crisp white review metric cards leading directly into a four-column editorial blog shelf."
     }

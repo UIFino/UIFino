@@ -10,8 +10,8 @@ export const motherduckScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://motherduck.com/",
-      desktopImg: "/catalog/motherduck/pages/home-desktop.jpg",
-      mobileImg: "/catalog/motherduck/pages/home-mobile.jpg",
+      desktopImg: "/catalog/motherduck/pages/home-desktop.webp",
+      mobileImg: "/catalog/motherduck/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -154,8 +154,8 @@ export const motherduckScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/product/pricing/",
       url: "https://motherduck.com/product/pricing/",
-      desktopImg: "/catalog/motherduck/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/motherduck/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/motherduck/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/motherduck/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -203,8 +203,8 @@ export const motherduckScrapedData: CatalogScrapedData = {
       titleEn: "Blog",
       path: "/blog/",
       url: "https://motherduck.com/blog/",
-      desktopImg: "/catalog/motherduck/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/motherduck/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/motherduck/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/motherduck/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -255,7 +255,7 @@ export const motherduckScrapedData: CatalogScrapedData = {
       nameEn: "Yellow Announcement Strip & Warm Sand Masthead",
       selector: "<header>",
       bbox: "1440 × 122px (y: 0px)",
-      img: "/catalog/motherduck/sections/01-header.jpg",
+      img: "/catalog/motherduck/sections/01-header.webp",
       noteZh: "#FFDE00 明黄横幅叠加 #F4EFEA 暖沙导航，所有按钮采用 2px #383838 实线描边与 2px 锐角。",
       noteEn: "#FFDE00 yellow promo bar over the #F4EFEA masthead with 2px #383838 outlined sky-blue buttons."
     },
@@ -266,7 +266,7 @@ export const motherduckScrapedData: CatalogScrapedData = {
       nameEn: "Uppercase Monospace Hero & Framed Demo",
       selector: "<section>",
       bbox: "1440 × 633px (y: 122px)",
-      img: "/catalog/motherduck/sections/02-section.jpg",
+      img: "/catalog/motherduck/sections/02-section.webp",
       noteZh: "44px Aeonik Fono 全大写主标配天蓝硬框 TRY 7 DAYS FREE 按钮，右侧 2px 实黑框呈现 MCP 智能体工作流。",
       noteEn: "44px uppercase Aeonik Fono headline with #97D4FF sharp buttons beside a crisp 2px-bordered interactive product video."
     },
@@ -277,7 +277,7 @@ export const motherduckScrapedData: CatalogScrapedData = {
       nameEn: "Sky-Blue Hand-Drawn Cloud Analytics Section",
       selector: "<section>",
       bbox: "1440 × 840px (y: 755px)",
-      img: "/catalog/motherduck/sections/03-section.jpg",
+      img: "/catalog/motherduck/sections/03-section.webp",
       noteZh: "以黑实线横切大面积 #97D4FF 天蓝区块并配复古漫画云朵，形成强烈色块节拍与趣味工程人格。",
       noteEn: "Crisp horizontal rule into a full-bleed #97D4FF sky band with comic-inked clouds delivering unmistakable playful engineering character."
     },
@@ -288,7 +288,7 @@ export const motherduckScrapedData: CatalogScrapedData = {
       nameEn: "Flights Hybrid Query Interactive Card",
       selector: "<article>",
       bbox: "1440 × 803px (y: 1727px)",
-      img: "/catalog/motherduck/sections/04-article.jpg",
+      img: "/catalog/motherduck/sections/04-article.webp",
       noteZh: "以 0px 直角卡片与 32px 等宽标题拆解 DuckDB 混合执行路径，兼顾复古手册质感与现代数据清晰度。",
       noteEn: "0px square technical manual cards with 32px monospace subheadings demonstrating hybrid DuckDB execution."
     }

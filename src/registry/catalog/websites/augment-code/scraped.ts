@@ -86,7 +86,7 @@ export const augmentCodeScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.augmentcode.com/pricing",
-      desktopImg: "/catalog/augment-code/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/augment-code/pages/pricing-desktop.webp",
       mobileImg: "/catalog/augment-code/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -136,7 +136,7 @@ export const augmentCodeScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://www.augmentcode.com/changelog",
-      desktopImg: "/catalog/augment-code/pages/changelog-desktop.jpg",
+      desktopImg: "/catalog/augment-code/pages/changelog-desktop.webp",
       mobileImg: "/catalog/augment-code/pages/changelog-mobile.jpg",
       anatomy: [
         {
@@ -186,8 +186,8 @@ export const augmentCodeScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/guides",
       url: "https://www.augmentcode.com/guides",
-      desktopImg: "/catalog/augment-code/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/augment-code/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/augment-code/pages/docs-desktop.webp",
+      mobileImg: "/catalog/augment-code/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -226,7 +226,7 @@ export const augmentCodeScrapedData: CatalogScrapedData = {
       nameEn: "Software Factory Orbital Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/augment-code/sections/01-div.jpg",
+      img: "/catalog/augment-code/sections/01-div.webp",
       noteZh: "纯黑网格底配斜体终端绿关键词与 Ticket-Code-Review-Deploy-Monitor 轨道闭环图。",
       noteEn: "Obsidian grid stage with italic green display type and an orbital autonomous SDLC diagram."
     },
@@ -237,7 +237,7 @@ export const augmentCodeScrapedData: CatalogScrapedData = {
       nameEn: "Cosmos Context Engine Stage",
       selector: "<section>",
       bbox: "1440 × 927px (y: 2874px)",
-      img: "/catalog/augment-code/sections/04-cosmos.jpg",
+      img: "/catalog/augment-code/sections/04-cosmos.webp",
       noteZh: "高密度暗色工作台卡片以 1px #343434 细边与微量终端绿指示灯凸显精准工程感。",
       noteEn: "Dark hairline-framed Cosmos dashboard showcasing multi-repo orchestration and status lamps."
     },
@@ -248,7 +248,7 @@ export const augmentCodeScrapedData: CatalogScrapedData = {
       nameEn: "Closing Action Banner",
       selector: "<section>",
       bbox: "1440 × 814px (y: 7866px)",
-      img: "/catalog/augment-code/sections/02-div.jpg",
+      img: "/catalog/augment-code/sections/02-div.webp",
       noteZh: "克制暗底配 0px 直角终端绿主按钮与细线预约演示按钮，简洁有力。",
       noteEn: "Restrained dark closing band pairing a sharp 0px emerald CTA with a hairline demo button."
     },
@@ -259,7 +259,7 @@ export const augmentCodeScrapedData: CatalogScrapedData = {
       nameEn: "4-Column Obsidian Footer",
       selector: "<footer>",
       bbox: "1440 × 594px (y: 8680px)",
-      img: "/catalog/augment-code/sections/03-footer.jpg",
+      img: "/catalog/augment-code/sections/03-footer.webp",
       noteZh: "实测 594px 纯黑页脚，等宽大写分类标题清晰划分四列目录。",
       noteEn: "Measured 594px black footer ruled by uppercase mono column headers across four sitemap groups."
     }

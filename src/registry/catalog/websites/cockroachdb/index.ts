@@ -8,7 +8,7 @@ export const cockroachdbSpec: CatalogBrandSpec = {
   name: "Cockroach Labs",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/cockroachdb/cover.jpg",
+  coverImg: "/catalog/cockroachdb/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 9.5C8 7.5 9.8 6 12 6H16C18.2 6 20 7.5 20 9.5V16.5C20 19.5 17.3 22 14 22C10.7 22 8 19.5 8 16.5V9.5Z" stroke="currentColor" stroke-width="2.2"/><path d="M11 10.5V16M17 10.5V16M14 6V21.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   platformLabel: "Web · Distributed SQL Cloud Database",

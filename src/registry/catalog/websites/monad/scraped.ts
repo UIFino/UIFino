@@ -102,7 +102,7 @@ export const monadScrapedData: CatalogScrapedData = {
       nameEn: "Minimalist White Header",
       selector: "<header>",
       bbox: "1440 × 106px (y: 0px)",
-      img: "/catalog/monad/sections/01-header.jpg",
+      img: "/catalog/monad/sections/01-header.webp",
       noteZh: "通透无框顶栏呈现 Monad 标志与精简机构级导航，留白从容。",
       noteEn: "Borderless 106px header showcasing the Monad logo mark and restrained navigation."
     },
@@ -113,7 +113,7 @@ export const monadScrapedData: CatalogScrapedData = {
       nameEn: "Institutional Hero & Metrics",
       selector: '<div class="hero-stage">',
       bbox: "1440 × 840px (y: 106px)",
-      img: "/catalog/monad/sections/02-div.jpg",
+      img: "/catalog/monad/sections/02-div.webp",
       noteZh: "清朗冷白画布搭配 54px 主标与细线四列性能数据，彻底摒弃夸张加密霓虹风。",
       noteEn: "Airy cool-white stage pairing a crisp 54px headline with hairline-ruled throughput KPIs."
     },
@@ -124,7 +124,7 @@ export const monadScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Partner Logo Strip",
       selector: "<article>",
       bbox: "1440 × 336px (y: 2298px)",
-      img: "/catalog/monad/sections/03-article.jpg",
+      img: "/catalog/monad/sections/03-article.webp",
       noteZh: "统一灰度处理的金融与基础设施伙伴徽标横排，保持秩序感。",
       noteEn: "Unified monochrome partner marks aligned cleanly across subtle vertical dividers."
     },
@@ -135,7 +135,7 @@ export const monadScrapedData: CatalogScrapedData = {
       nameEn: "Hairline Scale & Data Grid",
       selector: "<article>",
       bbox: "1440 × 840px (y: 2634px)",
-      img: "/catalog/monad/sections/04-article.jpg",
+      img: "/catalog/monad/sections/04-article.webp",
       noteZh: "等宽数字与轻盈背景水印呈现链上交易体量，极具瑞士金融报表气质。",
       noteEn: "Tabular numerals and quiet watermarked scale figures echoing Swiss financial reports."
     },
@@ -146,7 +146,7 @@ export const monadScrapedData: CatalogScrapedData = {
       nameEn: "Builders & Media Gallery",
       selector: "<article>",
       bbox: "1440 × 824px (y: 5268px)",
-      img: "/catalog/monad/sections/05-article.jpg",
+      img: "/catalog/monad/sections/05-article.webp",
       noteZh: "高质感实拍人物与活动卡片为冷峻数据页注入真实温度。",
       noteEn: "Crisp documentary photography balancing the disciplined technical layout with human warmth."
     },
@@ -157,7 +157,7 @@ export const monadScrapedData: CatalogScrapedData = {
       nameEn: "Hairline FAQ & Closing Band",
       selector: "<article>",
       bbox: "1440 × 840px (y: 6092px)",
-      img: "/catalog/monad/sections/06-article.jpg",
+      img: "/catalog/monad/sections/06-article.webp",
       noteZh: "清晰左标右问答布局配 1px 细线分隔与轻快 #E4FF3F / #6E54FF 点缀。",
       noteEn: "Structured split FAQ list separated by 1px dividers with subtle violet and lime cues."
     }

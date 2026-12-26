@@ -10,8 +10,8 @@ export const rolldownScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://rolldown.rs/",
-      desktopImg: "/catalog/rolldown/pages/home-desktop.jpg",
-      mobileImg: "/catalog/rolldown/pages/home-mobile.jpg",
+      desktopImg: "/catalog/rolldown/pages/home-desktop.webp",
+      mobileImg: "/catalog/rolldown/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -115,7 +115,7 @@ export const rolldownScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Bundler Navbar",
       selector: "<header>",
       bbox: "1440 × 81px (y: 0px)",
-      img: "/catalog/rolldown/sections/01-header.jpg",
+      img: "/catalog/rolldown/sections/01-header.webp",
       noteZh: "81px 高暗底顶栏与 1px #3B3440 细线打造精准工程秩序。",
       noteEn: "81px dark bar anchored by the orange flame mark and crisp #3B3440 hairline."
     },
@@ -126,7 +126,7 @@ export const rolldownScrapedData: CatalogScrapedData = {
       nameEn: "Solar Orange Config Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 81px)",
-      img: "/catalog/rolldown/sections/02-hero.jpg",
+      img: "/catalog/rolldown/sections/02-hero.webp",
       noteZh: "60px 负字距白标配右侧高饱和 #ED4D01 代码卡片形成强烈第一印象。",
       noteEn: "Tight 60px typography beside a glowing #ED4D01 orange configuration code preview."
     },
@@ -137,7 +137,7 @@ export const rolldownScrapedData: CatalogScrapedData = {
       nameEn: "Benchmarks & Rollup Hooks",
       selector: "<section>",
       bbox: "1440 × 550px (y: 1050px)",
-      img: "/catalog/rolldown/sections/03-features.jpg",
+      img: "/catalog/rolldown/sections/03-features.webp",
       noteZh: "极简条形图量化打包加速成果，右侧列出完整 Rollup 支持钩子。",
       noteEn: "Direct bundler speed bars paired cleanly with supported Rollup plugin hooks."
     },
@@ -148,7 +148,7 @@ export const rolldownScrapedData: CatalogScrapedData = {
       nameEn: "Esbuild & Vite Isometric Cards",
       selector: "<section>",
       bbox: "1440 × 420px (y: 1600px)",
-      img: "/catalog/rolldown/sections/04-vite.jpg",
+      img: "/catalog/rolldown/sections/04-vite.webp",
       noteZh: "双列暗色等轴插画卡强化下一代统一打包器心智。",
       noteEn: "Dark twin isometric illustrations underscoring esbuild parity and Vite integration."
     },
@@ -159,7 +159,7 @@ export const rolldownScrapedData: CatalogScrapedData = {
       nameEn: "Solar Orange Glow CTA Band",
       selector: "<section>",
       bbox: "1440 × 450px (y: 2660px)",
-      img: "/catalog/rolldown/sections/05-cta.jpg",
+      img: "/catalog/rolldown/sections/05-cta.webp",
       noteZh: "全幅炽橙光束制造强烈收尾高潮，纯白按钮干脆利落。",
       noteEn: "Full-width radial orange beam amplifying the closing Learn more call to action."
     },
@@ -170,7 +170,7 @@ export const rolldownScrapedData: CatalogScrapedData = {
       nameEn: "Dark Open-Source Footer",
       selector: "<footer>",
       bbox: "1440 × 592px (y: 3110px)",
-      img: "/catalog/rolldown/sections/06-footer.jpg",
+      img: "/catalog/rolldown/sections/06-footer.webp",
       noteZh: "592px 沉稳收束全部资源入口与 VoidZero 版权声明。",
       noteEn: "Clean #16171D footer organizing documentation, team, and community links."
     }

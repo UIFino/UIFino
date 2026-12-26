@@ -8,7 +8,7 @@ export const timescaleSpec: CatalogBrandSpec = {
   name: "Timescale (Tiger Data)",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/timescale/cover.jpg",
+  coverImg: "/catalog/timescale/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2.2"/><path d="M9 11L14 14L19 10M9 16L14 19L19 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   platformLabel: "Web · Time-Series & Sensor Postgres Cloud",

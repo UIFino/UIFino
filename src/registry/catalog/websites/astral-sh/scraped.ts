@@ -10,8 +10,8 @@ export const astralShScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://astral.sh/",
-      desktopImg: "/catalog/astral-sh/pages/home-desktop.jpg",
-      mobileImg: "/catalog/astral-sh/pages/home-mobile.jpg",
+      desktopImg: "/catalog/astral-sh/pages/home-desktop.webp",
+      mobileImg: "/catalog/astral-sh/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -89,7 +89,7 @@ export const astralShScrapedData: CatalogScrapedData = {
       nameEn: "Acid-Block Hero",
       selector: "<header>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/astral-sh/sections/01-header.jpg",
+      img: "/catalog/astral-sh/sections/01-header.webp",
       noteZh: "暖白 #F4F4F1 画布铺设 #D7FF64 酸橙几何阶梯块，托起 100px 深梅紫工业标题。",
       noteEn: "Warm #F4F4F1 ground dressed with #D7FF64 stepped blocks framing the 100px deep plum headline."
     },
@@ -100,7 +100,7 @@ export const astralShScrapedData: CatalogScrapedData = {
       nameEn: "Speed Benchmark Chart",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1130px)",
-      img: "/catalog/astral-sh/sections/02-section.jpg",
+      img: "/catalog/astral-sh/sections/02-section.webp",
       noteZh: "苔绿过渡背景内嵌深梅紫性能对比卡片，用酸橙条形图突出 Ruff 极速优势。",
       noteEn: "Sage-olive section nesting a plum benchmark panel with chartreuse bars highlighting Ruff speed."
     },
@@ -111,7 +111,7 @@ export const astralShScrapedData: CatalogScrapedData = {
       nameEn: "Developer Testimonials",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2816px)",
-      img: "/catalog/astral-sh/sections/03-section.jpg",
+      img: "/catalog/astral-sh/sections/03-section.webp",
       noteZh: "干净利落的亮底引述带，展现开源生态重度用户的真实反馈。",
       noteEn: "Clean light testimonial band spotlighting real feedback from open-source Python maintainers."
     },
@@ -122,7 +122,7 @@ export const astralShScrapedData: CatalogScrapedData = {
       nameEn: "Open-Source Manifesto",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3957px)",
-      img: "/catalog/astral-sh/sections/04-section.jpg",
+      img: "/catalog/astral-sh/sections/04-section.webp",
       noteZh: "整屏深梅紫 #261230 留白配合 built in the open| 标题与微量像素方块。",
       noteEn: "Full-width #261230 plum statement featuring built in the open| typography and minimal pixel dots."
     },
@@ -133,7 +133,7 @@ export const astralShScrapedData: CatalogScrapedData = {
       nameEn: "News & ty 1.0 Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5203px)",
-      img: "/catalog/astral-sh/sections/05-section.jpg",
+      img: "/catalog/astral-sh/sections/05-section.webp",
       noteZh: "双卡联动呈现 ASTRAL 品牌字标公告与 ty 类型检查器 1.0 视觉封面。",
       noteEn: "Split feature cards highlighting the ASTRAL announcement and the ty 1.0 type-checker release."
     },
@@ -144,7 +144,7 @@ export const astralShScrapedData: CatalogScrapedData = {
       nameEn: "Plum CTA & Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 6500px)",
-      img: "/catalog/astral-sh/sections/06-footer.jpg",
+      img: "/catalog/astral-sh/sections/06-footer.webp",
       noteZh: "顶部收口于深梅紫转化区与酸橙按键，下方整齐陈列 RUFF/UV/TY 工具徽标与导航链接。",
       noteEn: "Dark plum CTA paired with chartreuse controls above a crisp footer listing RUFF, UV, and TY badges."
     }

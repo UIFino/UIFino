@@ -8,7 +8,7 @@ export const sonderSpec: CatalogBrandSpec = {
   name: "Sonder",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/sonder/cover.jpg",
+  coverImg: "/catalog/sonder/cover.webp",
   logoUrl: "/catalog/sonder/logo.png",
   platformLabel: "Web · Consumer & Travel",
   category: "Consumer & Travel",

@@ -8,7 +8,7 @@ export const ghostSpec: CatalogBrandSpec = {
   name: "Ghost",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/ghost/cover.jpg",
+  coverImg: "/catalog/ghost/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"12\" cy=\"12\" r=\"9.5\" stroke=\"currentColor\" stroke-width=\"2.2\"/><circle cx=\"12\" cy=\"12\" r=\"5\" stroke=\"currentColor\" stroke-width=\"1.3\" opacity=\"0.45\"/></svg>",
   platformLabel: "Web · Independent Publishing Platform",
   category: "Content & Community",

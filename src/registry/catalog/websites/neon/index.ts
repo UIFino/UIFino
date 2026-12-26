@@ -8,7 +8,7 @@ export const neonSpec: CatalogBrandSpec = {
   name: "Neon",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/neon/cover.jpg",
+  coverImg: "/catalog/neon/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#34D59A" d="M27.542.008V28l-10.747-9.508v9.323H0V0zM3.376 24.439H13.42V11.084l10.747 9.508V3.382l-20.79-.005z"/></svg>',
   platformLabel: "Web · Serverless Postgres",

@@ -10,8 +10,8 @@ export const fellowCoffeeScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://fellowproducts.com/",
-      desktopImg: "/catalog/fellow-coffee/pages/home-desktop.jpg",
-      mobileImg: "/catalog/fellow-coffee/pages/home-mobile.jpg",
+      desktopImg: "/catalog/fellow-coffee/pages/home-desktop.webp",
+      mobileImg: "/catalog/fellow-coffee/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -115,7 +115,7 @@ export const fellowCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Announcement & Top Navbar",
       selector: "<header>",
       bbox: "1440 × 99px (y: 0px)",
-      img: "/catalog/fellow-coffee/sections/01-header.jpg",
+      img: "/catalog/fellow-coffee/sections/01-header.webp",
       noteZh: "高 99px，顶部黑条免邮通告衔接清爽白底主导航。",
       noteEn: "99px top bar combining the black free-shipping banner with the white utility navbar."
     },
@@ -126,7 +126,7 @@ export const fellowCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "3-Column Hero Photo Strip",
       selector: "<section>",
       bbox: "1440 × 383px (y: 99px)",
-      img: "/catalog/fellow-coffee/sections/02-section.jpg",
+      img: "/catalog/fellow-coffee/sections/02-section.webp",
       noteZh: "三幅等高咖啡器具与人物实拍无缝并排，杂志质感鲜明。",
       noteEn: "Flush triptych of architectural espresso hardware and lifestyle photography."
     },
@@ -137,7 +137,7 @@ export const fellowCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Holiday Gift Guides Split",
       selector: "<article>",
       bbox: "1440 × 317px (y: 482px)",
-      img: "/catalog/fellow-coffee/sections/03-article.jpg",
+      img: "/catalog/fellow-coffee/sections/03-article.webp",
       noteZh: "左下留白标题与双枚深炭黑胶囊按钮优雅过渡至早餐实拍。",
       noteEn: "Crisp white intro block with twin dark pill buttons paired against studio photography."
     },
@@ -148,7 +148,7 @@ export const fellowCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Shop By Category Grid",
       selector: "<section>",
       bbox: "1440 × 514px (y: 799px)",
-      img: "/catalog/fellow-coffee/sections/04-section.jpg",
+      img: "/catalog/fellow-coffee/sections/04-section.webp",
       noteZh: "浅灰方框衬托调酒、意式机、电水壶与咖啡机四款代表硬件。",
       noteEn: "Clean square studio tiles spotlighting flagship coffee hardware lines."
     },
@@ -159,7 +159,7 @@ export const fellowCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Mixology Set Hero Band",
       selector: "<section>",
       bbox: "1440 × 700px (y: 1313px)",
-      img: "/catalog/fellow-coffee/sections/05-section.jpg",
+      img: "/catalog/fellow-coffee/sections/05-section.webp",
       noteZh: "700px 银灰棚拍构图平衡雕塑感金属光泽与左下简约标题。",
       noteEn: "700px brushed-metal studio banner framing the new Mixology Set launch."
     },
@@ -170,7 +170,7 @@ export const fellowCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Best Sellers Shelf",
       selector: "<div>",
       bbox: "1440 × 617px (y: 2013px)",
-      img: "/catalog/fellow-coffee/sections/06-div.jpg",
+      img: "/catalog/fellow-coffee/sections/06-div.webp",
       noteZh: "统一白灰货架直陈杯壶热销单品、颜色切换圆点与价格。",
       noteEn: "Balanced best-seller row showing crisp silhouettes, swatch dots, and concise metadata."
     }

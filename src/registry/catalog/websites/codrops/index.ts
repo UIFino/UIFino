@@ -8,7 +8,7 @@ export const codropsSpec: CatalogBrandSpec = {
   name: "Codrops",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/codrops/cover.jpg",
+  coverImg: "/catalog/codrops/cover.webp",
   logoUrl: "/catalog/codrops/logo.png",
   platformLabel: "Web · Creative Frontend Publication",
   category: "Media",

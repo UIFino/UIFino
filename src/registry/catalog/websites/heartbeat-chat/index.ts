@@ -8,7 +8,7 @@ export const heartbeatChatSpec: CatalogBrandSpec = {
   name: "Heartbeat",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/heartbeat-chat/cover.jpg",
+  coverImg: "/catalog/heartbeat-chat/cover.webp",
   logoUrl: "/catalog/heartbeat-chat/logo.png",
   platformLabel: "Web · Community",
   category: "Content & Community",

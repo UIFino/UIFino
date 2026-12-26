@@ -112,7 +112,7 @@ export const aikidoSecScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.aikido.dev/pricing",
-      desktopImg: "/catalog/aikido-sec/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/aikido-sec/pages/pricing-desktop.webp",
       mobileImg: "/catalog/aikido-sec/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -191,7 +191,7 @@ export const aikidoSecScrapedData: CatalogScrapedData = {
       nameEn: "Hero Headline & Violet Pill CTA",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/aikido-sec/sections/01-section.jpg",
+      img: "/catalog/aikido-sec/sections/01-section.webp",
       noteZh: "83px 紧凑负字距大标题居中排布，搭配带内高光的 #6551F3 电紫胶囊主按钮与浅底安全界面窗。",
       noteEn: "83px tight-tracked display type centered over a #6551F3 inset-lit pill button and clean product console preview."
     },
@@ -202,7 +202,7 @@ export const aikidoSecScrapedData: CatalogScrapedData = {
       nameEn: "4-Column Efficiency Metrics",
       selector: "<section>",
       bbox: "1440 × 497px (y: 1777px)",
-      img: "/catalog/aikido-sec/sections/02-section.jpg",
+      img: "/catalog/aikido-sec/sections/02-section.webp",
       noteZh: "纯净白底上以四组简洁等距数据量化误报过滤与修复提速，克制零多余色块干扰。",
       noteEn: "Clean white strip quantifying noise reduction and remediation speed across four evenly spaced figures."
     },
@@ -213,7 +213,7 @@ export const aikidoSecScrapedData: CatalogScrapedData = {
       nameEn: "Dark Violet Orbit Narrative",
       selector: "<section>",
       bbox: "1440 × 720px (y: 2274px)",
-      img: "/catalog/aikido-sec/sections/03-section.jpg",
+      img: "/catalog/aikido-sec/sections/03-section.webp",
       noteZh: "从纯白瞬切至 #111111 深黑，借由极细紫色轨道光弧衬托应用架构上下文扫描能力。",
       noteEn: "Crisp shift from white to #111111 charcoal highlighted by a minimalist glowing violet orbital arc."
     },
@@ -224,7 +224,7 @@ export const aikidoSecScrapedData: CatalogScrapedData = {
       nameEn: "Autonomous Remediation Dark Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2994px)",
-      img: "/catalog/aikido-sec/sections/04-section.jpg",
+      img: "/catalog/aikido-sec/sections/04-section.webp",
       noteZh: "延续深黑底板展示从发现漏洞到自动生成修复补丁的闭环时间线与代码 diff 视图。",
       noteEn: "Dark telemetry band illustrating autonomous detection-to-PR patch workflows with hairline borders."
     },
@@ -235,7 +235,7 @@ export const aikidoSecScrapedData: CatalogScrapedData = {
       nameEn: "Code-to-Cloud Split Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3900px)",
-      img: "/catalog/aikido-sec/sections/05-section.jpg",
+      img: "/catalog/aikido-sec/sections/05-section.webp",
       noteZh: "白底与淡紫蓝高光界面框结合，突出从本地提示词开发到生产集群的一站式防护。",
       noteEn: "Clean white stage pairing product messaging with crisp rounded UI cards covering code-to-runtime security."
     },
@@ -246,7 +246,7 @@ export const aikidoSecScrapedData: CatalogScrapedData = {
       nameEn: "Customer Testimonial & Logos",
       selector: "<section>",
       bbox: "1440 × 826px (y: 6833px)",
-      img: "/catalog/aikido-sec/sections/06-section.jpg",
+      img: "/catalog/aikido-sec/sections/06-section.webp",
       noteZh: "白底左图右评布局呈现工程负责人背书，下方齐整排列单色企业客户标志。",
       noteEn: "White split layout featuring an engineering leader video quote anchored by monochrome enterprise marks."
     }

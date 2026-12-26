@@ -8,7 +8,7 @@ export const framerSpec: CatalogBrandSpec = {
   name: "Framer",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/framer/cover.jpg",
+  coverImg: "/catalog/framer/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 3H19V10H12L5 3Z\" fill=\"currentColor\"/><path d=\"M5 10H12L19 17H5V10Z\" fill=\"currentColor\"/><path d=\"M5 17H12V22L5 17Z\" fill=\"currentColor\"/></svg>",
   platformLabel: "Web · Visual Site Builder & AI Agent",
   category: "Content & Community",

@@ -10,7 +10,7 @@ export const teleportScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://goteleport.com/",
-      desktopImg: "/catalog/teleport/pages/home-desktop.jpg",
+      desktopImg: "/catalog/teleport/pages/home-desktop.webp",
       mobileImg: "/catalog/teleport/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -125,8 +125,8 @@ export const teleportScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing/",
       url: "https://goteleport.com/pricing/",
-      desktopImg: "/catalog/teleport/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/teleport/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/teleport/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/teleport/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -175,7 +175,7 @@ export const teleportScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs/",
       url: "https://goteleport.com/docs/",
-      desktopImg: "/catalog/teleport/pages/docs-desktop.jpg",
+      desktopImg: "/catalog/teleport/pages/docs-desktop.webp",
       mobileImg: "/catalog/teleport/pages/docs-mobile.jpg",
       anatomy: [
         {
@@ -228,7 +228,7 @@ export const teleportScrapedData: CatalogScrapedData = {
       nameEn: "Cosmic Indigo Top Header",
       selector: "<header>",
       bbox: "1440 × 117px (y: 0px)",
-      img: "/catalog/teleport/sections/01-header.jpg",
+      img: "/catalog/teleport/sections/01-header.webp",
       noteZh: "117px 深空靛紫透明头部区域，左置 Teleport 齿轮字标，右置浅色描边与高对比行动按钮。",
       noteEn: "117px cosmic-indigo header featuring the gear wordmark left and crisp outlined/solid action buttons right."
     },
@@ -239,7 +239,7 @@ export const teleportScrapedData: CatalogScrapedData = {
       nameEn: "Node Mesh Hero & Logo Strip",
       selector: "<section>",
       bbox: "1440 × 781px (y: 117px)",
-      img: "/catalog/teleport/sections/02-section.jpg",
+      img: "/catalog/teleport/sections/02-section.webp",
       noteZh: "64px 轻朗大标题居中叠加紫色星云拓扑图，下方无缝过渡至白底单色企业客户标志条。",
       noteEn: "64px centered headline over a glowing violet node topology leading into a clean white enterprise logo strip."
     },
@@ -250,7 +250,7 @@ export const teleportScrapedData: CatalogScrapedData = {
       nameEn: "Dark Espresso Risk Band",
       selector: "<section>",
       bbox: "1440 × 714px (y: 898px)",
-      img: "/catalog/teleport/sections/03-section.jpg",
+      img: "/catalog/teleport/sections/03-section.webp",
       noteZh: "突然切换至 #1E1717 深暖褐背景，借由低饱和红点拓扑视觉强调静态密钥泛滥隐患。",
       noteEn: "Deliberate shift to #1E1717 warm espresso paired with sparse crimson nodes framing the credential sprawl problem."
     },
@@ -261,7 +261,7 @@ export const teleportScrapedData: CatalogScrapedData = {
       nameEn: "White Unified Identity Layer",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1612px)",
-      img: "/catalog/teleport/sections/04-section.jpg",
+      img: "/catalog/teleport/sections/04-section.webp",
       noteZh: "回归纯白高可读画布，清晰展示面向人类工程师、机器服务与 AI 智能体的统一认证层。",
       noteEn: "Crisp white surface illustrating unified identity enforcement across human engineers, machines, and AI agents."
     },
@@ -272,7 +272,7 @@ export const teleportScrapedData: CatalogScrapedData = {
       nameEn: "Isometric Zero-Credential Stack",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2762px)",
-      img: "/catalog/teleport/sections/05-section.jpg",
+      img: "/catalog/teleport/sections/05-section.webp",
       noteZh: "深紫 #281E60 与白底交错切分，左侧阐明短时证书优势，右侧以立体层叠图呈现零密钥信任链。",
       noteEn: "High-contrast violet (#281E60) band contrasting short-lived certificate copy against an isometric stacked diagram."
     },
@@ -283,7 +283,7 @@ export const teleportScrapedData: CatalogScrapedData = {
       nameEn: "Violet 3-Column Metrics Strip",
       selector: "<section>",
       bbox: "1440 × 694px (y: 3645px)",
-      img: "/catalog/teleport/sections/06-section.jpg",
+      img: "/catalog/teleport/sections/06-section.webp",
       noteZh: "100%、95% 与 80% 三组大号数据横跨深紫背景，辅以 20% 透明淡紫细线分隔出清晰数据节奏。",
       noteEn: "Oversized 100%, 95%, and 80% impact figures anchored across deep indigo with 20% lavender hairline dividers."
     }

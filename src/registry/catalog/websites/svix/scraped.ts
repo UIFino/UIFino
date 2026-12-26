@@ -162,8 +162,8 @@ export const svixScrapedData: CatalogScrapedData = {
       titleEn: "Guides",
       path: "/guides/",
       url: "https://www.svix.com/guides/",
-      desktopImg: "/catalog/svix/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/svix/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/svix/pages/docs-desktop.webp",
+      mobileImg: "/catalog/svix/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -215,7 +215,7 @@ export const svixScrapedData: CatalogScrapedData = {
       nameEn: "Blueprint Hero & Cobalt Strip",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/svix/sections/01-footer.jpg",
+      img: "/catalog/svix/sections/01-footer.webp",
       noteZh: "80px 紧凑 Neue Haas 标题置于 #E5EBEB 冰灰雾底与 1px 细线格之上，下方嵌入全宽皇家蓝行动条。",
       noteEn: "80px tight Neue Haas hero over #E5EBEB ice-slate blueprint grid anchored by a solid #245CC4 cobalt CTA strip."
     },
@@ -226,7 +226,7 @@ export const svixScrapedData: CatalogScrapedData = {
       nameEn: "Isometric Diagrams & Bento",
       selector: "<section>",
       bbox: "1440 × 1004px (y: 2008px)",
-      img: "/catalog/svix/sections/02-features.jpg",
+      img: "/catalog/svix/sections/02-features.webp",
       noteZh: "冷静工业蓝图灰配线描等距架构图，清晰呈现重试队列与高可用投递机制。",
       noteEn: "Technical blueprint cards featuring monochrome isometric diagrams illustrating reliable webhook delivery."
     },
@@ -237,7 +237,7 @@ export const svixScrapedData: CatalogScrapedData = {
       nameEn: "Dark Code Stage & Security",
       selector: "<section>",
       bbox: "1440 × 1004px (y: 5624px)",
-      img: "/catalog/svix/sections/03-dark-band.jpg",
+      img: "/catalog/svix/sections/03-dark-band.webp",
       noteZh: "局部反转为 #262929 深炭黑代码窗口展示 Webhook 派发 API 与 SOC 2 合规标识。",
       noteEn: "Contrasting #262929 dark panel presenting Geist Mono API snippets alongside enterprise trust badges."
     },
@@ -248,7 +248,7 @@ export const svixScrapedData: CatalogScrapedData = {
       nameEn: "Giant SVIX Banner & Footer",
       selector: "<footer>",
       bbox: "1440 × 1005px (y: 9038px)",
-      img: "/catalog/svix/sections/04-footer.jpg",
+      img: "/catalog/svix/sections/04-footer.webp",
       noteZh: "电光蓝（#2C70FF）底衬巨型 SVIX 字标衔接深炭灰多栏页脚，收尾记忆点鲜明。",
       noteEn: "Electric cobalt #2C70FF closing brand banner stacked directly atop the #262929 sitemap footer."
     }

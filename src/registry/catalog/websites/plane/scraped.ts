@@ -165,7 +165,7 @@ export const planeScrapedData: CatalogScrapedData = {
       nameEn: "Minimal White Header",
       selector: "<header>",
       bbox: "1440 × 58px (y: 0px)",
-      img: "/catalog/plane/sections/01-header.jpg",
+      img: "/catalog/plane/sections/01-header.webp",
       noteZh: "58px 极简纯白顶栏配 1px #E4E6E7 细底边与 8px 圆角深黑按钮。",
       noteEn: "58px white header ruled by a 1px #E4E6E7 border and 8px #090B0C action button."
     },
@@ -176,7 +176,7 @@ export const planeScrapedData: CatalogScrapedData = {
       nameEn: "Sand-Framed Hero Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 58px)",
-      img: "/catalog/plane/sections/02-div.jpg",
+      img: "/catalog/plane/sections/02-div.webp",
       noteZh: "以温润暖沙底 #E7E1D4 包裹冷峻项目管理界面，兼顾克制与温度。",
       noteEn: "Warm #E7E1D4 sand mat framing a crisp product UI shot on bright white."
     },
@@ -187,7 +187,7 @@ export const planeScrapedData: CatalogScrapedData = {
       nameEn: "Dark AI Context Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1975px)",
-      img: "/catalog/plane/sections/03-ai.jpg",
+      img: "/catalog/plane/sections/03-ai.webp",
       noteZh: "大面积 #0E0F10 深炭画布搭配细线分栏展示 AI 上下文理解能力。",
       noteEn: "Rich #0E0F10 dark surface illustrating workspace-grounded AI workflows."
     },
@@ -198,7 +198,7 @@ export const planeScrapedData: CatalogScrapedData = {
       nameEn: "Projects & Wiki Modules",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3652px)",
-      img: "/catalog/plane/sections/04-features.jpg",
+      img: "/catalog/plane/sections/04-features.webp",
       noteZh: "极简亮灰 #FAFAFA 模块配合真实任务列表与多视图界面。",
       noteEn: "Quiet #FAFAFA modules pairing multi-view trackers with Wiki documentation."
     },
@@ -209,7 +209,7 @@ export const planeScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Security Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 7244px)",
-      img: "/catalog/plane/sections/05-security.jpg",
+      img: "/catalog/plane/sections/05-security.webp",
       noteZh: "暗色线框矩阵直观呈现私有化、隔离网与合规认证能力。",
       noteEn: "Dark hairline grid detailing enterprise security, RBAC, and air-gapped hosting."
     },
@@ -220,7 +220,7 @@ export const planeScrapedData: CatalogScrapedData = {
       nameEn: "Oversized Wordmark Footer",
       selector: "<footer>",
       bbox: "1440 × 1100px (y: 10875px)",
-      img: "/catalog/plane/sections/06-footer.jpg",
+      img: "/catalog/plane/sections/06-footer.webp",
       noteZh: "深炭黑多栏站点导航下方以巨幅暗色 Plane 字标收尾。",
       noteEn: "Deep charcoal sitemap anchored by an architectural oversized Plane wordmark."
     }

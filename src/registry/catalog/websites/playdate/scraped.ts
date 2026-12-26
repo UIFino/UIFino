@@ -10,8 +10,8 @@ export const playdateScrapedData: CatalogScrapedData = {
       titleEn: "System Home",
       path: "/",
       url: "https://play.date/",
-      desktopImg: "/catalog/playdate/pages/home-desktop.jpg",
-      mobileImg: "/catalog/playdate/pages/home-mobile.jpg",
+      desktopImg: "/catalog/playdate/pages/home-desktop.webp",
+      mobileImg: "/catalog/playdate/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const playdateScrapedData: CatalogScrapedData = {
       titleEn: "Hardware Shop",
       path: "/shop/",
       url: "https://play.date/shop/",
-      desktopImg: "/catalog/playdate/pages/shop-desktop.jpg",
-      mobileImg: "/catalog/playdate/pages/shop-mobile.jpg",
+      desktopImg: "/catalog/playdate/pages/shop-desktop.webp",
+      mobileImg: "/catalog/playdate/pages/shop-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const playdateScrapedData: CatalogScrapedData = {
       titleEn: "Catalog Games",
       path: "/games/",
       url: "https://play.date/games/",
-      desktopImg: "/catalog/playdate/pages/games-desktop.jpg",
-      mobileImg: "/catalog/playdate/pages/games-mobile.jpg",
+      desktopImg: "/catalog/playdate/pages/games-desktop.webp",
+      mobileImg: "/catalog/playdate/pages/games-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -199,8 +199,8 @@ export const playdateScrapedData: CatalogScrapedData = {
       titleEn: "Developer Hub",
       path: "/dev/",
       url: "https://play.date/dev/",
-      desktopImg: "/catalog/playdate/pages/dev-desktop.jpg",
-      mobileImg: "/catalog/playdate/pages/dev-mobile.jpg",
+      desktopImg: "/catalog/playdate/pages/dev-desktop.webp",
+      mobileImg: "/catalog/playdate/pages/dev-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -265,7 +265,7 @@ export const playdateScrapedData: CatalogScrapedData = {
       nameEn: "Pixel-Icon Slate Bar & Shop Pill",
       selector: "<header>",
       bbox: "1440 × 59px (y: 0px)",
-      img: "/catalog/playdate/sections/01-header.jpg",
+      img: "/catalog/playdate/sections/01-header.webp",
       noteZh: "#7A8085 板岩蓝灰顶栏，每个文字入口前置精致像素小图标，最右以 #6C00FF 高饱和紫胶囊收束。",
       noteEn: "59px slate topbar pairing custom 1-bit pixel icons beside each link with a #6C00FF `Shop` pill."
     },
@@ -276,7 +276,7 @@ export const playdateScrapedData: CatalogScrapedData = {
       nameEn: "Chrome-Yellow Handheld & Wordmark",
       selector: "<section>",
       bbox: "1440 × 920px (y: 60px)",
-      img: "/catalog/playdate/sections/02-section.jpg",
+      img: "/catalog/playdate/sections/02-section.webp",
       noteZh: "正面悬浮铬黄掌机配黑白像素游戏画面与第三季斜角贴纸，下压三行白字导语与巨幅黄色品牌字。",
       noteEn: "Centered Playdate handheld showing 1-bit pixel art above white Roobert lead copy and oversized yellow `playdate` type."
     },
@@ -287,7 +287,7 @@ export const playdateScrapedData: CatalogScrapedData = {
       nameEn: "Exploded Industrial Anatomy Band",
       selector: "<section>",
       bbox: "1440 × 920px (y: 1744px)",
-      img: "/catalog/playdate/sections/03-section.jpg",
+      img: "/catalog/playdate/sections/03-section.webp",
       noteZh: "#FFC833 纯正铬黄整屏背景上，左列粗黑体讲述反射式屏幕原理，右侧斜向展开主板、扬声器与摇柄爆炸图。",
       noteEn: "#FFC833 full-bleed band pairing `The System.` / `The Design.` copy with an isometric exploded hardware render."
     },
@@ -298,7 +298,7 @@ export const playdateScrapedData: CatalogScrapedData = {
       nameEn: "Season One 24-Game 1-Bit Matrix",
       selector: "<section>",
       bbox: "1440 × 920px (y: 4309px)",
-      img: "/catalog/playdate/sections/04-section.jpg",
+      img: "/catalog/playdate/sections/04-section.webp",
       noteZh: "内置防剧透模糊开关按钮，下方以紧凑三列网格陈列二十四款高反差黑白点阵游戏标题卡。",
       noteEn: "`Wait! No spoilers, please!` toggle pill above a dense 3-column grid of 1-bit monochrome game title cards."
     },
@@ -309,7 +309,7 @@ export const playdateScrapedData: CatalogScrapedData = {
       nameEn: "Dark Carbon Blueprint Spec Matrix",
       selector: "<section>",
       bbox: "1440 × 920px (y: 10150px)",
-      img: "/catalog/playdate/sections/05-section.jpg",
+      img: "/catalog/playdate/sections/05-section.webp",
       noteZh: "#212223 暗炭背景两侧若隐若现掌机工程线框图，中央以黄色小图标分两列详列处理器、内存与接口规格。",
       noteEn: "#212223 dark-slate spec table flanked by faint CAD wireframes and accented with #FFC833 technical icons."
     },
@@ -320,7 +320,7 @@ export const playdateScrapedData: CatalogScrapedData = {
       nameEn: "Electric-Purple Orthographic Footer",
       selector: "<footer>",
       bbox: "1440 × 1099px (y: 12904px)",
-      img: "/catalog/playdate/sections/06-footer.jpg",
+      img: "/catalog/playdate/sections/06-footer.webp",
       noteZh: "#6C00FF 高饱和电光紫底板上平铺掌机正背侧底工程四视图，下方居中白色齿轮 Panic 徽标与四列链接。",
       noteEn: "#6C00FF electric-purple finale staging orthographic Playdate views above the white Panic badge and 4-column links."
     }

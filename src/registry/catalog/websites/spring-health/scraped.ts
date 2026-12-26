@@ -10,8 +10,8 @@ export const springHealthScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.springhealth.com/",
-      desktopImg: "/catalog/spring-health/pages/home-desktop.jpg",
-      mobileImg: "/catalog/spring-health/pages/home-mobile.jpg",
+      desktopImg: "/catalog/spring-health/pages/home-desktop.webp",
+      mobileImg: "/catalog/spring-health/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -128,7 +128,7 @@ export const springHealthScrapedData: CatalogScrapedData = {
       nameEn: "Family Portrait Hero & Search",
       selector: "<div>",
       bbox: "1440 × 750px (y: 0px)",
-      img: "/catalog/spring-health/sections/01-div.jpg",
+      img: "/catalog/spring-health/sections/01-div.webp",
       noteZh: "全幅暖光家庭摄影叠置白字标题、邮编与保险下拉搜索条，右上角搭配亮薄荷绿主按钮。",
       noteEn: "Full-bleed warm portrait photo overlaid with crisp white display type, inline coverage finder, and mint Get started CTA."
     },
@@ -139,7 +139,7 @@ export const springHealthScrapedData: CatalogScrapedData = {
       nameEn: "Transparent Pricing Card Row",
       selector: "<section>",
       bbox: "1440 × 620px (y: 750px)",
-      img: "/catalog/spring-health/sections/02-section.jpg",
+      img: "/catalog/spring-health/sections/02-section.webp",
       noteZh: "白底三栏对比保险、雇主福利与自费区间，字阶清晰克制且留白充分。",
       noteEn: "Clean white three-column breakdown contrasting insurance, employer benefits, and self-pay estimates."
     },
@@ -150,7 +150,7 @@ export const springHealthScrapedData: CatalogScrapedData = {
       nameEn: "Payment & Insurer Logo Strip",
       selector: "<section>",
       bbox: "1440 × 74px (y: 1370px)",
-      img: "/catalog/spring-health/sections/03-section.jpg",
+      img: "/catalog/spring-health/sections/03-section.webp",
       noteZh: "紧凑 74px 水平徽标行承载 Visa、Mastercard 及 HSA/FSA 标识。",
       noteEn: "Compact 74px horizontal row featuring Visa, Mastercard, and HSA/FSA badges."
     },
@@ -161,7 +161,7 @@ export const springHealthScrapedData: CatalogScrapedData = {
       nameEn: "Weekly Available Providers",
       selector: "<div>",
       bbox: "1440 × 507px (y: 1444px)",
-      img: "/catalog/spring-health/sections/04-div.jpg",
+      img: "/catalog/spring-health/sections/04-div.webp",
       noteZh: "左侧深翡翠绿主按钮衔接右侧医师头像专科卡片，直观降低首诊门槛。",
       noteEn: "Deep emerald Find your match button paired with specialty clinician portrait tiles."
     },
@@ -172,7 +172,7 @@ export const springHealthScrapedData: CatalogScrapedData = {
       nameEn: "Deep Forest Outcomes Band",
       selector: "<section>",
       bbox: "1440 × 668px (y: 1951px)",
-      img: "/catalog/spring-health/sections/05-section.jpg",
+      img: "/catalog/spring-health/sections/05-section.webp",
       noteZh: "#01382E 深森绿通栏以 #8DFF9D 薄荷绿数据突出高可信度临床改善表现。",
       noteEn: "High-contrast #01382E band highlighting clinical proof metrics in crisp mint #8DFF9D."
     },
@@ -183,7 +183,7 @@ export const springHealthScrapedData: CatalogScrapedData = {
       nameEn: "Unified Care Options Showcase",
       selector: "<div>",
       bbox: "1440 × 840px (y: 2619px)",
-      img: "/catalog/spring-health/sections/06-div.jpg",
+      img: "/catalog/spring-health/sections/06-div.webp",
       noteZh: "结合柔和米白底块与真实界面演示，清晰分层介绍心理咨询与药物管理。",
       noteEn: "Warm cream and white blocks combining product previews with approachable care-plan explanations."
     }

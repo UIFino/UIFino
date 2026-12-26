@@ -115,7 +115,7 @@ export const bearNotesScrapedData: CatalogScrapedData = {
       nameEn: "Hero & Multi-Device Preview",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/bear-notes/sections/01-section.jpg",
+      img: "/catalog/bear-notes/sections/01-section.webp",
       noteZh: "简洁留白配经典小熊图标与绯红点缀，直白呈现 Mac/iOS/Web 全端写作界面。",
       noteEn: "Clean white stage with crimson Bear mark spotlighting native Mac, iOS, and web apps."
     },
@@ -126,7 +126,7 @@ export const bearNotesScrapedData: CatalogScrapedData = {
       nameEn: "Apple Award Laurel Strip",
       selector: "<section>",
       bbox: "1440 × 131px (y: 1440px)",
-      img: "/catalog/bear-notes/sections/02-section.jpg",
+      img: "/catalog/bear-notes/sections/02-section.webp",
       noteZh: "极简低饱和徽章展现苹果设计奖等口碑荣誉。",
       noteEn: "Subtle monochrome laurel strip honoring Apple Design Award recognition."
     },
@@ -137,7 +137,7 @@ export const bearNotesScrapedData: CatalogScrapedData = {
       nameEn: "Write Naturally Banner",
       selector: "<section>",
       bbox: "1440 × 567px (y: 1571px)",
-      img: "/catalog/bear-notes/sections/03-section.jpg",
+      img: "/catalog/bear-notes/sections/03-section.webp",
       noteZh: "轻快有机粉彩色带衬托舒缓的写作节奏。",
       noteEn: "Soft pastel curved accents introducing Bear's distraction-free writing philosophy."
     },
@@ -148,7 +148,7 @@ export const bearNotesScrapedData: CatalogScrapedData = {
       nameEn: "Seamless Markdown & Tags",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2138px)",
-      img: "/catalog/bear-notes/sections/04-section.jpg",
+      img: "/catalog/bear-notes/sections/04-section.webp",
       noteZh: "柔和浅灰底叠加有机色块演示所见即所得排版与多级标签。",
       noteEn: "Cool mist backdrops paired with playful shapes highlighting Markdown and nested tags."
     },
@@ -159,7 +159,7 @@ export const bearNotesScrapedData: CatalogScrapedData = {
       nameEn: "Advanced Feature Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4897px)",
-      img: "/catalog/bear-notes/sections/05-section.jpg",
+      img: "/catalog/bear-notes/sections/05-section.webp",
       noteZh: "双列卡片条理清晰地列出同步、手绘、公式与 Web 版特性。",
       noteEn: "Clean two-column grid covering sync, sketching, math formulas, and Bear Web."
     },
@@ -170,7 +170,7 @@ export const bearNotesScrapedData: CatalogScrapedData = {
       nameEn: "Free vs Bear Pro Pricing",
       selector: "<section>",
       bbox: "1440 × 840px (y: 7117px)",
-      img: "/catalog/bear-notes/sections/06-section.jpg",
+      img: "/catalog/bear-notes/sections/06-section.webp",
       noteZh: "透明朴素的双栏对照，搭配醒目的绯红色订阅标签。",
       noteEn: "Honest dual-plan comparison anchored by crimson Bear Pro badges and clear pricing."
     }

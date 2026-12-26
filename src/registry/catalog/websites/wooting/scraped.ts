@@ -10,8 +10,8 @@ export const wootingScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://wooting.io/",
-      desktopImg: "/catalog/wooting/pages/home-desktop.jpg",
-      mobileImg: "/catalog/wooting/pages/home-mobile.jpg",
+      desktopImg: "/catalog/wooting/pages/home-desktop.webp",
+      mobileImg: "/catalog/wooting/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const wootingScrapedData: CatalogScrapedData = {
       nameEn: "Minimal White Global Header",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/wooting/sections/01-header.jpg",
+      img: "/catalog/wooting/sections/01-header.webp",
       noteZh: "高 64px，框形 W 矢量标志配清爽频道链与驱动入口。",
       noteEn: "64px crisp white navbar aligning the boxed W logo, focused links, and Wootility launcher."
     },
@@ -113,7 +113,7 @@ export const wootingScrapedData: CatalogScrapedData = {
       nameEn: "Rounded Black 80HE+ Hero",
       selector: "<section>",
       bbox: "1440 × 826px (y: 64px)",
-      img: "/catalog/wooting/sections/02-hero.jpg",
+      img: "/catalog/wooting/sections/02-hero.webp",
       noteZh: "深黑圆角画框托出磁轴键盘斜拍与醒目琥珀黄按钮。",
       noteEn: "Inset rounded dark stage framing the 80HE+ keyboard above a single #FFB900 amber CTA."
     },
@@ -124,7 +124,7 @@ export const wootingScrapedData: CatalogScrapedData = {
       nameEn: "Our Keyboards 3-Col Grid",
       selector: "<section>",
       bbox: "1440 × 720px (y: 1050px)",
-      img: "/catalog/wooting/sections/03-keyboards.jpg",
+      img: "/catalog/wooting/sections/03-keyboards.webp",
       noteZh: "浅灰圆角卡片统一列出价格、轴体与 8kHz 轮询率要点。",
       noteEn: "Balanced three-column hardware cards pairing cutouts with crisp spec bullets and icons."
     },
@@ -135,7 +135,7 @@ export const wootingScrapedData: CatalogScrapedData = {
       nameEn: "Wootility Software Band",
       selector: "<section>",
       bbox: "1440 × 780px (y: 2400px)",
-      img: "/catalog/wooting/sections/04-wootility.jpg",
+      img: "/catalog/wooting/sections/04-wootility.webp",
       noteZh: "整块深炭黑容器实机演示免安装网页改键界面。",
       noteEn: "Dark feature card showcasing real-time rapid-trigger customization inside Wootility."
     },
@@ -146,7 +146,7 @@ export const wootingScrapedData: CatalogScrapedData = {
       nameEn: "News & Updates Card Row",
       selector: "<section>",
       bbox: "1440 × 670px (y: 3180px)",
-      img: "/catalog/wooting/sections/05-news.jpg",
+      img: "/catalog/wooting/sections/05-news.webp",
       noteZh: "透明展示键盘开发进展、返修翻新与软件版本公告。",
       noteEn: "Transparent three-column blog strip covering firmware releases and product updates."
     },
@@ -157,7 +157,7 @@ export const wootingScrapedData: CatalogScrapedData = {
       nameEn: "Amber Input & White Footer",
       selector: "<footer>",
       bbox: "1440 × 868px (y: 4950px)",
-      img: "/catalog/wooting/sections/06-footer.jpg",
+      img: "/catalog/wooting/sections/06-footer.webp",
       noteZh: "清爽白底页脚用 #FFB900 订阅按钮精准收尾。",
       noteEn: "Airy white directory footer punctuated by a signature amber-gold subscribe control."
     }

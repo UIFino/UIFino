@@ -10,7 +10,7 @@ export const paddleScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.paddle.com/",
-      desktopImg: "/catalog/paddle/pages/home-desktop.jpg",
+      desktopImg: "/catalog/paddle/pages/home-desktop.webp",
       mobileImg: "/catalog/paddle/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -99,8 +99,8 @@ export const paddleScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.paddle.com/pricing",
-      desktopImg: "/catalog/paddle/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/paddle/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/paddle/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/paddle/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -178,7 +178,7 @@ export const paddleScrapedData: CatalogScrapedData = {
       nameEn: "Announcement Bar & Porcelain Header",
       selector: "<header>",
       bbox: "1440 × 140px (y: 0px)",
-      img: "/catalog/paddle/sections/01-header.jpg",
+      img: "/catalog/paddle/sections/01-header.webp",
       noteZh: "40px #D6CBB6 暖灰褐公告带配电光黄 LAUNCH 胶囊，下方 100px 顶栏呈现 Paddle 星标字标、六列极简链接与炭黑黄标主钮。",
       noteEn: "40px #D6CBB6 taupe announcement strip with electric-yellow LAUNCH tag above a 100px header pairing the Paddle mark, six clean links, and charcoal CTA."
     },
@@ -189,7 +189,7 @@ export const paddleScrapedData: CatalogScrapedData = {
       nameEn: "Centered Condensed Serif Hero",
       selector: "<section>",
       bbox: "1440 × 408px (y: 140px)",
-      img: "/catalog/paddle/sections/02-div.jpg",
+      img: "/catalog/paddle/sections/02-div.webp",
       noteZh: "64px Serrif Condensed 紧行高衬线标题置于 #F9F8F7 瓷白底板正中，炭黑黄标 Book a demo 与暖沙 Get started 双按钮并列对齐。",
       noteEn: "64px Serrif Condensed headline centered on #F9F8F7 porcelain canvas above paired charcoal Book a demo and warm-sand Get started buttons."
     },
@@ -200,7 +200,7 @@ export const paddleScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Software Logo Strip",
       selector: "<section>",
       bbox: "1440 × 118px (y: 548px)",
-      img: "/catalog/paddle/sections/03-div.jpg",
+      img: "/catalog/paddle/sections/03-div.webp",
       noteZh: "纯炭黑单色排布 HUBX、MacPaw、Runna 与 GeoGuessr 客户徽标，留白充裕，克制不抢主视觉重心。",
       noteEn: "Generously spaced monochrome charcoal brand marks (HUBX, MacPaw, Runna, GeoGuessr) reinforcing software Merchant of Record trust."
     },
@@ -211,7 +211,7 @@ export const paddleScrapedData: CatalogScrapedData = {
       nameEn: "Platform Condensed Serif Title Band",
       selector: "<section>",
       bbox: "1440 × 98px (y: 666px)",
-      img: "/catalog/paddle/sections/04-div.jpg",
+      img: "/catalog/paddle/sections/04-div.webp",
       noteZh: "48px Serrif Condensed 居中大标题 Merchant of Record platform 引出下方三张叠层暖灰产品大卡。",
       noteEn: "Centered 48px Serrif Condensed section title introducing the three stacked warm-stone Merchant of Record product panels."
     },
@@ -222,7 +222,7 @@ export const paddleScrapedData: CatalogScrapedData = {
       nameEn: "Billing Oatmeal Card & Dark Checkout UI",
       selector: "<section>",
       bbox: "1440 × 615px (y: 764px)",
-      img: "/catalog/paddle/sections/05-div.jpg",
+      img: "/catalog/paddle/sections/05-div.webp",
       noteZh: "#EBE7DF 暖燕麦圆角卡片左侧放置衬线说明与纯白按钮，右侧以深炭手机端与桌面端结账实景图制造强烈明暗反差。",
       noteEn: "#EBE7DF warm-stone panel contrasting left editorial copy and white button against high-contrast dark mobile and desktop checkout UI mockups."
     },
@@ -233,7 +233,7 @@ export const paddleScrapedData: CatalogScrapedData = {
       nameEn: "ProfitWell Revenue Telemetry Card",
       selector: "<article>",
       bbox: "1440 × 575px (y: 1379px)",
-      img: "/catalog/paddle/sections/06-article.jpg",
+      img: "/catalog/paddle/sections/06-article.webp",
       noteZh: "沿用暖燕麦底卡左文右图节奏，右侧嵌入深色底 MRR 趋势与订阅净留存折线图，兼顾出版级温度与数据密度。",
       noteEn: "Continues the warm-stone split card cadence, embedding a dark-mode MRR and subscription growth chart on the right."
     }

@@ -8,7 +8,7 @@ export const pasteAppSpec: CatalogBrandSpec = {
   name: "Paste",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/paste-app/cover.jpg",
+  coverImg: "/catalog/paste-app/cover.webp",
   logoUrl: "/catalog/paste-app/logo.png",
   platformLabel: "Web · macOS Clipboard",
   category: "Productivity",

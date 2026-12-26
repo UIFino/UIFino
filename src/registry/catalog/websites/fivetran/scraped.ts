@@ -10,7 +10,7 @@ export const fivetranScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.fivetran.com/",
-      desktopImg: "/catalog/fivetran/pages/home-desktop.jpg",
+      desktopImg: "/catalog/fivetran/pages/home-desktop.webp",
       mobileImg: "/catalog/fivetran/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -99,7 +99,7 @@ export const fivetranScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.fivetran.com/pricing",
-      desktopImg: "/catalog/fivetran/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/fivetran/pages/pricing-desktop.webp",
       mobileImg: "/catalog/fivetran/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -178,7 +178,7 @@ export const fivetranScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Global Header",
       selector: "<header>",
       bbox: "1440 × 114px (y: 0px)",
-      img: "/catalog/fivetran/sections/01-header.jpg",
+      img: "/catalog/fivetran/sections/01-header.webp",
       noteZh: "清晰呈现斜线几何 Fivetran 蓝标、导航下拉菜单与 4px 圆角主按钮。",
       noteEn: "Clean white enterprise header pairing the geometric Fivetran mark with crisp blue CTA."
     },
@@ -189,7 +189,7 @@ export const fivetranScrapedData: CatalogScrapedData = {
       nameEn: "Navy Announcement Strip",
       selector: "<section>",
       bbox: "1440 × 56px (y: 114px)",
-      img: "/catalog/fivetran/sections/02-section.jpg",
+      img: "/catalog/fivetran/sections/02-section.webp",
       noteZh: "紧贴导航下方的深蓝高反差细条，承载核心发布会与报告入口。",
       noteEn: "Compact high-contrast #001525 ribbon directly beneath the header."
     },
@@ -200,7 +200,7 @@ export const fivetranScrapedData: CatalogScrapedData = {
       nameEn: "AI Data Connection Hero",
       selector: "<section>",
       bbox: "1440 × 645px (y: 166px)",
-      img: "/catalog/fivetran/sections/03-section.jpg",
+      img: "/catalog/fivetran/sections/03-section.webp",
       noteZh: "留白充沛的纯白居中构图突出 60px 主标题与连接器徽标。",
       noteEn: "Spacious centered hero pairing 60px tight Inter typography with connector badges."
     },
@@ -211,7 +211,7 @@ export const fivetranScrapedData: CatalogScrapedData = {
       nameEn: "AI Leader Logo Bar",
       selector: "<section>",
       bbox: "1440 × 170px (y: 811px)",
-      img: "/catalog/fivetran/sections/04-section.jpg",
+      img: "/catalog/fivetran/sections/04-section.webp",
       noteZh: "横向单排规整排列 OpenAI、Pfizer 等标杆企业标识。",
       noteEn: "Clean single-row enterprise trust strip highlighting AI and global data leaders."
     },
@@ -222,7 +222,7 @@ export const fivetranScrapedData: CatalogScrapedData = {
       nameEn: "Connector Icon Matrix",
       selector: "<section>",
       bbox: "1440 × 556px (y: 981px)",
-      img: "/catalog/fivetran/sections/05-section.jpg",
+      img: "/catalog/fivetran/sections/05-section.webp",
       noteZh: "以极简淡灰方格有序展现数百个开箱即用数据源生态。",
       noteEn: "Grid of crisp integration tiles highlighting automated zero-maintenance connectors."
     },
@@ -233,7 +233,7 @@ export const fivetranScrapedData: CatalogScrapedData = {
       nameEn: "Deep Navy Governance Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1537px)",
-      img: "/catalog/fivetran/sections/06-section.jpg",
+      img: "/catalog/fivetran/sections/06-section.webp",
       noteZh: "纯白过渡到深海蓝 #001525，增强安全与可观测 UI 截图层次。",
       noteEn: "High-authority #001525 band framing dark-UI pipeline lineage and trust controls."
     }

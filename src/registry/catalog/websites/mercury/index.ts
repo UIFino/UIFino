@@ -8,7 +8,7 @@ export const mercurySpec: CatalogBrandSpec = {
   name: "Mercury",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/mercury/cover.jpg",
+  coverImg: "/catalog/mercury/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"12\" cy=\"12\" r=\"9.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"12\" cy=\"5.2\" r=\"1.4\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"18.8\" r=\"1.4\" fill=\"currentColor\"/><circle cx=\"5.2\" cy=\"12\" r=\"1.4\" fill=\"currentColor\"/><circle cx=\"18.8\" cy=\"12\" r=\"1.4\" fill=\"currentColor\"/></svg>",
   platformLabel: "Web · Startup Business Banking",
   category: "Fintech",

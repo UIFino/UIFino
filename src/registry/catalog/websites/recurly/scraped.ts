@@ -152,7 +152,7 @@ export const recurlyScrapedData: CatalogScrapedData = {
       nameEn: "Yellow Subscription Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/recurly/sections/01-div.jpg",
+      img: "/catalog/recurly/sections/01-div.webp",
       noteZh: "#FFD706 明黄底板与纯黑文字形成 13.87:1 极致可读反差，搭配产品界面浮卡。",
       noteEn: "Electric #FFD706 yellow canvas achieving 13.87:1 contrast with #0D0D0B ink and crisp UI previews."
     },
@@ -163,7 +163,7 @@ export const recurlyScrapedData: CatalogScrapedData = {
       nameEn: "Noir Partner Logo Strip",
       selector: "<div>",
       bbox: "1440 × 152px (y: 909px)",
-      img: "/catalog/recurly/sections/02-div.jpg",
+      img: "/catalog/recurly/sections/02-div.webp",
       noteZh: "紧凑高对比黑底徽标带稳稳承接明黄首屏，展现 Twitch / Paramount 等订阅客户。",
       noteEn: "High-contrast black partner bar grounding the yellow hero with global subscription brands."
     },
@@ -174,7 +174,7 @@ export const recurlyScrapedData: CatalogScrapedData = {
       nameEn: "Dark Intelligence Value Band",
       selector: "<div>",
       bbox: "1440 × 528px (y: 1061px)",
-      img: "/catalog/recurly/sections/03-div.jpg",
+      img: "/catalog/recurly/sections/03-div.webp",
       noteZh: "大留白暗底居中聚焦 Subscription intelligence built for action 品牌主张。",
       noteEn: "Generously spaced dark band spotlighting Recurly's core action-intelligence positioning."
     },
@@ -185,7 +185,7 @@ export const recurlyScrapedData: CatalogScrapedData = {
       nameEn: "Cream Billing Flow Split",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1589px)",
-      img: "/catalog/recurly/sections/04-div.jpg",
+      img: "/catalog/recurly/sections/04-div.webp",
       noteZh: "回归清爽白底与清晰产品截图，平衡顶部高饱和明黄的视觉能量。",
       noteEn: "Calm light workflow section balancing the bold yellow hero energy."
     },
@@ -196,7 +196,7 @@ export const recurlyScrapedData: CatalogScrapedData = {
       nameEn: "Recovery & Analytics Module",
       selector: "<div>",
       bbox: "1440 × 840px (y: 2617px)",
-      img: "/catalog/recurly/sections/05-div.jpg",
+      img: "/catalog/recurly/sections/05-div.webp",
       noteZh: "细腻浅黄与蓝白提示色块衬托真实账单恢复界面预览。",
       noteEn: "Restrained yellow and mist UI highlights framing authentic revenue-recovery screens."
     },
@@ -207,7 +207,7 @@ export const recurlyScrapedData: CatalogScrapedData = {
       nameEn: "Yellow-Black Summit Banner",
       selector: "<div>",
       bbox: "1440 × 680px (y: 3657px)",
-      img: "/catalog/recurly/sections/06-div.jpg",
+      img: "/catalog/recurly/sections/06-div.webp",
       noteZh: "极具品牌辨识度的黑黄几何海报式横幅，强化全站色彩记忆点。",
       noteEn: "Bold yellow-and-black poster-style promo band reinforcing brand color recall."
     }

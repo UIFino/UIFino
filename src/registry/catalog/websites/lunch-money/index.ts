@@ -8,7 +8,7 @@ export const lunchMoneySpec: CatalogBrandSpec = {
   name: "Lunch Money",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/lunch-money/cover.jpg",
+  coverImg: "/catalog/lunch-money/cover.webp",
   logoUrl: "/catalog/lunch-money/logo.png",
   platformLabel: "Web · Personal Finance",
   category: "Fintech",

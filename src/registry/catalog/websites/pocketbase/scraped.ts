@@ -10,8 +10,8 @@ export const pocketbaseScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://pocketbase.io/",
-      desktopImg: "/catalog/pocketbase/pages/home-desktop.jpg",
-      mobileImg: "/catalog/pocketbase/pages/home-mobile.jpg",
+      desktopImg: "/catalog/pocketbase/pages/home-desktop.webp",
+      mobileImg: "/catalog/pocketbase/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const pocketbaseScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://pocketbase.io/docs",
-      desktopImg: "/catalog/pocketbase/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/pocketbase/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/pocketbase/pages/docs-desktop.webp",
+      mobileImg: "/catalog/pocketbase/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -126,7 +126,7 @@ export const pocketbaseScrapedData: CatalogScrapedData = {
       nameEn: "Sky-Ice Minimal Header",
       selector: "<header>",
       bbox: "1440 × 75px (y: 0px)",
-      img: "/catalog/pocketbase/sections/01-header.jpg",
+      img: "/catalog/pocketbase/sections/01-header.webp",
       noteZh: "清爽无冗余的 #B8DBE5 冰蓝顶栏与锐利 2px 炭黑描边按钮。",
       noteEn: "Calm #B8DBE5 header pairing the PB mark with sharp 2px bordered controls."
     },
@@ -137,7 +137,7 @@ export const pocketbaseScrapedData: CatalogScrapedData = {
       nameEn: "Single-File Backend Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 75px)",
-      img: "/catalog/pocketbase/sections/02-footer.jpg",
+      img: "/catalog/pocketbase/sections/02-footer.webp",
       noteZh: "直接呈现后台管理面板实景截图与在线体验入口。",
       noteEn: "Spotlights the embedded real-time admin UI directly in the opening viewport."
     },
@@ -148,7 +148,7 @@ export const pocketbaseScrapedData: CatalogScrapedData = {
       nameEn: "Features & SDK Demo",
       selector: "<section>",
       bbox: "1440 × 750px (y: 780px)",
-      img: "/catalog/pocketbase/sections/03-features.jpg",
+      img: "/catalog/pocketbase/sections/03-features.webp",
       noteZh: "简洁黑白灰排版突出单文件 SQLite 实时引擎与客户端代码。",
       noteEn: "Clear monochrome typography framing embedded SQLite, auth, and JS SDK snippets."
     },
@@ -159,7 +159,7 @@ export const pocketbaseScrapedData: CatalogScrapedData = {
       nameEn: "Frontend Logos & Footer",
       selector: "<footer>",
       bbox: "1440 × 750px (y: 1545px)",
-      img: "/catalog/pocketbase/sections/04-stack.jpg",
+      img: "/catalog/pocketbase/sections/04-stack.webp",
       noteZh: "直观展示五大前端生态徽标并平稳落于简洁开源页脚。",
       noteEn: "Compact ecosystem logo strip leading into the calm open-source footer."
     }

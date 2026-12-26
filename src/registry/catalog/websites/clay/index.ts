@@ -8,7 +8,7 @@ export const claySpec: CatalogBrandSpec = {
   name: "Clay",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/clay/cover.jpg",
+  coverImg: "/catalog/clay/cover.webp",
   logoUrl: "/catalog/clay/logo.png",
   platformLabel: "Web · GTM Data & Revenue Systems",
   category: "Enterprise",

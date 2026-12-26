@@ -10,8 +10,8 @@ export const trunkScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://trunk.io/",
-      desktopImg: "/catalog/trunk/pages/home-desktop.jpg",
-      mobileImg: "/catalog/trunk/pages/home-mobile.jpg",
+      desktopImg: "/catalog/trunk/pages/home-desktop.webp",
+      mobileImg: "/catalog/trunk/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -112,7 +112,7 @@ export const trunkScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://trunk.io/pricing",
-      desktopImg: "/catalog/trunk/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/trunk/pages/pricing-desktop.webp",
       mobileImg: "/catalog/trunk/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -191,7 +191,7 @@ export const trunkScrapedData: CatalogScrapedData = {
       nameEn: "White & Emerald CI Hero",
       selector: "<div>",
       bbox: "1440 × 381px (y: 0px)",
-      img: "/catalog/trunk/sections/01-div.jpg",
+      img: "/catalog/trunk/sections/01-div.webp",
       noteZh: "纯白画布叠加 56px 粗体黑字 Faster, cheaper, green CI，以 #4ADE80 荧光绿视觉线形成极强反差。",
       noteEn: "Stark white hero pairing 56px bold black copy with signature #4ADE80 emerald highlights."
     },
@@ -202,7 +202,7 @@ export const trunkScrapedData: CatalogScrapedData = {
       nameEn: "Customer Logos Transition",
       selector: "<div>",
       bbox: "1440 × 484px (y: 381px)",
-      img: "/catalog/trunk/sections/02-div.jpg",
+      img: "/catalog/trunk/sections/02-div.webp",
       noteZh: "Brex、Ramp、Zillow 等一线研发团队单色徽标带，完成从白底到暗底的节奏转换。",
       noteEn: "Monochrome logo bar bridging the crisp white hero into the obsidian engineering showcase."
     },
@@ -213,7 +213,7 @@ export const trunkScrapedData: CatalogScrapedData = {
       nameEn: "Dynamic CI Job Selection",
       selector: "<div>",
       bbox: "1440 × 840px (y: 865px)",
-      img: "/catalog/trunk/sections/03-div.jpg",
+      img: "/catalog/trunk/sections/03-div.webp",
       noteZh: "45px 白字标题配合真实 CI 作业 DAG 筛选可视化与 1px #232323 细框。",
       noteEn: "45px white headline over dark hairline CI dependency and selective execution previews."
     },
@@ -224,7 +224,7 @@ export const trunkScrapedData: CatalogScrapedData = {
       nameEn: "Parallel Merge Queue Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1879px)",
-      img: "/catalog/trunk/sections/04-div.jpg",
+      img: "/catalog/trunk/sections/04-div.webp",
       noteZh: "清晰展示多分支并行测试队列与智能批量合并状态。",
       noteEn: "High-density dark dashboard depicting parallel merge queues and batch testing pipelines."
     },
@@ -235,7 +235,7 @@ export const trunkScrapedData: CatalogScrapedData = {
       nameEn: "Flaky Test Quarantine Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 2858px)",
-      img: "/catalog/trunk/sections/05-div.jpg",
+      img: "/catalog/trunk/sections/05-div.webp",
       noteZh: "深灰面板嵌入实时失败率曲线与自动隔离状态提示。",
       noteEn: "Dark telemetry frame presenting failure rates and automated flaky test quarantine workflows."
     },
@@ -246,7 +246,7 @@ export const trunkScrapedData: CatalogScrapedData = {
       nameEn: "Productivity Metrics & Banner",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4429px)",
-      img: "/catalog/trunk/sections/06-section.jpg",
+      img: "/catalog/trunk/sections/06-section.webp",
       noteZh: "聚焦构建耗时缩短与成本节约指标，收束至荧光绿强调尾句。",
       noteEn: "Focuses on developer velocity metrics above the emerald-accented closing headline."
     }

@@ -8,7 +8,7 @@ export const motherduckSpec: CatalogBrandSpec = {
   name: "MotherDuck",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/motherduck/cover.jpg",
+  coverImg: "/catalog/motherduck/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 17C5 12 8.5 9 13 9H17L21 6L20 11C22 12.2 23 14.3 23 16.5C23 20.1 19.6 22 14.5 22C8.8 22 5 20 5 17Z" fill="currentColor"/><circle cx="17" cy="13.5" r="1.4" fill="#F4EFEA"/></svg>',
   platformLabel: "Web · Serverless DuckDB Analytics Cloud",

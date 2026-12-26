@@ -102,7 +102,7 @@ export const publicComScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Serif Investing Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/public-com/sections/01-section.jpg",
+      img: "/catalog/public-com/sections/01-section.webp",
       noteZh: "300 纤细字重 Denton 衬线搭配全圆角纯黑胶囊按钮，尽显新一代券商克制气质。",
       noteEn: "Light-weight Denton serif typography anchored by a full-pill pure-black CTA."
     },
@@ -113,7 +113,7 @@ export const publicComScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Asset Class Index",
       selector: "<section>",
       bbox: "1440 × 609px (y: 1040px)",
-      img: "/catalog/public-com/sections/02-section.jpg",
+      img: "/catalog/public-com/sections/02-section.webp",
       noteZh: "居中大号排列 Stocks / Bonds / Options / Crypto / ETFs 等全部交易品类。",
       noteEn: "Typographic directory indexing stocks, bonds, options, crypto, and treasury accounts."
     },
@@ -124,7 +124,7 @@ export const publicComScrapedData: CatalogScrapedData = {
       nameEn: "Alpha AI Experience Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1649px)",
-      img: "/catalog/public-com/sections/03-section.jpg",
+      img: "/catalog/public-com/sections/03-section.webp",
       noteZh: "宽敞 #FFFFFF 纯白留白聚焦 AI 辅助投资理念，视觉纯粹冷静。",
       noteEn: "Generous white breathing room spotlighting integrated AI investment research."
     },
@@ -135,7 +135,7 @@ export const publicComScrapedData: CatalogScrapedData = {
       nameEn: "Active Trading Obsidian Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4257px)",
-      img: "/catalog/public-com/sections/04-section.jpg",
+      img: "/catalog/public-com/sections/04-section.webp",
       noteZh: "纯黑画布衬托青蓝微光数据卡片与极细边框，专业感十足。",
       noteEn: "Stark #000000 canvas framing precision trading cards and subtle hairline metrics."
     },
@@ -146,7 +146,7 @@ export const publicComScrapedData: CatalogScrapedData = {
       nameEn: "Dual Feature Chart Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5200px)",
-      img: "/catalog/public-com/sections/05-section.jpg",
+      img: "/catalog/public-com/sections/05-section.webp",
       noteZh: "冰灰底板展示收益曲线与投资组合工具，排版清晰克制。",
       noteEn: "Cool mist #F3F6F9 cards illustrating yield curves and portfolio tools cleanly."
     },
@@ -157,7 +157,7 @@ export const publicComScrapedData: CatalogScrapedData = {
       nameEn: "Transfer Match Promo Band",
       selector: "<section>",
       bbox: "1440 × 439px (y: 7134px)",
-      img: "/catalog/public-com/sections/06-section.jpg",
+      img: "/catalog/public-com/sections/06-section.webp",
       noteZh: "精炼居中排版突出高达 $10,000 转仓匹配激励，干净利落。",
       noteEn: "Centered editorial callout highlighting portfolio transfer incentives."
     }

@@ -112,7 +112,7 @@ export const tanaScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://tana.inc/pricing",
-      desktopImg: "/catalog/tana/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/tana/pages/pricing-desktop.webp",
       mobileImg: "/catalog/tana/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -191,7 +191,7 @@ export const tanaScrapedData: CatalogScrapedData = {
       nameEn: "Warm Editorial Global Header",
       selector: "<header>",
       bbox: "1440 × 72px (y: 0px)",
-      img: "/catalog/tana/sections/01-header.jpg",
+      img: "/catalog/tana/sections/01-header.webp",
       noteZh: "实测高 72px，零阴影暖白画布上左置 Tana 字标与 4 项菜单，右侧放置圆角深咖色主下载按钮。",
       noteEn: "Measured 72px borderless #FBFBFB header with compact left navigation and a high-contrast dark espresso CTA."
     },
@@ -202,7 +202,7 @@ export const tanaScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Meeting Photo Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 72px)",
-      img: "/catalog/tana/sections/02-div.jpg",
+      img: "/catalog/tana/sections/02-div.webp",
       noteZh: "宽幅暖色调人物摄影容器内嵌 44px 纯白标题、双按钮与右下角悬浮会议记录卡片，高级杂志感十足。",
       noteEn: "Full-bleed warm editorial photography framing a 44px white headline, dual CTAs, and a floating dark meeting widget."
     },
@@ -213,7 +213,7 @@ export const tanaScrapedData: CatalogScrapedData = {
       nameEn: "Shared Context Slate-Blue Split",
       selector: "<article>",
       bbox: "1440 × 597px (y: 2544px)",
-      img: "/catalog/tana/sections/03-article.jpg",
+      img: "/catalog/tana/sections/03-article.webp",
       noteZh: "左文右图结构，右侧在低饱和雾蓝大圆角底板上叠放深色会议决策提炼卡片，层次分明克制。",
       noteEn: "2-column layout pairing editorial copy with a dark decision-summary window layered on a muted slate-blue rounded stage."
     },
@@ -224,7 +224,7 @@ export const tanaScrapedData: CatalogScrapedData = {
       nameEn: "Proactive Context Warm Split",
       selector: "<article>",
       bbox: "1440 × 596px (y: 3141px)",
-      img: "/catalog/tana/sections/04-article.jpg",
+      img: "/catalog/tana/sections/04-article.webp",
       noteZh: "左右镜像翻转为左图右文，以暖沙棕底板衬托暗色跨团队同步消息界面，延续温暖纪实色温。",
       noteEn: "Mirrored 2-column split placing a dark cross-team sync panel over a warm sandstone rounded backdrop."
     },
@@ -235,7 +235,7 @@ export const tanaScrapedData: CatalogScrapedData = {
       nameEn: "Live Meeting Agent Showcase",
       selector: "<article>",
       bbox: "1440 × 840px (y: 3737px)",
-      img: "/catalog/tana/sections/05-article.jpg",
+      img: "/catalog/tana/sections/05-article.webp",
       noteZh: "展示对话进行中自动生成结构化任务与文档的实时界面，浅雾青底衬与深炭应用框反差利落。",
       noteEn: "Illustrates live in-meeting task drafting inside a crisp dark workspace framed by a soft mist-teal backdrop."
     },
@@ -246,7 +246,7 @@ export const tanaScrapedData: CatalogScrapedData = {
       nameEn: "Dark Espresso CTA & Footer",
       selector: "<footer>",
       bbox: "1440 × 839px (y: 9216px)",
-      img: "/catalog/tana/sections/06-footer.jpg",
+      img: "/catalog/tana/sections/06-footer.webp",
       noteZh: "#1A1816 深咖黑全幅页脚上方衔接两周免费试点双按钮，下方 1px 细线隔开五栏目录与极简版权条。",
       noteEn: "Full-width #1A1816 footer uniting a 2-week pilot CTA strip with a hairline-separated 5-column sitemap."
     }

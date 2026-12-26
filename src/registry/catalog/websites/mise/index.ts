@@ -8,7 +8,7 @@ export const miseSpec: CatalogBrandSpec = {
   name: "mise-en-place",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/mise/cover.jpg",
+  coverImg: "/catalog/mise/cover.webp",
   logoUrl: "/catalog/mise/logo.svg",
   platformLabel: "Web · DevTools",
   category: "DevTools",

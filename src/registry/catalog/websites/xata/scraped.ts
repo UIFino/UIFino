@@ -10,7 +10,7 @@ export const xataScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://xata.io/",
-      desktopImg: "/catalog/xata/pages/home-desktop.jpg",
+      desktopImg: "/catalog/xata/pages/home-desktop.webp",
       mobileImg: "/catalog/xata/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -99,8 +99,8 @@ export const xataScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://xata.io/pricing",
-      desktopImg: "/catalog/xata/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/xata/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/xata/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/xata/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -165,7 +165,7 @@ export const xataScrapedData: CatalogScrapedData = {
       nameEn: "Announcement & Top Navbar",
       selector: "<header>",
       bbox: "1440 × 93px (y: 0px)",
-      img: "/catalog/xata/sections/01-header.jpg",
+      img: "/catalog/xata/sections/01-header.webp",
       noteZh: "含 ClickHouse 并购公告条、xata 蝴蝶字标与直角导航按钮。",
       noteEn: "Top announcement strip plus obsidian navbar with butterfly wordmark and sharp CTA."
     },
@@ -176,7 +176,7 @@ export const xataScrapedData: CatalogScrapedData = {
       nameEn: "Agentic Postgres Hero",
       selector: "<section>",
       bbox: "1440 × 558px (y: 93px)",
-      img: "/catalog/xata/sections/02-header.jpg",
+      img: "/catalog/xata/sections/02-header.webp",
       noteZh: "72px 衬线标题在纯黑背景中展现强烈的开发工具编辑气质。",
       noteEn: "72px editorial serif headline establishing developer-first authority on obsidian."
     },
@@ -187,7 +187,7 @@ export const xataScrapedData: CatalogScrapedData = {
       nameEn: "Partner Logo Strip",
       selector: "<section>",
       bbox: "1440 × 194px (y: 651px)",
-      img: "/catalog/xata/sections/03-section.jpg",
+      img: "/catalog/xata/sections/03-section.webp",
       noteZh: "低对比度排布十家技术团队标志，视觉重心不抢夺首屏。",
       noteEn: "Quiet horizontal grid of monochrome white partner marks."
     },
@@ -198,7 +198,7 @@ export const xataScrapedData: CatalogScrapedData = {
       nameEn: "Staging Problem Intro",
       selector: "<section>",
       bbox: "1440 × 256px (y: 845px)",
-      img: "/catalog/xata/sections/04-section.jpg",
+      img: "/catalog/xata/sections/04-section.webp",
       noteZh: "48px 衬线中标题直击单一测试库瓶颈痛点。",
       noteEn: "48px serif heading framing the bottleneck of shared staging databases."
     },
@@ -209,7 +209,7 @@ export const xataScrapedData: CatalogScrapedData = {
       nameEn: "Violet-Outlined Branch Cards",
       selector: "<section>",
       bbox: "1440 × 712px (y: 1101px)",
-      img: "/catalog/xata/sections/05-header.jpg",
+      img: "/catalog/xata/sections/05-header.webp",
       noteZh: "以极细 1px 紫色描边卡片并列呈现共享数据冲突与分支隔离。",
       noteEn: "Side-by-side 1px violet-bordered diagram cards illustrating isolated branching."
     },
@@ -220,7 +220,7 @@ export const xataScrapedData: CatalogScrapedData = {
       nameEn: "Instant Clone Headline",
       selector: "<section>",
       bbox: "1440 × 225px (y: 1813px)",
-      img: "/catalog/xata/sections/06-section.jpg",
+      img: "/catalog/xata/sections/06-section.webp",
       noteZh: "清晰引出写时复制存储与零停机分支创建能力。",
       noteEn: "Clean section opener introducing copy-on-write cloning primitives."
     }

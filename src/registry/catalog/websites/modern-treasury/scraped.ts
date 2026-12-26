@@ -10,8 +10,8 @@ export const modernTreasuryScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.moderntreasury.com/",
-      desktopImg: "/catalog/modern-treasury/pages/home-desktop.jpg",
-      mobileImg: "/catalog/modern-treasury/pages/home-mobile.jpg",
+      desktopImg: "/catalog/modern-treasury/pages/home-desktop.webp",
+      mobileImg: "/catalog/modern-treasury/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -99,8 +99,8 @@ export const modernTreasuryScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.moderntreasury.com/pricing",
-      desktopImg: "/catalog/modern-treasury/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/modern-treasury/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/modern-treasury/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/modern-treasury/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -165,7 +165,7 @@ export const modernTreasuryScrapedData: CatalogScrapedData = {
       nameEn: "Architectural Editorial Hero",
       selector: '<section class="hero-stage">',
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/modern-treasury/sections/01-div.jpg",
+      img: "/catalog/modern-treasury/sections/01-div.webp",
       noteZh: "71px 现代优雅主标与 2px 锐利黑按钮配极简线条几何图形，尽显机构级财务克制。",
       noteEn: "Refined 71px display heading paired with sharp 2px #151515 actions and airy architectural lines."
     },
@@ -176,7 +176,7 @@ export const modernTreasuryScrapedData: CatalogScrapedData = {
       nameEn: "2x2 Money Movement Grid",
       selector: '<section class="capabilities">',
       bbox: "1440 × 840px (y: 1360px)",
-      img: "/catalog/modern-treasury/sections/03-grid.jpg",
+      img: "/catalog/modern-treasury/sections/03-grid.webp",
       noteZh: "1px 细线框切分温暖 #F8F5F4 纸面与四组核心产品图示，秩序如建筑图纸。",
       noteEn: "Crisp 1px grid subdividing warm ivory paper into four structured money-movement capabilities."
     },
@@ -187,7 +187,7 @@ export const modernTreasuryScrapedData: CatalogScrapedData = {
       nameEn: "3-Column Scale KPI Strip",
       selector: '<section class="kpi-strip">',
       bbox: "1440 × 740px (y: 2540px)",
-      img: "/catalog/modern-treasury/sections/04-metrics.jpg",
+      img: "/catalog/modern-treasury/sections/04-metrics.webp",
       noteZh: "$800 Billion / 99.99% / One API 等宽指标极简克制，零浮夸渐变。",
       noteEn: "Restrained hairline-ruled scale KPIs ($800B, 99.99%, One API) with crisp tabular alignment."
     },
@@ -198,7 +198,7 @@ export const modernTreasuryScrapedData: CatalogScrapedData = {
       nameEn: "Unified API Lifecycle Stage",
       selector: '<section class="api-lifecycle">',
       bbox: "1440 × 840px (y: 3280px)",
-      img: "/catalog/modern-treasury/sections/05-api.jpg",
+      img: "/catalog/modern-treasury/sections/05-api.webp",
       noteZh: "将开户、资金流转与自动对账收敛在单一干净界面的产品叙事块。",
       noteEn: "Clean architectural presentation connecting onboarding, payments, and ledger reconciliation."
     },
@@ -209,7 +209,7 @@ export const modernTreasuryScrapedData: CatalogScrapedData = {
       nameEn: "Customer Quote & CTA Band",
       selector: '<section class="cta-band">',
       bbox: "1440 × 840px (y: 4560px)",
-      img: "/catalog/modern-treasury/sections/06-cta.jpg",
+      img: "/catalog/modern-treasury/sections/06-cta.webp",
       noteZh: "大留白暖纸画布承托客户背书与 Start Moving Money 转化主标。",
       noteEn: "Generously spaced editorial proof quote leading into the crisp Start Moving Money CTA."
     },
@@ -220,7 +220,7 @@ export const modernTreasuryScrapedData: CatalogScrapedData = {
       nameEn: "Deep Forest 5-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 622px (y: 5523px)",
-      img: "/catalog/modern-treasury/sections/02-footer.jpg",
+      img: "/catalog/modern-treasury/sections/02-footer.webp",
       noteZh: "#0C221D 深墨森绿页脚配极简细线订阅栏与品牌神庙柱标，收尾端庄大气。",
       noteEn: "Dignified #0C221D deep-forest footer with a hairline newsletter bar and five sitemap columns."
     }

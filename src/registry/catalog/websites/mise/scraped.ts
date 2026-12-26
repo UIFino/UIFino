@@ -10,7 +10,7 @@ export const miseScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://mise.jdx.dev/",
-      desktopImg: "/catalog/mise/pages/home-desktop.jpg",
+      desktopImg: "/catalog/mise/pages/home-desktop.webp",
       mobileImg: "/catalog/mise/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -115,7 +115,7 @@ export const miseScrapedData: CatalogScrapedData = {
       nameEn: "Warm Paper Top Navbar",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/mise/sections/01-header.jpg",
+      img: "/catalog/mise/sections/01-header.webp",
       noteZh: "64px 清爽 #FFFCF9 顶栏配暖灰细线搜索框与精炼导航。",
       noteEn: "64px warm-ivory navbar uniting the mise mark, concise links, and subtle search button."
     },
@@ -126,7 +126,7 @@ export const miseScrapedData: CatalogScrapedData = {
       nameEn: "Burgundy Hero & TOML Card",
       selector: "<section>",
       bbox: "1440 × 840px (y: 64px)",
-      img: "/catalog/mise/sections/02-hero.jpg",
+      img: "/catalog/mise/sections/02-hero.webp",
       noteZh: "将法式厨房秩序感融入 CLI 官网：酒红主标配暖米细框 mise.toml 配置。",
       noteEn: "Brings editorial culinary calm to CLI tooling via #8B2252 typography and crisp TOML previews."
     },
@@ -137,7 +137,7 @@ export const miseScrapedData: CatalogScrapedData = {
       nameEn: "Dark Terminal Showreel",
       selector: "<section>",
       bbox: "1440 × 700px (y: 760px)",
-      img: "/catalog/mise/sections/03-showreel.jpg",
+      img: "/catalog/mise/sections/03-showreel.webp",
       noteZh: "深紫炭（#251D26）宽幕放映窗直观展示自动环境切换。",
       noteEn: "High-contrast #251D26 terminal showcase illustrating effortless version switching."
     },
@@ -148,7 +148,7 @@ export const miseScrapedData: CatalogScrapedData = {
       nameEn: "What Mise Manages Columns",
       selector: "<section>",
       bbox: "1440 × 680px (y: 1580px)",
-      img: "/catalog/mise/sections/04-manages.jpg",
+      img: "/catalog/mise/sections/04-manages.webp",
       noteZh: "极细 #E2D9D3 暖沙分割线清爽呈现工具、环境、任务与初始化四大能力。",
       noteEn: "Balanced four-column breakdown covering tools, env vars, tasks, and bootstrapping."
     },
@@ -159,7 +159,7 @@ export const miseScrapedData: CatalogScrapedData = {
       nameEn: "Env Switching & Registry",
       selector: "<section>",
       bbox: "1440 × 680px (y: 2260px)",
-      img: "/catalog/mise/sections/05-env.jpg",
+      img: "/catalog/mise/sections/05-env.webp",
       noteZh: "直观双栏演示多目录切换并罗列 1,000+ 开箱工具生态徽标。",
       noteEn: "Two-column environment showcase anchored by the 1,000+ supported tools index."
     },
@@ -170,7 +170,7 @@ export const miseScrapedData: CatalogScrapedData = {
       nameEn: "Burgundy Closing CTA Band",
       selector: "<footer>",
       bbox: "1440 × 672px (y: 6500px)",
-      img: "/catalog/mise/sections/06-cta-footer.jpg",
+      img: "/catalog/mise/sections/06-cta-footer.webp",
       noteZh: "#4E1626 深酒红通栏以诗意文案配一行安装指令优雅收束全站。",
       noteEn: "Striking #4E1626 burgundy band framing the one-line installer above understated sponsor marks."
     }

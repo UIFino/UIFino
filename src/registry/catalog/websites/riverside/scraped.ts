@@ -73,8 +73,8 @@ export const riversideScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://riverside.fm/pricing",
-      desktopImg: "/catalog/riverside/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/riverside/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/riverside/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/riverside/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -126,7 +126,7 @@ export const riversideScrapedData: CatalogScrapedData = {
       nameEn: "Studio Hero Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/riverside/sections/01-hero.jpg",
+      img: "/catalog/riverside/sections/01-hero.webp",
       noteZh: "深炭黑影棚级首屏搭配实拍播客画面与电紫品牌圆点，凸显专业录制品质。",
       noteEn: "Charcoal studio hero pairing authentic podcast footage with violet accents for broadcast-grade polish."
     },
@@ -137,7 +137,7 @@ export const riversideScrapedData: CatalogScrapedData = {
       nameEn: "End-to-End Studio Flow",
       selector: "<section>",
       bbox: "1440 × 880px (y: 1100px)",
-      img: "/catalog/riverside/sections/02-flow.jpg",
+      img: "/catalog/riverside/sections/02-flow.webp",
       noteZh: "暗夜横带清晰串联录制、剪辑、切片与分发四步一体化音视频工作流。",
       noteEn: "Dark narrative strip walking through the unified record, edit, clip, and publish production pipeline."
     },
@@ -148,7 +148,7 @@ export const riversideScrapedData: CatalogScrapedData = {
       nameEn: "HD Recording Studio",
       selector: "<section>",
       bbox: "1440 × 880px (y: 2600px)",
-      img: "/catalog/riverside/sections/03-record.jpg",
+      img: "/catalog/riverside/sections/03-record.webp",
       noteZh: "演示本地分轨 4K 视频与无损音频同步录制的多机位协作演播室界面。",
       noteEn: "Interactive preview of multi-track 4K local recording and remote guest studio controls."
     },
@@ -159,7 +159,7 @@ export const riversideScrapedData: CatalogScrapedData = {
       nameEn: "AI Editing Timeline",
       selector: "<section>",
       bbox: "1440 × 880px (y: 4800px)",
-      img: "/catalog/riverside/sections/04-edit.jpg",
+      img: "/catalog/riverside/sections/04-edit.webp",
       noteZh: "突出基于文本转写稿快速删减气口、自动加字幕与音色增强的智能时间线。",
       noteEn: "Text-based AI timeline demo showcasing one-click filler removal, captions, and audio enhancement."
     },
@@ -170,7 +170,7 @@ export const riversideScrapedData: CatalogScrapedData = {
       nameEn: "Clips & Publishing",
       selector: "<section>",
       bbox: "1440 × 880px (y: 7600px)",
-      img: "/catalog/riverside/sections/05-publish.jpg",
+      img: "/catalog/riverside/sections/05-publish.webp",
       noteZh: "展示长视频自动提取竖版短视频切片并直发多社媒平台的效率增益。",
       noteEn: "Highlights automatic Magic Clips extraction formatted for rapid multi-channel social publishing."
     },
@@ -181,7 +181,7 @@ export const riversideScrapedData: CatalogScrapedData = {
       nameEn: "Dark Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 942px (y: 11600px)",
-      img: "/catalog/riverside/sections/06-footer.jpg",
+      img: "/catalog/riverside/sections/06-footer.webp",
       noteZh: "纯黑多列目录整齐归档工具集、播客方案、社区资源与企业支持入口。",
       noteEn: "Structured obsidian sitemap organizing tools, creator solutions, resources, and support links."
     }

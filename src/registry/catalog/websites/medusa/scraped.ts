@@ -10,8 +10,8 @@ export const medusaScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://medusajs.com/",
-      desktopImg: "/catalog/medusa/pages/home-desktop.jpg",
-      mobileImg: "/catalog/medusa/pages/home-mobile.jpg",
+      desktopImg: "/catalog/medusa/pages/home-desktop.webp",
+      mobileImg: "/catalog/medusa/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const medusaScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://medusajs.com/pricing",
-      desktopImg: "/catalog/medusa/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/medusa/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/medusa/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/medusa/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -149,8 +149,8 @@ export const medusaScrapedData: CatalogScrapedData = {
       titleEn: "Medusa Cloud",
       path: "/cloud",
       url: "https://medusajs.com/cloud",
-      desktopImg: "/catalog/medusa/pages/cloud-desktop.jpg",
-      mobileImg: "/catalog/medusa/pages/cloud-mobile.jpg",
+      desktopImg: "/catalog/medusa/pages/cloud-desktop.webp",
+      mobileImg: "/catalog/medusa/pages/cloud-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -212,8 +212,8 @@ export const medusaScrapedData: CatalogScrapedData = {
       titleEn: "Enterprise",
       path: "/enterprise",
       url: "https://medusajs.com/enterprise",
-      desktopImg: "/catalog/medusa/pages/enterprise-desktop.jpg",
-      mobileImg: "/catalog/medusa/pages/enterprise-mobile.jpg",
+      desktopImg: "/catalog/medusa/pages/enterprise-desktop.webp",
+      mobileImg: "/catalog/medusa/pages/enterprise-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -278,7 +278,7 @@ export const medusaScrapedData: CatalogScrapedData = {
       nameEn: "Dark Security Strip & Hairline Navbar",
       selector: "<header>",
       bbox: "1440 × 105px (y: 0px)",
-      img: "/catalog/medusa/sections/01-header.jpg",
+      img: "/catalog/medusa/sections/01-header.webp",
       noteZh: "40px 锌黑安全发布条搭配 65px 纯白顶栏，几何六边形圆环标志与 28px 高小圆角双按钮精巧克制。",
       noteEn: "105px dual-bar header pairing the hexagonal-ring Medusa mark with `37.5k` GitHub stars and 28px-tall 6px CTAs."
     },
@@ -289,7 +289,7 @@ export const medusaScrapedData: CatalogScrapedData = {
       nameEn: "Agentic Commerce Hero & 5-Column Tabs",
       selector: "<section>",
       bbox: "1440 × 940px (y: 105px)",
-      img: "/catalog/medusa/sections/02-section.jpg",
+      img: "/catalog/medusa/sections/02-section.webp",
       noteZh: "贯穿全宽的 1px #E4E4E7 细灰基准线内，左对齐大标题下接五等分模块导航与真实后台订单详情界面。",
       noteEn: "1px #E4E4E7 container rails framing the left-aligned hero, 6px dual CTAs, 5-column tab strip, and `Order #2456` UI."
     },
@@ -300,7 +300,7 @@ export const medusaScrapedData: CatalogScrapedData = {
       nameEn: "5x2 Enterprise Logo Grid & Operations",
       selector: "<section>",
       bbox: "1440 × 940px (y: 1483px)",
-      img: "/catalog/medusa/sections/03-section.jpg",
+      img: "/catalog/medusa/sections/03-section.webp",
       noteZh: "喜力、三菱、蔚来等十家企业单色徽标严整嵌入 5×2 细线格，下方开启大规模电商运营后台卡片。",
       noteEn: "Monochrome logos (EightSleep, Heineken, Mitsubishi, NIO) in a 5x2 1px-ruled grid above Admin operation previews."
     },
@@ -311,7 +311,7 @@ export const medusaScrapedData: CatalogScrapedData = {
       nameEn: "Medusa Cloud AI, Traffic & Billing Trio",
       selector: "<section>",
       bbox: "1440 × 940px (y: 2861px)",
-      img: "/catalog/medusa/sections/04-section.jpg",
+      img: "/catalog/medusa/sections/04-section.webp",
       noteZh: "三等分细线白卡并列展示集成问答气泡、绿色流量自动扩缩容曲线与紫橙分项基础设施账单图。",
       noteEn: "Three 1px-divided columns showcasing Cloud AI chat, green autoscaling telemetry, and `$141.00` usage bar charts."
     },
@@ -322,7 +322,7 @@ export const medusaScrapedData: CatalogScrapedData = {
       nameEn: "AI-Generated Storefront Live Stage",
       selector: "<section>",
       bbox: "1440 × 940px (y: 4239px)",
-      img: "/catalog/medusa/sections/05-section.jpg",
+      img: "/catalog/medusa/sections/05-section.webp",
       noteZh: "克制全白页面中唯一一处琥珀暖光舞台，框定对话式实时生成的极简咖啡商城界面。",
       noteEn: "Warm amber-glowing viewport framing an AI-generated coffee storefront alongside `Agentic tooling` and `MCP` chips."
     },
@@ -333,7 +333,7 @@ export const medusaScrapedData: CatalogScrapedData = {
       nameEn: "5-Column Architectural Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 788px (y: 5619px)",
-      img: "/catalog/medusa/sections/06-footer.jpg",
+      img: "/catalog/medusa/sections/06-footer.webp",
       noteZh: "延续 1px 银灰分割秩序的清爽白底页脚，清晰归类无头框架、云服务、智能体与开源生态入口。",
       noteEn: "Clean #FFFFFF footer organizing Commerce, Cloud, Agents, and Ecosystem links beside a newsletter box and green status dot."
     }

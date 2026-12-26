@@ -10,8 +10,8 @@ export const hardcoverScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://hardcover.app/",
-      desktopImg: "/catalog/hardcover/pages/home-desktop.jpg",
-      mobileImg: "/catalog/hardcover/pages/home-mobile.jpg",
+      desktopImg: "/catalog/hardcover/pages/home-desktop.webp",
+      mobileImg: "/catalog/hardcover/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -89,7 +89,7 @@ export const hardcoverScrapedData: CatalogScrapedData = {
       nameEn: "Indigo Tactile Hero",
       selector: "<div>",
       bbox: "1440 × 478px (y: 0px)",
-      img: "/catalog/hardcover/sections/01-div.jpg",
+      img: "/catalog/hardcover/sections/01-div.webp",
       noteZh: "72px 复古温和衬线体与带内凹阴影的 #4F46E5 皇家靛蓝按钮营造实体精装书触感。",
       noteEn: "72px friendly serif display paired with a tactile inset-shadow #4F46E5 indigo button evokes a physical hardcover spine."
     },
@@ -100,7 +100,7 @@ export const hardcoverScrapedData: CatalogScrapedData = {
       nameEn: "Find Books Search Band",
       selector: "<div>",
       bbox: "1440 × 258px (y: 478px)",
-      img: "/catalog/hardcover/sections/02-div.jpg",
+      img: "/catalog/hardcover/sections/02-div.webp",
       noteZh: "精简 1024px 版心托起清晰的搜索与发现指引模块。",
       noteEn: "Focused 1024px reading column framing quick search and reader-curated discovery prompts."
     },
@@ -111,7 +111,7 @@ export const hardcoverScrapedData: CatalogScrapedData = {
       nameEn: "Trending Book Covers",
       selector: "<div>",
       bbox: "1440 × 304px (y: 736px)",
-      img: "/catalog/hardcover/sections/03-div.jpg",
+      img: "/catalog/hardcover/sections/03-div.webp",
       noteZh: "紧凑书封排列让丰富出版物艺术本身成为网页最生动的视觉色彩。",
       noteEn: "Tightly paced row of jacket covers lets real publishing artwork supply rich organic color."
     },
@@ -122,7 +122,7 @@ export const hardcoverScrapedData: CatalogScrapedData = {
       nameEn: "Book Tracker Preview",
       selector: "<div>",
       bbox: "1440 × 532px (y: 1040px)",
-      img: "/catalog/hardcover/sections/04-div.jpg",
+      img: "/catalog/hardcover/sections/04-div.webp",
       noteZh: "以柔和 #E2E8F0 / #F3F4F6 层级承载书架进度与阅读目标追踪卡片。",
       noteEn: "Layered #E2E8F0 and #F3F4F6 surfaces showcase reading statuses, logs, and personal goals."
     },
@@ -133,7 +133,7 @@ export const hardcoverScrapedData: CatalogScrapedData = {
       nameEn: "Library Import & Community",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1572px)",
-      img: "/catalog/hardcover/sections/05-div.jpg",
+      img: "/catalog/hardcover/sections/05-div.webp",
       noteZh: "平滑引导老书虫迁移书单并呈现高密度社交讨论与推荐模块。",
       noteEn: "Smooth onboarding migration prompt flowing into vibrant community discussions and book lists."
     }

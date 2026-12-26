@@ -10,8 +10,8 @@ export const prefectScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.prefect.io/",
-      desktopImg: "/catalog/prefect/pages/home-desktop.jpg",
-      mobileImg: "/catalog/prefect/pages/home-mobile.jpg",
+      desktopImg: "/catalog/prefect/pages/home-desktop.webp",
+      mobileImg: "/catalog/prefect/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -76,7 +76,7 @@ export const prefectScrapedData: CatalogScrapedData = {
       nameEn: "64px Articulat Luminous-Grid Hero & Warm Sand Strip",
       selector: "<section>",
       bbox: "1440 × 820px (y: 0px)",
-      img: "/catalog/prefect/sections/hero.jpg",
+      img: "/catalog/prefect/sections/hero.webp",
       noteZh: "#06000E 暗夜大方格交汇暖金与冷蓝微光边线，上方 #DFB887 暖沙金公告条与纯白 64px 居中主标形成电影级空间张力。",
       noteEn: "#06000E grid lit by subtle amber and ice-blue edge highlights beneath the #DFB887 sand strip and 64px centered white headline."
     },
@@ -87,7 +87,7 @@ export const prefectScrapedData: CatalogScrapedData = {
       nameEn: "Resilient Workflow Orchestration & Agent Guardrails",
       selector: "<section>",
       bbox: "1440 × 760px (y: 2028px)",
-      img: "/catalog/prefect/sections/features.jpg",
+      img: "/catalog/prefect/sections/features.webp",
       noteZh: "展示细粒度状态流转、自动回退恢复与生产级并发调度。",
       noteEn: "Details granular workflow state transitions, automatic retries, and production concurrency controls."
     },
@@ -98,7 +98,7 @@ export const prefectScrapedData: CatalogScrapedData = {
       nameEn: "Live Orchestration Console & Python-Native DX",
       selector: "<section>",
       bbox: "1440 × 760px (y: 4368px)",
-      img: "/catalog/prefect/sections/showcase.jpg",
+      img: "/catalog/prefect/sections/showcase.webp",
       noteZh: "以深炭 #0B0911 与 #15121C 面板呈现执行雷达图、日志流与事件触发规则。",
       noteEn: "Frames live flow-run radar views, log streams, and event triggers inside #0B0911 and #15121C panels."
     },
@@ -109,7 +109,7 @@ export const prefectScrapedData: CatalogScrapedData = {
       nameEn: "Deep Plum-Black Developer Footer",
       selector: "<footer>",
       bbox: "1440 × 660px (y: 7140px)",
-      img: "/catalog/prefect/sections/footer.jpg",
+      img: "/catalog/prefect/sections/footer.webp",
       noteZh: "在 #06000E 暗底上系统收束文档、云服务、开源仓库与企业安全资料。",
       noteEn: "Organizes docs, cloud plans, open-source repositories, and enterprise trust resources on #06000E."
     }

@@ -10,8 +10,8 @@ export const duckdbScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://duckdb.org/",
-      desktopImg: "/catalog/duckdb/pages/home-desktop.jpg",
-      mobileImg: "/catalog/duckdb/pages/home-mobile.jpg",
+      desktopImg: "/catalog/duckdb/pages/home-desktop.webp",
+      mobileImg: "/catalog/duckdb/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -112,8 +112,8 @@ export const duckdbScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs/",
       url: "https://duckdb.org/docs/",
-      desktopImg: "/catalog/duckdb/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/duckdb/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/duckdb/pages/docs-desktop.webp",
+      mobileImg: "/catalog/duckdb/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -178,7 +178,7 @@ export const duckdbScrapedData: CatalogScrapedData = {
       nameEn: "Announcement Bar & Header",
       selector: "<header>",
       bbox: "1440 × 113px (y: 0px)",
-      img: "/catalog/duckdb/sections/01-header.jpg",
+      img: "/catalog/duckdb/sections/01-header.webp",
       noteZh: "113px 高的头部融合亮黄活动条与 DuckDB 圆鸭标导航栏。",
       noteEn: "113px header stacking the signal-yellow announcement bar over the DuckDB nav."
     },
@@ -189,7 +189,7 @@ export const duckdbScrapedData: CatalogScrapedData = {
       nameEn: "Centered Hero Headline",
       selector: "<section>",
       bbox: "1440 × 329px (y: 113px)",
-      img: "/catalog/duckdb/sections/02-section.jpg",
+      img: "/catalog/duckdb/sections/02-section.webp",
       noteZh: "44px SuisseIntl 半粗体标题居中落于纯净灰白底，搭配亮黄主按钮。",
       noteEn: "44px SuisseIntl headline centered over off-white paper with yellow pill CTA."
     },
@@ -200,7 +200,7 @@ export const duckdbScrapedData: CatalogScrapedData = {
       nameEn: "In-Process Architecture Diagram",
       selector: "<section>",
       bbox: "1440 × 444px (y: 442px)",
-      img: "/catalog/duckdb/sections/03-section.jpg",
+      img: "/catalog/duckdb/sections/03-section.webp",
       noteZh: "极简线框示意图阐明 SQL、Python 与 Parquet 的零拷贝分析路径。",
       noteEn: "Minimal hairline diagram mapping SQL, Python, and Parquet pipelines."
     },
@@ -211,7 +211,7 @@ export const duckdbScrapedData: CatalogScrapedData = {
       nameEn: "Core Feature Cards",
       selector: "<section>",
       bbox: "1440 × 383px (y: 886px)",
-      img: "/catalog/duckdb/sections/04-section.jpg",
+      img: "/catalog/duckdb/sections/04-section.webp",
       noteZh: "平铺无阴影 #FAFAFA 卡片配 1px #D9D9D9 边线呈现引擎特性。",
       noteEn: "Flat #FAFAFA cards framed by 1px #D9D9D9 borders summarizing key strengths."
     },
@@ -222,7 +222,7 @@ export const duckdbScrapedData: CatalogScrapedData = {
       nameEn: "Ecosystem Logo Matrix",
       selector: "<section>",
       bbox: "1440 × 585px (y: 1269px)",
-      img: "/catalog/duckdb/sections/05-section.jpg",
+      img: "/catalog/duckdb/sections/05-section.webp",
       noteZh: "规整单色网格展示与 DuckDB 无缝衔接的开源工具与云平台徽标。",
       noteEn: "Disciplined monochrome grid showcasing tools and platforms built around DuckDB."
     },
@@ -233,7 +233,7 @@ export const duckdbScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Language Install Block",
       selector: "<section>",
       bbox: "1440 × 307px (y: 1854px)",
-      img: "/catalog/duckdb/sections/06-section.jpg",
+      img: "/catalog/duckdb/sections/06-section.webp",
       noteZh: "标签切换 pip、CLI、R、Java 与 Node 命令，辅以等宽字体高亮复制。",
       noteEn: "Tabbed switcher presenting copyable monospace snippets for pip, CLI, R, Java, and Node."
     }

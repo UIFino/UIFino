@@ -89,7 +89,7 @@ export const zipHqScrapedData: CatalogScrapedData = {
       nameEn: "Electric Indigo Hero Band",
       selector: "<section>",
       bbox: "1440 × 446px (y: 0px)",
-      img: "/catalog/zip-hq/sections/01-section.jpg",
+      img: "/catalog/zip-hq/sections/01-section.webp",
       noteZh: "标志性 #2F15C9 电紫底面配 68px 白色紧排大标题与极简 5px 圆角按钮。",
       noteEn: "Signature #2F15C9 indigo canvas framing 68px white typography and sharp 5px actions."
     },
@@ -100,7 +100,7 @@ export const zipHqScrapedData: CatalogScrapedData = {
       nameEn: "Logo Wall & Gartner Callout",
       selector: "<div>",
       bbox: "1440 × 840px (y: 446px)",
-      img: "/catalog/zip-hq/sections/02-div.jpg",
+      img: "/catalog/zip-hq/sections/02-div.webp",
       noteZh: "纯白底面等距陈列 OpenAI、Uber、Anthropic 等企业标志并突出 2026 Gartner 领导者背书。",
       noteEn: "Clean white band displaying monochrome enterprise logos and Gartner® leadership callout."
     },
@@ -111,7 +111,7 @@ export const zipHqScrapedData: CatalogScrapedData = {
       nameEn: "Intake-to-Pay Flow Grid",
       selector: "<section>",
       bbox: "1440 × 1547px (y: 1601px)",
-      img: "/catalog/zip-hq/sections/03-orchestration.jpg",
+      img: "/catalog/zip-hq/sections/03-orchestration.webp",
       noteZh: "暖石浅灰（#F4F3F2）模块卡片分层呈现采购审批、开票与供应商风控界面。",
       noteEn: "Warm stone (#F4F3F2) tiles visualizing intake, approvals, invoicing, and vendor risk."
     },
@@ -122,7 +122,7 @@ export const zipHqScrapedData: CatalogScrapedData = {
       nameEn: "Customer Proof & KPI Scale",
       selector: "<section>",
       bbox: "1440 × 1547px (y: 3756px)",
-      img: "/catalog/zip-hq/sections/04-metrics.jpg",
+      img: "/catalog/zip-hq/sections/04-metrics.webp",
       noteZh: "大号电紫等宽感数值直观展现 $10.5B 节约与万亿级管理支出规模。",
       noteEn: "High-impact indigo metrics quantifying $10.5B savings and $1T managed spend."
     },
@@ -133,7 +133,7 @@ export const zipHqScrapedData: CatalogScrapedData = {
       nameEn: "Dark 5-Column Brand Footer",
       selector: "<footer>",
       bbox: "1440 × 1547px (y: 9501px)",
-      img: "/catalog/zip-hq/sections/05-footer.jpg",
+      img: "/catalog/zip-hq/sections/05-footer.webp",
       noteZh: "纯黑底色形成强劲视觉收口，五列目录与白色品牌标保持极高辨识度。",
       noteEn: "High-contrast black footer anchoring sitemap navigation and the white Zip lockup."
     }

@@ -8,7 +8,7 @@ export const midjourneySpec: CatalogBrandSpec = {
   name: "Midjourney",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/midjourney/cover.jpg",
+  coverImg: "/catalog/midjourney/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 17C7 17 11 16 14 14C16.5 12.2 18.5 8.5 19.5 4.5C15.5 6.5 12.2 9.5 9.8 13.2L4 17Z\" stroke=\"#EBF8FF\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M9.5 13.5C10.5 10.5 11.2 7.5 11 4.5C8.5 7 6.5 10.5 6 14.5\" stroke=\"#63B3ED\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><path d=\"M3 19.5H21\" stroke=\"#63B3ED\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg>",
   platformLabel: "Web · Independent AI Research Lab",
   category: "AI & LLM",

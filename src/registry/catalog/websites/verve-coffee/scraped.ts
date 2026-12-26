@@ -10,8 +10,8 @@ export const verveCoffeeScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.vervecoffee.com/",
-      desktopImg: "/catalog/verve-coffee/pages/home-desktop.jpg",
-      mobileImg: "/catalog/verve-coffee/pages/home-mobile.jpg",
+      desktopImg: "/catalog/verve-coffee/pages/home-desktop.webp",
+      mobileImg: "/catalog/verve-coffee/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -115,7 +115,7 @@ export const verveCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Sage Strip & Stacked Header",
       selector: "<header>",
       bbox: "1440 × 124px (y: 0px)",
-      img: "/catalog/verve-coffee/sections/01-header.jpg",
+      img: "/catalog/verve-coffee/sections/01-header.webp",
       noteZh: "高 124px，依次叠置橄榄绿通告条、居中字标与深炭品类条。",
       noteEn: "124px layered chrome stacking sage announcements, centered VERVE mark, and dark category nav."
     },
@@ -126,7 +126,7 @@ export const verveCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Gift That Keeps Brewing Hero",
       selector: "<section>",
       bbox: "1440 × 640px (y: 124px)",
-      img: "/catalog/verve-coffee/sections/02-section.jpg",
+      img: "/catalog/verve-coffee/sections/02-section.webp",
       noteZh: "640px 暖调静物横幅仅以唯一朱红按钮锚定核心转化。",
       noteEn: "640px tabletop showcase pairing pastel bags with a lone #C50C0C CTA."
     },
@@ -137,7 +137,7 @@ export const verveCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "New Arrivals 1:3 Shelf",
       selector: "<section>",
       bbox: "1440 × 670px (y: 764px)",
-      img: "/catalog/verve-coffee/sections/03-section.jpg",
+      img: "/catalog/verve-coffee/sections/03-section.webp",
       noteZh: "左侧窄列说明与黑钮均衡引导右侧浅亚麻豆袋滑轨。",
       noteEn: "Signature asymmetric product shelf presenting seasonal single-origin drops."
     },
@@ -148,7 +148,7 @@ export const verveCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Our Top Hits 1:3 Shelf",
       selector: "<section>",
       bbox: "1440 × 670px (y: 1434px)",
-      img: "/catalog/verve-coffee/sections/04-section.jpg",
+      img: "/catalog/verve-coffee/sections/04-section.webp",
       noteZh: "红/粉/灰三款豆袋袋型与明黄角标秩序井然。",
       noteEn: "Balanced studio trio spotlighting bestselling roasts and concise tasting notes."
     },
@@ -159,7 +159,7 @@ export const verveCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Customer Quote Photo Split",
       selector: "<section>",
       bbox: "1440 × 630px (y: 2104px)",
-      img: "/catalog/verve-coffee/sections/05-section.jpg",
+      img: "/catalog/verve-coffee/sections/05-section.webp",
       noteZh: "大留白口碑短句配高质感手持深红豆袋生活特写。",
       noteEn: "Minimal quote panel framed beside warm red-bag editorial photography."
     },
@@ -170,7 +170,7 @@ export const verveCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Essential Goods Gear Row",
       selector: "<section>",
       bbox: "1440 × 645px (y: 2734px)",
-      img: "/catalog/verve-coffee/sections/06-section.jpg",
+      img: "/catalog/verve-coffee/sections/06-section.webp",
       noteZh: "浅底整齐呈现保温杯、玻璃杯与帆布袋周边矩阵。",
       noteEn: "Clean lifestyle accessories shelf echoing the coffee-bag grid rhythm."
     }

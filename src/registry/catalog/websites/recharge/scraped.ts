@@ -115,7 +115,7 @@ export const rechargeScrapedData: CatalogScrapedData = {
       nameEn: "Cobalt Strip & Dark Overlay Header",
       selector: "<header>",
       bbox: "1440 × 140px (y: 0px)",
-      img: "/catalog/recharge/sections/01-header.jpg",
+      img: "/catalog/recharge/sections/01-header.webp",
       noteZh: "实测总高 140px，顶部电光钴蓝报告提示条搭配下方暗调导航栏与右侧 Book a demo 胶囊钮。",
       noteEn: "Measured 140px header combining the vibrant cobalt report strip over the dark translucent navbar."
     },
@@ -126,7 +126,7 @@ export const rechargeScrapedData: CatalogScrapedData = {
       nameEn: "Serif Obsidian Hero Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 140px)",
-      img: "/catalog/recharge/sections/02-hero.jpg",
+      img: "/catalog/recharge/sections/02-hero.webp",
       noteZh: "80px 温润衬线主标题配高饱和 #0129F1 全圆角胶囊行动钮，底部衔接单色品牌徽标条。",
       noteEn: "80px P22 Mackinac Pro display headline and cobalt pill button framed over moody photography and logo bar."
     },
@@ -137,7 +137,7 @@ export const rechargeScrapedData: CatalogScrapedData = {
       nameEn: "Three Core Pillars on Warm Ivory",
       selector: "<section>",
       bbox: "1440 × 760px (y: 2050px)",
-      img: "/catalog/recharge/sections/03-pillars.jpg",
+      img: "/catalog/recharge/sections/03-pillars.webp",
       noteZh: "明朗 #FCFAF9 暖米底板上以 1px 细线分隔三大服务支柱，与上下深黑模块形成强节奏。",
       noteEn: "Three balanced hairline-separated value pillars on #FCFAF9 ivory contrasting sharply against dark sections."
     },
@@ -148,7 +148,7 @@ export const rechargeScrapedData: CatalogScrapedData = {
       nameEn: "Unified Subscription Suite Card",
       selector: "<section>",
       bbox: "1440 × 800px (y: 3250px)",
-      img: "/catalog/recharge/sections/04-suite.jpg",
+      img: "/catalog/recharge/sections/04-suite.webp",
       noteZh: "深炭灰圆角模块内左侧简明阐述订阅能力，右侧直观展示商品周期购前台界面。",
       noteEn: "Elevated dark card juxtaposing concise Subscriptions copy with a crisp live storefront checkout preview."
     },
@@ -159,7 +159,7 @@ export const rechargeScrapedData: CatalogScrapedData = {
       nameEn: "Solid Black 6-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 9400px)",
-      img: "/catalog/recharge/sections/05-footer.jpg",
+      img: "/catalog/recharge/sections/05-footer.webp",
       noteZh: "收尾于极简 #000000 多列导航页脚，上方以细线衔接演示预约按钮与品牌徽标。",
       noteEn: "Minimal #000000 footer aligning 6 clean link columns beneath the centered demo CTA."
     }

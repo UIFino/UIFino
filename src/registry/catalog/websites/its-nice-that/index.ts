@@ -8,7 +8,7 @@ export const itsNiceThatSpec: CatalogBrandSpec = {
   name: "It's Nice That",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/its-nice-that/cover.jpg",
+  coverImg: "/catalog/its-nice-that/cover.webp",
   logoUrl: "/catalog/its-nice-that/logo.png",
   platformLabel: "Web · Creative Culture Magazine",
   category: "Media",

@@ -8,7 +8,7 @@ export const ultrahumanSpec: CatalogBrandSpec = {
   name: "Ultrahuman",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/ultrahuman/cover.jpg",
+  coverImg: "/catalog/ultrahuman/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 32 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path transform="translate(0,-4)" d="M28.5836299,4.22641509 L28.5836299,13.3454483 L23.474,13.3454151 L32,21.0242679 L25.8058042,27.7735849 L15.9998561,18.9433764 L6.19419577,27.7735849 L0,21.0242679 L8.526,13.3454151 L3.40498221,13.3454483 L3.40498221,4.22641509 L28.5836299,4.22641509 Z"/></svg>',
   platformLabel: "Web · Health",

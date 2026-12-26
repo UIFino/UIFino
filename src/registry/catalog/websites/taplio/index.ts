@@ -8,7 +8,7 @@ export const taplioSpec: CatalogBrandSpec = {
   name: "Taplio",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/taplio/cover.jpg",
+  coverImg: "/catalog/taplio/cover.webp",
   logoUrl: "/catalog/taplio/logo.png",
   platformLabel: "Web · Social AI",
   category: "Content & Community",

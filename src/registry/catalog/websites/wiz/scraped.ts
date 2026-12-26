@@ -112,8 +112,8 @@ export const wizScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.wiz.io/pricing",
-      desktopImg: "/catalog/wiz/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/wiz/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/wiz/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/wiz/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -191,7 +191,7 @@ export const wizScrapedData: CatalogScrapedData = {
       nameEn: "Cobalt Cloud Security Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/wiz/sections/01-div.jpg",
+      img: "/catalog/wiz/sections/01-div.webp",
       noteZh: "明朗纯白底配 #0254EC 高亮标题、邮件输入框与手绘云端连接插画。",
       noteEn: "Daylight-white hero combining #0254EC headline emphasis, email input, and cloud line art."
     },
@@ -202,7 +202,7 @@ export const wizScrapedData: CatalogScrapedData = {
       nameEn: "Meet the Agents Showcase",
       selector: "<section>",
       bbox: "1440 × 820px (y: 2820px)",
-      img: "/catalog/wiz/sections/04-agents.jpg",
+      img: "/catalog/wiz/sections/04-agents.webp",
       noteZh: "浅天蓝卡片网格清晰阐述云与 AI 全链路自动安全代理能力。",
       noteEn: "Soft sky-tinted grid illustrating automated cloud and AI security agents."
     },
@@ -213,7 +213,7 @@ export const wizScrapedData: CatalogScrapedData = {
       nameEn: "Security Leader Stories",
       selector: "<section>",
       bbox: "1440 × 820px (y: 5400px)",
-      img: "/catalog/wiz/sections/05-testimonials.jpg",
+      img: "/catalog/wiz/sections/05-testimonials.webp",
       noteZh: "多列真人视频卡片呈现头部企业安全团队真实部署反馈。",
       noteEn: "Horizontal executive portrait cards sharing enterprise deployment stories."
     },
@@ -224,7 +224,7 @@ export const wizScrapedData: CatalogScrapedData = {
       nameEn: "Closing Demo Action Band",
       selector: "<section>",
       bbox: "1440 × 820px (y: 9100px)",
-      img: "/catalog/wiz/sections/06-cta.jpg",
+      img: "/catalog/wiz/sections/06-cta.webp",
       noteZh: "清爽留白下高亮 Ready to see Wiz in action? 与钴蓝胶囊按钮。",
       noteEn: "Airy white closing prompt spotlighting the cobalt pill demo action."
     },
@@ -235,7 +235,7 @@ export const wizScrapedData: CatalogScrapedData = {
       nameEn: "Dark Slate Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 561px (y: 10119px)",
-      img: "/catalog/wiz/sections/02-footer.jpg",
+      img: "/catalog/wiz/sections/02-footer.webp",
       noteZh: "#25242F 深灰黑多列目录稳健收尾全站。",
       noteEn: "Structured #25242F multi-column footer anchoring platform navigation."
     },
@@ -246,7 +246,7 @@ export const wizScrapedData: CatalogScrapedData = {
       nameEn: "Bottom Research Promo Strip",
       selector: "<section>",
       bbox: "1440 × 356px (y: 10680px)",
-      img: "/catalog/wiz/sections/03-section.jpg",
+      img: "/catalog/wiz/sections/03-section.webp",
       noteZh: "页脚下方轻量活动横幅突出 AI 安全最新直播议题。",
       noteEn: "Compact cobalt-accented promo card beneath the footer highlighting AI security webinars."
     }

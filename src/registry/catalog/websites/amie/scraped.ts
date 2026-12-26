@@ -99,8 +99,8 @@ export const amieScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://amie.so/pricing",
-      desktopImg: "/catalog/amie/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/amie/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/amie/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/amie/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -178,7 +178,7 @@ export const amieScrapedData: CatalogScrapedData = {
       nameEn: "Hero Badges & App Window Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/amie/sections/01-div.jpg",
+      img: "/catalog/amie/sections/01-div.webp",
       noteZh: "#FAFAFA 画布上左对齐排布荣誉徽章、高反差纯黑 Inter 粗体标题、#11A8FF 天蓝主按钮与轻投影全尺寸桌面应用界面。",
       noteEn: "Left-aligned hero over #FAFAFA pairing Product Hunt badges, bold #000000 Inter headline, #11A8FF button, and soft-shadow app window."
     },
@@ -189,7 +189,7 @@ export const amieScrapedData: CatalogScrapedData = {
       nameEn: "3-Column Editorial Footer",
       selector: "<footer>",
       bbox: "1440 × 577px (y: 13570px)",
-      img: "/catalog/amie/sections/02-footer.jpg",
+      img: "/catalog/amie/sections/02-footer.webp",
       noteZh: "高度 577px，以 1px 浅灰线分隔主体，三列纯文字链接留白充沛，底部印有删除线趣标 Designed by the beach。",
       noteEn: "577px height footer separated by a subtle 1px divider, offering 3 airy text columns and the strikethrough 'Designed by the beach' mark."
     }

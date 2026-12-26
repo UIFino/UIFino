@@ -10,8 +10,8 @@ export const oxcScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://oxc.rs/",
-      desktopImg: "/catalog/oxc/pages/home-desktop.jpg",
-      mobileImg: "/catalog/oxc/pages/home-mobile.jpg",
+      desktopImg: "/catalog/oxc/pages/home-desktop.webp",
+      mobileImg: "/catalog/oxc/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const oxcScrapedData: CatalogScrapedData = {
       nameEn: "Dark Header & Release Strip",
       selector: "<header>",
       bbox: "1440 × 121px (y: 0px)",
-      img: "/catalog/oxc/sections/01-header.jpg",
+      img: "/catalog/oxc/sections/01-header.webp",
       noteZh: "121px 紧凑双层暗底导航栏配细灰边框与快捷键搜索。",
       noteEn: "Compact 121px dark navbar uniting release strip, tool switcher, and Command-K search."
     },
@@ -113,7 +113,7 @@ export const oxcScrapedData: CatalogScrapedData = {
       nameEn: "Isometric Chip Hero Banner",
       selector: "<section>",
       bbox: "1440 × 840px (y: 121px)",
-      img: "/catalog/oxc/sections/02-hero.jpg",
+      img: "/catalog/oxc/sections/02-hero.webp",
       noteZh: "60px 几何大标搭配多层栈结构芯片图景，硬核编译器气质拉满。",
       noteEn: "60px geometric display type balanced against the layered isometric compiler stack illustration."
     },
@@ -124,7 +124,7 @@ export const oxcScrapedData: CatalogScrapedData = {
       nameEn: "Oxlint Terminal Showcase",
       selector: "<section>",
       bbox: "1440 × 530px (y: 1180px)",
-      img: "/catalog/oxc/sections/03-oxlint.jpg",
+      img: "/catalog/oxc/sections/03-oxlint.webp",
       noteZh: "左侧简洁性能指标列表配合右侧青绿光束包裹的真实 lint 终端输出。",
       noteEn: "Crisp speed bullet points paired against a live terminal diagnostic frame over cyan beams."
     },
@@ -135,7 +135,7 @@ export const oxcScrapedData: CatalogScrapedData = {
       nameEn: "Parser Benchmark Comparison",
       selector: "<section>",
       bbox: "1440 × 510px (y: 2170px)",
-      img: "/catalog/oxc/sections/04-parser.jpg",
+      img: "/catalog/oxc/sections/04-parser.webp",
       noteZh: "极简水平条形图直观呈现 Oxc 与 SWC、Biome 的解析耗时差距。",
       noteEn: "Clean dark horizontal bar chart contrasting Oxc parser throughput directly against SWC and Biome."
     },
@@ -146,7 +146,7 @@ export const oxcScrapedData: CatalogScrapedData = {
       nameEn: "Cyan Light-Beam CTA Band",
       selector: "<section>",
       bbox: "1440 × 450px (y: 4930px)",
-      img: "/catalog/oxc/sections/05-ecosystem.jpg",
+      img: "/catalog/oxc/sections/05-ecosystem.webp",
       noteZh: "全幅放射青绿视觉打破沉稳暗夜节奏，高对比引导开启体验。",
       noteEn: "Bold full-bleed radial cyan light burst framing a crisp white Get started button."
     },
@@ -157,7 +157,7 @@ export const oxcScrapedData: CatalogScrapedData = {
       nameEn: "Dark Toolchain Footer",
       selector: "<footer>",
       bbox: "1440 × 655px (y: 5380px)",
-      img: "/catalog/oxc/sections/06-footer.jpg",
+      img: "/catalog/oxc/sections/06-footer.webp",
       noteZh: "655px 沉稳收束全部工具链接与 VoidZero 生态版权声明。",
       noteEn: "Clean #16171D multi-column footer uniting every compiler module and community channel."
     }

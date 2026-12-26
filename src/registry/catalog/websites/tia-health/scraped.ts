@@ -128,7 +128,7 @@ export const tiaHealthScrapedData: CatalogScrapedData = {
       nameEn: "Warm Cream Header & Coral Pill",
       selector: "<header>",
       bbox: "1440 × 90px (y: 0px)",
-      img: "/catalog/tia-health/sections/01-header.jpg",
+      img: "/catalog/tia-health/sections/01-header.webp",
       noteZh: "90px 柔和 #FCF4E9 顶栏搭配 #F95647 全圆角注册胶囊，清爽温润。",
       noteEn: "90px soft #FCF4E9 top bar anchored by the bold #F95647 Join Tia pill."
     },
@@ -139,7 +139,7 @@ export const tiaHealthScrapedData: CatalogScrapedData = {
       nameEn: "Boutique Clinic Split Hero",
       selector: "<section>",
       bbox: "1440 × 818px (y: 90px)",
-      img: "/catalog/tia-health/sections/02-section.jpg",
+      img: "/catalog/tia-health/sections/02-section.webp",
       noteZh: "60px 衬线主标题配温暖居家风诊室空间实景，营造亲切高端就医体验。",
       noteEn: "60px editorial serif headline beside warm sunlit clinic interior photography."
     },
@@ -150,7 +150,7 @@ export const tiaHealthScrapedData: CatalogScrapedData = {
       nameEn: "PPO Insurance Partner Strip",
       selector: "<section>",
       bbox: "1440 × 360px (y: 908px)",
-      img: "/catalog/tia-health/sections/03-section.jpg",
+      img: "/catalog/tia-health/sections/03-section.webp",
       noteZh: "柔和 #ECDCCD 沙米底上整齐排列主流医保机构徽标。",
       noteEn: "Clean monochrome insurer marks centered across a gentle #ECDCCD sand strip."
     },
@@ -161,7 +161,7 @@ export const tiaHealthScrapedData: CatalogScrapedData = {
       nameEn: "Women's Care Services Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1268px)",
-      img: "/catalog/tia-health/sections/04-section.jpg",
+      img: "/catalog/tia-health/sections/04-section.webp",
       noteZh: "暖调自然光人像摄影呈现全周期专科医疗，底部叠放清晰衬线白字。",
       noteEn: "Warm portrait photography organizing comprehensive care services with legible serif overlays."
     },
@@ -172,7 +172,7 @@ export const tiaHealthScrapedData: CatalogScrapedData = {
       nameEn: "Deep Plum Outcomes Strip",
       selector: "<section>",
       bbox: "1440 × 475px (y: 2421px)",
-      img: "/catalog/tia-health/sections/05-section.jpg",
+      img: "/catalog/tia-health/sections/05-section.webp",
       noteZh: "高反差 #831A4A 梅子紫底板衬托四项核心临床百分比与对比指标。",
       noteEn: "Full-bleed #831A4A plum band displaying 4 clinical outcome stats in crisp white."
     },
@@ -183,7 +183,7 @@ export const tiaHealthScrapedData: CatalogScrapedData = {
       nameEn: "Symptoms Directory Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2896px)",
-      img: "/catalog/tia-health/sections/06-section.jpg",
+      img: "/catalog/tia-health/sections/06-section.webp",
       noteZh: "暖杏底列表项与柔和人像并列，将复杂医疗词汇化繁为简。",
       noteEn: "Airy symptom checklist paired with calm clinical imagery to simplify patient discovery."
     }

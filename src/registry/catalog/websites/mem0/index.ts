@@ -8,7 +8,7 @@ export const mem0Spec: CatalogBrandSpec = {
   name: "Mem0",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/mem0/cover.jpg",
+  coverImg: "/catalog/mem0/cover.webp",
   logoUrl: "/catalog/mem0/logo.svg",
   platformLabel: "Web · AI Memory",
   category: "AI & LLM",

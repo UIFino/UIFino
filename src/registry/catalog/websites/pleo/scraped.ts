@@ -10,7 +10,7 @@ export const pleoScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.pleo.io/",
-      desktopImg: "/catalog/pleo/pages/home-desktop.jpg",
+      desktopImg: "/catalog/pleo/pages/home-desktop.webp",
       mobileImg: "/catalog/pleo/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -102,7 +102,7 @@ export const pleoScrapedData: CatalogScrapedData = {
       nameEn: "Nordic Minimal Top Bar",
       selector: "<header>",
       bbox: "1440 × 56px (y: 0px)",
-      img: "/catalog/pleo/sections/01-header.jpg",
+      img: "/catalog/pleo/sections/01-header.webp",
       noteZh: "56px 通透顶栏配 Pleo 字标与粉底黑字全圆角胶囊主按钮。",
       noteEn: "Compact 56px header pairing the Pleo wordmark with a crisp bubblegum-pink pill CTA."
     },
@@ -113,7 +113,7 @@ export const pleoScrapedData: CatalogScrapedData = {
       nameEn: "Full-Bleed Spend Hero",
       selector: '<section class="hero">',
       bbox: "1440 × 840px (y: 56px)",
-      img: "/catalog/pleo/sections/02-footer.jpg",
+      img: "/catalog/pleo/sections/02-footer.webp",
       noteZh: "生活化实拍画面与克制 400 字重标题建立亲切可靠的欧洲现代财务质感。",
       noteEn: "Warm documentary photography beneath calm 400-weight Scandi display typography."
     },
@@ -124,7 +124,7 @@ export const pleoScrapedData: CatalogScrapedData = {
       nameEn: "Dark AI Governance Banner",
       selector: '<section class="ai-band">',
       bbox: "1440 × 860px (y: 1560px)",
-      img: "/catalog/pleo/sections/03-ai.jpg",
+      img: "/catalog/pleo/sections/03-ai.webp",
       noteZh: "高对比深炭黑与居中粉紫星芒排版打造极具呼吸感的产品宣言。",
       noteEn: "High-contrast obsidian statement band introducing AI-assisted spend governance."
     },
@@ -135,7 +135,7 @@ export const pleoScrapedData: CatalogScrapedData = {
       nameEn: "Pink ERP Integration Panel",
       selector: '<section class="integrations">',
       bbox: "1440 × 860px (y: 3740px)",
-      img: "/catalog/pleo/sections/04-integrations.jpg",
+      img: "/catalog/pleo/sections/04-integrations.webp",
       noteZh: "大胆 #FEB6FE 粉底配 #131414 纯黑大号列表呈现主流会计软件生态。",
       noteEn: "Distinctive #FEB6FE pink panel listing connected enterprise accounting platforms."
     },
@@ -146,7 +146,7 @@ export const pleoScrapedData: CatalogScrapedData = {
       nameEn: "Scale Solutions Photo Grid",
       selector: '<section class="solutions">',
       bbox: "1440 × 880px (y: 5380px)",
-      img: "/catalog/pleo/sections/05-solutions.jpg",
+      img: "/catalog/pleo/sections/05-solutions.webp",
       noteZh: "真实办公场景摄影卡片区分中小微至大型企业客户诉求。",
       noteEn: "Authentic photography cards tailored to small, medium, and enterprise teams."
     },
@@ -157,7 +157,7 @@ export const pleoScrapedData: CatalogScrapedData = {
       nameEn: "Dark Footer & Pink Wordmark",
       selector: "<footer>",
       bbox: "1440 × 1265px (y: 6520px)",
-      img: "/catalog/pleo/sections/06-watermark.jpg",
+      img: "/catalog/pleo/sections/06-watermark.webp",
       noteZh: "通栏巨幅粉色 PLEO 字标将北欧冷静与品牌锋芒完美融合。",
       noteEn: "Signature oversized pink PLEO wordmark grounding the #131414 sitemap footer."
     }

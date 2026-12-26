@@ -86,7 +86,7 @@ export const riveScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://rive.app/pricing",
-      desktopImg: "/catalog/rive/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/rive/pages/pricing-desktop.webp",
       mobileImg: "/catalog/rive/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -149,7 +149,7 @@ export const riveScrapedData: CatalogScrapedData = {
       titleEn: "Features",
       path: "/features",
       url: "https://rive.app/features",
-      desktopImg: "/catalog/rive/pages/features-desktop.jpg",
+      desktopImg: "/catalog/rive/pages/features-desktop.webp",
       mobileImg: "/catalog/rive/pages/features-mobile.jpg",
       anatomy: [
         {
@@ -212,8 +212,8 @@ export const riveScrapedData: CatalogScrapedData = {
       titleEn: "Downloads & CLI",
       path: "/downloads",
       url: "https://rive.app/downloads",
-      desktopImg: "/catalog/rive/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/rive/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/rive/pages/docs-desktop.webp",
+      mobileImg: "/catalog/rive/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -278,7 +278,7 @@ export const riveScrapedData: CatalogScrapedData = {
       nameEn: "Pitch-Black Engine Navbar & White CTA",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/rive/sections/01-header.jpg",
+      img: "/catalog/rive/sections/01-header.webp",
       noteZh: "#000000 绝对纯黑顶栏搭配几何 R 标、12px 大写菜单与 4px 圆角纯白实心按钮。",
       noteEn: "#000000 header pairing the Rive mark, 12px uppercase links, and a 4px solid-white GET STARTED CTA."
     },
@@ -289,7 +289,7 @@ export const riveScrapedData: CatalogScrapedData = {
       nameEn: "Live 2D/3D Game Stage & Orbitron Hero",
       selector: "<section>",
       bbox: "1440 × 820px (y: 64px)",
-      img: "/catalog/rive/sections/02-section.jpg",
+      img: "/catalog/rive/sections/02-section.webp",
       noteZh: "全出血实时交互射击场景溶入纯黑底座，左列 48px 宽体大写标题，右列场景参数检视栏。",
       noteEn: "Full-bleed interactive game canvas fading into #000000 above 48px Orbitron display type and scene metadata."
     },
@@ -300,7 +300,7 @@ export const riveScrapedData: CatalogScrapedData = {
       nameEn: "5-Step Agent Rail & Spectrum Prompt Box",
       selector: "<section>",
       bbox: "1440 × 820px (y: 960px)",
-      img: "/catalog/rive/sections/03-section.jpg",
+      img: "/catalog/rive/sections/03-section.webp",
       noteZh: "左列 01～05 进度目录，右列 #0B0B0D 代码框外围勾勒 1px 霓虹光谱细描边。",
       noteEn: "Left numbered 01-05 rail paired with a #0B0B0D prompt container framed by a 1px prismatic spectrum border."
     },
@@ -311,7 +311,7 @@ export const riveScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Target Grid & Pro Editor Header",
       selector: "<section>",
       bbox: "1440 × 820px (y: 3980px)",
-      img: "/catalog/rive/sections/04-section.jpg",
+      img: "/catalog/rive/sections/04-section.webp",
       noteZh: "游戏引擎、主机、车载四格兼容表衔接下方专业绘制、骨骼绑定与状态机编辑器窗口。",
       noteEn: "4-cell engine/console/vehicle matrix transitioning into the full-width Rive Editor rigging interface."
     },
@@ -322,7 +322,7 @@ export const riveScrapedData: CatalogScrapedData = {
       nameEn: "Plain-Text RML Diff & CLI Spec",
       selector: "<section>",
       bbox: "1440 × 820px (y: 8950px)",
-      img: "/catalog/rive/sections/05-section.jpg",
+      img: "/catalog/rive/sections/05-section.webp",
       noteZh: "左列大标题与暗透双按钮，右列横线拆分无窗编译、Git 可读对比与离线签名校验。",
       noteEn: "2-column engineering breakdown of plain-text `.rml` markup, Git diffs, and signed offline builds."
     },
@@ -333,7 +333,7 @@ export const riveScrapedData: CatalogScrapedData = {
       nameEn: "Figma-to-Rive Prismatic Pipeline",
       selector: "<section>",
       bbox: "1440 × 820px (y: 12350px)",
-      img: "/catalog/rive/sections/06-section.jpg",
+      img: "/catalog/rive/sections/06-section.webp",
       noteZh: "两侧微暗框对照设计静态稿与可运行 `.riv` 成品，中间以光谱箭头连接命令行代理盒。",
       noteEn: "Before/After Figma vs `.riv` app frames bridged by prismatic arrows through the Rive CLI agent card."
     }

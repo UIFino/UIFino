@@ -8,7 +8,7 @@ export const mistralSpec: CatalogBrandSpec = {
   name: "Mistral AI",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/mistral/cover.jpg",
+  coverImg: "/catalog/mistral/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 28 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"4\" height=\"4\" fill=\"#FFD800\"/><rect x=\"24\" y=\"0\" width=\"4\" height=\"4\" fill=\"#FFD800\"/><rect x=\"0\" y=\"4\" width=\"8\" height=\"4\" fill=\"#FFAF00\"/><rect x=\"20\" y=\"4\" width=\"8\" height=\"4\" fill=\"#FFAF00\"/><rect x=\"0\" y=\"8\" width=\"12\" height=\"4\" fill=\"#FF8204\"/><rect x=\"16\" y=\"8\" width=\"12\" height=\"4\" fill=\"#FF8204\"/><rect x=\"0\" y=\"12\" width=\"4\" height=\"4\" fill=\"#FF5229\"/><rect x=\"12\" y=\"12\" width=\"4\" height=\"4\" fill=\"#FF5229\"/><rect x=\"24\" y=\"12\" width=\"4\" height=\"4\" fill=\"#FF5229\"/><rect x=\"0\" y=\"16\" width=\"8\" height=\"4\" fill=\"#E51300\"/><rect x=\"20\" y=\"16\" width=\"8\" height=\"4\" fill=\"#E51300\"/></svg>",
   platformLabel: "Web · Frontier Open AI Models",
   category: "AI & LLM",

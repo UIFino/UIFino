@@ -8,7 +8,7 @@ export const brexSpec: CatalogBrandSpec = {
   name: "Brex",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/brex/cover.jpg",
+  coverImg: "/catalog/brex/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 5.5H14.5C17.2 5.5 19 7 19 9.2C19 10.7 18 11.7 16.6 12.1C18.3 12.6 19.5 13.8 19.5 15.6C19.5 18 17.5 19.5 14.5 19.5H4V5.5ZM7.4 8.3V11.1H13.6C14.8 11.1 15.5 10.5 15.5 9.7C15.5 8.8 14.8 8.3 13.6 8.3H7.4ZM7.4 13.7V16.7H14C15.3 16.7 16 16.1 16 15.2C16 14.3 15.3 13.7 14 13.7H7.4Z\" fill=\"currentColor\"/></svg>",
   platformLabel: "Web · Global Corporate Finance",
   category: "Fintech",

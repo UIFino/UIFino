@@ -73,8 +73,8 @@ export const podiaScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.podia.com/pricing",
-      desktopImg: "/catalog/podia/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/podia/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/podia/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/podia/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -126,7 +126,7 @@ export const podiaScrapedData: CatalogScrapedData = {
       nameEn: "Butter-Yellow Top Navbar",
       selector: "<header>",
       bbox: "1440 × 58px (y: 0px)",
-      img: "/catalog/podia/sections/01-header.jpg",
+      img: "/catalog/podia/sections/01-header.webp",
       noteZh: "58px 明快暖黄导航条配利落手写标志与 #1B1A18 实体试用按钮。",
       noteEn: "58px bright butter-yellow navbar paired with the script wordmark and stark #1B1A18 trial button."
     },
@@ -137,7 +137,7 @@ export const podiaScrapedData: CatalogScrapedData = {
       nameEn: "96px Editorial Display Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 58px)",
-      img: "/catalog/podia/sections/02-section.jpg",
+      img: "/catalog/podia/sections/02-section.webp",
       noteZh: "紧凑字距（-0.03em）超大号人文无衬线直击创作者课程一体化痛点。",
       noteEn: "Tightly tracked (-0.03em) display headline immediately frames the all-in-one course platform."
     },
@@ -148,7 +148,7 @@ export const podiaScrapedData: CatalogScrapedData = {
       nameEn: "Creator Scale KPI Strip",
       selector: "<div>",
       bbox: "1440 × 257px (y: 1535px)",
-      img: "/catalog/podia/sections/03-div.jpg",
+      img: "/catalog/podia/sections/03-div.webp",
       noteZh: "高对比三大核心数字（15,000+ / 40M+ / $900M+）奠定平台交易规模背书。",
       noteEn: "Three bold KPI numerals anchor immediate commercial credibility on warm off-white space."
     },
@@ -159,7 +159,7 @@ export const podiaScrapedData: CatalogScrapedData = {
       nameEn: "Studio Workflow Feature Band",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1792px)",
-      img: "/catalog/podia/sections/04-div.jpg",
+      img: "/catalog/podia/sections/04-div.webp",
       noteZh: "轻松的生活化创作者肖像与干净说明文字形成杂志般自然节奏。",
       noteEn: "Candid creator portrait balanced against calm structured copy introduces the unified workspace."
     },
@@ -170,7 +170,7 @@ export const podiaScrapedData: CatalogScrapedData = {
       nameEn: "Section Chapter Headline",
       selector: "<div>",
       bbox: "1440 × 208px (y: 2663px)",
-      img: "/catalog/podia/sections/05-div.jpg",
+      img: "/catalog/podia/sections/05-div.webp",
       noteZh: "干净 72px 章节标题自然引出下方彩色产品功能展示墙。",
       noteEn: "Oversized 72px chapter title creates a crisp pause ahead of the pastel product deck."
     },
@@ -181,7 +181,7 @@ export const podiaScrapedData: CatalogScrapedData = {
       nameEn: "Online Courses Pastel Card",
       selector: "<div>",
       bbox: "1440 × 840px (y: 2871px)",
-      img: "/catalog/podia/sections/06-div.jpg",
+      img: "/catalog/podia/sections/06-div.webp",
       noteZh: "鲜明柔和糖果色块承载真实课程界面截图，视觉活泼却不失结构秩序。",
       noteEn: "Soft pastel mint/aqua framing stages real course-builder previews with playful clarity."
     }

@@ -8,7 +8,7 @@ export const busuuSpec: CatalogBrandSpec = {
   name: "Busuu",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/busuu/cover.jpg",
+  coverImg: "/catalog/busuu/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 100 117" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M67.115 117H23.532C8.659 117.029.015 108.621 0 93.91V27.94c0-.059 16.068 24.448 67.115 24.448C85.247 52.373 100 62.866 100 83.821S85.261 116.985 67.115 117z" fill="#87B6F6"/><path d="M52.632 0H26.867C12.09-.03.015 11.485 0 26.194v64.989c0 .059 1.912-28.317 52.632-28.317 17.544 0 33.303-13.97 33.333-31.433C85.98 13.97 70.175 0 52.632 0z" fill="#116EEE"/></svg>',
   platformLabel: "Web · Social Language Learning",

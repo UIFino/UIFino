@@ -8,7 +8,7 @@ export const resySpec: CatalogBrandSpec = {
   name: "Resy",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/resy/cover.jpg",
+  coverImg: "/catalog/resy/cover.webp",
   logoUrl: "/catalog/resy/logo.png",
   platformLabel: "Web · Consumer & Travel",
   category: "Consumer & Travel",

@@ -10,8 +10,8 @@ export const stripePressScrapedData: CatalogScrapedData = {
       titleEn: "Catalog Home",
       path: "/",
       url: "https://press.stripe.com/",
-      desktopImg: "/catalog/stripe-press/pages/home-desktop.jpg",
-      mobileImg: "/catalog/stripe-press/pages/home-mobile.jpg",
+      desktopImg: "/catalog/stripe-press/pages/home-desktop.webp",
+      mobileImg: "/catalog/stripe-press/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const stripePressScrapedData: CatalogScrapedData = {
       titleEn: "Nomad Letters",
       path: "/book/nomad-letters",
       url: "https://press.stripe.com/",
-      desktopImg: "/catalog/stripe-press/pages/nomad-desktop.jpg",
-      mobileImg: "/catalog/stripe-press/pages/nomad-mobile.jpg",
+      desktopImg: "/catalog/stripe-press/pages/nomad-desktop.webp",
+      mobileImg: "/catalog/stripe-press/pages/nomad-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const stripePressScrapedData: CatalogScrapedData = {
       titleEn: "Built to Grow",
       path: "/book/built-to-grow",
       url: "https://press.stripe.com/",
-      desktopImg: "/catalog/stripe-press/pages/built-desktop.jpg",
-      mobileImg: "/catalog/stripe-press/pages/built-mobile.jpg",
+      desktopImg: "/catalog/stripe-press/pages/built-desktop.webp",
+      mobileImg: "/catalog/stripe-press/pages/built-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -199,8 +199,8 @@ export const stripePressScrapedData: CatalogScrapedData = {
       titleEn: "FAQ",
       path: "/faq",
       url: "https://press.stripe.com/faq",
-      desktopImg: "/catalog/stripe-press/pages/faq-desktop.jpg",
-      mobileImg: "/catalog/stripe-press/pages/faq-mobile.jpg",
+      desktopImg: "/catalog/stripe-press/pages/faq-desktop.webp",
+      mobileImg: "/catalog/stripe-press/pages/faq-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -252,7 +252,7 @@ export const stripePressScrapedData: CatalogScrapedData = {
       nameEn: "Bracketed Monospace Black Navbar",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/stripe-press/sections/01-header.jpg",
+      img: "/catalog/stripe-press/sections/01-header.webp",
       noteZh: "#000000 底板配 1px 象牙白细横线，所有辅助入口统一采用全大写等宽方括号语法。",
       noteEn: "64px #000000 header divided by a 1px #F7F7EF hairline with `[ NEW & FEATURED RELEASES ]` and `[ CART 0 ]`."
     },
@@ -263,7 +263,7 @@ export const stripePressScrapedData: CatalogScrapedData = {
       nameEn: "Alpine Oil Backdrop & Nomad Letters",
       selector: "<section>",
       bbox: "1440 × 940px (y: 64px)",
-      img: "/catalog/stripe-press/sections/02-section.jpg",
+      img: "/catalog/stripe-press/sections/02-section.webp",
       noteZh: "53px 高对比衬线书名横带下方，墨绿烫金精装书悬浮在古典高山松林油画中央，底栏附 `OPEN BOOK [+]`。",
       noteEn: "53px `Cardinal Fruit` title ribbon above the 3D *Nomad Letters* hardcover framed by an alpine oil landscape."
     },
@@ -274,7 +274,7 @@ export const stripePressScrapedData: CatalogScrapedData = {
       nameEn: "Marbled Foil Hardcover Vitrine",
       selector: "<section>",
       bbox: "1440 × 940px (y: 1020px)",
-      img: "/catalog/stripe-press/sections/03-section.jpg",
+      img: "/catalog/stripe-press/sections/03-section.webp",
       noteZh: "狂野厚涂风景肌理之上陈列孔雀羽毛大理石纹书封，纯粹依靠书籍装帧质感撑满整屏。",
       noteEn: "Full-bleed painterly canvas showcasing the marbled teal-and-ochre *Built to Grow* clothbound edition."
     },
@@ -285,7 +285,7 @@ export const stripePressScrapedData: CatalogScrapedData = {
       nameEn: "Architectural Standing Spine Shelf",
       selector: "<section.ContentSection>",
       bbox: "1440 × 940px (y: 3320px)",
-      img: "/catalog/stripe-press/sections/04-section.jpg",
+      img: "/catalog/stripe-press/sections/04-section.webp",
       noteZh: "十余册不同开本与布面色泽的历年馆藏并肩竖立，中央抽出精选书目斜向展示封面。",
       noteEn: "Interactive 3D standing shelf lining up clothbound spines in olive, ochre, cobalt, and crimson with angled feature pulls."
     },
@@ -296,7 +296,7 @@ export const stripePressScrapedData: CatalogScrapedData = {
       nameEn: "Multimedia Documentary & Podcast Row",
       selector: "<section.ContentSection>",
       bbox: "1440 × 1120px (y: 4556px)",
-      img: "/catalog/stripe-press/sections/05-section.jpg",
+      img: "/catalog/stripe-press/sections/05-section.webp",
       noteZh: "64px `Multimedia:` 衬线大标引领《Tacit》锻刀匠人纪录短片与播客卡片，配 1px 象牙白 `+ More info +` 胶囊。",
       noteEn: "`[ FILMS, DIGITAL BOOKS, AND PODCASTS ]` kicker and serif display header above documentary stills and `+ More info +` pills."
     },
@@ -307,7 +307,7 @@ export const stripePressScrapedData: CatalogScrapedData = {
       nameEn: "Serif Mission Manifesto & Colophon Foot",
       selector: "<footer>",
       bbox: "1440 × 998px (y: 6098px)",
-      img: "/catalog/stripe-press/sections/06-footer.jpg",
+      img: "/catalog/stripe-press/sections/06-footer.webp",
       noteZh: "大字号 `#F7F7EF` 衬线段落阐释思想传播理念，下方以致敬互联网先驱的邮箱占位符与 `+ Submit +` 收束。",
       noteEn: "Editorial serif manifesto on `#000000` followed by the `jcr@jcrlicklider.com` newsletter line and `+ Submit +` pill."
     }

@@ -86,7 +86,7 @@ export const tropicScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.tropicapp.io/pricing",
-      desktopImg: "/catalog/tropic/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/tropic/pages/pricing-desktop.webp",
       mobileImg: "/catalog/tropic/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -139,7 +139,7 @@ export const tropicScrapedData: CatalogScrapedData = {
       nameEn: "Violet Serif Hero & Pill",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/tropic/sections/01-section.jpg",
+      img: "/catalog/tropic/sections/01-section.webp",
       noteZh: "高辨识度 #3E1D95 电紫渐变底配温暖衬线大字与酸柠黄（#CEE12F）胶囊主按钮。",
       noteEn: "Distinctive #3E1D95 violet hero pairing warm serif display type with an acid-lime #CEE12F pill."
     },
@@ -150,7 +150,7 @@ export const tropicScrapedData: CatalogScrapedData = {
       nameEn: "Brand Trust & Logo Strip",
       selector: "<section>",
       bbox: "1440 × 434px (y: 840px)",
-      img: "/catalog/tropic/sections/02-section.jpg",
+      img: "/catalog/tropic/sections/02-section.webp",
       noteZh: "纯净白底承接 Zapier 等标志性企业客户徽标与关键规模指标。",
       noteEn: "Bright white transition hosting Zapier and peer enterprise trust marks."
     },
@@ -161,7 +161,7 @@ export const tropicScrapedData: CatalogScrapedData = {
       nameEn: "Savings Banner Highlight",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1274px)",
-      img: "/catalog/tropic/sections/03-section.jpg",
+      img: "/catalog/tropic/sections/03-section.webp",
       noteZh: "以高饱和 #4A21B6 紫卡呈现立即开始省钱的引导画面与界面卡片。",
       noteEn: "Bold #4A21B6 violet callout card featuring clear product savings snapshots."
     },
@@ -172,7 +172,7 @@ export const tropicScrapedData: CatalogScrapedData = {
       nameEn: "Ecosystem Partner Strip",
       selector: "<section>",
       bbox: "1440 × 192px (y: 2114px)",
-      img: "/catalog/tropic/sections/04-section.jpg",
+      img: "/catalog/tropic/sections/04-section.webp",
       noteZh: "极简浅灰底等距排布高频 SaaS 客户标志，节奏明朗利落。",
       noteEn: "Subtle #FAFAFA logo marquee reinforcing modern SaaS buyer adoption."
     },
@@ -183,7 +183,7 @@ export const tropicScrapedData: CatalogScrapedData = {
       nameEn: "Why Tropic Split Section",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2306px)",
-      img: "/catalog/tropic/sections/05-section.jpg",
+      img: "/catalog/tropic/sections/05-section.webp",
       noteZh: "左侧清晰条目阐述透明定价与谈判能力，右侧嵌入干净界面示意。",
       noteEn: "Two-column layout articulating spend intelligence beside crisp interface mocks."
     },
@@ -194,7 +194,7 @@ export const tropicScrapedData: CatalogScrapedData = {
       nameEn: "4-Column Savings Metrics",
       selector: "<section>",
       bbox: "1440 × 500px (y: 3146px)",
-      img: "/catalog/tropic/sections/06-section.jpg",
+      img: "/catalog/tropic/sections/06-section.webp",
       noteZh: "等距四列大号蓝色/紫色数值直观呈现 $1.5B、31%、$235k+ 与 $26k+ 成效。",
       noteEn: "High-contrast 4-column KPI bar showcasing $1.5B, 31%, $235k+, and $26k+ results."
     }

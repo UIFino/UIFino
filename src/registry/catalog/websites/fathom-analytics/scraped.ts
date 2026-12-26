@@ -73,8 +73,8 @@ export const fathomAnalyticsScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://usefathom.com/pricing",
-      desktopImg: "/catalog/fathom-analytics/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/fathom-analytics/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/fathom-analytics/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/fathom-analytics/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -123,7 +123,7 @@ export const fathomAnalyticsScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://usefathom.com/changelog",
-      desktopImg: "/catalog/fathom-analytics/pages/changelog-desktop.jpg",
+      desktopImg: "/catalog/fathom-analytics/pages/changelog-desktop.webp",
       mobileImg: "/catalog/fathom-analytics/pages/changelog-mobile.jpg",
       anatomy: [
         {
@@ -176,7 +176,7 @@ export const fathomAnalyticsScrapedData: CatalogScrapedData = {
       nameEn: "Sharp 0px Privacy Hero",
       selector: "<article>",
       bbox: "1440 × 597px (y: 0px)",
-      img: "/catalog/fathom-analytics/sections/01-article.jpg",
+      img: "/catalog/fathom-analytics/sections/01-article.webp",
       noteZh: "52px 深松灰标题搭配 0px 直角浅灰底公告条，极度冷静克制。",
       noteEn: "52px tight slate-green title framed by crisp 0px architectural borders."
     },
@@ -187,7 +187,7 @@ export const fathomAnalyticsScrapedData: CatalogScrapedData = {
       nameEn: "Light Violet Dashboard View",
       selector: "<article>",
       bbox: "1440 × 840px (y: 597px)",
-      img: "/catalog/fathom-analytics/sections/02-article.jpg",
+      img: "/catalog/fathom-analytics/sections/02-article.webp",
       noteZh: "清晰呈现实时访问曲线、引用来源与无 Cookie 轻盈仪表盘。",
       noteEn: "High-res preview of Fathom's single-screen violet-accented analytics console."
     },
@@ -198,7 +198,7 @@ export const fathomAnalyticsScrapedData: CatalogScrapedData = {
       nameEn: "Getting Started Intro Band",
       selector: "<article>",
       bbox: "1440 × 620px (y: 5800px)",
-      img: "/catalog/fathom-analytics/sections/03-article.jpg",
+      img: "/catalog/fathom-analytics/sections/03-article.webp",
       noteZh: "清爽留白衔接等宽代码嵌入说明与平台集成列表。",
       noteEn: "Minimal header framing rapid snippet installation and integration steps."
     },
@@ -209,7 +209,7 @@ export const fathomAnalyticsScrapedData: CatalogScrapedData = {
       nameEn: "Snippet & Privacy Details",
       selector: "<article>",
       bbox: "1440 × 840px (y: 6420px)",
-      img: "/catalog/fathom-analytics/sections/04-article.jpg",
+      img: "/catalog/fathom-analytics/sections/04-article.webp",
       noteZh: "精细 1px 边框组织开发者嵌入脚本与合规安全声明。",
       noteEn: "Crisp #DCE0DD hairline cards detailing developer setup and compliance architecture."
     },
@@ -220,7 +220,7 @@ export const fathomAnalyticsScrapedData: CatalogScrapedData = {
       nameEn: "Sage-Gray 5-Col Footer",
       selector: "<footer>",
       bbox: "1440 × 428px (y: 7858px)",
-      img: "/catalog/fathom-analytics/sections/05-footer.jpg",
+      img: "/catalog/fathom-analytics/sections/05-footer.webp",
       noteZh: "低饱和 #F4F6F5 浅灰绿底板整齐收敛五列文档与产品目录。",
       noteEn: "Restrained #F4F6F5 directory footer keeping brand closure crisp and calm."
     }

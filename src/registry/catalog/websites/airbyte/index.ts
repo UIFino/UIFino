@@ -8,7 +8,7 @@ export const airbyteSpec: CatalogBrandSpec = {
   name: "Airbyte",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/airbyte/cover.jpg",
+  coverImg: "/catalog/airbyte/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="2"/><path d="M9.5 17.5C11.2 12.5 14 9 18.5 9.5M12 19.5C14 15.5 16.5 13 20 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   platformLabel: "Web · Open-Source Data Integration & AI Context",

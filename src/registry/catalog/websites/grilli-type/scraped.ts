@@ -10,8 +10,8 @@ export const grilliTypeScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.grillitype.com/",
-      desktopImg: "/catalog/grilli-type/pages/home-desktop.jpg",
-      mobileImg: "/catalog/grilli-type/pages/home-mobile.jpg",
+      desktopImg: "/catalog/grilli-type/pages/home-desktop.webp",
+      mobileImg: "/catalog/grilli-type/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const grilliTypeScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Swiss Top Bar",
       selector: "<header>",
       bbox: "1440 × 58px (y: 0px)",
-      img: "/catalog/grilli-type/sections/01-header.jpg",
+      img: "/catalog/grilli-type/sections/01-header.webp",
       noteZh: "极致克制的 58px 纯白顶栏，留出充分呼吸空间给下方字体主舞台。",
       noteEn: "Restrained 58px pure-white top bar yielding total visual stage to the type specimens."
     },
@@ -113,7 +113,7 @@ export const grilliTypeScrapedData: CatalogScrapedData = {
       nameEn: "Display Headline & Mascot",
       selector: "<section>",
       bbox: "1440 × 840px (y: 58px)",
-      img: "/catalog/grilli-type/sections/02-footer.jpg",
+      img: "/catalog/grilli-type/sections/02-footer.webp",
       noteZh: "巨幅无衬线主标题配俏皮紫色插画，展现当代瑞士字体厂温度。",
       noteEn: "Oversized display lettering warmed by a charming studio illustration on pure white."
     },
@@ -124,7 +124,7 @@ export const grilliTypeScrapedData: CatalogScrapedData = {
       nameEn: "Latest Typeface Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 767px)",
-      img: "/catalog/grilli-type/sections/03-latest.jpg",
+      img: "/catalog/grilli-type/sections/03-latest.webp",
       noteZh: "高反差全幅样张海报直接展示新字体几何比例与视觉性格。",
       noteEn: "Bold full-bleed specimen artwork showcasing new foundry releases."
     },
@@ -135,7 +135,7 @@ export const grilliTypeScrapedData: CatalogScrapedData = {
       nameEn: "Custom Type Commissions",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2558px)",
-      img: "/catalog/grilli-type/sections/04-commissions.jpg",
+      img: "/catalog/grilli-type/sections/04-commissions.webp",
       noteZh: "规整网格呈现 Figma Sans、TikTok、Decathlon 等国际定制字库。",
       noteEn: "Clean grid of bespoke corporate wordmarks and UI typefaces."
     },
@@ -146,7 +146,7 @@ export const grilliTypeScrapedData: CatalogScrapedData = {
       nameEn: "Pastel Trial & Guide Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5409px)",
-      img: "/catalog/grilli-type/sections/05-cards.jpg",
+      img: "/catalog/grilli-type/sections/05-cards.webp",
       noteZh: "三张饱和度恰到好处的平涂彩卡，配极简 1px 秩序与利落箭头。",
       noteEn: "Crisp flat lavender, coral, and silver cards simplifying licensing and trials."
     },
@@ -157,7 +157,7 @@ export const grilliTypeScrapedData: CatalogScrapedData = {
       nameEn: "Type Tester & Dark Footer",
       selector: "<footer>",
       bbox: "1440 × 1100px (y: 6210px)",
-      img: "/catalog/grilli-type/sections/06-footer.jpg",
+      img: "/catalog/grilli-type/sections/06-footer.webp",
       noteZh: "巨型交互输入栏“Type...”衔接极简纯黑多列页脚。",
       noteEn: "Signature live Type... input field above the stark black Grilli Type footer."
     }

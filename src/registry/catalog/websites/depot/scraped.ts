@@ -175,8 +175,8 @@ export const depotScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://depot.dev/docs",
-      desktopImg: "/catalog/depot/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/depot/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/depot/pages/docs-desktop.webp",
+      mobileImg: "/catalog/depot/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -228,7 +228,7 @@ export const depotScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Silver-Mist Header",
       selector: "<header>",
       bbox: "1440 × 60px (y: 0px)",
-      img: "/catalog/depot/sections/01-header.jpg",
+      img: "/catalog/depot/sections/01-header.webp",
       noteZh: "实测 60px 高度透明顶栏，左侧流线轨迹标 Depot，右侧克制放置语言选择与登录按钮。",
       noteEn: "Measured 60px borderless header pairing the flowing Depot mark with restrained language and auth actions."
     },
@@ -239,7 +239,7 @@ export const depotScrapedData: CatalogScrapedData = {
       nameEn: "92px Display Hero & Glow",
       selector: "<div>",
       bbox: "1440 × 840px (y: 60px)",
-      img: "/catalog/depot/sections/02-div.jpg",
+      img: "/catalog/depot/sections/02-div.webp",
       noteZh: "92px Neue Montreal 紧密负字距（-2.76px）大字配精密冷灰网格与淡紫蓝斜向光带。",
       noteEn: "92px tightly tracked Neue Montreal headline overlaid on subtle architectural rules and diagonal periwinkle light."
     },
@@ -250,7 +250,7 @@ export const depotScrapedData: CatalogScrapedData = {
       nameEn: "Code-to-Deploy Stack Band",
       selector: "<section>",
       bbox: "1440 × 1159px (y: 2319px)",
-      img: "/catalog/depot/sections/03-stack.jpg",
+      img: "/catalog/depot/sections/03-stack.webp",
       noteZh: "冷静工业格栅展示高速构建节点、远程缓存与沙箱协作界面。",
       noteEn: "Structured cool-slate grid illustrating remote build acceleration, caching, and sandboxed runners."
     },
@@ -261,7 +261,7 @@ export const depotScrapedData: CatalogScrapedData = {
       nameEn: "Security & Governance Grid",
       selector: "<section>",
       bbox: "1440 × 1160px (y: 3478px)",
-      img: "/catalog/depot/sections/06-security.jpg",
+      img: "/catalog/depot/sections/06-security.webp",
       noteZh: "清晰的浅灰细线框呈现隔离网络策略、权限审计与可靠运行保障。",
       noteEn: "Crisp hairline bento modules detailing network isolation, permissions, and enterprise governance."
     },
@@ -272,7 +272,7 @@ export const depotScrapedData: CatalogScrapedData = {
       nameEn: "Customer Quotes & Value Grid",
       selector: "<article>",
       bbox: "1440 × 840px (y: 6149px)",
-      img: "/catalog/depot/sections/04-article.jpg",
+      img: "/catalog/depot/sections/04-article.webp",
       noteZh: "简洁排版展示真实开发团队的构建速度提升反馈。",
       noteEn: "Restrained editorial cards featuring real engineering team velocity testimonials."
     },
@@ -283,7 +283,7 @@ export const depotScrapedData: CatalogScrapedData = {
       nameEn: "Glow Banner & Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 7322px)",
-      img: "/catalog/depot/sections/05-footer.jpg",
+      img: "/catalog/depot/sections/05-footer.webp",
       noteZh: "呼应首屏斜向紫蓝晕染收尾，搭配紧凑多栏站点导航与品牌字标。",
       noteEn: "Echoes the diagonal violet-blue atmospheric gradient above a clean multi-column footer."
     }

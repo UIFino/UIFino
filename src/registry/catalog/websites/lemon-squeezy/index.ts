@@ -8,7 +8,7 @@ export const lemonSqueezySpec: CatalogBrandSpec = {
   name: "Lemon Squeezy",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/lemon-squeezy/cover.jpg",
+  coverImg: "/catalog/lemon-squeezy/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 13.5C12 13.5 7 11 5.5 7C9.5 6.5 12 9.5 12 13.5Z\" fill=\"#FFC233\"/><path d=\"M12 13.5C12 13.5 17 11 18.5 7C14.5 6.5 12 9.5 12 13.5Z\" fill=\"#FF6B9D\"/><path d=\"M12 13.5C12 17.5 9 19.5 6.5 18.5C7 15 9.5 13.5 12 13.5Z\" fill=\"#5423E7\"/><circle cx=\"12\" cy=\"13.5\" r=\"2.2\" fill=\"#FFC233\"/></svg>",
   platformLabel: "Web · Digital Commerce & MoR",
   category: "Fintech",

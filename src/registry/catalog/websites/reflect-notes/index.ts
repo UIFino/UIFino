@@ -8,7 +8,7 @@ export const reflectNotesSpec: CatalogBrandSpec = {
   name: "Reflect",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/reflect-notes/cover.jpg",
+  coverImg: "/catalog/reflect-notes/cover.webp",
   logoUrl: "/catalog/reflect-notes/logo.png",
   platformLabel: "Web · Productivity",
   category: "Productivity",

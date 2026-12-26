@@ -139,7 +139,7 @@ export const chainguardScrapedData: CatalogScrapedData = {
       nameEn: "Banner & Crisp Light Header",
       selector: "<header>",
       bbox: "1440 × 122px (y: 0px)",
-      img: "/catalog/chainguard/sections/01-header.jpg",
+      img: "/catalog/chainguard/sections/01-header.webp",
       noteZh: "122px 顶部结构整合暗色通告条、#FBFBFF 导航条与标志性 0px 直角电紫按钮。",
       noteEn: "122px combined banner and #FBFBFF header anchored by sharp 0px electric-purple actions."
     },
@@ -150,7 +150,7 @@ export const chainguardScrapedData: CatalogScrapedData = {
       nameEn: "Trusted Open Source Hero",
       selector: "<div>",
       bbox: "1440 × 522px (y: 122px)",
-      img: "/catalog/chainguard/sections/02-div.jpg",
+      img: "/catalog/chainguard/sections/02-div.webp",
       noteZh: "64px -0.03em 负字距大标题居中排布，下方直接呈现硬核 AI 与开源安全主张。",
       noteEn: "Bold 64px -0.03em display headline framing hardened open-source supply chain defense."
     },
@@ -161,7 +161,7 @@ export const chainguardScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Enterprise Logos",
       selector: "<section>",
       bbox: "1440 × 411px (y: 644px)",
-      img: "/catalog/chainguard/sections/03-section.jpg",
+      img: "/catalog/chainguard/sections/03-section.webp",
       noteZh: "纯净浅底以等距网格排布顶级云原生客户徽标，传递高度工程信赖感。",
       noteEn: "Balanced monochrome logo grid showcasing cloud-native enterprise adopters."
     },
@@ -172,7 +172,7 @@ export const chainguardScrapedData: CatalogScrapedData = {
       nameEn: "Infrastructure Defense Intro",
       selector: "<section>",
       bbox: "1440 × 501px (y: 1055px)",
-      img: "/catalog/chainguard/sections/04-section.jpg",
+      img: "/catalog/chainguard/sections/04-section.webp",
       noteZh: "48px 粗体主张配极简灰细边框，将视觉流畅切入下方零漏洞镜像演示。",
       noteEn: "48px tight-tracked section opener leading cleanly into the CVE reduction showcases."
     },
@@ -183,7 +183,7 @@ export const chainguardScrapedData: CatalogScrapedData = {
       nameEn: "CVE Remediation Split Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1620px)",
-      img: "/catalog/chainguard/sections/06-header.jpg",
+      img: "/catalog/chainguard/sections/06-header.webp",
       noteZh: "鲜明洋红粉紫渐变色块搭配锐利等宽数字卡片，直观展示 97.6% 漏洞降幅。",
       noteEn: "Striking magenta-violet block paired with tabular monospace telemetry highlighting 97.6% fewer CVEs."
     }

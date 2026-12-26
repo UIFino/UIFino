@@ -10,8 +10,8 @@ export const rabbyScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://rabby.io/",
-      desktopImg: "/catalog/rabby/pages/home-desktop.jpg",
-      mobileImg: "/catalog/rabby/pages/home-mobile.jpg",
+      desktopImg: "/catalog/rabby/pages/home-desktop.webp",
+      mobileImg: "/catalog/rabby/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -115,7 +115,7 @@ export const rabbyScrapedData: CatalogScrapedData = {
       nameEn: "Pale Indigo Hero & Rabbit Emblem",
       selector: '<header class="hero-stage">',
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/rabby/sections/01-header.jpg",
+      img: "/catalog/rabby/sections/01-header.webp",
       noteZh: "轻盈的 #EDF0FF 蓝紫画布居中托举跃动白兔徽标、60px 双色主标题与清晰 Chrome / Mobile 双端下载入口，摒弃暗黑加密炫技。",
       noteEn: "Airy #EDF0FF blue-lavender hero centering the leaping rabbit mark, two-tone 60px headline, and dual Chrome/Mobile download triggers."
     },
@@ -126,7 +126,7 @@ export const rabbyScrapedData: CatalogScrapedData = {
       nameEn: "4-Column Security & Audit Footer",
       selector: "<footer>",
       bbox: "1440 × 336px (y: 5269px)",
-      img: "/catalog/rabby/sections/02-footer.jpg",
+      img: "/catalog/rabby/sections/02-footer.webp",
       noteZh: "低噪浅底页脚左侧锚定品牌标与版权声明，右侧四列直观呈现 GitHub 开源、SlowMist/Least Authority 审计及集成文档。",
       noteEn: "Low-noise light footer anchoring the brand mark beside four tidy columns covering open-source links, SlowMist audits, and integration docs."
     }

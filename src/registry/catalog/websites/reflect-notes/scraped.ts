@@ -128,7 +128,7 @@ export const reflectNotesScrapedData: CatalogScrapedData = {
       nameEn: "Eclipse Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/reflect-notes/sections/01-section.jpg",
+      img: "/catalog/reflect-notes/sections/01-section.webp",
       noteZh: "深空底色配合紫色日蚀光环与居中大标题，迅速传递专注、安静的思考氛围。",
       noteEn: "Deep cosmic canvas with violet eclipse ring framing the centered hero headline and app preview."
     },
@@ -139,7 +139,7 @@ export const reflectNotesScrapedData: CatalogScrapedData = {
       nameEn: "Feature Overview Strip",
       selector: "<section>",
       bbox: "1440 × 392px (y: 1385px)",
-      img: "/catalog/reflect-notes/sections/02-section.jpg",
+      img: "/catalog/reflect-notes/sections/02-section.webp",
       noteZh: "承接首屏应用预览，以简洁细线图标与短句汇总核心亮点。",
       noteEn: "Follows the hero window with concise hairline icons and scannable feature summaries."
     },
@@ -150,7 +150,7 @@ export const reflectNotesScrapedData: CatalogScrapedData = {
       nameEn: "AI Assistant Section",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1777px)",
-      img: "/catalog/reflect-notes/sections/03-section.jpg",
+      img: "/catalog/reflect-notes/sections/03-section.webp",
       noteZh: "利用紫色微光背景与透明描边浮层展现内置 AI 写作与摘要工作流。",
       noteEn: "Soft violet glow and hairline glass overlay presenting built-in AI editing and summarization."
     },
@@ -161,7 +161,7 @@ export const reflectNotesScrapedData: CatalogScrapedData = {
       nameEn: "Beam Narrative Transition",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3088px)",
-      img: "/catalog/reflect-notes/sections/04-section.jpg",
+      img: "/catalog/reflect-notes/sections/04-section.webp",
       noteZh: "纵向汇聚光束制造视觉停顿，把读者视线从 AI 功能自然引向知识网络。",
       noteEn: "Vertical violet beam creates dramatic pacing, guiding attention into connected workflows."
     },
@@ -172,7 +172,7 @@ export const reflectNotesScrapedData: CatalogScrapedData = {
       nameEn: "Concentric Reliability Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4329px)",
-      img: "/catalog/reflect-notes/sections/05-section.jpg",
+      img: "/catalog/reflect-notes/sections/05-section.webp",
       noteZh: "低透明度同心圆弧搭配清晰字重对比，突出稳定可靠的长期记录承诺。",
       noteEn: "Subtle concentric radar arcs paired with crisp type contrast reinforcing dependable capture."
     },
@@ -183,7 +183,7 @@ export const reflectNotesScrapedData: CatalogScrapedData = {
       nameEn: "Local Files & Privacy",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5415px)",
-      img: "/catalog/reflect-notes/sections/06-section.jpg",
+      img: "/catalog/reflect-notes/sections/06-section.webp",
       noteZh: "以极简暗色面板说明本地 Markdown 存储与加密同步机制，建立信任感。",
       noteEn: "Minimal dark showcase explaining local Markdown files and encrypted ownership."
     }

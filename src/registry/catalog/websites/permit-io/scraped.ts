@@ -152,7 +152,7 @@ export const permitIoScrapedData: CatalogScrapedData = {
       nameEn: "Dark Header & Orange CTA",
       selector: "<header>",
       bbox: "1440 × 117px (y: 0px)",
-      img: "/catalog/permit-io/sections/01-header.jpg",
+      img: "/catalog/permit-io/sections/01-header.webp",
       noteZh: "117px 顶部区域结合精简导航、GitHub 开源星标按钮与 #F57100 暖橙行动点。",
       noteEn: "117px header pairing subtle translucent nav links, a GitHub star pill, and a #F57100 orange action button."
     },
@@ -163,7 +163,7 @@ export const permitIoScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Watchdog Hero Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 117px)",
-      img: "/catalog/permit-io/sections/02-div.jpg",
+      img: "/catalog/permit-io/sections/02-div.webp",
       noteZh: "极具记忆点的暖光宠物摄影搭配 60px Manrope 粗体大字与深海夜蓝底部渐隐过渡。",
       noteEn: "Memorable golden-hour watchdog photography under crisp 60px Manrope display type melting into #050816."
     },
@@ -174,7 +174,7 @@ export const permitIoScrapedData: CatalogScrapedData = {
       nameEn: "Midnight Navy Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 550px (y: 14032px)",
-      img: "/catalog/permit-io/sections/03-footer.jpg",
+      img: "/catalog/permit-io/sections/03-footer.webp",
       noteZh: "纯 #050816 底面辅以 8% 透明度细线，清晰归纳产品能力、开源仓库、文档与法务条目。",
       noteEn: "Pure #050816 footer divided by 8%-white rules organizing products, open-source links, docs, and legal notices."
     }

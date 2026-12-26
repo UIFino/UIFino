@@ -8,7 +8,7 @@ export const exaSpec: CatalogBrandSpec = {
   name: "Exa",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/exa/cover.jpg",
+  coverImg: "/catalog/exa/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" stroke=\"#0137E1\" stroke-width=\"1.8\"/><path d=\"M7 7L17 17M17 7L7 17M7 12H17\" stroke=\"#0137E1\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>",
   platformLabel: "Web · Search API for AI Agents",
   category: "AI & LLM",

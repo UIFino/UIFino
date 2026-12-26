@@ -102,7 +102,7 @@ export const copilotMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Airy Top Navbar",
       selector: "<header>",
       bbox: "1440 × 108px (y: 0px)",
-      img: "/catalog/copilot-money/sections/01-header.jpg",
+      img: "/catalog/copilot-money/sections/01-header.webp",
       noteZh: "108px 通透顶栏配 Copilot 纸飞机标志、精简文字链与双胶囊操作按钮。",
       noteEn: "Open 108px header balancing the paper-plane mark, concise nav links, and twin pills."
     },
@@ -113,7 +113,7 @@ export const copilotMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Hero Title & Phone Frame",
       selector: "<section>",
       bbox: "1440 × 840px (y: 108px)",
-      img: "/catalog/copilot-money/sections/02-section.jpg",
+      img: "/catalog/copilot-money/sections/02-section.webp",
       noteZh: "晴空渐变承托 64px 居中主标与精致 iOS 财务看板真机框。",
       noteEn: "Sky-blue gradient framing centered 64px typography and a crisp iOS dashboard preview."
     },
@@ -124,7 +124,7 @@ export const copilotMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Press Recognition Strip",
       selector: "<section>",
       bbox: "1440 × 238px (y: 1377px)",
-      img: "/catalog/copilot-money/sections/03-section.jpg",
+      img: "/catalog/copilot-money/sections/03-section.webp",
       noteZh: "低饱和单色媒体图标行在纯白画布上建立权威信任感。",
       noteEn: "Muted monochrome press marks anchoring credibility across a clean white strip."
     },
@@ -135,7 +135,7 @@ export const copilotMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Money Assistant Intro",
       selector: "<section>",
       bbox: "1440 × 245px (y: 1615px)",
-      img: "/catalog/copilot-money/sections/04-section.jpg",
+      img: "/catalog/copilot-money/sections/04-section.webp",
       noteZh: "大号深海军蓝居中标题留足呼吸空间，引出核心自动化模块。",
       noteEn: "Generously spaced centered navy heading introducing the smart automation modules."
     },
@@ -146,7 +146,7 @@ export const copilotMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Clean Transactions Card",
       selector: "<article>",
       bbox: "1440 × 720px (y: 1860px)",
-      img: "/catalog/copilot-money/sections/05-article.jpg",
+      img: "/catalog/copilot-money/sections/05-article.webp",
       noteZh: "左文右图布局以柔紫渐变底板承托自动归类与整洁流水列表。",
       noteEn: "Asymmetric editorial card pairing lavender wash with clean transaction list previews."
     },
@@ -157,7 +157,7 @@ export const copilotMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Automated Details Card",
       selector: "<article>",
       bbox: "1440 × 720px (y: 2580px)",
-      img: "/catalog/copilot-money/sections/06-article.jpg",
+      img: "/catalog/copilot-money/sections/06-article.webp",
       noteZh: "左右反转排版与暖橙冰蓝柔光背景维持节奏变化。",
       noteEn: "Mirrored split card bathed in warm peach-and-blue tint to keep scrolling rhythmic."
     }

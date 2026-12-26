@@ -10,8 +10,8 @@ export const phantomScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://phantom.com/",
-      desktopImg: "/catalog/phantom/pages/home-desktop.jpg",
-      mobileImg: "/catalog/phantom/pages/home-mobile.jpg",
+      desktopImg: "/catalog/phantom/pages/home-desktop.webp",
+      mobileImg: "/catalog/phantom/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const phantomScrapedData: CatalogScrapedData = {
       titleEn: "Learn & Blog",
       path: "/learn",
       url: "https://phantom.com/learn",
-      desktopImg: "/catalog/phantom/pages/learn-desktop.jpg",
-      mobileImg: "/catalog/phantom/pages/learn-mobile.jpg",
+      desktopImg: "/catalog/phantom/pages/learn-desktop.webp",
+      mobileImg: "/catalog/phantom/pages/learn-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const phantomScrapedData: CatalogScrapedData = {
       titleEn: "Security",
       path: "/security",
       url: "https://phantom.com/security",
-      desktopImg: "/catalog/phantom/pages/security-desktop.jpg",
-      mobileImg: "/catalog/phantom/pages/security-mobile.jpg",
+      desktopImg: "/catalog/phantom/pages/security-desktop.webp",
+      mobileImg: "/catalog/phantom/pages/security-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -199,8 +199,8 @@ export const phantomScrapedData: CatalogScrapedData = {
       titleEn: "Download",
       path: "/download",
       url: "https://phantom.com/download",
-      desktopImg: "/catalog/phantom/pages/download-desktop.jpg",
-      mobileImg: "/catalog/phantom/pages/download-mobile.jpg",
+      desktopImg: "/catalog/phantom/pages/download-desktop.webp",
+      mobileImg: "/catalog/phantom/pages/download-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -252,7 +252,7 @@ export const phantomScrapedData: CatalogScrapedData = {
       nameEn: "Ghost Mark & Floating White Pill Bar",
       selector: "<header>",
       bbox: "1440 × 92px (y: 0px)",
-      img: "/catalog/phantom/sections/01-header.jpg",
+      img: "/catalog/phantom/sections/01-header.webp",
       noteZh: "#F5F2FF 薰衣草紫底板上悬浮居中 #FDFCFE 纯白圆角菜单，右侧配 52px 高丁香紫下载胶囊。",
       noteEn: "92px #F5F2FF topbar floating a #FDFCFE pill menu beside a circular search trigger and #AB9FF2 Download pill."
     },
@@ -263,7 +263,7 @@ export const phantomScrapedData: CatalogScrapedData = {
       nameEn: "Dark Rounded Ribbon Hero Stage",
       selector: "<section>",
       bbox: "1440 × 860px (y: 110px)",
-      img: "/catalog/phantom/sections/02-section.jpg",
+      img: "/catalog/phantom/sections/02-section.webp",
       noteZh: "#1C1C1C 大圆角黑盒内流动多色几何彩带，中央排印 80px #FFFDF8 暖白大标题与淡紫下载主按钮。",
       noteEn: "28px-radius #1C1C1C dark stage framing an 80px #FFFDF8 headline and an #E2DFFE `Download Phantom` pill."
     },
@@ -274,7 +274,7 @@ export const phantomScrapedData: CatalogScrapedData = {
       nameEn: "Trading & Prediction 3-Card Carousel",
       selector: "<section>",
       bbox: "1440 × 920px (y: 976px)",
-      img: "/catalog/phantom/sections/03-section.jpg",
+      img: "/catalog/phantom/sections/03-section.webp",
       noteZh: "穿插调皮幽灵图形的大标题下方，并列丁香紫闪兑、深黑热门雷达与浅灰绿预测市场三张竖卡。",
       noteEn: "Inline-ghost display heading above 3 portrait cards for instant SOL swaps, trending tokens, and prediction payouts."
     },
@@ -285,7 +285,7 @@ export const phantomScrapedData: CatalogScrapedData = {
       nameEn: "Move Money & Apple Pay Trio",
       selector: "<section>",
       bbox: "1440 × 875px (y: 2185px)",
-      img: "/catalog/phantom/sections/04-section.jpg",
+      img: "/catalog/phantom/sections/04-section.webp",
       noteZh: "采用晴空蓝云朵、暮光紫转接与暖珊瑚渐变呈现统一资产余额、好友秒转与 Apple Pay 消费卡。",
       noteEn: "Candy-gradient 24px portrait cards showcasing unified $18,207 balance, instant P2P send, and Apple Pay/Visa spend."
     },
@@ -296,7 +296,7 @@ export const phantomScrapedData: CatalogScrapedData = {
       nameEn: "Deep Plum Security & Scam Shield",
       selector: "<section>",
       bbox: "1440 × 1020px (y: 3285px)",
-      img: "/catalog/phantom/sections/05-section.jpg",
+      img: "/catalog/phantom/sections/05-section.webp",
       noteZh: "#3C315B 深梅紫通栏衬托暖白、奶油黄与樱花粉三张卡片，高亮演示高危钓鱼合约红色预警窗。",
       noteEn: "#3C315B plum band contrasting #FFFDF8, #FFFFC4, and #FFDADC cards with a live red dApp scam warning sheet."
     },
@@ -307,7 +307,7 @@ export const phantomScrapedData: CatalogScrapedData = {
       nameEn: "Lilac Closing Stage & White Footer",
       selector: "<footer>",
       bbox: "1440 × 1150px (y: 5636px)",
-      img: "/catalog/phantom/sections/06-footer.jpg",
+      img: "/catalog/phantom/sections/06-footer.webp",
       noteZh: "柔和丁香紫底承接合规批注，底部嵌入大圆角纯白卡片，内含大字号订阅框与四列站点链接。",
       noteEn: "#AB9FF2 lavender backdrop with card issuer disclosures above a 28px-radius #FFFFFF newsletter and 4-column footer."
     }

@@ -8,7 +8,7 @@ export const citymapperSpec: CatalogBrandSpec = {
   name: "Citymapper",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/citymapper/cover.jpg",
+  coverImg: "/catalog/citymapper/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 58 58" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6.45" y="6.45" width="45.09" height="45.09" rx="10.8" fill="#37AB2F"/><path d="M17.47 31.15C18.66 31.15 19.62 30.18 19.62 29C19.62 27.82 18.66 26.85 17.47 26.85C16.28 26.85 15.32 27.82 15.32 29C15.32 30.18 16.28 31.15 17.47 31.15Z" fill="#FFFFFF"/><path d="M40.53 31.15C41.72 31.15 42.68 30.18 42.68 29C42.68 27.82 41.72 26.85 40.53 26.85C39.34 26.85 38.38 27.82 38.38 29C38.38 30.18 39.34 31.15 40.53 31.15Z" fill="#FFFFFF"/><path d="M30.35 30.64H23.89C23 30.64 22.29 29.9 22.29 29C22.29 28.1 23 27.36 23.89 27.36L30.35 27.37L28.36 25.31C27.74 24.67 27.74 23.64 28.36 23C28.98 22.35 30.01 22.35 30.63 23L35.32 27.84C35.62 28.15 35.78 28.57 35.78 29C35.78 29.43 35.62 29.85 35.32 30.16L30.63 35C30.33 35.32 29.92 35.49 29.5 35.49C29.07 35.49 28.67 35.32 28.36 35C27.74 34.36 27.74 33.33 28.36 32.69L30.35 30.64Z" fill="#FFFFFF"/></svg>',
   platformLabel: "Web · Consumer & Travel",

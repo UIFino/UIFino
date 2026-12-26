@@ -152,7 +152,7 @@ export const bettermentScrapedData: CatalogScrapedData = {
       nameEn: "Translucent Top Navbar",
       selector: "<header>",
       bbox: "1440 × 138px (y: 0px)",
-      img: "/catalog/betterment/sections/01-header.jpg",
+      img: "/catalog/betterment/sections/01-header.webp",
       noteZh: "简洁顶栏承载 Betterment 字标、导航与 #FFC729 阳光黄主按钮。",
       noteEn: "Minimal header balancing the Betterment wordmark with a bright #FFC729 gold CTA."
     },
@@ -163,7 +163,7 @@ export const bettermentScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Portrait & Serif Band",
       selector: "<article>",
       bbox: "1440 × 840px (y: 138px)",
-      img: "/catalog/betterment/sections/02-article.jpg",
+      img: "/catalog/betterment/sections/02-article.webp",
       noteZh: "高质感人物握持手机实拍配合 Season Mix 衬线标题，温暖而专业。",
       noteEn: "Warm mobile photography paired with refined serif typography builds consumer confidence."
     },
@@ -174,7 +174,7 @@ export const bettermentScrapedData: CatalogScrapedData = {
       nameEn: "Automated & DIY Wealth Cards",
       selector: "<article>",
       bbox: "1440 × 840px (y: 2142px)",
-      img: "/catalog/betterment/sections/03-article.jpg",
+      img: "/catalog/betterment/sections/03-article.webp",
       noteZh: "浅底卡片配宝蓝边框与醒目收益率徽标，帮助用户快速理解产品差异。",
       noteEn: "Crisp white and cobalt product cards clearly contrasting automated and self-directed options."
     },
@@ -185,7 +185,7 @@ export const bettermentScrapedData: CatalogScrapedData = {
       nameEn: "4.45% APY Highlight Band",
       selector: '<section class="apy-band">',
       bbox: "1440 × 880px (y: 3900px)",
-      img: "/catalog/betterment/sections/05-apy.jpg",
+      img: "/catalog/betterment/sections/05-apy.webp",
       noteZh: "暖米纸（#F9F0E2）大数字与真实人物场景对比呈现高息现金账户优势。",
       noteEn: "Warm cream #F9F0E2 display numerals highlighting high-yield cash management."
     },
@@ -196,7 +196,7 @@ export const bettermentScrapedData: CatalogScrapedData = {
       nameEn: "FAQ & Horizon Illustration",
       selector: '<section class="faq-horizon">',
       bbox: "1440 × 880px (y: 6000px)",
-      img: "/catalog/betterment/sections/06-faq.jpg",
+      img: "/catalog/betterment/sections/06-faq.webp",
       noteZh: "细线问答下接品牌标志性日出黄与宝蓝插画横幅，情绪价值极佳。",
       noteEn: "Structured FAQ resolving into Betterment's iconic gold-and-cobalt horizon illustration."
     },
@@ -207,7 +207,7 @@ export const bettermentScrapedData: CatalogScrapedData = {
       nameEn: "Midnight Navy Legal Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 7596px)",
-      img: "/catalog/betterment/sections/04-footer.jpg",
+      img: "/catalog/betterment/sections/04-footer.webp",
       noteZh: "#000B50 深藏青底色整洁承载多列产品链接与完整金融监管披露。",
       noteEn: "Disciplined #000B50 midnight footer unifying navigation and regulatory fine print."
     }

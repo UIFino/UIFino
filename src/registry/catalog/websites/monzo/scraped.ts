@@ -115,7 +115,7 @@ export const monzoScrapedData: CatalogScrapedData = {
       nameEn: "Hot Coral Brand Navbar",
       selector: "<header>",
       bbox: "1440 × 87px (y: 0px)",
-      img: "/catalog/monzo/sections/01-header.jpg",
+      img: "/catalog/monzo/sections/01-header.webp",
       noteZh: "87px 纯白顶栏清晰划分 Personal / Business 双视角，右侧深海蓝胶囊入口利落明确。",
       noteEn: "87px crisp white navbar separating Personal/Business modes beside a high-contrast Sign up pill."
     },
@@ -126,7 +126,7 @@ export const monzoScrapedData: CatalogScrapedData = {
       nameEn: "Lifestyle Hot Coral Card Hero",
       selector: '<section class="hero-stage">',
       bbox: "1440 × 840px (y: 87px)",
-      img: "/catalog/monzo/sections/02-section.jpg",
+      img: "/catalog/monzo/sections/02-section.webp",
       noteZh: "以真实人物手持标志性 Hot Coral 银行卡照片取代冰冷图标，第一时间建立消费银行亲和力。",
       noteEn: "Warm lifestyle photography holding the iconic Hot Coral debit card immediately humanizes consumer banking."
     },
@@ -137,7 +137,7 @@ export const monzoScrapedData: CatalogScrapedData = {
       nameEn: "Account Hub Section Header",
       selector: '<section class="hub-intro">',
       bbox: "1440 × 311px (y: 955px)",
-      img: "/catalog/monzo/sections/03-div.jpg",
+      img: "/catalog/monzo/sections/03-div.webp",
       noteZh: "800 字重圆润粗体大标题搭配清爽浅白留白，利落引出四大核心产品线。",
       noteEn: "Bold 800-weight display heading framed in airy white space introducing four core banking tracks."
     },
@@ -148,7 +148,7 @@ export const monzoScrapedData: CatalogScrapedData = {
       nameEn: "4-Column Account Entry Cards",
       selector: '<article class="account-grid">',
       bbox: "1440 × 666px (y: 1266px)",
-      img: "/catalog/monzo/sections/04-article.jpg",
+      img: "/catalog/monzo/sections/04-article.webp",
       noteZh: "四列等宽圆角卡片配生活场景摄影与简明标题，快速引导个人账户、储蓄与投资。",
       noteEn: "Four balanced rounded lifestyle cards routing users into current accounts, savings, credit, and investing."
     },
@@ -159,7 +159,7 @@ export const monzoScrapedData: CatalogScrapedData = {
       nameEn: "Mint-Mist Salary Sorting Stage",
       selector: '<section class="juggling-act">',
       bbox: "1440 × 840px (y: 1932px)",
-      img: "/catalog/monzo/sections/05-div.jpg",
+      img: "/catalog/monzo/sections/05-div.webp",
       noteZh: "#F2F8F3 清爽薄荷雾底承托多卡片移动理财交互，视觉轻松明快。",
       noteEn: "#F2F8F3 soft mint-mist band presenting mobile salary sorting and bill-splitting cards."
     },
@@ -170,7 +170,7 @@ export const monzoScrapedData: CatalogScrapedData = {
       nameEn: "Hot Coral Card Section Intro",
       selector: '<section class="hot-coral-intro">',
       bbox: "1440 × 239px (y: 2936px)",
-      img: "/catalog/monzo/sections/06-section.jpg",
+      img: "/catalog/monzo/sections/06-section.webp",
       noteZh: "高对比深海蓝标题直接点出品牌图腾 Hot Coral 实体卡，简洁有力。",
       noteEn: "Centered deep-navy display lead anchoring the signature Hot Coral card tier carousel."
     }

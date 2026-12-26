@@ -8,7 +8,7 @@ export const claudeSpec: CatalogBrandSpec = {
   name: "Claude",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/claude/cover.jpg",
+  coverImg: "/catalog/claude/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 2.5V21.5M2.5 12H21.5M5.28 5.28L18.72 18.72M18.72 5.28L5.28 18.72M8.3 3.2L15.7 20.8M20.8 8.3L3.2 15.7\" stroke=\"#C6613F\" stroke-width=\"1.9\" stroke-linecap=\"round\"/></svg>",
   platformLabel: "Web · AI Thinking Partner",
   category: "AI & LLM",

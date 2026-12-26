@@ -99,8 +99,8 @@ export const lunchMoneyScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://lunchmoney.app/pricing",
-      desktopImg: "/catalog/lunch-money/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/lunch-money/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/lunch-money/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/lunch-money/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -162,8 +162,8 @@ export const lunchMoneyScrapedData: CatalogScrapedData = {
       titleEn: "Features",
       path: "/features",
       url: "https://lunchmoney.app/features",
-      desktopImg: "/catalog/lunch-money/pages/features-desktop.jpg",
-      mobileImg: "/catalog/lunch-money/pages/features-mobile.jpg",
+      desktopImg: "/catalog/lunch-money/pages/features-desktop.webp",
+      mobileImg: "/catalog/lunch-money/pages/features-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -228,7 +228,7 @@ export const lunchMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Patterned Hero & Preview",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/lunch-money/sections/01-div.jpg",
+      img: "/catalog/lunch-money/sections/01-div.webp",
       noteZh: "素白微暗纹画布承载福布斯推荐、主标、金币吉祥物与桌面/手机界面。",
       noteEn: "Subtle icon wallpaper framing the award laurel, headline, mascot, and product preview."
     },
@@ -239,7 +239,7 @@ export const lunchMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Not Typical Budgeting",
       selector: "<div>",
       bbox: "1440 × 840px (y: 3576px)",
-      img: "/catalog/lunch-money/sections/02-div.jpg",
+      img: "/catalog/lunch-money/sections/02-div.webp",
       noteZh: "干净利落的图文矩阵突出独立运营、无广告与 160+ 币种原生支持。",
       noteEn: "Clean capability grid emphasizing indie ethos, zero ads, and 160+ native currencies."
     },
@@ -250,7 +250,7 @@ export const lunchMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Awards & Community Praise",
       selector: "<div>",
       bbox: "1440 × 840px (y: 5660px)",
-      img: "/catalog/lunch-money/sections/03-div.jpg",
+      img: "/catalog/lunch-money/sections/03-div.webp",
       noteZh: "柔和浅蓝/浅绿卡片整理真实用户评价与媒体榜单荣誉。",
       noteEn: "Softly tinted review cards pairing authentic user quotes with editorial awards."
     },
@@ -261,7 +261,7 @@ export const lunchMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Teal-Ruled Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 571px (y: 7747px)",
-      img: "/catalog/lunch-money/sections/04-footer.jpg",
+      img: "/catalog/lunch-money/sections/04-footer.webp",
       noteZh: "淡薄荷背景配完整六列导航、邮件订阅与 Lunchbag Labs 版权行。",
       noteEn: "Soft sage footer with six sitemap columns, newsletter input, and Lunchbag Labs colophon."
     }

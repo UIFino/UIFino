@@ -10,8 +10,8 @@ export const weaviateScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://weaviate.io/",
-      desktopImg: "/catalog/weaviate/pages/home-desktop.jpg",
-      mobileImg: "/catalog/weaviate/pages/home-mobile.jpg",
+      desktopImg: "/catalog/weaviate/pages/home-desktop.webp",
+      mobileImg: "/catalog/weaviate/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -78,8 +78,8 @@ export const weaviateScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://weaviate.io/pricing",
-      desktopImg: "/catalog/weaviate/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/weaviate/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/weaviate/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/weaviate/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -168,7 +168,7 @@ export const weaviateScrapedData: CatalogScrapedData = {
       nameEn: "Indigo Release Strip & Obsidian Header",
       selector: "<header>",
       bbox: "1440 × 130px (y: 0px)",
-      img: "/catalog/weaviate/sections/01-header.jpg",
+      img: "/catalog/weaviate/sections/01-header.webp",
       noteZh: "深蓝紫发布条与 #090B10 墨黑顶栏上下衔接，右侧 8px 圆角 #6BE38C 亮翠绿 Try now 成为全栏视觉焦点。",
       noteEn: "Deep indigo announcement strip stacked over the #090B10 header with a high-contrast #6BE38C emerald Try now CTA."
     },
@@ -179,7 +179,7 @@ export const weaviateScrapedData: CatalogScrapedData = {
       nameEn: "3D Organic Wireframe & Bold Serif Hero",
       selector: "<article>",
       bbox: "1440 × 840px (y: 130px)",
-      img: "/catalog/weaviate/sections/02-article.jpg",
+      img: "/catalog/weaviate/sections/02-article.webp",
       noteZh: "1320px 宽圆角主视觉画框融合黄绿与钴蓝 3D 线框球体、68px Fields Display 粗衬线标题及纯白/暗玻双行动按钮。",
       noteEn: "1320px rounded hero frame uniting yellow-emerald and cobalt 3D wireframe forms, 68px Fields Display serif display type, and dual CTAs."
     },
@@ -190,7 +190,7 @@ export const weaviateScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Developer Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 733px (y: 5635px)",
-      img: "/catalog/weaviate/sections/03-footer.jpg",
+      img: "/catalog/weaviate/sections/03-footer.webp",
       noteZh: "深黑底板有序排布向量引擎文档、开源资源、案例中心与企业法务链接。",
       noteEn: "Dark obsidian sitemap indexing vector database docs, open-source tooling, and enterprise legal links."
     }

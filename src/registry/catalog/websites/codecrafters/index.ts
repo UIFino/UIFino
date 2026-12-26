@@ -8,7 +8,7 @@ export const codecraftersSpec: CatalogBrandSpec = {
   name: "CodeCrafters",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/codecrafters/cover.jpg",
+  coverImg: "/catalog/codecrafters/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 27.321 18.701" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M27.315 10.961a.28.28 0 0 1-.131.293l-12.36 7.136a2.326 2.326 0 0 1-2.325 0L.137 11.253a.28.28 0 0 1-.131-.293c.11-.522.251-1.033.42-1.532a.28.28 0 0 1 .396-.15l12.497 7.215c.211.122.472.122.683 0l12.496-7.215a.28.28 0 0 1 .397.15c.168.499.309 1.01.42 1.532Z"/><path d="m25.567 7.131-9.717 5.61a.686.686 0 0 1-1.027-.592V.274c0-.163.142-.289.304-.272a13.4 13.4 0 0 1 1.535.246c.125.028.213.14.213.268V9.78l7.576-4.374a.28.28 0 0 1 .354.07c.31.409.596.835.86 1.277a.28.28 0 0 1-.098.379Z"/><path d="M10.447.531V9.78L2.87 5.405a.28.28 0 0 0-.354.07c-.31.41-.596.835-.86 1.277a.28.28 0 0 0 .098.379l9.718 5.61a.686.686 0 0 0 1.026-.592V.293c0-.169-.15-.297-.316-.27l-1.505.237a.28.28 0 0 0-.23.27Z"/></svg>',
   platformLabel: "Web · Systems Engineering Challenges",

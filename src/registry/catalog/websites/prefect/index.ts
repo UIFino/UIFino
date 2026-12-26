@@ -8,7 +8,7 @@ export const prefectSpec: CatalogBrandSpec = {
   name: "Prefect",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/prefect/cover.jpg",
+  coverImg: "/catalog/prefect/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 6.5L14 3.5L20 6.5V16.5L14 19.5V24.5L8 21.5V6.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 6.5L14 9.5L20 6.5M14 9.5V19.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
   platformLabel: "Web · Resilient Workflow & Agent Orchestration",

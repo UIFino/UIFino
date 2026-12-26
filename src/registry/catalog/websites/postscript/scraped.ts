@@ -10,7 +10,7 @@ export const postscriptScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://postscript.io/",
-      desktopImg: "/catalog/postscript/pages/home-desktop.jpg",
+      desktopImg: "/catalog/postscript/pages/home-desktop.webp",
       mobileImg: "/catalog/postscript/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -112,7 +112,7 @@ export const postscriptScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://postscript.io/pricing",
-      desktopImg: "/catalog/postscript/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/postscript/pages/pricing-desktop.webp",
       mobileImg: "/catalog/postscript/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -178,7 +178,7 @@ export const postscriptScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Nav & Display Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/postscript/sections/01-div.jpg",
+      img: "/catalog/postscript/sections/01-div.webp",
       noteZh: "极具张力的 Retention, Rebuilt 大标题居中坐镇纯黑底板，底部衔接单色品牌徽标 strip。",
       noteEn: "Monumental Inter Tight display title over pure black anchored by a monochrome merchant strip."
     },
@@ -189,7 +189,7 @@ export const postscriptScrapedData: CatalogScrapedData = {
       nameEn: "Dark Bento Capability Matrix",
       selector: "<section>",
       bbox: "1440 × 820px (y: 860px)",
-      img: "/catalog/postscript/sections/02-features.jpg",
+      img: "/catalog/postscript/sections/02-features.webp",
       noteZh: "#17161A 深炭灰圆角卡片搭配 1px 暗边框与克制紫青光效，拆解全渠道留存能力。",
       noteEn: "Charcoal #17161A rounded bento grid showcasing SMS, RCS, and AI messaging capabilities."
     },
@@ -200,7 +200,7 @@ export const postscriptScrapedData: CatalogScrapedData = {
       nameEn: "Agentic Context Platform Diagram",
       selector: "<section>",
       bbox: "1440 × 820px (y: 3150px)",
-      img: "/catalog/postscript/sections/03-acp.jpg",
+      img: "/catalog/postscript/sections/03-acp.webp",
       noteZh: "暗底精密架构线框清晰展示数据底座与自动化营销代理之间的实时协同关系。",
       noteEn: "Dark architectural node diagram visualizing unified customer context across agents."
     },
@@ -211,7 +211,7 @@ export const postscriptScrapedData: CatalogScrapedData = {
       nameEn: "Merchant ROI Photo Tiles",
       selector: "<section>",
       bbox: "1440 × 820px (y: 5050px)",
-      img: "/catalog/postscript/sections/04-roi.jpg",
+      img: "/catalog/postscript/sections/04-roi.webp",
       noteZh: "高对比实物产品摄影配合 82% / 29% / 34% 粗体数据，极具电商说服力。",
       noteEn: "Bold merchant product photography paired with oversized single-metric ROI callouts."
     },
@@ -222,7 +222,7 @@ export const postscriptScrapedData: CatalogScrapedData = {
       nameEn: "Solid Black Multi-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 480px (y: 7105px)",
-      img: "/catalog/postscript/sections/05-footer.jpg",
+      img: "/catalog/postscript/sections/05-footer.webp",
       noteZh: "480px 紧凑纯黑页脚清晰收束四列导航、电光紫徽标及法律信息。",
       noteEn: "Compact 480px obsidian footer aligning 4 directory columns and the Postscript bubble mark."
     }

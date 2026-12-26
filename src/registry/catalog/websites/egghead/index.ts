@@ -8,7 +8,7 @@ export const eggheadSpec: CatalogBrandSpec = {
   name: "egghead",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/egghead/cover.jpg",
+  coverImg: "/catalog/egghead/cover.webp",
   logoUrl: "/catalog/egghead/logo.png",
   platformLabel: "Web · Bite-Sized Developer Video Platform",
   category: "Education",

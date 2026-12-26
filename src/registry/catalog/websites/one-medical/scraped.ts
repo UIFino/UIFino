@@ -10,7 +10,7 @@ export const oneMedicalScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.onemedical.com/",
-      desktopImg: "/catalog/one-medical/pages/home-desktop.jpg",
+      desktopImg: "/catalog/one-medical/pages/home-desktop.webp",
       mobileImg: "/catalog/one-medical/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -141,7 +141,7 @@ export const oneMedicalScrapedData: CatalogScrapedData = {
       nameEn: "Banner, Header & Split Hero",
       selector: "<article>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/one-medical/sections/01-article.jpg",
+      img: "/catalog/one-medical/sections/01-article.webp",
       noteZh: "#FFEDCE 医保公告条衔接纯白顶栏与 #F5F3EF 浅亚麻双栏首屏，72px 钴蓝 GT Super Display 衬线标题与深松绿预约胶囊形成鲜明记忆点。",
       noteEn: "Combines the #FFEDCE enrollment bar, clean white nav, and #F5F3EF split hero featuring a 72px cobalt serif headline and #005450 CTA."
     },
@@ -152,7 +152,7 @@ export const oneMedicalScrapedData: CatalogScrapedData = {
       nameEn: "Deep Emerald Clinical Footer",
       selector: "<footer>",
       bbox: "1440 × 559px (y: 6210px)",
-      img: "/catalog/one-medical/sections/02-footer.jpg",
+      img: "/catalog/one-medical/sections/02-footer.webp",
       noteZh: "#005450 深松绿全幅底板配亮绿五圆点十字标、精简横向导航、社交图标及分级医疗隐私法务条款。",
       noteEn: "Full-bleed #005450 footer anchored by the 5-dot medical cross mark, location picker, inline links, and tiered privacy disclosures."
     }

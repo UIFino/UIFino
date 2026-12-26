@@ -8,7 +8,7 @@ export const lumaSpec: CatalogBrandSpec = {
   name: "Luma",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/luma/cover.jpg",
+  coverImg: "/catalog/luma/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 2.5C12.8 8.2 15.8 11.2 21.5 12C15.8 12.8 12.8 15.8 12 21.5C11.2 15.8 8.2 12.8 2.5 12C8.2 11.2 11.2 8.2 12 2.5Z\" fill=\"currentColor\"/></svg>",
   platformLabel: "Web · Event Hosting & Discovery",
   category: "Consumer & Travel",

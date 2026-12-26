@@ -8,7 +8,7 @@ export const tanstackSpec: CatalogBrandSpec = {
   name: "TanStack",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/tanstack/cover.jpg",
+  coverImg: "/catalog/tanstack/cover.webp",
   logoUrl: "/catalog/tanstack/logo.png",
   platformLabel: "Web · DevTools",
   category: "DevTools",

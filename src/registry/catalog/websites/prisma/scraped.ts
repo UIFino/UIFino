@@ -112,8 +112,8 @@ export const prismaScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://www.prisma.io/docs",
-      desktopImg: "/catalog/prisma/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/prisma/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/prisma/pages/docs-desktop.webp",
+      mobileImg: "/catalog/prisma/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -165,7 +165,7 @@ export const prismaScrapedData: CatalogScrapedData = {
       nameEn: "Prism Hero & Console Preview",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/prisma/sections/01-section.jpg",
+      img: "/catalog/prisma/sections/01-section.webp",
       noteZh: "纯白底配 62px Sora 500 标题与柔和珊瑚/青蓝/琥珀棱镜光带，衬托简洁应用预览框。",
       noteEn: "Crisp white hero with 62px Sora 500 type and subtle coral/cyan/amber prism ribbon framing the console."
     },
@@ -176,7 +176,7 @@ export const prismaScrapedData: CatalogScrapedData = {
       nameEn: "Framework & Ecosystem Strip",
       selector: "<section>",
       bbox: "1440 × 200px (y: 1238px)",
-      img: "/catalog/prisma/sections/02-section.jpg",
+      img: "/catalog/prisma/sections/02-section.webp",
       noteZh: "单色轻量排布 TypeScript 生态兼容框架与数据库伙伴徽标。",
       noteEn: "Restrained monochrome strip listing compatible TypeScript runtimes and ecosystem partners."
     },
@@ -187,7 +187,7 @@ export const prismaScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Vendor vs Unified Stack",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1438px)",
-      img: "/catalog/prisma/sections/03-section.jpg",
+      img: "/catalog/prisma/sections/03-section.webp",
       noteZh: "48px Sora 标题搭配清晰左右对比布局，用真实配置成本差阐释一体化价值。",
       noteEn: "48px Sora section headline anchoring a clean side-by-side vendor complexity comparison."
     },
@@ -198,7 +198,7 @@ export const prismaScrapedData: CatalogScrapedData = {
       nameEn: "3-Step Ship Flow",
       selector: "<section>",
       bbox: "1440 × 764px (y: 2391px)",
-      img: "/catalog/prisma/sections/04-section.jpg",
+      img: "/catalog/prisma/sections/04-section.webp",
       noteZh: "留白充沛的三步水平进度区，仅靠微细边线与编号区分流程阶段。",
       noteEn: "Airy 3-step horizontal production workflow delineated strictly by subtle hairlines and numerals."
     },
@@ -209,7 +209,7 @@ export const prismaScrapedData: CatalogScrapedData = {
       nameEn: "Integrated Stack Bento Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3155px)",
-      img: "/catalog/prisma/sections/05-section.jpg",
+      img: "/catalog/prisma/sections/05-section.webp",
       noteZh: "统一白底与暖白 #F9FAF5 分层卡片组合展示 ORM、Postgres 与 Compute 协作。",
       noteEn: "Pure white and #F9FAF5 layered cards illustrating ORM, Postgres, and Compute synergy."
     },
@@ -220,7 +220,7 @@ export const prismaScrapedData: CatalogScrapedData = {
       nameEn: "Unified Workflow Benefits",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5761px)",
-      img: "/catalog/prisma/sections/06-section.jpg",
+      img: "/catalog/prisma/sections/06-section.webp",
       noteZh: "以极简网格与低饱和棱镜微点缀展示部署速度与运维成本收益。",
       noteEn: "Minimalist grid accented by subtle prism tokens detailing deployment speed and operational wins."
     }

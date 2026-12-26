@@ -8,7 +8,7 @@ export const ollamaSpec: CatalogBrandSpec = {
   name: "Ollama",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/ollama/cover.jpg",
+  coverImg: "/catalog/ollama/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 11V6.5C10 5.5 11.5 5.5 11.8 6.8L12.5 10H15.5L16.2 6.8C16.5 5.5 18 5.5 18 6.5V11C20 12 21 14 21 16.5C21 20 18 22.5 14 22.5C10 22.5 7 20 7 16.5C7 14 8 12 10 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="11.5" cy="15" r="1.1" fill="currentColor"/><circle cx="16.5" cy="15" r="1.1" fill="currentColor"/></svg>',
   platformLabel: "Web · Local & Open-Weight Model Runtime",

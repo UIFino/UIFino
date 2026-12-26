@@ -8,7 +8,7 @@ export const notionSpec: CatalogBrandSpec = {
   name: "Notion",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/notion/cover.jpg",
+  coverImg: "/catalog/notion/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.9\"/><path d=\"M8.5 16.5V7.5L15.5 16.5V7.5\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
   platformLabel: "Web · Team Knowledge & AI Workspace",
   category: "Productivity",

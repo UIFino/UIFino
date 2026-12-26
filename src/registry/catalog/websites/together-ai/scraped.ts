@@ -10,8 +10,8 @@ export const togetherAiScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.together.ai/",
-      desktopImg: "/catalog/together-ai/pages/home-desktop.jpg",
-      mobileImg: "/catalog/together-ai/pages/home-mobile.jpg",
+      desktopImg: "/catalog/together-ai/pages/home-desktop.webp",
+      mobileImg: "/catalog/together-ai/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -113,7 +113,7 @@ export const togetherAiScrapedData: CatalogScrapedData = {
       path: "/pricing",
       url: "https://www.together.ai/pricing",
       desktopImg: "/catalog/together-ai/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/together-ai/pages/pricing-mobile.jpg",
+      mobileImg: "/catalog/together-ai/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -178,7 +178,7 @@ export const togetherAiScrapedData: CatalogScrapedData = {
       nameEn: "AI Native Cloud Split Hero",
       selector: "<section>",
       bbox: "1440 × 780px (y: 0px)",
-      img: "/catalog/together-ai/sections/01-section.jpg",
+      img: "/catalog/together-ai/sections/01-section.webp",
       noteZh: "纯白底板承载 64px 紧字距黑字主标题与右侧洋红/淡紫标志性几何花瓣视觉。",
       noteEn: "Crisp white hero pairing a 64px tight-tracked black headline with vibrant magenta/lavender geometric petals."
     },
@@ -189,7 +189,7 @@ export const togetherAiScrapedData: CatalogScrapedData = {
       nameEn: "Optimized Open Models Band",
       selector: "<section>",
       bbox: "1440 × 690px (y: 780px)",
-      img: "/catalog/together-ai/sections/02-section.jpg",
+      img: "/catalog/together-ai/sections/02-section.webp",
       noteZh: "简洁 40px 标题下横排开源大模型卡片，突出速度与单位成本优势。",
       noteEn: "40px heading introducing optimized open-source model tiles with clean hairline framing."
     },
@@ -200,7 +200,7 @@ export const togetherAiScrapedData: CatalogScrapedData = {
       nameEn: "Platform Tabs & Code Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1470px)",
-      img: "/catalog/together-ai/sections/03-section.jpg",
+      img: "/catalog/together-ai/sections/03-section.webp",
       noteZh: "白底三段标签栏无缝衔接纯黑 SDK 代码演练框，黑白反差锋利利落。",
       noteEn: "Light 3-tab capability selector anchored above a stark black SDK code playground."
     },
@@ -211,7 +211,7 @@ export const togetherAiScrapedData: CatalogScrapedData = {
       nameEn: "Dark Research Highlight Band",
       selector: "<section>",
       bbox: "1440 × 838px (y: 2486px)",
-      img: "/catalog/together-ai/sections/04-section.jpg",
+      img: "/catalog/together-ai/sections/04-section.webp",
       noteZh: "深暗靛紫底板展示底层推理研究与系统论文，强化硬核学术工程定位。",
       noteEn: "Deep dark-indigo band presenting systems research and FlashAttention breakthroughs."
     },
@@ -222,7 +222,7 @@ export const togetherAiScrapedData: CatalogScrapedData = {
       nameEn: "AI-Native Builder Testimonials",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3324px)",
-      img: "/catalog/together-ai/sections/05-section.jpg",
+      img: "/catalog/together-ai/sections/05-section.webp",
       noteZh: "真实工程负责人高对比肖像卡片配简明引用，形成饱满页面视觉节拍。",
       noteEn: "High-contrast engineering founder video cards paired with crisp attribution quotes."
     },
@@ -233,7 +233,7 @@ export const togetherAiScrapedData: CatalogScrapedData = {
       nameEn: "Latest Releases & News Grid",
       selector: "<section>",
       bbox: "1440 × 804px (y: 4211px)",
-      img: "/catalog/together-ai/sections/06-section.jpg",
+      img: "/catalog/together-ai/sections/06-section.webp",
       noteZh: "白底三列动态卡以洋红、淡紫与冰青微彩封图点缀，清爽不凌乱。",
       noteEn: "3-column release news grid accented with restrained pastel-tinted graphic thumbnails."
     }

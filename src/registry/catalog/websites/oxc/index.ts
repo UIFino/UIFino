@@ -8,7 +8,7 @@ export const oxcSpec: CatalogBrandSpec = {
   name: "Oxc",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/oxc/cover.jpg",
+  coverImg: "/catalog/oxc/cover.webp",
   logoUrl: "/catalog/oxc/logo.svg",
   platformLabel: "Web · DevTools",
   category: "DevTools",

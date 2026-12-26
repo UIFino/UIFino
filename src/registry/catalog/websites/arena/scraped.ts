@@ -10,8 +10,8 @@ export const arenaScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.are.na/",
-      desktopImg: "/catalog/arena/pages/home-desktop.jpg",
-      mobileImg: "/catalog/arena/pages/home-mobile.jpg",
+      desktopImg: "/catalog/arena/pages/home-desktop.webp",
+      mobileImg: "/catalog/arena/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const arenaScrapedData: CatalogScrapedData = {
       nameEn: "Academic Entry Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/arena/sections/01-div.jpg",
+      img: "/catalog/arena/sections/01-div.webp",
       noteZh: "全屏零装饰，以 19.2px 克制小号主标题、a/b 字典释义排版与 3px 微圆角深海蓝按钮定调。",
       noteEn: "Zero-chrome hero using modest 19.2px typography, dictionary-style a/b definitions, and a crisp 3px-radius navy CTA."
     },
@@ -113,7 +113,7 @@ export const arenaScrapedData: CatalogScrapedData = {
       nameEn: "Interactive Channel Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 660px)",
-      img: "/catalog/arena/sections/02-how-it-works.jpg",
+      img: "/catalog/arena/sections/02-how-it-works.webp",
       noteZh: "真实呈现网页端方块网格与手机端新建浮层叠加效果，右侧配合浅灰阶动词步骤导航。",
       noteEn: "Shows desktop block-grid curation overlapping a mobile capture sheet alongside a muted vertical step rail."
     },
@@ -124,7 +124,7 @@ export const arenaScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Strip",
       selector: "<div>",
       bbox: "1440 × 140px (y: 5522px)",
-      img: "/catalog/arena/sections/03-div.jpg",
+      img: "/catalog/arena/sections/03-div.webp",
       noteZh: "左列编辑部导语配右侧多张 1px 细边图文书签卡，保留纸质目录卡片质感。",
       noteEn: "Left editorial blurb paired with hairline-bordered article tiles evoking physical library index cards."
     },
@@ -135,7 +135,7 @@ export const arenaScrapedData: CatalogScrapedData = {
       nameEn: "Deep Navy Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 352px (y: 5662px)",
-      img: "/catalog/arena/sections/04-footer.jpg",
+      img: "/catalog/arena/sections/04-footer.webp",
       noteZh: "全页唯一大面积彩色块（#00075F），与大段纯白留白形成强烈学术印刷反差。",
       noteEn: "Single full-bleed #00075F navy band anchoring the entire white page with crisp academic-print contrast."
     }

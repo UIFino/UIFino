@@ -8,7 +8,7 @@ export const everyToSpec: CatalogBrandSpec = {
   name: "Every",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/every-to/cover.jpg",
+  coverImg: "/catalog/every-to/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 166 225" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M118.73 86.77v72.35L96.66 129H55.59v80.17h70.12l39.67-47.21-11.74 59.5H0V209.13h28.77V41H0V28.67h133.81l15.09-8.1v59.22L120.12 41H55.59v75.7h41.07Z" fill="currentColor"/></svg>',
   platformLabel: "Web · AI Publication & Software Collective",

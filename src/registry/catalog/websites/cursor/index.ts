@@ -8,7 +8,7 @@ export const cursorSpec: CatalogBrandSpec = {
   name: "Cursor",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/cursor/cover.jpg",
+  coverImg: "/catalog/cursor/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z\" fill=\"#26251E\"/><path d=\"M12 5.2L17.9 8.6L12 12L6.1 8.6L12 5.2Z\" fill=\"#F7F7F4\"/><path d=\"M12 12L17.9 8.6V15.4L12 18.8V12Z\" fill=\"#D9D5CF\"/></svg>",
   platformLabel: "Web · AI Coding Agent",
   category: "AI & LLM",

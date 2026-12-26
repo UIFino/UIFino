@@ -10,8 +10,8 @@ export const workosScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://workos.com/",
-      desktopImg: "/catalog/workos/pages/home-desktop.jpg",
-      mobileImg: "/catalog/workos/pages/home-mobile.jpg",
+      desktopImg: "/catalog/workos/pages/home-desktop.webp",
+      mobileImg: "/catalog/workos/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -99,8 +99,8 @@ export const workosScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://workos.com/pricing",
-      desktopImg: "/catalog/workos/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/workos/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/workos/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/workos/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -175,8 +175,8 @@ export const workosScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://workos.com/docs",
-      desktopImg: "/catalog/workos/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/workos/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/workos/pages/docs-desktop.webp",
+      mobileImg: "/catalog/workos/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -238,8 +238,8 @@ export const workosScrapedData: CatalogScrapedData = {
       titleEn: "Customers",
       path: "/customers",
       url: "https://workos.com/customers",
-      desktopImg: "/catalog/workos/pages/customers-desktop.jpg",
-      mobileImg: "/catalog/workos/pages/customers-mobile.jpg",
+      desktopImg: "/catalog/workos/pages/customers-desktop.webp",
+      mobileImg: "/catalog/workos/pages/customers-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -304,7 +304,7 @@ export const workosScrapedData: CatalogScrapedData = {
       nameEn: "Clean Light Pill Header",
       selector: "<header>",
       bbox: "1440 × 83px (y: 0px)",
-      img: "/catalog/workos/sections/01-header.jpg",
+      img: "/catalog/workos/sections/01-header.webp",
       noteZh: "无底边分割线，左侧 #6363F1 几何双环标 + #29363D 字标，右侧细描边圆角胶囊登录钮。",
       noteEn: "Borderless 83px light header with #6363F1 geometric mark and outlined pill Sign in button."
     },
@@ -315,7 +315,7 @@ export const workosScrapedData: CatalogScrapedData = {
       nameEn: "Blueprint Toggle Hero",
       selector: "<section>",
       bbox: "1440 × 817px (y: 83px)",
-      img: "/catalog/workos/sections/02-section.jpg",
+      img: "/catalog/workos/sections/02-section.webp",
       noteZh: "80px 负字距大标题配紫蓝微渐变副标题，右侧纵向蓝紫细竖线衬托可拨动的企业级功能开关卡。",
       noteEn: "80px tight-tracked Untitled Sans headline beside vertical blueprint stripes and interactive-style SSO/SCIM/RBAC toggle cards."
     },
@@ -326,7 +326,7 @@ export const workosScrapedData: CatalogScrapedData = {
       nameEn: "Dark Multi-SDK API Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2231px)",
-      img: "/catalog/workos/sections/03-section.jpg",
+      img: "/catalog/workos/sections/03-section.webp",
       noteZh: "在浅色长页中段嵌入 #030527 高反差暗色技术仓，使用薄荷绿胶囊主按钮与 #181B39 多语言代码块建立极客节奏。",
       noteEn: "Mid-page #030527 dark developer section pairing a glowing mint-green CTA with an #181B39 8-language SDK code viewer."
     },
@@ -337,7 +337,7 @@ export const workosScrapedData: CatalogScrapedData = {
       nameEn: "Directory Sync Flow Diagram",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3952px)",
-      img: "/catalog/workos/sections/04-section.jpg",
+      img: "/catalog/workos/sections/04-section.webp",
       noteZh: "克制的浅灰单像素圆角路径串联紫色/天蓝节点徽标与精密硬件质感卡片。",
       noteEn: "Clean light-gray orthogonal connector tracks linking purple/cyan user-event badges to tactile SCIM/HRIS modules."
     },
@@ -348,7 +348,7 @@ export const workosScrapedData: CatalogScrapedData = {
       nameEn: "Admin Portal Window Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4919px)",
-      img: "/catalog/workos/sections/05-section.jpg",
+      img: "/catalog/workos/sections/05-section.webp",
       noteZh: "居中标题下方左置真实浏览器框包裹的 Okta / SAML / Entra ID 配置面板，右配双列轻量线性图标要点。",
       noteEn: "Centered heading above overlapping browser-framed IdP configuration UI and a 2x3 pastel-icon benefit list."
     },
@@ -359,7 +359,7 @@ export const workosScrapedData: CatalogScrapedData = {
       nameEn: "5-Column Light Footer",
       selector: "<footer>",
       bbox: "1440 × 562px (y: 7884px)",
-      img: "/catalog/workos/sections/06-section.jpg",
+      img: "/catalog/workos/sections/06-section.webp",
       noteZh: "极简灰紫双环图标居左，右侧按 Products / Developers / Resources / Company 四列对齐，无冗杂表单。",
       noteEn: "Minimal muted logomark on the left balanced by four clean sitemap columns in #656B8A slate."
     }

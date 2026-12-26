@@ -10,7 +10,7 @@ export const coolifyScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://coolify.io/",
-      desktopImg: "/catalog/coolify/pages/home-desktop.jpg",
+      desktopImg: "/catalog/coolify/pages/home-desktop.webp",
       mobileImg: "/catalog/coolify/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -86,8 +86,8 @@ export const coolifyScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://coolify.io/pricing",
-      desktopImg: "/catalog/coolify/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/coolify/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/coolify/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/coolify/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -165,7 +165,7 @@ export const coolifyScrapedData: CatalogScrapedData = {
       nameEn: "56px Translucent Blur Header",
       selector: "<header>",
       bbox: "1440 × 56px (y: 0px)",
-      img: "/catalog/coolify/sections/01-header.jpg",
+      img: "/catalog/coolify/sections/01-header.webp",
       noteZh: "实测 height 56px、backdrop-filter: blur(24px)，右侧以带 2px 深紫底沿的 #6B16ED 按钮呼应键盘按键触感。",
       noteEn: "Measured 56px blur(24px) bar anchored by a tactile 6px-radius #6B16ED To Cloud button with a 2px bottom bevel."
     },
@@ -176,7 +176,7 @@ export const coolifyScrapedData: CatalogScrapedData = {
       nameEn: "Geist Hero & Dashboard Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 56px)",
-      img: "/catalog/coolify/sections/02-div.jpg",
+      img: "/catalog/coolify/sections/02-div.webp",
       noteZh: "纯黑 #0A0A0A 画布居中排布 60px Geist Sans 600 主标题与双按钮，下方紧贴暗色部署管理界面截图。",
       noteEn: "60px Geist Sans 600 headline centered on #0A0A0A over dual CTAs and an authentic Coolify dashboard preview."
     },
@@ -187,7 +187,7 @@ export const coolifyScrapedData: CatalogScrapedData = {
       nameEn: "4-Column Minimal Dark Footer",
       selector: "<footer>",
       bbox: "1440 × 424px (y: 5766px)",
-      img: "/catalog/coolify/sections/03-footer.jpg",
+      img: "/catalog/coolify/sections/03-footer.webp",
       noteZh: "零冗余装饰的四列站点目录，#F2F2F2 分组标与 #7E7E7E/#B4B4B4 灰阶链接层次清晰。",
       noteEn: "Restrained 4-column sitemap on #0A0A0A pairing #F2F2F2 headings with muted #B4B4B4/#7E7E7E link rows."
     }

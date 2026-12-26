@@ -8,7 +8,7 @@ export const medusaSpec: CatalogBrandSpec = {
   name: "Medusa",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/medusa/cover.jpg",
+  coverImg: "/catalog/medusa/cover.webp",
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><path d="M51.98 12.55 38.94 5.05a13.8 13.8 0 0 0-13.76 0l-13.1 7.5A13.75 13.75 0 0 0 5.22 24.44v15.06c0 4.92 2.65 9.43 6.85 11.89l13.05 7.56a13.8 13.8 0 0 0 13.76 0l13.04-7.56a13.75 13.75 0 0 0 6.86-11.89V24.44c.12-4.87-2.53-9.43-6.8-11.89ZM32.03 45.39a13.39 13.39 0 1 1 0-26.78 13.39 13.39 0 0 1 0 26.78Z" fill="currentColor"/></svg>',
   platformLabel: "Web · Commerce",

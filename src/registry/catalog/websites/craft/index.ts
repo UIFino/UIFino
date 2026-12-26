@@ -8,7 +8,7 @@ export const craftSpec: CatalogBrandSpec = {
   name: "Craft",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/craft/cover.jpg",
+  coverImg: "/catalog/craft/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"#030302\"/><path d=\"M15.2 9.2C14.4 8.3 13.3 7.8 12 7.8C9.6 7.8 7.8 9.6 7.8 12C7.8 14.4 9.6 16.2 12 16.2C13.3 16.2 14.4 15.7 15.2 14.8\" stroke=\"#FCF9F7\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>",
   platformLabel: "Web · Tactile Docs, Notes & Tasks",
   category: "Productivity",

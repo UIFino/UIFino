@@ -8,7 +8,7 @@ export const weaviateSpec: CatalogBrandSpec = {
   name: "Weaviate",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/weaviate/cover.jpg",
+  coverImg: "/catalog/weaviate/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 9.5L8.5 7L14 10L19.5 7L24 9.5V18.5L19.5 21L14 18L8.5 21L4 18.5V9.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 10V18M8.5 14L14 18L19.5 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   platformLabel: "Web · Open-Source AI Vector Database",

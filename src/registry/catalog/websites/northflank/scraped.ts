@@ -10,8 +10,8 @@ export const northflankScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://northflank.com/",
-      desktopImg: "/catalog/northflank/pages/home-desktop.jpg",
-      mobileImg: "/catalog/northflank/pages/home-mobile.jpg",
+      desktopImg: "/catalog/northflank/pages/home-desktop.webp",
+      mobileImg: "/catalog/northflank/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const northflankScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://northflank.com/pricing",
-      desktopImg: "/catalog/northflank/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/northflank/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/northflank/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/northflank/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -162,8 +162,8 @@ export const northflankScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://northflank.com/changelog",
-      desktopImg: "/catalog/northflank/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/northflank/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/northflank/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/northflank/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -212,8 +212,8 @@ export const northflankScrapedData: CatalogScrapedData = {
       titleEn: "Enterprise",
       path: "/enterprise",
       url: "https://northflank.com/enterprise",
-      desktopImg: "/catalog/northflank/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/northflank/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/northflank/pages/docs-desktop.webp",
+      mobileImg: "/catalog/northflank/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -265,7 +265,7 @@ export const northflankScrapedData: CatalogScrapedData = {
       nameEn: "Dark Slate Sticky Header",
       selector: "<header>",
       bbox: "1440 × 81px (y: 0px)",
-      img: "/catalog/northflank/sections/01-header.jpg",
+      img: "/catalog/northflank/sections/01-header.webp",
       noteZh: "实测高 81px，#0E0F11 深石板底配 2px 锐利微圆角暗描边注册按钮。",
       noteEn: "Measured 81px #0E0F11 header with 2px-radius bordered auth controls."
     },
@@ -276,7 +276,7 @@ export const northflankScrapedData: CatalogScrapedData = {
       nameEn: "Isometric Voxel Hero & 4-Col Capability Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 81px)",
-      img: "/catalog/northflank/sections/02-section.jpg",
+      img: "/catalog/northflank/sections/02-section.webp",
       noteZh: "68px Inter 500 紧字距标题与带 [D] 快捷键提示的荧光绿描边按钮，右侧体素沙箱集群与下方 4 列 0px 细线卡片构成高辨识度硬件控制台美学。",
       noteEn: "68px Inter 500 headline with [D] hotkey mint CTA paired with an isometric voxel sandbox cluster and 4-column zero-radius grid."
     },
@@ -287,7 +287,7 @@ export const northflankScrapedData: CatalogScrapedData = {
       nameEn: "Autonomous Runtime Statement Band",
       selector: "<div>",
       bbox: "1440 × 264px (y: 1339px)",
-      img: "/catalog/northflank/sections/03-div.jpg",
+      img: "/catalog/northflank/sections/03-div.webp",
       noteZh: "以极简大字引出代理代码与生产服务的统一执行层定位。",
       noteEn: "Concise display statement introducing the unified execution layer for agents and generated apps."
     },
@@ -298,7 +298,7 @@ export const northflankScrapedData: CatalogScrapedData = {
       nameEn: "Sandboxed-By-Default Capability Card",
       selector: "<article>",
       bbox: "1440 × 359px (y: 1603px)",
-      img: "/catalog/northflank/sections/04-article.jpg",
+      img: "/catalog/northflank/sections/04-article.webp",
       noteZh: "0px 直角 #121315 深灰卡片配 10% 白细框展示微型虚拟机与容器隔离。",
       noteEn: "Sharp 0px-radius #121315 card with 10% white hairline illustrating default micro-VM sandboxing."
     },
@@ -309,7 +309,7 @@ export const northflankScrapedData: CatalogScrapedData = {
       nameEn: "Vibe-Coded Production Runtime Card",
       selector: "<article>",
       bbox: "1440 × 416px (y: 1962px)",
-      img: "/catalog/northflank/sections/05-article.jpg",
+      img: "/catalog/northflank/sections/05-article.webp",
       noteZh: "聚焦将 AI 生成应用直接拉起至高可用生产环境的部署界面与实时日志。",
       noteEn: "Demonstrates promoting AI-generated applications directly into resilient production clusters."
     },
@@ -320,7 +320,7 @@ export const northflankScrapedData: CatalogScrapedData = {
       nameEn: "Any-Language Workload & SDK Section",
       selector: "<article>",
       bbox: "1440 × 840px (y: 2378px)",
-      img: "/catalog/northflank/sections/06-article.jpg",
+      img: "/catalog/northflank/sections/06-article.webp",
       noteZh: "JetBrains Mono 13px 代码高亮块配细线拓扑视图，展示全栈语言与 GPU 工作负载编排。",
       noteEn: "13px JetBrains Mono SDK code block paired with sharp topology cards for polyglot and GPU workloads."
     }

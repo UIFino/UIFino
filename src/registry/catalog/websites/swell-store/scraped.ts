@@ -99,8 +99,8 @@ export const swellStoreScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.swell.is/pricing",
-      desktopImg: "/catalog/swell-store/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/swell-store/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/swell-store/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/swell-store/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -165,7 +165,7 @@ export const swellStoreScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Obsidian Header",
       selector: "<header>",
       bbox: "1440 × 90px (y: 0px)",
-      img: "/catalog/swell-store/sections/01-header.jpg",
+      img: "/catalog/swell-store/sections/01-header.webp",
       noteZh: "实测高 90px，纯黑底板零底边框，居中五项导航链接配右侧高饱和 #4262FF 钴蓝主操作按钮。",
       noteEn: "Measured 90px borderless pure-black header pairing the swell wordmark with 5 links and a crisp #4262FF action button."
     },
@@ -176,7 +176,7 @@ export const swellStoreScrapedData: CatalogScrapedData = {
       nameEn: "Hero Headline & Dark Admin Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 90px)",
-      img: "/catalog/swell-store/sections/02-div.jpg",
+      img: "/catalog/swell-store/sections/02-div.webp",
       noteZh: "50px 中粗体主标题与双按钮居中叠放，下方微弱蓝紫光晕衬托真实暗色电商后台与终端指令窗。",
       noteEn: "50px Helvetica Neue LT Std headline and dual CTAs anchored above a softly lit dark commerce dashboard preview."
     },
@@ -187,7 +187,7 @@ export const swellStoreScrapedData: CatalogScrapedData = {
       nameEn: "Merchant Trust Eyebrow Band",
       selector: "<section>",
       bbox: "1440 × 64px (y: 1532px)",
-      img: "/catalog/swell-store/sections/03-header.jpg",
+      img: "/catalog/swell-store/sections/03-header.webp",
       noteZh: "高度 64px 的紧凑大写等宽感过渡标语条，以极高留白克制引出下方品牌案例画廊。",
       noteEn: "Compact 64px uppercase eyebrow band introducing the merchant showcase gallery on pure #000000."
     },
@@ -198,7 +198,7 @@ export const swellStoreScrapedData: CatalogScrapedData = {
       nameEn: "Merchant Showcase Card Strip",
       selector: "<article>",
       bbox: "1440 × 840px (y: 1596px)",
-      img: "/catalog/swell-store/sections/04-article.jpg",
+      img: "/catalog/swell-store/sections/04-article.webp",
       noteZh: "纯黑画布承托四列实体消费品牌实景大片与单色品牌徽标，下方衔接可视化搭建器三栏标题带。",
       noteEn: "Four-column curated consumer-brand photography cards with monochrome logos over pure black."
     },
@@ -209,7 +209,7 @@ export const swellStoreScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Multi-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 726px (y: 9111px)",
-      img: "/catalog/swell-store/sections/05-footer.jpg",
+      img: "/catalog/swell-store/sections/05-footer.webp",
       noteZh: "纯黑底板上以 20% 透明度细线分隔品牌导语、订阅框与四组导航链接，保持通体一致的暗黑秩序。",
       noteEn: "Pure-black footer divided by 20%-white hairlines across brand tagline, newsletter form, and 4 link groups."
     }

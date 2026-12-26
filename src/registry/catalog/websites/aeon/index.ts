@@ -8,7 +8,7 @@ export const aeonSpec: CatalogBrandSpec = {
   name: "Aeon",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/aeon/cover.jpg",
+  coverImg: "/catalog/aeon/cover.webp",
   logoUrl: "/catalog/aeon/logo.svg",
   platformLabel: "Web · Digital Magazine of Ideas",
   category: "Media",

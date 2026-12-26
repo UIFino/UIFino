@@ -86,8 +86,8 @@ export const bootDevScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.boot.dev/pricing",
-      desktopImg: "/catalog/boot-dev/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/boot-dev/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/boot-dev/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/boot-dev/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -113,7 +113,7 @@ export const bootDevScrapedData: CatalogScrapedData = {
       nameEn: "Dark-Gold RPG Hero Stage",
       selector: "<main>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/boot-dev/sections/01-main.jpg",
+      img: "/catalog/boot-dev/sections/01-main.webp",
       noteZh: "居中徽标、48px 粗体宣言与古金高亮行动按钮叠加于深蓝暗调氛围背景，极具差异化记忆点。",
       noteEn: "Centered crest logo, bold 48px display heading, and gold-accented CTAs set on moody dark atmospheric stone."
     },
@@ -124,7 +124,7 @@ export const bootDevScrapedData: CatalogScrapedData = {
       nameEn: "Gold-Bordered Course Deck",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3164px)",
-      img: "/catalog/boot-dev/sections/02-courses.jpg",
+      img: "/catalog/boot-dev/sections/02-courses.webp",
       noteZh: "三列等宽 #202330 深卡外镶 1px #D69E02 古金细线框，把枯燥后端技能树包装成游戏装备图鉴。",
       noteEn: "Three-column #202330 course tiles rimmed in 1px #D69E02 antique gold evoking a collectible RPG skill deck."
     },
@@ -135,7 +135,7 @@ export const bootDevScrapedData: CatalogScrapedData = {
       nameEn: "Charcoal Multi-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 550px (y: 11858px)",
-      img: "/catalog/boot-dev/sections/03-footer.jpg",
+      img: "/catalog/boot-dev/sections/03-footer.webp",
       noteZh: "古金细线顶边分隔主体与页脚，四列清晰组织平台、语言、资源与法律入口。",
       noteEn: "Gold top divider separating a clean dark sitemap indexing tracks, languages, and community resources."
     }

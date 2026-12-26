@@ -8,7 +8,7 @@ export const cleanshotSpec: CatalogBrandSpec = {
   name: "CleanShot X",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/cleanshot/cover.jpg",
+  coverImg: "/catalog/cleanshot/cover.webp",
   logoUrl: "/catalog/cleanshot/logo.png",
   platformLabel: "Web · macOS App",
   category: "Productivity",

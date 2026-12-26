@@ -227,8 +227,8 @@ export const encoreScrapedData: CatalogScrapedData = {
       titleEn: "Guides",
       path: "/guides",
       url: "https://encore.dev/guides",
-      desktopImg: "/catalog/encore/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/encore/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/encore/pages/docs-desktop.webp",
+      mobileImg: "/catalog/encore/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -290,8 +290,8 @@ export const encoreScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/sign-in",
       url: "https://encore.dev/sign-in",
-      desktopImg: "/catalog/encore/pages/login-desktop.jpg",
-      mobileImg: "/catalog/encore/pages/login-mobile.jpg",
+      desktopImg: "/catalog/encore/pages/login-desktop.webp",
+      mobileImg: "/catalog/encore/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -317,7 +317,7 @@ export const encoreScrapedData: CatalogScrapedData = {
       nameEn: "Dual-Tone Hero & Trace Window",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/encore/sections/01-div.jpg",
+      img: "/catalog/encore/sections/01-div.webp",
       noteZh: "米白画布配灰黑双色主标、#E3FF00 亮黄 Copy 卡片与内嵌 Claude Code 请求链路追踪报错图。",
       noteEn: "Cream #EEEEE1 canvas pairing dual-tone 60px type, #E3FF00 CLI copy box, and a live trace console."
     },
@@ -328,7 +328,7 @@ export const encoreScrapedData: CatalogScrapedData = {
       nameEn: "6-Column Dark Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 505px (y: 8688px)",
-      img: "/catalog/encore/sections/02-footer.jpg",
+      img: "/catalog/encore/sections/02-footer.webp",
       noteZh: "纯黑 #111111 对比收尾，保留完整系统状态点与六列整齐等宽导航。",
       noteEn: "Sharp editorial #111111 footer with live system status dot and 6 aligned navigation columns."
     }

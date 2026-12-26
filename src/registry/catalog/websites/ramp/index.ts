@@ -8,7 +8,7 @@ export const rampSpec: CatalogBrandSpec = {
   name: "Ramp",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/ramp/cover.jpg",
+  coverImg: "/catalog/ramp/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 17.5C11.5 17.5 16.5 12.5 17.5 6H20C19.2 14.2 13.5 19.5 5 19.5V17.5Z\" fill=\"currentColor\"/><path d=\"M13 19.5L19.5 19.5V17.5L15.2 17.5\" fill=\"currentColor\"/></svg>",
   platformLabel: "Web · Corporate Spend & Finance AI",
   category: "Fintech",

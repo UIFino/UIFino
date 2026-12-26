@@ -8,7 +8,7 @@ export const olipopSpec: CatalogBrandSpec = {
   name: "OLIPOP",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/olipop/cover.jpg",
+  coverImg: "/catalog/olipop/cover.webp",
   logoUrl: "/catalog/olipop/logo.png",
   platformLabel: "Web · Commerce",
   category: "Commerce",

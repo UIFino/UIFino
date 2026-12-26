@@ -136,7 +136,7 @@ export const auth0ScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://auth0.com/changelog",
-      desktopImg: "/catalog/auth0/pages/changelog-desktop.jpg",
+      desktopImg: "/catalog/auth0/pages/changelog-desktop.webp",
       mobileImg: "/catalog/auth0/pages/changelog-mobile.jpg",
       anatomy: [
         {
@@ -199,8 +199,8 @@ export const auth0ScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://auth0.com/docs",
-      desktopImg: "/catalog/auth0/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/auth0/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/auth0/pages/docs-desktop.webp",
+      mobileImg: "/catalog/auth0/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -252,7 +252,7 @@ export const auth0ScrapedData: CatalogScrapedData = {
       nameEn: "Aubergine Announcement Header",
       selector: "<header>",
       bbox: "1440 × 106px (y: 0px)",
-      img: "/catalog/auth0/sections/01-header.jpg",
+      img: "/catalog/auth0/sections/01-header.webp",
       noteZh: "实测 106px 高，顶部公告细条叠加透明导航与纯白 4px 圆角 Sign up 按钮。",
       noteEn: "106px header pairing the MCP announcement strip with the crisp white 4px Sign up button."
     },
@@ -263,7 +263,7 @@ export const auth0ScrapedData: CatalogScrapedData = {
       nameEn: "Identity Conversion Hero",
       selector: "<section>",
       bbox: "1440 × 820px (y: 106px)",
-      img: "/catalog/auth0/sections/03-hero.jpg",
+      img: "/catalog/auth0/sections/03-hero.webp",
       noteZh: "64px 轻字重 Aeonik 标题搭配柔和紫晕背景，直达认证体验。",
       noteEn: "64px regular-weight Aeonik title over soft violet aura and crisp action buttons."
     },
@@ -274,7 +274,7 @@ export const auth0ScrapedData: CatalogScrapedData = {
       nameEn: "Lifecycle Capability Cards",
       selector: "<section>",
       bbox: "1440 × 820px (y: 2100px)",
-      img: "/catalog/auth0/sections/04-features.jpg",
+      img: "/catalog/auth0/sections/04-features.webp",
       noteZh: "深茄紫底板以 20% 透明白细线分隔登录、防护与个性化模块。",
       noteEn: "Deep-aubergine grid organized by 20%-white hairline dividers."
     },
@@ -285,7 +285,7 @@ export const auth0ScrapedData: CatalogScrapedData = {
       nameEn: "Developer SDK Ecosystem",
       selector: "<section>",
       bbox: "1440 × 820px (y: 4600px)",
-      img: "/catalog/auth0/sections/05-developers.jpg",
+      img: "/catalog/auth0/sections/05-developers.webp",
       noteZh: "围绕开发者极速集成打造的清晰代码卡片与框架徽标。",
       noteEn: "Clean framework badges and quickstart previews designed for rapid developer adoption."
     },
@@ -296,7 +296,7 @@ export const auth0ScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Scale Trust Band",
       selector: "<section>",
       bbox: "1440 × 820px (y: 7600px)",
-      img: "/catalog/auth0/sections/06-enterprise.jpg",
+      img: "/catalog/auth0/sections/06-enterprise.webp",
       noteZh: "以薰衣草高光文字与稳重暗底强调高可用与行业合规实力。",
       noteEn: "Lavender highlights and deep surfaces emphasizing enterprise SLA and compliance."
     },
@@ -307,7 +307,7 @@ export const auth0ScrapedData: CatalogScrapedData = {
       nameEn: "Violet CTA & Dark Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 106px)",
-      img: "/catalog/auth0/sections/02-footer.jpg",
+      img: "/catalog/auth0/sections/02-footer.webp",
       noteZh: "标志性紫粉渐层召唤横幅稳稳收束进 #120021 深紫页脚。",
       noteEn: "Signature violet launch banner anchoring directly into the #120021 footer."
     }

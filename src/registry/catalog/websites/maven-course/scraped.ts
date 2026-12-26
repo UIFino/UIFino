@@ -10,7 +10,7 @@ export const mavenCourseScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://maven.com/",
-      desktopImg: "/catalog/maven-course/pages/home-desktop.jpg",
+      desktopImg: "/catalog/maven-course/pages/home-desktop.webp",
       mobileImg: "/catalog/maven-course/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -102,7 +102,7 @@ export const mavenCourseScrapedData: CatalogScrapedData = {
       nameEn: "Deep-Navy 2-Row Masthead",
       selector: "<section>",
       bbox: "1440 × 126px (y: 0px)",
-      img: "/catalog/maven-course/sections/01-header.jpg",
+      img: "/catalog/maven-course/sections/01-header.webp",
       noteZh: "顶行承接古典柱式品牌标与搜索栏，次行排开精简学科分类条，营造常春藤公开课质感。",
       noteEn: "Dual-tier academic header uniting the classical column wordmark, inline search, and compact discipline rail."
     },
@@ -113,7 +113,7 @@ export const mavenCourseScrapedData: CatalogScrapedData = {
       nameEn: "Ultra-Light Serif Hero Strip",
       selector: "<div>",
       bbox: "1440 × 236px (y: 126px)",
-      img: "/catalog/maven-course/sections/02-div.jpg",
+      img: "/catalog/maven-course/sections/02-div.webp",
       noteZh: "72px 极细 200 字重衬线标题在 #080C28 暗底上舒展呼吸，兼顾优雅出版气质与搜索直达效率。",
       noteEn: "72px 200-weight editorial serif headline cycling trending cohorts against deep navy canvas."
     },
@@ -124,7 +124,7 @@ export const mavenCourseScrapedData: CatalogScrapedData = {
       nameEn: "Trending This Week Grid",
       selector: "<div>",
       bbox: "1440 × 756px (y: 362px)",
-      img: "/catalog/maven-course/sections/03-div.jpg",
+      img: "/catalog/maven-course/sections/03-div.webp",
       noteZh: "纯白底板上 1px 细灰框包裹讲师真人摄影封面与 20px 衬线课名，信息克制清晰易扫描。",
       noteEn: "Clean hairline-bordered cohort cards pairing real expert headshots with 20px serif course titles."
     },
@@ -135,7 +135,7 @@ export const mavenCourseScrapedData: CatalogScrapedData = {
       nameEn: "Free Series Feature Strip",
       selector: "<div>",
       bbox: "1440 × 341px (y: 1118px)",
-      img: "/catalog/maven-course/sections/04-div.jpg",
+      img: "/catalog/maven-course/sections/04-div.webp",
       noteZh: "深蓝横幅突出 Maven 年度免费专题直播，左右留白利落零冗余装饰。",
       noteEn: "Deep-navy editorial strip spotlighting curated free live series with calm horizontal framing."
     },
@@ -146,7 +146,7 @@ export const mavenCourseScrapedData: CatalogScrapedData = {
       nameEn: "Upcoming Expert Cohorts",
       selector: "<div>",
       bbox: "1440 × 559px (y: 1459px)",
-      img: "/catalog/maven-course/sections/05-div.jpg",
+      img: "/catalog/maven-course/sections/05-div.webp",
       noteZh: "以统一构图的人物头像强化行业大牛亲自授课的稀缺信任感。",
       noteEn: "Instructor-forward portrait thumbnails reinforcing live practitioner mentorship and cohort credibility."
     },
@@ -157,7 +157,7 @@ export const mavenCourseScrapedData: CatalogScrapedData = {
       nameEn: "Inverted Free Lessons Shelf",
       selector: "<div>",
       bbox: "1440 × 533px (y: 2018px)",
-      img: "/catalog/maven-course/sections/06-div.jpg",
+      img: "/catalog/maven-course/sections/06-div.webp",
       noteZh: "整块切回 #080C28 暗底托起视频缩略图卡，制造清晰的上下页面韵律分割。",
       noteEn: "Dark-mode band separating free preview video lessons from the surrounding white course directory."
     }

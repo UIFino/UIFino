@@ -264,8 +264,8 @@ export const renderScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://render.com/docs",
-      desktopImg: "/catalog/render/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/render/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/render/pages/docs-desktop.webp",
+      mobileImg: "/catalog/render/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -330,7 +330,7 @@ export const renderScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Announcement Strip",
       selector: "<div>",
       bbox: "1440 × 56px (y: 0px)",
-      img: "/catalog/render/sections/01-div.jpg",
+      img: "/catalog/render/sections/01-div.webp",
       noteZh: "实测 56px 物理高度，纯黑底配锐利白字与右箭头跳转，迅速建立高反差黑白视觉锚点。",
       noteEn: "Measured 56px high-contrast black top strip establishing crisp monochrome polarity."
     },
@@ -341,7 +341,7 @@ export const renderScrapedData: CatalogScrapedData = {
       nameEn: "Minimal White Sticky Header",
       selector: "<header>",
       bbox: "1440 × 60px (y: 52px)",
-      img: "/catalog/render/sections/02-header.jpg",
+      img: "/catalog/render/sections/02-header.webp",
       noteZh: "实测 60px 纯白顶栏，左侧几何 R 标志，右侧 2px 锐角纯黑 Get started 按钮，零多余阴影。",
       noteEn: "Measured 60px white navbar pairing the geometric R wordmark with a crisp 2px-radius #0D0D0D CTA."
     },
@@ -352,7 +352,7 @@ export const renderScrapedData: CatalogScrapedData = {
       nameEn: "80px Display Hero & Console",
       selector: "<div>",
       bbox: "1440 × 840px (y: 112px)",
-      img: "/catalog/render/sections/03-div.jpg",
+      img: "/catalog/render/sections/03-div.webp",
       noteZh: "80px PP Neue Montreal 紧字距大标题与下方 #141414 暗色交互部署面板形成极强黑白紫张力。",
       noteEn: "80px tight-tracked PP Neue Montreal headline anchored above a #141414 dark interactive deployment stage."
     },
@@ -363,7 +363,7 @@ export const renderScrapedData: CatalogScrapedData = {
       nameEn: "Swiss-Grid Multi-Col Footer",
       selector: "<footer>",
       bbox: "1440 × 797px (y: 7433px)",
-      img: "/catalog/render/sections/04-footer.jpg",
+      img: "/catalog/render/sections/04-footer.webp",
       noteZh: "纯白底以 1px #E3E3E3 细灰线严密对齐五组目录与状态栏，贯彻工业级瑞士网格秩序。",
       noteEn: "Pure white footer aligned on a strict 1px #E3E3E3 Swiss grid with live system status."
     }

@@ -8,7 +8,7 @@ export const plainSpec: CatalogBrandSpec = {
   name: "Plain",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/plain/cover.jpg",
+  coverImg: "/catalog/plain/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"3\" y=\"4\" width=\"11\" height=\"7\" rx=\"3.5\" fill=\"#1AD379\"/><rect x=\"3\" y=\"13\" width=\"18\" height=\"7\" rx=\"3.5\" fill=\"#193227\"/></svg>",
   platformLabel: "Web · B2B Support Infrastructure",
   category: "Productivity",

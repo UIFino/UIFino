@@ -10,7 +10,7 @@ export const dustTtScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://dust.tt/",
-      desktopImg: "/catalog/dust-tt/pages/home-desktop.jpg",
+      desktopImg: "/catalog/dust-tt/pages/home-desktop.webp",
       mobileImg: "/catalog/dust-tt/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -89,7 +89,7 @@ export const dustTtScrapedData: CatalogScrapedData = {
       nameEn: "Bauhaus Multiplayer AI Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/dust-tt/sections/01-div.jpg",
+      img: "/catalog/dust-tt/sections/01-div.webp",
       noteZh: "69px Geist 550 标题撞色右侧浅蓝/柔粉/薄荷几何插画，清新明快。",
       noteEn: "69px tight-tracked Geist 550 hero balanced with pastel sky, blush, and mint geometric art."
     },
@@ -100,7 +100,7 @@ export const dustTtScrapedData: CatalogScrapedData = {
       nameEn: "Numbered Context Capabilities",
       selector: "<article>",
       bbox: "1440 × 308px (y: 2977px)",
-      img: "/catalog/dust-tt/sections/02-article.jpg",
+      img: "/catalog/dust-tt/sections/02-article.webp",
       noteZh: "天蓝 #1C91FF Geist Mono 大号序号 01/02 配清爽暖白底与简洁说明。",
       noteEn: "#1C91FF Geist Mono numerals (01/02) anchoring airy off-white capability blocks."
     },
@@ -111,7 +111,7 @@ export const dustTtScrapedData: CatalogScrapedData = {
       nameEn: "Model Flexibility & Handoff",
       selector: "<article>",
       bbox: "1440 × 840px (y: 3285px)",
-      img: "/catalog/dust-tt/sections/03-article.jpg",
+      img: "/catalog/dust-tt/sections/03-article.webp",
       noteZh: "浅天蓝 #E9F7FF 与淡粉 #FFF1F7 柔和色块清晰呈现多模型切换与治理工作流。",
       noteEn: "Soft #E9F7FF sky and #FFF1F7 blush surfaces visualizing model flexibility and human oversight."
     },
@@ -122,7 +122,7 @@ export const dustTtScrapedData: CatalogScrapedData = {
       nameEn: "One Platform Team Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4857px)",
-      img: "/catalog/dust-tt/sections/04-header.jpg",
+      img: "/catalog/dust-tt/sections/04-header.webp",
       noteZh: "纯白底配极淡 #EEEEEC 细框与顶部角色标签栏，展示 Engineering/Operations 协同画面。",
       noteEn: "Crisp white framed platform stage with role tabs spotlighting cross-functional workflows."
     },
@@ -133,7 +133,7 @@ export const dustTtScrapedData: CatalogScrapedData = {
       nameEn: "Minimal White Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 398px (y: 7650px)",
-      img: "/catalog/dust-tt/sections/05-div.jpg",
+      img: "/catalog/dust-tt/sections/05-div.webp",
       noteZh: "实测 398px 紧凑纯白页脚，结构清晰、收尾轻盈。",
       noteEn: "Measured 398px clean white footer organizing links with restrained hairline rhythm."
     }

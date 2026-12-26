@@ -100,7 +100,7 @@ export const origamiStudioScrapedData: CatalogScrapedData = {
       path: "/documentation",
       url: "https://origami.design/documentation",
       desktopImg: "/catalog/origami-studio/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/origami-studio/pages/docs-mobile.jpg",
+      mobileImg: "/catalog/origami-studio/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -152,7 +152,7 @@ export const origamiStudioScrapedData: CatalogScrapedData = {
       nameEn: "Fixed Global Header",
       selector: "<header>",
       bbox: "1440 × 88px (y: 0px)",
-      img: "/catalog/origami-studio/sections/01-header.jpg",
+      img: "/catalog/origami-studio/sections/01-header.webp",
       noteZh: "88px 清爽导航栏，左侧蓝白折纸鸟标配五项直达菜单，右侧置 #008EF4 8px 圆角下载按钮与 GitHub 暗钮。",
       noteEn: "88px clean navbar with the origami emblem, 5 links, an 8px-radius #008EF4 Download button, and a dark GitHub button."
     },
@@ -163,7 +163,7 @@ export const origamiStudioScrapedData: CatalogScrapedData = {
       nameEn: "Hero & Dark Prototype Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 88px)",
-      img: "/catalog/origami-studio/sections/02-hero.jpg",
+      img: "/catalog/origami-studio/sections/02-hero.webp",
       noteZh: "78px 粗体 SF UI Display 居中大标题，下方嵌套纯黑视频演示窗形成克制的苹果软件官网气质。",
       noteEn: "Centered 78px bold SF UI Display title above a framed pitch-black showcase stage on soft #ECECEC."
     },
@@ -174,7 +174,7 @@ export const origamiStudioScrapedData: CatalogScrapedData = {
       nameEn: "Canvas Editorial Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1450px)",
-      img: "/catalog/origami-studio/sections/03-canvas-layout.jpg",
+      img: "/catalog/origami-studio/sections/03-canvas-layout.webp",
       noteZh: "纯白底板上以首句深黑、续句 #999999 中灰的 54px 双色排印引出画布与动态布局交互面板。",
       noteEn: "54px two-tone black-and-gray editorial lead on #FFFFFF introducing freeform Canvas and layout controls."
     },
@@ -185,7 +185,7 @@ export const origamiStudioScrapedData: CatalogScrapedData = {
       nameEn: "Dark Hardware API Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3260px)",
-      img: "/catalog/origami-studio/sections/04-hardware-apis.jpg",
+      img: "/catalog/origami-studio/sections/04-hardware-apis.webp",
       noteZh: "#1F2225 暗灰画布与 #343739 卡片层级承托相册与音频波形实拍图，精准模拟 macOS 暗色创作界面。",
       noteEn: "#1F2225 charcoal backdrop with #343739 cards presenting native iOS/macOS sensor patches and live UI captures."
     },
@@ -196,7 +196,7 @@ export const origamiStudioScrapedData: CatalogScrapedData = {
       nameEn: "Import & Share Split Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5810px)",
-      img: "/catalog/origami-studio/sections/05-import-share.jpg",
+      img: "/catalog/origami-studio/sections/05-import-share.webp",
       noteZh: "#ECECEC 柔灰圆角双栏大卡并排展示 Figma/Sketch 图层导入与高帧率原型录制能力。",
       noteEn: "Paired #ECECEC rounded cards showcasing direct Figma/Sketch import alongside crisp prototype recording."
     },
@@ -207,7 +207,7 @@ export const origamiStudioScrapedData: CatalogScrapedData = {
       nameEn: "Dark Download CTA Footer",
       selector: "<footer>",
       bbox: "1440 × 730px (y: 8350px)",
-      img: "/catalog/origami-studio/sections/06-footer.jpg",
+      img: "/catalog/origami-studio/sections/06-footer.webp",
       noteZh: "上方并排主色下载与描边教程双钮，下方以清晰留白和细分割线排布三栏官方链接。",
       noteEn: "Primary blue Download and outline Watch Tutorial buttons anchored above a tidy 3-column sitemap footer."
     }

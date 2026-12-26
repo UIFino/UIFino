@@ -10,7 +10,7 @@ export const filloutScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.fillout.com/",
-      desktopImg: "/catalog/fillout/pages/home-desktop.jpg",
+      desktopImg: "/catalog/fillout/pages/home-desktop.webp",
       mobileImg: "/catalog/fillout/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -87,7 +87,7 @@ export const filloutScrapedData: CatalogScrapedData = {
       path: "/pricing",
       url: "https://www.fillout.com/pricing",
       desktopImg: "/catalog/fillout/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/fillout/pages/pricing-mobile.jpg",
+      mobileImg: "/catalog/fillout/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -139,7 +139,7 @@ export const filloutScrapedData: CatalogScrapedData = {
       nameEn: "Lightweight Top Bar",
       selector: "<header>",
       bbox: "1440 × 66px (y: 0px)",
-      img: "/catalog/fillout/sections/01-header.jpg",
+      img: "/catalog/fillout/sections/01-header.webp",
       noteZh: "66px 轻量透明导航栏，居中排布核心产品菜单并在右侧提供简洁登录与创建入口。",
       noteEn: "66px airy translucent header organizing product links centrally with clean sign-in and signup controls."
     },
@@ -150,7 +150,7 @@ export const filloutScrapedData: CatalogScrapedData = {
       nameEn: "Cloud-Sky Hero Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 66px)",
-      img: "/catalog/fillout/sections/02-div.jpg",
+      img: "/catalog/fillout/sections/02-div.webp",
       noteZh: "柔和云海插画与居中表单主视觉结合，突出零代码构建美观表单的轻松气质。",
       noteEn: "Soft cloud-sky backdrop framing a centered headline and interactive form preview with effortless clarity."
     },
@@ -161,7 +161,7 @@ export const filloutScrapedData: CatalogScrapedData = {
       nameEn: "Logo & Rating Strip",
       selector: "<section>",
       bbox: "1440 × 295px (y: 1459px)",
-      img: "/catalog/fillout/sections/03-div.jpg",
+      img: "/catalog/fillout/sections/03-div.webp",
       noteZh: "单色客户徽标阵列搭配产品评分标识，快速建立团队级表单工具背书。",
       noteEn: "Compact strip of monochrome customer wordmarks and review ratings establishing immediate product trust."
     },
@@ -172,7 +172,7 @@ export const filloutScrapedData: CatalogScrapedData = {
       nameEn: "Form Builder Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1754px)",
-      img: "/catalog/fillout/sections/04-div.jpg",
+      img: "/catalog/fillout/sections/04-div.webp",
       noteZh: "直观拆解拖拽式条件逻辑、多步跳转与字段组件面板的高效工作流。",
       noteEn: "Interactive showcase highlighting drag-and-drop fields, conditional branching, and multi-page flows."
     },
@@ -183,7 +183,7 @@ export const filloutScrapedData: CatalogScrapedData = {
       nameEn: "Custom Styling Preview",
       selector: "<section>",
       bbox: "1440 × 831px (y: 2918px)",
-      img: "/catalog/fillout/sections/05-div.jpg",
+      img: "/catalog/fillout/sections/05-div.webp",
       noteZh: "并列演示配色、圆角与背景定制效果，强调表单与官网视觉系统的无缝融合。",
       noteEn: "Side-by-side preview of custom palettes, typography, and radii seamlessly matching host brand systems."
     },
@@ -194,7 +194,7 @@ export const filloutScrapedData: CatalogScrapedData = {
       nameEn: "App Integrations Grid",
       selector: "<section>",
       bbox: "1440 × 659px (y: 3749px)",
-      img: "/catalog/fillout/sections/06-div.jpg",
+      img: "/catalog/fillout/sections/06-div.webp",
       noteZh: "规整图标网格汇总 Notion、Airtable、Slack 与支付插件的一键同步能力。",
       noteEn: "Structured icon grid highlighting native sync across Notion, Airtable, Slack, and payment processors."
     }

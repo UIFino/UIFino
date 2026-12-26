@@ -10,8 +10,8 @@ export const bridgeXyzScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.bridge.xyz/",
-      desktopImg: "/catalog/bridge-xyz/pages/home-desktop.jpg",
-      mobileImg: "/catalog/bridge-xyz/pages/home-mobile.jpg",
+      desktopImg: "/catalog/bridge-xyz/pages/home-desktop.webp",
+      mobileImg: "/catalog/bridge-xyz/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -99,8 +99,8 @@ export const bridgeXyzScrapedData: CatalogScrapedData = {
       titleEn: "Guides",
       path: "/guides",
       url: "https://www.bridge.xyz/guides",
-      desktopImg: "/catalog/bridge-xyz/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/bridge-xyz/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/bridge-xyz/pages/docs-desktop.webp",
+      mobileImg: "/catalog/bridge-xyz/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -152,7 +152,7 @@ export const bridgeXyzScrapedData: CatalogScrapedData = {
       nameEn: "Monumental Stablecoin Hero",
       selector: "<section>",
       bbox: "1440 × 538px (y: 0px)",
-      img: "/catalog/bridge-xyz/sections/01-section.jpg",
+      img: "/catalog/bridge-xyz/sections/01-section.webp",
       noteZh: "83.2px Abc Diatype 紧凑主标搭配 3px 利落青蓝按钮，极具现代支付基础设施权威感。",
       noteEn: "83.2px tight-tracked display headline paired with a razor-crisp 3px #40CFFF cyan CTA."
     },
@@ -163,7 +163,7 @@ export const bridgeXyzScrapedData: CatalogScrapedData = {
       nameEn: "Cyan Money-Flow Diagram",
       selector: "<section>",
       bbox: "1440 × 374px (y: 538px)",
-      img: "/catalog/bridge-xyz/sections/02-section.jpg",
+      img: "/catalog/bridge-xyz/sections/02-section.webp",
       noteZh: "以极简青蓝与浅灰网格方块直观呈现法币与稳定币清算路径。",
       noteEn: "Minimalist cyan-and-mist schematic visualizing fiat-to-stablecoin orchestration."
     },
@@ -174,7 +174,7 @@ export const bridgeXyzScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Partner Logo Grid",
       selector: "<div>",
       bbox: "1440 × 559px (y: 912px)",
-      img: "/catalog/bridge-xyz/sections/03-div.jpg",
+      img: "/catalog/bridge-xyz/sections/03-div.webp",
       noteZh: "统一灰度处理的多行生态客户徽标，维持极致纯净的瑞士留白。",
       noteEn: "Unified monochrome client logo matrix preserving crisp Swiss whitespace."
     },
@@ -185,7 +185,7 @@ export const bridgeXyzScrapedData: CatalogScrapedData = {
       nameEn: "End-to-End Platform Modules",
       selector: "<div>",
       bbox: "1440 × 702px (y: 1471px)",
-      img: "/catalog/bridge-xyz/sections/04-div.jpg",
+      img: "/catalog/bridge-xyz/sections/04-div.webp",
       noteZh: "非对称左标右列排版拆解 Orchestration、Issuance、Cards 与 Wallets 核心 API。",
       noteEn: "Asymmetric editorial split detailing core stablecoin API primitives."
     },
@@ -196,7 +196,7 @@ export const bridgeXyzScrapedData: CatalogScrapedData = {
       nameEn: "Commercial Use-Case Grid",
       selector: "<div>",
       bbox: "1440 × 706px (y: 2173px)",
-      img: "/catalog/bridge-xyz/sections/05-div.jpg",
+      img: "/catalog/bridge-xyz/sections/05-div.webp",
       noteZh: "等宽数字编号配极细水平分割线，条理清晰易读。",
       noteEn: "Monospace-indexed commercial scenarios divided cleanly by hairline rules."
     },
@@ -207,7 +207,7 @@ export const bridgeXyzScrapedData: CatalogScrapedData = {
       nameEn: "Cyan Horizon CTA Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2879px)",
-      img: "/catalog/bridge-xyz/sections/06-section.jpg",
+      img: "/catalog/bridge-xyz/sections/06-section.webp",
       noteZh: "克制清透的浅青蓝渐变背景收束转化，过渡至洁净纯白页脚。",
       noteEn: "Airy cyan horizon glow anchoring the closing CTA before the white footer."
     }

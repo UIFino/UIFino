@@ -8,7 +8,7 @@ export const affineSpec: CatalogBrandSpec = {
   name: "AFFiNE",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/affine/cover.jpg",
+  coverImg: "/catalog/affine/cover.webp",
   logoUrl: "/catalog/affine/logo.png",
   platformLabel: "Web · Productivity",
   category: "Productivity",

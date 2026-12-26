@@ -240,8 +240,8 @@ export const feltScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login",
       url: "https://felt.com/login",
-      desktopImg: "/catalog/felt/pages/login-desktop.jpg",
-      mobileImg: "/catalog/felt/pages/login-mobile.jpg",
+      desktopImg: "/catalog/felt/pages/login-desktop.webp",
+      mobileImg: "/catalog/felt/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -267,7 +267,7 @@ export const feltScrapedData: CatalogScrapedData = {
       nameEn: "Transparent Linen Header",
       selector: "<header>",
       bbox: "1440 × 90px (y: 0px)",
-      img: "/catalog/felt/sections/01-header.jpg",
+      img: "/catalog/felt/sections/01-header.webp",
       noteZh: "实测 90px 高度，零底边透明悬浮于 #F4F2EA 暖纸底色之上，配 34px 高炭黑圆角主按钮。",
       noteEn: "Measured 90px borderless header on #F4F2EA linen ground with 34px-tall #1C1B18 primary button."
     },
@@ -278,7 +278,7 @@ export const feltScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Serif Hero & Map Art",
       selector: "<section>",
       bbox: "1440 × 840px (y: 90px)",
-      img: "/catalog/felt/sections/02-section.jpg",
+      img: "/catalog/felt/sections/02-section.webp",
       noteZh: "69px GT Alpina 衬线标题配 4px 微圆角主次按钮，右侧拼接彩绘矢量地形图，底部排布单色客户标。",
       noteEn: "69px GT Alpina serif title and 4px-radius CTA pair beside colorful cartographic artwork and monochrome client logos."
     },
@@ -289,7 +289,7 @@ export const feltScrapedData: CatalogScrapedData = {
       nameEn: "Live Operations GIS Canvas",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1085px)",
-      img: "/catalog/felt/sections/03-section.jpg",
+      img: "/catalog/felt/sections/03-section.webp",
       noteZh: "46px 衬线小节标引导高密度暗色卫星地图工作台，以明暗反差框定实时图层与图例工具栏。",
       noteEn: "46px serif section heading framing an embedded dark satellite map UI with live layer and legend chrome."
     },
@@ -300,7 +300,7 @@ export const feltScrapedData: CatalogScrapedData = {
       nameEn: "Live Data Connector Grid",
       selector: "<section>",
       bbox: "1440 × 536px (y: 2206px)",
-      img: "/catalog/felt/sections/04-section.jpg",
+      img: "/catalog/felt/sections/04-section.webp",
       noteZh: "左右分栏结构，右侧 4 列轻盈平铺主流数仓与空间数据库徽标，无冗余卡片外框与阴影。",
       noteEn: "Split narrative and borderless 4-column spatial warehouse connector grid directly on warm #F4F2EA linen."
     },
@@ -311,7 +311,7 @@ export const feltScrapedData: CatalogScrapedData = {
       nameEn: "Prompt-Driven GIS AI Section",
       selector: "<section>",
       bbox: "1440 × 712px (y: 2742px)",
-      img: "/catalog/felt/sections/05-section.jpg",
+      img: "/catalog/felt/sections/05-section.webp",
       noteZh: "左侧衬线大字结合斜体强调词，右侧用暖调等高线模型可视化 AI 问答式地理计算流程。",
       noteEn: "Left italic-accented editorial heading paired with a warm contour terrain visual demonstrating prompt-to-GIS analysis."
     },
@@ -322,7 +322,7 @@ export const feltScrapedData: CatalogScrapedData = {
       nameEn: "GIS Superpowers Feature Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3454px)",
-      img: "/catalog/felt/sections/06-section.jpg",
+      img: "/catalog/felt/sections/06-section.webp",
       noteZh: "纯白与暖纸微差卡片组配 14% 墨黑 1px 细描边与 17px 粗体小标，清晰分区展示实景制图能力。",
       noteEn: "Clean white and stone cards bounded by 1px 14%-ink hairlines and 17px bold Atlas Grotesk headings."
     }

@@ -8,7 +8,7 @@ export const zoteroSpec: CatalogBrandSpec = {
   name: "Zotero",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/zotero/cover.jpg",
+  coverImg: "/catalog/zotero/cover.webp",
   logoUrl: "/catalog/zotero/logo.png",
   platformLabel: "Web · Open-Source Research Manager",
   category: "Education",

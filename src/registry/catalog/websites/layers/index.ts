@@ -8,7 +8,7 @@ export const layersSpec: CatalogBrandSpec = {
   name: "Layers",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/layers/cover.jpg",
+  coverImg: "/catalog/layers/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 6.5 12 3l7 3.5v4.2L12 14.2 5 10.7V6.5Z\" fill=\"currentColor\"/><path d=\"M5 13.3 12 16.8l7-3.5v4.2L12 21l-7-3.5v-4.2Z\" fill=\"currentColor\" fill-opacity=\"0.55\"/></svg>",
   platformLabel: "Designer Portfolio & Shot Community",
   category: "Content & Community",

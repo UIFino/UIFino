@@ -8,7 +8,7 @@ export const joshComeauSpec: CatalogBrandSpec = {
   name: "Josh W. Comeau",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/josh-comeau/cover.jpg",
+  coverImg: "/catalog/josh-comeau/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.837 4.19C2.505 5.359 3.231 6.557 3.803 7.774C4.052 8.303 4.358 9.362 4.811 9.75C5.735 10.541 6.297 10.273 6.768 9.061C7.132 8.125 7.203 7.089 7.547 6.127C7.911 5.106 9.239 6.703 9.783 7.065C10.317 7.421 13.574 9.528 12.887 7.604C12.669 6.993 12.611 6.339 12.478 5.707C12.345 5.078 12.11 4.281 12.078 3.651C12.04 2.882 11.719 2.128 11.719 1.315" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   platformLabel: "Web · Interactive Frontend Education",

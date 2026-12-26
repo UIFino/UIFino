@@ -112,7 +112,7 @@ export const plaidScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing/",
       url: "https://plaid.com/pricing/",
-      desktopImg: "/catalog/plaid/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/plaid/pages/pricing-desktop.webp",
       mobileImg: "/catalog/plaid/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -191,7 +191,7 @@ export const plaidScrapedData: CatalogScrapedData = {
       nameEn: "Floating Nav & Engraved Hero Stage",
       selector: "<header class=\"hero-stage\">",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/plaid/sections/01-header.jpg",
+      img: "/catalog/plaid/sections/01-header.webp",
       noteZh: "实测半透浅蓝胶囊悬浮导航、76px Plaid Sans 紧字距大标题、蓝绿渐变网纹背景与美钞雕版插画融合构图。",
       noteEn: "Measured floating frosted pill nav, tight-tracked 76px Plaid Sans hero type, guilloche wave backdrop, and banknote-engraved portrait."
     },
@@ -202,7 +202,7 @@ export const plaidScrapedData: CatalogScrapedData = {
       nameEn: "White Canvas Top-Row Bento Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 921px)",
-      img: "/catalog/plaid/sections/02-div.jpg",
+      img: "/catalog/plaid/sections/02-div.webp",
       noteZh: "纯白画布承托黑色彩虹细边胶囊按钮与浅青/淡紫渐变大圆角卡片，内嵌银行支付弹窗与 LendScore 环形仪表组件。",
       noteEn: "White surface holding an iridescent-edged dark pill CTA and large soft-gradient cards embedding Bank Link UI and a circular LendScore dial."
     },
@@ -213,7 +213,7 @@ export const plaidScrapedData: CatalogScrapedData = {
       nameEn: "Deep Navy Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 7882px)",
-      img: "/catalog/plaid/sections/03-footer.jpg",
+      img: "/catalog/plaid/sections/03-footer.webp",
       noteZh: "高反差 #01172E 深海蓝背景配纯白编织标志与四列高密度接口目录，信息层级克制清晰。",
       noteEn: "High-contrast #01172E navy footer pairing the white woven Plaid glyph with four structured product and use-case columns."
     }

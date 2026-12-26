@@ -8,7 +8,7 @@ export const dubSpec: CatalogBrandSpec = {
   name: "Dub",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/dub/cover.jpg",
+  coverImg: "/catalog/dub/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"9.5\" cy=\"12\" r=\"5\" stroke=\"currentColor\" stroke-width=\"2.4\"/><path d=\"M14.5 5V17\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"18.2\" cy=\"15.8\" r=\"1.8\" fill=\"currentColor\"/></svg>",
   platformLabel: "Web · Link Attribution Platform",
   category: "Content & Community",

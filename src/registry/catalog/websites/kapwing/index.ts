@@ -8,7 +8,7 @@ export const kapwingSpec: CatalogBrandSpec = {
   name: "Kapwing",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/kapwing/cover.jpg",
+  coverImg: "/catalog/kapwing/cover.webp",
   logoUrl: "/catalog/kapwing/logo.png",
   platformLabel: "Web · Video Design",
   category: "Design",

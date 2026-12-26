@@ -8,7 +8,7 @@ export const campsiteBioSpec: CatalogBrandSpec = {
   name: "Campsite.bio",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/campsite-bio/cover.jpg",
+  coverImg: "/catalog/campsite-bio/cover.webp",
   logoUrl: "/catalog/campsite-bio/logo.png",
   platformLabel: "Web · Bio Link",
   category: "Content & Community",

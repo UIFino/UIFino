@@ -8,7 +8,7 @@ export const perplexitySpec: CatalogBrandSpec = {
   name: "Perplexity",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/perplexity/cover.jpg",
+  coverImg: "/catalog/perplexity/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 2V22M5 6L12 12L19 6M5 18L12 12L19 18M4 12H20M7 4V12M17 4V12M7 12V20M17 12V20\" stroke=\"#0B2833\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
   platformLabel: "Web · AI Answer Engine",
   category: "AI & LLM",

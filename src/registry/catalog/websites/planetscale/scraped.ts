@@ -10,7 +10,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://planetscale.com/",
-      desktopImg: "/catalog/planetscale/pages/home-desktop.jpg",
+      desktopImg: "/catalog/planetscale/pages/home-desktop.webp",
       mobileImg: "/catalog/planetscale/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -116,7 +116,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://planetscale.com/pricing",
-      desktopImg: "/catalog/planetscale/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/planetscale/pages/pricing-desktop.webp",
       mobileImg: "/catalog/planetscale/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -203,7 +203,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://planetscale.com/changelog",
-      desktopImg: "/catalog/planetscale/pages/changelog-desktop.jpg",
+      desktopImg: "/catalog/planetscale/pages/changelog-desktop.webp",
       mobileImg: "/catalog/planetscale/pages/changelog-mobile.jpg",
       anatomy: [
         {
@@ -271,8 +271,8 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://planetscale.com/docs",
-      desktopImg: "/catalog/planetscale/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/planetscale/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/planetscale/pages/docs-desktop.webp",
+      mobileImg: "/catalog/planetscale/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -342,7 +342,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       nameEn: "Yellow Ribbon & Sharp Monospace Header",
       selector: "<header>",
       bbox: "1440 × 104px (y: 0px)",
-      img: "/catalog/planetscale/sections/01-header.jpg",
+      img: "/catalog/planetscale/sections/01-header.webp",
       noteZh: "实测总高 104px，顶部 #FBCA00 公告条配纯黑 Learn more 标签，下方全等宽导航与 0px 直角国际橙 #F35815 按钮形成极强工业辨识度。",
       noteEn: "Measured 104px two-tier header pairing a #FBCA00 announcement strip with sharp 0px-radius #F35815 CTAs."
     },
@@ -353,7 +353,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       nameEn: "Monospace Manifesto & 5-Col Logo Grid",
       selector: "<section>",
       bbox: "1440 × 820px (y: 104px)",
-      img: "/catalog/planetscale/sections/02-hero.jpg",
+      img: "/catalog/planetscale/sections/02-hero.webp",
       noteZh: "放弃传统 SaaS 大字口号，以 16px 等宽工程宣言配合左侧橙色竖线与 1px 细线 5 列客户网格直接建立硬核技术权威。",
       noteEn: "Subverts SaaS hero tropes with a 16px monospace statement, orange accent rule, and 1px hairline 5-column logo grid."
     },
@@ -364,7 +364,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       nameEn: "Sharp 3-Engine Tabs & ASCII Schematic",
       selector: "<section>",
       bbox: "1440 × 800px (y: 2402px)",
-      img: "/catalog/planetscale/sections/03-section.jpg",
+      img: "/catalog/planetscale/sections/03-section.webp",
       noteZh: "0px 圆角三等分切换栏（Vitess / Neki / Postgres）以纯黑 #111111 标识当前选中态，下方展示等宽字符绘制的 VTGate 拓扑图。",
       noteEn: "Zero-radius 3-way tab bar with solid #111111 active state leading into a real ASCII VTGate architecture diagram."
     },
@@ -375,7 +375,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       nameEn: "Whitepaper Checklist & Founder Quote",
       selector: "<section>",
       bbox: "1440 × 800px (y: 4224px)",
-      img: "/catalog/planetscale/sections/04-section.jpg",
+      img: "/catalog/planetscale/sections/04-section.webp",
       noteZh: "用星号列表、经典 #0B6EC5 蓝字超链、左竖线引用块与整行等宽点线分割章节，阅读节奏酷似 RFC 技术文档。",
       noteEn: "RFC-like technical reading flow using asterisk bullets, #0B6EC5 links, left-ruled founder quotes, and dotted section dividers."
     },
@@ -386,7 +386,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       nameEn: "SQL Pricing Callout & Engine Selector",
       selector: "<section>",
       bbox: "1440 × 860px (/pricing y: 120px)",
-      img: "/catalog/planetscale/sections/05-pricing-tiers.jpg",
+      img: "/catalog/planetscale/sections/05-pricing-tiers.webp",
       noteZh: "面向开发者与 AI Agent 直接开放 pricing.md 与 SQL 查价，左右双栏采用纯 1px 直角细框与原生复选控件。",
       noteEn: "Agent-friendly SQL pricing notice above a sharp 1px-bordered region and database engine configurator."
     },
@@ -397,7 +397,7 @@ export const planetscaleScrapedData: CatalogScrapedData = {
       nameEn: "ASCII Dashed-Table 5-Col Footer",
       selector: "<footer>",
       bbox: "1440 × 384px (y: 7464px)",
-      img: "/catalog/planetscale/sections/06-footer.jpg",
+      img: "/catalog/planetscale/sections/06-footer.webp",
       noteZh: "整块页脚以等宽虚线框划分五列带下划线目录与底部版权行，将终端美学贯彻到底部最后一像素。",
       noteEn: "Full-width dashed ASCII grid enclosing 5 underlined sitemap columns and pipe-separated legal links."
     }

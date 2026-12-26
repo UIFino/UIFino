@@ -8,7 +8,7 @@ export const lmstudioSpec: CatalogBrandSpec = {
   name: "LM Studio",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/lmstudio/cover.jpg",
+  coverImg: "/catalog/lmstudio/cover.webp",
   logoUrl: "/catalog/lmstudio/logo.png",
   platformLabel: "Web · Local LLM & Desktop Agent",
   category: "AI & LLM",

@@ -10,8 +10,8 @@ export const threeBlueOneBrownScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.3blue1brown.com/",
-      desktopImg: "/catalog/3blue1brown/pages/home-desktop.jpg",
-      mobileImg: "/catalog/3blue1brown/pages/home-mobile.jpg",
+      desktopImg: "/catalog/3blue1brown/pages/home-desktop.webp",
+      mobileImg: "/catalog/3blue1brown/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const threeBlueOneBrownScrapedData: CatalogScrapedData = {
       nameEn: "Dark Theater Math Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/3blue1brown/sections/01-header.jpg",
+      img: "/catalog/3blue1brown/sections/01-header.webp",
       noteZh: "高对比纯黑底板突出蓝褐双色虹膜徽标与几何可视化影片。",
       noteEn: "High-contrast black stage showcasing the iconic blue-brown iris mark and animated geometry."
     },
@@ -113,7 +113,7 @@ export const threeBlueOneBrownScrapedData: CatalogScrapedData = {
       nameEn: "Follow & Updates Band",
       selector: "<section>",
       bbox: "1440 × 250px (y: 869px)",
-      img: "/catalog/3blue1brown/sections/02-section.jpg",
+      img: "/catalog/3blue1brown/sections/02-section.webp",
       noteZh: "由暗转明的 #FAFAFA 过渡带集中提供订阅更新与社群入口。",
       noteEn: "Clean #FAFAFA transition row collecting newsletter and community channel links."
     },
@@ -124,7 +124,7 @@ export const threeBlueOneBrownScrapedData: CatalogScrapedData = {
       nameEn: "Featured Lessons Grid",
       selector: "<section>",
       bbox: "1440 × 806px (y: 1119px)",
-      img: "/catalog/3blue1brown/sections/03-section.jpg",
+      img: "/catalog/3blue1brown/sections/03-section.webp",
       noteZh: "大比例黑底教学图卡自带极高识别度，搭配简洁衬线摘要。",
       noteEn: "Dark mathematical frame thumbnails stand crisply against the airy alabaster reading ground."
     },
@@ -135,7 +135,7 @@ export const threeBlueOneBrownScrapedData: CatalogScrapedData = {
       nameEn: "Patreon Support Section",
       selector: "<section>",
       bbox: "1440 × 516px (y: 1925px)",
-      img: "/catalog/3blue1brown/sections/04-section.jpg",
+      img: "/catalog/3blue1brown/sections/04-section.webp",
       noteZh: "圆角 10px 蓝底按钮配合温和说明文案引导成为长期支持者。",
       noteEn: "10px-radius blue action button paired with calm copy inviting long-term reader support."
     },
@@ -146,7 +146,7 @@ export const threeBlueOneBrownScrapedData: CatalogScrapedData = {
       nameEn: "3b1b Talent Callout",
       selector: "<section>",
       bbox: "1440 × 549px (y: 2441px)",
-      img: "/catalog/3blue1brown/sections/05-section.jpg",
+      img: "/catalog/3blue1brown/sections/05-section.webp",
       noteZh: "以轻松直接的杂志排版介绍可视化人才计划与项目合作。",
       noteEn: "Editorial split block introducing the talent fellowship and creative math collaboration."
     },
@@ -157,7 +157,7 @@ export const threeBlueOneBrownScrapedData: CatalogScrapedData = {
       nameEn: "Podcast Closing Band",
       selector: "<section>",
       bbox: "1440 × 433px (y: 2990px)",
-      img: "/catalog/3blue1brown/sections/06-section.jpg",
+      img: "/catalog/3blue1brown/sections/06-section.webp",
       noteZh: "柔和浅灰底板收束音频访谈专题与简洁页脚链接。",
       noteEn: "Quiet closing section surfacing the podcast episodes above a slim bottom bar."
     }

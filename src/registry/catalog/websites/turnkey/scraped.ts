@@ -112,7 +112,7 @@ export const turnkeyScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.turnkey.com/pricing",
-      desktopImg: "/catalog/turnkey/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/turnkey/pages/pricing-desktop.webp",
       mobileImg: "/catalog/turnkey/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -204,7 +204,7 @@ export const turnkeyScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Hero & Violet Light Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/turnkey/sections/01-section.jpg",
+      img: "/catalog/turnkey/sections/01-section.webp",
       noteZh: "#111111 纯黑底板搭配 78px 负字距 Abcfavorit 主标题与右侧极光紫波纹，底部陈列单色机构客户标志。",
       noteEn: "#111111 obsidian canvas framing a tight 78px Abcfavorit headline, subtle violet wave illumination, and monochrome enterprise client marks."
     },
@@ -215,7 +215,7 @@ export const turnkeyScrapedData: CatalogScrapedData = {
       nameEn: "White 3-Column Key Workflow Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 902px)",
-      img: "/catalog/turnkey/sections/02-section.jpg",
+      img: "/catalog/turnkey/sections/02-section.webp",
       noteZh: "由暗切明，以极简白底三列卡片与紫色盾牌/密钥几何图标清晰归纳钱包创建、细粒度权限与可信签名场景。",
       noteEn: "Crisp light-mode contrast band presenting three structured cards with geometric purple key and policy marks."
     },
@@ -226,7 +226,7 @@ export const turnkeyScrapedData: CatalogScrapedData = {
       nameEn: "Trusted Hardware TEE Dark Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1831px)",
-      img: "/catalog/turnkey/sections/03-section.jpg",
+      img: "/catalog/turnkey/sections/03-section.webp",
       noteZh: "左列高密度工程卖点列表，右侧在纯黑微网格背景中渲染电光蓝紫粒子球体，视觉化表达硬件级 TEE 安全飞地。",
       noteEn: "Left engineering checklist paired with a glowing indigo particle sphere over a subtle dark grid symbolizing hardware TEE isolation."
     },
@@ -237,7 +237,7 @@ export const turnkeyScrapedData: CatalogScrapedData = {
       nameEn: "Flexible Wallet Primitives Split",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2695px)",
-      img: "/catalog/turnkey/sections/04-section.jpg",
+      img: "/catalog/turnkey/sections/04-section.webp",
       noteZh: "洁白画布中通过胶囊标签切换不同用例，搭配真实移动钱包深色界面模型展现多链资产操作。",
       noteEn: "Clean white band pairing pill use-case tabs with crisp dark mobile wallet UI frames."
     },
@@ -248,7 +248,7 @@ export const turnkeyScrapedData: CatalogScrapedData = {
       nameEn: "Dark Embedded Wallet Flow Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3695px)",
-      img: "/catalog/turnkey/sections/05-section.jpg",
+      img: "/catalog/turnkey/sections/05-section.webp",
       noteZh: "纯黑底板上以左文右机展示毫秒级生物识别嵌入式签名体验，弱化链上助记词摩擦。",
       noteEn: "Obsidian split contrasting concise developer copy on the left with a clean passkey-enabled mobile signing frame on the right."
     },
@@ -259,7 +259,7 @@ export const turnkeyScrapedData: CatalogScrapedData = {
       nameEn: "Violet Wave Testimonial Banner",
       selector: "<section>",
       bbox: "1440 × 800px (y: 4703px)",
-      img: "/catalog/turnkey/sections/06-section.jpg",
+      img: "/catalog/turnkey/sections/06-section.webp",
       noteZh: "以深紫流动光浪作为情绪缓冲带，大字排版合作方 CTO 对 Turnkey 安全架构的深度背书。",
       noteEn: "Moody flowing violet-indigo wave band providing visual pacing and showcasing an executive security endorsement."
     }

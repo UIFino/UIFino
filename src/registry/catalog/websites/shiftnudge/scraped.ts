@@ -10,7 +10,7 @@ export const shiftnudgeScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://shiftnudge.com/",
-      desktopImg: "/catalog/shiftnudge/pages/home-desktop.jpg",
+      desktopImg: "/catalog/shiftnudge/pages/home-desktop.webp",
       mobileImg: "/catalog/shiftnudge/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -89,7 +89,7 @@ export const shiftnudgeScrapedData: CatalogScrapedData = {
       nameEn: "Dark Hero & Geometric Poster",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/shiftnudge/sections/01-div.jpg",
+      img: "/catalog/shiftnudge/sections/01-div.webp",
       noteZh: "36px 极克制中灰标题悬于大面积 #0E0E0E 暗场，底部撞色几何模块瞬间建立顶级界面设计课辨识度。",
       noteEn: "Restrained 36px silver headline set in expansive #0E0E0E void over a vibrant modular Bauhaus geometric banner."
     },
@@ -100,7 +100,7 @@ export const shiftnudgeScrapedData: CatalogScrapedData = {
       nameEn: "Team Proof & Review Row",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1449px)",
-      img: "/catalog/shiftnudge/sections/02-div.jpg",
+      img: "/catalog/shiftnudge/sections/02-div.webp",
       noteZh: "单色 Anthropic 与 Figma 团队标配合极细暗线，彰显面向职业设计师的克制高级感。",
       noteEn: "Subtle monochrome team logos divided by crisp #1A1A1A hairlines reinforcing working-designer authority."
     },
@@ -111,7 +111,7 @@ export const shiftnudgeScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Directory Footer",
       selector: "<footer>",
       bbox: "1440 × 381px (y: 7453px)",
-      img: "/catalog/shiftnudge/sections/03-footer.jpg",
+      img: "/catalog/shiftnudge/sections/03-footer.webp",
       noteZh: "纯暗灰底板整齐对齐多列导航链接，零冗余卡片与装饰图标。",
       noteEn: "Ultra-restrained dark sitemap footer aligning crisp muted columns with zero ornamental clutter."
     }

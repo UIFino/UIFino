@@ -112,7 +112,7 @@ export const braintrustScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.braintrust.dev/pricing",
-      desktopImg: "/catalog/braintrust/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/braintrust/pages/pricing-desktop.webp",
       mobileImg: "/catalog/braintrust/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -191,7 +191,7 @@ export const braintrustScrapedData: CatalogScrapedData = {
       nameEn: "56px Clean White Header",
       selector: "<header>",
       bbox: "1440 × 56px (y: 0px)",
-      img: "/catalog/braintrust/sections/01-header.jpg",
+      img: "/catalog/braintrust/sections/01-header.webp",
       noteZh: "无厚重阴影的 56px 白底顶栏，左侧电光钴蓝像素徽标与右侧胶囊 Sign up。",
       noteEn: "Flat 56px white bar pairing the cobalt pixel-B wordmark with a 24px-radius Sign up button."
     },
@@ -202,7 +202,7 @@ export const braintrustScrapedData: CatalogScrapedData = {
       nameEn: "60px Light Display Hero",
       selector: "<div>",
       bbox: "1440 × 676px (y: 56px)",
-      img: "/catalog/braintrust/sections/02-div.jpg",
+      img: "/catalog/braintrust/sections/02-div.webp",
       noteZh: "纯白画布配轻量 400 字重标题 The observability agent 与干练双按钮。",
       noteEn: "Pure white canvas spotlighting 60px 400-weight type and crisp action buttons."
     },
@@ -213,7 +213,7 @@ export const braintrustScrapedData: CatalogScrapedData = {
       nameEn: "AI Teams Logo Strip",
       selector: "<div>",
       bbox: "1440 × 268px (y: 732px)",
-      img: "/catalog/braintrust/sections/03-div.jpg",
+      img: "/catalog/braintrust/sections/03-div.webp",
       noteZh: "整齐居中排布顶尖 AI 产品客户单色标志。",
       noteEn: "Balanced monochrome logo strip highlighting leading AI engineering teams."
     },
@@ -224,7 +224,7 @@ export const braintrustScrapedData: CatalogScrapedData = {
       nameEn: "Cobalt Trace Console Stage",
       selector: "<div>",
       bbox: "1440 × 636px (y: 1000px)",
-      img: "/catalog/braintrust/sections/04-div.jpg",
+      img: "/catalog/braintrust/sections/04-div.webp",
       noteZh: "电光钴蓝衬底框突出白底实时日志追踪与评测柱状图。",
       noteEn: "Electric cobalt backdrop framing a crisp white trace analytics dashboard."
     },
@@ -235,7 +235,7 @@ export const braintrustScrapedData: CatalogScrapedData = {
       nameEn: "Blush Pink & Burgundy Band",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1636px)",
-      img: "/catalog/braintrust/sections/05-div.jpg",
+      img: "/catalog/braintrust/sections/05-div.webp",
       noteZh: "标志性 #F5AFD1 腮红粉配深酒红 #651D31 流程图卡片，极具视觉张力。",
       noteEn: "Signature #F5AFD1 blush-pink section accented by crisp #651D31 burgundy flowchart cards."
     },
@@ -246,7 +246,7 @@ export const braintrustScrapedData: CatalogScrapedData = {
       nameEn: "Full-Bleed Cobalt Footer",
       selector: "<footer>",
       bbox: "1440 × 659px (y: 9616px)",
-      img: "/catalog/braintrust/sections/06-footer.jpg",
+      img: "/catalog/braintrust/sections/06-footer.webp",
       noteZh: "大胆采用 #2C1FEA 满屏电光钴蓝与纯白反差链接收束全站。",
       noteEn: "Bold full-bleed #2C1FEA cobalt footer anchored by crisp pure-white links."
     }

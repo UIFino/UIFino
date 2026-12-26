@@ -8,7 +8,7 @@ export const dbrandSpec: CatalogBrandSpec = {
   name: "dbrand",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/dbrand/cover.jpg",
+  coverImg: "/catalog/dbrand/cover.webp",
   logoUrl: "/catalog/dbrand/logo.png",
   platformLabel: "Web · Commerce",
   category: "Commerce",

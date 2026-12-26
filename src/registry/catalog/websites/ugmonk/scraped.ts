@@ -10,8 +10,8 @@ export const ugmonkScrapedData: CatalogScrapedData = {
       titleEn: "Storefront Home",
       path: "/",
       url: "https://ugmonk.com/",
-      desktopImg: "/catalog/ugmonk/pages/home-desktop.jpg",
-      mobileImg: "/catalog/ugmonk/pages/home-mobile.jpg",
+      desktopImg: "/catalog/ugmonk/pages/home-desktop.webp",
+      mobileImg: "/catalog/ugmonk/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const ugmonkScrapedData: CatalogScrapedData = {
       titleEn: "Starter Kits",
       path: "/collections/analog-kits",
       url: "https://ugmonk.com/collections/analog-kits",
-      desktopImg: "/catalog/ugmonk/pages/analog-desktop.jpg",
-      mobileImg: "/catalog/ugmonk/pages/analog-mobile.jpg",
+      desktopImg: "/catalog/ugmonk/pages/analog-desktop.webp",
+      mobileImg: "/catalog/ugmonk/pages/analog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const ugmonkScrapedData: CatalogScrapedData = {
       titleEn: "Product Detail",
       path: "/products/analog-starter-kit",
       url: "https://ugmonk.com/products/analog-starter-kit",
-      desktopImg: "/catalog/ugmonk/pages/product-desktop.jpg",
-      mobileImg: "/catalog/ugmonk/pages/product-mobile.jpg",
+      desktopImg: "/catalog/ugmonk/pages/product-desktop.webp",
+      mobileImg: "/catalog/ugmonk/pages/product-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -199,8 +199,8 @@ export const ugmonkScrapedData: CatalogScrapedData = {
       titleEn: "Our Story",
       path: "/pages/about",
       url: "https://ugmonk.com/pages/about",
-      desktopImg: "/catalog/ugmonk/pages/about-desktop.jpg",
-      mobileImg: "/catalog/ugmonk/pages/about-mobile.jpg",
+      desktopImg: "/catalog/ugmonk/pages/about-desktop.webp",
+      mobileImg: "/catalog/ugmonk/pages/about-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -265,7 +265,7 @@ export const ugmonkScrapedData: CatalogScrapedData = {
       nameEn: "Brick Sale Bar & Spaced Wordmark Nav",
       selector: "<header>",
       bbox: "1440 × 107px (y: 0px)",
-      img: "/catalog/ugmonk/sections/01-header.jpg",
+      img: "/catalog/ugmonk/sections/01-header.webp",
       noteZh: "41px #BA2B20 砖红活动条搭配 66px 暖白导航栏，左置几何无衬线宽字距 `UGMONK` 字标。",
       noteEn: "107px dual header combining a 41px #BA2B20 sale banner with a 66px nav bar and `USD $` selector."
     },
@@ -276,7 +276,7 @@ export const ugmonkScrapedData: CatalogScrapedData = {
       nameEn: "Moody Walnut Card-Tray Hero",
       selector: "<section>",
       bbox: "1440 × 915px (y: 107px)",
-      img: "/catalog/ugmonk/sections/02-section.jpg",
+      img: "/catalog/ugmonk/sections/02-section.webp",
       noteZh: "温润实木桌面翻动纸卡特写衬托 48px 古典衬线大标题，底部紧贴《华尔街日报》《连线》灰绿背书条。",
       noteEn: "Warm walnut studio photography framing 48px `Albra Book` serif display copy above a #636251 press-logo bar."
     },
@@ -287,7 +287,7 @@ export const ugmonkScrapedData: CatalogScrapedData = {
       nameEn: "#363B2F Forest-Olive Pack Configurator",
       selector: "<section>",
       bbox: "1440 × 940px (y: 2290px)",
-      img: "/catalog/ugmonk/sections/03-section.jpg",
+      img: "/catalog/ugmonk/sections/03-section.webp",
       noteZh: "#363B2F 深橄榄绿通栏顶部置四档数量切换器，下方一字排开六款不同内页格式纸卡包与浅绿价格钮。",
       noteEn: "#363B2F olive band featuring 1/3/6/12-pack quantity tabs above 6 ruled/dotted card-refill tiles."
     },
@@ -298,7 +298,7 @@ export const ugmonkScrapedData: CatalogScrapedData = {
       nameEn: "#F1EEE4 Warm-Sand Best Sellers Grid",
       selector: "<section>",
       bbox: "1440 × 940px (y: 4500px)",
-      img: "/catalog/ugmonk/sections/04-section.jpg",
+      img: "/catalog/ugmonk/sections/04-section.webp",
       noteZh: "在 #F8F6EF 亚麻底上铺开无描边 #F1EEE4 暖沙商品方图，展示黄铜沙漏、金属笔与木质旅行盒。",
       noteEn: "4-column #F1EEE4 sand product tiles highlighting the 15-Minute Hourglass, Ugmonk Pen, and Walnut Travel Case."
     },
@@ -309,7 +309,7 @@ export const ugmonkScrapedData: CatalogScrapedData = {
       nameEn: "150,000+ Customer Photos & PA Warehouse",
       selector: "<section>",
       bbox: "1440 × 940px (y: 6710px)",
-      img: "/catalog/ugmonk/sections/05-section.jpg",
+      img: "/catalog/ugmonk/sections/05-section.webp",
       noteZh: "上半部为四张真实读者手持纸卡生活照与感言，下半部切入宾夕法尼亚自有仓库打包纪实摄影。",
       noteEn: "4-column authentic customer portrait cards above a full-bleed Pennsylvania fulfillment banner."
     },
@@ -320,7 +320,7 @@ export const ugmonkScrapedData: CatalogScrapedData = {
       nameEn: "#D5DED3 Sage-Mist Newsletter Footer",
       selector: "<footer>",
       bbox: "1440 × 613px (y: 8923px)",
-      img: "/catalog/ugmonk/sections/06-footer.jpg",
+      img: "/catalog/ugmonk/sections/06-footer.webp",
       noteZh: "柔和舒缓的 #D5DED3 鼠尾草灰绿通栏，上方引导七万八千名订阅读者邮件通讯，下方分列四组商城导航。",
       noteEn: "Calming #D5DED3 sage footer pairing the 78,000-subscriber `5 Things I'm Digging` signup with 4 sitemap columns."
     }

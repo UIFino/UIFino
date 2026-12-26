@@ -102,7 +102,7 @@ export const unitCoScrapedData: CatalogScrapedData = {
       nameEn: "Iridescent Financial Hero",
       selector: '<section class="hero-iridescent">',
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/unit-co/sections/01-hero.jpg",
+      img: "/catalog/unit-co/sections/01-hero.webp",
       noteZh: "纯白顶栏搭配克制的青蓝淡紫虹彩光雾与 40px 胶囊黑按钮，呈现冷静克制的机构级现代感。",
       noteEn: "Crisp white navbar framing soft cyan-lavender iridescent mist and a pill-shaped pure-black CTA."
     },
@@ -113,7 +113,7 @@ export const unitCoScrapedData: CatalogScrapedData = {
       nameEn: "Store Move Spend Lend Grid",
       selector: '<section class="building-blocks">',
       bbox: "1440 × 880px (y: 1220px)",
-      img: "/catalog/unit-co/sections/02-blocks.jpg",
+      img: "/catalog/unit-co/sections/02-blocks.webp",
       noteZh: "Store / Move / Spend / Lend 四宫格以内嵌高清账户 UI 卡片传递可组装银行能力。",
       noteEn: "Modular 2x2 capability grid illustrating core banking primitives with realistic account UI previews."
     },
@@ -124,7 +124,7 @@ export const unitCoScrapedData: CatalogScrapedData = {
       nameEn: "Team Showcase & Partner Logos",
       selector: '<section class="team-cases">',
       bbox: "1440 × 880px (y: 2900px)",
-      img: "/catalog/unit-co/sections/03-teams.jpg",
+      img: "/catalog/unit-co/sections/03-teams.webp",
       noteZh: "清爽冰灰底板展示多行业客户标志栏与精细化的账户卡片及交互状态。",
       noteEn: "Soft ice-gray stage presenting partner logo tabs alongside detailed embedded-banking workflows."
     },
@@ -135,7 +135,7 @@ export const unitCoScrapedData: CatalogScrapedData = {
       nameEn: "Full-Stack API Dark Console",
       selector: '<section class="full-stack">',
       bbox: "1440 × 900px (y: 4080px)",
-      img: "/catalog/unit-co/sections/04-stack.jpg",
+      img: "/catalog/unit-co/sections/04-stack.webp",
       noteZh: "纯白页面切入深炭黑开发控制台模块，清晰呈现多层级银行产品配置结构。",
       noteEn: "High-contrast dark configuration console nestled cleanly inside the airy light grid."
     },
@@ -146,7 +146,7 @@ export const unitCoScrapedData: CatalogScrapedData = {
       nameEn: "Category Leaders Card Strip",
       selector: '<section class="leaders-strip">',
       bbox: "1440 × 880px (y: 5380px)",
-      img: "/catalog/unit-co/sections/05-customers.jpg",
+      img: "/catalog/unit-co/sections/05-customers.webp",
       noteZh: "青绿、纯黑与亮蓝实色客户卡片并排陈列，打破大面积白底单调节奏。",
       noteEn: "Teal, matte-black, and cobalt customer proof cards adding disciplined chromatic cadence."
     },
@@ -157,7 +157,7 @@ export const unitCoScrapedData: CatalogScrapedData = {
       nameEn: "Noir Banner & White Footer",
       selector: "<footer>",
       bbox: "1440 × 878px (y: 7500px)",
-      img: "/catalog/unit-co/sections/06-footer.jpg",
+      img: "/catalog/unit-co/sections/06-footer.webp",
       noteZh: "黑色收尾转化块过渡到宽敞纯白页脚与 Unit 几何标志，呼吸感极佳。",
       noteEn: "Full-width pure-black closing CTA band resolving into an airy white footer anchored by the Unit mark."
     }

@@ -10,7 +10,7 @@ export const difyScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://dify.ai/",
-      desktopImg: "/catalog/dify/pages/home-desktop.jpg",
+      desktopImg: "/catalog/dify/pages/home-desktop.webp",
       mobileImg: "/catalog/dify/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -86,8 +86,8 @@ export const difyScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://dify.ai/pricing",
-      desktopImg: "/catalog/dify/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/dify/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/dify/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/dify/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -139,7 +139,7 @@ export const difyScrapedData: CatalogScrapedData = {
       nameEn: "Blue Bar & Top Navbar",
       selector: "<header>",
       bbox: "1440 × 121px (y: 0px)",
-      img: "/catalog/dify/sections/01-header.jpg",
+      img: "/catalog/dify/sections/01-header.webp",
       noteZh: "121px 双层顶栏，顶部钴蓝（#0033FF）Gartner 公告条衔接白底导航与蓝按钮。",
       noteEn: "121px dual-row header pairing a #0033FF Gartner banner with a crisp white navbar and blue CTA."
     },
@@ -150,7 +150,7 @@ export const difyScrapedData: CatalogScrapedData = {
       nameEn: "Architectural Hero",
       selector: "<section>",
       bbox: "1440 × 839px (y: 121px)",
-      img: "/catalog/dify/sections/02-hero.jpg",
+      img: "/catalog/dify/sections/02-hero.webp",
       noteZh: "巨字标题配钴蓝高亮与右侧冷峻石材建筑摄影，底部接对话式工作流输入框。",
       noteEn: "Giant tight-tracked headline paired with brutalist stone photography and an interactive prompt bar."
     },
@@ -161,7 +161,7 @@ export const difyScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Logo Wall",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1760px)",
-      img: "/catalog/dify/sections/03-enterprises.jpg",
+      img: "/catalog/dify/sections/03-enterprises.webp",
       noteZh: "黑白单色企业客户徽标矩阵，以严格网格秩序呈现大规模生产信任背书。",
       noteEn: "Monochrome enterprise logo matrix arranged on a crisp architectural grid for production credibility."
     },
@@ -172,7 +172,7 @@ export const difyScrapedData: CatalogScrapedData = {
       nameEn: "Deployment Options",
       selector: "<section>",
       bbox: "1440 × 844px (y: 2976px)",
-      img: "/catalog/dify/sections/04-deploy.jpg",
+      img: "/catalog/dify/sections/04-deploy.webp",
       noteZh: "浅灰细框并排展示 Cloud、Enterprise 与开源社区三档部署模式对比卡。",
       noteEn: "Hairline-bordered 3-column comparison of Cloud, Enterprise, and Community hosting options."
     },
@@ -183,7 +183,7 @@ export const difyScrapedData: CatalogScrapedData = {
       nameEn: "Agent Workflow Suite",
       selector: "<section>",
       bbox: "1440 × 846px (y: 3954px)",
-      img: "/catalog/dify/sections/05-workflow.jpg",
+      img: "/catalog/dify/sections/05-workflow.webp",
       noteZh: "纯白分格卡片介绍工作流编排与知识库能力，穿插直观界面截屏。",
       noteEn: "Structured white feature cards highlighting agent orchestration and RAG knowledge tools."
     },
@@ -194,7 +194,7 @@ export const difyScrapedData: CatalogScrapedData = {
       nameEn: "Wordmark Site Footer",
       selector: "<footer>",
       bbox: "1440 × 860px (y: 7145px)",
-      img: "/catalog/dify/sections/06-footer.jpg",
+      img: "/catalog/dify/sections/06-footer.webp",
       noteZh: "纯白多列目录收束全站导航与合规信息，底部辅以巨幅黑色 Dify 字标。",
       noteEn: "Clean white 5-column directory anchored by a bold oversized black Dify wordmark."
     }

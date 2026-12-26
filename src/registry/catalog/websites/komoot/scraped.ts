@@ -89,7 +89,7 @@ export const komootScrapedData: CatalogScrapedData = {
       nameEn: "Transparent Floating Header",
       selector: "<header>",
       bbox: "1440 × 66px (y: 0px)",
-      img: "/catalog/komoot/sections/01-header.jpg",
+      img: "/catalog/komoot/sections/01-header.webp",
       noteZh: "66px 轻量透明顶栏，搭配浅杏色 App 提示按钮（#FCE1D1 / #EE6B17）与橄榄绿登录注册主钮。",
       noteEn: "66px lightweight bar pairing a soft peach App button (#FCE1D1 / #EE6B17) with an olive Login/Signup pill."
     },
@@ -100,7 +100,7 @@ export const komootScrapedData: CatalogScrapedData = {
       nameEn: "Forest Trail Full-Bleed Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 66px)",
-      img: "/catalog/komoot/sections/02-header.jpg",
+      img: "/catalog/komoot/sections/02-header.webp",
       noteZh: "72px Nohemi 中粗纯白大标居中压印在暗绿森林步道实景之上，双按钮反差利落。",
       noteEn: "72px Nohemi headline centered over deep forest rock photography with crisp white and olive action buttons."
     },
@@ -111,7 +111,7 @@ export const komootScrapedData: CatalogScrapedData = {
       nameEn: "Deep Olive Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 769px (y: 12055px)",
-      img: "/catalog/komoot/sections/03-footer.jpg",
+      img: "/catalog/komoot/sections/03-footer.webp",
       noteZh: "769px #404823 深橄榄底承接白色 Komoot 标、多列导航、语言选择与下载入口。",
       noteEn: "769px #404823 olive footer anchoring the Komoot mark, multi-column sitemap, language selector, and app downloads."
     }

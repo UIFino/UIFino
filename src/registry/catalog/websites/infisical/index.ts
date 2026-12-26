@@ -8,7 +8,7 @@ export const infisicalSpec: CatalogBrandSpec = {
   name: "Infisical",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/infisical/cover.jpg",
+  coverImg: "/catalog/infisical/cover.webp",
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 36" fill="none"><path d="M17.5 6C11.15 6 6 11.37 6 18s5.15 12 11.5 12c4.42 0 8.15-2.46 10.62-6.18L35.88 12.18C38.35 8.46 42.08 6 46.5 6 52.85 6 58 11.37 58 18s-5.15 12-11.5 12c-4.42 0-8.15-2.46-10.62-6.18" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.12 12.18C25.65 8.46 21.92 6 17.5 6" stroke="currentColor" stroke-width="5.2" stroke-linecap="round"/></svg>',
   platformLabel: "Web · Security",

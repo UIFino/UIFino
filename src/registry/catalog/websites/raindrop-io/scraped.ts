@@ -10,8 +10,8 @@ export const raindropIoScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://raindrop.io/",
-      desktopImg: "/catalog/raindrop-io/pages/home-desktop.jpg",
-      mobileImg: "/catalog/raindrop-io/pages/home-mobile.jpg",
+      desktopImg: "/catalog/raindrop-io/pages/home-desktop.webp",
+      mobileImg: "/catalog/raindrop-io/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -76,7 +76,7 @@ export const raindropIoScrapedData: CatalogScrapedData = {
       nameEn: "Frosted Minimal Navbar",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/raindrop-io/sections/01-header.jpg",
+      img: "/catalog/raindrop-io/sections/01-header.webp",
       noteZh: "64px 清透毛玻璃导航栏配蓝色云朵标志，右侧简洁提供下载与登录入口。",
       noteEn: "64px frosted navbar pairing the blue cloud icon with minimal download and sign-in actions."
     },
@@ -87,7 +87,7 @@ export const raindropIoScrapedData: CatalogScrapedData = {
       nameEn: "Hero & App Preview",
       selector: "<section>",
       bbox: "1440 × 656px (y: 64px)",
-      img: "/catalog/raindrop-io/sections/02-hero.jpg",
+      img: "/catalog/raindrop-io/sections/02-hero.webp",
       noteZh: "纯白底板搭配居中主标题与多端应用实景界面，直击一站式书签收藏核心体验。",
       noteEn: "Pure white hero staging crisp headline copy above native multi-device bookmark app screenshots."
     },
@@ -98,7 +98,7 @@ export const raindropIoScrapedData: CatalogScrapedData = {
       nameEn: "Creatives & Coders Band",
       selector: "<section>",
       bbox: "1440 × 740px (y: 720px)",
-      img: "/catalog/raindrop-io/sections/03-creatives.jpg",
+      img: "/catalog/raindrop-io/sections/03-creatives.webp",
       noteZh: "柔和浅色卡片展示视觉灵感搜集与技术文档归档两类高频使用场景。",
       noteEn: "Soft pastel cards highlighting visual moodboarding and developer documentation archiving workflows."
     },
@@ -109,7 +109,7 @@ export const raindropIoScrapedData: CatalogScrapedData = {
       nameEn: "Pastel Organize Cards",
       selector: "<section>",
       bbox: "1440 × 860px (y: 1460px)",
-      img: "/catalog/raindrop-io/sections/04-features.jpg",
+      img: "/catalog/raindrop-io/sections/04-features.webp",
       noteZh: "粉彩便当格依次呈现收藏夹层级、标签筛选、全文搜索与高亮批注能力。",
       noteEn: "Pastel bento tiles detailing nested collections, tagging filters, full-text search, and highlights."
     },
@@ -120,7 +120,7 @@ export const raindropIoScrapedData: CatalogScrapedData = {
       nameEn: "Security & Free Tier",
       selector: "<section>",
       bbox: "1440 × 830px (y: 3150px)",
-      img: "/catalog/raindrop-io/sections/05-security.jpg",
+      img: "/catalog/raindrop-io/sections/05-security.webp",
       noteZh: "清晰概括隐私保护承诺、团队共享空间与免费版核心权益范围。",
       noteEn: "Clean summary covering data privacy guarantees, shared team collections, and free tier scope."
     },
@@ -131,7 +131,7 @@ export const raindropIoScrapedData: CatalogScrapedData = {
       nameEn: "Extras & Site Footer",
       selector: "<footer>",
       bbox: "1440 × 764px (y: 4620px)",
-      img: "/catalog/raindrop-io/sections/06-footer.jpg",
+      img: "/catalog/raindrop-io/sections/06-footer.webp",
       noteZh: "以紧凑功能清单过渡至多列浅色页脚，完整汇总浏览器扩展、帮助与更新日志。",
       noteEn: "Compact extra-features strip flowing into a clean sitemap footer linking extensions and docs."
     }

@@ -10,8 +10,8 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://trigger.dev/",
-      desktopImg: "/catalog/trigger-dev/pages/home-desktop.jpg",
-      mobileImg: "/catalog/trigger-dev/pages/home-mobile.jpg",
+      desktopImg: "/catalog/trigger-dev/pages/home-desktop.webp",
+      mobileImg: "/catalog/trigger-dev/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -135,8 +135,8 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://trigger.dev/pricing",
-      desktopImg: "/catalog/trigger-dev/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/trigger-dev/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/trigger-dev/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/trigger-dev/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -222,8 +222,8 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://trigger.dev/changelog",
-      desktopImg: "/catalog/trigger-dev/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/trigger-dev/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/trigger-dev/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/trigger-dev/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -290,8 +290,8 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       titleEn: "Product",
       path: "/product",
       url: "https://trigger.dev/product",
-      desktopImg: "/catalog/trigger-dev/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/trigger-dev/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/trigger-dev/pages/docs-desktop.webp",
+      mobileImg: "/catalog/trigger-dev/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -361,7 +361,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       nameEn: "Charcoal Header & Sharp Lime CTA",
       selector: "<header>",
       bbox: "1440 × 60px (y: 0px)",
-      img: "/catalog/trigger-dev/sections/01-header.jpg",
+      img: "/catalog/trigger-dev/sections/01-header.webp",
       noteZh: "实测高度 60px，#121317 炭黑底配 1px #1C1E21 底线，导航悬停瞬间切 #A8FF53 柠檬绿，右侧 4px 圆角亮绿按钮极具辨识度。",
       noteEn: "Measured 60px #121317 header with 1px #1C1E21 hairline, #A8FF53 hover text states, and a crisp 4px lime Get started button."
     },
@@ -372,7 +372,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       nameEn: "Tilted Trace Waterfall Hero & CTAs",
       selector: "<section>",
       bbox: "1440 × 840px (y: 60px)",
-      img: "/catalog/trigger-dev/sections/02-hero.jpg",
+      img: "/catalog/trigger-dev/sections/02-hero.webp",
       noteZh: "3D 透视任务执行时间轴（14.3s / 14.1s）作为深暗舞台背景，托起 60px Satoshi-Variable 居中大标题与亮绿/命令复制双按钮。",
       noteEn: "Perspective-tilted task trace waterfall framing a 60px Satoshi headline, lime Start building CTA, and Copy setup prompt button."
     },
@@ -383,7 +383,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       nameEn: "Tri-Color Semantic AI Agent DAG Cards",
       selector: "<section>",
       bbox: "1440 × 820px (y: 2989px)",
-      img: "/catalog/trigger-dev/sections/03-section.jpg",
+      img: "/catalog/trigger-dev/sections/03-section.webp",
       noteZh: "每张细框暗卡（#15171A）内嵌清晰极简的状态机连线图，以亮绿、靛紫、品红区分循环代理、门控链与路由分发。",
       noteEn: "Compact #15171A cards embedding crisp monospaced state-machine diagrams color-coded in lime, indigo, and magenta."
     },
@@ -394,7 +394,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       nameEn: "3×3 Build Extensions & Shipping Matrix",
       selector: "<section>",
       bbox: "1440 × 820px (y: 6476px)",
-      img: "/catalog/trigger-dev/sections/04-section.jpg",
+      img: "/catalog/trigger-dev/sections/04-section.webp",
       noteZh: "零间隙 1px 网格紧凑陈列 Python、Prisma、Puppeteer、esbuild、FFmpeg 等构建扩展，下方切入三列开发/生产/观测清单。",
       noteEn: "Zero-gap 1px hairline 3x3 extension grid leading directly into 3-column Development, Production, and Observability indexes."
     },
@@ -405,7 +405,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       nameEn: "4-Tier Hairline Pricing & Lime Highlight",
       selector: "<section>",
       bbox: "1440 × 840px (/pricing y: 110px)",
-      img: "/catalog/trigger-dev/sections/05-pricing-tiers.jpg",
+      img: "/catalog/trigger-dev/sections/05-pricing-tiers.webp",
       noteZh: "四档方案横向并排，Hobby 列以 1px #A8FF53 全边框与亮绿主按钮突出，绿色对勾与虚线下划线术语注释提升专业密度。",
       noteEn: "4-column tier matrix spotlighting Hobby ($10) with a crisp 1px #A8FF53 border, lime button, and dashed-underline tooltip specs."
     },
@@ -416,7 +416,7 @@ export const triggerDevScrapedData: CatalogScrapedData = {
       nameEn: "5-Column Micro-Icon Hairline Footer",
       selector: "<footer>",
       bbox: "1440 × 508px (y: 11946px)",
-      img: "/catalog/trigger-dev/sections/06-footer.jpg",
+      img: "/catalog/trigger-dev/sections/06-footer.webp",
       noteZh: "全宽细线网格内四列链接各配独立线性小图标，左下五枚方角社交按钮与右下版权声明保持极高秩序感。",
       noteEn: "Hairline-segmented 5-column footer pairing square social icon buttons left with icon-prefixed link columns right."
     }

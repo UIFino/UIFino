@@ -8,7 +8,7 @@ export const iaWriterSpec: CatalogBrandSpec = {
   name: "iA Writer",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/ia-writer/cover.jpg",
+  coverImg: "/catalog/ia-writer/cover.webp",
   logoUrl: "/catalog/ia-writer/logo.png",
   platformLabel: "Web · Productivity",
   category: "Productivity",

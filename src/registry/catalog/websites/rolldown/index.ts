@@ -8,7 +8,7 @@ export const rolldownSpec: CatalogBrandSpec = {
   name: "Rolldown",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/rolldown/cover.jpg",
+  coverImg: "/catalog/rolldown/cover.webp",
   logoUrl: "/catalog/rolldown/logo.svg",
   platformLabel: "Web · DevTools",
   category: "DevTools",

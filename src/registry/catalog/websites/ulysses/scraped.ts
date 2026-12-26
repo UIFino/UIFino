@@ -50,7 +50,7 @@ export const ulyssesScrapedData: CatalogScrapedData = {
       nameEn: "White Hero & Multi-Device UI",
       selector: "<article>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/ulysses/sections/01-article.jpg",
+      img: "/catalog/ulysses/sections/01-article.webp",
       noteZh: "纯白洁净舞台配 48px 粗体标题与 Mac/iPad/iPhone 三端协同写作界面。",
       noteEn: "Crisp white editorial stage with 48px bold title and native Mac, iPad, and iPhone apps."
     },
@@ -61,7 +61,7 @@ export const ulyssesScrapedData: CatalogScrapedData = {
       nameEn: "Charcoal Efficiency Band",
       selector: "<section>",
       bbox: "1440 × 900px (y: 900px)",
-      img: "/catalog/ulysses/sections/02-hero-dark.jpg",
+      img: "/catalog/ulysses/sections/02-hero-dark.webp",
       noteZh: "厚重温润的 #373635 深灰底凸显金色焦点与“Like 12 Fingers”口号。",
       noteEn: "Warm #373635 charcoal backdrop spotlighting gold accents and focused drafting speed."
     },
@@ -72,7 +72,7 @@ export const ulyssesScrapedData: CatalogScrapedData = {
       nameEn: "Proofreader & Clean Sheet",
       selector: "<section>",
       bbox: "1440 × 900px (y: 2600px)",
-      img: "/catalog/ulysses/sections/03-proof.jpg",
+      img: "/catalog/ulysses/sections/03-proof.webp",
       noteZh: "直观展示内置语法润色建议与无干扰文稿纸面。",
       noteEn: "Showcases built-in style proofreading alongside a calm distraction-free sheet."
     },
@@ -83,7 +83,7 @@ export const ulyssesScrapedData: CatalogScrapedData = {
       nameEn: "Book Publishing Showcase",
       selector: "<section>",
       bbox: "1440 × 900px (y: 4000px)",
-      img: "/catalog/ulysses/sections/04-books.jpg",
+      img: "/catalog/ulysses/sections/04-books.webp",
       noteZh: "真实书封陈列与一键导出 ePub / PDF 专业排版工作流。",
       noteEn: "Authentic book covers illustrating one-click ePub and print-ready PDF export."
     },
@@ -94,7 +94,7 @@ export const ulyssesScrapedData: CatalogScrapedData = {
       nameEn: "Posts & Articles Publishing",
       selector: "<section>",
       bbox: "1440 × 900px (y: 5100px)",
-      img: "/catalog/ulysses/sections/05-articles.jpg",
+      img: "/catalog/ulysses/sections/05-articles.webp",
       noteZh: "凸显面向 WordPress、Ghost 与 Medium 的直发效率。",
       noteEn: "Highlights direct publishing integrations for WordPress, Ghost, and Medium."
     },
@@ -105,7 +105,7 @@ export const ulyssesScrapedData: CatalogScrapedData = {
       nameEn: "Charcoal Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 498px (y: 9535px)",
-      img: "/catalog/ulysses/sections/06-footer.jpg",
+      img: "/catalog/ulysses/sections/06-footer.webp",
       noteZh: "沉稳暗灰背景收束全站链接与品牌标志，首尾呼应。",
       noteEn: "Cohesive dark footer completing the warm charcoal-and-gold editorial rhythm."
     }

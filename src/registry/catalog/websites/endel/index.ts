@@ -8,7 +8,7 @@ export const endelSpec: CatalogBrandSpec = {
   name: "Endel",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/endel/cover.jpg",
+  coverImg: "/catalog/endel/cover.webp",
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="2.2"/><path d="M10 24c4.5-7 9.5-7 14 0s9.5 7 14 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13 30c3.8-4.5 7.5-4.5 11 0s7.2 4.5 11 0" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.65" stroke-linecap="round"/><circle cx="24" cy="15" r="2.2" fill="currentColor"/></svg>',
   platformLabel: "Web · Health",

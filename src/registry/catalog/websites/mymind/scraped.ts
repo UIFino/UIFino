@@ -100,7 +100,7 @@ export const mymindScrapedData: CatalogScrapedData = {
       path: "/pricing",
       url: "https://mymind.com/pricing",
       desktopImg: "/catalog/mymind/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/mymind/pages/pricing-mobile.jpg",
+      mobileImg: "/catalog/mymind/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -152,7 +152,7 @@ export const mymindScrapedData: CatalogScrapedData = {
       nameEn: "Floating Brand Header",
       selector: "<header>",
       bbox: "1440 × 87px (y: 0px)",
-      img: "/catalog/mymind/sections/01-header.jpg",
+      img: "/catalog/mymind/sections/01-header.webp",
       noteZh: "87px 极简悬浮顶栏，左侧 mymind 矢量字标，右侧高饱和 #FF5924 橙色主行动胶囊。",
       noteEn: "87px minimal floating bar uniting the mymind wordmark and a vivid #FF5924 pill action."
     },
@@ -163,7 +163,7 @@ export const mymindScrapedData: CatalogScrapedData = {
       nameEn: "Sunset Glow Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 87px)",
-      img: "/catalog/mymind/sections/02-hero.jpg",
+      img: "/catalog/mymind/sections/02-hero.webp",
       noteZh: "140px 超紧负字距双行宣言配温柔日落橙光环，建立极强编辑杂志感首屏记忆点。",
       noteEn: "140px tight-tracked two-line statement framed by a warm radial sunset glow ring."
     },
@@ -174,7 +174,7 @@ export const mymindScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Manifesto Section",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1615px)",
-      img: "/catalog/mymind/sections/03-manifesto.jpg",
+      img: "/catalog/mymind/sections/03-manifesto.webp",
       noteZh: "宽裕纯白留白中排布隐私优先与无社交噪音的产品宣言，克制精致如印刷画册。",
       noteEn: "Quiet print-inspired manifesto set in spacious white margins championing private thinking."
     },
@@ -185,7 +185,7 @@ export const mymindScrapedData: CatalogScrapedData = {
       nameEn: "AI Auto-Tagging Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5436px)",
-      img: "/catalog/mymind/sections/04-ai-capture.jpg",
+      img: "/catalog/mymind/sections/04-ai-capture.webp",
       noteZh: "柔米灰画布承托自动分类与图像识别卖点，视觉语气安静放松。",
       noteEn: "Warm off-white band articulating effortless capture and invisible AI organization."
     },
@@ -196,7 +196,7 @@ export const mymindScrapedData: CatalogScrapedData = {
       nameEn: "Vermilion Search Banner",
       selector: "<section>",
       bbox: "1440 × 840px (y: 7292px)",
-      img: "/catalog/mymind/sections/05-search-engine.jpg",
+      img: "/catalog/mymind/sections/05-search-engine.webp",
       noteZh: "整屏 #FF5924 暖橙色块高对比宣言 Folders are dead，打破上方纯净白底节奏。",
       noteEn: "Full-bleed #FF5924 vermilion statement band punctuating the airy neutral canvas rhythm."
     },
@@ -207,7 +207,7 @@ export const mymindScrapedData: CatalogScrapedData = {
       nameEn: "White Closing & Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 18142px)",
-      img: "/catalog/mymind/sections/06-footer.jpg",
+      img: "/catalog/mymind/sections/06-footer.webp",
       noteZh: "柔和桃粉过度至纯白底栏，整齐收敛产品入口、浏览器扩展与隐私声明。",
       noteEn: "Smooth blush-to-white closing band organizing app links, extensions, and privacy pledges."
     }

@@ -73,8 +73,8 @@ export const mutinyScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.mutinyhq.com/pricing",
-      desktopImg: "/catalog/mutiny/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/mutiny/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/mutiny/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/mutiny/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -126,7 +126,7 @@ export const mutinyScrapedData: CatalogScrapedData = {
       nameEn: "Cream Condensed Serif Hero",
       selector: "<article>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/mutiny/sections/01-article.jpg",
+      img: "/catalog/mutiny/sections/01-article.webp",
       noteZh: "温暖奶油底（#FFF8F2）承载 84px 窄体衬线大标题与浅紫焦点词。",
       noteEn: "Warm #FFF8F2 cream canvas presenting 84px condensed serif type and lilac highlight."
     },
@@ -137,7 +137,7 @@ export const mutinyScrapedData: CatalogScrapedData = {
       nameEn: "Lilac Follow-Up Card Band",
       selector: "<article>",
       bbox: "1440 × 840px (y: 3401px)",
-      img: "/catalog/mutiny/sections/02-article.jpg",
+      img: "/catalog/mutiny/sections/02-article.webp",
       noteZh: "冰蓝与淡紫撞色框直观拆解会后纪要生成与 CRM 字段自动回填。",
       noteEn: "Playful sky and lilac frames illustrating post-call notes and automated CRM sync."
     },
@@ -148,7 +148,7 @@ export const mutinyScrapedData: CatalogScrapedData = {
       nameEn: "Coral Pre-Call Brief Band",
       selector: "<article>",
       bbox: "1440 × 840px (y: 4366px)",
-      img: "/catalog/mutiny/sections/03-article.jpg",
+      img: "/catalog/mutiny/sections/03-article.webp",
       noteZh: "明朗珊瑚粉（#FF9987）全幅衬底托举清爽白底通话准备预览窗。",
       noteEn: "Warm coral (#FF9987) frame surrounding crisp call-prep cards and agendas."
     },
@@ -159,7 +159,7 @@ export const mutinyScrapedData: CatalogScrapedData = {
       nameEn: "Lime Sync & Digest Band",
       selector: "<article>",
       bbox: "1440 × 840px (y: 5510px)",
-      img: "/catalog/mutiny/sections/04-article.jpg",
+      img: "/catalog/mutiny/sections/04-article.webp",
       noteZh: "柔和荧光青柠底面搭配极细深色描边卡片，维持高对比趣味秩序。",
       noteEn: "Fresh lime backdrop paired with crisp hairline-bordered team digest cards."
     },
@@ -170,7 +170,7 @@ export const mutinyScrapedData: CatalogScrapedData = {
       nameEn: "Story Card & Time-Saved KPI",
       selector: "<article>",
       bbox: "1440 × 840px (y: 6544px)",
-      img: "/catalog/mutiny/sections/05-article.jpg",
+      img: "/catalog/mutiny/sections/05-article.webp",
       noteZh: "俏皮生活摄影结合 10 hrs 与 25% 大字指标卡片，打造高记忆度品牌个性。",
       noteEn: "Wry lifestyle photography anchored by bold 10 hrs and 25% efficiency KPI cards."
     }

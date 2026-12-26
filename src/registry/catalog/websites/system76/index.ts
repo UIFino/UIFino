@@ -8,7 +8,7 @@ export const system76Spec: CatalogBrandSpec = {
   name: "System76",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/system76/cover.jpg",
+  coverImg: "/catalog/system76/cover.webp",
   logoUrl: "/catalog/system76/logo.png",
   platformLabel: "Web · Hardware",
   category: "Hardware",

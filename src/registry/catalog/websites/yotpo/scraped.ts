@@ -73,8 +73,8 @@ export const yotpoScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing/",
       url: "https://www.yotpo.com/pricing/",
-      desktopImg: "/catalog/yotpo/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/yotpo/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/yotpo/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/yotpo/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -126,7 +126,7 @@ export const yotpoScrapedData: CatalogScrapedData = {
       nameEn: "76px Minimal Top Navbar",
       selector: "<header>",
       bbox: "1440 × 76px (y: 0px)",
-      img: "/catalog/yotpo/sections/01-header.jpg",
+      img: "/catalog/yotpo/sections/01-header.webp",
       noteZh: "无框通透顶栏配全圆角黑白胶囊按钮，延续克制瑞士设计秩序。",
       noteEn: "Borderless 76px bar anchored by stark black-and-white pill buttons."
     },
@@ -137,7 +137,7 @@ export const yotpoScrapedData: CatalogScrapedData = {
       nameEn: "Swiss Display Hero Title",
       selector: "<div>",
       bbox: "1440 × 528px (y: 76px)",
-      img: "/catalog/yotpo/sections/02-div.jpg",
+      img: "/catalog/yotpo/sections/02-div.webp",
       noteZh: "72px -0.03em 负字距居中黑字配浅灰画布（#E9E9E9），干脆利落。",
       noteEn: "72px tight-tracked grotesque headline centered over #E9E9E9 concrete gray."
     },
@@ -148,7 +148,7 @@ export const yotpoScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Brand Strip",
       selector: "<div>",
       bbox: "1440 × 81px (y: 604px)",
-      img: "/catalog/yotpo/sections/03-div.jpg",
+      img: "/catalog/yotpo/sections/03-div.webp",
       noteZh: "紧凑单行等距陈列消费品牌徽标，零多余色块干扰。",
       noteEn: "Compact single-row logo bar showcasing leading retail adopters."
     },
@@ -159,7 +159,7 @@ export const yotpoScrapedData: CatalogScrapedData = {
       nameEn: "AI Visibility Scorecard",
       selector: "<div>",
       bbox: "1440 × 513px (y: 685px)",
-      img: "/catalog/yotpo/sections/04-div.jpg",
+      img: "/catalog/yotpo/sections/04-div.webp",
       noteZh: "电商产品实拍叠加极简圆环评分仪表，视觉冲击直接明快。",
       noteEn: "Editorial product photography layered with crisp visibility gauge UI."
     },
@@ -170,7 +170,7 @@ export const yotpoScrapedData: CatalogScrapedData = {
       nameEn: "Product Campaign Showcase",
       selector: "<div>",
       bbox: "1440 × 523px (y: 1198px)",
-      img: "/catalog/yotpo/sections/05-div.jpg",
+      img: "/catalog/yotpo/sections/05-div.webp",
       noteZh: "大幅温暖质感产品视觉打破冷灰单调，注入鲜活零售品牌生命力。",
       noteEn: "Full-width tactile product imagery contrasting against architectural gray chrome."
     },
@@ -181,7 +181,7 @@ export const yotpoScrapedData: CatalogScrapedData = {
       nameEn: "Growing Brands Showcase",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1721px)",
-      img: "/catalog/yotpo/sections/06-div.jpg",
+      img: "/catalog/yotpo/sections/06-div.webp",
       noteZh: "以清晰大标题与杂志感摄影卡片呈现头部 DTC 消费品牌实证。",
       noteEn: "Editorial proof showcase highlighting fast-growing commerce brands."
     }

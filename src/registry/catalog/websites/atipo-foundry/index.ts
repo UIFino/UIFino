@@ -8,7 +8,7 @@ export const atipoFoundrySpec: CatalogBrandSpec = {
   name: "atipo foundry",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/atipo-foundry/cover.jpg",
+  coverImg: "/catalog/atipo-foundry/cover.webp",
   logoUrl: "/catalog/atipo-foundry/logo.png",
   platformLabel: "Web · Independent Digital Type Foundry",
   category: "Design",

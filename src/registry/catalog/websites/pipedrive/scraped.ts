@@ -89,7 +89,7 @@ export const pipedriveScrapedData: CatalogScrapedData = {
       nameEn: "88px Clean White Navbar",
       selector: "<header>",
       bbox: "1440 × 88px (y: 0px)",
-      img: "/catalog/pipedrive/sections/01-header.jpg",
+      img: "/catalog/pipedrive/sections/01-header.webp",
       noteZh: "清晰留白配合高对比靛紫 Try it free 按钮，保持传统 CRM 的利落秩序。",
       noteEn: "Airy white bar anchored by a crisp indigo Try it free CTA."
     },
@@ -100,7 +100,7 @@ export const pipedriveScrapedData: CatalogScrapedData = {
       nameEn: "Mint Hero & Pipeline View",
       selector: "<section>",
       bbox: "1440 × 795px (y: 88px)",
-      img: "/catalog/pipedrive/sections/02-section.jpg",
+      img: "/catalog/pipedrive/sections/02-section.webp",
       noteZh: "醒目薄荷绿（#D7F9D3）底面搭配森林绿（#017737）粗体主张与多设备交易漏斗截图。",
       noteEn: "Bright mint (#D7F9D3) stage combining #017737 headline copy with live sales pipeline mockups."
     },
@@ -111,7 +111,7 @@ export const pipedriveScrapedData: CatalogScrapedData = {
       nameEn: "Trust Counter Headline",
       selector: "<section>",
       bbox: "1440 × 110px (y: 883px)",
-      img: "/catalog/pipedrive/sections/03-section.jpg",
+      img: "/catalog/pipedrive/sections/03-section.webp",
       noteZh: "居中简洁声明横带过渡首屏色块与客户徽标矩阵。",
       noteEn: "Compact centered trust statement bridging the hero band and logo strip."
     },
@@ -122,7 +122,7 @@ export const pipedriveScrapedData: CatalogScrapedData = {
       nameEn: "Global Customer Logo Strip",
       selector: "<section>",
       bbox: "1440 × 222px (y: 993px)",
-      img: "/catalog/pipedrive/sections/04-section.jpg",
+      img: "/catalog/pipedrive/sections/04-section.webp",
       noteZh: "等距排布单色灰蓝企业客户标志，降低视觉噪声突出社会背书。",
       noteEn: "Evenly spaced monochrome customer wordmarks providing understated enterprise credibility."
     },
@@ -133,7 +133,7 @@ export const pipedriveScrapedData: CatalogScrapedData = {
       nameEn: "CRM Value Section Title",
       selector: "<section>",
       bbox: "1440 × 83px (y: 1215px)",
-      img: "/catalog/pipedrive/sections/05-section.jpg",
+      img: "/catalog/pipedrive/sections/05-section.webp",
       noteZh: "紧凑粗体标题引出下方交替图文销售自动化模块。",
       noteEn: "Crisp bold divider title introducing the alternating automation showcase."
     },
@@ -144,7 +144,7 @@ export const pipedriveScrapedData: CatalogScrapedData = {
       nameEn: "Automation & Insights Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1298px)",
-      img: "/catalog/pipedrive/sections/06-section.jpg",
+      img: "/catalog/pipedrive/sections/06-section.webp",
       noteZh: "人物摄影搭配浮层交易卡与销售洞察条形图，强化直观实用感。",
       noteEn: "Editorial photography overlaid with deal cards and revenue bar charts."
     }

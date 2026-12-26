@@ -10,7 +10,7 @@ export const futureFitScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.future.co/",
-      desktopImg: "/catalog/future-fit/pages/home-desktop.jpg",
+      desktopImg: "/catalog/future-fit/pages/home-desktop.webp",
       mobileImg: "/catalog/future-fit/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -128,7 +128,7 @@ export const futureFitScrapedData: CatalogScrapedData = {
       nameEn: "Transparent Bar & Hero Portrait",
       selector: "<section>",
       bbox: "1440 × 828px (y: 0px)",
-      img: "/catalog/future-fit/sections/01-section.jpg",
+      img: "/catalog/future-fit/sections/01-section.webp",
       noteZh: "50px 温润混排衬线标题与纯黑全圆角按钮叠加在低饱和自然光人像之上，安静克制。",
       noteEn: "50px Season Mix headline and obsidian pill button floating calmly over muted warm portrait photography."
     },
@@ -139,7 +139,7 @@ export const futureFitScrapedData: CatalogScrapedData = {
       nameEn: "3-Step Plan & Dark App Stage",
       selector: "<section>",
       bbox: "1440 × 711px (y: 828px)",
-      img: "/catalog/future-fit/sections/02-div.jpg",
+      img: "/catalog/future-fit/sections/02-div.webp",
       noteZh: "左侧 1-2-3 清晰步骤引导，右侧暗色圆角手机模型直观展现个体健康指标。",
       noteEn: "Left numbered care journey paired with a crisp dark mobile UI frame displaying personalized telemetry."
     },
@@ -150,7 +150,7 @@ export const futureFitScrapedData: CatalogScrapedData = {
       nameEn: "Specialist Team Avatar Grid",
       selector: "<section>",
       bbox: "1440 × 552px (y: 1539px)",
-      img: "/catalog/future-fit/sections/03-section.jpg",
+      img: "/catalog/future-fit/sections/03-section.webp",
       noteZh: "在 #E7E6E3 暖石灰底板上排布紧凑圆形专家肖像，强化真人陪伴质感。",
       noteEn: "Compact portrait clusters over warm #E7E6E3 stone highlighting real human coaching across disciplines."
     },
@@ -161,7 +161,7 @@ export const futureFitScrapedData: CatalogScrapedData = {
       nameEn: "Biomarker & DEXA Photo Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2091px)",
-      img: "/catalog/future-fit/sections/04-section.jpg",
+      img: "/catalog/future-fit/sections/04-section.webp",
       noteZh: "以柔和暗调自然纹理摄影卡片分区展示血液、睡眠、营养与体脂分析主题。",
       noteEn: "Tactile natural-light photography tiles introducing blood panels, metabolic health, and DEXA insights."
     },
@@ -172,7 +172,7 @@ export const futureFitScrapedData: CatalogScrapedData = {
       nameEn: "Healthcare Cost Comparison",
       selector: "<section>",
       bbox: "1440 × 832px (y: 3075px)",
-      img: "/catalog/future-fit/sections/05-section.jpg",
+      img: "/catalog/future-fit/sections/05-section.webp",
       noteZh: "极简横线对账清单清晰对比分散购买服务与 Future 会员一体化打包价格。",
       noteEn: "Minimal hairline-ruled breakdown contrasting fragmented specialist costs against a unified Future membership."
     },
@@ -183,7 +183,7 @@ export const futureFitScrapedData: CatalogScrapedData = {
       nameEn: "Membership Section Heading",
       selector: "<section>",
       bbox: "1440 × 335px (y: 3907px)",
-      img: "/catalog/future-fit/sections/06-section.jpg",
+      img: "/catalog/future-fit/sections/06-section.webp",
       noteZh: "充足留白承接 44px 衬线小节标题与月付/年付切换胶囊。",
       noteEn: "Airy transition band framing the 44px editorial heading and pill billing toggle."
     }

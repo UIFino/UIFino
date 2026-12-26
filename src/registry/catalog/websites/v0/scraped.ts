@@ -10,8 +10,8 @@ export const v0ScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://v0.app/",
-      desktopImg: "/catalog/v0/pages/home-desktop.jpg",
-      mobileImg: "/catalog/v0/pages/home-mobile.jpg",
+      desktopImg: "/catalog/v0/pages/home-desktop.webp",
+      mobileImg: "/catalog/v0/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -116,8 +116,8 @@ export const v0ScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://v0.app/pricing",
-      desktopImg: "/catalog/v0/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/v0/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/v0/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/v0/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -184,8 +184,8 @@ export const v0ScrapedData: CatalogScrapedData = {
       titleEn: "Enterprise",
       path: "/enterprise",
       url: "https://v0.app/enterprise",
-      desktopImg: "/catalog/v0/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/v0/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/v0/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/v0/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -252,7 +252,7 @@ export const v0ScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://v0.app/docs",
-      desktopImg: "/catalog/v0/pages/docs-desktop.jpg",
+      desktopImg: "/catalog/v0/pages/docs-desktop.webp",
       mobileImg: "/catalog/v0/pages/docs-mobile.jpg",
       anatomy: [
         {

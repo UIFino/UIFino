@@ -10,8 +10,8 @@ export const wanderScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.wander.com/",
-      desktopImg: "/catalog/wander/pages/home-desktop.jpg",
-      mobileImg: "/catalog/wander/pages/home-mobile.jpg",
+      desktopImg: "/catalog/wander/pages/home-desktop.webp",
+      mobileImg: "/catalog/wander/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -178,7 +178,7 @@ export const wanderScrapedData: CatalogScrapedData = {
       nameEn: "Floating Pill Search Header",
       selector: "<header>",
       bbox: "1440 × 72px (y: 0px)",
-      img: "/catalog/wander/sections/01-header.jpg",
+      img: "/catalog/wander/sections/01-header.webp",
       noteZh: "72px 极简顶栏居中嵌入全圆角三段式搜索胶囊与纯黑 Search 按钮，通透利落。",
       noteEn: "72px floating navbar centering a crisp pill search bar and solid-black Search button."
     },
@@ -189,7 +189,7 @@ export const wanderScrapedData: CatalogScrapedData = {
       nameEn: "Architectural Hero & Homes Grid",
       selector: "<div>",
       bbox: "1440 × 840px (y: 72px)",
-      img: "/catalog/wander/sections/02-div.jpg",
+      img: "/catalog/wander/sections/02-div.webp",
       noteZh: "52px Instrument Sans 紧密标题无缝衔接五列无框建筑摄影卡片墙。",
       noteEn: "Tight 52px Instrument Sans hero headline flowing directly into a crisp five-column luxury home grid."
     },
@@ -200,7 +200,7 @@ export const wanderScrapedData: CatalogScrapedData = {
       nameEn: "Pure Black Trust Promise Band",
       selector: "<div>",
       bbox: "1440 × 549px (y: 2204px)",
-      img: "/catalog/wander/sections/03-div.jpg",
+      img: "/catalog/wander/sections/03-div.webp",
       noteZh: "以stark 纯黑底板与极简线性图标强烈突出直订零中介价值主张。",
       noteEn: "Stark #000000 full-bleed band underscoring direct-from-operator bookings with crisp minimal icons."
     },
@@ -211,7 +211,7 @@ export const wanderScrapedData: CatalogScrapedData = {
       nameEn: "Airy White Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 501px (y: 2753px)",
-      img: "/catalog/wander/sections/04-footer.jpg",
+      img: "/catalog/wander/sections/04-footer.webp",
       noteZh: "501px 高通透白底规整收纳多栏目录与品牌线标。",
       noteEn: "501px crisp white footer balancing structured directory columns with generous architectural margin."
     }

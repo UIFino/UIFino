@@ -10,8 +10,8 @@ export const lyftScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.lyft.com/",
-      desktopImg: "/catalog/lyft/pages/home-desktop.jpg",
-      mobileImg: "/catalog/lyft/pages/home-mobile.jpg",
+      desktopImg: "/catalog/lyft/pages/home-desktop.webp",
+      mobileImg: "/catalog/lyft/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -128,7 +128,7 @@ export const lyftScrapedData: CatalogScrapedData = {
       nameEn: "Clean Header & Magenta Pill",
       selector: "<header>",
       bbox: "1440 × 81px (y: 0px)",
-      img: "/catalog/lyft/sections/01-header.jpg",
+      img: "/catalog/lyft/sections/01-header.webp",
       noteZh: "81px 高纯白顶栏以深紫红（#820076）48px 全圆角主按钮清晰锚定核心叫车动作。",
       noteEn: "81px crisp white navbar pairing the iconic Lyft mark with a high-contrast #820076 Get a ride pill button."
     },
@@ -139,7 +139,7 @@ export const lyftScrapedData: CatalogScrapedData = {
       nameEn: "Split Ride Hero Banner",
       selector: "<section>",
       bbox: "1440 × 565px (y: 81px)",
-      img: "/catalog/lyft/sections/02-section.jpg",
+      img: "/catalog/lyft/sections/02-section.webp",
       noteZh: "60px RebelSansDisplay 深梅墨字（#1D0C17）搭配暖调乘客实景，现代清爽不聒噪。",
       noteEn: "60px RebelSansDisplay headline in #1D0C17 ink balanced against atmospheric rider photography."
     },
@@ -150,7 +150,7 @@ export const lyftScrapedData: CatalogScrapedData = {
       nameEn: "Driver Earnings Warm Band",
       selector: "<section>",
       bbox: "1440 × 571px (y: 646px)",
-      img: "/catalog/lyft/sections/03-section.jpg",
+      img: "/catalog/lyft/sections/03-section.webp",
       noteZh: "#F1F0EC 暖灰石底与车内阳光人像共同营造友好透明的灵活接单氛围。",
       noteEn: "Soft #F1F0EC stone surface framing approachable driver earnings messaging and sunlit portrait photography."
     },
@@ -161,7 +161,7 @@ export const lyftScrapedData: CatalogScrapedData = {
       nameEn: "App Booking Flow Demo",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1217px)",
-      img: "/catalog/lyft/sections/04-section.jpg",
+      img: "/catalog/lyft/sections/04-section.webp",
       noteZh: "留白充裕的纯白界面展陈清楚还原地图选点、预估价与车型确认流程。",
       noteEn: "Generous white canvas presenting the mobile map pickup, pricing, and confirmation sequence clearly."
     },
@@ -172,7 +172,7 @@ export const lyftScrapedData: CatalogScrapedData = {
       nameEn: "Lyft Business Solutions",
       selector: "<section>",
       bbox: "1440 × 572px (y: 3480px)",
-      img: "/catalog/lyft/sections/05-section.jpg",
+      img: "/catalog/lyft/sections/05-section.webp",
       noteZh: "左文右图稳定栅格承接企业差旅管理与报销集成卖点。",
       noteEn: "Structured two-column band highlighting corporate transit controls and expense automation."
     },
@@ -183,7 +183,7 @@ export const lyftScrapedData: CatalogScrapedData = {
       nameEn: "Ride Safety Highlight",
       selector: "<section>",
       bbox: "1440 × 411px (y: 4052px)",
-      img: "/catalog/lyft/sections/06-section.jpg",
+      img: "/catalog/lyft/sections/06-section.webp",
       noteZh: "克制的 411px 模块以实拍增强信任，无夸张警告色或冗余角标。",
       noteEn: "Calm 411px band relying on authentic photography and concise copy to communicate rider safety."
     }

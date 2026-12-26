@@ -10,8 +10,8 @@ export const timescaleScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.timescale.com/",
-      desktopImg: "/catalog/timescale/pages/home-desktop.jpg",
-      mobileImg: "/catalog/timescale/pages/home-mobile.jpg",
+      desktopImg: "/catalog/timescale/pages/home-desktop.webp",
+      mobileImg: "/catalog/timescale/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -154,8 +154,8 @@ export const timescaleScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.timescale.com/pricing",
-      desktopImg: "/catalog/timescale/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/timescale/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/timescale/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/timescale/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -222,8 +222,8 @@ export const timescaleScrapedData: CatalogScrapedData = {
       titleEn: "Blog",
       path: "/blog",
       url: "https://www.timescale.com/blog",
-      desktopImg: "/catalog/timescale/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/timescale/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/timescale/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/timescale/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -293,7 +293,7 @@ export const timescaleScrapedData: CatalogScrapedData = {
       nameEn: "Cobalt Promo Banner & 70px White Masthead",
       selector: "<section>",
       bbox: "1440 × 210px (y: 0px)",
-      img: "/catalog/timescale/sections/01-section.jpg",
+      img: "/catalog/timescale/sections/01-section.webp",
       noteZh: "上方电光蓝点阵通告带搭配 70px 纯白顶栏、GitHub 星标数以及 4px 锐利黑主行动键。",
       noteEn: "Cobalt halftone release banner paired with the 70px white header, GitHub star indicator, and sharp 4px black CTA."
     },
@@ -304,7 +304,7 @@ export const timescaleScrapedData: CatalogScrapedData = {
       nameEn: "Neon-Yellow Badge & 80px Bold Hero",
       selector: "<div>",
       bbox: "1440 × 513px (y: 210px)",
-      img: "/catalog/timescale/sections/02-header.jpg",
+      img: "/catalog/timescale/sections/02-header.webp",
       noteZh: "#F1FF5C 荧光黄等宽徽标锚定视线，下方 80px GeistSans 700 紧密字距标题与黑白双按钮建立极高工业辨识度。",
       noteEn: "#F1FF5C neon-yellow monospace pill anchoring the tight-tracked 80px GeistSans 700 headline and monochrome button pair."
     },
@@ -315,7 +315,7 @@ export const timescaleScrapedData: CatalogScrapedData = {
       nameEn: "Industrial Logos & Carbon Halftone Telemetry",
       selector: "<section>",
       bbox: "1440 × 390px (y: 723px)",
-      img: "/catalog/timescale/sections/03-section.jpg",
+      img: "/catalog/timescale/sections/03-section.webp",
       noteZh: "黑白工业伙伴标志下方无缝衔接 #101013 碳黑点阵面板，用 #F1FF5C 等宽荧光黄数字量化单实例 PB 级吞吐。",
       noteEn: "Monochrome industrial logos stepping into the #101013 halftone carbon strip with #F1FF5C monospace petabyte metrics."
     },
@@ -326,7 +326,7 @@ export const timescaleScrapedData: CatalogScrapedData = {
       nameEn: "Machine-Data Workloads Feature Block",
       selector: "<section>",
       bbox: "1440 × 448px (y: 1389px)",
-      img: "/catalog/timescale/sections/04-section.jpg",
+      img: "/catalog/timescale/sections/04-section.webp",
       noteZh: "52px 紧凑字阶标题配合直角 #CCCCD5 机械灰边框与清晰工程术语卡片，展现时序数据库底层优势。",
       noteEn: "52px tight section header with square #CCCCD5 mechanical borders detailing automatic partitioning and compression."
     }

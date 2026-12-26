@@ -125,8 +125,8 @@ export const watershedScrapedData: CatalogScrapedData = {
       titleEn: "Guides",
       path: "/guides",
       url: "https://watershed.com/guides",
-      desktopImg: "/catalog/watershed/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/watershed/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/watershed/pages/docs-desktop.webp",
+      mobileImg: "/catalog/watershed/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -191,7 +191,7 @@ export const watershedScrapedData: CatalogScrapedData = {
       nameEn: "Announcement Nav & Collage Hero",
       selector: '<header class="hero-stage">',
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/watershed/sections/01-header.jpg",
+      img: "/catalog/watershed/sections/01-header.webp",
       noteZh: "深蓝公告条、纯白顶栏、72px Messina Sans 紧字距标题与橙蓝几何模块拼贴形成高信任感企业气候金融首屏。",
       noteEn: "Deep-navy top strip, crisp white navbar, tight-tracked 72px Messina Sans headline, and vibrant cobalt-orange editorial collage."
     },
@@ -202,7 +202,7 @@ export const watershedScrapedData: CatalogScrapedData = {
       nameEn: "2-Col Sustainability AI Platform",
       selector: "<section>",
       bbox: "1440 × 813px (y: 1554px)",
-      img: "/catalog/watershed/sections/02-section.jpg",
+      img: "/catalog/watershed/sections/02-section.webp",
       noteZh: "洁白画布采用左窄文右宽交互界面卡片的克制排版，浅蓝微细边框与柔和蓝白数据图强化专业审计质感。",
       noteEn: "Restrained white-canvas split pairing concise left copy with crisp pale-blue bordered product telemetry visuals."
     },
@@ -213,7 +213,7 @@ export const watershedScrapedData: CatalogScrapedData = {
       nameEn: "Deep Navy Audit Reporting Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2367px)",
-      img: "/catalog/watershed/sections/03-section.jpg",
+      img: "/catalog/watershed/sections/03-section.webp",
       noteZh: "#041330 深海蓝底板上以 01-03 细线导航切换核心阶段，右侧山景照片叠放高反差纯白 CDP/CSRD/ISSB 披露卡片。",
       noteEn: "#041330 dark navy stage with hairline 01-03 step selector alongside crisp white CDP, CSRD, and ISSB report selectors over dusk terrain."
     },
@@ -224,7 +224,7 @@ export const watershedScrapedData: CatalogScrapedData = {
       nameEn: "3-Column AI Workflow Value Strip",
       selector: "<section>",
       bbox: "1440 × 639px (y: 3375px)",
-      img: "/catalog/watershed/sections/04-section.jpg",
+      img: "/catalog/watershed/sections/04-section.webp",
       noteZh: "极简微圆角（2px–4px）白底卡片配合 1px #E6EBF5 浅蓝细框，清晰拆解企业碳数据采集、核算与合规自动化流程。",
       noteEn: "Crisp low-radius white workflow cards framed by 1px #E6EBF5 borders detailing automated ingestion, carbon accounting, and audit controls."
     },
@@ -235,7 +235,7 @@ export const watershedScrapedData: CatalogScrapedData = {
       nameEn: "Mono Eyebrow & Split Section Intro",
       selector: '<header class="section-intro">',
       bbox: "1440 × 249px (y: 4110px)",
-      img: "/catalog/watershed/sections/06-header.jpg",
+      img: "/catalog/watershed/sections/06-header.webp",
       noteZh: "上方 14px Geist Mono 钴蓝眉标引出左标右文不对称导语，右下角配细线冷灰蓝 Meet Watershed agents 幽灵按钮。",
       noteEn: "14px cobalt Geist Mono eyebrow introducing a split editorial lead paired with a crisp hairline-bordered ghost action button."
     }

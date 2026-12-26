@@ -10,8 +10,8 @@ export const convexScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.convex.dev/",
-      desktopImg: "/catalog/convex/pages/home-desktop.jpg",
-      mobileImg: "/catalog/convex/pages/home-mobile.jpg",
+      desktopImg: "/catalog/convex/pages/home-desktop.webp",
+      mobileImg: "/catalog/convex/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -99,8 +99,8 @@ export const convexScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.convex.dev/pricing",
-      desktopImg: "/catalog/convex/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/convex/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/convex/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/convex/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -175,8 +175,8 @@ export const convexScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login",
       url: "https://www.convex.dev/login",
-      desktopImg: "/catalog/convex/pages/login-desktop.jpg",
-      mobileImg: "/catalog/convex/pages/login-mobile.jpg",
+      desktopImg: "/catalog/convex/pages/login-desktop.webp",
+      mobileImg: "/catalog/convex/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -202,7 +202,7 @@ export const convexScrapedData: CatalogScrapedData = {
       nameEn: "Dark Espresso Global Header",
       selector: "<header>",
       bbox: "1440 × 80px (y: 0px)",
-      img: "/catalog/convex/sections/01-header.jpg",
+      img: "/catalog/convex/sections/01-header.webp",
       noteZh: "实测 80px 高，深咖 #281D1D 底板搭配加粗几何 CONVEX 徽标与紧凑右侧动作组。",
       noteEn: "Measured 80px #281D1D header featuring the bold CONVEX wordmark and compact right-side actions."
     },
@@ -213,7 +213,7 @@ export const convexScrapedData: CatalogScrapedData = {
       nameEn: "Retro Racing-Stripe Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 80px)",
-      img: "/catalog/convex/sections/02-div.jpg",
+      img: "/catalog/convex/sections/02-div.webp",
       noteZh: "60px 900-weight 紧压主标题配红金紫三色彩带，无缝过渡至 #F6EEDB 暖纸交互式后端代码面板。",
       noteEn: "60px 900-weight condensed hero with tri-color retro stripes transitioning into the #F6EEDB interactive TS panel."
     },
@@ -224,7 +224,7 @@ export const convexScrapedData: CatalogScrapedData = {
       nameEn: "Agentic Band & Olive Quote",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1447px)",
-      img: "/catalog/convex/sections/03-header.jpg",
+      img: "/catalog/convex/sections/03-header.webp",
       noteZh: "#191919 炭黑功能区下接 #444435 复古军绿引语通栏，塑造浓郁 70 年代硬件手册质感。",
       noteEn: "#191919 charcoal capability showcase paired with a #444435 retro olive pull-quote strip."
     },
@@ -235,7 +235,7 @@ export const convexScrapedData: CatalogScrapedData = {
       nameEn: "Mahogany Founder Stories",
       selector: "<article>",
       bbox: "1440 × 483px (y: 2876px)",
-      img: "/catalog/convex/sections/04-article.jpg",
+      img: "/catalog/convex/sections/04-article.webp",
       noteZh: "#2A1B1B 深酒红棕底搭配真实头像与暖纸色标题，突出底层数据库工程公信力。",
       noteEn: "#2A1B1B dark mahogany band presenting engineering founders with #F6EEDB warm-cream headlines."
     },
@@ -246,7 +246,7 @@ export const convexScrapedData: CatalogScrapedData = {
       nameEn: "Closing Production Launch CTA",
       selector: "<section>",
       bbox: "1440 × 598px (y: 3359px)",
-      img: "/catalog/convex/sections/05-section.jpg",
+      img: "/catalog/convex/sections/05-section.webp",
       noteZh: "深棕圆角大卡配高反差琥珀红操作按钮与轻量几何角标，收尾干脆有力。",
       noteEn: "Dark rounded CTA panel pairing high-contrast retro coral/amber actions with crisp geometric accents."
     },
@@ -257,7 +257,7 @@ export const convexScrapedData: CatalogScrapedData = {
       nameEn: "Charcoal 5-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 615px (y: 3957px)",
-      img: "/catalog/convex/sections/06-footer.jpg",
+      img: "/catalog/convex/sections/06-footer.webp",
       noteZh: "#141414 深炭黑底板承载五栏导航与品牌字标，底部结构扎实清晰。",
       noteEn: "#141414 deep-charcoal footer organizing five navigation columns and brand wordmark."
     }

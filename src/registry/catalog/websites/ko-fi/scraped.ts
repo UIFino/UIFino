@@ -10,8 +10,8 @@ export const koFiScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://ko-fi.com/",
-      desktopImg: "/catalog/ko-fi/pages/home-desktop.jpg",
-      mobileImg: "/catalog/ko-fi/pages/home-mobile.jpg",
+      desktopImg: "/catalog/ko-fi/pages/home-desktop.webp",
+      mobileImg: "/catalog/ko-fi/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const koFiScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://ko-fi.com/pricing",
-      desktopImg: "/catalog/ko-fi/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/ko-fi/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/ko-fi/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/ko-fi/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -149,8 +149,8 @@ export const koFiScrapedData: CatalogScrapedData = {
       titleEn: "Features",
       path: "/features",
       url: "https://ko-fi.com/features",
-      desktopImg: "/catalog/ko-fi/pages/features-desktop.jpg",
-      mobileImg: "/catalog/ko-fi/pages/features-mobile.jpg",
+      desktopImg: "/catalog/ko-fi/pages/features-desktop.webp",
+      mobileImg: "/catalog/ko-fi/pages/features-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -215,7 +215,7 @@ export const koFiScrapedData: CatalogScrapedData = {
       nameEn: "Warm Cream Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/ko-fi/sections/01-section.jpg",
+      img: "/catalog/ko-fi/sections/01-section.webp",
       noteZh: "暖奶油纸感底色承载亲和圆润大标题与创作者插画，传递零抽成打赏社区温度。",
       noteEn: "Warm cream paper canvas framing friendly rounded display type and creator illustrations for zero-fee support."
     },
@@ -226,7 +226,7 @@ export const koFiScrapedData: CatalogScrapedData = {
       nameEn: "Payday Card Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 955px)",
-      img: "/catalog/ko-fi/sections/02-section.jpg",
+      img: "/catalog/ko-fi/sections/02-section.webp",
       noteZh: "纯白大圆角卡片直观演示粉丝打赏、会员订阅与即时到账界面。",
       noteEn: "Pure white rounded feature card showcasing instant supporter tips, memberships, and direct creator payouts."
     },
@@ -237,7 +237,7 @@ export const koFiScrapedData: CatalogScrapedData = {
       nameEn: "Creator Gallery",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2108px)",
-      img: "/catalog/ko-fi/sections/03-section.jpg",
+      img: "/catalog/ko-fi/sections/03-section.webp",
       noteZh: "按插画、播客、开源等品类标签排布真实创作者肖像墙，强化社区信任感。",
       noteEn: "Real creator portrait mosaic grouped by discipline tags like illustration, podcasts, and open-source work."
     },
@@ -248,7 +248,7 @@ export const koFiScrapedData: CatalogScrapedData = {
       nameEn: "Creative Joy Story",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3394px)",
-      img: "/catalog/ko-fi/sections/04-section.jpg",
+      img: "/catalog/ko-fi/sections/04-section.webp",
       noteZh: "以柔和插画卡讲述独立创作者可持续变现理念，平衡工具理性与人文温度。",
       noteEn: "Softly illustrated narrative card articulating sustainable independent creativity without aggressive upsells."
     },
@@ -259,7 +259,7 @@ export const koFiScrapedData: CatalogScrapedData = {
       nameEn: "Sky-Blue FAQ Block",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4669px)",
-      img: "/catalog/ko-fi/sections/05-section.jpg",
+      img: "/catalog/ko-fi/sections/05-section.webp",
       noteZh: "晴空蓝大色块切换视觉节奏，清晰解答平台费率、收款方式与账号迁移疑问。",
       noteEn: "Sky-blue tonal band breaking the cream rhythm to answer fee, payout, and onboarding FAQs cleanly."
     },
@@ -270,7 +270,7 @@ export const koFiScrapedData: CatalogScrapedData = {
       nameEn: "Closing CTA Banner",
       selector: "<section>",
       bbox: "1440 × 496px (y: 5629px)",
-      img: "/catalog/ko-fi/sections/06-section.jpg",
+      img: "/catalog/ko-fi/sections/06-section.webp",
       noteZh: "居中聚焦开页行动召唤与紧凑页脚链接，收尾利落不冗杂。",
       noteEn: "Centered final page-creation call to action paired with a compact, approachable footer link bar."
     }

@@ -102,7 +102,7 @@ export const hypefuryScrapedData: CatalogScrapedData = {
       nameEn: "Global Navigation Bar",
       selector: "<header>",
       bbox: "1440 × 77px (y: 0px)",
-      img: "/catalog/hypefury/sections/01-header.jpg",
+      img: "/catalog/hypefury/sections/01-header.webp",
       noteZh: "浅雾白顶栏集成简洁品牌鸟标、精简导航与高对比皇家蓝试用主按钮。",
       noteEn: "Clean fog-white masthead pairing the bird mark, compact links, and a high-contrast royal-blue trial CTA."
     },
@@ -113,7 +113,7 @@ export const hypefuryScrapedData: CatalogScrapedData = {
       nameEn: "Split Hero & Queue",
       selector: "<section>",
       bbox: "1440 × 723px (y: 77px)",
-      img: "/catalog/hypefury/sections/02-hero.jpg",
+      img: "/catalog/hypefury/sections/02-hero.webp",
       noteZh: "左侧直白利益点标题配双操作按钮，右侧直观呈现多平台内容排期队列卡片。",
       noteEn: "Left value-prop headline and dual CTAs balanced beside a live multi-platform scheduling queue preview."
     },
@@ -124,7 +124,7 @@ export const hypefuryScrapedData: CatalogScrapedData = {
       nameEn: "Prompt Scheduling Block",
       selector: "<section>",
       bbox: "1440 × 681px (y: 1039px)",
-      img: "/catalog/hypefury/sections/03-features.jpg",
+      img: "/catalog/hypefury/sections/03-features.webp",
       noteZh: "以纯白描边面板直观拆解自动化发帖与指令排期核心工作流。",
       noteEn: "Crisp white bordered module breaking down prompt-driven scheduling and automated posting workflows."
     },
@@ -135,7 +135,7 @@ export const hypefuryScrapedData: CatalogScrapedData = {
       nameEn: "Quotes & Lead Flows",
       selector: "<section>",
       bbox: "1440 × 856px (y: 3104px)",
-      img: "/catalog/hypefury/sections/04-testimonials.jpg",
+      img: "/catalog/hypefury/sections/04-testimonials.webp",
       noteZh: "集中呈现真实创作者背书卡片与自动私信评论转化链路示意。",
       noteEn: "Pairs authentic creator testimonial cards with visual auto-DM and reply-to-lead conversion flows."
     },
@@ -146,7 +146,7 @@ export const hypefuryScrapedData: CatalogScrapedData = {
       nameEn: "Comparison & Pricing",
       selector: "<section>",
       bbox: "1440 × 1200px (y: 6320px)",
-      img: "/catalog/hypefury/sections/05-pricing.jpg",
+      img: "/catalog/hypefury/sections/05-pricing.webp",
       noteZh: "通过替代工具清单与三档清晰方案卡突出性价比，主推档使用皇家蓝高亮边框。",
       noteEn: "Stacks tool-replacement math above three crisp pricing tiers with a royal-blue highlight on the primary plan."
     },
@@ -157,7 +157,7 @@ export const hypefuryScrapedData: CatalogScrapedData = {
       nameEn: "4-Column Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 339px (y: 9240px)",
-      img: "/catalog/hypefury/sections/06-footer.jpg",
+      img: "/catalog/hypefury/sections/06-footer.webp",
       noteZh: "深午夜蓝四栏站点目录页脚收束全页，层次分明且信息完整。",
       noteEn: "Deep midnight-navy four-column sitemap footer anchoring the page with clear hierarchy and complete links."
     }

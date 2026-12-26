@@ -99,8 +99,8 @@ export const dokployScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://dokploy.com/pricing",
-      desktopImg: "/catalog/dokploy/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/dokploy/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/dokploy/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/dokploy/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -152,7 +152,7 @@ export const dokployScrapedData: CatalogScrapedData = {
       nameEn: "Frosted Obsidian Header",
       selector: "<header>",
       bbox: "1440 × 57px (y: 0px)",
-      img: "/catalog/dokploy/sections/01-header.jpg",
+      img: "/catalog/dokploy/sections/01-header.webp",
       noteZh: "57px 极简毛玻璃顶栏配 1px #1F1F1F 细线底边与亮白 Sign Up 按钮。",
       noteEn: "57px blurred black bar with 1px #1F1F1F rule and crisp white Sign Up action."
     },
@@ -163,7 +163,7 @@ export const dokployScrapedData: CatalogScrapedData = {
       nameEn: "PaaS Deployment Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 57px)",
-      img: "/catalog/dokploy/sections/02-section.jpg",
+      img: "/catalog/dokploy/sections/02-section.webp",
       noteZh: "纯黑画布承载 64px 细重紧字距标题与一键部署控制台截图。",
       noteEn: "Pure-black hero pairing 64px tight Inter typography with a real PaaS control panel."
     },
@@ -174,7 +174,7 @@ export const dokployScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Logo Strip",
       selector: "<section>",
       bbox: "1440 × 210px (y: 1479px)",
-      img: "/catalog/dokploy/sections/03-section.jpg",
+      img: "/catalog/dokploy/sections/03-section.webp",
       noteZh: "低眩光单色呈现 GitHub、Docker 等基础设施生态标志。",
       noteEn: "Subdued monochrome partner strip sitting cleanly between hairline dividers."
     },
@@ -185,7 +185,7 @@ export const dokployScrapedData: CatalogScrapedData = {
       nameEn: "Push-to-Deploy Flow",
       selector: "<section>",
       bbox: "1440 × 826px (y: 1689px)",
-      img: "/catalog/dokploy/sections/04-section.jpg",
+      img: "/catalog/dokploy/sections/04-section.webp",
       noteZh: "以极简暗灰卡片解构代码推送、构建与零停机切换流程。",
       noteEn: "Dark #0A0A0A hairline cards illustrating push, build, and zero-downtime routing."
     },
@@ -196,7 +196,7 @@ export const dokployScrapedData: CatalogScrapedData = {
       nameEn: "Agent Production Shipping",
       selector: "<section>",
       bbox: "1440 × 737px (y: 2515px)",
-      img: "/catalog/dokploy/sections/05-section.jpg",
+      img: "/catalog/dokploy/sections/05-section.webp",
       noteZh: "突出 AI 编码代理安全部署与可观测日志回溯。",
       noteEn: "Clean dark UI highlighting agent-driven deployments and log inspection."
     },
@@ -207,7 +207,7 @@ export const dokployScrapedData: CatalogScrapedData = {
       nameEn: "Ephemeral Sandbox Stage",
       selector: "<section>",
       bbox: "1440 × 752px (y: 3252px)",
-      img: "/catalog/dokploy/sections/06-section.jpg",
+      img: "/catalog/dokploy/sections/06-section.webp",
       noteZh: "展现一键拉起、即用即毁的安全容器隔离环境。",
       noteEn: "Crisp dark demonstration of throwaway isolated sandbox containers."
     }

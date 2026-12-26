@@ -115,7 +115,7 @@ export const prusa3dScrapedData: CatalogScrapedData = {
       nameEn: "Dark Navbar & Print-Farm Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/prusa-3d/sections/01-hero.jpg",
+      img: "/catalog/prusa-3d/sections/01-hero.webp",
       noteZh: "顶部 64px 纯黑导航无缝融入硬核橘黑打印农场大片，右侧高亮橙色促销徽章直击核心视觉。",
       noteEn: "64px black navbar integrated into the print-farm hero featuring crisp white Inter Tight display typography."
     },
@@ -126,7 +126,7 @@ export const prusa3dScrapedData: CatalogScrapedData = {
       nameEn: "Home & Industrial Printer Grid",
       selector: "<section>",
       bbox: "1440 × 800px (y: 840px)",
-      img: "/catalog/prusa-3d/sections/02-products.jpg",
+      img: "/catalog/prusa-3d/sections/02-products.webp",
       noteZh: "三列等高白底工程卡片规整陈列六款核心机型，统一留白突出工业外观轮廓。",
       noteEn: "Three-column balanced product grid showcasing desktop and industrial 3D printers on #F8F9FB."
     },
@@ -137,7 +137,7 @@ export const prusa3dScrapedData: CatalogScrapedData = {
       nameEn: "Customer Stories & Trust Logos",
       selector: "<section>",
       bbox: "1440 × 760px (y: 2250px)",
-      img: "/catalog/prusa-3d/sections/03-stories.jpg",
+      img: "/catalog/prusa-3d/sections/03-stories.webp",
       noteZh: "左文右实景展示制造企业落地案例，下方单色陈列全球头部机构标志。",
       noteEn: "Enterprise case study feature beside documentary imagery above a monochrome logo trust strip."
     },
@@ -148,7 +148,7 @@ export const prusa3dScrapedData: CatalogScrapedData = {
       nameEn: "Factory Transparency 6-Tile Grid",
       selector: "<section>",
       bbox: "1440 × 780px (y: 4120px)",
-      img: "/catalog/prusa-3d/sections/04-factory.jpg",
+      img: "/catalog/prusa-3d/sections/04-factory.webp",
       noteZh: "亮橙点缀图标配产线、主板与开源机械实拍，直接证明自主研发制造实力。",
       noteEn: "Six transparent engineering tiles detailing EU assembly, in-house electronics, and open-source repairability."
     },
@@ -159,7 +159,7 @@ export const prusa3dScrapedData: CatalogScrapedData = {
       nameEn: "Solid Black 5-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 600px (y: 8398px)",
-      img: "/catalog/prusa-3d/sections/05-footer.jpg",
+      img: "/catalog/prusa-3d/sections/05-footer.webp",
       noteZh: "纯黑底板上以极细分隔线规整排列 PRUSA 标、五列目录与底层版权信息。",
       noteEn: "High-contrast #000000 footer organizing the PRUSA mark and 5 concise sitemap columns."
     }

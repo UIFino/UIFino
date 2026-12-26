@@ -10,7 +10,7 @@ export const hugeiconsScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://hugeicons.com/",
-      desktopImg: "/catalog/hugeicons/pages/home-desktop.jpg",
+      desktopImg: "/catalog/hugeicons/pages/home-desktop.webp",
       mobileImg: "/catalog/hugeicons/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -73,7 +73,7 @@ export const hugeiconsScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://hugeicons.com/pricing",
-      desktopImg: "/catalog/hugeicons/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/hugeicons/pages/pricing-desktop.webp",
       mobileImg: "/catalog/hugeicons/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -136,8 +136,8 @@ export const hugeiconsScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/releases",
       url: "https://hugeicons.com/releases",
-      desktopImg: "/catalog/hugeicons/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/hugeicons/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/hugeicons/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/hugeicons/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -186,8 +186,8 @@ export const hugeiconsScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://hugeicons.com/docs",
-      desktopImg: "/catalog/hugeicons/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/hugeicons/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/hugeicons/pages/docs-desktop.webp",
+      mobileImg: "/catalog/hugeicons/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -226,7 +226,7 @@ export const hugeiconsScrapedData: CatalogScrapedData = {
       nameEn: "Announcement & Main Header",
       selector: "<header>",
       bbox: "1440 × 88px (y: 0px)",
-      img: "/catalog/hugeicons/sections/01-header.jpg",
+      img: "/catalog/hugeicons/sections/01-header.webp",
       noteZh: "深墨黑年终细通告条衔接纯白图标库顶栏与标志性青柠绿按钮。",
       noteEn: "Dark slim promo strip paired with a crisp white navbar and lime primary CTA."
     },
@@ -237,7 +237,7 @@ export const hugeiconsScrapedData: CatalogScrapedData = {
       nameEn: "Hero Headline & Search",
       selector: "<section>",
       bbox: "1440 × 840px (y: 88px)",
-      img: "/catalog/hugeicons/sections/02-hero.jpg",
+      img: "/catalog/hugeicons/sections/02-hero.webp",
       noteZh: "54px 粗体 Cera 主标题配 #AFE67F 绿底深墨绿字主按钮，直观传递 66,000+ 图标规模。",
       noteEn: "54px bold Cera headline and #AFE67F lime CTA introducing 66,000+ multi-style icons."
     },
@@ -248,7 +248,7 @@ export const hugeiconsScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Style Preview Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1020px)",
-      img: "/catalog/hugeicons/sections/03-styles-grid.jpg",
+      img: "/catalog/hugeicons/sections/03-styles-grid.webp",
       noteZh: "以柔和细框与多风格切换胶囊并排比较描边、双色与实心圆角家族。",
       noteEn: "Clean bordered showcase comparing stroke, duotone, and solid rounded icon styles."
     },
@@ -259,7 +259,7 @@ export const hugeiconsScrapedData: CatalogScrapedData = {
       nameEn: "Live UI Integration Demo",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2150px)",
-      img: "/catalog/hugeicons/sections/04-ui-demo.jpg",
+      img: "/catalog/hugeicons/sections/04-ui-demo.webp",
       noteZh: "淡绿、淡粉与浅紫微彩背景承托真实 UI 组件示例，证明统一笔触质感。",
       noteEn: "Soft pastel containers framing real UI components to showcase visual consistency."
     },
@@ -270,7 +270,7 @@ export const hugeiconsScrapedData: CatalogScrapedData = {
       nameEn: "3-Tier Pricing Cards",
       selector: "<section>",
       bbox: "1440 × 840px (/pricing y: 88px)",
-      img: "/catalog/hugeicons/sections/05-pricing.jpg",
+      img: "/catalog/hugeicons/sections/05-pricing.webp",
       noteZh: "以 #79BD3D 细绿框与 #AFE67F 按钮精准引导主推 Pro 授权方案。",
       noteEn: "Crisp #79BD3D hairline border and #AFE67F button emphasizing the recommended Pro plan."
     },
@@ -281,7 +281,7 @@ export const hugeiconsScrapedData: CatalogScrapedData = {
       nameEn: "4-Column Light Footer",
       selector: "<footer>",
       bbox: "1440 × 821px (y: 5262px)",
-      img: "/catalog/hugeicons/sections/06-footer.jpg",
+      img: "/catalog/hugeicons/sections/06-footer.webp",
       noteZh: "纯白底板上整齐排列四列产品与文档目录，收尾克制明快。",
       noteEn: "Balanced 4-column sitemap footer set cleanly on pure #FFFFFF."
     }

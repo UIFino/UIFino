@@ -10,7 +10,7 @@ export const loopsScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://loops.so/",
-      desktopImg: "/catalog/loops/pages/home-desktop.jpg",
+      desktopImg: "/catalog/loops/pages/home-desktop.webp",
       mobileImg: "/catalog/loops/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -99,7 +99,7 @@ export const loopsScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://loops.so/pricing",
-      desktopImg: "/catalog/loops/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/loops/pages/pricing-desktop.webp",
       mobileImg: "/catalog/loops/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -162,8 +162,8 @@ export const loopsScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://loops.so/changelog",
-      desktopImg: "/catalog/loops/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/loops/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/loops/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/loops/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -228,7 +228,7 @@ export const loopsScrapedData: CatalogScrapedData = {
       nameEn: "Serif Hero & Workflow Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/loops/sections/01-div.jpg",
+      img: "/catalog/loops/sections/01-div.webp",
       noteZh: "焦橙色弧线边框托举 44px Newsreader 衬线标题与高保真暖白 SaaS 邮件工作台界面。",
       noteEn: "Signature burnt-orange framing curves wrapping a 44px Newsreader serif headline and crisp SaaS editor preview."
     },
@@ -239,7 +239,7 @@ export const loopsScrapedData: CatalogScrapedData = {
       nameEn: "Event-Driven Workflow Canvas",
       selector: "<section>",
       bbox: "1440 × 1010px (y: 2021px)",
-      img: "/catalog/loops/sections/03-workflows.jpg",
+      img: "/catalog/loops/sections/03-workflows.webp",
       noteZh: "清晰呈现 Timer、分支条件与触发事件卡片，仅靠 1px #E9E8E6 暖灰细线建立层级。",
       noteEn: "Highlights Timer, branch, and trigger nodes styled with 1px #E9E8E6 warm hairlines and zero clutter."
     },
@@ -250,7 +250,7 @@ export const loopsScrapedData: CatalogScrapedData = {
       nameEn: "Deliverability Chart & Metrics",
       selector: "<section>",
       bbox: "1440 × 867px (y: 4908px)",
-      img: "/catalog/loops/sections/04-metrics.jpg",
+      img: "/catalog/loops/sections/04-metrics.webp",
       noteZh: "低饱和暖橙渐层折线图配三列等宽关键发送数据与客户评价。",
       noteEn: "Restrained warm-amber area chart paired with three clean sending benchmarks and social proof."
     },
@@ -261,7 +261,7 @@ export const loopsScrapedData: CatalogScrapedData = {
       nameEn: "Espresso Gradient Footer",
       selector: "<footer>",
       bbox: "1440 × 510px (y: 6709px)",
-      img: "/catalog/loops/sections/02-footer.jpg",
+      img: "/catalog/loops/sections/02-footer.webp",
       noteZh: "焦橙至深栗红（#2E0B04）高饱和温暖渐变卡片承接终极注册入口与四栏链接。",
       noteEn: "Warm burnt-orange to deep espresso (#2E0B04) closing card combining CTA and sitemap links."
     }

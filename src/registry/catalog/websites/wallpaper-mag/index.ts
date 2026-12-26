@@ -8,7 +8,7 @@ export const wallpaperMagSpec: CatalogBrandSpec = {
   name: "Wallpaper*",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/wallpaper-mag/cover.jpg",
+  coverImg: "/catalog/wallpaper-mag/cover.webp",
   logoUrl: "/catalog/wallpaper-mag/logo.png",
   platformLabel: "Web · Architecture & Design Journal",
   category: "Media",

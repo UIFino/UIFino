@@ -8,7 +8,7 @@ export const tailscaleSpec: CatalogBrandSpec = {
   name: "Tailscale",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/tailscale/cover.jpg",
+  coverImg: "/catalog/tailscale/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="3.5" cy="3.5" r="3.2" fill="currentColor" opacity="0.28"/><circle cx="14" cy="3.5" r="3.2" fill="currentColor" opacity="0.28"/><circle cx="24.5" cy="3.5" r="3.2" fill="currentColor" opacity="0.28"/><circle cx="3.5" cy="14" r="3.2" fill="currentColor"/><circle cx="14" cy="14" r="3.2" fill="currentColor"/><circle cx="24.5" cy="14" r="3.2" fill="currentColor"/><circle cx="3.5" cy="24.5" r="3.2" fill="currentColor" opacity="0.28"/><circle cx="14" cy="24.5" r="3.2" fill="currentColor"/><circle cx="24.5" cy="24.5" r="3.2" fill="currentColor" opacity="0.28"/></svg>',
   platformLabel: "Web · Zero-Trust Mesh",

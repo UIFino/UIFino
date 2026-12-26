@@ -10,8 +10,8 @@ export const asteriskMagScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://asteriskmag.com/",
-      desktopImg: "/catalog/asterisk-mag/pages/home-desktop.jpg",
-      mobileImg: "/catalog/asterisk-mag/pages/home-mobile.jpg",
+      desktopImg: "/catalog/asterisk-mag/pages/home-desktop.webp",
+      mobileImg: "/catalog/asterisk-mag/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,7 +73,7 @@ export const asteriskMagScrapedData: CatalogScrapedData = {
       titleEn: "Issues Archive",
       path: "/issues",
       url: "https://asteriskmag.com/issues",
-      desktopImg: "/catalog/asterisk-mag/pages/issues-desktop.jpg",
+      desktopImg: "/catalog/asterisk-mag/pages/issues-desktop.webp",
       mobileImg: "/catalog/asterisk-mag/pages/issues-mobile.jpg",
       anatomy: [
         {
@@ -123,8 +123,8 @@ export const asteriskMagScrapedData: CatalogScrapedData = {
       titleEn: "About",
       path: "/about",
       url: "https://asteriskmag.com/about",
-      desktopImg: "/catalog/asterisk-mag/pages/about-desktop.jpg",
-      mobileImg: "/catalog/asterisk-mag/pages/about-mobile.jpg",
+      desktopImg: "/catalog/asterisk-mag/pages/about-desktop.webp",
+      mobileImg: "/catalog/asterisk-mag/pages/about-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -187,7 +187,7 @@ export const asteriskMagScrapedData: CatalogScrapedData = {
       index: "01",
       selector: "<header>",
       bbox: "1440 × 86px (y: 0px)",
-      img: "/catalog/asterisk-mag/sections/01-header.jpg",
+      img: "/catalog/asterisk-mag/sections/01-header.webp",
       nameZh: "非对称极简报头顶栏",
       nameEn: "Asymmetric Editorial Masthead",
       noteZh: "实测高度 86px，极细抽屉菜单线与右上粗黑小写 asterisk 报头在画卷与粉红底块之上构成高辨识杂志门面。",
@@ -198,7 +198,7 @@ export const asteriskMagScrapedData: CatalogScrapedData = {
       index: "02",
       selector: "<section>",
       bbox: "1440 × 855px (y: 0px)",
-      img: "/catalog/asterisk-mag/sections/02-hero-split.jpg",
+      img: "/catalog/asterisk-mag/sections/02-hero-split.webp",
       nameZh: "植物版画与覆盆子红当期封面",
       nameEn: "Botanical Print & Raspberry Rail",
       noteZh: "古典睡莲博物画与饱和覆盆子粉（#EF4E76）右栏拼接，内置刊期切换箭头、导语与直角细框 Subscribe 按钮。",
@@ -209,7 +209,7 @@ export const asteriskMagScrapedData: CatalogScrapedData = {
       index: "03",
       selector: "<section>",
       bbox: "1440 × 1100px (y: 880px)",
-      img: "/catalog/asterisk-mag/sections/03-toc-essays.jpg",
+      img: "/catalog/asterisk-mag/sections/03-toc-essays.webp",
       nameZh: "多字族律动文章目录栏",
       nameEn: "Mixed-Typeface Editorial TOC",
       noteZh: "温暖象牙纸底（#FAF8F0）零分隔线、零配图，仅靠粗黑 Atlas Grotesk 与斜体/正体 Noe Text 节奏区分篇目。",
@@ -220,7 +220,7 @@ export const asteriskMagScrapedData: CatalogScrapedData = {
       index: "04",
       selector: "<footer>",
       bbox: "1440 × 891px (y: 2390px)",
-      img: "/catalog/asterisk-mag/sections/04-coming-soon.jpg",
+      img: "/catalog/asterisk-mag/sections/04-coming-soon.webp",
       nameZh: "天空蓝通讯框与待发预告章",
       nameEn: "Sky-Blue Coming Soon Band",
       noteZh: "全块切换至清朗天空蓝（#2D90CF）墨色与直角细框邮箱输入框，下方渐淡呈现四篇即将上线的新作。",

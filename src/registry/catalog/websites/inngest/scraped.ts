@@ -162,8 +162,8 @@ export const inngestScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://www.inngest.com/changelog",
-      desktopImg: "/catalog/inngest/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/inngest/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/inngest/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/inngest/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -225,8 +225,8 @@ export const inngestScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://www.inngest.com/docs",
-      desktopImg: "/catalog/inngest/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/inngest/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/inngest/pages/docs-desktop.webp",
+      mobileImg: "/catalog/inngest/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -278,7 +278,7 @@ export const inngestScrapedData: CatalogScrapedData = {
       nameEn: "Coral Banner & Dark Header",
       selector: "<header>",
       bbox: "1440 × 88px (y: 0px)",
-      img: "/catalog/inngest/sections/01-header.jpg",
+      img: "/catalog/inngest/sections/01-header.webp",
       noteZh: "0px 直角珊瑚红 #F76246 公告条叠放于极简暗黑导航之上，辨识度极强。",
       noteEn: "Sharp 0px-radius #F76246 coral strip layered cleanly above the transparent dark navbar."
     },
@@ -289,7 +289,7 @@ export const inngestScrapedData: CatalogScrapedData = {
       nameEn: "Brutalist Display Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 88px)",
-      img: "/catalog/inngest/sections/02-section.jpg",
+      img: "/catalog/inngest/sections/02-section.webp",
       noteZh: "72px 紧排标题配 #0C0A09 炭黑底与等宽 npm 安装框，尽显硬核工作流气质。",
       noteEn: "72px tight-tracked Whyte headline on #0C0A09 paired with a crisp npm copy command."
     },
@@ -300,7 +300,7 @@ export const inngestScrapedData: CatalogScrapedData = {
       nameEn: "Electric Cobalt Manifesto Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2280px)",
-      img: "/catalog/inngest/sections/03-section.jpg",
+      img: "/catalog/inngest/sections/03-section.webp",
       noteZh: "全宽 #013CF6 群青蓝强势切割暗黑页面节奏，突出核心队列替代定位。",
       noteEn: "Unapologetic full-bleed #013CF6 cobalt section contrasting cleanly with charcoal grids."
     },
@@ -311,7 +311,7 @@ export const inngestScrapedData: CatalogScrapedData = {
       nameEn: "Production Stories Card",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5232px)",
-      img: "/catalog/inngest/sections/04-section.jpg",
+      img: "/catalog/inngest/sections/04-section.webp",
       noteZh: "高对比黑白人物肖像搭配简洁直白的线上稳定性收益数据。",
       noteEn: "High-contrast monochrome portrait paired with crisp real-world engineering metrics."
     },
@@ -322,7 +322,7 @@ export const inngestScrapedData: CatalogScrapedData = {
       nameEn: "Durable Observability Module",
       selector: "<section>",
       bbox: "1440 × 840px (y: 6102px)",
-      img: "/catalog/inngest/sections/05-section.jpg",
+      img: "/catalog/inngest/sections/05-section.webp",
       noteZh: "以极简直角暗灰框展示工作流步骤追踪与错误重放控制台。",
       noteEn: "Sharp 0px-radius dark frames highlighting step-level tracing and failure replay."
     },
@@ -333,7 +333,7 @@ export const inngestScrapedData: CatalogScrapedData = {
       nameEn: "High-Contrast Split Statement",
       selector: "<section>",
       bbox: "1440 × 776px (y: 7168px)",
-      img: "/catalog/inngest/sections/06-section.jpg",
+      img: "/catalog/inngest/sections/06-section.webp",
       noteZh: "巨幅粗犷排印搭配局部群青色块强调开发体验极简哲学。",
       noteEn: "Oversized typographic statement paired with vibrant cobalt visual contrast."
     }

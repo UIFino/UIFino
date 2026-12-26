@@ -10,7 +10,7 @@ export const keychronScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.keychron.com/",
-      desktopImg: "/catalog/keychron/pages/home-desktop.jpg",
+      desktopImg: "/catalog/keychron/pages/home-desktop.webp",
       mobileImg: "/catalog/keychron/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -115,7 +115,7 @@ export const keychronScrapedData: CatalogScrapedData = {
       nameEn: "Announcement & Top Navbar",
       selector: "<header>",
       bbox: "1440 × 103px (y: 0px)",
-      img: "/catalog/keychron/sections/01-header.jpg",
+      img: "/catalog/keychron/sections/01-header.webp",
       noteZh: "高 103px，包含 #000000 顶部促销通告栏与单行纯白主导航。",
       noteEn: "103px chrome pairing the #000000 holiday sale strip with the crisp white utility navbar."
     },
@@ -126,7 +126,7 @@ export const keychronScrapedData: CatalogScrapedData = {
       nameEn: "Q19 HE 8K Hero Stage",
       selector: "<section>",
       bbox: "1440 × 683px (y: 103px)",
-      img: "/catalog/keychron/sections/02-section.jpg",
+      img: "/catalog/keychron/sections/02-section.webp",
       noteZh: "683px 暖铜光影棚拍聚焦悬浮金属键盘，配以左齐白字与细线描边按钮。",
       noteEn: "683px amber-lit studio banner showcasing floating anodized aluminum keyboards with crisp white typography."
     },
@@ -137,7 +137,7 @@ export const keychronScrapedData: CatalogScrapedData = {
       nameEn: "Hardware Category Shelf",
       selector: "<section>",
       bbox: "1440 × 483px (y: 877px)",
-      img: "/catalog/keychron/sections/03-section.jpg",
+      img: "/catalog/keychron/sections/03-section.webp",
       noteZh: "极简白底卡片整齐排列各系列键盘、鼠标与配件入口。",
       noteEn: "Pure white grid guiding shoppers straight into key keyboard, mouse, and accessory collections."
     },
@@ -148,7 +148,7 @@ export const keychronScrapedData: CatalogScrapedData = {
       nameEn: "Keyboard Finder Banner",
       selector: "<div>",
       bbox: "1440 × 630px (y: 1360px)",
-      img: "/catalog/keychron/sections/04-div.jpg",
+      img: "/catalog/keychron/sections/04-div.webp",
       noteZh: "左侧简洁标题与黑底入口按钮直导选型工具，右侧斜置实拍填满画幅。",
       noteEn: "Guided selector card balancing crisp left-aligned copy against diagonal studio hardware photography."
     },
@@ -159,7 +159,7 @@ export const keychronScrapedData: CatalogScrapedData = {
       nameEn: "All Products Showcase Grid",
       selector: "<section>",
       bbox: "1440 × 691px (y: 1990px)",
-      img: "/catalog/keychron/sections/05-section.jpg",
+      img: "/catalog/keychron/sections/05-section.webp",
       noteZh: "标准电商五列网格呈现新品实拍、简洁标题与直白售价。",
       noteEn: "Clean multi-column product grid emphasizing studio silhouettes, concise titles, and prices."
     },
@@ -170,7 +170,7 @@ export const keychronScrapedData: CatalogScrapedData = {
       nameEn: "Community Desk Setup Wall",
       selector: "<section>",
       bbox: "1440 × 534px (y: 2681px)",
-      img: "/catalog/keychron/sections/06-section.jpg",
+      img: "/catalog/keychron/sections/06-section.webp",
       noteZh: "横向三格真实桌面场景强化外设生活感与社群归属。",
       noteEn: "Three-column user photography strip highlighting real desk builds and hardware aesthetics."
     }

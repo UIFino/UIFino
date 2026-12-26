@@ -10,8 +10,8 @@ export const ngrokScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://ngrok.com/",
-      desktopImg: "/catalog/ngrok/pages/home-desktop.jpg",
-      mobileImg: "/catalog/ngrok/pages/home-mobile.jpg",
+      desktopImg: "/catalog/ngrok/pages/home-desktop.webp",
+      mobileImg: "/catalog/ngrok/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -214,8 +214,8 @@ export const ngrokScrapedData: CatalogScrapedData = {
       titleEn: "Guides",
       path: "/guides",
       url: "https://ngrok.com/guides",
-      desktopImg: "/catalog/ngrok/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/ngrok/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/ngrok/pages/docs-desktop.webp",
+      mobileImg: "/catalog/ngrok/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -267,7 +267,7 @@ export const ngrokScrapedData: CatalogScrapedData = {
       nameEn: "Centered Hero & Color Accents",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/ngrok/sections/01-div.jpg",
+      img: "/catalog/ngrok/sections/01-div.webp",
       noteZh: "#121212 深黑背景上居中排布 72px 纤细标题、纯白胶囊主按钮与珊瑚/青柠/天蓝细弧线装饰。",
       noteEn: "72px light-weight display headline centered over #121212 with inverse white pill CTA and subtle hairline arcs."
     },
@@ -278,7 +278,7 @@ export const ngrokScrapedData: CatalogScrapedData = {
       nameEn: "Watermark Architectural Footer",
       selector: "<footer>",
       bbox: "1440 × 720px (y: 5110px)",
-      img: "/catalog/ngrok/sections/02-footer.jpg",
+      img: "/catalog/ngrok/sections/02-footer.webp",
       noteZh: "规整多栏站点地图下方嵌入超大号极低饱和度 ngrok 轮廓字标收束全页。",
       noteEn: "Clean multi-column sitemap grounded by an oversized muted ngrok wordmark silhouette."
     }

@@ -8,7 +8,7 @@ export const wanderSpec: CatalogBrandSpec = {
   name: "Wander",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/wander/cover.jpg",
+  coverImg: "/catalog/wander/cover.webp",
   logoUrl: "/catalog/wander/logo.png",
   platformLabel: "Web · Consumer & Travel",
   category: "Consumer & Travel",

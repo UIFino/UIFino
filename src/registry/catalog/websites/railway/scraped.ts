@@ -10,8 +10,8 @@ export const railwayScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://railway.com/",
-      desktopImg: "/catalog/railway/pages/home-desktop.jpg",
-      mobileImg: "/catalog/railway/pages/home-mobile.jpg",
+      desktopImg: "/catalog/railway/pages/home-desktop.webp",
+      mobileImg: "/catalog/railway/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -135,8 +135,8 @@ export const railwayScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://railway.com/pricing",
-      desktopImg: "/catalog/railway/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/railway/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/railway/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/railway/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -222,7 +222,7 @@ export const railwayScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://railway.com/changelog",
-      desktopImg: "/catalog/railway/pages/changelog-desktop.jpg",
+      desktopImg: "/catalog/railway/pages/changelog-desktop.webp",
       mobileImg: "/catalog/railway/pages/changelog-mobile.jpg",
       anatomy: [
         {
@@ -416,7 +416,7 @@ export const railwayScrapedData: CatalogScrapedData = {
       nameEn: "Dual Promo Strip & 6-Col Footer",
       selector: "<footer>",
       bbox: "1440 × 652px (y: 12128px)",
-      img: "/catalog/railway/sections/06-footer.jpg",
+      img: "/catalog/railway/sections/06-footer.webp",
       noteZh: "上方两枚圆角细框推广卡引导品牌影片与 App，下方六列站点地图配 HIPAA/SOC2 徽章与居中状态胶囊。",
       noteEn: "Dual hairline promo cards over a 6-column directory, HIPAA/SOC2 badges, and centered operational status capsule."
     }

@@ -8,7 +8,7 @@ export const codaSpec: CatalogBrandSpec = {
   name: "Coda",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/coda/cover.jpg",
+  coverImg: "/catalog/coda/cover.webp",
   logoUrl: "/catalog/coda/logo.png",
   platformLabel: "Web · Productivity",
   category: "Productivity",

@@ -8,7 +8,7 @@ export const totalTypescriptSpec: CatalogBrandSpec = {
   name: "Total TypeScript",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/total-typescript/cover.jpg",
+  coverImg: "/catalog/total-typescript/cover.webp",
   logoUrl: "/catalog/total-typescript/logo.png",
   platformLabel: "Web · TypeScript Mastery Workshops",
   category: "Education",

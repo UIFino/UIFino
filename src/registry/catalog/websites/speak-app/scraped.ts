@@ -102,7 +102,7 @@ export const speakAppScrapedData: CatalogScrapedData = {
       nameEn: "White-Navy Hero & Speech Stage",
       selector: "<section>",
       bbox: "1440 × 821px (y: 0px)",
-      img: "/catalog/speak-app/sections/01-section.jpg",
+      img: "/catalog/speak-app/sections/01-section.webp",
       noteZh: "极净纯白底面突出 56px 深海蓝（#12205A）粗体主标与克莱因蓝椭圆按钮，右侧直接嵌入真实英语口语跟读视频界面。",
       noteEn: "Pure white canvas framing 56px #12205A display copy and a Klein-blue pill CTA alongside an embedded live speaking tutor screen."
     },
@@ -113,7 +113,7 @@ export const speakAppScrapedData: CatalogScrapedData = {
       nameEn: "3-Laurel App Award Strip",
       selector: "<section>",
       bbox: "1440 × 160px (y: 821px)",
-      img: "/catalog/speak-app/sections/02-section.jpg",
+      img: "/catalog/speak-app/sections/02-section.webp",
       noteZh: "三枚低饱和中性灰奖项桂冠横向居中排开，以极轻视觉权重承接首屏信任背书而不抢主视觉。",
       noteEn: "Three restrained monochrome award laurels aligned horizontally across 160px of calm whitespace for instant credibility."
     },
@@ -124,7 +124,7 @@ export const speakAppScrapedData: CatalogScrapedData = {
       nameEn: "Full-Bleed Klein Blue Banner",
       selector: "<section>",
       bbox: "1440 × 342px (y: 981px)",
-      img: "/catalog/speak-app/sections/03-section.jpg",
+      img: "/catalog/speak-app/sections/03-section.webp",
       noteZh: "整块高饱和克莱因蓝（#1C49FF）强力打断白底节奏，居中 56px 纯白大字直击开口练口语的核心主张。",
       noteEn: "Saturated #1C49FF cobalt band breaking the white flow with centered 56px white Axiforma messaging on active speaking."
     },
@@ -135,7 +135,7 @@ export const speakAppScrapedData: CatalogScrapedData = {
       nameEn: "3-Step Fluency Feature Card",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1323px)",
-      img: "/catalog/speak-app/sections/04-section.jpg",
+      img: "/catalog/speak-app/sections/04-section.webp",
       noteZh: "#F8F8F8 浅雾灰大圆角容器内左文右图排布，清晰展示 AI 语音识别波纹与实时语法修正卡片。",
       noteEn: "Soft #F8F8F8 rounded card pairing concise step copy with an iPhone conversational feedback and grammar correction screen."
     },
@@ -146,7 +146,7 @@ export const speakAppScrapedData: CatalogScrapedData = {
       nameEn: "Speaking Metrics & Roleplay",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3579px)",
-      img: "/catalog/speak-app/sections/05-section.jpg",
+      img: "/catalog/speak-app/sections/05-section.webp",
       noteZh: "左卡以简洁克莱因蓝柱状图对比开口频次优势，右卡展示真人情境陪练界面，科学论证学习效率。",
       noteEn: "Two-column proof module pairing a crisp cobalt bar chart of speaking output with a live conversational practice card."
     },
@@ -157,7 +157,7 @@ export const speakAppScrapedData: CatalogScrapedData = {
       nameEn: "Centered Editorial Pull Quote",
       selector: "<section>",
       bbox: "1440 × 492px (y: 4743px)",
-      img: "/catalog/speak-app/sections/06-section.jpg",
+      img: "/catalog/speak-app/sections/06-section.webp",
       noteZh: "纯白大留白中央置深海蓝（#12205A）引语段落与极细色彩点缀，在长图阅读中段制造呼吸节奏。",
       noteEn: "Spacious pure-white interlude highlighting a centered #12205A learner quote to give the tall feature narrative breathing room."
     }

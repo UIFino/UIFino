@@ -8,7 +8,7 @@ export const osoHqSpec: CatalogBrandSpec = {
   name: "Oso",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/oso-hq/cover.jpg",
+  coverImg: "/catalog/oso-hq/cover.webp",
   logoUrl: "/catalog/oso-hq/logo.png",
   platformLabel: "Web · AI Agent AuthZ",
   category: "Security",

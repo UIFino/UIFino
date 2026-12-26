@@ -112,7 +112,7 @@ export const fernScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://buildwithfern.com/pricing",
-      desktopImg: "/catalog/fern/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/fern/pages/pricing-desktop.webp",
       mobileImg: "/catalog/fern/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -241,7 +241,7 @@ export const fernScrapedData: CatalogScrapedData = {
       nameEn: "Frosted Light Header",
       selector: "<header>",
       bbox: "1440 × 73px (y: 0px)",
-      img: "/catalog/fern/sections/01-header.jpg",
+      img: "/catalog/fern/sections/01-header.webp",
       noteZh: "实测 73px 高度、blur(8px) 浅灰半透底，右侧 10px 圆角描边白按钮轻盈克制。",
       noteEn: "Measured 73px translucent blur(8px) bar anchored by a crisp 10px outlined white Start for free trigger."
     },
@@ -252,7 +252,7 @@ export const fernScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Left-Aligned Headline",
       selector: "<div>",
       bbox: "1440 × 340px (y: 73px)",
-      img: "/catalog/fern/sections/02-div.jpg",
+      img: "/catalog/fern/sections/02-div.webp",
       noteZh: "48px GT Planar 轻字重主标题紧收 -1.92px 负字距，配 #737373 冷静灰导语。",
       noteEn: "48px light GT Planar headline (-1.92px tracking) paired with understated #737373 lead copy."
     },
@@ -263,7 +263,7 @@ export const fernScrapedData: CatalogScrapedData = {
       nameEn: "Landscape Backdrop Docs Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 413px)",
-      img: "/catalog/fern/sections/03-div.jpg",
+      img: "/catalog/fern/sections/03-div.webp",
       noteZh: "古典油画风光与极简现代 API 调试界面撞色组合，赋予冷冰冰的开发工具强烈艺术辨识度。",
       noteEn: "High-craft pastoral landscape painting framing a crisp modern OpenAPI documentation interface."
     },
@@ -274,7 +274,7 @@ export const fernScrapedData: CatalogScrapedData = {
       nameEn: "Docs & SDK Hairline Bento",
       selector: "<section>",
       bbox: "1440 × 1022px (y: 2555px)",
-      img: "/catalog/fern/sections/05-docs-bento.jpg",
+      img: "/catalog/fern/sections/05-docs-bento.webp",
       noteZh: "1px #D9D9E0 细灰边框划分模块，呈现优雅的代码高亮与实时参数请求面板。",
       noteEn: "1px #D9D9E0 hairline boxes showcasing clean syntax-highlighted snippets and request builders."
     },
@@ -285,7 +285,7 @@ export const fernScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Platform Readiness",
       selector: "<section>",
       bbox: "1440 × 1023px (y: 4599px)",
-      img: "/catalog/fern/sections/06-enterprise.jpg",
+      img: "/catalog/fern/sections/06-enterprise.webp",
       noteZh: "纯白卡片叠加微灰槽底清晰展现权限、版本控制与全球加速特性。",
       noteEn: "Calm light bento grid detailing RBAC, versioning, and global CDN edge performance."
     },
@@ -296,7 +296,7 @@ export const fernScrapedData: CatalogScrapedData = {
       nameEn: "5-Column Airy Light Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 9010px)",
-      img: "/catalog/fern/sections/04-footer.jpg",
+      img: "/catalog/fern/sections/04-footer.webp",
       noteZh: "充裕顶部留白衔接五栏精细排版的纯文字链接矩阵与品牌水印。",
       noteEn: "Spacious minimalist white footer organizing 5 clean sitemap columns."
     }

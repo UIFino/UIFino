@@ -10,7 +10,7 @@ export const starlingBankScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.starlingbank.com/",
-      desktopImg: "/catalog/starling-bank/pages/home-desktop.jpg",
+      desktopImg: "/catalog/starling-bank/pages/home-desktop.webp",
       mobileImg: "/catalog/starling-bank/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -102,7 +102,7 @@ export const starlingBankScrapedData: CatalogScrapedData = {
       nameEn: "Warm Editorial Banking Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/starling-bank/sections/01-div.jpg",
+      img: "/catalog/starling-bank/sections/01-div.webp",
       noteZh: "真实日常摄影与简洁 Avantt 标题结合，消除传统零售银行的冰冷疏离感。",
       noteEn: "Authentic daily-life photography beneath crisp Avantt copy bringing warmth to digital banking."
     },
@@ -113,7 +113,7 @@ export const starlingBankScrapedData: CatalogScrapedData = {
       nameEn: "Physical Debit Card Trio",
       selector: '<section class="cards">',
       bbox: "1440 × 880px (y: 1360px)",
-      img: "/catalog/starling-bank/sections/03-cards.jpg",
+      img: "/catalog/starling-bank/sections/03-cards.webp",
       noteZh: "暖米纸上整齐并排个人、联名与企业银行卡，色彩克制质感出众。",
       noteEn: "Personal, joint, and business cards aligned cleanly on a #F8F5F0 warm ivory surface."
     },
@@ -124,7 +124,7 @@ export const starlingBankScrapedData: CatalogScrapedData = {
       nameEn: "Deep Plum Budgeting Stage",
       selector: '<section class="budgets">',
       bbox: "1440 × 860px (y: 2240px)",
-      img: "/catalog/starling-bank/sections/04-budgets.jpg",
+      img: "/catalog/starling-bank/sections/04-budgets.webp",
       noteZh: "#321E37 深梅紫承托清晰移动 App 预算分桶界面，品牌韵味十足。",
       noteEn: "Deep #321E37 plum stage spotlighting clear mobile spending-space previews."
     },
@@ -135,7 +135,7 @@ export const starlingBankScrapedData: CatalogScrapedData = {
       nameEn: "Savings Account Photo Cards",
       selector: '<section class="savings">',
       bbox: "1440 × 900px (y: 3100px)",
-      img: "/catalog/starling-bank/sections/05-savings.jpg",
+      img: "/catalog/starling-bank/sections/05-savings.webp",
       noteZh: "纪实人像叠加简洁利率说明与 4px 锐利青绿按钮，层级清晰。",
       noteEn: "Editorial portraits framing straightforward savings products and crisp #50FFEB CTAs."
     },
@@ -146,7 +146,7 @@ export const starlingBankScrapedData: CatalogScrapedData = {
       nameEn: "Service Quality Ranking Strip",
       selector: '<section class="survey">',
       bbox: "1440 × 860px (y: 4820px)",
-      img: "/catalog/starling-bank/sections/06-survey.jpg",
+      img: "/catalog/starling-bank/sections/06-survey.webp",
       noteZh: "纯净白画布直观呈现权威第三方评分柱状图，强化合规信任度。",
       noteEn: "Clean white data graphic highlighting independent customer-service rankings."
     },
@@ -157,7 +157,7 @@ export const starlingBankScrapedData: CatalogScrapedData = {
       nameEn: "Turquoise Wordmark & Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 6856px)",
-      img: "/catalog/starling-bank/sections/02-footer.jpg",
+      img: "/catalog/starling-bank/sections/02-footer.webp",
       noteZh: "深梅紫底板压轴铺开 #50FFEB 巨幅 STARLING 字标，视觉冲击力极强。",
       noteEn: "Unmistakable oversized #50FFEB STARLING wordmark crowning the deep-plum footer."
     }

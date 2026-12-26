@@ -8,7 +8,7 @@ export const bigcommerceSpec: CatalogBrandSpec = {
   name: "BigCommerce",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/bigcommerce/cover.jpg",
+  coverImg: "/catalog/bigcommerce/cover.webp",
   logoUrl: "/catalog/bigcommerce/logo.png",
   platformLabel: "Web · Enterprise Commerce",
   category: "Commerce",

@@ -10,7 +10,7 @@ export const onxmapsScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.onxmaps.com/",
-      desktopImg: "/catalog/onxmaps/pages/home-desktop.jpg",
+      desktopImg: "/catalog/onxmaps/pages/home-desktop.webp",
       mobileImg: "/catalog/onxmaps/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -115,7 +115,7 @@ export const onxmapsScrapedData: CatalogScrapedData = {
       nameEn: "Dark Map Hero & App Matrix",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/onxmaps/sections/01-div.jpg",
+      img: "/catalog/onxmaps/sections/01-div.webp",
       noteZh: "顶部产品切换黑条衔接粗粝户外首屏，右侧卫星等高线图界视觉冲击极强。",
       noteEn: "Dual-tier dark utility header and bold outdoor hero anchored by a vivid offline topographic map mockup."
     },
@@ -126,7 +126,7 @@ export const onxmapsScrapedData: CatalogScrapedData = {
       nameEn: "Pursuit Tabs & Offroad Card",
       selector: "<section>",
       bbox: "1440 × 635px (y: 840px)",
-      img: "/catalog/onxmaps/sections/02-pursuits.jpg",
+      img: "/catalog/onxmaps/sections/02-pursuits.webp",
       noteZh: "浅灰画布高亮 7 类户外标签，配合 5px 硬朗圆角黑/橙双按钮清晰引导下载。",
       noteEn: "Light-gray band pairing 7 activity tabs with off-road photography and crisp 5px-radius dual action buttons."
     },
@@ -137,7 +137,7 @@ export const onxmapsScrapedData: CatalogScrapedData = {
       nameEn: "Conservation Mission Banner",
       selector: "<section>",
       bbox: "1440 × 625px (y: 1520px)",
-      img: "/catalog/onxmaps/sections/03-protect.jpg",
+      img: "/catalog/onxmaps/sections/03-protect.webp",
       noteZh: "深墨绿摄影叠层凸显白色盾牌徽标与 2025 影响力报告入口。",
       noteEn: "Deep forested banner pairing the conservation shield icon with stark white report CTAs."
     },
@@ -148,7 +148,7 @@ export const onxmapsScrapedData: CatalogScrapedData = {
       nameEn: "5-Col Outdoor Stories Grid",
       selector: "<section>",
       bbox: "1440 × 695px (y: 2165px)",
-      img: "/catalog/onxmaps/sections/04-latest.jpg",
+      img: "/catalog/onxmaps/sections/04-latest.webp",
       noteZh: "5 张无框纪实摄影竖卡以底部黑遮罩确保粗体白字在任意画面下锐利可读。",
       noteEn: "Borderless five-column editorial photography strip using dark bottom scrims for bold white headlines."
     },
@@ -159,7 +159,7 @@ export const onxmapsScrapedData: CatalogScrapedData = {
       nameEn: "Color-Coded Review Showcase",
       selector: "<section>",
       bbox: "1440 × 745px (y: 3510px)",
-      img: "/catalog/onxmaps/sections/05-reviews.jpg",
+      img: "/catalog/onxmaps/sections/05-reviews.webp",
       noteZh: "以橙红（#FF3300）对应 Hunt 线，左实景地图手机、右真实引言打造高信任度评价块。",
       noteEn: "Pairs a crisp field-tested phone map screen with Hunt orange (#FF3300) semantic accents and real quotes."
     },
@@ -170,7 +170,7 @@ export const onxmapsScrapedData: CatalogScrapedData = {
       nameEn: "Dark Ecosystem Footer",
       selector: "<footer>",
       bbox: "1440 × 324px (y: 6387px)",
-      img: "/catalog/onxmaps/sections/06-footer.jpg",
+      img: "/catalog/onxmaps/sections/06-footer.webp",
       noteZh: "紧凑 324px 黑底网格完整收拢四款户外应用、商家合作及合规入口。",
       noteEn: "Compact 324px dark footer organizing company links, app ecosystem, social channels, and legal policies."
     }

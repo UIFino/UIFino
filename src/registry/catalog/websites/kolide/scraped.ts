@@ -10,8 +10,8 @@ export const kolideScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.kolide.com/",
-      desktopImg: "/catalog/kolide/pages/home-desktop.jpg",
-      mobileImg: "/catalog/kolide/pages/home-mobile.jpg",
+      desktopImg: "/catalog/kolide/pages/home-desktop.webp",
+      mobileImg: "/catalog/kolide/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const kolideScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.kolide.com/pricing",
-      desktopImg: "/catalog/kolide/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/kolide/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/kolide/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/kolide/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -123,7 +123,7 @@ export const kolideScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://www.kolide.com/docs",
-      desktopImg: "/catalog/kolide/pages/docs-desktop.jpg",
+      desktopImg: "/catalog/kolide/pages/docs-desktop.webp",
       mobileImg: "/catalog/kolide/pages/docs-mobile.jpg",
       anatomy: [
         {
@@ -189,7 +189,7 @@ export const kolideScrapedData: CatalogScrapedData = {
       nameEn: "1Password Announcement Strip",
       selector: "<div>",
       bbox: "1440 × 194px (y: 0px)",
-      img: "/catalog/kolide/sections/01-div.jpg",
+      img: "/catalog/kolide/sections/01-div.webp",
       noteZh: "鲜明 #0364D3 蓝底公告条整合品牌合并动态与白底圆角阅读入口。",
       noteEn: "Vibrant #0364D3 top strip spotlighting the 1Password Extended Access Management update."
     },
@@ -200,7 +200,7 @@ export const kolideScrapedData: CatalogScrapedData = {
       nameEn: "Navy & Coral Editorial Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 194px)",
-      img: "/catalog/kolide/sections/02-div.jpg",
+      img: "/catalog/kolide/sections/02-div.webp",
       noteZh: "#0D1122 深蓝底面撞入极具张力的红白斜切手绘设备插画，建立亲切安全品牌感。",
       noteEn: "Deep #0D1122 canvas paired with striking coral-red diagonal device artwork."
     },
@@ -211,7 +211,7 @@ export const kolideScrapedData: CatalogScrapedData = {
       nameEn: "User-First Security Section",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1154px)",
-      img: "/catalog/kolide/sections/03-div.jpg",
+      img: "/catalog/kolide/sections/03-div.webp",
       noteZh: "浅灰蓝 #F6F7F9 背景搭配真实 Slack 提醒弹窗截图，直观演示自助修复体验。",
       noteEn: "Airy #F6F7F9 band featuring authentic Slack notification previews for user remediation."
     },
@@ -222,7 +222,7 @@ export const kolideScrapedData: CatalogScrapedData = {
       nameEn: "More From Kolide & CTA",
       selector: "<header>",
       bbox: "1440 × 840px (y: 2967px)",
-      img: "/catalog/kolide/sections/04-header.jpg",
+      img: "/catalog/kolide/sections/04-header.webp",
       noteZh: "色彩丰富的科普漫画封面整齐并排，下方以精简白底引导条衔接深蓝页脚。",
       noteEn: "Vibrant illustrated resource cards leading into a clean white Get Started conversion strip."
     },
@@ -233,7 +233,7 @@ export const kolideScrapedData: CatalogScrapedData = {
       nameEn: "Deep Navy 4-Col Footer",
       selector: "<footer>",
       bbox: "1440 × 480px (y: 3883px)",
-      img: "/catalog/kolide/sections/05-footer.jpg",
+      img: "/catalog/kolide/sections/05-footer.webp",
       noteZh: "#0D1122 纯净暗底搭配紫色标徽、四列导航与 GDPR / SOC 2 认证标志。",
       noteEn: "Clean #0D1122 footer uniting the violet mark, four sitemap columns, and compliance badges."
     }

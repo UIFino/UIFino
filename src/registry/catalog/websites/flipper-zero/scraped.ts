@@ -10,8 +10,8 @@ export const flipperZeroScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://flipperzero.one/",
-      desktopImg: "/catalog/flipper-zero/pages/home-desktop.jpg",
-      mobileImg: "/catalog/flipper-zero/pages/home-mobile.jpg",
+      desktopImg: "/catalog/flipper-zero/pages/home-desktop.webp",
+      mobileImg: "/catalog/flipper-zero/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -63,7 +63,7 @@ export const flipperZeroScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Pixel-Logo Header",
       selector: "<header>",
       bbox: "1440 × 56px (y: 0px)",
-      img: "/catalog/flipper-zero/sections/01-header.jpg",
+      img: "/catalog/flipper-zero/sections/01-header.webp",
       noteZh: "实测高 56px，左置灰阶像素字标、居中五项频道链接与右置购物袋图标构成极低噪点导航。",
       noteEn: "Measured 56px header pairing the pixel-italic Flipper wordmark with 5 compact navigation links."
     },
@@ -74,7 +74,7 @@ export const flipperZeroScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Dual-Device Stage",
       selector: "<div>",
       bbox: "1440 × 830px (y: 53px)",
-      img: "/catalog/flipper-zero/sections/02-div.jpg",
+      img: "/catalog/flipper-zero/sections/02-div.webp",
       noteZh: "垂直对切纯白与纯黑两半画布，各自居中呈现高清机身、1px 细框协议标签簇与高对比胶囊 CTA。",
       noteEn: "Symmetrical white/black split showcase featuring macro device photography, hairline protocol chips, and opposing pill CTAs."
     },
@@ -85,7 +85,7 @@ export const flipperZeroScrapedData: CatalogScrapedData = {
       nameEn: "Solid Black Compact Footer",
       selector: "<footer>",
       bbox: "1440 × 275px (y: 883px)",
-      img: "/catalog/flipper-zero/sections/03-footer.jpg",
+      img: "/catalog/flipper-zero/sections/03-footer.webp",
       noteZh: "275px 紧凑黑底页脚左侧放置像素大标与版权声明，右侧横排精简链接与单色社媒图标。",
       noteEn: "Compact 275px obsidian footer pairing the pixel logo and copyright line with monochrome links and social glyphs."
     }

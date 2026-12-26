@@ -10,7 +10,7 @@ export const clueAppScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://helloclue.com/",
-      desktopImg: "/catalog/clue-app/pages/home-desktop.jpg",
+      desktopImg: "/catalog/clue-app/pages/home-desktop.webp",
       mobileImg: "/catalog/clue-app/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -128,7 +128,7 @@ export const clueAppScrapedData: CatalogScrapedData = {
       nameEn: "Promo Strip & White Header",
       selector: "<header>",
       bbox: "1440 × 147px (y: 0px)",
-      img: "/catalog/clue-app/sections/01-header.jpg",
+      img: "/catalog/clue-app/sections/01-header.webp",
       noteZh: "朱红（#E03336）促销条与纯白导航层双层叠合，底部以 1px #E9E8E7 浅灰线利落界定首屏起点。",
       noteEn: "Two-tier header pairing a #E03336 promo strip over a clean white navbar with a 1px #E9E8E7 bottom divider."
     },
@@ -139,7 +139,7 @@ export const clueAppScrapedData: CatalogScrapedData = {
       nameEn: "Crimson Headline Hero Stage",
       selector: "<section>",
       bbox: "1440 × 694px (y: 147px)",
-      img: "/catalog/clue-app/sections/02-section.jpg",
+      img: "/catalog/clue-app/sections/02-section.webp",
       noteZh: "72px 常规字重酒红标题（#A80014）搭配暖调女性人像与实机 UI，兼顾科学可信度与亲和力。",
       noteEn: "72px regular-weight #A80014 headline balanced with joyful portrait photography and clean mobile app preview."
     },
@@ -150,7 +150,7 @@ export const clueAppScrapedData: CatalogScrapedData = {
       nameEn: "Blush Feature Overview Grid",
       selector: "<section>",
       bbox: "1440 × 774px (y: 841px)",
-      img: "/catalog/clue-app/sections/03-section.jpg",
+      img: "/catalog/clue-app/sections/03-section.webp",
       noteZh: "轻柔 #FAF6F4 底板上以彩色功能圆点与精炼短句组织日常记录、趋势预测与百科科普。",
       noteEn: "Soft #FAF6F4 backdrop organizing period, mood, and science insights into crisp icon-led rows."
     },
@@ -161,7 +161,7 @@ export const clueAppScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Press Logo Strip",
       selector: "<section>",
       bbox: "1440 × 132px (y: 1615px)",
-      img: "/catalog/clue-app/sections/04-section.jpg",
+      img: "/catalog/clue-app/sections/04-section.webp",
       noteZh: "132px 紧凑留白带集中排布知名商业与时尚媒体标识，克制无喧嚣色块。",
       noteEn: "132px understated press strip displaying muted monochrome media wordmarks centered across the grid."
     },
@@ -172,7 +172,7 @@ export const clueAppScrapedData: CatalogScrapedData = {
       nameEn: "Crimson Data Privacy Band",
       selector: "<section>",
       bbox: "1440 × 440px (y: 1747px)",
-      img: "/catalog/clue-app/sections/05-section.jpg",
+      img: "/catalog/clue-app/sections/05-section.webp",
       noteZh: "深酒红（#A80014）满幅底色承载反白 GDPR 承诺文案与清晰锁形盾牌图示，对比度极为突出。",
       noteEn: "Full-bleed #A80014 block highlighting GDPR privacy commitments with bold white shield iconography."
     },
@@ -183,7 +183,7 @@ export const clueAppScrapedData: CatalogScrapedData = {
       nameEn: "Science Mission Showcase",
       selector: "<section>",
       bbox: "1440 × 583px (y: 2187px)",
-      img: "/catalog/clue-app/sections/06-section.jpg",
+      img: "/catalog/clue-app/sections/06-section.webp",
       noteZh: "清透 #EBF1FF 天蓝过渡带以扁平彩绘符号拆解女性健康科研合作进展。",
       noteEn: "Airy #EBF1FF blue tint introducing clinical research partnerships with clean geometric spot illustrations."
     }

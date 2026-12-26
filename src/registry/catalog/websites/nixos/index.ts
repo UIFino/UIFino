@@ -8,7 +8,7 @@ export const nixosSpec: CatalogBrandSpec = {
   name: "NixOS",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/nixos/cover.jpg",
+  coverImg: "/catalog/nixos/cover.webp",
   logoUrl: "/catalog/nixos/logo.png",
   platformLabel: "Web · DevTools",
   category: "DevTools",

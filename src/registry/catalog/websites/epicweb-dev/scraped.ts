@@ -10,8 +10,8 @@ export const epicwebDevScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.epicweb.dev/",
-      desktopImg: "/catalog/epicweb-dev/pages/home-desktop.jpg",
-      mobileImg: "/catalog/epicweb-dev/pages/home-mobile.jpg",
+      desktopImg: "/catalog/epicweb-dev/pages/home-desktop.webp",
+      mobileImg: "/catalog/epicweb-dev/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const epicwebDevScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login",
       url: "https://www.epicweb.dev/login",
-      desktopImg: "/catalog/epicweb-dev/pages/login-desktop.jpg",
-      mobileImg: "/catalog/epicweb-dev/pages/login-mobile.jpg",
+      desktopImg: "/catalog/epicweb-dev/pages/login-desktop.webp",
+      mobileImg: "/catalog/epicweb-dev/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -126,7 +126,7 @@ export const epicwebDevScrapedData: CatalogScrapedData = {
       nameEn: "Midnight Header & Hero",
       selector: "<section>",
       bbox: "1440 × 401px (y: 0px)",
-      img: "/catalog/epicweb-dev/sections/01-header.jpg",
+      img: "/catalog/epicweb-dev/sections/01-header.webp",
       noteZh: "居中 48px DM Sans 粗标配星云暗光背景，突出清晰克制的全栈开发者进阶主张。",
       noteEn: "Centered 48px DM Sans 700 headline suspended over subtle cosmic navy lighting."
     },
@@ -137,7 +137,7 @@ export const epicwebDevScrapedData: CatalogScrapedData = {
       nameEn: "Manifesto Editorial Column",
       selector: "<article>",
       bbox: "1440 × 840px (y: 401px)",
-      img: "/catalog/epicweb-dev/sections/02-article.jpg",
+      img: "/catalog/epicweb-dev/sections/02-article.webp",
       noteZh: "窄栏 20px 正文以极佳 1.8 行距呈现长篇开发者共鸣故事，穿插微光卡片与讲师签名视觉。",
       noteEn: "Focused reading column using relaxed 20px/36px typography to guide learners into the workshop curriculum."
     },
@@ -148,7 +148,7 @@ export const epicwebDevScrapedData: CatalogScrapedData = {
       nameEn: "TypeScript Workshop Card",
       selector: "<article>",
       bbox: "1440 × 428px (y: 2307px)",
-      img: "/catalog/epicweb-dev/sections/03-article.jpg",
+      img: "/catalog/epicweb-dev/sections/03-article.webp",
       noteZh: "左置立体蓝色工坊徽章插画、右置紧凑介绍与课程数量标签，在 #0F1629 暗卡上层次清晰。",
       noteEn: "Two-column #0F1629 showcase card pairing bespoke blue 3D artwork with concise workshop metadata."
     },
@@ -159,7 +159,7 @@ export const epicwebDevScrapedData: CatalogScrapedData = {
       nameEn: "Full-Stack Masterclass Row",
       selector: "<article>",
       bbox: "1440 × 288px (y: 2735px)",
-      img: "/catalog/epicweb-dev/sections/04-article.jpg",
+      img: "/catalog/epicweb-dev/sections/04-article.webp",
       noteZh: "横向微透明描边卡片紧凑排列全栈大师课核心标题与直达入口，拒绝臃肿阴影。",
       noteEn: "Compact horizontal workshop row using a subtle 5%-white border to maintain clean visual density."
     },
@@ -170,7 +170,7 @@ export const epicwebDevScrapedData: CatalogScrapedData = {
       nameEn: "3-Col Topics & Signup Card",
       selector: "<article>",
       bbox: "1440 × 840px (y: 3023px)",
-      img: "/catalog/epicweb-dev/sections/05-article.jpg",
+      img: "/catalog/epicweb-dev/sections/05-article.webp",
       noteZh: "下方并排呈现 Tailwind、Vitest 测试与基础入门三列工坊卡，衔接社区邮件订阅表单。",
       noteEn: "3-column specialized track grid leading directly into the community newsletter signup panel."
     },
@@ -181,7 +181,7 @@ export const epicwebDevScrapedData: CatalogScrapedData = {
       nameEn: "Structured Dark Footer",
       selector: "<footer>",
       bbox: "1440 × 516px (y: 4381px)",
-      img: "/catalog/epicweb-dev/sections/06-footer.jpg",
+      img: "/catalog/epicweb-dev/sections/06-footer.webp",
       noteZh: "沉稳深蓝黑底面整齐排布站内资源分类、社交链接与简洁暗色检索输入框。",
       noteEn: "Deep midnight footer organizing course links, free tutorials, and a restrained inline search control."
     }

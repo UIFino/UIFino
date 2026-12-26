@@ -99,7 +99,7 @@ export const kitEmailScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://kit.com/pricing",
-      desktopImg: "/catalog/kit-email/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/kit-email/pages/pricing-desktop.webp",
       mobileImg: "/catalog/kit-email/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -178,7 +178,7 @@ export const kitEmailScrapedData: CatalogScrapedData = {
       nameEn: "Dark Hero & Sky-Blue Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/kit-email/sections/01-div.jpg",
+      img: "/catalog/kit-email/sections/01-div.webp",
       noteZh: "80px KitSans 居中主标配 #44B1FF 亮天蓝深字按钮与互动产品演示卡，品牌升级辨识度极高。",
       noteEn: "80px KitSans centered display headline paired with dark-ink #44B1FF CTA and bright sky-blue interactive showcase."
     },
@@ -189,7 +189,7 @@ export const kitEmailScrapedData: CatalogScrapedData = {
       nameEn: "Visual Automation Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2000px)",
-      img: "/catalog/kit-email/sections/02-automations.jpg",
+      img: "/catalog/kit-email/sections/02-automations.webp",
       noteZh: "纯白页面内嵌薰衣草紫按钮与深紫自动化流程图演示卡，凸显创作者流程工具特性。",
       noteEn: "Crisp white band pairing soft-violet action pills with a dark-plum visual email automation preview."
     },
@@ -200,7 +200,7 @@ export const kitEmailScrapedData: CatalogScrapedData = {
       nameEn: "Warm-Stone 3-Tier Pricing",
       selector: "<section>",
       bbox: "1440 × 840px (/pricing y: 0px)",
-      img: "/catalog/kit-email/sections/03-pricing.jpg",
+      img: "/catalog/kit-email/sections/03-pricing.webp",
       noteZh: "#F2EFE9 暖石纸面铺底，中间 Creator 档采用深紫实色顶栏与淡紫试用按钮形成清晰主推层级。",
       noteEn: "#F2EFE9 warm-stone canvas framing Free, deep-plum highlighted Creator, and Pro subscription cards."
     },
@@ -211,7 +211,7 @@ export const kitEmailScrapedData: CatalogScrapedData = {
       nameEn: "Charcoal Brand Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 11375px)",
-      img: "/catalog/kit-email/sections/04-footer.jpg",
+      img: "/catalog/kit-email/sections/04-footer.webp",
       noteZh: "#1E1E1E 炭黑通栏页脚配暖白 Kit 标、天蓝试用钮与五列清爽导航目录。",
       noteEn: "#1E1E1E charcoal footer combining the warm-white Kit wordmark, #44B1FF CTA, and 5 structured directory columns."
     }

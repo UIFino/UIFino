@@ -8,7 +8,7 @@ export const knowtSpec: CatalogBrandSpec = {
   name: "Knowt",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/knowt/cover.jpg",
+  coverImg: "/catalog/knowt/cover.webp",
   logoUrl: "/catalog/knowt/logo.png",
   platformLabel: "Web · AI Flashcards & Study Tools",
   category: "Education",

@@ -8,7 +8,7 @@ export const huggingfaceSpec: CatalogBrandSpec = {
   name: "Hugging Face",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/huggingface/cover.jpg",
+  coverImg: "/catalog/huggingface/cover.webp",
   logoUrl: "/catalog/huggingface/logo.svg",
   platformLabel: "Web · Open AI Community Hub",
   category: "AI & LLM",

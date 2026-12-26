@@ -73,8 +73,8 @@ export const knowtScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/plans",
       url: "https://knowt.com/plans",
-      desktopImg: "/catalog/knowt/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/knowt/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/knowt/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/knowt/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -113,7 +113,7 @@ export const knowtScrapedData: CatalogScrapedData = {
       nameEn: "AI Study Tool Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/knowt/sections/01-hero.jpg",
+      img: "/catalog/knowt/sections/01-hero.webp",
       noteZh: "俏皮吉祥物徽标搭配清爽白底、粗体 50px 标语与高对比黑底下载胶囊。",
       noteEn: "Friendly teal mascot paired with airy white space, bold 50px display type, and a crisp dark app pill."
     },
@@ -124,7 +124,7 @@ export const knowtScrapedData: CatalogScrapedData = {
       nameEn: "Student Creator Reels",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2000px)",
-      img: "/catalog/knowt/sections/02-social.jpg",
+      img: "/catalog/knowt/sections/02-social.webp",
       noteZh: "竖版校园创作者真实镜头赋予教育工具强烈亲近感与信任背书。",
       noteEn: "Vertical student story cards deliver authentic peer proof for campus learners."
     },
@@ -135,7 +135,7 @@ export const knowtScrapedData: CatalogScrapedData = {
       nameEn: "Blue AI Feature Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3400px)",
-      img: "/catalog/knowt/sections/03-features.jpg",
+      img: "/catalog/knowt/sections/03-features.webp",
       noteZh: "清爽雾蓝卡片拆解上传课件、自动生成笔记与复习卡片流程。",
       noteEn: "Clean blue-tinted tiles illustrate file uploads, AI note generation, and active recall."
     },
@@ -146,7 +146,7 @@ export const knowtScrapedData: CatalogScrapedData = {
       nameEn: "Deep Pine Exam Prep Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4650px)",
-      img: "/catalog/knowt/sections/04-exam.jpg",
+      img: "/catalog/knowt/sections/04-exam.webp",
       noteZh: "醒目的 #15504A 深松绿区块切换节奏，突出“Ace your test”关键卖点。",
       noteEn: "Rich #15504A deep-pine contrast block spotlights exam-day confidence and AI practice tests."
     },
@@ -157,7 +157,7 @@ export const knowtScrapedData: CatalogScrapedData = {
       nameEn: "FAQ & Study Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 7851px)",
-      img: "/catalog/knowt/sections/05-footer.jpg",
+      img: "/catalog/knowt/sections/05-footer.webp",
       noteZh: "干净细线问答与清爽多栏课程导航平稳落地。",
       noteEn: "Clean hairline FAQ list transitioning into a grounded multi-column education footer."
     }

@@ -10,7 +10,7 @@ export const doverScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.dover.com/",
-      desktopImg: "/catalog/dover/pages/home-desktop.jpg",
+      desktopImg: "/catalog/dover/pages/home-desktop.webp",
       mobileImg: "/catalog/dover/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -139,7 +139,7 @@ export const doverScrapedData: CatalogScrapedData = {
       nameEn: "72px Forest Green Navbar",
       selector: "<header>",
       bbox: "1440 × 72px (y: 0px)",
-      img: "/catalog/dover/sections/01-header.jpg",
+      img: "/catalog/dover/sections/01-header.webp",
       noteZh: "深林绿（#022319）顶栏配薄荷绿字标与全圆角海藻绿按钮，克制高级。",
       noteEn: "Deep #022319 bar framing the mint Dover mark and glowing sea-teal signup pill."
     },
@@ -150,7 +150,7 @@ export const doverScrapedData: CatalogScrapedData = {
       nameEn: "Recruiting Hero & Board",
       selector: "<section>",
       bbox: "1440 × 840px (y: 72px)",
-      img: "/catalog/dover/sections/02-section.jpg",
+      img: "/catalog/dover/sections/02-section.webp",
       noteZh: "52px -0.04em 紧凑标题搭配高对比招聘协作面板与透明费用摘要。",
       noteEn: "Tight 52px Host Grotesk headline opposite live recruiting workflows and clear fees."
     },
@@ -161,7 +161,7 @@ export const doverScrapedData: CatalogScrapedData = {
       nameEn: "Startup Recruiters Banner",
       selector: "<article>",
       bbox: "1440 × 260px (y: 1810px)",
-      img: "/catalog/dover/sections/03-article.jpg",
+      img: "/catalog/dover/sections/03-article.webp",
       noteZh: "深林绿与冰薄荷双色横条无缝衔接透明费用与顾问市集。",
       noteEn: "Forest-and-mint divider banner bridging transparent costs and the talent marketplace."
     },
@@ -172,7 +172,7 @@ export const doverScrapedData: CatalogScrapedData = {
       nameEn: "Recruiter Directory Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2070px)",
-      img: "/catalog/dover/sections/04-section.jpg",
+      img: "/catalog/dover/sections/04-section.webp",
       noteZh: "三列真人头像、领域标签与费率徽章整齐呈现可筛选的招聘专家名录。",
       noteEn: "Three-column expert directory pairing portraits, skill tags, and transparent rates."
     },
@@ -183,7 +183,7 @@ export const doverScrapedData: CatalogScrapedData = {
       nameEn: "Free ATS Section Title",
       selector: "<section>",
       bbox: "1440 × 181px (y: 2962px)",
-      img: "/catalog/dover/sections/05-section.jpg",
+      img: "/catalog/dover/sections/05-section.webp",
       noteZh: "居中简洁标题块自然引出下方产品界面功能分解。",
       noteEn: "Centered crisp title card introducing the startup ATS workflow gallery."
     }

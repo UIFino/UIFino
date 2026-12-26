@@ -10,7 +10,7 @@ export const cartesiaScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://cartesia.ai/",
-      desktopImg: "/catalog/cartesia/pages/home-desktop.jpg",
+      desktopImg: "/catalog/cartesia/pages/home-desktop.webp",
       mobileImg: "/catalog/cartesia/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -86,7 +86,7 @@ export const cartesiaScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://cartesia.ai/pricing",
-      desktopImg: "/catalog/cartesia/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/cartesia/pages/pricing-desktop.webp",
       mobileImg: "/catalog/cartesia/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -152,7 +152,7 @@ export const cartesiaScrapedData: CatalogScrapedData = {
       nameEn: "Hairline White Top Header",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/cartesia/sections/01-header.jpg",
+      img: "/catalog/cartesia/sections/01-header.webp",
       noteZh: "实测 64px 高，#FEFEFE 底板配 1px #E4E3DB 细底边与 #309D4B 翠绿 Try Cartesia 按钮。",
       noteEn: "Measured 64px #FEFEFE navbar with 1px #E4E3DB divider and crisp #309D4B primary CTA."
     },
@@ -163,7 +163,7 @@ export const cartesiaScrapedData: CatalogScrapedData = {
       nameEn: "Realtime Voice Orb Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 64px)",
-      img: "/catalog/cartesia/sections/02-div.jpg",
+      img: "/catalog/cartesia/sections/02-div.webp",
       noteZh: "温润编辑衬线标题居中呈现，配合一排翠绿/浅灰交互声波圆点试听组件。",
       noteEn: "Centered editorial serif headline above interactive emerald and stone voice sample orbs."
     },
@@ -174,7 +174,7 @@ export const cartesiaScrapedData: CatalogScrapedData = {
       nameEn: "Voice Model Interactive Card",
       selector: "<section>",
       bbox: "1440 × 822px (y: 1972px)",
-      img: "/catalog/cartesia/sections/04-models.jpg",
+      img: "/catalog/cartesia/sections/04-models.webp",
       noteZh: "浅灰暖石底搭配简洁音频播放器与单色品牌微标，克制而富研究感。",
       noteEn: "Warm neutral card framing minimal audio demos and subtle monochrome partner accents."
     },
@@ -185,7 +185,7 @@ export const cartesiaScrapedData: CatalogScrapedData = {
       nameEn: "Multilingual & Green Grid Band",
       selector: "<section>",
       bbox: "1440 × 822px (y: 3397px)",
-      img: "/catalog/cartesia/sections/05-showcase.jpg",
+      img: "/catalog/cartesia/sections/05-showcase.webp",
       noteZh: "淡薄荷绿 #F1FAF2 与暖纸底穿插等距矢量网格，呈现全球语音基础设施覆盖。",
       noteEn: "Soft #F1FAF2 mint accent paired with isometric vector schematics over warm paper."
     },
@@ -196,7 +196,7 @@ export const cartesiaScrapedData: CatalogScrapedData = {
       nameEn: "Warm Paper Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 4550px)",
-      img: "/catalog/cartesia/sections/03-footer.jpg",
+      img: "/catalog/cartesia/sections/03-footer.webp",
       noteZh: "简洁舒朗的暖白五栏站点地图与版权说明。",
       noteEn: "Airy 5-column warm-white sitemap footer anchoring the research brand."
     }

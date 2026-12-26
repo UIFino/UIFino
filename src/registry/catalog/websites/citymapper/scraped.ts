@@ -10,8 +10,8 @@ export const citymapperScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://citymapper.com/",
-      desktopImg: "/catalog/citymapper/pages/home-desktop.jpg",
-      mobileImg: "/catalog/citymapper/pages/home-mobile.jpg",
+      desktopImg: "/catalog/citymapper/pages/home-desktop.webp",
+      mobileImg: "/catalog/citymapper/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const citymapperScrapedData: CatalogScrapedData = {
       nameEn: "Minimal White Header",
       selector: "<header>",
       bbox: "1440 × 56px (y: 0px)",
-      img: "/catalog/citymapper/sections/01-header.jpg",
+      img: "/catalog/citymapper/sections/01-header.webp",
       noteZh: "56px 紧凑清爽白底顶栏，左侧保留标志性圆角交通绿箭头图标与 Citymapper 字标。",
       noteEn: "56px airy white bar anchored by the signature transit-green rounded-square icon and wordmark."
     },
@@ -113,7 +113,7 @@ export const citymapperScrapedData: CatalogScrapedData = {
       nameEn: "Planner & Green Download Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 56px)",
-      img: "/catalog/citymapper/sections/02-div.jpg",
+      img: "/catalog/citymapper/sections/02-div.webp",
       noteZh: "钢蓝（#417193）Web 规划框与交通绿（#37AB2F）App 宣传带上下无缝叠放，直达出行核心需求。",
       noteEn: "Stacked #417193 steel-blue route planner card and #37AB2F transit-green mobile app banner."
     },
@@ -124,7 +124,7 @@ export const citymapperScrapedData: CatalogScrapedData = {
       nameEn: "AI Routing News Trio",
       selector: "<article>",
       bbox: "1440 × 377px (y: 2626px)",
-      img: "/catalog/citymapper/sections/03-article.jpg",
+      img: "/catalog/citymapper/sections/03-article.webp",
       noteZh: "3 列简洁图文卡片展示最新城市功能与大字号 2025 绿底年度回顾封面。",
       noteEn: "3-column flat article strip featuring bright green editorial covers and concise summaries."
     },
@@ -135,7 +135,7 @@ export const citymapperScrapedData: CatalogScrapedData = {
       nameEn: "Bus Experience Update Row",
       selector: "<article>",
       bbox: "1440 × 361px (y: 3003px)",
-      img: "/catalog/citymapper/sections/04-article.jpg",
+      img: "/catalog/citymapper/sections/04-article.webp",
       noteZh: "以轻量地铁图符号配精炼文案直观讲解日常通勤体验升级。",
       noteEn: "Clean typographic announcement cards illustrating improved bus navigation and train direction cues."
     },
@@ -146,7 +146,7 @@ export const citymapperScrapedData: CatalogScrapedData = {
       nameEn: "Via Partnership Update Row",
       selector: "<article>",
       bbox: "1440 × 360px (y: 3364px)",
-      img: "/catalog/citymapper/sections/05-article.jpg",
+      img: "/catalog/citymapper/sections/05-article.webp",
       noteZh: "延续 940px 居中窄栏网格，保证信息密度克制且易扫读。",
       noteEn: "Maintains the crisp 940px centered editorial grid with flat photography and zero shadow clutter."
     },
@@ -157,7 +157,7 @@ export const citymapperScrapedData: CatalogScrapedData = {
       nameEn: "US City Launches Row",
       selector: "<article>",
       bbox: "1440 × 444px (y: 3724px)",
-      img: "/catalog/citymapper/sections/06-article.jpg",
+      img: "/catalog/citymapper/sections/06-article.webp",
       noteZh: "以城市地图缩略图与“All News”绿字外链 cleanly 收尾资讯板块。",
       noteEn: "Concludes the news stream with crisp city thumbnails and a clean green 'All News' link."
     }

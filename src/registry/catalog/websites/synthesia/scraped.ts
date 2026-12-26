@@ -201,7 +201,7 @@ export const synthesiaScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/updates",
       url: "https://www.synthesia.io/updates",
-      desktopImg: "/catalog/synthesia/pages/changelog-desktop.jpg",
+      desktopImg: "/catalog/synthesia/pages/changelog-desktop.webp",
       mobileImg: "/catalog/synthesia/pages/changelog-mobile.jpg",
       anatomy: [
         {
@@ -254,7 +254,7 @@ export const synthesiaScrapedData: CatalogScrapedData = {
       nameEn: "Midnight Navy Video Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/synthesia/sections/01-section.jpg",
+      img: "/catalog/synthesia/sections/01-section.webp",
       noteZh: "#090B22 深蓝舞台居中托起 56px 紧字距标题与逼真 AI 视频交互播放器。",
       noteEn: "Centered 56px tight-tracked title and high-fidelity avatar demo player on #090B22 navy."
     },
@@ -265,7 +265,7 @@ export const synthesiaScrapedData: CatalogScrapedData = {
       nameEn: "Video Workflow Feature Grid",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1260px)",
-      img: "/catalog/synthesia/sections/02-div.jpg",
+      img: "/catalog/synthesia/sections/02-div.webp",
       noteZh: "纯净白底结合浅蓝卡片界面样机，清晰拆解从脚本到成片流程。",
       noteEn: "Clean white band pairing crisp product UI cards covering docs-to-video creation."
     },
@@ -276,7 +276,7 @@ export const synthesiaScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Customer Voices",
       selector: "<section>",
       bbox: "1440 × 840px (y: 8856px)",
-      img: "/catalog/synthesia/sections/03-section.jpg",
+      img: "/catalog/synthesia/sections/03-section.webp",
       noteZh: "三列等宽真人高管肖像卡配简约引言与企业标志。",
       noteEn: "Three-column executive portrait cards pairing concise quotes with brand logos."
     },
@@ -287,7 +287,7 @@ export const synthesiaScrapedData: CatalogScrapedData = {
       nameEn: "Legal & CFO Trust Strip",
       selector: "<section>",
       bbox: "1440 × 684px (y: 9720px)",
-      img: "/catalog/synthesia/sections/04-section.jpg",
+      img: "/catalog/synthesia/sections/04-section.webp",
       noteZh: "简洁黑白灰卡片回应企业用户、法务安全及财务 ROI 关切。",
       noteEn: "Restrained card grid speaking directly to users, legal reviewers, and CFO stakeholders."
     },
@@ -298,7 +298,7 @@ export const synthesiaScrapedData: CatalogScrapedData = {
       nameEn: "Academy Pastel Resource Cards",
       selector: "<div>",
       bbox: "1440 × 668px (y: 10404px)",
-      img: "/catalog/synthesia/sections/05-div.jpg",
+      img: "/catalog/synthesia/sections/05-div.webp",
       noteZh: "柔和淡彩卡片柔和过渡到页脚前的 FAQ 与试用区域。",
       noteEn: "Soft pastel-accented cards bridging smoothly into FAQ and closing trial banners."
     }

@@ -10,8 +10,8 @@ export const flexibitsScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://flexibits.com/",
-      desktopImg: "/catalog/flexibits/pages/home-desktop.jpg",
-      mobileImg: "/catalog/flexibits/pages/home-mobile.jpg",
+      desktopImg: "/catalog/flexibits/pages/home-desktop.webp",
+      mobileImg: "/catalog/flexibits/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const flexibitsScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://flexibits.com/pricing",
-      desktopImg: "/catalog/flexibits/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/flexibits/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/flexibits/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/flexibits/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -152,7 +152,7 @@ export const flexibitsScrapedData: CatalogScrapedData = {
       nameEn: "Colorful App Suite Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/flexibits/sections/01-div.jpg",
+      img: "/catalog/flexibits/sections/01-div.webp",
       noteZh: "洁净纯白衬托鲜亮 macOS/iOS 拟物应用图标与简洁胶囊按钮。",
       noteEn: "Crisp white backdrop showcasing joyful app icons and compact blue pill CTAs."
     },
@@ -163,7 +163,7 @@ export const flexibitsScrapedData: CatalogScrapedData = {
       nameEn: "Brand Philosophy Band",
       selector: "<section>",
       bbox: "1440 × 641px (y: 916px)",
-      img: "/catalog/flexibits/sections/02-section.jpg",
+      img: "/catalog/flexibits/sections/02-section.webp",
       noteZh: "以柔和奶油黄衬托“愉悦且灵活”的产品设计宣言。",
       noteEn: "Warm amber-tinted highlight anchoring the joyful-software mission statement."
     },
@@ -174,7 +174,7 @@ export const flexibitsScrapedData: CatalogScrapedData = {
       nameEn: "Flexireads Blog Gallery",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1557px)",
-      img: "/catalog/flexibits/sections/03-div.jpg",
+      img: "/catalog/flexibits/sections/03-div.webp",
       noteZh: "鲜明彩色缩略图呈现最新更新故事与实用技巧。",
       noteEn: "Bright editorial thumbnails highlighting product news and usage tips."
     },
@@ -185,7 +185,7 @@ export const flexibitsScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Dark Footer",
       selector: "<footer>",
       bbox: "1440 × 375px (y: 2455px)",
-      img: "/catalog/flexibits/sections/04-footer.jpg",
+      img: "/catalog/flexibits/sections/04-footer.webp",
       noteZh: "纯黑底色干净利落收束全页导航与版权信息。",
       noteEn: "Compact obsidian footer delivering crisp multi-column utility links."
     }

@@ -10,8 +10,8 @@ export const brilliantScrapedData: CatalogScrapedData = {
       titleEn: "Tutor Home",
       path: "/",
       url: "https://brilliant.org/",
-      desktopImg: "/catalog/brilliant/pages/home-desktop.jpg",
-      mobileImg: "/catalog/brilliant/pages/home-mobile.jpg",
+      desktopImg: "/catalog/brilliant/pages/home-desktop.webp",
+      mobileImg: "/catalog/brilliant/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const brilliantScrapedData: CatalogScrapedData = {
       titleEn: "STEM Topics",
       path: "/courses/",
       url: "https://brilliant.org/courses/",
-      desktopImg: "/catalog/brilliant/pages/courses-desktop.jpg",
-      mobileImg: "/catalog/brilliant/pages/courses-mobile.jpg",
+      desktopImg: "/catalog/brilliant/pages/courses-desktop.webp",
+      mobileImg: "/catalog/brilliant/pages/courses-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const brilliantScrapedData: CatalogScrapedData = {
       titleEn: "For Educators",
       path: "/educators/",
       url: "https://brilliant.org/educators/",
-      desktopImg: "/catalog/brilliant/pages/educators-desktop.jpg",
-      mobileImg: "/catalog/brilliant/pages/educators-mobile.jpg",
+      desktopImg: "/catalog/brilliant/pages/educators-desktop.webp",
+      mobileImg: "/catalog/brilliant/pages/educators-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -199,8 +199,8 @@ export const brilliantScrapedData: CatalogScrapedData = {
       titleEn: "Assessments",
       path: "/assessments/",
       url: "https://brilliant.org/assessments/",
-      desktopImg: "/catalog/brilliant/pages/assessments-desktop.jpg",
-      mobileImg: "/catalog/brilliant/pages/assessments-mobile.jpg",
+      desktopImg: "/catalog/brilliant/pages/assessments-desktop.webp",
+      mobileImg: "/catalog/brilliant/pages/assessments-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -265,7 +265,7 @@ export const brilliantScrapedData: CatalogScrapedData = {
       nameEn: "Floating Full-Round White Pill Bar",
       selector: "<header>",
       bbox: "1440 × 84px (y: 56px)",
-      img: "/catalog/brilliant/sections/01-header.jpg",
+      img: "/catalog/brilliant/sections/01-header.webp",
       noteZh: "#FAF9F8 暖白底上悬浮 55px 高纯白胶囊导航栏，1px #E4E4E4 柔边内仅置左端品牌字与右端登录钮。",
       noteEn: "84px header band floating a 55px-tall `9999px` #FFFFFF pill bar with 1px #E4E4E4 border and minimal `Sign in` pill."
     },
@@ -276,7 +276,7 @@ export const brilliantScrapedData: CatalogScrapedData = {
       nameEn: "Learner Pills & 7-Card STEM Fan",
       selector: "<section>",
       bbox: "1440 × 920px (y: 129px)",
-      img: "/catalog/brilliant/sections/02-section.jpg",
+      img: "/catalog/brilliant/sections/02-section.webp",
       noteZh: "54px 斜体重点词标题配翠绿立体学习者按钮，下方弧形展开几何拼图、Python 递归、代数面积与三角函数互动卡。",
       noteEn: "54px `CoFo Robert` headline and green pill CTA above 7 tilted interactive geometry, coding, and trigonometry cards."
     },
@@ -287,7 +287,7 @@ export const brilliantScrapedData: CatalogScrapedData = {
       nameEn: "5-Subject Pill Tabs & Live Quadratics",
       selector: "<section>",
       bbox: "1440 × 920px (y: 3812px)",
-      img: "/catalog/brilliant/sections/03-section.jpg",
+      img: "/catalog/brilliant/sections/03-section.webp",
       noteZh: "`Algebra` 激活态呈纯黑实心胶囊，下方白底大圆角工作台左列十八个知识点，右置光标可拖拽代数面积方块。",
       noteEn: "Solid #000000 active `Algebra` pill above a 2-column card pairing 18 curriculum topics with a draggable `Quadratics` canvas."
     },
@@ -298,7 +298,7 @@ export const brilliantScrapedData: CatalogScrapedData = {
       nameEn: "Classroom Proof & MIT/Harvard Pedigree",
       selector: "<section>",
       bbox: "1440 × 920px (y: 5425px)",
-      img: "/catalog/brilliant/sections/04-section.jpg",
+      img: "/catalog/brilliant/sections/04-section.webp",
       noteZh: "暖白画布以舒适双栏留白展示 WASC/kidSAFE 双重权威徽章及剑桥查尔斯河航拍研发团队背书。",
       noteEn: "Clean 2-column alternating rows pairing WASC/kidSAFE certification seals with MIT, Harvard, and Caltech educator credits."
     },
@@ -309,7 +309,7 @@ export const brilliantScrapedData: CatalogScrapedData = {
       nameEn: "Warm Study Photography & App Finale",
       selector: "<section>",
       bbox: "1440 × 920px (y: 7363px)",
-      img: "/catalog/brilliant/sections/05-section.jpg",
+      img: "/catalog/brilliant/sections/05-section.webp",
       noteZh: "暖光灯下少年专注推导特写全幅铺满，居中叠印纯白衬线宣言、满圆 `Get started` 胶囊与双应用商店徽章。",
       noteEn: "Full-bleed warm study portrait centering white display copy, a solid #FFFFFF `Get started` pill, and iOS/Android badges."
     },
@@ -320,7 +320,7 @@ export const brilliantScrapedData: CatalogScrapedData = {
       nameEn: "Solid-Black 4-Column STEM Footer",
       selector: "<footer>",
       bbox: "1440 × 680px (y: 7840px)",
-      img: "/catalog/brilliant/sections/06-footer.jpg",
+      img: "/catalog/brilliant/sections/06-footer.webp",
       noteZh: "#000000 纯黑底板收束全页明亮画布，分四列清晰罗列课程、校园与幕后专栏，左下附儿童隐私安全蓝章。",
       noteEn: "#000000 high-contrast footer organizing 4 navigation columns above the `kidSAFE COPPA` badge and legal links."
     }

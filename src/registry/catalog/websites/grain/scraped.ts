@@ -152,7 +152,7 @@ export const grainScrapedData: CatalogScrapedData = {
       nameEn: "AI Notetaker Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/grain/sections/01-section.jpg",
+      img: "/catalog/grain/sections/01-section.webp",
       noteZh: "洁净浅灰画布配 60px Poppins 粗标题与醒目翠绿主按钮。",
       noteEn: "Clean #FAFAFA canvas pairing 60px bold headline with crisp emerald CTA."
     },
@@ -163,7 +163,7 @@ export const grainScrapedData: CatalogScrapedData = {
       nameEn: "Capabilities Overview",
       selector: "<section>",
       bbox: "1440 × 819px (y: 893px)",
-      img: "/catalog/grain/sections/02-section.jpg",
+      img: "/catalog/grain/sections/02-section.webp",
       noteZh: "简洁细框白卡拆解录制、摘要与团队知识流。",
       noteEn: "Crisp hairline white cards breaking down capture, notes, and team sync."
     },
@@ -174,7 +174,7 @@ export const grainScrapedData: CatalogScrapedData = {
       nameEn: "Bot-Free Meeting Capture",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1712px)",
-      img: "/catalog/grain/sections/03-section.jpg",
+      img: "/catalog/grain/sections/03-section.webp",
       noteZh: "真实会议界面截图突出轻量化无打扰录制体验。",
       noteEn: "Authentic call screenshots emphasizing effortless bot-free capture."
     },
@@ -185,7 +185,7 @@ export const grainScrapedData: CatalogScrapedData = {
       nameEn: "Productivity KPI Strip",
       selector: "<section>",
       bbox: "1440 × 477px (y: 5604px)",
-      img: "/catalog/grain/sections/04-section.jpg",
+      img: "/catalog/grain/sections/04-section.webp",
       noteZh: "整齐三栏量化指标突出 75%+ 时间节省与高倍效率提升。",
       noteEn: "Balanced three-column stat row anchoring quantifiable ROI gains."
     },
@@ -196,7 +196,7 @@ export const grainScrapedData: CatalogScrapedData = {
       nameEn: "Integrations Matrix",
       selector: "<section>",
       bbox: "1440 × 840px (y: 6081px)",
-      img: "/catalog/grain/sections/05-section.jpg",
+      img: "/catalog/grain/sections/05-section.webp",
       noteZh: "单色与彩色应用徽章清晰呈现跨平台自动流转能力。",
       noteEn: "Structured integration diagram connecting meeting context across team apps."
     },
@@ -207,7 +207,7 @@ export const grainScrapedData: CatalogScrapedData = {
       nameEn: "FAQ & Trust Section",
       selector: "<section>",
       bbox: "1440 × 840px (y: 7038px)",
-      img: "/catalog/grain/sections/06-section.jpg",
+      img: "/catalog/grain/sections/06-section.webp",
       noteZh: "简洁细线折叠面板解答隐私合规与计费细节。",
       noteEn: "Clean hairline accordion addressing privacy, bots, and billing questions."
     }

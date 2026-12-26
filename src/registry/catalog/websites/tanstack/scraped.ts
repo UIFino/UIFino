@@ -10,8 +10,8 @@ export const tanstackScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://tanstack.com/",
-      desktopImg: "/catalog/tanstack/pages/home-desktop.jpg",
-      mobileImg: "/catalog/tanstack/pages/home-mobile.jpg",
+      desktopImg: "/catalog/tanstack/pages/home-desktop.webp",
+      mobileImg: "/catalog/tanstack/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -125,8 +125,8 @@ export const tanstackScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login",
       url: "https://tanstack.com/login",
-      desktopImg: "/catalog/tanstack/pages/login-desktop.jpg",
-      mobileImg: "/catalog/tanstack/pages/login-mobile.jpg",
+      desktopImg: "/catalog/tanstack/pages/login-desktop.webp",
+      mobileImg: "/catalog/tanstack/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -152,7 +152,7 @@ export const tanstackScrapedData: CatalogScrapedData = {
       nameEn: "Palm Tree Display Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/tanstack/sections/01-div.jpg",
+      img: "/catalog/tanstack/sections/01-div.webp",
       noteZh: "一反传统暗黑极客模板，用晴朗天空与棕榈摄影配 Bricolage Grotesque 打造标志性松弛感。",
       noteEn: "Breaks dark-mode dev-tool clichés with sunlit sky photography and playful Bricolage Grotesque typography."
     },
@@ -163,7 +163,7 @@ export const tanstackScrapedData: CatalogScrapedData = {
       nameEn: "Centered Prompt Selector",
       selector: "<div>",
       bbox: "1440 × 366px (y: 1060px)",
-      img: "/catalog/tanstack/sections/02-div.jpg",
+      img: "/catalog/tanstack/sections/02-div.webp",
       noteZh: "轻量暖灰细线输入框引导开发者快速匹配工具栈。",
       noteEn: "Restrained hairline prompt box bridging the visual hero directly into library discovery."
     },
@@ -174,7 +174,7 @@ export const tanstackScrapedData: CatalogScrapedData = {
       nameEn: "Teal-Accented Manifesto",
       selector: "<section>",
       bbox: "1440 × 602px (y: 1426px)",
-      img: "/catalog/tanstack/sections/03-section.jpg",
+      img: "/catalog/tanstack/sections/03-section.webp",
       noteZh: "50.59px 中粗大标高亮框架无关与类型安全承诺，可读性极强。",
       noteEn: "Bold 50.59px statement highlighting framework-agnostic type safety in #288DAD ocean teal."
     },
@@ -185,7 +185,7 @@ export const tanstackScrapedData: CatalogScrapedData = {
       nameEn: "Gold Partners Logo Matrix",
       selector: "<div>",
       bbox: "1440 × 840px (y: 2028px)",
-      img: "/catalog/tanstack/sections/04-div.jpg",
+      img: "/catalog/tanstack/sections/04-div.webp",
       noteZh: "Cloudflare、Vercel、Netlify、Clerk 等头部基础设施伙伴矩阵清晰排布。",
       noteEn: "Balanced showcase highlighting Railway, Netlify, Cloudflare, Vercel, WorkOS, and Clerk."
     },
@@ -196,7 +196,7 @@ export const tanstackScrapedData: CatalogScrapedData = {
       nameEn: "Open-Source Globe Graphic",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4157px)",
-      img: "/catalog/tanstack/sections/05-section.jpg",
+      img: "/catalog/tanstack/sections/05-section.webp",
       noteZh: "暖灰地球剪影衬托开源社区力量，克制高级无多余光效。",
       noteEn: "Monochrome warm-stone globe graphic underscoring global open-source collaboration."
     },
@@ -207,7 +207,7 @@ export const tanstackScrapedData: CatalogScrapedData = {
       nameEn: "Newsletter Subscribe Strip",
       selector: "<section>",
       bbox: "1440 × 325px (y: 5690px)",
-      img: "/catalog/tanstack/sections/06-section.jpg",
+      img: "/catalog/tanstack/sections/06-section.webp",
       noteZh: "紧凑清晰的订阅条配全圆角纯黑按钮干净收束主体内容。",
       noteEn: "Crisp horizontal newsletter bar anchored by a solid-black pill Subscribe button."
     }

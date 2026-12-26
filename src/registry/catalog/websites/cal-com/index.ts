@@ -8,7 +8,7 @@ export const calComSpec: CatalogBrandSpec = {
   name: "Cal.com",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/cal-com/cover.jpg",
+  coverImg: "/catalog/cal-com/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"3.5\" stroke=\"currentColor\" stroke-width=\"1.9\"/><path d=\"M3 9.5H21M8 2.5V6M16 2.5V6\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"15\" r=\"2.2\" fill=\"currentColor\"/></svg>",
   platformLabel: "Web · Open Scheduling Infrastructure",
   category: "Productivity",

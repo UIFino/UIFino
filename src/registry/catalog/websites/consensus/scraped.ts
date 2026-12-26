@@ -10,8 +10,8 @@ export const consensusScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://consensus.app/",
-      desktopImg: "/catalog/consensus/pages/home-desktop.jpg",
-      mobileImg: "/catalog/consensus/pages/home-mobile.jpg",
+      desktopImg: "/catalog/consensus/pages/home-desktop.webp",
+      mobileImg: "/catalog/consensus/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -89,7 +89,7 @@ export const consensusScrapedData: CatalogScrapedData = {
       nameEn: "White Research Navbar",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/consensus/sections/01-header.jpg",
+      img: "/catalog/consensus/sections/01-header.webp",
       noteZh: "64px 清爽无压迫顶栏右侧锚定 #006FCE 亮蓝注册胶囊。",
       noteEn: "64px calm top bar anchoring a compact #006FCE sign-up action at the trailing edge."
     },
@@ -100,7 +100,7 @@ export const consensusScrapedData: CatalogScrapedData = {
       nameEn: "Centered Search Input Hero",
       selector: "<div>",
       bbox: "1440 × 597px (y: 64px)",
-      img: "/catalog/consensus/sections/02-div.jpg",
+      img: "/catalog/consensus/sections/02-div.webp",
       noteZh: "极简工作台布局把 100% 视觉焦点让渡给核心科研检索输入与参数筛选芯片。",
       noteEn: "App-first minimalist layout dedicating prime above-the-fold focus to literature search and quick filters."
     },
@@ -111,7 +111,7 @@ export const consensusScrapedData: CatalogScrapedData = {
       nameEn: "University Adoption Grid",
       selector: "<article>",
       bbox: "1440 × 507px (y: 661px)",
-      img: "/catalog/consensus/sections/03-article.jpg",
+      img: "/catalog/consensus/sections/03-article.webp",
       noteZh: "统一灰度排版呈现顶尖大学机构背书，克制专业。",
       noteEn: "Calm monochrome typographic grid spotlighting daily adoption across leading universities."
     },
@@ -122,7 +122,7 @@ export const consensusScrapedData: CatalogScrapedData = {
       nameEn: "Publisher Partner Logos",
       selector: "<article>",
       bbox: "1440 × 400px (y: 1168px)",
-      img: "/catalog/consensus/sections/04-article.jpg",
+      img: "/catalog/consensus/sections/04-article.webp",
       noteZh: "低对比 1px 细边框隔离学术出版商标识，营造图书馆般可信氛围。",
       noteEn: "Hairline-framed publisher logo band reinforcing peer-reviewed source authority."
     },
@@ -133,7 +133,7 @@ export const consensusScrapedData: CatalogScrapedData = {
       nameEn: "Starter Research Prompts",
       selector: "<article>",
       bbox: "1440 × 480px (y: 1568px)",
-      img: "/catalog/consensus/sections/05-article.jpg",
+      img: "/catalog/consensus/sections/05-article.webp",
       noteZh: "轻量化条目列表直观演示临床、能源与教育等跨学科循证提问。",
       noteEn: "Clean hairline list offering ready-to-run evidence-based starter queries across disciplines."
     }

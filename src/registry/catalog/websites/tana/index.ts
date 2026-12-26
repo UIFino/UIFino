@@ -8,7 +8,7 @@ export const tanaSpec: CatalogBrandSpec = {
   name: "Tana",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/tana/cover.jpg",
+  coverImg: "/catalog/tana/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 240 300" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M120 120V180H0V0L120 120Z" fill="currentColor" fill-opacity="0.22"/><path d="M120 120L0 0H240L120 120Z" fill="currentColor" fill-opacity="0.45"/><path d="M120 300L0 180H240L120 300Z" fill="currentColor" fill-opacity="0.45"/><path d="M120 120V300L240 180V0L120 120Z" fill="currentColor"/></svg>',
   platformLabel: "Web · SaaS",

@@ -10,8 +10,8 @@ export const stackblitzScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://stackblitz.com/",
-      desktopImg: "/catalog/stackblitz/pages/home-desktop.jpg",
-      mobileImg: "/catalog/stackblitz/pages/home-mobile.jpg",
+      desktopImg: "/catalog/stackblitz/pages/home-desktop.webp",
+      mobileImg: "/catalog/stackblitz/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const stackblitzScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://stackblitz.com/pricing",
-      desktopImg: "/catalog/stackblitz/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/stackblitz/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/stackblitz/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/stackblitz/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -152,7 +152,7 @@ export const stackblitzScrapedData: CatalogScrapedData = {
       nameEn: "Giant Dark Display Hero",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/stackblitz/sections/01-footer.jpg",
+      img: "/catalog/stackblitz/sections/01-footer.webp",
       noteZh: "94px Manrope 半粗主标题（-2px 紧字距）左对齐浮于 #1C1F25 深灰蓝底板，辅以电光蓝（#1574EF）简洁主按钮。",
       noteEn: "94px tight-tracked Manrope hero headline anchored on #1C1F25 dark slate with an electric blue (#1574EF) CTA."
     },
@@ -163,7 +163,7 @@ export const stackblitzScrapedData: CatalogScrapedData = {
       nameEn: "WebContainer Teal Showcase",
       selector: "<section>",
       bbox: "1440 × 706px (y: 1942px)",
-      img: "/catalog/stackblitz/sections/02-section.jpg",
+      img: "/catalog/stackblitz/sections/02-section.webp",
       noteZh: "深青微光渐变氛围承载 Faster and more secure than local 标题与浏览器内 Node.js 运行时界面卡片。",
       noteEn: "Subtle teal ambient lighting framing the browser-native Node.js runtime showcase and security architecture."
     },
@@ -174,7 +174,7 @@ export const stackblitzScrapedData: CatalogScrapedData = {
       nameEn: "Online IDE Comparison Matrix",
       selector: "<section>",
       bbox: "1440 × 530px (y: 2648px)",
-      img: "/catalog/stackblitz/sections/03-section.jpg",
+      img: "/catalog/stackblitz/sections/03-section.webp",
       noteZh: "精炼双列暗底对比表直观呈现浏览器沙箱执行相对传统云容器的速度与零配置优势。",
       noteEn: "Focused dark comparison matrix highlighting client-side WebContainer sandboxing against legacy cloud dev containers."
     },
@@ -185,7 +185,7 @@ export const stackblitzScrapedData: CatalogScrapedData = {
       nameEn: "Closing Banner & Dark Footer",
       selector: "<footer>",
       bbox: "1440 × 883px (y: 3531px)",
-      img: "/catalog/stackblitz/sections/04-footer.jpg",
+      img: "/catalog/stackblitz/sections/04-footer.webp",
       noteZh: "紫青渐变收尾横幅承接 #1A1D22 深色五栏链接目录与闪电品牌标志。",
       noteEn: "Subtle violet-teal closing CTA card above the #1A1D22 multi-column sitemap footer."
     }

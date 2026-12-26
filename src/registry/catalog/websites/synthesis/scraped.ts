@@ -102,7 +102,7 @@ export const synthesisScrapedData: CatalogScrapedData = {
       nameEn: "Deep-Space Hero & iPad Stage",
       selector: "<article>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/synthesis/sections/01-article.jpg",
+      img: "/catalog/synthesis/sections/01-article.webp",
       noteZh: "63px 顶栏衔接皇家蓝渐变星夜舞台，左置 58px Work Sans 粗标与琥珀黄免费试用按钮，右置高饱和 iPad 真机互动课界面。",
       noteEn: "63px top bar above a royal-navy cosmic stage pairing 58px Work Sans 700 hero copy and #FFD000 CTA with a live iPad math interface."
     },
@@ -113,7 +113,7 @@ export const synthesisScrapedData: CatalogScrapedData = {
       nameEn: "Math Revolution & Quote Cards",
       selector: "<article>",
       bbox: "1440 × 840px (y: 1705px)",
-      img: "/catalog/synthesis/sections/02-article.jpg",
+      img: "/catalog/synthesis/sections/02-article.webp",
       noteZh: "深海军蓝画布（#010D29）中以居中 50px 大标定调，下方双栏 20% 透明细白框承载真实家长五星反馈。",
       noteEn: "Deep navy (#010D29) band featuring centered 50px Work Sans heading above two 20%-white bordered testimonial cards."
     },
@@ -124,7 +124,7 @@ export const synthesisScrapedData: CatalogScrapedData = {
       nameEn: "4-Pillar Math Foundations Grid",
       selector: "<article>",
       bbox: "1440 × 840px (y: 4907px)",
-      img: "/catalog/synthesis/sections/03-article.jpg",
+      img: "/catalog/synthesis/sections/03-article.webp",
       noteZh: "深蓝轨道底纹配合青蓝线框圆环算术符号，清晰可视化从基础运算到高阶博弈的认知进阶。",
       noteEn: "Cosmic orbital backdrop highlighting four cyan-outlined circular math badges framing the foundational mastery curriculum."
     },
@@ -135,7 +135,7 @@ export const synthesisScrapedData: CatalogScrapedData = {
       nameEn: "Digitally-Native Comparison",
       selector: "<article>",
       bbox: "1440 × 840px (y: 6206px)",
-      img: "/catalog/synthesis/sections/04-article.jpg",
+      img: "/catalog/synthesis/sections/04-article.webp",
       noteZh: "以蓝紫荧光对照卡拆解 Synthesis Tutor 与传统纸笔补习的交互差异，强化主动推演心智。",
       noteEn: "Illuminated indigo comparison grid contrasting interactive AI tutoring mechanics against passive worksheet learning."
     },
@@ -146,7 +146,7 @@ export const synthesisScrapedData: CatalogScrapedData = {
       nameEn: "Monthly & Annual Pricing Cards",
       selector: "<article>",
       bbox: "1440 × 840px (y: 7891px)",
-      img: "/catalog/synthesis/sections/05-article.jpg",
+      img: "/catalog/synthesis/sections/05-article.webp",
       noteZh: "深蓝表面与高亮靛紫（#6259DF）年付推荐卡形成清晰转化焦点，36px Work Sans 600 紧字距呈现价格阶梯。",
       noteEn: "Dual pricing cards contrasting muted navy Monthly ($29) with highlighted #6259DF indigo Annual ($119) tier in 36px Work Sans."
     },
@@ -157,7 +157,7 @@ export const synthesisScrapedData: CatalogScrapedData = {
       nameEn: "High-Contrast White FAQ Panel",
       selector: "<article>",
       bbox: "1440 × 840px (y: 10348px)",
-      img: "/catalog/synthesis/sections/06-article.jpg",
+      img: "/catalog/synthesis/sections/06-article.webp",
       noteZh: "在深色星夜长卷末尾引入高亮度纯白（#FFFFFF）圆角折叠列表，让密集条款阅读毫无视觉疲劳。",
       noteEn: "High-contrast #FFFFFF rounded FAQ card breaking up the dark cosmic scroll for effortless parent policy scanning."
     }

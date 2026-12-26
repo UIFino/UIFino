@@ -10,8 +10,8 @@ export const nixosScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://nixos.org/",
-      desktopImg: "/catalog/nixos/pages/home-desktop.jpg",
-      mobileImg: "/catalog/nixos/pages/home-mobile.jpg",
+      desktopImg: "/catalog/nixos/pages/home-desktop.webp",
+      mobileImg: "/catalog/nixos/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -89,7 +89,7 @@ export const nixosScrapedData: CatalogScrapedData = {
       nameEn: "Denim Blue Header & Strip",
       selector: "<header>",
       bbox: "1440 × 98px (y: 0px)",
-      img: "/catalog/nixos/sections/01-header.jpg",
+      img: "/catalog/nixos/sections/01-header.webp",
       noteZh: "98px 双层蓝调导航结合双色雪花标志与清爽功能入口。",
       noteEn: "98px two-tier header uniting the community notice strip, snowflake emblem, and clean nav links."
     },
@@ -100,7 +100,7 @@ export const nixosScrapedData: CatalogScrapedData = {
       nameEn: "Declarative Dual-Card Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 98px)",
-      img: "/catalog/nixos/sections/02-div.jpg",
+      img: "/catalog/nixos/sections/02-div.webp",
       noteZh: "几何斜切 #3B5487 蓝底配双层深蓝行动卡片，直截了当导流包管理器与操作系统。",
       noteEn: "Angled #3B5487 hero presenting parallel Nix and NixOS quick-start cards with 16px rounded corners."
     },
@@ -111,7 +111,7 @@ export const nixosScrapedData: CatalogScrapedData = {
       nameEn: "140k Packages Search Band",
       selector: "<div>",
       bbox: "1440 × 616px (y: 1426px)",
-      img: "/catalog/nixos/sections/03-div.jpg",
+      img: "/catalog/nixos/sections/03-div.webp",
       noteZh: "以柔和冰蓝（#E8EFFC）与纯白输入框突出 Nixpkgs 庞大包生态。",
       noteEn: "Soft #E8EFFC ice-blue backdrop anchoring the centered search bar across 140,000+ packages."
     },
@@ -122,7 +122,7 @@ export const nixosScrapedData: CatalogScrapedData = {
       nameEn: "Infrastructure Sponsors Row",
       selector: "<section>",
       bbox: "1440 × 342px (y: 2042px)",
-      img: "/catalog/nixos/sections/04-section.jpg",
+      img: "/catalog/nixos/sections/04-section.webp",
       noteZh: "简洁居中排列 AWS、Netlify 与 GitHub 支持徽标。",
       noteEn: "Restrained white showcase featuring AWS, Netlify, and GitHub sponsor marks."
     },
@@ -133,7 +133,7 @@ export const nixosScrapedData: CatalogScrapedData = {
       nameEn: "Deep Navy Directory Footer",
       selector: "<footer>",
       bbox: "1440 × 423px (y: 2384px)",
-      img: "/catalog/nixos/sections/05-footer.jpg",
+      img: "/catalog/nixos/sections/05-footer.webp",
       noteZh: "423px 沉稳 #15213A 藏蓝页脚规整收束项目治理与社区外链。",
       noteEn: "Solid #15213A navy footer uniting governance, contributor channels, and documentation links."
     }

@@ -89,7 +89,7 @@ export const circleSoScrapedData: CatalogScrapedData = {
       nameEn: "Dark Minimal Topbar",
       selector: "<header>",
       bbox: "1440 × 68px (y: 0px)",
-      img: "/catalog/circle-so/sections/01-header.jpg",
+      img: "/catalog/circle-so/sections/01-header.webp",
       noteZh: "68px 纯黑导航栏承托 Circle 标志与蓝色圆点、极简菜单及高反差操作按钮。",
       noteEn: "68px obsidian bar showcasing the Circle wordmark, signature cobalt dot, and crisp action controls."
     },
@@ -100,7 +100,7 @@ export const circleSoScrapedData: CatalogScrapedData = {
       nameEn: "Hero Headline Block",
       selector: "<section>",
       bbox: "1440 × 536px (y: 68px)",
-      img: "/catalog/circle-so/sections/02-div.jpg",
+      img: "/catalog/circle-so/sections/02-div.webp",
       noteZh: "纯黑画布（#040404）承载高对比居中大标题与副标题，确立一站式创作者社区定位。",
       noteEn: "Pure black stage (#040404) presenting a high-contrast centered headline introducing the all-in-one community platform."
     },
@@ -111,7 +111,7 @@ export const circleSoScrapedData: CatalogScrapedData = {
       nameEn: "Creator Portrait Row",
       selector: "<article>",
       bbox: "1440 × 840px (y: 604px)",
-      img: "/catalog/circle-so/sections/03-article.jpg",
+      img: "/catalog/circle-so/sections/03-article.webp",
       noteZh: "竖版真实社区主理人肖像横排陈列，以电影感影调强化创作者人文气场。",
       noteEn: "Horizontal row of cinematic vertical creator portraits grounding the dark platform in real human communities."
     },
@@ -122,7 +122,7 @@ export const circleSoScrapedData: CatalogScrapedData = {
       nameEn: "Core Platform Pillars",
       selector: "<article>",
       bbox: "1440 × 840px (y: 1589px)",
-      img: "/catalog/circle-so/sections/04-article.jpg",
+      img: "/catalog/circle-so/sections/04-article.webp",
       noteZh: "三栏结构清晰拆解社区互动、课程交付与教练辅导三大核心模块。",
       noteEn: "Three-pillar layout cleanly articulating Community discussions, structured Learning courses, and Coaching workflows."
     },
@@ -133,7 +133,7 @@ export const circleSoScrapedData: CatalogScrapedData = {
       nameEn: "Creator Payments Card",
       selector: "<article>",
       bbox: "1440 × 448px (y: 3650px)",
-      img: "/catalog/circle-so/sections/05-article.jpg",
+      img: "/catalog/circle-so/sections/05-article.webp",
       noteZh: "墨绿暗色面板搭配双栏卡片演示付费墙、订阅分层与交易规模指标。",
       noteEn: "Forest-emerald dark chapter pairing two-column payment UI previews with creator revenue highlights."
     },
@@ -144,7 +144,7 @@ export const circleSoScrapedData: CatalogScrapedData = {
       nameEn: "Live & Circle AI Band",
       selector: "<article>",
       bbox: "1440 × 840px (y: 4098px)",
-      img: "/catalog/circle-so/sections/06-article.jpg",
+      img: "/catalog/circle-so/sections/06-article.webp",
       noteZh: "深皇家紫专章呈现内置直播间与 Circle AI 智能助手的自动化社区运营能力。",
       noteEn: "Deep royal-violet chapter showcasing built-in live streams and Circle AI community automation tools."
     }

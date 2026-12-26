@@ -8,7 +8,7 @@ export const consensusSpec: CatalogBrandSpec = {
   name: "Consensus",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/consensus/cover.jpg",
+  coverImg: "/catalog/consensus/cover.webp",
   logoUrl: "/catalog/consensus/logo.svg",
   platformLabel: "Web · AI Academic Research Engine",
   category: "Education",

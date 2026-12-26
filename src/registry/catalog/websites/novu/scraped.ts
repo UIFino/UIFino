@@ -125,8 +125,8 @@ export const novuScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog/",
       url: "https://novu.co/changelog/",
-      desktopImg: "/catalog/novu/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/novu/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/novu/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/novu/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -191,7 +191,7 @@ export const novuScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Black Header",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/novu/sections/01-header.jpg",
+      img: "/catalog/novu/sections/01-header.webp",
       noteZh: "实测高 64px 纯黑底板，白色 Novu 圆标与五项导航间距宽松，右侧配备 GitHub Star 与主操作按钮。",
       noteEn: "Measured 64px #000000 header aligning the white Novu mark, 5 route links, GitHub count, and primary actions."
     },
@@ -202,7 +202,7 @@ export const novuScrapedData: CatalogScrapedData = {
       nameEn: "Violet Horizon Arc Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 64px)",
-      img: "/catalog/novu/sections/02-div.jpg",
+      img: "/catalog/novu/sections/02-div.webp",
       noteZh: "60px 轻字重紧凑白字标题叠于深紫光弧之上，以 npx novu connect 等宽命令直观引导开发者体验。",
       noteEn: "60px light-weight white headline framed over a glowing #7D52F4 horizon arc with CLI install prompt."
     },
@@ -213,7 +213,7 @@ export const novuScrapedData: CatalogScrapedData = {
       nameEn: "In-App Inbox Component Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1209px)",
-      img: "/catalog/novu/sections/03-header.jpg",
+      img: "/catalog/novu/sections/03-header.webp",
       noteZh: "展示真实暗色 Inbox 组件与实时样式定制器，强化开箱即用的工程效率。",
       noteEn: "Live dark Inbox preview paired with instant customization panels."
     },
@@ -224,7 +224,7 @@ export const novuScrapedData: CatalogScrapedData = {
       nameEn: "Dual-Mode Platform Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2293px)",
-      img: "/catalog/novu/sections/04-header.jpg",
+      img: "/catalog/novu/sections/04-header.webp",
       noteZh: "并排区隔产品通知与 AI 智能体双向通信两大核心能力，边框极细克制。",
       noteEn: "Side-by-side comparison presenting product notification and AI agent communication workflows."
     },
@@ -235,7 +235,7 @@ export const novuScrapedData: CatalogScrapedData = {
       nameEn: "Notify Overview Header",
       selector: "<section>",
       bbox: "1440 × 242px (y: 3314px)",
-      img: "/catalog/novu/sections/05-header.jpg",
+      img: "/catalog/novu/sections/05-header.webp",
       noteZh: "左对齐紧凑标题搭配冷静灰副标题，自然引出下方功能矩阵。",
       noteEn: "Left-aligned section header transitioning smoothly into the feature bento grid."
     },
@@ -246,7 +246,7 @@ export const novuScrapedData: CatalogScrapedData = {
       nameEn: "Embedded Inbox Preview Card",
       selector: "<article>",
       bbox: "1440 × 492px (y: 3556px)",
-      img: "/catalog/novu/sections/06-article.jpg",
+      img: "/catalog/novu/sections/06-article.webp",
       noteZh: "深紫黑卡片呈现多主题通知中心自适应嵌入效果与 1px 细线边框。",
       noteEn: "Dark-violet framed card demonstrating theme-adaptable notification inbox embedding."
     }

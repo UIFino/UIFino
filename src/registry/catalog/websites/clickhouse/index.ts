@@ -8,7 +8,7 @@ export const clickhouseSpec: CatalogBrandSpec = {
   name: "ClickHouse",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/clickhouse/cover.jpg",
+  coverImg: "/catalog/clickhouse/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="3" height="20" rx="0.5" fill="currentColor"/><rect x="7.2" y="4" width="3" height="20" rx="0.5" fill="currentColor"/><rect x="12.4" y="4" width="3" height="20" rx="0.5" fill="currentColor"/><rect x="17.6" y="4" width="3" height="20" rx="0.5" fill="currentColor"/><rect x="22.8" y="11.5" width="3" height="5" rx="0.5" fill="currentColor"/></svg>',
   platformLabel: "Web · Real-Time OLAP",

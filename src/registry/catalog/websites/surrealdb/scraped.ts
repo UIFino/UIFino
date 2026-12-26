@@ -123,8 +123,8 @@ export const surrealdbScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://surrealdb.com/docs",
-      desktopImg: "/catalog/surrealdb/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/surrealdb/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/surrealdb/pages/docs-desktop.webp",
+      mobileImg: "/catalog/surrealdb/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -163,7 +163,7 @@ export const surrealdbScrapedData: CatalogScrapedData = {
       nameEn: "Electric Purple Agent Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/surrealdb/sections/01-div.jpg",
+      img: "/catalog/surrealdb/sections/01-div.webp",
       noteZh: "#651DDD 饱和电紫与 88px 紧字距白字构建强识别视觉锚点。",
       noteEn: "Bold #651DDD violet hero paired with tight 88px Geist display typography."
     },
@@ -174,7 +174,7 @@ export const surrealdbScrapedData: CatalogScrapedData = {
       nameEn: "Dark Brand Closing Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 12068px)",
-      img: "/catalog/surrealdb/sections/02-footer.jpg",
+      img: "/catalog/surrealdb/sections/02-footer.webp",
       noteZh: "以深紫黑 #13121A 承载巨幅定位语与完整多栏链接。",
       noteEn: "Dark #13121A footer closing with clean multi-column navigation."
     },
@@ -185,7 +185,7 @@ export const surrealdbScrapedData: CatalogScrapedData = {
       nameEn: "Unified Multi-Model Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1912px)",
-      img: "/catalog/surrealdb/sections/03-models.jpg",
+      img: "/catalog/surrealdb/sections/03-models.webp",
       noteZh: "清晰白底卡片解构关系、文档、图与向量融合查询模型。",
       noteEn: "Bright #FFFFFF cards framing relational, document, graph, and vector primitives."
     },
@@ -196,7 +196,7 @@ export const surrealdbScrapedData: CatalogScrapedData = {
       nameEn: "Agent Memory Code Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3825px)",
-      img: "/catalog/surrealdb/sections/04-memory.jpg",
+      img: "/catalog/surrealdb/sections/04-memory.webp",
       noteZh: "结合 JetBrains Mono 代码块演示一行 CLI 部署全球实例。",
       noteEn: "JetBrains Mono terminal demos illustrating instant global database startup."
     },
@@ -207,7 +207,7 @@ export const surrealdbScrapedData: CatalogScrapedData = {
       nameEn: "Dark Performance Matrix",
       selector: "<section>",
       bbox: "1440 × 840px (y: 7787px)",
-      img: "/catalog/surrealdb/sections/05-benchmarks.jpg",
+      img: "/catalog/surrealdb/sections/05-benchmarks.webp",
       noteZh: "重色背景下突出高吞吐数据对比与开发者生态连接。",
       noteEn: "High-contrast dark band presenting benchmarks and ecosystem integrations."
     },
@@ -218,7 +218,7 @@ export const surrealdbScrapedData: CatalogScrapedData = {
       nameEn: "Global Dark Directory",
       selector: "<footer>",
       bbox: "1440 × 1100px (y: 12563px)",
-      img: "/catalog/surrealdb/sections/06-footer.jpg",
+      img: "/catalog/surrealdb/sections/06-footer.webp",
       noteZh: "完整收束文档、社区与云端定价快捷入口。",
       noteEn: "Complete sitemap footer grounding cloud, docs, and community resources."
     }

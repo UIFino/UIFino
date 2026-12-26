@@ -10,8 +10,8 @@ export const trpcScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://trpc.io/",
-      desktopImg: "/catalog/trpc/pages/home-desktop.jpg",
-      mobileImg: "/catalog/trpc/pages/home-mobile.jpg",
+      desktopImg: "/catalog/trpc/pages/home-desktop.webp",
+      mobileImg: "/catalog/trpc/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -112,8 +112,8 @@ export const trpcScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://trpc.io/docs",
-      desktopImg: "/catalog/trpc/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/trpc/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/trpc/pages/docs-desktop.webp",
+      mobileImg: "/catalog/trpc/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -178,7 +178,7 @@ export const trpcScrapedData: CatalogScrapedData = {
       nameEn: "Frosted Header & v11 Badge",
       selector: "<header>",
       bbox: "1440 × 57px (y: 0px)",
-      img: "/catalog/trpc/sections/01-header.jpg",
+      img: "/catalog/trpc/sections/01-header.webp",
       noteZh: "57px 超克制工具顶栏整合品牌立方体徽标、v11 标识与快捷键搜索框。",
       noteEn: "Compact 57px frosted header uniting the isometric cube mark, v11 badge, and search trigger."
     },
@@ -189,7 +189,7 @@ export const trpcScrapedData: CatalogScrapedData = {
       nameEn: "Typesafe API Code Split Hero",
       selector: "<section>",
       bbox: "1440 × 675px (y: 57px)",
-      img: "/catalog/trpc/sections/02-section.jpg",
+      img: "/catalog/trpc/sections/02-section.webp",
       noteZh: "主标紧凑锐利搭配钢蓝按钮与可直接理解的 TypeScript 实时推导代码。",
       noteEn: "Tight bold copy and #398CCB Quickstart CTA paired directly with a live TypeScript example."
     },
@@ -200,7 +200,7 @@ export const trpcScrapedData: CatalogScrapedData = {
       nameEn: "Ecosystem Trust Logo Strip",
       selector: "<section>",
       bbox: "1440 × 175px (y: 732px)",
-      img: "/catalog/trpc/sections/03-section.jpg",
+      img: "/catalog/trpc/sections/03-section.webp",
       noteZh: "清爽单色徽标阵列以极低视觉噪声背书生产可靠性。",
       noteEn: "Low-noise monochrome logo strip confirming production TypeScript adoption."
     },
@@ -211,7 +211,7 @@ export const trpcScrapedData: CatalogScrapedData = {
       nameEn: "Three-Step Code Walkthrough",
       selector: "<section>",
       bbox: "1440 × 840px (y: 907px)",
-      img: "/catalog/trpc/sections/04-section.jpg",
+      img: "/catalog/trpc/sections/04-section.webp",
       noteZh: "编号步骤与 1px #E4E4E7 代码容器整齐对齐，零冗余装饰。",
       noteEn: "Numbered integration steps framed by crisp 1px #E4E4E7 code cards."
     },
@@ -222,7 +222,7 @@ export const trpcScrapedData: CatalogScrapedData = {
       nameEn: "Core Features Three-Col Grid",
       selector: "<section>",
       bbox: "1440 × 496px (y: 2277px)",
-      img: "/catalog/trpc/sections/05-section.jpg",
+      img: "/catalog/trpc/sections/05-section.webp",
       noteZh: "高信息密度但留白有序的特性网格快速扫读无负担。",
       noteEn: "Scannable grid detailing developer experience benefits without heavy boxes."
     },
@@ -233,7 +233,7 @@ export const trpcScrapedData: CatalogScrapedData = {
       nameEn: "Sponsors Circular Cluster",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2773px)",
-      img: "/catalog/trpc/sections/06-section.jpg",
+      img: "/catalog/trpc/sections/06-section.webp",
       noteZh: "大比例留白之上以彩色圆形头像集群为纯白工程站注入社区活力。",
       noteEn: "Colorful community sponsor bubbles injecting warmth into an otherwise monochrome technical canvas."
     }

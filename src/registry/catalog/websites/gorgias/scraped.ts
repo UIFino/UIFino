@@ -112,7 +112,7 @@ export const gorgiasScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.gorgias.com/pricing",
-      desktopImg: "/catalog/gorgias/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/gorgias/pages/pricing-desktop.webp",
       mobileImg: "/catalog/gorgias/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -191,7 +191,7 @@ export const gorgiasScrapedData: CatalogScrapedData = {
       nameEn: "Frosted Nav & Moody Retail Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/gorgias/sections/01-section.jpg",
+      img: "/catalog/gorgias/sections/01-section.webp",
       noteZh: "暖暗门店摄影承托 64px 人文衬线白字主标与紧凑深色胶囊行动钮，营造杂志级电商软件开篇。",
       noteEn: "Warm dark retail photography framing 64px serif white display typography and crisp pill actions."
     },
@@ -202,7 +202,7 @@ export const gorgiasScrapedData: CatalogScrapedData = {
       nameEn: "White Retail Brand Logo Strip",
       selector: "<section>",
       bbox: "1440 × 372px (y: 956px)",
-      img: "/catalog/gorgias/sections/02-section.jpg",
+      img: "/catalog/gorgias/sections/02-section.webp",
       noteZh: "高留白纯白区块单色陈列知名独立站与消费品牌标志，建立垂直行业信任感。",
       noteEn: "Spacious white strip aligning monochrome direct-to-consumer merchant wordmarks."
     },
@@ -213,7 +213,7 @@ export const gorgiasScrapedData: CatalogScrapedData = {
       nameEn: "Warm Linen Platform Overview",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1328px)",
-      img: "/catalog/gorgias/sections/03-section.jpg",
+      img: "/catalog/gorgias/sections/03-section.webp",
       noteZh: "48px 衬线核心卖点搭配柔和淡粉微光 UI 演示卡片，体现克制有温度的产品表达。",
       noteEn: "48px editorial serif narrative paired with soft-lit ticket automation UI preview cards."
     },
@@ -224,7 +224,7 @@ export const gorgiasScrapedData: CatalogScrapedData = {
       nameEn: "Unified AI Agent & Helpdesk UI",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2962px)",
-      img: "/catalog/gorgias/sections/04-section.jpg",
+      img: "/catalog/gorgias/sections/04-section.webp",
       noteZh: "高清晰浅色对话工作台直观呈现订单上下文、退款操作与 AI 建议回复一体化流程。",
       noteEn: "Clean light-mode inbox preview unifying order context, quick actions, and AI-drafted replies."
     },
@@ -235,7 +235,7 @@ export const gorgiasScrapedData: CatalogScrapedData = {
       nameEn: "Merchant Portrait Case Row",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4145px)",
-      img: "/catalog/gorgias/sections/05-section.jpg",
+      img: "/catalog/gorgias/sections/05-section.webp",
       noteZh: "人物纪实摄影搭配简洁大号衬线收益指标，兼顾情感温度与商业说服力。",
       noteEn: "Documentary merchant portraits juxtaposed beside crisp serif revenue-impact metrics."
     },
@@ -246,7 +246,7 @@ export const gorgiasScrapedData: CatalogScrapedData = {
       nameEn: "50-in-50 Automation Split Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5283px)",
-      img: "/catalog/gorgias/sections/06-section.jpg",
+      img: "/catalog/gorgias/sections/06-section.webp",
       noteZh: "左列精炼阐述自动化目标与深咖胶囊按钮，右列满幅暖调实景叠置关键 ROI 角标。",
       noteEn: "Asymmetric split combining concise automation copy and a dark pill CTA with a warm KPI photo card."
     }

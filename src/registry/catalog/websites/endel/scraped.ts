@@ -10,8 +10,8 @@ export const endelScrapedData: CatalogScrapedData = {
       titleEn: "Soundscapes Home",
       path: "/",
       url: "https://endel.io/",
-      desktopImg: "/catalog/endel/pages/home-desktop.jpg",
-      mobileImg: "/catalog/endel/pages/home-mobile.jpg",
+      desktopImg: "/catalog/endel/pages/home-desktop.webp",
+      mobileImg: "/catalog/endel/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const endelScrapedData: CatalogScrapedData = {
       titleEn: "Neuroscience",
       path: "/science",
       url: "https://endel.io/science",
-      desktopImg: "/catalog/endel/pages/science-desktop.jpg",
-      mobileImg: "/catalog/endel/pages/science-mobile.jpg",
+      desktopImg: "/catalog/endel/pages/science-desktop.webp",
+      mobileImg: "/catalog/endel/pages/science-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const endelScrapedData: CatalogScrapedData = {
       titleEn: "Endel Pacific",
       path: "/technology",
       url: "https://endel.io/technology",
-      desktopImg: "/catalog/endel/pages/technology-desktop.jpg",
-      mobileImg: "/catalog/endel/pages/technology-mobile.jpg",
+      desktopImg: "/catalog/endel/pages/technology-desktop.webp",
+      mobileImg: "/catalog/endel/pages/technology-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -199,8 +199,8 @@ export const endelScrapedData: CatalogScrapedData = {
       titleEn: "Sleep Scenario",
       path: "/sleep",
       url: "https://endel.io/sleep",
-      desktopImg: "/catalog/endel/pages/sleep-desktop.jpg",
-      mobileImg: "/catalog/endel/pages/sleep-mobile.jpg",
+      desktopImg: "/catalog/endel/pages/sleep-desktop.webp",
+      mobileImg: "/catalog/endel/pages/sleep-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -265,7 +265,7 @@ export const endelScrapedData: CatalogScrapedData = {
       nameEn: "Sine-Wave Glyph & Luminous Topbar",
       selector: "<header>",
       bbox: "1440 × 72px (y: 0px)",
-      img: "/catalog/endel/sections/01-header.jpg",
+      img: "/catalog/endel/sections/01-header.webp",
       noteZh: "#000000 顶栏居中排布五大生理状态入口，右上 `Try Today` 按钮散发 15px 纯白柔光光晕。",
       noteEn: "72px #000000 navbar centering `ADHD · Sleep · Focus · Relax · Activity` beside a soft white-glow `Try Today` CTA."
     },
@@ -276,7 +276,7 @@ export const endelScrapedData: CatalogScrapedData = {
       nameEn: "Nocturnal Multi-Device Sound Stage",
       selector: "<section>",
       bbox: "1440 × 920px (y: 72px)",
-      img: "/catalog/endel/sections/02-section.jpg",
+      img: "/catalog/endel/sections/02-section.webp",
       noteZh: "60px 舒展无衬线主标与 2px 白框行动钮下方，手机、平板、手表与头显在纯黑放射声波线上静谧排开。",
       noteEn: "60px `Apercu Pro` title and 2px white-ring CTA above dark-mode phones, watches, and spatial headsets on radial wave lines."
     },
@@ -287,7 +287,7 @@ export const endelScrapedData: CatalogScrapedData = {
       nameEn: "7x Neuroscience Proof & Wave Cards",
       selector: "<section>",
       bbox: "1440 × 920px (y: 2997px)",
-      img: "/catalog/endel/sections/03-section.jpg",
+      img: "/catalog/endel/sections/03-section.webp",
       noteZh: "四组上升箭头大字亮出 `7x` 专注与 `95%` 维持时长，下方双列 #191919 炭黑卡片演示实时正弦声波与全天候自动流转。",
       noteEn: "4 ascending metric callouts (`#1`, `7x`, `3.6x`, `95%`) above 2-column #191919 cards with generative sine-wave diagrams."
     },
@@ -298,7 +298,7 @@ export const endelScrapedData: CatalogScrapedData = {
       nameEn: "Voice Sleep & Fullscreen TV Stage",
       selector: "<section>",
       bbox: "1440 × 920px (y: 5922px)",
-      img: "/catalog/endel/sections/04-section.jpg",
+      img: "/catalog/endel/sections/04-section.webp",
       noteZh: "上排双卡以暗光气泡展示无屏语音唤醒助眠，下排展开客厅电视大屏《WIND DOWN》夜间舒缓声景。",
       noteEn: "2-column Alexa voice-sleep cards above a widescreen Apple TV `WIND DOWN` ambient living-room showcase."
     },
@@ -309,7 +309,7 @@ export const endelScrapedData: CatalogScrapedData = {
       nameEn: "Streaming Mosaic & 5 Laurel Badges",
       selector: "<section>",
       bbox: "1440 × 920px (y: 8846px)",
-      img: "/catalog/endel/sections/05-section.jpg",
+      img: "/catalog/endel/sections/05-section.webp",
       noteZh: "双排流光溢彩的流媒体合作专辑封面横贯黑底，下方以纯白麦穗花环陈列苹果年度应用等五项大奖。",
       noteEn: "Two-row vibrant streaming album mosaic contrasting against #000000 above 5 monochrome laurel award emblems."
     },
@@ -320,7 +320,7 @@ export const endelScrapedData: CatalogScrapedData = {
       nameEn: "Pitch-Black 4-Col & Newsletter Foot",
       selector: "<footer>",
       bbox: "1440 × 569px (y: 11771px)",
-      img: "/catalog/endel/sections/06-footer.jpg",
+      img: "/catalog/endel/sections/06-footer.webp",
       noteZh: "左侧三列细字罗列全平台客户端下载入口，右侧配 12px 圆角描边邮箱框与 #262626 炭灰订阅钮。",
       noteEn: "#000000 footer pairing 3 link columns with a 12px-radius outlined email input and #262626 `Subscribe` button."
     }

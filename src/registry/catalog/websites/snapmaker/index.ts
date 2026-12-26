@@ -8,7 +8,7 @@ export const snapmakerSpec: CatalogBrandSpec = {
   name: "Snapmaker",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/snapmaker/cover.jpg",
+  coverImg: "/catalog/snapmaker/cover.webp",
   logoUrl: "/catalog/snapmaker/logo.png",
   platformLabel: "Web · Hardware",
   category: "Hardware",

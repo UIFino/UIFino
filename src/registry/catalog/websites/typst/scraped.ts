@@ -10,8 +10,8 @@ export const typstScrapedData: CatalogScrapedData = {
       titleEn: "Platform Home",
       path: "/",
       url: "https://typst.app/",
-      desktopImg: "/catalog/typst/pages/home-desktop.jpg",
-      mobileImg: "/catalog/typst/pages/home-mobile.jpg",
+      desktopImg: "/catalog/typst/pages/home-desktop.webp",
+      mobileImg: "/catalog/typst/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const typstScrapedData: CatalogScrapedData = {
       titleEn: "Pricing Plans",
       path: "/pricing/",
       url: "https://typst.app/pricing/",
-      desktopImg: "/catalog/typst/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/typst/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/typst/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/typst/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const typstScrapedData: CatalogScrapedData = {
       titleEn: "Typst Universe",
       path: "/universe/",
       url: "https://typst.app/universe/",
-      desktopImg: "/catalog/typst/pages/universe-desktop.jpg",
-      mobileImg: "/catalog/typst/pages/universe-mobile.jpg",
+      desktopImg: "/catalog/typst/pages/universe-desktop.webp",
+      mobileImg: "/catalog/typst/pages/universe-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -199,8 +199,8 @@ export const typstScrapedData: CatalogScrapedData = {
       titleEn: "Documentation",
       path: "/docs/",
       url: "https://typst.app/docs/",
-      desktopImg: "/catalog/typst/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/typst/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/typst/pages/docs-desktop.webp",
+      mobileImg: "/catalog/typst/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -265,7 +265,7 @@ export const typstScrapedData: CatalogScrapedData = {
       nameEn: "Teal Serif Mark & Open-Source Bar",
       selector: "<header>",
       bbox: "1440 × 81px (y: 0px)",
-      img: "/catalog/typst/sections/01-header.jpg",
+      img: "/catalog/typst/sections/01-header.webp",
       noteZh: "81px #FDFDFD 书纸白顶栏，左置知性青蓝 `typst` 字标，右置 GitHub/Discord 等单线图标与 #127885 注册钮。",
       noteEn: "81px #FDFDFD header pairing the teal `typst` logotype with monochrome community icons and a #127885 `Sign up` CTA."
     },
@@ -276,7 +276,7 @@ export const typstScrapedData: CatalogScrapedData = {
       nameEn: "Gradient Headline & Sketch Carousel",
       selector: "<section>",
       bbox: "1440 × 920px (y: 81px)",
-      img: "/catalog/typst/sections/02-section.jpg",
+      img: "/catalog/typst/sections/02-section.webp",
       noteZh: "64px 800 字重主标题局部着青蓝渐变，配双枚 8px 圆角按钮与手绘放大镜、活页夹、学士帽插画渐变底带。",
       noteEn: "64px `HK Grotesk` 800 title, dual 8px buttons (`2px solid #19181F`), and hand-drawn academic stationery over a soft cyan wash."
     },
@@ -287,7 +287,7 @@ export const typstScrapedData: CatalogScrapedData = {
       nameEn: "4-Up Math, Matrix & Chart Specimens",
       selector: "<section>",
       bbox: "1440 × 920px (y: 2930px)",
-      img: "/catalog/typst/sections/03-section.jpg",
+      img: "/catalog/typst/sections/03-section.webp",
       noteZh: "四张 #EFF0F3 浅灰托框横向陈列甘特流程图、多层矩阵偏微分公式、函数散点图与财务报表真实渲染件。",
       noteEn: "4-card specimen row displaying native Typst flowcharts, matrix equations, statistical plots, and automated tables."
     },
@@ -298,7 +298,7 @@ export const typstScrapedData: CatalogScrapedData = {
       nameEn: "Cyan Full-Bleed Live Split-Pane IDE",
       selector: "<section>",
       bbox: "1440 × 920px (y: 6100px)",
-      img: "/catalog/typst/sections/04-section.jpg",
+      img: "/catalog/typst/sections/04-section.webp",
       noteZh: "#00AFC6 鲜明青蓝横幅内嵌浏览器工作台，左栏高亮编辑标记源码，右栏毫秒级实时同步双栏冰川学论文。",
       noteEn: "#00AFC6 cyan stage framing the browser IDE: syntax-colored `Cascadia Mono` source beside a 2-column glaciology paper."
     },
@@ -309,7 +309,7 @@ export const typstScrapedData: CatalogScrapedData = {
       nameEn: "Deep-Space Universe & 3-Tier Plans",
       selector: "<section>",
       bbox: "1440 × 920px (y: 9040px)",
-      img: "/catalog/typst/sections/05-section.jpg",
+      img: "/catalog/typst/sections/05-section.webp",
       noteZh: "行星环徽标深空横幅展示 1750+ 社区宏包分类，下方顺接灰、青、黑三列清晰方案对比卡。",
       noteEn: "Starfield `Typst Universe` banner with icon pills above the 3-column Free, Pro, and On-Premises plan matrix."
     },
@@ -320,7 +320,7 @@ export const typstScrapedData: CatalogScrapedData = {
       nameEn: "Paper-White 2-Column Berlin Footer",
       selector: "<footer>",
       bbox: "1440 × 467px (y: 12296px)",
-      img: "/catalog/typst/sections/06-footer.jpg",
+      img: "/catalog/typst/sections/06-footer.webp",
       noteZh: "不设繁琐框线，在 #FDFDFD 纯白底上分两列排布产品法律与社交入口，右下落款 `Made in Berlin`。",
       noteEn: "Clean borderless #FDFDFD footer organizing product and open-source links beside a `Made in Berlin` imprint."
     }

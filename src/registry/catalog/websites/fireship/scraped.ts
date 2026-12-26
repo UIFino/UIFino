@@ -10,7 +10,7 @@ export const fireshipScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://fireship.io/",
-      desktopImg: "/catalog/fireship/pages/home-desktop.jpg",
+      desktopImg: "/catalog/fireship/pages/home-desktop.webp",
       mobileImg: "/catalog/fireship/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -99,8 +99,8 @@ export const fireshipScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login",
       url: "https://fireship.io/login",
-      desktopImg: "/catalog/fireship/pages/login-desktop.jpg",
-      mobileImg: "/catalog/fireship/pages/login-mobile.jpg",
+      desktopImg: "/catalog/fireship/pages/login-desktop.webp",
+      mobileImg: "/catalog/fireship/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -126,7 +126,7 @@ export const fireshipScrapedData: CatalogScrapedData = {
       nameEn: "Flame Header & Hero Stage",
       selector: "<section>",
       bbox: "1440 × 486px (y: 0px)",
-      img: "/catalog/fireship/sections/01-section.jpg",
+      img: "/catalog/fireship/sections/01-section.webp",
       noteZh: "72px CubanoRegular 奶油色大写口号配 5px 硬阴影琥珀黄按钮，右侧点缀霓虹代码视窗形成幽默极客气质。",
       noteEn: "72px cream display slogan and 5px hard-shadow #FCBA28 pill button paired with a playful dark code window."
     },
@@ -137,7 +137,7 @@ export const fireshipScrapedData: CatalogScrapedData = {
       nameEn: "3-Col Learning Value Strip",
       selector: "<section>",
       bbox: "1440 × 415px (y: 486px)",
-      img: "/catalog/fireship/sections/02-section.jpg",
+      img: "/catalog/fireship/sections/02-section.webp",
       noteZh: "三张 #231F20 炭黑卡片分别以橙、黄、紫微图标概括项目驱动、快节奏与社区实战三大卖点。",
       noteEn: "Three charcoal (#231F20) rounded cards with vibrant mini icons outlining fast, project-based engineering lessons."
     },
@@ -148,7 +148,7 @@ export const fireshipScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Employer Logo Bar",
       selector: "<section>",
       bbox: "1440 × 274px (y: 901px)",
-      img: "/catalog/fireship/sections/03-section.jpg",
+      img: "/catalog/fireship/sections/03-section.webp",
       noteZh: "单行奶油白反相大厂标志横向居中排列，保持高反差暗底与克制留白。",
       noteEn: "Single-row cream-tinted engineering employer logos centered cleanly across the dark canvas."
     },
@@ -159,7 +159,7 @@ export const fireshipScrapedData: CatalogScrapedData = {
       nameEn: "Courses Bold Chapter Banner",
       selector: "<section>",
       bbox: "1440 × 538px (y: 1255px)",
-      img: "/catalog/fireship/sections/04-header.jpg",
+      img: "/catalog/fireship/sections/04-header.webp",
       noteZh: "居中 60px 大字章节标配洋红底块（#F38BA3）高亮，奠定复古新粗野教育频道辨识度。",
       noteEn: "Centered 60px chapter title accented with a flat pink (#F38BA3) highlighter slab setting the neo-brutalist rhythm."
     },
@@ -170,7 +170,7 @@ export const fireshipScrapedData: CatalogScrapedData = {
       nameEn: "Color-Blocked Course Row",
       selector: "<article>",
       bbox: "1440 × 353px (y: 1793px)",
-      img: "/catalog/fireship/sections/05-article.jpg",
+      img: "/catalog/fireship/sections/05-article.webp",
       noteZh: "等宽课程卡顶部采用高对比黑框平涂色块与粗体技术栈徽章，一眼区分不同前端专题。",
       noteEn: "Equal-width course tiles topped by flat high-contrast colored headers and bold stack titles for instant scanning."
     }

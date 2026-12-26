@@ -10,8 +10,8 @@ export const zoteroScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.zotero.org/",
-      desktopImg: "/catalog/zotero/pages/home-desktop.jpg",
-      mobileImg: "/catalog/zotero/pages/home-mobile.jpg",
+      desktopImg: "/catalog/zotero/pages/home-desktop.webp",
+      mobileImg: "/catalog/zotero/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -76,7 +76,7 @@ export const zoteroScrapedData: CatalogScrapedData = {
       nameEn: "Minimal White Top Bar",
       selector: "<header>",
       bbox: "1440 × 96px (y: 0px)",
-      img: "/catalog/zotero/sections/01-header.jpg",
+      img: "/catalog/zotero/sections/01-header.webp",
       noteZh: "96px 干净白底整齐排列文档、论坛、插件与蓝色账号入口。",
       noteEn: "96px calm white navigation bar housing docs, forums, plugins, and the #0069E0 upgrade action."
     },
@@ -87,7 +87,7 @@ export const zoteroScrapedData: CatalogScrapedData = {
       nameEn: "Slate Research Hero",
       selector: "<section>",
       bbox: "1440 × 580px (y: 96px)",
-      img: "/catalog/zotero/sections/02-section.jpg",
+      img: "/catalog/zotero/sections/02-section.webp",
       noteZh: "60px 纤细白字与醒目 #CC2936 绯红下载按钮极具经典开源工具辨识度。",
       noteEn: "Airy 60px light white display paired with the unmistakable #CC2936 Download button."
     },
@@ -98,7 +98,7 @@ export const zoteroScrapedData: CatalogScrapedData = {
       nameEn: "Desktop App Window Preview",
       selector: "<section>",
       bbox: "1440 × 839px (y: 676px)",
-      img: "/catalog/zotero/sections/03-section.jpg",
+      img: "/catalog/zotero/sections/03-section.webp",
       noteZh: "完整展示高信息密度的真实文献树、标签栏与 PDF 阅读界面。",
       noteEn: "Crisp full-resolution screenshot highlighting collections, metadata, and PDF annotations."
     },
@@ -109,7 +109,7 @@ export const zoteroScrapedData: CatalogScrapedData = {
       nameEn: "Collect With a Click Row",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1515px)",
-      img: "/catalog/zotero/sections/04-section.jpg",
+      img: "/catalog/zotero/sections/04-section.webp",
       noteZh: "大留白白底突出简洁插画与精准说明，零营销冗余。",
       noteEn: "Generous open whitespace spotlighting crisp prose and practical browser-extension imagery."
     },
@@ -120,7 +120,7 @@ export const zoteroScrapedData: CatalogScrapedData = {
       nameEn: "Guidance Link Strip",
       selector: "<section>",
       bbox: "1440 × 178px (y: 4696px)",
-      img: "/catalog/zotero/sections/05-section.jpg",
+      img: "/catalog/zotero/sections/05-section.webp",
       noteZh: "轻量化细线文字引导帮助新学者快速选定适用版本。",
       noteEn: "Quiet horizontal helper band guiding researchers toward the right workflow."
     },
@@ -131,7 +131,7 @@ export const zoteroScrapedData: CatalogScrapedData = {
       nameEn: "Closing Download Strip",
       selector: "<section>",
       bbox: "1440 × 145px (y: 4874px)",
-      img: "/catalog/zotero/sections/06-section.jpg",
+      img: "/catalog/zotero/sections/06-section.webp",
       noteZh: "精简一行收尾标语配清晰绯红按钮完成转化闭环。",
       noteEn: "Crisp single-row callout pairing friendly display type with the final #CC2936 button."
     }

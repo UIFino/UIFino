@@ -8,7 +8,7 @@ export const stanStoreSpec: CatalogBrandSpec = {
   name: "Stan Store",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/stan-store/cover.jpg",
+  coverImg: "/catalog/stan-store/cover.webp",
   logoUrl: "/catalog/stan-store/logo.png",
   platformLabel: "Web · Creator",
   category: "Content & Community",

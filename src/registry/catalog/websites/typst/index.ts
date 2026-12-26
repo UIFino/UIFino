@@ -8,7 +8,7 @@ export const typstSpec: CatalogBrandSpec = {
   name: "Typst",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/typst/cover.jpg",
+  coverImg: "/catalog/typst/cover.webp",
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><path d="M12 15h24M24 15v21c0 2.5 1.8 4 4.2 4 1.6 0 3-.5 4-1.3" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   platformLabel: "Web · Education",

@@ -10,8 +10,8 @@ export const golangScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://go.dev/",
-      desktopImg: "/catalog/golang/pages/home-desktop.jpg",
-      mobileImg: "/catalog/golang/pages/home-mobile.jpg",
+      desktopImg: "/catalog/golang/pages/home-desktop.webp",
+      mobileImg: "/catalog/golang/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -115,7 +115,7 @@ export const golangScrapedData: CatalogScrapedData = {
       nameEn: "Go Cyan Top Navbar",
       selector: "<header>",
       bbox: "1440 × 56px (y: 0px)",
-      img: "/catalog/golang/sections/01-header.jpg",
+      img: "/catalog/golang/sections/01-header.webp",
       noteZh: "56px 干脆海青蓝顶栏配纯白 GO 标志与精简导航。",
       noteEn: "Crisp 56px #007D9C top bar pairing the white GO wordmark with core portal links."
     },
@@ -126,7 +126,7 @@ export const golangScrapedData: CatalogScrapedData = {
       nameEn: "Gopher Hero & Company Wall",
       selector: "<div>",
       bbox: "1440 × 840px (y: 56px)",
-      img: "/catalog/golang/sections/02-div.jpg",
+      img: "/catalog/golang/sections/02-div.webp",
       noteZh: "经典海青蓝配 #FDDD00 明黄主按钮与高亲和度 Gopher 吉祥物，紧接头部采用企业墙。",
       noteEn: "Signature cyan hero combining the climbing Gopher and #FDDD00 CTA right above the enterprise logo wall."
     },
@@ -137,7 +137,7 @@ export const golangScrapedData: CatalogScrapedData = {
       nameEn: "Try Go Interactive Sandbox",
       selector: "<section>",
       bbox: "1440 × 580px (y: 1290px)",
-      img: "/catalog/golang/sections/03-playground.jpg",
+      img: "/catalog/golang/sections/03-playground.webp",
       noteZh: "朴实高效的可运行 Hello World 编辑器，一眼体现务实工程美学。",
       noteEn: "Utilitarian #FFFFDD runnable sandbox embodying Go's direct, no-nonsense developer ethos."
     },
@@ -148,7 +148,7 @@ export const golangScrapedData: CatalogScrapedData = {
       nameEn: "Use Cases & Popular Packages",
       selector: "<section>",
       bbox: "1440 × 610px (y: 1870px)",
-      img: "/catalog/golang/sections/04-possible.jpg",
+      img: "/catalog/golang/sections/04-possible.webp",
       noteZh: "极细灰框卡片规整呈现云服务、CLI 与 Web 生态及直达依赖链接。",
       noteEn: "Clean hairline cards breaking down Cloud, CLI, and Web ecosystems with curated package shortcuts."
     },
@@ -159,7 +159,7 @@ export const golangScrapedData: CatalogScrapedData = {
       nameEn: "Get Started Learning Hub",
       selector: "<section>",
       bbox: "1440 × 500px (y: 2880px)",
-      img: "/catalog/golang/sections/05-started.jpg",
+      img: "/catalog/golang/sections/05-started.webp",
       noteZh: "清晰的双栏清单导航新手教程、权威书籍与实战培训。",
       noteEn: "Structured two-column directory separating guided journeys, books, and live training."
     },
@@ -170,7 +170,7 @@ export const golangScrapedData: CatalogScrapedData = {
       nameEn: "Navy Five-Col Footer",
       selector: "<footer>",
       bbox: "1440 × 445px (y: 3395px)",
-      img: "/catalog/golang/sections/06-footer.jpg",
+      img: "/catalog/golang/sections/06-footer.webp",
       noteZh: "445px 沉稳 #253443 页脚收束全部核心目录与开源声明。",
       noteEn: "Solid #253443 footer unifying links across docs, packages, community, and governance."
     }

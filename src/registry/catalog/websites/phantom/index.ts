@@ -8,7 +8,7 @@ export const phantomSpec: CatalogBrandSpec = {
   name: "Phantom",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/phantom/cover.jpg",
+  coverImg: "/catalog/phantom/cover.webp",
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 30" fill="none"><path d="M0 25.22C0 29.1 2.07 30 4.21 30c4.54 0 7.96-4 10-7.16-.25.7-.39 1.4-.39 2.07 0 1.85 1.05 3.16 3.11 3.16 2.84 0 5.87-2.52 7.44-5.23-.11.39-.17.76-.17 1.09 0 1.29.72 2.1 2.18 2.1 4.6 0 9.23-8.25 9.23-15.46C35.61 4.95 32.8 0 25.75 0 13.36 0 0 15.32 0 25.22Zm21.48-15.27c0-1.4.77-2.38 1.9-2.38 1.1 0 1.87.98 1.87 2.38s-.77 2.4-1.87 2.4c-1.13 0-1.9-1-1.9-2.4Zm5.89 0c0-1.4.77-2.38 1.9-2.38 1.1 0 1.87.98 1.87 2.38s-.77 2.4-1.87 2.4c-1.13 0-1.9-1-1.9-2.4Z" fill="currentColor"/></svg>',
   platformLabel: "Web · Crypto",

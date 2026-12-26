@@ -10,7 +10,7 @@ export const system76ScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://system76.com/",
-      desktopImg: "/catalog/system76/pages/home-desktop.jpg",
+      desktopImg: "/catalog/system76/pages/home-desktop.webp",
       mobileImg: "/catalog/system76/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -102,7 +102,7 @@ export const system76ScrapedData: CatalogScrapedData = {
       nameEn: "Crimson Strip & Masthead",
       selector: "<section>",
       bbox: "1440 × 216px (y: 0px)",
-      img: "/catalog/system76/sections/01-header.jpg",
+      img: "/catalog/system76/sections/01-header.webp",
       noteZh: "包含顶部深红通告条、居中 System76 字标与宽距产品导航栏。",
       noteEn: "Stacked crimson promo bar, centered System76 wordmark, and full hardware category strip."
     },
@@ -113,7 +113,7 @@ export const system76ScrapedData: CatalogScrapedData = {
       nameEn: "Dual Red & Teal Hero Cards",
       selector: "<div>",
       bbox: "1440 × 840px (y: 216px)",
-      img: "/catalog/system76/sections/02-hero.jpg",
+      img: "/catalog/system76/sections/02-hero.webp",
       noteZh: "左右对置 Thelio Prime 与赠品工具包，琥珀黄按钮醒目统一。",
       noteEn: "Twin rounded hero cards pairing red and teal hardware art with amber LEARN MORE buttons."
     },
@@ -124,7 +124,7 @@ export const system76ScrapedData: CatalogScrapedData = {
       nameEn: "Featured 3-Col Workstations",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1056px)",
-      img: "/catalog/system76/sections/03-featured.jpg",
+      img: "/catalog/system76/sections/03-featured.webp",
       noteZh: "柔和浅灰卡片直出木质塔式机箱与湖青 SHOP 按钮。",
       noteEn: "Clean three-column product shelf showcasing handcrafted desktops and laptops."
     },
@@ -135,7 +135,7 @@ export const system76ScrapedData: CatalogScrapedData = {
       nameEn: "Explore & Difference Strip",
       selector: "<section>",
       bbox: "1440 × 804px (y: 1896px)",
-      img: "/catalog/system76/sections/04-explore.jpg",
+      img: "/catalog/system76/sections/04-explore.webp",
       noteZh: "覆盖 AI、开发与极客场景并阐明美国组装与开源承诺。",
       noteEn: "Scenario guide paired cleanly with core hardware engineering and support pillars."
     },
@@ -146,7 +146,7 @@ export const system76ScrapedData: CatalogScrapedData = {
       nameEn: "New & Noteworthy Blog Row",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3125px)",
-      img: "/catalog/system76/sections/05-news.jpg",
+      img: "/catalog/system76/sections/05-news.webp",
       noteZh: "展示 Pop!_OS 更新、播客评测与硬件技术动态。",
       noteEn: "Three-column blog shelf covering Pop!_OS releases, reviews, and open-source news."
     },
@@ -157,7 +157,7 @@ export const system76ScrapedData: CatalogScrapedData = {
       nameEn: "Warm Taupe Brand Footer",
       selector: "<footer>",
       bbox: "1440 × 416px (y: 4740px)",
-      img: "/catalog/system76/sections/06-footer.jpg",
+      img: "/catalog/system76/sections/06-footer.webp",
       noteZh: "温润 #574F4A 棕灰收束全部站点目录与社区图标。",
       noteEn: "Grounds the open-source hardware catalog with warm neutral hierarchy and clean links."
     }

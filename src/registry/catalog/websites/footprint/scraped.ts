@@ -128,7 +128,7 @@ export const footprintScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Transparent Header",
       selector: "<header>",
       bbox: "1440 × 72px (y: 0px)",
-      img: "/catalog/footprint/sections/01-header.jpg",
+      img: "/catalog/footprint/sections/01-header.webp",
       noteZh: "实测 72px 高，深炭暗底透明承载横版标志与胶囊 Log In 按钮。",
       noteEn: "Measured 72px dark transparent header with Footprint logo and pill Log In control."
     },
@@ -139,7 +139,7 @@ export const footprintScrapedData: CatalogScrapedData = {
       nameEn: "Architectural Wireframe Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 72px)",
-      img: "/catalog/footprint/sections/02-div.jpg",
+      img: "/catalog/footprint/sections/02-div.webp",
       noteZh: "冰青坐标网配黑白半色调摩天楼摄影，视觉记忆点极其鲜明。",
       noteEn: "Ice-teal coordinate wireframe over halftone skyscrapers creating unmistakable craft."
     },
@@ -150,7 +150,7 @@ export const footprintScrapedData: CatalogScrapedData = {
       nameEn: "Policy Agent Workflow Panel",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1802px)",
-      img: "/catalog/footprint/sections/03-div.jpg",
+      img: "/catalog/footprint/sections/03-div.webp",
       noteZh: "极简暗灰细边框展示自定义风控政策如何驱动自动化代理执行。",
       noteEn: "Dark hairline showcase demonstrating policy rules driving autonomous compliance agents."
     },
@@ -161,7 +161,7 @@ export const footprintScrapedData: CatalogScrapedData = {
       nameEn: "Aerial City Halftone Plate",
       selector: "<div>",
       bbox: "1440 × 777px (y: 5483px)",
-      img: "/catalog/footprint/sections/04-div.jpg",
+      img: "/catalog/footprint/sections/04-div.webp",
       noteZh: "高质感城市航拍摄影为长页暗色技术叙事注入空间张力。",
       noteEn: "Crisp aerial skyline photography giving visual breath across technical chapters."
     },
@@ -172,7 +172,7 @@ export const footprintScrapedData: CatalogScrapedData = {
       nameEn: "Unified Platform Tools Grid",
       selector: "<div>",
       bbox: "1440 × 840px (y: 6260px)",
-      img: "/catalog/footprint/sections/05-div.jpg",
+      img: "/catalog/footprint/sections/05-div.webp",
       noteZh: "多列极细分割线排布全链路身份核验与风险监测工具。",
       noteEn: "Hairline-separated grid cataloguing KYC, KYB, and investigation tool modules."
     },
@@ -183,7 +183,7 @@ export const footprintScrapedData: CatalogScrapedData = {
       nameEn: "Risk Speed Headline Band",
       selector: "<div>",
       bbox: "1440 × 402px (y: 7189px)",
-      img: "/catalog/footprint/sections/06-div.jpg",
+      img: "/catalog/footprint/sections/06-div.webp",
       noteZh: "留白充裕的深黑过渡块强化极速响应与可审计性主题。",
       noteEn: "Spacious dark transition emphasizing rapid automated risk response and auditability."
     }

@@ -10,7 +10,7 @@ export const livekitScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://livekit.io/",
-      desktopImg: "/catalog/livekit/pages/home-desktop.jpg",
+      desktopImg: "/catalog/livekit/pages/home-desktop.webp",
       mobileImg: "/catalog/livekit/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -112,7 +112,7 @@ export const livekitScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://livekit.io/pricing",
-      desktopImg: "/catalog/livekit/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/livekit/pages/pricing-desktop.webp",
       mobileImg: "/catalog/livekit/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -191,7 +191,7 @@ export const livekitScrapedData: CatalogScrapedData = {
       nameEn: "Blurred Dark Header",
       selector: "<header>",
       bbox: "1440 × 114px (y: 0px)",
-      img: "/catalog/livekit/sections/01-header.jpg",
+      img: "/catalog/livekit/sections/01-header.webp",
       noteZh: "114px 高的暗黑顶栏含公告条、LiveKit 标、GitHub 计数与青色主按钮。",
       noteEn: "114px dark header combining announcement strip, wordmark, GitHub stars, and cyan CTA."
     },
@@ -202,7 +202,7 @@ export const livekitScrapedData: CatalogScrapedData = {
       nameEn: "Voice AI Hero Section",
       selector: "<div>",
       bbox: "1440 × 672px (y: 114px)",
-      img: "/catalog/livekit/sections/02-div.jpg",
+      img: "/catalog/livekit/sections/02-div.webp",
       noteZh: "48px 轻字重无衬线标题搭配克制 4px 按钮与电青暗光氛围。",
       noteEn: "48px light-weight headline framed by 4px controls and subtle cyan ambiance."
     },
@@ -213,7 +213,7 @@ export const livekitScrapedData: CatalogScrapedData = {
       nameEn: "Customer Logo Ribbon",
       selector: "<div>",
       bbox: "1440 × 130px (y: 786px)",
-      img: "/catalog/livekit/sections/03-div.jpg",
+      img: "/catalog/livekit/sections/03-div.webp",
       noteZh: "单色冷灰徽标整齐排列于 1px 细线框内。",
       noteEn: "Monochrome customer emblems aligned along a clean hairline ribbon."
     },
@@ -224,7 +224,7 @@ export const livekitScrapedData: CatalogScrapedData = {
       nameEn: "Live Audio Orb Showcase",
       selector: "<div>",
       bbox: "1440 × 610px (y: 916px)",
-      img: "/catalog/livekit/sections/04-div.jpg",
+      img: "/catalog/livekit/sections/04-div.webp",
       noteZh: "暗黑细框面板右侧点亮发光蓝青 3D 语音球体。",
       noteEn: "Hairline-framed demo spotlighting the radiant cyan 3D voice orb."
     },
@@ -235,7 +235,7 @@ export const livekitScrapedData: CatalogScrapedData = {
       nameEn: "Quickstart Code Walkthrough",
       selector: "<div>",
       bbox: "1440 × 739px (y: 1526px)",
-      img: "/catalog/livekit/sections/05-div.jpg",
+      img: "/catalog/livekit/sections/05-div.webp",
       noteZh: "等宽代码窗口展示极简 Agent 会话启动逻辑。",
       noteEn: "Clean monospace terminal preview showing minimal voice agent setup."
     },
@@ -246,7 +246,7 @@ export const livekitScrapedData: CatalogScrapedData = {
       nameEn: "Voice AI Stack Tabs",
       selector: "<section>",
       bbox: "1440 × 800px (y: 2265px)",
-      img: "/catalog/livekit/sections/06-section.jpg",
+      img: "/catalog/livekit/sections/06-section.webp",
       noteZh: "梳理语音识别、推理与合成的一体化实时链路。",
       noteEn: "Structured overview of real-time STT, reasoning, and synthesis components."
     }

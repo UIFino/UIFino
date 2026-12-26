@@ -8,7 +8,7 @@ export const grilliTypeSpec: CatalogBrandSpec = {
   name: "Grilli Type",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/grilli-type/cover.jpg",
+  coverImg: "/catalog/grilli-type/cover.webp",
   logoUrl: "/catalog/grilli-type/logo.png",
   platformLabel: "Web · Swiss Type Foundry",
   category: "Design",

@@ -8,7 +8,7 @@ export const lofreeSpec: CatalogBrandSpec = {
   name: "Lofree",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/lofree/cover.jpg",
+  coverImg: "/catalog/lofree/cover.webp",
   logoUrl: "/catalog/lofree/logo.png",
   platformLabel: "Web · Hardware",
   category: "Hardware",

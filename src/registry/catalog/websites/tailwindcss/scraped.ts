@@ -10,8 +10,8 @@ export const tailwindcssScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://tailwindcss.com/",
-      desktopImg: "/catalog/tailwindcss/pages/home-desktop.jpg",
-      mobileImg: "/catalog/tailwindcss/pages/home-mobile.jpg",
+      desktopImg: "/catalog/tailwindcss/pages/home-desktop.webp",
+      mobileImg: "/catalog/tailwindcss/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const tailwindcssScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://tailwindcss.com/docs",
-      desktopImg: "/catalog/tailwindcss/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/tailwindcss/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/tailwindcss/pages/docs-desktop.webp",
+      mobileImg: "/catalog/tailwindcss/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const tailwindcssScrapedData: CatalogScrapedData = {
       titleEn: "Showcase",
       path: "/showcase",
       url: "https://tailwindcss.com/showcase",
-      desktopImg: "/catalog/tailwindcss/pages/showcase-desktop.jpg",
-      mobileImg: "/catalog/tailwindcss/pages/showcase-mobile.jpg",
+      desktopImg: "/catalog/tailwindcss/pages/showcase-desktop.webp",
+      mobileImg: "/catalog/tailwindcss/pages/showcase-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -186,8 +186,8 @@ export const tailwindcssScrapedData: CatalogScrapedData = {
       titleEn: "Blog",
       path: "/blog",
       url: "https://tailwindcss.com/blog",
-      desktopImg: "/catalog/tailwindcss/pages/blog-desktop.jpg",
-      mobileImg: "/catalog/tailwindcss/pages/blog-mobile.jpg",
+      desktopImg: "/catalog/tailwindcss/pages/blog-desktop.webp",
+      mobileImg: "/catalog/tailwindcss/pages/blog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -239,7 +239,7 @@ export const tailwindcssScrapedData: CatalogScrapedData = {
       nameEn: "Crosshair & Hairline Header",
       selector: "<header>",
       bbox: "1440 × 57px (y: 0px)",
-      img: "/catalog/tailwindcss/sections/01-header.jpg",
+      img: "/catalog/tailwindcss/sections/01-header.webp",
       noteZh: "天青双浪标配 v4.3 胶囊，右侧 Plus 标签四角精雕天青色十字虚线准星。",
       noteEn: "57px hairline header featuring sky-400 mark, v4.3 badge, Ctrl+K pill, and crosshair-cornered Plus link."
     },
@@ -250,7 +250,7 @@ export const tailwindcssScrapedData: CatalogScrapedData = {
       nameEn: "Utility Ruler & Live Editor",
       selector: "<section>",
       bbox: "1440 × 840px (y: 57px)",
-      img: "/catalog/tailwindcss/sections/02-hero.jpg",
+      img: "/catalog/tailwindcss/sections/02-hero.webp",
       noteZh: "96px 400 字重主标题上方直接标出 `text-8xl tracking-tighter` 等宽类名，下方同屏并置暗色 HTML 与成品卡片。",
       noteEn: "96px 400-weight headline annotated with live Tailwind class names above a dark HTML pane and rendered card."
     },
@@ -261,7 +261,7 @@ export const tailwindcssScrapedData: CatalogScrapedData = {
       nameEn: "Hatched Gutter & 4-Col Logos",
       selector: "<section>",
       bbox: "1440 × 800px (y: 1161px)",
-      img: "/catalog/tailwindcss/sections/03-sponsors.jpg",
+      img: "/catalog/tailwindcss/sections/03-sponsors.webp",
       noteZh: "左右 45° 斜线阴影工程边槽内嵌通栏 1px 细网格，整齐排布四列高反差纯黑品牌标志。",
       noteEn: "45-degree diagonal hatched margin rails flanking a crisp 1px-divided 4-column monochrome logo matrix."
     },
@@ -272,7 +272,7 @@ export const tailwindcssScrapedData: CatalogScrapedData = {
       nameEn: "Isometric Icon & Breakpoints",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3035px)",
-      img: "/catalog/tailwindcss/sections/04-bento.jpg",
+      img: "/catalog/tailwindcss/sections/04-bento.webp",
       noteZh: "粉色眉标下嵌带点阵底纹的 Mobile / sm / md / lg 断点刻度尺与实时房源卡片。",
       noteEn: "Dot-grid responsive breakpoint ruler (`Mobile / sm / md / lg`) framing a rich Beach House listing card."
     },
@@ -283,7 +283,7 @@ export const tailwindcssScrapedData: CatalogScrapedData = {
       nameEn: "Dual-Pane Dark Compiler IDE",
       selector: "<section>",
       bbox: "1440 × 820px (y: 7403px)",
-      img: "/catalog/tailwindcss/sections/05-compiler.jpg",
+      img: "/catalog/tailwindcss/sections/05-compiler.webp",
       noteZh: "深石板黑（#0F172A）三窗格工作台同时呈现 HTML 源码、`Done in 12ms` 终端耗时与精简 CSS 产物。",
       noteEn: "3-pane #0F172A dark workbench displaying source HTML, `Done in 12ms` CLI output, and compiled `@layer utilities` CSS."
     },
@@ -294,7 +294,7 @@ export const tailwindcssScrapedData: CatalogScrapedData = {
       nameEn: "Hatched-Rail 3-Col Footer",
       selector: "<footer>",
       bbox: "1440 × 284px (y: 9890px)",
-      img: "/catalog/tailwindcss/sections/06-footer.jpg",
+      img: "/catalog/tailwindcss/sections/06-footer.webp",
       noteZh: "三列等宽纵向 1px 细线分割目录，两侧延续标志性的 45° 斜线工程边轨。",
       noteEn: "3 equal sitemap columns separated by vertical 1px hairlines and framed by 45-degree hatched gutters."
     }

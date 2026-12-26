@@ -99,7 +99,7 @@ export const pilotComScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://pilot.com/pricing",
-      desktopImg: "/catalog/pilot-com/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/pilot-com/pages/pricing-desktop.webp",
       mobileImg: "/catalog/pilot-com/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -178,7 +178,7 @@ export const pilotComScrapedData: CatalogScrapedData = {
       nameEn: "Deep Violet Global Navbar",
       selector: "<header>",
       bbox: "1440 × 88px (y: 0px)",
-      img: "/catalog/pilot-com/sections/01-header.jpg",
+      img: "/catalog/pilot-com/sections/01-header.webp",
       noteZh: "88px 深紫背景顶栏，纯白 pilot 徽标配暖黄 Get started 按钮对比清晰。",
       noteEn: "88px #281350 header pairing the crisp white Pilot wordmark with a high-contrast yellow CTA."
     },
@@ -189,7 +189,7 @@ export const pilotComScrapedData: CatalogScrapedData = {
       nameEn: "Deep Violet Hero & Ledger Stage",
       selector: '<section class="hero-stage">',
       bbox: "1440 × 760px (y: 88px)",
-      img: "/catalog/pilot-com/sections/02-hero.jpg",
+      img: "/catalog/pilot-com/sections/02-hero.webp",
       noteZh: "几何无衬线居中主标配真实损益表与 4.8 星口碑徽章，兼具现代感与财务信任。",
       noteEn: "Centered Euclid headline above crisp P&L dashboard previews and 4.8-star social proof."
     },
@@ -200,7 +200,7 @@ export const pilotComScrapedData: CatalogScrapedData = {
       nameEn: "Ice Blue Accounting Showcase",
       selector: '<section class="cyan-stage">',
       bbox: "1440 × 840px (y: 1220px)",
-      img: "/catalog/pilot-com/sections/03-platform.jpg",
+      img: "/catalog/pilot-com/sections/03-platform.webp",
       noteZh: "通透 #E7F9FF 冰蓝画布大幅柔化企业财税枯燥感，衬托清爽白色财务面板。",
       noteEn: "Airy #E7F9FF cyan wash softening complex bookkeeping workflows around crisp white UI cards."
     },
@@ -211,7 +211,7 @@ export const pilotComScrapedData: CatalogScrapedData = {
       nameEn: "Dedicated CPA Experts Row",
       selector: '<section class="experts-row">',
       bbox: "1440 × 840px (y: 4240px)",
-      img: "/catalog/pilot-com/sections/04-team.jpg",
+      img: "/catalog/pilot-com/sections/04-team.webp",
       noteZh: "纯白画布展示高亲和力真实财务专家肖像，强化 AI+专家双轮驱动心智。",
       noteEn: "Warm portrait photography of dedicated finance specialists underscoring human-backed accuracy."
     },
@@ -222,7 +222,7 @@ export const pilotComScrapedData: CatalogScrapedData = {
       nameEn: "Electric Violet CTA Banner",
       selector: '<section class="cta-violet">',
       bbox: "1440 × 840px (y: 8480px)",
-      img: "/catalog/pilot-com/sections/05-cta.jpg",
+      img: "/catalog/pilot-com/sections/05-cta.webp",
       noteZh: "高饱和 #5931DC 紫色转化卡搭配醒目亮黄主按钮与团队微笑人物，转化张力饱满。",
       noteEn: "Bold #5931DC violet conversion banner pairing warm photography with a clear yellow CTA."
     },
@@ -233,7 +233,7 @@ export const pilotComScrapedData: CatalogScrapedData = {
       nameEn: "White 5-Column Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 1572px (y: 9320px)",
-      img: "/catalog/pilot-com/sections/06-footer.jpg",
+      img: "/catalog/pilot-com/sections/06-footer.webp",
       noteZh: "宽裕留白的纯白五列页脚系统收纳服务方案、资源指南与安全声明。",
       noteEn: "Generously spaced 5-column white footer organizing services, guides, and legal links."
     }

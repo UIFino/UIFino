@@ -10,7 +10,7 @@ export const cerbosScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.cerbos.dev/",
-      desktopImg: "/catalog/cerbos/pages/home-desktop.jpg",
+      desktopImg: "/catalog/cerbos/pages/home-desktop.webp",
       mobileImg: "/catalog/cerbos/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -86,8 +86,8 @@ export const cerbosScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.cerbos.dev/pricing",
-      desktopImg: "/catalog/cerbos/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/cerbos/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/cerbos/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/cerbos/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -149,8 +149,8 @@ export const cerbosScrapedData: CatalogScrapedData = {
       titleEn: "How It Works",
       path: "/how-it-works",
       url: "https://www.cerbos.dev/how-it-works",
-      desktopImg: "/catalog/cerbos/pages/features-desktop.jpg",
-      mobileImg: "/catalog/cerbos/pages/features-mobile.jpg",
+      desktopImg: "/catalog/cerbos/pages/features-desktop.webp",
+      mobileImg: "/catalog/cerbos/pages/features-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -212,8 +212,8 @@ export const cerbosScrapedData: CatalogScrapedData = {
       titleEn: "Cerbos Hub",
       path: "/product-cerbos-hub",
       url: "https://www.cerbos.dev/product-cerbos-hub",
-      desktopImg: "/catalog/cerbos/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/cerbos/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/cerbos/pages/docs-desktop.webp",
+      mobileImg: "/catalog/cerbos/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -278,7 +278,7 @@ export const cerbosScrapedData: CatalogScrapedData = {
       nameEn: "CISO Benchmark Strip & White Navbar",
       selector: "<header>",
       bbox: "1440 × 132px (y: 0px)",
-      img: "/catalog/cerbos/sections/01-header.jpg",
+      img: "/catalog/cerbos/sections/01-header.webp",
       noteZh: "48px 炭黑报告下载横条搭配 84px 纯白顶栏，右侧并列细框试用与炭黑预约双按钮。",
       noteEn: "48px #1B1C1E promo bar above an 84px white navbar with guardian mascot logo and 8px dual CTAs."
     },
@@ -289,7 +289,7 @@ export const cerbosScrapedData: CatalogScrapedData = {
       nameEn: "Identity Governance Hero & Amber Card",
       selector: "<section>",
       bbox: "1440 × 1050px (y: 132px)",
-      img: "/catalog/cerbos/sections/02-section.jpg",
+      img: "/catalog/cerbos/sections/02-section.webp",
       noteZh: "60px 居中几何大标下接三视角选项卡，右侧暖黄礼盒跃出三头守护兽吉祥物与红绿策略标签。",
       noteEn: "60px Poppins headline above a 3-tab showcase card pairing security value props with the #FFC11E Cerbos mascot."
     },
@@ -300,7 +300,7 @@ export const cerbosScrapedData: CatalogScrapedData = {
       nameEn: "AI Over-Permission 'Show Salaries' Split",
       selector: "<section>",
       bbox: "1440 × 860px (y: 1190px)",
-      img: "/catalog/cerbos/sections/03-section.jpg",
+      img: "/catalog/cerbos/sections/03-section.webp",
       noteZh: "左列暖米色框图直观演示 AI 代理触发数据库敏感查询被拦截，右列四栏拆解权限失控风险。",
       noteEn: "Warm cream diagram illustrating blocked AI `Show salaries` queries beside 4 enterprise authorization risk rows."
     },
@@ -311,7 +311,7 @@ export const cerbosScrapedData: CatalogScrapedData = {
       nameEn: "Symmetrical 8-Use-Case AuthZ Hub",
       selector: "<section>",
       bbox: "1440 × 1040px (y: 2050px)",
-      img: "/catalog/cerbos/sections/04-section.jpg",
+      img: "/catalog/cerbos/sections/04-section.webp",
       noteZh: "虚线双圆环围绕中央琥珀黄守护兽盾牌，对称连接 AI 护栏与多租户权限八大能力及十四枚模型胶囊。",
       noteEn: "Dashed orbital rings around the #FFC11E Cerbos shield connecting 8 AI/enterprise use cases and 14 capability pills."
     },
@@ -322,7 +322,7 @@ export const cerbosScrapedData: CatalogScrapedData = {
       nameEn: "9 Compliance Badges & Live Audit Logs",
       selector: "<section>",
       bbox: "1440 × 1080px (y: 5320px)",
-      img: "/catalog/cerbos/sections/05-section.jpg",
+      img: "/catalog/cerbos/sections/05-section.webp",
       noteZh: "SOC 2、HIPAA、GDPR、DORA 等九枚圆形黑底认证徽章下方，左列审计要点、右列实时决策日志表。",
       noteEn: "Row of 9 circular compliance seals (SOC 2, HIPAA, DORA, FedRAMP) above a split Audit Logs decision table."
     },
@@ -333,7 +333,7 @@ export const cerbosScrapedData: CatalogScrapedData = {
       nameEn: "Warm Amber CTA & #F7F7F7 Sitemap Footer",
       selector: "<footer-cta>",
       bbox: "1440 × 1504px (y: 11360px)",
-      img: "/catalog/cerbos/sections/06-footer.jpg",
+      img: "/catalog/cerbos/sections/06-footer.webp",
       noteZh: "柔和琥珀黄渐变衬托四大核心卖点与双按钮，底部过渡至 #F7F7F7 浅灰多栏站点导航。",
       noteEn: "Soft amber gradient CTA banner with 4 checkmarks above a structured #F7F7F7 multi-column footer."
     }

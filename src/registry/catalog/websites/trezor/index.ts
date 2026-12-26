@@ -8,7 +8,7 @@ export const trezorSpec: CatalogBrandSpec = {
   name: "Trezor",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/trezor/cover.jpg",
+  coverImg: "/catalog/trezor/cover.webp",
   logoUrl: "/catalog/trezor/logo.png",
   platformLabel: "Web · Open-Source Crypto Hardware Wallet",
   category: "Crypto",

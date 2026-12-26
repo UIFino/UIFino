@@ -10,8 +10,8 @@ export const vapiScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://vapi.ai/",
-      desktopImg: "/catalog/vapi/pages/home-desktop.jpg",
-      mobileImg: "/catalog/vapi/pages/home-mobile.jpg",
+      desktopImg: "/catalog/vapi/pages/home-desktop.webp",
+      mobileImg: "/catalog/vapi/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,7 +86,7 @@ export const vapiScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://vapi.ai/pricing",
-      desktopImg: "/catalog/vapi/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/vapi/pages/pricing-desktop.webp",
       mobileImg: "/catalog/vapi/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -178,7 +178,7 @@ export const vapiScrapedData: CatalogScrapedData = {
       nameEn: "Green Strip & Navbar",
       selector: "<header>",
       bbox: "1440 × 112px (y: 0px)",
-      img: "/catalog/vapi/sections/01-header.jpg",
+      img: "/catalog/vapi/sections/01-header.webp",
       noteZh: "112px 双层顶栏，深绿公告条下方承载纯白导航、Vapi 字标与黑白双 CTA。",
       noteEn: "112px dual header combining a dark-emerald announcement bar with a clean white navbar."
     },
@@ -189,7 +189,7 @@ export const vapiScrapedData: CatalogScrapedData = {
       nameEn: "Emerald Aurora Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 112px)",
-      img: "/catalog/vapi/sections/02-hero.jpg",
+      img: "/catalog/vapi/sections/02-hero.webp",
       noteZh: "暗绿流体光晕背景衬托 80px 紧排白字标题与可交互语音通话演示框。",
       noteEn: "Flowing dark-emerald aurora backdrop framing the tight-tracked headline and live voice widget."
     },
@@ -200,7 +200,7 @@ export const vapiScrapedData: CatalogScrapedData = {
       nameEn: "Unified Platform UI",
       selector: "<section>",
       bbox: "1440 × 860px (y: 952px)",
-      img: "/catalog/vapi/sections/03-platform.jpg",
+      img: "/catalog/vapi/sections/03-platform.webp",
       noteZh: "纯白底板上左侧简洁陈述开发体验，右侧嵌置深炭暖橙语音代理监控面板。",
       noteEn: "Clean white band pairing concise developer copy with an embedded dark-amber agent dashboard."
     },
@@ -211,7 +211,7 @@ export const vapiScrapedData: CatalogScrapedData = {
       nameEn: "Mint CTA & Enterprise",
       selector: "<section>",
       bbox: "1440 × 860px (y: 1812px)",
-      img: "/catalog/vapi/sections/04-enterprise.jpg",
+      img: "/catalog/vapi/sections/04-enterprise.webp",
       noteZh: "高饱和薄荷绿（#62F6B5）横条与下方深色企业徽标栏形成鲜明视觉节奏切换。",
       noteEn: "Electric mint (#62F6B5) action strip creating crisp contrast above the dark logo bar and enterprise features."
     },
@@ -222,7 +222,7 @@ export const vapiScrapedData: CatalogScrapedData = {
       nameEn: "Customer Proof Cards",
       selector: "<section>",
       bbox: "1440 × 860px (y: 2672px)",
-      img: "/catalog/vapi/sections/05-customers.jpg",
+      img: "/catalog/vapi/sections/05-customers.webp",
       noteZh: "大比例实拍影像与暗色半透明遮罩衬托 Kavak、Unity、Intuit 规模化部署案例。",
       noteEn: "Full-bleed photography and dark overlay cards detailing Kavak, Unity, and Intuit deployments."
     },
@@ -233,7 +233,7 @@ export const vapiScrapedData: CatalogScrapedData = {
       nameEn: "KPI Strip & Dark Footer",
       selector: "<footer>",
       bbox: "1440 × 841px (y: 4480px)",
-      img: "/catalog/vapi/sections/06-footer.jpg",
+      img: "/catalog/vapi/sections/06-footer.webp",
       noteZh: "白底核心延迟与并发数据栏衔接纯黑目录页脚与醒目 Vapi 品牌字标。",
       noteEn: "White latency/scale metric row anchored by a pure-black sitemap footer and brand wordmark."
     }

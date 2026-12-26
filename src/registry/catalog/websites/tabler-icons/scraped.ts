@@ -73,7 +73,7 @@ export const tablerIconsScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://tabler.io/pricing",
-      desktopImg: "/catalog/tabler-icons/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/tabler-icons/pages/pricing-desktop.webp",
       mobileImg: "/catalog/tabler-icons/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -213,7 +213,7 @@ export const tablerIconsScrapedData: CatalogScrapedData = {
       nameEn: "Announcement & Top Navbar",
       selector: "<header>",
       bbox: "1440 × 101px (y: 0px)",
-      img: "/catalog/tabler-icons/sections/01-header.jpg",
+      img: "/catalog/tabler-icons/sections/01-header.webp",
       noteZh: "101px 高蓝色公告条与清爽白底顶栏组合，层次利落清晰。",
       noteEn: "101px blue release strip crowning the crisp white navigation bar."
     },
@@ -224,7 +224,7 @@ export const tablerIconsScrapedData: CatalogScrapedData = {
       nameEn: "Admin UI Hero Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 101px)",
-      img: "/catalog/tabler-icons/sections/02-header.jpg",
+      img: "/catalog/tabler-icons/sections/02-header.webp",
       noteZh: "48px 粗体几何标题配微立体内高光 #066FD1 蓝钮，直接呈现真实 UI 画面。",
       noteEn: "Bold 48px headline with beveled #066FD1 button crowning realistic admin components."
     },
@@ -235,7 +235,7 @@ export const tablerIconsScrapedData: CatalogScrapedData = {
       nameEn: "Modern Design Highlights",
       selector: "<div>",
       bbox: "1440 × 583px (y: 1154px)",
-      img: "/catalog/tabler-icons/sections/03-div.jpg",
+      img: "/catalog/tabler-icons/sections/03-div.webp",
       noteZh: "简洁细线图标搭配 14px 正文高效概括组件库设计优势。",
       noteEn: "Crisp outline icons paired with scannable 14px copy outlining core UI principles."
     },
@@ -246,7 +246,7 @@ export const tablerIconsScrapedData: CatalogScrapedData = {
       nameEn: "Multiple Dashboard Demos",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1737px)",
-      img: "/catalog/tabler-icons/sections/04-div.jpg",
+      img: "/catalog/tabler-icons/sections/04-div.webp",
       noteZh: "紧凑栅格展示垂直侧栏、顶栏导航、Fluid 宽屏等真实布局范例。",
       noteEn: "Compact gallery previewing sidebar, top-nav, boxed, and fluid dashboard templates."
     },
@@ -257,7 +257,7 @@ export const tablerIconsScrapedData: CatalogScrapedData = {
       nameEn: "Top-Notch UI Features",
       selector: "<div>",
       bbox: "1440 × 763px (y: 2789px)",
-      img: "/catalog/tabler-icons/sections/05-div.jpg",
+      img: "/catalog/tabler-icons/sections/05-div.webp",
       noteZh: "规整 1px #E5E5E5 细边卡片系统呈现图标、RTL、无障碍与 Sass 变量能力。",
       noteEn: "Structured #E5E5E5 bordered tiles highlighting icons, RTL, accessibility, and theming."
     },
@@ -268,7 +268,7 @@ export const tablerIconsScrapedData: CatalogScrapedData = {
       nameEn: "Admin Template Pricing",
       selector: "<div>",
       bbox: "1440 × 840px (y: 3552px)",
-      img: "/catalog/tabler-icons/sections/06-div.jpg",
+      img: "/catalog/tabler-icons/sections/06-div.webp",
       noteZh: "高对比蓝边主推方案清晰区隔免费开源与专业买断版。",
       noteEn: "Crisp #066FD1-highlighted tier cleanly separating open-source core from Pro bundles."
     }

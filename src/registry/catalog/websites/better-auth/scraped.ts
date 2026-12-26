@@ -10,8 +10,8 @@ export const betterAuthScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.better-auth.com/",
-      desktopImg: "/catalog/better-auth/pages/home-desktop.jpg",
-      mobileImg: "/catalog/better-auth/pages/home-mobile.jpg",
+      desktopImg: "/catalog/better-auth/pages/home-desktop.webp",
+      mobileImg: "/catalog/better-auth/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const betterAuthScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.better-auth.com/pricing",
-      desktopImg: "/catalog/better-auth/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/better-auth/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/better-auth/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/better-auth/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -147,8 +147,8 @@ export const betterAuthScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://www.better-auth.com/docs",
-      desktopImg: "/catalog/better-auth/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/better-auth/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/better-auth/pages/docs-desktop.webp",
+      mobileImg: "/catalog/better-auth/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -174,7 +174,7 @@ export const betterAuthScrapedData: CatalogScrapedData = {
       nameEn: "README Hero Canvas",
       selector: "<article>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/better-auth/sections/01-article.jpg",
+      img: "/catalog/better-auth/sections/01-article.webp",
       noteZh: "以极克制的黑白 1px 网格与 Geist 等宽标记塑造开源认证框架的技术诚意。",
       noteEn: "Restrained monochrome 1px grid and Geist Mono markers introducing an open-source auth framework."
     },
@@ -185,7 +185,7 @@ export const betterAuthScrapedData: CatalogScrapedData = {
       nameEn: "Plugin Capabilities",
       selector: "<section>",
       bbox: "1440 × 840px (y: 700px)",
-      img: "/catalog/better-auth/sections/02-features.jpg",
+      img: "/catalog/better-auth/sections/02-features.webp",
       noteZh: "紧凑清晰的细线分格列出多框架适配、邮箱密码与会话安全能力。",
       noteEn: "Crisp hairline cells enumerating framework adapters, email/password flows, and session security."
     },
@@ -196,7 +196,7 @@ export const betterAuthScrapedData: CatalogScrapedData = {
       nameEn: "Ecosystem & Code",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1500px)",
-      img: "/catalog/better-auth/sections/03-ecosystem.jpg",
+      img: "/catalog/better-auth/sections/03-ecosystem.webp",
       noteZh: "黑白反差代码片段配合清晰的插件调用演示，零视觉噪音。",
       noteEn: "High-contrast code snippets and plugin setup examples with zero decorative clutter."
     },
@@ -207,7 +207,7 @@ export const betterAuthScrapedData: CatalogScrapedData = {
       nameEn: "Dot-Matrix Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 2436px)",
-      img: "/catalog/better-auth/sections/04-footer.jpg",
+      img: "/catalog/better-auth/sections/04-footer.webp",
       noteZh: "底部以精致黑白像素点阵图形与单色目录收口首页。",
       noteEn: "Clean monochrome footer crowned with a restrained typographic dot-matrix graphic."
     },
@@ -218,7 +218,7 @@ export const betterAuthScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Pricing",
       selector: "<main>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/better-auth/sections/05-pricing.jpg",
+      img: "/catalog/better-auth/sections/05-pricing.webp",
       noteZh: "对称排布 $0、$20 与 Custom 三档方案，纯黑实色按钮确立焦点。",
       noteEn: "Balanced $0, $20, and Custom tiers with solid #0C0A09 primary buttons and crisp hairlines."
     },
@@ -229,7 +229,7 @@ export const betterAuthScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Docs Shell",
       selector: "<article>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/better-auth/sections/06-docs.jpg",
+      img: "/catalog/better-auth/sections/06-docs.webp",
       noteZh: "与官网同源的 Geist 单色文档布局，保持极高可读性与层次秩序。",
       noteEn: "Cohesive monochrome Geist documentation shell maximizing legibility and structural clarity."
     }

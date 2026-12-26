@@ -10,8 +10,8 @@ export const zeroFastingScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://zerolongevity.com/",
-      desktopImg: "/catalog/zero-fasting/pages/home-desktop.jpg",
-      mobileImg: "/catalog/zero-fasting/pages/home-mobile.jpg",
+      desktopImg: "/catalog/zero-fasting/pages/home-desktop.webp",
+      mobileImg: "/catalog/zero-fasting/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const zeroFastingScrapedData: CatalogScrapedData = {
       nameEn: "Coral-Red Hero & Dual Phones",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/zero-fasting/sections/01-hero.jpg",
+      img: "/catalog/zero-fasting/sections/01-hero.webp",
       noteZh: "满幅 #FF4130 朱红配 100px 窄体超粗白标，以高能量运动感直击核心卖点。",
       noteEn: "Full-bleed #FF4130 coral-red canvas framing a 100px condensed white headline and crisp store buttons."
     },
@@ -113,7 +113,7 @@ export const zeroFastingScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Fasting Feature Split",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2000px)",
-      img: "/catalog/zero-fasting/sections/02-features.jpg",
+      img: "/catalog/zero-fasting/sections/02-features.webp",
       noteZh: "纯暗 #1A1A1A 底板凸显环形计时器 UI 与高亮绿/橙状态圆环，阅读对比度极高。",
       noteEn: "Deep #1A1A1A charcoal backing highlighting circular fasting timer graphics with crisp glowing ring accents."
     },
@@ -124,7 +124,7 @@ export const zeroFastingScrapedData: CatalogScrapedData = {
       nameEn: "White Reviews & Testimonials",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4850px)",
-      img: "/catalog/zero-fasting/sections/03-reviews.jpg",
+      img: "/catalog/zero-fasting/sections/03-reviews.webp",
       noteZh: "切换回明亮 #FFFFFF 纯白底色，以暖橙星标与精炼引语强化产品公信力。",
       noteEn: "Crisp #FFFFFF light interlude showcasing verified star ratings and concise member stories."
     },
@@ -135,7 +135,7 @@ export const zeroFastingScrapedData: CatalogScrapedData = {
       nameEn: "Coral CTA Slab & Dark Footer",
       selector: "<footer>",
       bbox: "1440 × 921px (y: 6540px)",
-      img: "/catalog/zero-fasting/sections/04-footer.jpg",
+      img: "/catalog/zero-fasting/sections/04-footer.webp",
       noteZh: "高反差朱红圆角下载横幅衔接深炭灰多栏页脚，完成从情绪号召到站内导航的收束。",
       noteEn: "Vibrant #FF4130 closing download slab anchored directly over the matte dark multi-column footer."
     }

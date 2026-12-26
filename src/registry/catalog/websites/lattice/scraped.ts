@@ -10,7 +10,7 @@ export const latticeScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://lattice.com/",
-      desktopImg: "/catalog/lattice/pages/home-desktop.jpg",
+      desktopImg: "/catalog/lattice/pages/home-desktop.webp",
       mobileImg: "/catalog/lattice/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -86,8 +86,8 @@ export const latticeScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://lattice.com/pricing",
-      desktopImg: "/catalog/lattice/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/lattice/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/lattice/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/lattice/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -139,7 +139,7 @@ export const latticeScrapedData: CatalogScrapedData = {
       nameEn: "People + AI Aurora Hero",
       selector: "<section>",
       bbox: "1440 × 722px (y: 0px)",
-      img: "/catalog/lattice/sections/01-header.jpg",
+      img: "/catalog/lattice/sections/01-header.webp",
       noteZh: "紧凑负字距展示大标题配薄荷绿圆角按钮与柔晕产品视窗，传递温暖现代感。",
       noteEn: "Tight display typography beside a vibrant mint-and-sky UI preview with rounded geometry."
     },
@@ -150,7 +150,7 @@ export const latticeScrapedData: CatalogScrapedData = {
       nameEn: "Pastel Performance Suite",
       selector: "<section>",
       bbox: "1440 × 840px (y: 722px)",
-      img: "/catalog/lattice/sections/02-section.jpg",
+      img: "/catalog/lattice/sections/02-section.webp",
       noteZh: "采用柔和天蓝与薄荷绿浅底分区，层次分明地呈现绩效评估与目标追踪。",
       noteEn: "Color-coded sky and mint blocks organizing goals, reviews, and manager dashboards."
     },
@@ -161,7 +161,7 @@ export const latticeScrapedData: CatalogScrapedData = {
       nameEn: "Personal AI Agent Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1857px)",
-      img: "/catalog/lattice/sections/03-section.jpg",
+      img: "/catalog/lattice/sections/03-section.webp",
       noteZh: "纯白大留白背景托举轻量渐变边框 AI 对话界面，清晰呈现分析与建议卡。",
       noteEn: "Generous white space framing the AI agent workspace and structured insight cards."
     },
@@ -172,7 +172,7 @@ export const latticeScrapedData: CatalogScrapedData = {
       nameEn: "Everyday Habits Band",
       selector: "<section>",
       bbox: "1440 × 694px (y: 3027px)",
-      img: "/catalog/lattice/sections/04-section.jpg",
+      img: "/catalog/lattice/sections/04-section.webp",
       noteZh: "暖灰白（#FAF8F8）柔底结合糖果色标签区分 1:1 会议、表扬与即时反馈。",
       noteEn: "Warm off-white (#FAF8F8) stage highlighting 1:1s, praise, and continuous feedback."
     },
@@ -183,7 +183,7 @@ export const latticeScrapedData: CatalogScrapedData = {
       nameEn: "Top Performers Reviews",
       selector: "<section>",
       bbox: "1440 × 780px (y: 3721px)",
-      img: "/catalog/lattice/sections/05-section.jpg",
+      img: "/catalog/lattice/sections/05-section.webp",
       noteZh: "三列真人头像证言卡片配合品牌标志与量化成效指标，结构克制可读。",
       noteEn: "Three-column executive quotes with portrait thumbnails and measurable HR outcomes."
     },
@@ -194,7 +194,7 @@ export const latticeScrapedData: CatalogScrapedData = {
       nameEn: "Indigo Integration Strip",
       selector: "<section>",
       bbox: "1440 × 548px (y: 4501px)",
-      img: "/catalog/lattice/sections/06-section.jpg",
+      img: "/catalog/lattice/sections/06-section.webp",
       noteZh: "全站唯一高饱和靛紫渐变横幅集中陈列常用办公集成图标，制造强烈节奏锚点。",
       noteEn: "Signature saturated indigo band clustering ecosystem icons as a bold visual anchor."
     }

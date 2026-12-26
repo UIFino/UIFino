@@ -10,7 +10,7 @@ export const meilisearchScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.meilisearch.com/",
-      desktopImg: "/catalog/meilisearch/pages/home-desktop.jpg",
+      desktopImg: "/catalog/meilisearch/pages/home-desktop.webp",
       mobileImg: "/catalog/meilisearch/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -99,7 +99,7 @@ export const meilisearchScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.meilisearch.com/pricing",
-      desktopImg: "/catalog/meilisearch/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/meilisearch/pages/pricing-desktop.webp",
       mobileImg: "/catalog/meilisearch/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -165,7 +165,7 @@ export const meilisearchScrapedData: CatalogScrapedData = {
       nameEn: "Frosted Violet Header",
       selector: "<header>",
       bbox: "1440 × 80px (y: 0px)",
-      img: "/catalog/meilisearch/sections/01-header.jpg",
+      img: "/catalog/meilisearch/sections/01-header.webp",
       noteZh: "80px 高毛玻璃导航配 Meilisearch 霓虹渐变标与快捷操作。",
       noteEn: "80px frosted violet header showcasing the gradient slash emblem."
     },
@@ -176,7 +176,7 @@ export const meilisearchScrapedData: CatalogScrapedData = {
       nameEn: "Unified Search Hero",
       selector: "<section>",
       bbox: "1440 × 395px (y: 80px)",
-      img: "/catalog/meilisearch/sections/02-section.jpg",
+      img: "/catalog/meilisearch/sections/02-section.webp",
       noteZh: "紫光氛围上凸显 48px Poppins 粗体定位宣言。",
       noteEn: "48px Poppins headline radiating over a deep violet glow."
     },
@@ -187,7 +187,7 @@ export const meilisearchScrapedData: CatalogScrapedData = {
       nameEn: "Next-Gen Search Bento",
       selector: "<section>",
       bbox: "1440 × 900px (y: 1180px)",
-      img: "/catalog/meilisearch/sections/03-bento.jpg",
+      img: "/catalog/meilisearch/sections/03-bento.webp",
       noteZh: "10% 透明白细框卡片密集呈现低延迟混合检索与开发体验。",
       noteEn: "Translucent hairline bento grid spotlighting speed and hybrid search."
     },
@@ -198,7 +198,7 @@ export const meilisearchScrapedData: CatalogScrapedData = {
       nameEn: "SDK Integration Code",
       selector: "<section>",
       bbox: "1440 × 860px (y: 4200px)",
-      img: "/catalog/meilisearch/sections/04-integrate.jpg",
+      img: "/catalog/meilisearch/sections/04-integrate.webp",
       noteZh: "清晰语法高亮示例阐明数行代码快速上线检索服务。",
       noteEn: "Syntax-highlighted snippet cards illustrating rapid API onboarding."
     },
@@ -209,7 +209,7 @@ export const meilisearchScrapedData: CatalogScrapedData = {
       nameEn: "Adoption Metric Band",
       selector: "<section>",
       bbox: "1440 × 820px (y: 5300px)",
-      img: "/catalog/meilisearch/sections/05-stats.jpg",
+      img: "/catalog/meilisearch/sections/05-stats.webp",
       noteZh: "醒目粗体数字直观印证全球开发者信赖与部署规模。",
       noteEn: "Bold metric display quantifying global adoption and open-source stars."
     },
@@ -220,7 +220,7 @@ export const meilisearchScrapedData: CatalogScrapedData = {
       nameEn: "Dark Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 920px (y: 6790px)",
-      img: "/catalog/meilisearch/sections/06-footer.jpg",
+      img: "/catalog/meilisearch/sections/06-footer.webp",
       noteZh: "完整归档产品能力、文档手册、社群与合规信息。",
       noteEn: "Complete multi-column dark footer indexing docs, community, and legal links."
     }

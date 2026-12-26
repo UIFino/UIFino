@@ -86,8 +86,8 @@ export const navanScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://navan.com/pricing",
-      desktopImg: "/catalog/navan/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/navan/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/navan/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/navan/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -139,7 +139,7 @@ export const navanScrapedData: CatalogScrapedData = {
       nameEn: "Plum Strip & Split Hero",
       selector: '<section class="hero">',
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/navan/sections/01-hero.jpg",
+      img: "/catalog/navan/sections/01-hero.webp",
       noteZh: "深紫公告带与纯白顶栏搭配 45px 标题与真实商务旅行摄影，权威又亲和。",
       noteEn: "Royal-plum banner and white navbar framing a confident split hero with real travel photography."
     },
@@ -150,7 +150,7 @@ export const navanScrapedData: CatalogScrapedData = {
       nameEn: "All-in-One Travel Suite",
       selector: '<section class="suite">',
       bbox: "1440 × 880px (y: 1040px)",
-      img: "/catalog/navan/sections/02-suite.jpg",
+      img: "/catalog/navan/sections/02-suite.webp",
       noteZh: "柔和浅紫灰背景承托清晰的机酒预订与费用报销 UI 预览卡片。",
       noteEn: "Soft lavender surfaces showcasing clean flight-booking and expense UI panels."
     },
@@ -161,7 +161,7 @@ export const navanScrapedData: CatalogScrapedData = {
       nameEn: "Corporate Cards & Controls",
       selector: '<section class="cards">',
       bbox: "1440 × 900px (y: 2060px)",
-      img: "/catalog/navan/sections/03-cards.jpg",
+      img: "/catalog/navan/sections/03-cards.webp",
       noteZh: "圆角浅底卡直观对比预算策略、实体卡消费与实时审批流程。",
       noteEn: "Rounded light cards illustrating spend policies, cards, and instant approvals."
     },
@@ -172,7 +172,7 @@ export const navanScrapedData: CatalogScrapedData = {
       nameEn: "Dark AI Assistant Stage",
       selector: '<section class="ai-stage">',
       bbox: "1440 × 880px (y: 4120px)",
-      img: "/catalog/navan/sections/04-dark-ai.jpg",
+      img: "/catalog/navan/sections/04-dark-ai.webp",
       noteZh: "在纯白页面切入深紫黑 AI 聊天演示块，精准聚焦智能化产品亮点。",
       noteEn: "High-contrast dark-plum AI conversation spotlight breaking up the airy white scroll."
     },
@@ -183,7 +183,7 @@ export const navanScrapedData: CatalogScrapedData = {
       nameEn: "Savings Steps & Proof",
       selector: '<section class="proof">',
       bbox: "1440 × 900px (y: 5900px)",
-      img: "/catalog/navan/sections/05-proof.jpg",
+      img: "/catalog/navan/sections/05-proof.webp",
       noteZh: "醒目粗体编号配合清晰收益数据，增强企业级购买决策信心。",
       noteEn: "Bold numbered savings milestones paired with authentic enterprise storytelling."
     },
@@ -194,7 +194,7 @@ export const navanScrapedData: CatalogScrapedData = {
       nameEn: "Deep Plum Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 1316px (y: 9400px)",
-      img: "/catalog/navan/sections/06-footer.jpg",
+      img: "/catalog/navan/sections/06-footer.webp",
       noteZh: "厚重 #15002C 皇家紫收束转化带、评奖徽章与完整多列站点地图。",
       noteEn: "Substantial #15002C plum footer unifying closing CTA, award badges, and sitemap columns."
     }

@@ -8,7 +8,7 @@ export const stripePressSpec: CatalogBrandSpec = {
   name: "Stripe Press",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/stripe-press/cover.jpg",
+  coverImg: "/catalog/stripe-press/cover.webp",
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 56" fill="none"><path d="M26.5 4C15.2 4 8 10.4 8 18.8c0 7.6 5.8 11.4 13.8 14.2 6.2 2.2 8.6 4.1 8.6 7.4 0 3.8-3.5 6.2-8.8 6.2-5.1 0-9.6-2.1-12.6-5.2L4.8 46c4.1 4 10.2 6 16.8 6 11.6 0 18.4-6.1 18.4-14.8 0-7.9-5.6-11.8-14.2-14.8-5.9-2.1-8.2-3.8-8.2-6.9 0-3.4 3.2-5.6 8.2-5.6 4.3 0 8.1 1.6 10.8 4.1l4.1-4.5C37 6.2 32.1 4 26.5 4Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M13.5 10.5 29.5 45.5" stroke="currentColor" stroke-width="1.8" stroke-opacity="0.55"/></svg>',
   platformLabel: "Web · Media",

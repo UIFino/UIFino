@@ -8,7 +8,7 @@ export const rabbitTechSpec: CatalogBrandSpec = {
   name: "rabbit",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/rabbit-tech/cover.jpg",
+  coverImg: "/catalog/rabbit-tech/cover.webp",
   logoUrl: "/catalog/rabbit-tech/logo.png",
   platformLabel: "Web · AI Hardware & Ambient OS",
   category: "Hardware",

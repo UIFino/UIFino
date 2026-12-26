@@ -10,7 +10,7 @@ export const gitbookScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.gitbook.com/",
-      desktopImg: "/catalog/gitbook/pages/home-desktop.jpg",
+      desktopImg: "/catalog/gitbook/pages/home-desktop.webp",
       mobileImg: "/catalog/gitbook/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -152,7 +152,7 @@ export const gitbookScrapedData: CatalogScrapedData = {
       nameEn: "Ribbon Hero Section",
       selector: "<main>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/gitbook/sections/01-main.jpg",
+      img: "/catalog/gitbook/sections/01-main.webp",
       noteZh: "90px 紧字距大标题与高饱和 #FE551B 流动丝带交错，塑造极具辨识度的第一印象。",
       noteEn: "90px tight-tracked display headline layered over a sweeping #FE551B sculptural ribbon."
     },
@@ -163,7 +163,7 @@ export const gitbookScrapedData: CatalogScrapedData = {
       nameEn: "Agent Setup Showcase",
       selector: "<section>",
       bbox: "1440 × 900px (y: 1400px)",
-      img: "/catalog/gitbook/sections/02-agents.jpg",
+      img: "/catalog/gitbook/sections/02-agents.webp",
       noteZh: "清晰展示通过 MCP 将 GitBook 知识库接入开发与 AI 代理工作流的步骤。",
       noteEn: "Demonstrates connecting GitBook documentation directly to AI agents via MCP."
     },
@@ -174,7 +174,7 @@ export const gitbookScrapedData: CatalogScrapedData = {
       nameEn: "Automated Docs Workflow",
       selector: "<section>",
       bbox: "1440 × 900px (y: 2450px)",
-      img: "/catalog/gitbook/sections/03-workflow.jpg",
+      img: "/catalog/gitbook/sections/03-workflow.webp",
       noteZh: "利用浅暖灰底卡片 contrast 呈现代码提交与文档审阅的闭环流程。",
       noteEn: "Crisp warm-stone panels visualizing continuous docs review tied to engineering commits."
     },
@@ -185,7 +185,7 @@ export const gitbookScrapedData: CatalogScrapedData = {
       nameEn: "Live Docs Architecture",
       selector: "<section>",
       bbox: "1440 × 900px (y: 3600px)",
-      img: "/catalog/gitbook/sections/04-system.jpg",
+      img: "/catalog/gitbook/sections/04-system.webp",
       noteZh: "以极简橙色线条与模块图示解释内容同步、多语言与版本发布体系。",
       noteEn: "Minimal orange accents and modular cards illustrating sync, localization, and releases."
     },
@@ -196,7 +196,7 @@ export const gitbookScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Trust & Cases",
       selector: "<section>",
       bbox: "1440 × 900px (y: 4700px)",
-      img: "/catalog/gitbook/sections/05-enterprise.jpg",
+      img: "/catalog/gitbook/sections/05-enterprise.webp",
       noteZh: "汇聚知名科技团队标识、规模化指标与安全合规说明。",
       noteEn: "Unites enterprise brand logos, reliability stats, and security compliance highlights."
     },
@@ -207,7 +207,7 @@ export const gitbookScrapedData: CatalogScrapedData = {
       nameEn: "Closing CTA & Footer",
       selector: "<footer>",
       bbox: "1440 × 927px (y: 7000px)",
-      img: "/catalog/gitbook/sections/06-footer.jpg",
+      img: "/catalog/gitbook/sections/06-footer.webp",
       noteZh: "干练双栏收尾 CTA 紧接秩序井然的四列站点地图页脚。",
       noteEn: "Tight conversion callout sitting cleanly above a balanced multi-column footer."
     }

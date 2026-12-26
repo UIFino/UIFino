@@ -10,8 +10,8 @@ export const busuuScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.busuu.com/",
-      desktopImg: "/catalog/busuu/pages/home-desktop.jpg",
-      mobileImg: "/catalog/busuu/pages/home-mobile.jpg",
+      desktopImg: "/catalog/busuu/pages/home-desktop.webp",
+      mobileImg: "/catalog/busuu/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const busuuScrapedData: CatalogScrapedData = {
       nameEn: "Sky-Blue Hero & Mint Pill CTA",
       selector: "<section>",
       bbox: "1440 × 621px (y: 0px)",
-      img: "/catalog/busuu/sections/01-header.jpg",
+      img: "/catalog/busuu/sections/01-header.webp",
       noteZh: "高纯度海蓝背景托起 40px 粗标与 #11EE92 薄荷绿胶囊主按钮，右侧展示温暖真实的语言学习气泡。",
       noteEn: "Vibrant blue stage uniting 40px bold copy, a #11EE92 mint pill CTA, and friendly native-speaker portrait bubbles."
     },
@@ -113,7 +113,7 @@ export const busuuScrapedData: CatalogScrapedData = {
       nameEn: "Circular Language Flag Picker",
       selector: "<section>",
       bbox: "1440 × 422px (y: 621px)",
-      img: "/catalog/busuu/sections/02-header.jpg",
+      img: "/catalog/busuu/sections/02-header.webp",
       noteZh: "纯洁冰蓝浅底（#F2F7FD）整齐排列多国圆形旗标入口，直观降低选课决策阻力。",
       noteEn: "Clean ice-white surface presenting circular language flags for zero-friction onboarding."
     },
@@ -124,7 +124,7 @@ export const busuuScrapedData: CatalogScrapedData = {
       nameEn: "Community Peer-Feedback Row",
       selector: "<article>",
       bbox: "1440 × 388px (y: 1043px)",
-      img: "/catalog/busuu/sections/03-article.jpg",
+      img: "/catalog/busuu/sections/03-article.webp",
       noteZh: "左文右图直观展示真实母语者语音/写作批改气泡界面，强化社交化学习差异。",
       noteEn: "Split feature highlighting real-time corrections from native speakers across an airy canvas."
     },
@@ -135,7 +135,7 @@ export const busuuScrapedData: CatalogScrapedData = {
       nameEn: "Confidence & Progress Feature",
       selector: "<article>",
       bbox: "1440 × 394px (y: 1431px)",
-      img: "/catalog/busuu/sections/04-article.jpg",
+      img: "/catalog/busuu/sections/04-article.webp",
       noteZh: "清爽插画配合简洁粗体短句，清晰说明 CEFR 分级学习路径。",
       noteEn: "Clean left-aligned visuals demonstrating structured proficiency milestones and guided review."
     },
@@ -146,7 +146,7 @@ export const busuuScrapedData: CatalogScrapedData = {
       nameEn: "Real-Life Scenario Showcase",
       selector: "<article>",
       bbox: "1440 × 558px (y: 1825px)",
-      img: "/catalog/busuu/sections/05-article.jpg",
+      img: "/catalog/busuu/sections/05-article.webp",
       noteZh: "搭配移动端实景视频卡片展示职场与旅行高频口语练习。",
       noteEn: "Mobile lesson previews framing practical travel and workplace conversations."
     },
@@ -157,7 +157,7 @@ export const busuuScrapedData: CatalogScrapedData = {
       nameEn: "Study Modes & 120M Proof",
       selector: "<article>",
       bbox: "1440 × 840px (y: 2383px)",
-      img: "/catalog/busuu/sections/06-article.jpg",
+      img: "/catalog/busuu/sections/06-article.webp",
       noteZh: "过渡至 120M 全球学习者规模数据与深海蓝转化带，完成强信任收口。",
       noteEn: "Transitions from flexible study tools into 120M learner proof and a bold award-winning callout band."
     }

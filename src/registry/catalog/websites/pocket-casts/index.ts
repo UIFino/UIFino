@@ -8,7 +8,7 @@ export const pocketCastsSpec: CatalogBrandSpec = {
   name: "Pocket Casts",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/pocket-casts/cover.jpg",
+  coverImg: "/catalog/pocket-casts/cover.webp",
   logoUrl: "/catalog/pocket-casts/logo.png",
   platformLabel: "Web · Podcast Listening App",
   category: "Media",

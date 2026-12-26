@@ -8,7 +8,7 @@ export const flightySpec: CatalogBrandSpec = {
   name: "Flighty",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/flighty/cover.jpg",
+  coverImg: "/catalog/flighty/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" fill=\"#050408\"/><path d=\"M17.2 7.2c.4-.4.3-1-.2-1.1-.4-.1-.9.1-1.3.4l-2.6 2.1-5.4-1.5-1.2 1.2 4.3 2.5-2.1 2.1-1.9-.3-.9.9 2.3 1.1 1.1 2.3.9-.9-.3-1.9 2.1-2.1 2.5 4.3 1.2-1.2-1.5-5.4 2.1-2.6c.3-.4.5-.9.4-1.3Z\" fill=\"#FFFFFF\"/></svg>",
   platformLabel: "Live Aviation & Flight Tracker",
   category: "Consumer & Travel",

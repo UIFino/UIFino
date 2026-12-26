@@ -10,8 +10,8 @@ export const radixUiScrapedData: CatalogScrapedData = {
       titleEn: "Themes",
       path: "/",
       url: "https://www.radix-ui.com/",
-      desktopImg: "/catalog/radix-ui/pages/home-desktop.jpg",
-      mobileImg: "/catalog/radix-ui/pages/home-mobile.jpg",
+      desktopImg: "/catalog/radix-ui/pages/home-desktop.webp",
+      mobileImg: "/catalog/radix-ui/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -60,8 +60,8 @@ export const radixUiScrapedData: CatalogScrapedData = {
       titleEn: "Primitives",
       path: "/primitives",
       url: "https://www.radix-ui.com/primitives",
-      desktopImg: "/catalog/radix-ui/pages/primitives-desktop.jpg",
-      mobileImg: "/catalog/radix-ui/pages/primitives-mobile.jpg",
+      desktopImg: "/catalog/radix-ui/pages/primitives-desktop.webp",
+      mobileImg: "/catalog/radix-ui/pages/primitives-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -123,8 +123,8 @@ export const radixUiScrapedData: CatalogScrapedData = {
       titleEn: "Colors",
       path: "/colors",
       url: "https://www.radix-ui.com/colors",
-      desktopImg: "/catalog/radix-ui/pages/colors-desktop.jpg",
-      mobileImg: "/catalog/radix-ui/pages/colors-mobile.jpg",
+      desktopImg: "/catalog/radix-ui/pages/colors-desktop.webp",
+      mobileImg: "/catalog/radix-ui/pages/colors-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -186,8 +186,8 @@ export const radixUiScrapedData: CatalogScrapedData = {
       titleEn: "Icons",
       path: "/icons",
       url: "https://www.radix-ui.com/icons",
-      desktopImg: "/catalog/radix-ui/pages/icons-desktop.jpg",
-      mobileImg: "/catalog/radix-ui/pages/icons-mobile.jpg",
+      desktopImg: "/catalog/radix-ui/pages/icons-desktop.webp",
+      mobileImg: "/catalog/radix-ui/pages/icons-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -252,7 +252,7 @@ export const radixUiScrapedData: CatalogScrapedData = {
       nameEn: "Black-Pill Product Switcher",
       selector: "<header>",
       bbox: "1440 × 48px (y: 0px)",
-      img: "/catalog/radix-ui/sections/01-header.jpg",
+      img: "/catalog/radix-ui/sections/01-header.webp",
       noteZh: "左侧几何圆方半圆品牌标与 WorkOS 背书并置，中央用 #1C2024 实心黑胶囊清晰高亮当前所属产品线。",
       noteEn: "Geometric Radix mark + WorkOS lockup left, centered #1C2024 solid pill active indicator across four product lines."
     },
@@ -263,7 +263,7 @@ export const radixUiScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Serif & Live UI Split",
       selector: "<section>",
       bbox: "1440 × 830px (y: 48px)",
-      img: "/catalog/radix-ui/sections/02-hero.jpg",
+      img: "/catalog/radix-ui/sections/02-hero.webp",
       noteZh: "66px Adobe Text Pro 衬线标题配白底 Söhne Mono 代码窗，右侧在斜切粉紫柔雾上悬浮真实可交互业务卡片。",
       noteEn: "66px Adobe Text Pro serif title + crisp Söhne Mono snippet balanced against live Radix Themes UI cards."
     },
@@ -274,7 +274,7 @@ export const radixUiScrapedData: CatalogScrapedData = {
       nameEn: "Dropdown Accessibility Rings",
       selector: "<section>",
       bbox: "1440 × 840px (/primitives y: 2020px)",
-      img: "/catalog/radix-ui/sections/03-showcase.jpg",
+      img: "/catalog/radix-ui/sections/03-showcase.webp",
       noteZh: "顶部 130M+ 衬线数字带下方，用极淡同心圆环与薄荷绿勾选标拆解键盘导航、模态锁定等底层工程细节。",
       noteEn: "130M+ serif stat strip above concentric rings annotating keyboard navigation and modal focus management."
     },
@@ -285,7 +285,7 @@ export const radixUiScrapedData: CatalogScrapedData = {
       nameEn: "Pastel-Backed Primitive Cards",
       selector: "<section>",
       bbox: "1440 × 830px (/primitives y: 64px)",
-      img: "/catalog/radix-ui/sections/04-primitives.jpg",
+      img: "/catalog/radix-ui/sections/04-primitives.webp",
       noteZh: "低饱和度粉紫、粉蓝、青绿柔光块烘托纯白无冗余装饰的 Dialog / Dropdown / Popover 几何浮层。",
       noteEn: "Soft pastel gradient tiles framing crisp white Dialog, Dropdown Menu, and Popover primitive specimens."
     },
@@ -296,7 +296,7 @@ export const radixUiScrapedData: CatalogScrapedData = {
       nameEn: "12-Step Functional Color Scale",
       selector: "<section>",
       bbox: "1440 × 830px (/colors y: 64px)",
-      img: "/catalog/radix-ui/sections/05-colors.jpg",
+      img: "/catalog/radix-ui/sections/05-colors.webp",
       noteZh: "行业教科书级的 1～12 阶色彩用途标尺表头，从中性 Gray/Mauve/Slate 平滑过渡至高饱和语义色。",
       noteEn: "Canonical 1–12 functional step header mapping Gray, Mauve, Slate, Sage, and Tomato scales to exact UI roles."
     },
@@ -307,7 +307,7 @@ export const radixUiScrapedData: CatalogScrapedData = {
       nameEn: "Drafting Guides & 15x15 Icons",
       selector: "<section>",
       bbox: "1440 × 830px (/icons y: 64px)",
-      img: "/catalog/radix-ui/sections/06-icons.jpg",
+      img: "/catalog/radix-ui/sections/06-icons.webp",
       noteZh: "青粉双色 1px 几何构造延长线贯穿标题，下方纯白标本纸整齐排布像素对齐的 15×15 线性图标。",
       noteEn: "Mint and rose 1px drafting construction lines framing the 66px serif title above a crisp 15x15 icon sheet."
     }

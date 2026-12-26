@@ -8,7 +8,7 @@ export const refactoringUiSpec: CatalogBrandSpec = {
   name: "Refactoring UI",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/refactoring-ui/cover.jpg",
+  coverImg: "/catalog/refactoring-ui/cover.webp",
   logoUrl: "/catalog/refactoring-ui/logo.png",
   platformLabel: "Web · Practical UI Design Book",
   category: "Education",

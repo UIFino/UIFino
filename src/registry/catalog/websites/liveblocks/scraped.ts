@@ -11,7 +11,7 @@ export const liveblocksScrapedData: CatalogScrapedData = {
       path: "/",
       url: "https://liveblocks.io/",
       desktopImg: "/catalog/liveblocks/pages/home-desktop.jpg",
-      mobileImg: "/catalog/liveblocks/pages/home-mobile.jpg",
+      mobileImg: "/catalog/liveblocks/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -251,8 +251,8 @@ export const liveblocksScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://liveblocks.io/docs",
-      desktopImg: "/catalog/liveblocks/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/liveblocks/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/liveblocks/pages/docs-desktop.webp",
+      mobileImg: "/catalog/liveblocks/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -317,7 +317,7 @@ export const liveblocksScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Navbar",
       selector: "<header>",
       bbox: "1440 × 80px (y: 0px)",
-      img: "/catalog/liveblocks/sections/01-header.jpg",
+      img: "/catalog/liveblocks/sections/01-header.webp",
       noteZh: "80px 纯黑透明导航条配双三角徽标与锐利 6px 反白 Get started 按钮。",
       noteEn: "80px #000000 top bar pairing the interlocking Liveblocks mark with a crisp 6px inverted CTA."
     },
@@ -328,7 +328,7 @@ export const liveblocksScrapedData: CatalogScrapedData = {
       nameEn: "Realtime Hero Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 80px)",
-      img: "/catalog/liveblocks/sections/02-div.jpg",
+      img: "/catalog/liveblocks/sections/02-div.webp",
       noteZh: "60px 紧字距 Suisse Int'l 大标题悬于冷色微光弧线之上，视觉极具精密感。",
       noteEn: "60px tight-tracked Suisse Int'l headline floating over a subtle luminous horizon arc."
     },
@@ -339,7 +339,7 @@ export const liveblocksScrapedData: CatalogScrapedData = {
       nameEn: "Partner Logo Strip",
       selector: "<section>",
       bbox: "1440 × 464px (y: 999px)",
-      img: "/catalog/liveblocks/sections/03-section.jpg",
+      img: "/catalog/liveblocks/sections/03-section.webp",
       noteZh: "大片纯黑呼吸留白中排布低对比度单色合作企业徽标。",
       noteEn: "Quiet monochrome enterprise logo strip set in generous pure black space."
     },
@@ -350,7 +350,7 @@ export const liveblocksScrapedData: CatalogScrapedData = {
       nameEn: "High-Contrast UI Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1463px)",
-      img: "/catalog/liveblocks/sections/04-section.jpg",
+      img: "/catalog/liveblocks/sections/04-section.webp",
       noteZh: "纯黑底色嵌入高明度 #F9FBFD 协作界面卡片，强烈反差突出产品细节。",
       noteEn: "Bright #F9FBFD collaborative interface windows floating crisply above #000000."
     },
@@ -361,7 +361,7 @@ export const liveblocksScrapedData: CatalogScrapedData = {
       nameEn: "Agentic AI Infrastructure",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2406px)",
-      img: "/catalog/liveblocks/sections/05-section.jpg",
+      img: "/catalog/liveblocks/sections/05-section.webp",
       noteZh: "深炭灰细框卡片系统展示人类与 AI 代理实时并发编辑同步机制。",
       noteEn: "Dark charcoal hairline cards presenting realtime concurrent sync for humans and AI agents."
     },
@@ -372,7 +372,7 @@ export const liveblocksScrapedData: CatalogScrapedData = {
       nameEn: "Collaborative UI Primitives",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3649px)",
-      img: "/catalog/liveblocks/sections/06-section.jpg",
+      img: "/catalog/liveblocks/sections/06-section.webp",
       noteZh: "克制的暗色网格展现批注、光标与实时文档协作原子组件。",
       noteEn: "Restrained dark grid showcasing ready-made comments, live cursors, and collaborative primitives."
     }

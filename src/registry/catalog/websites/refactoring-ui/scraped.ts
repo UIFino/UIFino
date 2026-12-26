@@ -89,7 +89,7 @@ export const refactoringUiScrapedData: CatalogScrapedData = {
       nameEn: "Slate Hero & Book Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/refactoring-ui/sections/01-header.jpg",
+      img: "/catalog/refactoring-ui/sections/01-header.webp",
       noteZh: "64px 细字重紧距标题配高对比天青（#74D4FF）胶囊按钮与精致立体书封，奠定 Tailwind 经典审美。",
       noteEn: "64px tight light-weight headline, #74D4FF sky pill CTA, and angled hardcover book render on slate navy."
     },
@@ -100,7 +100,7 @@ export const refactoringUiScrapedData: CatalogScrapedData = {
       nameEn: "Minimal White Legal Footer",
       selector: "<footer>",
       bbox: "1440 × 137px (y: 18760px)",
-      img: "/catalog/refactoring-ui/sections/02-footer.jpg",
+      img: "/catalog/refactoring-ui/sections/02-footer.webp",
       noteZh: "单行 1px #E2E8F0 顶线下方居中排布版权字样，彻底告别臃肿装饰。",
       noteEn: "Restrained centered copyright notice separated cleanly by a single 1px #E2E8F0 hairline."
     }

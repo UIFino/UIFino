@@ -10,8 +10,8 @@ export const babbelScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.babbel.com/",
-      desktopImg: "/catalog/babbel/pages/home-desktop.jpg",
-      mobileImg: "/catalog/babbel/pages/home-mobile.jpg",
+      desktopImg: "/catalog/babbel/pages/home-desktop.webp",
+      mobileImg: "/catalog/babbel/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -89,7 +89,7 @@ export const babbelScrapedData: CatalogScrapedData = {
       nameEn: "Flame-Orange Top Navbar",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/babbel/sections/01-header.jpg",
+      img: "/catalog/babbel/sections/01-header.webp",
       noteZh: "64px 轻盈顶栏以高饱和橙色标志与全胶囊主按钮瞬间建立记忆点。",
       noteEn: "64px calm top bar pairing the flame-orange wordmark with a full-pill registration button."
     },
@@ -100,7 +100,7 @@ export const babbelScrapedData: CatalogScrapedData = {
       nameEn: "Serif Language Picker Hero",
       selector: "<section>",
       bbox: "1440 × 582px (y: 64px)",
-      img: "/catalog/babbel/sections/02-header.jpg",
+      img: "/catalog/babbel/sections/02-header.webp",
       noteZh: "温润人文衬线标题搭配热气球与移动端学习拼贴视觉。",
       noteEn: "Approachable serif headline balanced by warm collage imagery and direct language chips."
     },
@@ -111,7 +111,7 @@ export const babbelScrapedData: CatalogScrapedData = {
       nameEn: "Centered Value Banner",
       selector: "<section>",
       bbox: "1440 × 184px (y: 646px)",
-      img: "/catalog/babbel/sections/03-section.jpg",
+      img: "/catalog/babbel/sections/03-section.webp",
       noteZh: "简短留白节奏从首屏选择器平滑切入下方教学特色。",
       noteEn: "Crisp centered section break transitioning smoothly from language selection to product depth."
     },
@@ -122,7 +122,7 @@ export const babbelScrapedData: CatalogScrapedData = {
       nameEn: "Speaking Confidence Row",
       selector: "<article>",
       bbox: "1440 × 498px (y: 830px)",
-      img: "/catalog/babbel/sections/04-article.jpg",
+      img: "/catalog/babbel/sections/04-article.webp",
       noteZh: "左图右文结合深墨描边药丸按钮，清爽不喧哗。",
       noteEn: "Editorial image-left split pairing real conversation UI with a crisp ink pill CTA."
     },
@@ -133,7 +133,7 @@ export const babbelScrapedData: CatalogScrapedData = {
       nameEn: "Self-Paced Learning Row",
       selector: "<article>",
       bbox: "1440 × 498px (y: 1328px)",
-      img: "/catalog/babbel/sections/05-article.jpg",
+      img: "/catalog/babbel/sections/05-article.webp",
       noteZh: "反向右图左文打破单调网格，强化温暖生活化语境。",
       noteEn: "Mirrored prose-left layout reinforcing relaxed everyday learning rhythm."
     },
@@ -144,7 +144,7 @@ export const babbelScrapedData: CatalogScrapedData = {
       nameEn: "Varied Study Tools Row",
       selector: "<article>",
       bbox: "1440 × 498px (y: 1826px)",
-      img: "/catalog/babbel/sections/06-article.jpg",
+      img: "/catalog/babbel/sections/06-article.webp",
       noteZh: "统一 1136px 舒适版心收束图文比例。",
       noteEn: "Consistent 1136px column rhythm framing podcasts, flashcards, and guided lessons."
     },
@@ -155,7 +155,7 @@ export const babbelScrapedData: CatalogScrapedData = {
       nameEn: "Orange CTA & Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 4972px)",
-      img: "/catalog/babbel/sections/07-footer.jpg",
+      img: "/catalog/babbel/sections/07-footer.webp",
       noteZh: "高辨识 #FE4D01 横幅转化带紧接整洁多栏语种目录页脚。",
       noteEn: "Energetic #FE4D01 conversion banner grounded above a thorough multi-column language footer."
     }

@@ -10,8 +10,8 @@ export const airbyteScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://airbyte.com/",
-      desktopImg: "/catalog/airbyte/pages/home-desktop.jpg",
-      mobileImg: "/catalog/airbyte/pages/home-mobile.jpg",
+      desktopImg: "/catalog/airbyte/pages/home-desktop.webp",
+      mobileImg: "/catalog/airbyte/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -76,7 +76,7 @@ export const airbyteScrapedData: CatalogScrapedData = {
       nameEn: "64px Three-Line Manifesto & Lavender ASCII Boundary Graphic",
       selector: "<section>",
       bbox: "1440 × 820px (y: 0px)",
-      img: "/catalog/airbyte/sections/hero.jpg",
+      img: "/catalog/airbyte/sections/hero.webp",
       noteZh: "#FFFFFF 纯白工程画布以紫粉渐变末行主标、#695EDF 等宽大写按钮和右侧标志性紫色 ASCII 字符画建立极强极客辨识度。",
       noteEn: "#FFFFFF crisp canvas combining a violet-gradient closing line, #695EDF uppercase mono CTAs, and an unmistakable purple ASCII-art data boundary."
     },
@@ -87,7 +87,7 @@ export const airbyteScrapedData: CatalogScrapedData = {
       nameEn: "700+ Open-Source Connectors & VPC Data Pipelines",
       selector: "<section>",
       bbox: "1440 × 760px (y: 1658px)",
-      img: "/catalog/airbyte/sections/features.jpg",
+      img: "/catalog/airbyte/sections/features.webp",
       noteZh: "采用 1px #E6E6E6 细线网格有序展示企业级同步能力与海量连接器生态。",
       noteEn: "Organizes enterprise sync capabilities and connector breadth inside crisp 1px #E6E6E6 structural grids."
     },
@@ -98,7 +98,7 @@ export const airbyteScrapedData: CatalogScrapedData = {
       nameEn: "AI Context Layer & Enterprise Security Showcase",
       selector: "<section>",
       bbox: "1440 × 760px (y: 3571px)",
-      img: "/catalog/airbyte/sections/showcase.jpg",
+      img: "/catalog/airbyte/sections/showcase.webp",
       noteZh: "突出在自有云边界内为智能体提供受治理、可审计上下文数据的工程架构。",
       noteEn: "Highlights governed, auditable context pipelines running strictly inside customer cloud boundaries."
     },
@@ -109,7 +109,7 @@ export const airbyteScrapedData: CatalogScrapedData = {
       nameEn: "Light Open-Source Engineering Grid Footer",
       selector: "<footer>",
       bbox: "1440 × 660px (y: 5717px)",
-      img: "/catalog/airbyte/sections/footer.jpg",
+      img: "/catalog/airbyte/sections/footer.webp",
       noteZh: "收束文档、连接器目录、GitHub 开源社区、定价与合规入口。",
       noteEn: "Indexes docs, connector catalog, GitHub community, pricing, and enterprise compliance."
     }

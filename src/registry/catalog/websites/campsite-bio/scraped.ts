@@ -10,8 +10,8 @@ export const campsiteBioScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://campsite.bio/",
-      desktopImg: "/catalog/campsite-bio/pages/home-desktop.jpg",
-      mobileImg: "/catalog/campsite-bio/pages/home-mobile.jpg",
+      desktopImg: "/catalog/campsite-bio/pages/home-desktop.webp",
+      mobileImg: "/catalog/campsite-bio/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,7 +86,7 @@ export const campsiteBioScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://campsite.bio/pricing",
-      desktopImg: "/catalog/campsite-bio/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/campsite-bio/pages/pricing-desktop.webp",
       mobileImg: "/catalog/campsite-bio/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -139,7 +139,7 @@ export const campsiteBioScrapedData: CatalogScrapedData = {
       nameEn: "Sage Green Topbar",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/campsite-bio/sections/01-header.jpg",
+      img: "/catalog/campsite-bio/sections/01-header.webp",
       noteZh: "64px 柔和鼠尾草绿顶部栏，左置标志，右置精简导航与创建主页胶囊按钮。",
       noteEn: "64px soft sage header anchoring the wordmark alongside minimal links and a rounded signup pill."
     },
@@ -150,7 +150,7 @@ export const campsiteBioScrapedData: CatalogScrapedData = {
       nameEn: "Dual-Phone Bio Hero",
       selector: "<section>",
       bbox: "1440 × 716px (y: 64px)",
-      img: "/catalog/campsite-bio/sections/02-hero.jpg",
+      img: "/catalog/campsite-bio/sections/02-hero.webp",
       noteZh: "居中大标题搭配两部实景移动样机，直观展示个性化链接聚合页效果。",
       noteEn: "Centered display copy paired with dual smartphone mockups previewing personalized link-in-bio pages."
     },
@@ -161,7 +161,7 @@ export const campsiteBioScrapedData: CatalogScrapedData = {
       nameEn: "Terracotta Feature Band",
       selector: "<section>",
       bbox: "1440 × 800px (y: 1180px)",
-      img: "/catalog/campsite-bio/sections/03-orange.jpg",
+      img: "/catalog/campsite-bio/sections/03-orange.webp",
       noteZh: "温暖陶土橙大色块切换视觉情绪，演示拖拽式模块排序与外观定制能力。",
       noteEn: "Warm terracotta tonal block demonstrating drag-and-drop link arrangement and styling controls."
     },
@@ -172,7 +172,7 @@ export const campsiteBioScrapedData: CatalogScrapedData = {
       nameEn: "Aqua Creator Showcase",
       selector: "<section>",
       bbox: "1440 × 800px (y: 2260px)",
-      img: "/catalog/campsite-bio/sections/04-gallery.jpg",
+      img: "/catalog/campsite-bio/sections/04-gallery.webp",
       noteZh: "湖水蓝背景横向陈列多风格真实创作者主页案例，激发模板搭配灵感。",
       noteEn: "Aqua gallery band displaying diverse live creator profile designs for instant styling inspiration."
     },
@@ -183,7 +183,7 @@ export const campsiteBioScrapedData: CatalogScrapedData = {
       nameEn: "Sage Pro Feature Cards",
       selector: "<section>",
       bbox: "1440 × 820px (y: 3620px)",
-      img: "/catalog/campsite-bio/sections/05-features.jpg",
+      img: "/catalog/campsite-bio/sections/05-features.webp",
       noteZh: "卡片网格详述自定义域名、数据分析、定时上下架与表单订阅等专业功能。",
       noteEn: "Feature card grid detailing custom domains, analytics, scheduled links, and email capture."
     },
@@ -194,7 +194,7 @@ export const campsiteBioScrapedData: CatalogScrapedData = {
       nameEn: "Forest-Green Footer",
       selector: "<footer>",
       bbox: "1440 × 497px (y: 5160px)",
-      img: "/catalog/campsite-bio/sections/06-footer.jpg",
+      img: "/catalog/campsite-bio/sections/06-footer.webp",
       noteZh: "沉稳森林绿页脚稳固收束整页暖色系节奏，完整列出产品索引与帮助链接。",
       noteEn: "Deep forest-green footer grounding the earthy palette with structured sitemap and support links."
     }

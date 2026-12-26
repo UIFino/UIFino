@@ -8,7 +8,7 @@ export const difySpec: CatalogBrandSpec = {
   name: "Dify",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/dify/cover.jpg",
+  coverImg: "/catalog/dify/cover.webp",
   logoUrl: "/catalog/dify/logo.svg",
   platformLabel: "Web · AI Agents",
   category: "AI & LLM",

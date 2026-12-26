@@ -73,7 +73,7 @@ export const snipdScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.snipd.com/pricing",
-      desktopImg: "/catalog/snipd/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/snipd/pages/pricing-desktop.webp",
       mobileImg: "/catalog/snipd/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -113,7 +113,7 @@ export const snipdScrapedData: CatalogScrapedData = {
       nameEn: "Midnight Mint Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/snipd/sections/01-hero.jpg",
+      img: "/catalog/snipd/sections/01-hero.webp",
       noteZh: "高对比深蓝黑（#101018）搭配薄荷青绿亮点，突显 AI 播客笔记定位。",
       noteEn: "High-contrast #101018 midnight backdrop with mint-green accents framing the AI podcast hero."
     },
@@ -124,7 +124,7 @@ export const snipdScrapedData: CatalogScrapedData = {
       nameEn: "Podcast Cover Wall",
       selector: "<div>",
       bbox: "1440 × 840px (y: 900px)",
-      img: "/catalog/snipd/sections/02-podcasts.jpg",
+      img: "/catalog/snipd/sections/02-podcasts.webp",
       noteZh: "深底衬托丰富色彩的方形播客专辑墙，天然形成强视觉冲击力。",
       noteEn: "Dark canvas lets colorful square podcast sleeves deliver effortless organic vibrancy."
     },
@@ -135,7 +135,7 @@ export const snipdScrapedData: CatalogScrapedData = {
       nameEn: "One-Tap Snip & Chat UI",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1800px)",
-      img: "/catalog/snipd/sections/03-features.jpg",
+      img: "/catalog/snipd/sections/03-features.webp",
       noteZh: "清晰移动端暗黑播放器截图演示核心知识提取交互。",
       noteEn: "Crisp dark-mode mobile UI previews walking through one-tap audio bookmarking and AI chat."
     },
@@ -146,7 +146,7 @@ export const snipdScrapedData: CatalogScrapedData = {
       nameEn: "AI Feature Tile Matrix",
       selector: "<div>",
       bbox: "1440 × 840px (y: 5400px)",
-      img: "/catalog/snipd/sections/04-ai-tools.jpg",
+      img: "/catalog/snipd/sections/04-ai-tools.webp",
       noteZh: "整齐排列的 #1E2630 石板灰圆角卡归纳转写、总结、同步等能力。",
       noteEn: "Tight grid of #1E2630 slate tiles cataloging transcription, summaries, and PKM exports."
     },
@@ -157,7 +157,7 @@ export const snipdScrapedData: CatalogScrapedData = {
       nameEn: "Dark Testimonials Masonry",
       selector: "<div>",
       bbox: "1440 × 840px (y: 6550px)",
-      img: "/catalog/snipd/sections/05-testimonials.jpg",
+      img: "/catalog/snipd/sections/05-testimonials.webp",
       noteZh: "多列细边暗灰评价卡片密集呈现重度播客学习者的真实推荐。",
       noteEn: "Multi-column dark review grid presenting verified quotes from avid podcast learners."
     },
@@ -168,7 +168,7 @@ export const snipdScrapedData: CatalogScrapedData = {
       nameEn: "Slate Site Footer",
       selector: "<footer>",
       bbox: "1440 × 345px (y: 8951px)",
-      img: "/catalog/snipd/sections/06-footer.jpg",
+      img: "/catalog/snipd/sections/06-footer.webp",
       noteZh: "高度紧凑克制的收尾页脚，保持良好深浅层次过渡。",
       noteEn: "Restrained compact dark footer providing tidy navigation and legal attribution."
     }

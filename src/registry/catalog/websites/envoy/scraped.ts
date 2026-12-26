@@ -10,7 +10,7 @@ export const envoyScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://envoy.com/",
-      desktopImg: "/catalog/envoy/pages/home-desktop.jpg",
+      desktopImg: "/catalog/envoy/pages/home-desktop.webp",
       mobileImg: "/catalog/envoy/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -86,8 +86,8 @@ export const envoyScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://envoy.com/pricing",
-      desktopImg: "/catalog/envoy/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/envoy/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/envoy/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/envoy/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -139,7 +139,7 @@ export const envoyScrapedData: CatalogScrapedData = {
       nameEn: "Indigo Workplace Hero Stage",
       selector: "<section>",
       bbox: "1440 × 784px (y: 0px)",
-      img: "/catalog/envoy/sections/01-section.jpg",
+      img: "/catalog/envoy/sections/01-section.webp",
       noteZh: "沉稳靛紫（#4141A2）与珊瑚红（#FA4338）按钮形成利落撞色，传递现代办公安全感。",
       noteEn: "Deep #4141A2 indigo stage accented by sharp #FA4338 coral CTA and crisp photography."
     },
@@ -150,7 +150,7 @@ export const envoyScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Trust Logo Strip",
       selector: "<div>",
       bbox: "1440 × 142px (y: 784px)",
-      img: "/catalog/envoy/sections/02-div.jpg",
+      img: "/catalog/envoy/sections/02-div.webp",
       noteZh: "紧贴首屏下缘等距排布单色徽标，迅速建立 B2B 信任基线。",
       noteEn: "Evenly paced monochrome logos anchoring trust immediately below the hero."
     },
@@ -161,7 +161,7 @@ export const envoyScrapedData: CatalogScrapedData = {
       nameEn: "Compliant Ops Card Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 926px)",
-      img: "/catalog/envoy/sections/03-section.jpg",
+      img: "/catalog/envoy/sections/03-section.webp",
       noteZh: "靛紫底面承托冰蓝与纯白圆角功能卡，直观呈现访客登记、门禁与应急管理。",
       noteEn: "Ice-blue and white feature cards over #4141A2 outlining visitor and security ops."
     },
@@ -172,7 +172,7 @@ export const envoyScrapedData: CatalogScrapedData = {
       nameEn: "Mint Workplace Roles Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2588px)",
-      img: "/catalog/envoy/sections/04-section.jpg",
+      img: "/catalog/envoy/sections/04-section.webp",
       noteZh: "清透薄荷绿（#DFFBE6）色带配圆角插画头像，清晰区分安保、行政与 IT 角色价值。",
       noteEn: "Fresh #DFFBE6 mint stage highlighting value across security, facilities, and IT teams."
     },
@@ -183,7 +183,7 @@ export const envoyScrapedData: CatalogScrapedData = {
       nameEn: "Smarter Spaces Data Split",
       selector: "<section>",
       bbox: "1440 × 511px (y: 4016px)",
-      img: "/catalog/envoy/sections/05-section.jpg",
+      img: "/catalog/envoy/sections/05-section.webp",
       noteZh: "冰蓝浅底（#E0E8FF）简洁呈现空间利用率统计与预测界面。",
       noteEn: "Soft ice-blue (#E0E8FF) data callout spotlighting occupancy telemetry."
     },
@@ -194,7 +194,7 @@ export const envoyScrapedData: CatalogScrapedData = {
       nameEn: "Ecosystem Integration Grid",
       selector: "<section>",
       bbox: "1440 × 804px (y: 4527px)",
-      img: "/catalog/envoy/sections/06-section.jpg",
+      img: "/catalog/envoy/sections/06-section.webp",
       noteZh: "纯白图标矩阵规整展示高频门禁、日历与即时通讯集成能力。",
       noteEn: "Balanced logo grid showcasing native access-control, calendar, and chat integrations."
     }

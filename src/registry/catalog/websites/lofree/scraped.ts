@@ -11,7 +11,7 @@ export const lofreeScrapedData: CatalogScrapedData = {
       path: "/",
       url: "https://www.lofree.co/",
       desktopImg: "/catalog/lofree/pages/home-desktop.jpg",
-      mobileImg: "/catalog/lofree/pages/home-mobile.jpg",
+      mobileImg: "/catalog/lofree/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const lofreeScrapedData: CatalogScrapedData = {
       nameEn: "Promo Strip & White Navbar",
       selector: "<header>",
       bbox: "1440 × 105px (y: 0px)",
-      img: "/catalog/lofree/sections/01-header.jpg",
+      img: "/catalog/lofree/sections/01-header.webp",
       noteZh: "实测总高 105px，细长深黑活动条与纯净白底单行导航对比清晰。",
       noteEn: "Measured 105px header uniting the slim black promo strip with a clean white navigation bar."
     },
@@ -113,7 +113,7 @@ export const lofreeScrapedData: CatalogScrapedData = {
       nameEn: "Holiday Mechanical Keyboard Hero",
       selector: "<section>",
       bbox: "1440 × 639px (y: 105px)",
-      img: "/catalog/lofree/sections/02-section.jpg",
+      img: "/catalog/lofree/sections/02-section.webp",
       noteZh: "暖光红棕实拍凸显透明复古机械键盘工艺，左侧字体留白考究。",
       noteEn: "Warm seasonal product photography showcasing tactile retro keyboards with clean editorial copy."
     },
@@ -124,7 +124,7 @@ export const lofreeScrapedData: CatalogScrapedData = {
       nameEn: "Shop Collections Strip",
       selector: "<section>",
       bbox: "1440 × 485px (y: 744px)",
-      img: "/catalog/lofree/sections/03-section.jpg",
+      img: "/catalog/lofree/sections/03-section.webp",
       noteZh: "纯白底板上等距陈列五大硬件系列抠图，快速完成分类导流。",
       noteEn: "Borderless studio cutout strip guiding shoppers smoothly into core product families."
     },
@@ -135,7 +135,7 @@ export const lofreeScrapedData: CatalogScrapedData = {
       nameEn: "Trending Keyboards 4-Col Row",
       selector: "<section>",
       bbox: "1440 × 651px (y: 1229px)",
-      img: "/catalog/lofree/sections/04-section.jpg",
+      img: "/catalog/lofree/sections/04-section.webp",
       noteZh: "清爽无框布局突出多款超薄矮轴键盘外形差异与配色圆点。",
       noteEn: "Clean 4-column white shelf spotlighting low-profile keyboard silhouettes and color swatches."
     },
@@ -146,7 +146,7 @@ export const lofreeScrapedData: CatalogScrapedData = {
       nameEn: "Retro Desk Accessories Row",
       selector: "<section>",
       bbox: "1440 × 628px (y: 1880px)",
-      img: "/catalog/lofree/sections/05-section.jpg",
+      img: "/catalog/lofree/sections/05-section.webp",
       noteZh: "等距陈列计算器、便携风扇、手托等招牌复古桌面小物。",
       noteEn: "Balanced product row highlighting Lofree's signature calculators, fans, and desk companions."
     },
@@ -157,7 +157,7 @@ export const lofreeScrapedData: CatalogScrapedData = {
       nameEn: "Trending Mice Color Showcase",
       selector: "<section>",
       bbox: "1440 × 627px (y: 2508px)",
-      img: "/catalog/lofree/sections/06-section.jpg",
+      img: "/catalog/lofree/sections/06-section.webp",
       noteZh: "莫兰迪绿、暖白、奶黄与炭灰四款鼠标垂直俯拍整齐排布。",
       noteEn: "Top-down studio showcase of four pastel and neutral mouse colorways on pure white."
     }

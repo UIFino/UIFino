@@ -10,7 +10,7 @@ export const ynabScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.ynab.com/",
-      desktopImg: "/catalog/ynab/pages/home-desktop.jpg",
+      desktopImg: "/catalog/ynab/pages/home-desktop.webp",
       mobileImg: "/catalog/ynab/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -73,7 +73,7 @@ export const ynabScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.ynab.com/pricing",
-      desktopImg: "/catalog/ynab/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/ynab/pages/pricing-desktop.webp",
       mobileImg: "/catalog/ynab/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -213,7 +213,7 @@ export const ynabScrapedData: CatalogScrapedData = {
       nameEn: "Indigo Wave Budget Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/ynab/sections/01-section.jpg",
+      img: "/catalog/ynab/sections/01-section.webp",
       noteZh: "#545BFE 靛蓝与 #AEE865 柠檬绿按钮形成活泼友好的个人财务气质。",
       noteEn: "Vibrant #545BFE indigo canvas sparked by a high-contrast #AEE865 lime CTA."
     },
@@ -224,7 +224,7 @@ export const ynabScrapedData: CatalogScrapedData = {
       nameEn: "Press & Award Logo Rail",
       selector: "<section>",
       bbox: "1440 × 114px (y: 976px)",
-      img: "/catalog/ynab/sections/02-section.jpg",
+      img: "/catalog/ynab/sections/02-section.webp",
       noteZh: "奶黄画布上紧凑排列多家权威媒体单色徽标。",
       noteEn: "Compact monochrome press strip resting cleanly on #FEF9ED butter cream."
     },
@@ -235,7 +235,7 @@ export const ynabScrapedData: CatalogScrapedData = {
       nameEn: "Customer Outcome KPI Grid",
       selector: "<section>",
       bbox: "1440 × 636px (y: 1090px)",
-      img: "/catalog/ynab/sections/03-section.jpg",
+      img: "/catalog/ynab/sections/03-section.webp",
       noteZh: "90% / 91% / 70% / 93% 醒目粗体数据直观验证产品价值。",
       noteEn: "Crisp 2x2 grid spotlighting 90%, 91%, 70%, and 93% member outcomes."
     },
@@ -246,7 +246,7 @@ export const ynabScrapedData: CatalogScrapedData = {
       nameEn: "10-Minute Onboarding Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1726px)",
-      img: "/catalog/ynab/sections/04-section.jpg",
+      img: "/catalog/ynab/sections/04-section.webp",
       noteZh: "温暖奶黄底板降低理财门槛，搭配多端真实预算分配界面。",
       noteEn: "Approachable custard-cream layout easing users into proactive budgeting."
     },
@@ -257,7 +257,7 @@ export const ynabScrapedData: CatalogScrapedData = {
       nameEn: "Savings Milestone Proof",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2900px)",
-      img: "/catalog/ynab/sections/05-section.jpg",
+      img: "/catalog/ynab/sections/05-section.webp",
       noteZh: "清晰图表与亲切插画结合，呈现平均储蓄增长轨迹。",
       noteEn: "Friendly visual charts reinforcing tangible average savings gains."
     },
@@ -268,7 +268,7 @@ export const ynabScrapedData: CatalogScrapedData = {
       nameEn: "Wave Illustration Closing CTA",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4146px)",
-      img: "/catalog/ynab/sections/06-section.jpg",
+      img: "/catalog/ynab/sections/06-section.webp",
       noteZh: "活泼曲线与深藏青底部自然衔接，收尾记忆点鲜明。",
       noteEn: "Playful cobalt-and-lime wave curves anchoring the closing free-trial banner."
     }

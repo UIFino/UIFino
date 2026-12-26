@@ -99,8 +99,8 @@ export const missiveScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://missiveapp.com/pricing",
-      desktopImg: "/catalog/missive/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/missive/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/missive/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/missive/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -149,8 +149,8 @@ export const missiveScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://missiveapp.com/docs",
-      desktopImg: "/catalog/missive/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/missive/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/missive/pages/docs-desktop.webp",
+      mobileImg: "/catalog/missive/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -189,7 +189,7 @@ export const missiveScrapedData: CatalogScrapedData = {
       nameEn: "Serif Hero & Inbox Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/missive/sections/01-section.jpg",
+      img: "/catalog/missive/sections/01-section.webp",
       noteZh: "经典衬线大标题与清晰蓝色行动按钮配合真实共享收件箱窗口。",
       noteEn: "Editorial serif hero and crisp cobalt button framing a live collaborative inbox."
     },
@@ -200,7 +200,7 @@ export const missiveScrapedData: CatalogScrapedData = {
       nameEn: "Customer Logo Strip",
       selector: "<section>",
       bbox: "1440 × 292px (y: 1225px)",
-      img: "/catalog/missive/sections/02-section.jpg",
+      img: "/catalog/missive/sections/02-section.webp",
       noteZh: "单色灰阶客户标志整齐排布，低调强化 6500+ 团队背书。",
       noteEn: "Clean monochrome logo bar reinforcing adoption across 6,500+ companies."
     },
@@ -211,7 +211,7 @@ export const missiveScrapedData: CatalogScrapedData = {
       nameEn: "Team Email Problem Band",
       selector: "<section>",
       bbox: "1440 × 703px (y: 1517px)",
-      img: "/catalog/missive/sections/03-section.jpg",
+      img: "/catalog/missive/sections/03-section.webp",
       noteZh: "简洁对比卡片点明传统抄送与转发沟通的混乱。",
       noteEn: "Focused editorial contrast showing why traditional CC/forward workflows fail teams."
     },
@@ -222,7 +222,7 @@ export const missiveScrapedData: CatalogScrapedData = {
       nameEn: "Shared Drafts Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2220px)",
-      img: "/catalog/missive/sections/04-section.jpg",
+      img: "/catalog/missive/sections/04-section.webp",
       noteZh: "高可读浅灰细框界面展示邮件旁的团队私聊与协同编辑体验。",
       noteEn: "Crisp light mockups spotlighting internal team chat directly alongside email threads."
     },
@@ -233,7 +233,7 @@ export const missiveScrapedData: CatalogScrapedData = {
       nameEn: "Ownership & Status Flow",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4054px)",
-      img: "/catalog/missive/sections/05-section.jpg",
+      img: "/catalog/missive/sections/05-section.webp",
       noteZh: "清晰状态色标让团队随时掌握每封邮件的处理归属。",
       noteEn: "Subtle status cues ensuring clear visibility into who owns every customer thread."
     },
@@ -244,7 +244,7 @@ export const missiveScrapedData: CatalogScrapedData = {
       nameEn: "Custom Rules & Theme Band",
       selector: "<section>",
       bbox: "1440 × 826px (y: 5333px)",
-      img: "/catalog/missive/sections/06-section.jpg",
+      img: "/catalog/missive/sections/06-section.webp",
       noteZh: "柔和深色对比展现快捷指令、自定义侧栏与工作流规则。",
       noteEn: "Dark feature contrast highlighting custom rules, shortcuts, and sidebar integrations."
     }

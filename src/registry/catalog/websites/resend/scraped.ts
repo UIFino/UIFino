@@ -175,8 +175,8 @@ export const resendScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://resend.com/changelog",
-      desktopImg: "/catalog/resend/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/resend/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/resend/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/resend/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -225,8 +225,8 @@ export const resendScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://resend.com/docs/introduction",
-      desktopImg: "/catalog/resend/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/resend/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/resend/pages/docs-desktop.webp",
+      mobileImg: "/catalog/resend/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -278,7 +278,7 @@ export const resendScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Minimal Header",
       selector: "<header>",
       bbox: "1440 × 58px (y: 0px)",
-      img: "/catalog/resend/sections/01-header.jpg",
+      img: "/catalog/resend/sections/01-header.webp",
       noteZh: "实测高度 58px，纯黑透明背景无底框线，右侧 Get started 按钮以 16px 圆角半透明玻璃框与 #FFFFFF 白字建立克制焦点。",
       noteEn: "Measured 58px borderless dark header anchored by a 16px-radius translucent glass Get started button."
     },
@@ -289,7 +289,7 @@ export const resendScrapedData: CatalogScrapedData = {
       nameEn: "96px Serif Hero & Matte Cube",
       selector: "<section>",
       bbox: "1440 × 836px (y: 58px)",
-      img: "/catalog/resend/sections/02-hero.jpg",
+      img: "/catalog/resend/sections/02-hero.webp",
       noteZh: "96px domaine 400 字重衬线大标题与 18px #A1A4A5 正文居左，右侧黑魔方仅靠微弱斜向高光从 #000000 背景中浮现。",
       noteEn: "96px 400-weight domaine serif headline paired with a low-key matte obsidian 3D cube catching soft diagonal light."
     },
@@ -300,7 +300,7 @@ export const resendScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Enterprise Logo Grid",
       selector: "<section>",
       bbox: "1440 × 620px (y: 1040px)",
-      img: "/catalog/resend/sections/03-section.jpg",
+      img: "/catalog/resend/sections/03-section.webp",
       noteZh: "纯黑画布上以低饱和银灰单色徽标矩阵建立开发者信任，绝不引入高饱和原色破坏暗黑舞台。",
       noteEn: "Desaturated monochrome customer logo matrix preserving pure obsidian visual discipline."
     },
@@ -311,7 +311,7 @@ export const resendScrapedData: CatalogScrapedData = {
       nameEn: "Deliverability & Hairline Grid",
       selector: "<section>",
       bbox: "1440 × 820px (y: 7480px)",
-      img: "/catalog/resend/sections/04-section.jpg",
+      img: "/catalog/resend/sections/04-section.webp",
       noteZh: "56px aBCFavorit 紧字距标题引领三列能力网格，卡片使用 1px 冰蓝半透明描边与柔和顶部高光界定层级。",
       noteEn: "56px tight-tracked section headline above capability modules defined by hairline ice-blue translucent borders."
     },
@@ -322,7 +322,7 @@ export const resendScrapedData: CatalogScrapedData = {
       nameEn: "4-Tier Obsidian Pricing Cards",
       selector: "<section>",
       bbox: "1440 × 830px (/pricing y: 58px)",
-      img: "/catalog/resend/sections/05-pricing-tiers.jpg",
+      img: "/catalog/resend/sections/05-pricing-tiers.webp",
       noteZh: "深黑背景上以 1px 冰蓝微光边框勾勒四档套餐，推荐档位辅以微弱顶部光晕与高对比白字价格。",
       noteEn: "Four dark glass pricing cards framed by subtle rgba(214,235,253,0.12) borders and crisp tabular pricing."
     },
@@ -333,7 +333,7 @@ export const resendScrapedData: CatalogScrapedData = {
       nameEn: "5-Column Directory & Status Footer",
       selector: "<footer>",
       bbox: "1440 × 640px (y: 11650px)",
-      img: "/catalog/resend/sections/06-footer.jpg",
+      img: "/catalog/resend/sections/06-footer.webp",
       noteZh: "纯黑底板上分排左侧地址与 #43FEA4 状态胶囊，右侧五列清晰罗列 Features、Resources、Company、Help 与 Community。",
       noteEn: "Clean 5-column dark directory anchored by a circular social cluster and #43FEA4 operational status pill."
     }

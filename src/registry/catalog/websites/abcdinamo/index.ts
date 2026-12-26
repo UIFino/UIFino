@@ -8,7 +8,7 @@ export const abcdinamoSpec: CatalogBrandSpec = {
   name: "Dinamo",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/abcdinamo/cover.jpg",
+  coverImg: "/catalog/abcdinamo/cover.webp",
   logoUrl: "/catalog/abcdinamo/logo.png",
   platformLabel: "Web · Type Foundry",
   category: "Design",

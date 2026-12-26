@@ -86,8 +86,8 @@ export const monarchMoneyScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.monarchmoney.com/pricing",
-      desktopImg: "/catalog/monarch-money/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/monarch-money/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/monarch-money/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/monarch-money/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const monarchMoneyScrapedData: CatalogScrapedData = {
       titleEn: "What's New",
       path: "/whats-new",
       url: "https://www.monarchmoney.com/whats-new",
-      desktopImg: "/catalog/monarch-money/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/monarch-money/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/monarch-money/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/monarch-money/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -189,7 +189,7 @@ export const monarchMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Warm Paper Top Navbar",
       selector: "<header>",
       bbox: "1440 × 108px (y: 0px)",
-      img: "/catalog/monarch-money/sections/01-header.jpg",
+      img: "/catalog/monarch-money/sections/01-header.webp",
       noteZh: "108px 通透顶栏配橙色蝴蝶标志与胶囊 Sign in 按钮。",
       noteEn: "Open 108px header balancing the orange butterfly mark with refined pill controls."
     },
@@ -200,7 +200,7 @@ export const monarchMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Warm Editorial Hero Photo",
       selector: "<div>",
       bbox: "1440 × 840px (y: 108px)",
-      img: "/catalog/monarch-money/sections/02-div.jpg",
+      img: "/catalog/monarch-money/sections/02-div.webp",
       noteZh: "自然生活摄影搭配 ABC Otto 优雅衬线，传递轻松安心的理财体验。",
       noteEn: "Natural home photography paired with refined ABC Otto serif copy."
     },
@@ -211,7 +211,7 @@ export const monarchMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Money Clarity Dashboard",
       selector: "<div>",
       bbox: "1440 × 840px (y: 959px)",
-      img: "/catalog/monarch-money/sections/03-div.jpg",
+      img: "/catalog/monarch-money/sections/03-div.webp",
       noteZh: "#FDF8ED 奶黄画布承托清晰的桌面与移动端账单总览界。",
       noteEn: "Butter-cream canvas showcasing crisp multi-device net-worth dashboards."
     },
@@ -222,7 +222,7 @@ export const monarchMoneyScrapedData: CatalogScrapedData = {
       nameEn: "All-in-One Budgeting Strip",
       selector: "<div>",
       bbox: "1440 × 778px (y: 1923px)",
-      img: "/catalog/monarch-money/sections/04-div.jpg",
+      img: "/catalog/monarch-money/sections/04-div.webp",
       noteZh: "浅米卡片分栏呈现在线追踪、开支分类与家庭协作能力。",
       noteEn: "Warm paper cards outlining real-time spending, goals, and shared views."
     },
@@ -233,7 +233,7 @@ export const monarchMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Accounts & Transactions UI",
       selector: "<div>",
       bbox: "1440 × 840px (y: 2701px)",
-      img: "/catalog/monarch-money/sections/05-div.jpg",
+      img: "/catalog/monarch-money/sections/05-div.webp",
       noteZh: "真实 UI 截图搭配柔和边框与清晰字体层次，简洁易读。",
       noteEn: "Authentic transaction UI previews framed cleanly with soft borders."
     },
@@ -244,7 +244,7 @@ export const monarchMoneyScrapedData: CatalogScrapedData = {
       nameEn: "Bank Connection Badge Wall",
       selector: "<div>",
       bbox: "1440 × 455px (y: 5552px)",
-      img: "/catalog/monarch-money/sections/06-div.jpg",
+      img: "/catalog/monarch-money/sections/06-div.webp",
       noteZh: "活泼规整的圆形金融机构徽标簇，展现强大连接生态。",
       noteEn: "Crisp cluster of circular financial-institution emblems illustrating broad sync coverage."
     }

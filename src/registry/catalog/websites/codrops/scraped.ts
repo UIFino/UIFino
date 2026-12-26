@@ -10,8 +10,8 @@ export const codropsScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/codrops/",
       url: "https://tympanus.net/codrops/",
-      desktopImg: "/catalog/codrops/pages/home-desktop.jpg",
-      mobileImg: "/catalog/codrops/pages/home-mobile.jpg",
+      desktopImg: "/catalog/codrops/pages/home-desktop.webp",
+      mobileImg: "/catalog/codrops/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -76,7 +76,7 @@ export const codropsScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Masthead Bar",
       selector: "<section>",
       bbox: "1440 × 154px (y: 0px)",
-      img: "/catalog/codrops/sections/01-header.jpg",
+      img: "/catalog/codrops/sections/01-header.webp",
       noteZh: "简洁清爽的 #F7F7F7 顶栏承接标志性高字重 CODROPS 字标。",
       noteEn: "Airy #F7F7F7 masthead anchoring the unmistakable bold CODROPS typographic wordmark."
     },
@@ -87,7 +87,7 @@ export const codropsScrapedData: CatalogScrapedData = {
       nameEn: "Creative Web Spotlight",
       selector: "<section>",
       bbox: "1440 × 840px (y: 154px)",
-      img: "/catalog/codrops/sections/02-hero.jpg",
+      img: "/catalog/codrops/sections/02-hero.webp",
       noteZh: "无多余边框的彩色实验图卡在浅灰纸面上展现强烈视觉张力。",
       noteEn: "Frameless vivid experiment photography standing crisp against the neutral warm-gray canvas."
     },
@@ -98,7 +98,7 @@ export const codropsScrapedData: CatalogScrapedData = {
       nameEn: "Latest Tutorials Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 994px)",
-      img: "/catalog/codrops/sections/03-grid.jpg",
+      img: "/catalog/codrops/sections/03-grid.webp",
       noteZh: "紧凑负字距黑灰标题配合均匀留白，方便高效扫描前沿前端文章。",
       noteEn: "Tight negative-tracked Inter headlines paired with balanced whitespace for effortless scanning."
     },
@@ -109,7 +109,7 @@ export const codropsScrapedData: CatalogScrapedData = {
       nameEn: "Compact Archive Footer",
       selector: "<footer>",
       bbox: "1440 × 257px (y: 1800px)",
-      img: "/catalog/codrops/sections/04-footer.jpg",
+      img: "/catalog/codrops/sections/04-footer.webp",
       noteZh: "清爽单色收尾，延续独立设计刊物的利落阅读节奏。",
       noteEn: "Minimal monochrome footer preserving the crisp indie publication rhythm."
     }

@@ -102,7 +102,7 @@ export const khanAcademyScrapedData: CatalogScrapedData = {
       nameEn: "Global Bar & Match Banner",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/khan-academy/sections/01-div.jpg",
+      img: "/catalog/khan-academy/sections/01-div.webp",
       noteZh: "白底居中翡翠叶标衔接深靛蓝（#252368）年度筹款横幅与高对比 #1865F2 皇家蓝按钮。",
       noteEn: "Centered leaf-green mark above the #252368 nonprofit match banner and crisp 4px-radius #1865F2 primary CTA."
     },
@@ -113,7 +113,7 @@ export const khanAcademyScrapedData: CatalogScrapedData = {
       nameEn: "Deep-Navy Mission Footer",
       selector: "<footer>",
       bbox: "1440 × 740px (y: 9344px)",
-      img: "/catalog/khan-academy/sections/02-footer.jpg",
+      img: "/catalog/khan-academy/sections/02-footer.webp",
       noteZh: "#0B2149 深海军蓝底面清晰排布免费教育使命、三栏全站索引、移动端下载与国际化切换器。",
       noteEn: "Authoritative #0B2149 navy footer organizing the nonprofit mission, full discipline sitemap, store badges, and locale controls."
     }

@@ -8,7 +8,7 @@ export const keychronSpec: CatalogBrandSpec = {
   name: "Keychron",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/keychron/cover.jpg",
+  coverImg: "/catalog/keychron/cover.webp",
   logoUrl: "/catalog/keychron/logo.png",
   platformLabel: "Web · Hardware",
   category: "Hardware",

@@ -125,8 +125,8 @@ export const levelsHealthScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login",
       url: "https://www.levels.com/login",
-      desktopImg: "/catalog/levels-health/pages/login-desktop.jpg",
-      mobileImg: "/catalog/levels-health/pages/login-mobile.jpg",
+      desktopImg: "/catalog/levels-health/pages/login-desktop.webp",
+      mobileImg: "/catalog/levels-health/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -178,7 +178,7 @@ export const levelsHealthScrapedData: CatalogScrapedData = {
       nameEn: "Dark Glass Header & Strip",
       selector: "<header>",
       bbox: "1440 × 122px (y: 0px)",
-      img: "/catalog/levels-health/sections/01-header.jpg",
+      img: "/catalog/levels-health/sections/01-header.webp",
       noteZh: "顶部福利公告条与 85% 透明暗黑毛玻璃导航无缝衔接，右侧 Buy now 反白按钮清晰醒目。",
       noteEn: "Clean promo strip stacked over a translucent dark glass navbar anchored by a sharp white Buy now button."
     },
@@ -189,7 +189,7 @@ export const levelsHealthScrapedData: CatalogScrapedData = {
       nameEn: "Moody Metabolic Display Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 122px)",
-      img: "/catalog/levels-health/sections/02-section.jpg",
+      img: "/catalog/levels-health/sections/02-section.webp",
       noteZh: "102.4px 负字距白字大标压在低照度人物侧影之上，极具精准医学品牌张力。",
       noteEn: "Huge 102.4px tight-tracked white headline layered cleanly against moody editorial portrait photography."
     },
@@ -200,7 +200,7 @@ export const levelsHealthScrapedData: CatalogScrapedData = {
       nameEn: "Glucose Curve Editorial Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1139px)",
-      img: "/catalog/levels-health/sections/03-section.jpg",
+      img: "/catalog/levels-health/sections/03-section.webp",
       noteZh: "56px 标题配合极简青绿折线可视化，一键完成从情绪首屏到科学论证的转场。",
       noteEn: "56px crisp statement paired with a clean teal spike chart shifting smoothly from mood to clinical proof."
     },
@@ -211,7 +211,7 @@ export const levelsHealthScrapedData: CatalogScrapedData = {
       nameEn: "Metabolic App Mockup System",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1995px)",
-      img: "/catalog/levels-health/sections/04-section.jpg",
+      img: "/catalog/levels-health/sections/04-section.webp",
       noteZh: "浅雾灰展台上对齐摆放深色模式 App 界面，精细呈现全天候指标趋势。",
       noteEn: "Crisp dark-mode mobile UI previews arranged cleanly over a soft mist-gray showcase surface."
     },
@@ -222,7 +222,7 @@ export const levelsHealthScrapedData: CatalogScrapedData = {
       nameEn: "Meal Response Comparison",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4413px)",
-      img: "/catalog/levels-health/sections/05-section.jpg",
+      img: "/catalog/levels-health/sections/05-section.webp",
       noteZh: "将复杂生物传感数据提炼成一目了然的餐后波形对比卡。",
       noteEn: "Distills continuous biosensor data into approachable meal-by-meal curve comparisons."
     },
@@ -233,7 +233,7 @@ export const levelsHealthScrapedData: CatalogScrapedData = {
       nameEn: "Patterns Intro Transition",
       selector: "<section>",
       bbox: "1440 × 362px (y: 5278px)",
-      img: "/catalog/levels-health/sections/06-section.jpg",
+      img: "/catalog/levels-health/sections/06-section.webp",
       noteZh: "清爽 362px 留白模块收束视觉密度，承接下文多方式饮食记录。",
       noteEn: "Airy 362px typographic pause introducing multi-modal daily food logging workflows."
     }

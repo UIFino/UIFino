@@ -10,8 +10,8 @@ export const olipopScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://drinkolipop.com/",
-      desktopImg: "/catalog/olipop/pages/home-desktop.jpg",
-      mobileImg: "/catalog/olipop/pages/home-mobile.jpg",
+      desktopImg: "/catalog/olipop/pages/home-desktop.webp",
+      mobileImg: "/catalog/olipop/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -115,7 +115,7 @@ export const olipopScrapedData: CatalogScrapedData = {
       nameEn: "Promo Strip & Cream Navbar",
       selector: "<header>",
       bbox: "1440 × 106px (y: 0px)",
-      img: "/catalog/olipop/sections/01-header.jpg",
+      img: "/catalog/olipop/sections/01-header.webp",
       noteZh: "高 106px，嫩绿公告条搭配居中墨绿复古字标。",
       noteEn: "106px header pairing the lime sale strip with the centered forest-green OLIPOP logo."
     },
@@ -126,7 +126,7 @@ export const olipopScrapedData: CatalogScrapedData = {
       nameEn: "Cherry-Red Campaign Hero",
       selector: "<section>",
       bbox: "1440 × 704px (y: 106px)",
-      img: "/catalog/olipop/sections/02-hero.jpg",
+      img: "/catalog/olipop/sections/02-hero.webp",
       noteZh: "饱满樱桃红左文配礼盒汽水撞色视觉，转化焦点明确。",
       noteEn: "High-energy split campaign pairing serif display copy with festive soda photography."
     },
@@ -137,7 +137,7 @@ export const olipopScrapedData: CatalogScrapedData = {
       nameEn: "Collections Filter & Cans",
       selector: "<section>",
       bbox: "1440 × 840px (y: 810px)",
-      img: "/catalog/olipop/sections/03-collections.jpg",
+      img: "/catalog/olipop/sections/03-collections.webp",
       noteZh: "圆润切换胶囊下托举五罐高饱和果汁汽水实拍。",
       noteEn: "Warm cream shelf framing interactive fiber pills above vibrant floating soda cans."
     },
@@ -148,7 +148,7 @@ export const olipopScrapedData: CatalogScrapedData = {
       nameEn: "Why OLIPOP Blue Chapter",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1650px)",
-      img: "/catalog/olipop/sections/04-why.jpg",
+      img: "/catalog/olipop/sections/04-why.webp",
       noteZh: "清爽蓝底阐述低糖益生元差异化并连接全系全家福。",
       noteEn: "Sky-blue health narrative flowing seamlessly into a panoramic multi-flavor lineup."
     },
@@ -159,7 +159,7 @@ export const olipopScrapedData: CatalogScrapedData = {
       nameEn: "Fiber Line Comparison Split",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3240px)",
-      img: "/catalog/olipop/sections/05-fiber.jpg",
+      img: "/catalog/olipop/sections/05-fiber.webp",
       noteZh: "圆角双列清晰区隔 9g 冷藏与 6g 常温系列。",
       noteEn: "Dual rounded showcase differentiating refrigerated 9g and shelf-stable 6g products."
     },
@@ -170,7 +170,7 @@ export const olipopScrapedData: CatalogScrapedData = {
       nameEn: "Forest-Green Brand Footer",
       selector: "<footer>",
       bbox: "1440 × 733px (y: 5360px)",
-      img: "/catalog/olipop/sections/06-footer.jpg",
+      img: "/catalog/olipop/sections/06-footer.webp",
       noteZh: "深墨绿整块底板收束订阅框、导航列与 B-Corp 标志。",
       noteEn: "Deep #034638 footer uniting newsletter capture, help/company links, and certification."
     }

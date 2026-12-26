@@ -10,7 +10,7 @@ export const bufferScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://buffer.com/",
-      desktopImg: "/catalog/buffer/pages/home-desktop.jpg",
+      desktopImg: "/catalog/buffer/pages/home-desktop.webp",
       mobileImg: "/catalog/buffer/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -87,7 +87,7 @@ export const bufferScrapedData: CatalogScrapedData = {
       path: "/pricing",
       url: "https://buffer.com/pricing",
       desktopImg: "/catalog/buffer/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/buffer/pages/pricing-mobile.jpg",
+      mobileImg: "/catalog/buffer/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -149,8 +149,8 @@ export const bufferScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://buffer.com/changelog",
-      desktopImg: "/catalog/buffer/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/buffer/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/buffer/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/buffer/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -202,7 +202,7 @@ export const bufferScrapedData: CatalogScrapedData = {
       nameEn: "Warm Ivory Header",
       selector: "<header>",
       bbox: "1440 × 73px (y: 0px)",
-      img: "/catalog/buffer/sections/01-header.jpg",
+      img: "/catalog/buffer/sections/01-header.webp",
       noteZh: "实测高 73px，#FEFDFB 暖白底板上排列 Buffer 叠层标、简洁下拉导航与 10px 圆角薄荷绿主按钮。",
       noteEn: "Measured 73px #FEFDFB bar with stacked Buffer logo, nav links, and 10px-radius mint CTA button."
     },
@@ -213,7 +213,7 @@ export const bufferScrapedData: CatalogScrapedData = {
       nameEn: "Centered Hero & Email Box",
       selector: "<div>",
       bbox: "1440 × 660px (y: 73px)",
-      img: "/catalog/buffer/sections/02-div.jpg",
+      img: "/catalog/buffer/sections/02-div.webp",
       noteZh: "75.8px 紧字距 Stolzl 主标题配极简邮箱输入框与深绿主按钮，四周点缀柔彩悬浮动态小卡。",
       noteEn: "75.8px tight-tracked Stolzl title with inline email signup framed by pastel floating cards."
     },
@@ -224,7 +224,7 @@ export const bufferScrapedData: CatalogScrapedData = {
       nameEn: "Creator Count Proof Strip",
       selector: "<section>",
       bbox: "1440 × 151px (y: 733px)",
-      img: "/catalog/buffer/sections/03-section.jpg",
+      img: "/catalog/buffer/sections/03-section.webp",
       noteZh: "以柔和数字节奏呈现 473,289+ 创作者与品牌背书数据。",
       noteEn: "Clean typographic trust strip showcasing 473,289+ active creators and teams."
     },
@@ -235,7 +235,7 @@ export const bufferScrapedData: CatalogScrapedData = {
       nameEn: "Pastel Core Feature Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 884px)",
-      img: "/catalog/buffer/sections/04-section.jpg",
+      img: "/catalog/buffer/sections/04-section.webp",
       noteZh: "薄荷绿 #B0EC9C 与柔和粉紫圆角大卡内嵌真实产品排期面板与简洁功能标题。",
       noteEn: "Mint #B0EC9C and blush rounded cards framing real scheduling and publishing UI previews."
     },
@@ -246,7 +246,7 @@ export const bufferScrapedData: CatalogScrapedData = {
       nameEn: "Extended Features Pastel Grid",
       selector: "<section>",
       bbox: "1440 × 669px (y: 2444px)",
-      img: "/catalog/buffer/sections/05-section.jpg",
+      img: "/catalog/buffer/sections/05-section.webp",
       noteZh: "暖黄、浅青与淡紫卡片轻快错落，展示灵感板、落地页与多平台协作能力。",
       noteEn: "Playful amber, aqua, and lavender cards covering idea boards, start pages, and team approvals."
     },
@@ -257,7 +257,7 @@ export const bufferScrapedData: CatalogScrapedData = {
       nameEn: "Social Channels Strip",
       selector: "<section>",
       bbox: "1440 × 194px (y: 3113px)",
-      img: "/catalog/buffer/sections/06-section.jpg",
+      img: "/catalog/buffer/sections/06-section.webp",
       noteZh: "一排整齐的彩色社交平台方块徽章清晰直观展现全渠道接入范围。",
       noteEn: "Compact row of square rounded platform badges illustrating broad social network support."
     }

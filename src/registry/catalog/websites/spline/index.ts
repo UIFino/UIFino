@@ -8,7 +8,7 @@ export const splineSpec: CatalogBrandSpec = {
   name: "Spline",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/spline/cover.jpg",
+  coverImg: "/catalog/spline/cover.webp",
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><path d="M32 6C17.64 6 6 17.64 6 32s11.64 26 26 26 26-11.64 26-26S46.36 6 32 6Z" fill="currentColor" fill-opacity="0.18"/><path d="M45.8 14.2C38.4 8.5 26.7 8.9 18.8 16.8c-7.9 7.9-8.3 19.6-2.6 27 5.2-1.8 11.4-6.1 17.3-12 5.9-5.9 10.2-12.1 12.3-17.6Z" fill="currentColor" fill-opacity="0.62"/><path d="M49.2 21.6c-2.6 6.4-7.4 13.1-13.7 19.4-6.3 6.3-13 11.1-19.4 13.7 7.6 4.9 18.2 4.1 25.8-3.5 7.6-7.6 8.4-18.2 7.3-29.6Z" fill="currentColor"/></svg>',
   platformLabel: "Web · Design",

@@ -86,7 +86,7 @@ export const senjaScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://senja.io/pricing",
-      desktopImg: "/catalog/senja/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/senja/pages/pricing-desktop.webp",
       mobileImg: "/catalog/senja/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -152,7 +152,7 @@ export const senjaScrapedData: CatalogScrapedData = {
       nameEn: "Frosted Top Navbar",
       selector: "<header>",
       bbox: "1440 × 113px (y: 0px)",
-      img: "/catalog/senja/sections/01-header.jpg",
+      img: "/catalog/senja/sections/01-header.webp",
       noteZh: "浅透毛玻璃顶部栏配鲜明品牌标志与清晰主导航，引导访客直达免费试用入口。",
       noteEn: "Airy frosted top bar pairing the Senja mark with crisp navigation links and a primary signup button."
     },
@@ -163,7 +163,7 @@ export const senjaScrapedData: CatalogScrapedData = {
       nameEn: "Proof Quote Hero",
       selector: "<section>",
       bbox: "1440 × 704px (y: 113px)",
-      img: "/catalog/senja/sections/02-hero.jpg",
+      img: "/catalog/senja/sections/02-hero.webp",
       noteZh: "高对比主标题四周环绕真实用户评价气泡与星标，直观呈现口碑转化价值。",
       noteEn: "High-contrast hero headline surrounded by real customer quote badges and star ratings demonstrating social proof."
     },
@@ -174,7 +174,7 @@ export const senjaScrapedData: CatalogScrapedData = {
       nameEn: "Collection Form Builder",
       selector: "<section>",
       bbox: "1440 × 831px (y: 1489px)",
-      img: "/catalog/senja/sections/03-form-builder.jpg",
+      img: "/catalog/senja/sections/03-form-builder.webp",
       noteZh: "以双栏卡片演示文字与视频评价采集链接的实时配置与预览流程。",
       noteEn: "Two-column product showcase walking through live customization of text and video testimonial forms."
     },
@@ -185,7 +185,7 @@ export const senjaScrapedData: CatalogScrapedData = {
       nameEn: "Share Widgets Gallery",
       selector: "<section>",
       bbox: "1440 × 883px (y: 4267px)",
-      img: "/catalog/senja/sections/04-widgets.jpg",
+      img: "/catalog/senja/sections/04-widgets.webp",
       noteZh: "集中呈现评价墙、轮播条、星标胶囊等多种可嵌入网站的高转化展示挂件。",
       noteEn: "Gallery of embeddable Walls of Love, carousels, and trust badges ready to drop into landing pages."
     },
@@ -196,7 +196,7 @@ export const senjaScrapedData: CatalogScrapedData = {
       nameEn: "Verified Proof Block",
       selector: "<section>",
       bbox: "1440 × 863px (y: 5537px)",
-      img: "/catalog/senja/sections/05-verified.jpg",
+      img: "/catalog/senja/sections/05-verified.webp",
       noteZh: "高亮社媒来源认证徽标与客户头像细节，消除落地页伪造评价顾虑。",
       noteEn: "Highlights verified social source badges and real author profiles to reinforce testimonial authenticity."
     },
@@ -207,7 +207,7 @@ export const senjaScrapedData: CatalogScrapedData = {
       nameEn: "Violet CTA & Footer",
       selector: "<footer>",
       bbox: "1440 × 931px (y: 8320px)",
-      img: "/catalog/senja/sections/06-footer.jpg",
+      img: "/catalog/senja/sections/06-footer.webp",
       noteZh: "饱和电光紫转化横幅强烈锚定视觉终点，下方自然衔接浅底多列站点页脚。",
       noteEn: "High-energy violet conversion banner anchoring the bottom of the page above a structured sitemap footer."
     }

@@ -8,7 +8,7 @@ export const ashbySpec: CatalogBrandSpec = {
   name: "Ashby",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/ashby/cover.jpg",
+  coverImg: "/catalog/ashby/cover.webp",
   logoUrl: "/catalog/ashby/logo.png",
   platformLabel: "Web · All-in-One Recruiting & ATS Platform",
   category: "Enterprise",

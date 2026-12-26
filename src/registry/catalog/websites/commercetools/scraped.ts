@@ -10,8 +10,8 @@ export const commercetoolsScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://commercetools.com/",
-      desktopImg: "/catalog/commercetools/pages/home-desktop.jpg",
-      mobileImg: "/catalog/commercetools/pages/home-mobile.jpg",
+      desktopImg: "/catalog/commercetools/pages/home-desktop.webp",
+      mobileImg: "/catalog/commercetools/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const commercetoolsScrapedData: CatalogScrapedData = {
       nameEn: "Frosted Nav & Deep Indigo Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/commercetools/sections/01-section.jpg",
+      img: "/catalog/commercetools/sections/01-section.webp",
       noteZh: "顶部 68px 磨砂导航与深靛蓝大字数据首屏紧密衔接，高亮青色数字和 #FFC806 琥珀黄胶囊主钮形成强烈视觉焦点。",
       noteEn: "68px frosted nav above the dark indigo hero featuring cyan-highlighted metrics and a #FFC806 amber pill button."
     },
@@ -113,7 +113,7 @@ export const commercetoolsScrapedData: CatalogScrapedData = {
       nameEn: "Warm Cream Enterprise Logo Wall",
       selector: "<section>",
       bbox: "1440 × 339px (y: 900px)",
-      img: "/catalog/commercetools/sections/02-section.jpg",
+      img: "/catalog/commercetools/sections/02-section.webp",
       noteZh: "#F7F2EA 暖米底板双排整齐陈列 L.L.Bean、lululemon、Sephora、BMW 等全球头部零售与制造企业标志。",
       noteEn: "Two clean rows of global retail and automotive logos set on #F7F2EA warm alabaster cream."
     },
@@ -124,7 +124,7 @@ export const commercetoolsScrapedData: CatalogScrapedData = {
       nameEn: "Oversized KPI Grid & Video Card",
       selector: "<section>",
       bbox: "1440 × 802px (y: 1239px)",
-      img: "/catalog/commercetools/sections/03-section.jpg",
+      img: "/catalog/commercetools/sections/03-section.webp",
       noteZh: "80px PP Right Grotesk 紧凑深靛蓝指标数字两行两列排布，右侧并置带渐变遮罩的客户高管圆角视频卡片。",
       noteEn: "2x2 grid of 80px #191741 performance metrics paired alongside an executive customer testimonial video card."
     },
@@ -135,7 +135,7 @@ export const commercetoolsScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Retail Case Study Row",
       selector: "<div>",
       bbox: "1440 × 708px (y: 2041px)",
-      img: "/catalog/commercetools/sections/04-div.jpg",
+      img: "/catalog/commercetools/sections/04-div.webp",
       noteZh: "宽画幅门店实拍叠置白色悬浮核心指标角标（+27% / $50M），清晰直出商业转化结果与延伸阅读入口。",
       noteEn: "Wide retail photography cards with crisp floating white ROI callouts and concise story links."
     },
@@ -146,7 +146,7 @@ export const commercetoolsScrapedData: CatalogScrapedData = {
       nameEn: "AI Commerce Tabbed UI Showcase",
       selector: "<div>",
       bbox: "1440 × 840px (y: 2749px)",
-      img: "/catalog/commercetools/sections/05-div.jpg",
+      img: "/catalog/commercetools/sections/05-div.webp",
       noteZh: "居中大标题与三项下划线切换标签控制下方左右分栏图文，淡蓝紫渐变卡片衬托多渠道对话购物界面。",
       noteEn: "Centered heading and 3-tab switcher driving a split feature card with cool pastel gradients behind conversational commerce UIs."
     },
@@ -157,7 +157,7 @@ export const commercetoolsScrapedData: CatalogScrapedData = {
       nameEn: "Vertical Industry Solutions Row",
       selector: "<section>",
       bbox: "1440 × 832px (y: 3813px)",
-      img: "/catalog/commercetools/sections/06-section.jpg",
+      img: "/catalog/commercetools/sections/06-section.webp",
       noteZh: "四列等高圆角摄影卡覆盖工业制造、快消零售、生命科学与食品饮料，底部以简洁白字标题点题。",
       noteEn: "Four-column rounded photography strip covering Industrial Manufacturing, Retail/CPG, Life Sciences, and Food & Beverage."
     }

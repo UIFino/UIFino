@@ -10,7 +10,7 @@ export const flyIoScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://fly.io/",
-      desktopImg: "/catalog/fly-io/pages/home-desktop.jpg",
+      desktopImg: "/catalog/fly-io/pages/home-desktop.webp",
       mobileImg: "/catalog/fly-io/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -125,7 +125,7 @@ export const flyIoScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing/",
       url: "https://fly.io/pricing/",
-      desktopImg: "/catalog/fly-io/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/fly-io/pages/pricing-desktop.webp",
       mobileImg: "/catalog/fly-io/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -230,7 +230,7 @@ export const flyIoScrapedData: CatalogScrapedData = {
       nameEn: "Transparent Top Header",
       selector: "<header>",
       bbox: "1440 × 96px (y: 0px)",
-      img: "/catalog/fly-io/sections/01-header.jpg",
+      img: "/catalog/fly-io/sections/01-header.webp",
       noteZh: "实测 96px 高，左侧渐变紫热气球徽标，右侧异形右圆角珊瑚橙 Sign Up 按钮（radius: 8px 20px 20px 8px）。",
       noteEn: "Measured 96px header featuring the violet balloon emblem and asymmetric coral Sign Up pill (8px 20px 20px 8px)."
     },
@@ -241,7 +241,7 @@ export const flyIoScrapedData: CatalogScrapedData = {
       nameEn: "Lavender Serif Hero Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 96px)",
-      img: "/catalog/fly-io/sections/02-section.jpg",
+      img: "/catalog/fly-io/sections/02-section.webp",
       noteZh: "67.68px Mackinac 衬线标题深紫墨色（#22183C）左对齐，右下延伸柔紫蓝云雾光晕与暗色终端演示框。",
       noteEn: "67.68px Mackinac serif headline in #22183C plum over a lavender cloud wash with an embedded CLI preview."
     },
@@ -252,7 +252,7 @@ export const flyIoScrapedData: CatalogScrapedData = {
       nameEn: "Workload Card Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1394px)",
-      img: "/catalog/fly-io/sections/03-section.jpg",
+      img: "/catalog/fly-io/sections/03-section.webp",
       noteZh: "#FAF8FF 极淡紫白卡片配 #E7E6F4 细描边，以轻盈技术图示表达四类云端运行工作负载。",
       noteEn: "#FAF8FF tinted cards with #E7E6F4 hairline borders illustrating four isolated micro-VM workloads."
     },
@@ -263,7 +263,7 @@ export const flyIoScrapedData: CatalogScrapedData = {
       nameEn: "Dark Indigo Framework Strip",
       selector: "<section>",
       bbox: "1440 × 554px (y: 2617px)",
-      img: "/catalog/fly-io/sections/04-section.jpg",
+      img: "/catalog/fly-io/sections/04-section.webp",
       noteZh: "通栏 #1E1442 深靛紫底色打破纯白长页节奏，凸显白字衬线标题与多语言部署图标。",
       noteEn: "Full-bleed #1E1442 deep-indigo band breaking up the white flow with crisp white serif typography."
     },
@@ -274,7 +274,7 @@ export const flyIoScrapedData: CatalogScrapedData = {
       nameEn: "Global Edge Map Section",
       selector: "<section>",
       bbox: "1440 × 686px (y: 3171px)",
-      img: "/catalog/fly-io/sections/05-section.jpg",
+      img: "/catalog/fly-io/sections/05-section.webp",
       noteZh: "柔和粉紫点阵地球与区域延迟卡片左右呼应，直观呈现全球 Anycast 边缘节点布局。",
       noteEn: "Soft pastel-violet dotted globe paired with regional latency indicators illustrating Anycast edge placement."
     },
@@ -285,7 +285,7 @@ export const flyIoScrapedData: CatalogScrapedData = {
       nameEn: "KPI Metrics & Team Quotes",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3857px)",
-      img: "/catalog/fly-io/sections/06-section.jpg",
+      img: "/catalog/fly-io/sections/06-section.webp",
       noteZh: "高对比紫罗兰数字指标居上，下方三列轻描边客户证言卡保持充足白空间与清晰阅读韵律。",
       noteEn: "Violet KPI figures anchored above clean hairline-bordered engineering testimonials."
     }

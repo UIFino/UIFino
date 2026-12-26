@@ -125,8 +125,8 @@ export const bitwardenScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing/",
       url: "https://bitwarden.com/pricing/",
-      desktopImg: "/catalog/bitwarden/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/bitwarden/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/bitwarden/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/bitwarden/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -204,7 +204,7 @@ export const bitwardenScrapedData: CatalogScrapedData = {
       nameEn: "Announcement Strip & Header",
       selector: "<header>",
       bbox: "1440 × 141px (y: 0px)",
-      img: "/catalog/bitwarden/sections/01-header.jpg",
+      img: "/catalog/bitwarden/sections/01-header.webp",
       noteZh: "顶部宝蓝通告条搭配纯白导航栏（共 141px），左侧蓝色盾牌字标，右侧以实心宝蓝胶囊按钮引导开户。",
       noteEn: "141px combined royal-blue announcement banner and white header pairing the shield logo with full-pill primary CTAs."
     },
@@ -215,7 +215,7 @@ export const bitwardenScrapedData: CatalogScrapedData = {
       nameEn: "Centered Hero & Blue Vault Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 141px)",
-      img: "/catalog/bitwarden/sections/02-div.jpg",
+      img: "/catalog/bitwarden/sections/02-div.webp",
       noteZh: "大号粗体无衬线主标题下接高饱和 #175DDC 宝蓝圆角容器，完整呈现密码库、通行密钥与团队保险箱界面。",
       noteEn: "Bold centered headline above a vibrant #175DDC rounded stage previewing password vaults, passkeys, and secret sharing."
     },
@@ -226,7 +226,7 @@ export const bitwardenScrapedData: CatalogScrapedData = {
       nameEn: "Pricing Tail & Light Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 7592px)",
-      img: "/catalog/bitwarden/sections/03-footer.jpg",
+      img: "/catalog/bitwarden/sections/03-footer.webp",
       noteZh: "底部采用 #F3F6F9 柔和冰蓝灰画布，清爽排布邮件订阅栏、社区链接与五列产品合规导航。",
       noteEn: "Soft #F3F6F9 footer surface organizing newsletter opt-in, open-source community links, and five sitemap columns."
     }

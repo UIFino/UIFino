@@ -8,7 +8,7 @@ export const v0Spec: CatalogBrandSpec = {
   name: "v0",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/v0/cover.jpg",
+  coverImg: "/catalog/v0/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 40 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M23.39 0H32.92C36.83 0 40 3.17 40 7.08V16.61H35.38V7.08C35.38 5.72 34.28 4.62 32.92 4.62H23.39V0ZM0 3.39H5.16L13.41 13.73V3.39H18.03V16.61C18.03 18.48 16.51 20 14.64 20C13.61 20 12.64 19.53 12 18.73L0 3.39ZM23.39 16.61V7.08H28.01V16.61H32.92V20H26.78C24.91 20 23.39 18.48 23.39 16.61Z\" fill=\"currentColor\"/></svg>",
   platformLabel: "Web · AI Full-Stack App Builder",
   category: "AI & LLM",

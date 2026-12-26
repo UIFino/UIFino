@@ -8,7 +8,7 @@ export const deepseekSpec: CatalogBrandSpec = {
   name: "DeepSeek",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/deepseek/cover.jpg",
+  coverImg: "/catalog/deepseek/cover.webp",
   logoUrl: "/catalog/deepseek/logo.png",
   platformLabel: "Web · Open-Source Frontier LLMs",
   category: "AI & LLM",

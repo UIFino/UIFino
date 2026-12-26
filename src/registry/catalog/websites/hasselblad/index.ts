@@ -8,7 +8,7 @@ export const hasselbladSpec: CatalogBrandSpec = {
   name: "Hasselblad",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/hasselblad/cover.jpg",
+  coverImg: "/catalog/hasselblad/cover.webp",
   logoUrl: "/catalog/hasselblad/logo.png",
   platformLabel: "Web · Hardware",
   category: "Hardware",

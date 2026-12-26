@@ -8,7 +8,7 @@ export const alfredAppSpec: CatalogBrandSpec = {
   name: "Alfred",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/alfred-app/cover.jpg",
+  coverImg: "/catalog/alfred-app/cover.webp",
   logoUrl: "/catalog/alfred-app/logo.png",
   platformLabel: "Web · Productivity",
   category: "Productivity",

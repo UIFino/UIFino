@@ -86,8 +86,8 @@ export const chatwootScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.chatwoot.com/pricing",
-      desktopImg: "/catalog/chatwoot/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/chatwoot/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/chatwoot/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/chatwoot/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -189,7 +189,7 @@ export const chatwootScrapedData: CatalogScrapedData = {
       nameEn: "61px Frosted Light Navbar",
       selector: "<header>",
       bbox: "1440 × 61px (y: 0px)",
-      img: "/catalog/chatwoot/sections/01-header.jpg",
+      img: "/catalog/chatwoot/sections/01-header.webp",
       noteZh: "半透明磨砂白顶栏配合 1px #EDEDF0 细底线，克制突出亮蓝 Sign up 按钮。",
       noteEn: "Translucent 61px navbar separated by a 1px #EDEDF0 rule and crisp #1875EE Sign up CTA."
     },
@@ -200,7 +200,7 @@ export const chatwootScrapedData: CatalogScrapedData = {
       nameEn: "Cloud-Sky Hero & Workspace",
       selector: "<div>",
       bbox: "1440 × 840px (y: 61px)",
-      img: "/catalog/chatwoot/sections/02-div.jpg",
+      img: "/catalog/chatwoot/sections/02-div.webp",
       noteZh: "64px -0.045em 紧凑标题搭配蓝天柔云背景，直观展示多渠道工单界面。",
       noteEn: "Tight 64px headline over soft clouds framing the live open-source support console."
     },
@@ -211,7 +211,7 @@ export const chatwootScrapedData: CatalogScrapedData = {
       nameEn: "Captain AI Violet Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1454px)",
-      img: "/catalog/chatwoot/sections/03-section.jpg",
+      img: "/catalog/chatwoot/sections/03-section.webp",
       noteZh: "低饱和浅紫底带配合深靛紫字色（#2C1D52）直观呈现 AI 自动应答与知识库联动。",
       noteEn: "Muted lavender surface with deep #2C1D52 ink explaining Captain AI ticket resolution."
     },
@@ -222,7 +222,7 @@ export const chatwootScrapedData: CatalogScrapedData = {
       nameEn: "Omnichannel Inbox Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3060px)",
-      img: "/catalog/chatwoot/sections/04-section.jpg",
+      img: "/catalog/chatwoot/sections/04-section.webp",
       noteZh: "通过连线节点可视化网页、邮件、WhatsApp 等渠道汇入统一收件箱。",
       noteEn: "Clean node diagram illustrating multi-channel messages unifying into one shared inbox."
     },
@@ -233,7 +233,7 @@ export const chatwootScrapedData: CatalogScrapedData = {
       nameEn: "Voice Support Desk Band",
       selector: "<div>",
       bbox: "1440 × 840px (y: 4410px)",
-      img: "/catalog/chatwoot/sections/05-div.jpg",
+      img: "/catalog/chatwoot/sections/05-div.webp",
       noteZh: "清爽薄荷绿主题色条区分语音支持能力，延续轻盈平实的圆角卡片体系。",
       noteEn: "Fresh mint highlight band introducing integrated voice desk workflows inside the inbox."
     },
@@ -244,7 +244,7 @@ export const chatwootScrapedData: CatalogScrapedData = {
       nameEn: "Help Center Editorial Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5660px)",
-      img: "/catalog/chatwoot/sections/06-section.jpg",
+      img: "/catalog/chatwoot/sections/06-section.webp",
       noteZh: "以极简排版呈现帮助中心文章编辑界面与自助检索降本成效。",
       noteEn: "Clean editorial band highlighting self-service Help Center authoring and deflection."
     }

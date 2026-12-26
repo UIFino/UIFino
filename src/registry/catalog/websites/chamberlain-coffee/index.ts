@@ -8,7 +8,7 @@ export const chamberlainCoffeeSpec: CatalogBrandSpec = {
   name: "Chamberlain Coffee",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/chamberlain-coffee/cover.jpg",
+  coverImg: "/catalog/chamberlain-coffee/cover.webp",
   logoUrl: "/catalog/chamberlain-coffee/logo.png",
   platformLabel: "Web · Commerce",
   category: "Commerce",

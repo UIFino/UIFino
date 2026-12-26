@@ -8,7 +8,7 @@ export const workLouderSpec: CatalogBrandSpec = {
   name: "Work Louder",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/work-louder/cover.jpg",
+  coverImg: "/catalog/work-louder/cover.webp",
   logoUrl: "/catalog/work-louder/logo.png",
   platformLabel: "Web · Hardware",
   category: "Hardware",

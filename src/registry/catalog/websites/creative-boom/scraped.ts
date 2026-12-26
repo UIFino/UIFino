@@ -102,7 +102,7 @@ export const creativeBoomScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Masthead Navbar",
       selector: "<header>",
       bbox: "1440 × 86px (y: 0px)",
-      img: "/catalog/creative-boom/sections/01-header.jpg",
+      img: "/catalog/creative-boom/sections/01-header.webp",
       noteZh: "86px 极简白底报头，左侧全大写 CREATIVE BOOM 几何字标。",
       noteEn: "86px crisp white masthead featuring the uppercase CREATIVE BOOM logotype."
     },
@@ -113,7 +113,7 @@ export const creativeBoomScrapedData: CatalogScrapedData = {
       nameEn: "Lead Cover Story Grid",
       selector: "<div>",
       bbox: "1440 × 840px (y: 86px)",
-      img: "/catalog/creative-boom/sections/02-div.jpg",
+      img: "/catalog/creative-boom/sections/02-div.webp",
       noteZh: "明黄与珊瑚色插画主导首屏头条，配简洁无衬线大标题与辅栏列表。",
       noteEn: "Vibrant lead editorial illustration balanced beside compact story thumbnails."
     },
@@ -124,7 +124,7 @@ export const creativeBoomScrapedData: CatalogScrapedData = {
       nameEn: "Trending Feature Band",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1040px)",
-      img: "/catalog/creative-boom/sections/03-div.jpg",
+      img: "/catalog/creative-boom/sections/03-div.webp",
       noteZh: "干净三列排版突出 Basel 等重磅品牌重塑案例。",
       noteEn: "Clean three-column layout spotlighting standout branding case studies."
     },
@@ -135,7 +135,7 @@ export const creativeBoomScrapedData: CatalogScrapedData = {
       nameEn: "Dark Discipline Taxon Bar",
       selector: "<div>",
       bbox: "1440 × 458px (y: 2297px)",
-      img: "/catalog/creative-boom/sections/04-div.jpg",
+      img: "/catalog/creative-boom/sections/04-div.webp",
       noteZh: "全幅纯黑反色带清晰切换全站设计垂直频道。",
       noteEn: "High-contrast #000000 discipline strip resetting page rhythm."
     },
@@ -146,7 +146,7 @@ export const creativeBoomScrapedData: CatalogScrapedData = {
       nameEn: "Founding Partners Header",
       selector: "<div>",
       bbox: "1440 × 258px (y: 2755px)",
-      img: "/catalog/creative-boom/sections/05-div.jpg",
+      img: "/catalog/creative-boom/sections/05-div.webp",
       noteZh: "极简双栏引导语引出独立媒体赞助设计机构矩阵。",
       noteEn: "Minimal typographic intro framing the founding design studio roster."
     },
@@ -157,7 +157,7 @@ export const creativeBoomScrapedData: CatalogScrapedData = {
       nameEn: "Partner Studio Cards",
       selector: "<article>",
       bbox: "1440 × 593px (y: 3013px)",
-      img: "/catalog/creative-boom/sections/06-article.jpg",
+      img: "/catalog/creative-boom/sections/06-article.webp",
       noteZh: "等高黑框与亮色标志卡整齐并列展示顶级设计团队。",
       noteEn: "Crisp horizontal cards showcasing founding partner studio identities."
     }

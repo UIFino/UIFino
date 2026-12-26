@@ -8,7 +8,7 @@ export const triggerDevSpec: CatalogBrandSpec = {
   name: "Trigger.dev",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/trigger-dev/cover.jpg",
+  coverImg: "/catalog/trigger-dev/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3L21.5 19.5H2.5L12 3Z" stroke="#A8FF53" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 10.5L15.4 16.5H8.6L12 10.5Z" fill="#826DFF"/></svg>',
   platformLabel: "Web · Durable AI Workflows",

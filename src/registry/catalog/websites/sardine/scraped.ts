@@ -128,7 +128,7 @@ export const sardineScrapedData: CatalogScrapedData = {
       nameEn: "Announcement & Top Header",
       selector: "<header>",
       bbox: "1440 × 114px (y: 0px)",
-      img: "/catalog/sardine/sections/01-header.jpg",
+      img: "/catalog/sardine/sections/01-header.webp",
       noteZh: "深蓝细公告条叠接清爽白底导航栏与登录行动按钮。",
       noteEn: "Slim deep-navy news bar atop a clean white navigation bar."
     },
@@ -139,7 +139,7 @@ export const sardineScrapedData: CatalogScrapedData = {
       nameEn: "Financial Crime Hero Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 114px)",
-      img: "/catalog/sardine/sections/02-div.jpg",
+      img: "/catalog/sardine/sections/02-div.webp",
       noteZh: "纯白底紧凑标题直连深海蓝风控实时仪表盘界面。",
       noteEn: "Tight grotesque headline anchoring straight into a dark-navy live risk dashboard."
     },
@@ -150,7 +150,7 @@ export const sardineScrapedData: CatalogScrapedData = {
       nameEn: "Agentic Risk Platform Card",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1990px)",
-      img: "/catalog/sardine/sections/03-div.jpg",
+      img: "/catalog/sardine/sections/03-div.webp",
       noteZh: "暖石细框承载风控行为图谱与设备信号交互示意。",
       noteEn: "Warm hairline frame illustrating behavioral signals and identity graph telemetry."
     },
@@ -161,7 +161,7 @@ export const sardineScrapedData: CatalogScrapedData = {
       nameEn: "Forrester Wave Leader Card",
       selector: "<div>",
       bbox: "1440 × 689px (y: 6307px)",
-      img: "/catalog/sardine/sections/04-div.jpg",
+      img: "/catalog/sardine/sections/04-div.webp",
       noteZh: "淡雾蓝渐变背景凸显权威机构反欺诈领域领先背书。",
       noteEn: "Soft ice-blue callout showcasing analyst recognition in financial crime management."
     },
@@ -172,7 +172,7 @@ export const sardineScrapedData: CatalogScrapedData = {
       nameEn: "Fraud & Compliance Split Cards",
       selector: "<div>",
       bbox: "1440 × 840px (y: 6996px)",
-      img: "/catalog/sardine/sections/05-div.jpg",
+      img: "/catalog/sardine/sections/05-div.webp",
       noteZh: "双列深海蓝卡片清晰拆解反欺诈与合规团队 AI 代理能力。",
       noteEn: "Dual deep-navy modules detailing agentic workflows for fraud and compliance teams."
     },
@@ -183,7 +183,7 @@ export const sardineScrapedData: CatalogScrapedData = {
       nameEn: "Risk Team Impact Metrics",
       selector: "<div>",
       bbox: "1440 × 840px (y: 8060px)",
-      img: "/catalog/sardine/sections/06-div.jpg",
+      img: "/catalog/sardine/sections/06-div.webp",
       noteZh: "深色摄影叠压 +70% / -60% / 90% 高对比业务指标。",
       noteEn: "Dramatic dark band overlaying headline fraud reduction percentages and volume stats."
     }

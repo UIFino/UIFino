@@ -99,7 +99,7 @@ export const heliconeScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.helicone.ai/pricing",
-      desktopImg: "/catalog/helicone/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/helicone/pages/pricing-desktop.webp",
       mobileImg: "/catalog/helicone/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -165,7 +165,7 @@ export const heliconeScrapedData: CatalogScrapedData = {
       nameEn: "84px Hero & Model Cloud",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/helicone/sections/01-div.jpg",
+      img: "/catalog/helicone/sections/01-div.webp",
       noteZh: "纯白底配 84px 粗体标题、#0CA5EA 天蓝行动按钮与周围环绕的百款 AI 模型标志。",
       noteEn: "Pure white canvas featuring 84px bold type, #0CA5EA sky-blue CTA, and floating LLM marks."
     },
@@ -176,7 +176,7 @@ export const heliconeScrapedData: CatalogScrapedData = {
       nameEn: "Compact Light Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 316px (y: 8736px)",
-      img: "/catalog/helicone/sections/02-footer.jpg",
+      img: "/catalog/helicone/sections/02-footer.webp",
       noteZh: "316px 紧凑目录页脚，冷灰文字与品牌图标保持清新留白。",
       noteEn: "Compact 316px white sitemap footer with balanced muted slate link groups."
     }

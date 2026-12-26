@@ -8,7 +8,7 @@ export const origamiStudioSpec: CatalogBrandSpec = {
   name: "Origami Studio",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/origami-studio/cover.jpg",
+  coverImg: "/catalog/origami-studio/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M220 440C341.503 440 440 341.503 440 220C440 98.4974 341.503 0 220 0C98.4974 0 0 98.4974 0 220C0 341.503 98.4974 440 220 440Z" fill="#046CF4"/><path fill-rule="evenodd" clip-rule="evenodd" d="M235 101L336 206L249 186L235 101Z" fill="#E8F5FF"/><path fill-rule="evenodd" clip-rule="evenodd" d="M275.401 338.588L235.401 101L136.607 219.794L275.401 338.588Z" fill="#7AC2FF"/><path fill-rule="evenodd" clip-rule="evenodd" d="M126 392L42 184L98 118L275.786 338.893L126 392Z" fill="#FFFFFF"/></svg>',
   platformLabel: "Web · Interactive Prototyping Tool",

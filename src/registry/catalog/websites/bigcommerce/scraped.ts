@@ -73,7 +73,7 @@ export const bigcommerceScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing/",
       url: "https://www.bigcommerce.com/pricing/",
-      desktopImg: "/catalog/bigcommerce/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/bigcommerce/pages/pricing-desktop.webp",
       mobileImg: "/catalog/bigcommerce/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -126,7 +126,7 @@ export const bigcommerceScrapedData: CatalogScrapedData = {
       nameEn: "108px White Top Navbar",
       selector: "<header>",
       bbox: "1440 × 108px (y: 0px)",
-      img: "/catalog/bigcommerce/sections/01-header.jpg",
+      img: "/catalog/bigcommerce/sections/01-header.webp",
       noteZh: "清爽纯白顶栏配锐利 2px 微圆角黑按钮，秩序感极强。",
       noteEn: "Crisp white bar capped by a sharp 2px solid black demo button."
     },
@@ -137,7 +137,7 @@ export const bigcommerceScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Agentic Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 108px)",
-      img: "/catalog/bigcommerce/sections/02-footer.jpg",
+      img: "/catalog/bigcommerce/sections/02-footer.webp",
       noteZh: "深墨黑（#121118）全幅首屏配清晰白色标题与商业摄影预览。",
       noteEn: "Deep #121118 stage showcasing crisp white typography and film preview."
     },
@@ -148,7 +148,7 @@ export const bigcommerceScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Brand Platform Grid",
       selector: "<section>",
       bbox: "1440 × 1851px (y: 1731px)",
-      img: "/catalog/bigcommerce/sections/03-platform.jpg",
+      img: "/catalog/bigcommerce/sections/03-platform.webp",
       noteZh: "纯白与冰蓝卡片清晰拆解 B2B、多店协同与全球支付能力。",
       noteEn: "Structured white and #E0E7F9 cards presenting B2B, headless, and global sales."
     },
@@ -159,7 +159,7 @@ export const bigcommerceScrapedData: CatalogScrapedData = {
       nameEn: "Merchant Success Stories",
       selector: "<section>",
       bbox: "1440 × 1552px (y: 5134px)",
-      img: "/catalog/bigcommerce/sections/04-stories.jpg",
+      img: "/catalog/bigcommerce/sections/04-stories.webp",
       noteZh: "结合质感零售摄影与清晰成效数字展现头部品牌案例。",
       noteEn: "Retail photography paired with concrete conversion wins across enterprise merchants."
     },
@@ -170,7 +170,7 @@ export const bigcommerceScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian 5-Col Footer",
       selector: "<footer>",
       bbox: "1440 × 1552px (y: 10388px)",
-      img: "/catalog/bigcommerce/sections/05-footer.jpg",
+      img: "/catalog/bigcommerce/sections/05-footer.webp",
       noteZh: "深墨黑底板整齐呈现五列电商方案目录与法律信息。",
       noteEn: "High-contrast #121118 footer closing the site with calm precision."
     }

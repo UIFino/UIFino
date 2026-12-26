@@ -8,7 +8,7 @@ export const milvusSpec: CatalogBrandSpec = {
   name: "Milvus",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/milvus/cover.jpg",
+  coverImg: "/catalog/milvus/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 14C6.5 9.5 10.2 7.5 14 7.5C17.8 7.5 21.5 9.5 24 14C21.5 18.5 17.8 20.5 14 20.5C10.2 20.5 6.5 18.5 4 14Z" stroke="currentColor" stroke-width="2.2"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/></svg>',
   platformLabel: "Web · Open-Source Vector Database Portal",

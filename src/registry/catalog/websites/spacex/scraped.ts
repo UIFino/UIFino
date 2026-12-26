@@ -11,7 +11,7 @@ export const spacexScrapedData: CatalogScrapedData = {
       path: "/",
       url: "https://www.spacex.com/",
       desktopImg: "/catalog/spacex/pages/home-desktop.jpg",
-      mobileImg: "/catalog/spacex/pages/home-mobile.jpg",
+      mobileImg: "/catalog/spacex/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -115,7 +115,7 @@ export const spacexScrapedData: CatalogScrapedData = {
       nameEn: "Floating Launch Top Header",
       selector: "<header>",
       bbox: "1440 × 70px (y: 0px)",
-      img: "/catalog/spacex/sections/01-header.jpg",
+      img: "/catalog/spacex/sections/01-header.webp",
       noteZh: "高 70px，极细宽距菜单配右上角发射倒计时状态边框。",
       noteEn: "70px transparent header pairing crisp uppercase navigation with the live countdown chip."
     },
@@ -126,7 +126,7 @@ export const spacexScrapedData: CatalogScrapedData = {
       nameEn: "Starship Flight 16 Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 70px)",
-      img: "/catalog/spacex/sections/02-starship.jpg",
+      img: "/catalog/spacex/sections/02-starship.webp",
       noteZh: "840px 实拍聚焦发射尾焰浓烟与左下高对比白底按钮。",
       noteEn: "840px cinematic launchpad band anchored by crisp white type and a compact Watch CTA."
     },
@@ -137,7 +137,7 @@ export const spacexScrapedData: CatalogScrapedData = {
       nameEn: "Making Life Multiplanetary",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1720px)",
-      img: "/catalog/spacex/sections/03-mars.jpg",
+      img: "/catalog/spacex/sections/03-mars.webp",
       noteZh: "极致黑空托出赤红火星半影轮廓，视觉张力十足。",
       noteEn: "Deep-black void spotlighting a dramatic lit Mars crescent behind crisp mission copy."
     },
@@ -148,7 +148,7 @@ export const spacexScrapedData: CatalogScrapedData = {
       nameEn: "Space Technology Tower Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2700px)",
-      img: "/catalog/spacex/sections/04-technology.jpg",
+      img: "/catalog/spacex/sections/04-technology.webp",
       noteZh: "冷蓝暮空与橙暖发射光影交织，突出重型工程尺度感。",
       noteEn: "Twilight launch complex framing steel infrastructure with clean geometric copy."
     },
@@ -159,7 +159,7 @@ export const spacexScrapedData: CatalogScrapedData = {
       nameEn: "Human Spaceflight Portrait",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4475px)",
-      img: "/catalog/spacex/sections/05-human.jpg",
+      img: "/catalog/spacex/sections/05-human.webp",
       noteZh: "太空暗舱内高清晰宇航员肖像赋予硬核工程人文温度。",
       noteEn: "Intimate helmet portrait balancing orbital engineering rigor with human presence."
     },
@@ -170,7 +170,7 @@ export const spacexScrapedData: CatalogScrapedData = {
       nameEn: "Starlink Broadband Chapter",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5375px)",
-      img: "/catalog/spacex/sections/06-starlink.jpg",
+      img: "/catalog/spacex/sections/06-starlink.webp",
       noteZh: "低轨弧光地球背景直述高速太空互联网覆盖能力。",
       noteEn: "Low-Earth-orbit horizon frame highlighting global high-speed Starlink connectivity."
     }

@@ -10,8 +10,8 @@ export const contraScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://contra.com/",
-      desktopImg: "/catalog/contra/pages/home-desktop.jpg",
-      mobileImg: "/catalog/contra/pages/home-mobile.jpg",
+      desktopImg: "/catalog/contra/pages/home-desktop.webp",
+      mobileImg: "/catalog/contra/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -60,8 +60,8 @@ export const contraScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://contra.com/pricing",
-      desktopImg: "/catalog/contra/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/contra/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/contra/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/contra/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -126,7 +126,7 @@ export const contraScrapedData: CatalogScrapedData = {
       nameEn: "Clean White Topbar",
       selector: "<header>",
       bbox: "1440 × 75px (y: 0px)",
-      img: "/catalog/contra/sections/01-header.jpg",
+      img: "/catalog/contra/sections/01-header.webp",
       noteZh: "高度 75px 的纯白吸顶栏，左置 Contra 四芒星标志，右置精简导航与深石板注册胶囊。",
       noteEn: "75px crisp white bar pairing the Contra four-point star wordmark with concise links and a slate signup pill."
     },
@@ -137,7 +137,7 @@ export const contraScrapedData: CatalogScrapedData = {
       nameEn: "Collage Creative Hero",
       selector: "<section>",
       bbox: "1440 × 785px (y: 75px)",
-      img: "/catalog/contra/sections/02-hero.jpg",
+      img: "/catalog/contra/sections/02-hero.webp",
       noteZh: "高反差无衬线大标题悬浮于多图创意作品拼贴之上，直达独立设计师合作入口。",
       noteEn: "Oversized tight-tracked white headline layered over a curated collage of independent creative portfolios."
     },
@@ -148,7 +148,7 @@ export const contraScrapedData: CatalogScrapedData = {
       nameEn: "Network Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 634px (y: 1360px)",
-      img: "/catalog/contra/sections/03-footer.jpg",
+      img: "/catalog/contra/sections/03-footer.webp",
       noteZh: "浅灰细线分隔多组独立创作者与企业招聘目录，收束版权说明与社交入口。",
       noteEn: "Hairline-separated multi-column directory indexing creators, hiring teams, and social channels."
     },
@@ -159,7 +159,7 @@ export const contraScrapedData: CatalogScrapedData = {
       nameEn: "Pricing Hero & Plans",
       selector: "<section>",
       bbox: "1440 × 880px (y: 0px)",
-      img: "/catalog/contra/sections/04-pricing-hero.jpg",
+      img: "/catalog/contra/sections/04-pricing-hero.webp",
       noteZh: "居中阐明零佣金与 Pro 升级权益，紧接双列纯白细框套餐对比卡片。",
       noteEn: "Centered value proposition on commission-free payouts directly above bordered Free vs. Pro tier cards."
     },
@@ -170,7 +170,7 @@ export const contraScrapedData: CatalogScrapedData = {
       nameEn: "Member Proof Grid",
       selector: "<section>",
       bbox: "1440 × 1030px (y: 1290px)",
-      img: "/catalog/contra/sections/05-community.jpg",
+      img: "/catalog/contra/sections/05-community.webp",
       noteZh: "多列网格汇集真实独立设计师与品牌主理人评价卡片，强化网络信任度。",
       noteEn: "Multi-column grid of verified independent designer and client testimonials reinforcing platform trust."
     },
@@ -181,7 +181,7 @@ export const contraScrapedData: CatalogScrapedData = {
       nameEn: "Pricing Closing CTA",
       selector: "<section>",
       bbox: "1440 × 860px (y: 2590px)",
-      img: "/catalog/contra/sections/06-cta.jpg",
+      img: "/catalog/contra/sections/06-cta.webp",
       noteZh: "以深石板胶囊注册按钮收束定价转化路径，视觉重心简洁克制。",
       noteEn: "Focused closing band anchored by a deep-slate signup pill button to complete the pricing funnel."
     }

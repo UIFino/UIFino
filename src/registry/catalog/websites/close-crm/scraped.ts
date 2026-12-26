@@ -10,7 +10,7 @@ export const closeCrmScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.close.com/",
-      desktopImg: "/catalog/close-crm/pages/home-desktop.jpg",
+      desktopImg: "/catalog/close-crm/pages/home-desktop.webp",
       mobileImg: "/catalog/close-crm/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -125,7 +125,7 @@ export const closeCrmScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.close.com/pricing",
-      desktopImg: "/catalog/close-crm/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/close-crm/pages/pricing-desktop.webp",
       mobileImg: "/catalog/close-crm/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -306,7 +306,7 @@ export const closeCrmScrapedData: CatalogScrapedData = {
       nameEn: "Cool Mist Global Header",
       selector: "<header>",
       bbox: "1440 × 75px (y: 0px)",
-      img: "/catalog/close-crm/sections/01-header.jpg",
+      img: "/catalog/close-crm/sections/01-header.webp",
       noteZh: "75px 高度无底边浅冷灰顶栏（#EEF0F6），左侧绿蓝黄三环标，右侧 14px 圆角电光蓝主按钮。",
       noteEn: "Borderless 75px #EEF0F6 header pairing the tricolor Close orbit mark with a 14px-radius #1463FF primary CTA."
     },
@@ -317,7 +317,7 @@ export const closeCrmScrapedData: CatalogScrapedData = {
       nameEn: "Centered Hero & Workspace Preview",
       selector: "<section>",
       bbox: "1440 × 840px (y: 75px)",
-      img: "/catalog/close-crm/sections/02-section.jpg",
+      img: "/catalog/close-crm/sections/02-section.webp",
       noteZh: "60px 粗体标题居中配电光蓝 CTA，下方直接露出真实双栏销售收件箱与 AI 辅助界面。",
       noteEn: "60px bold centered display headline over a high-clarity interactive CRM workspace preview."
     },
@@ -328,7 +328,7 @@ export const closeCrmScrapedData: CatalogScrapedData = {
       nameEn: "Deep Navy Proof & Metrics Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1266px)",
-      img: "/catalog/close-crm/sections/03-section.jpg",
+      img: "/catalog/close-crm/sections/03-section.webp",
       noteZh: "深海蓝 #061029 反差段，四列真实客户肖像卡片下接 11,500+ 团队与 4.7 星大字统计。",
       noteEn: "High-contrast #061029 band pairing four portrait customer cards with oversized 11,500+ and 4.7-star metrics."
     },
@@ -339,7 +339,7 @@ export const closeCrmScrapedData: CatalogScrapedData = {
       nameEn: "Prioritized Pipeline Split Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2186px)",
-      img: "/catalog/close-crm/sections/04-section.jpg",
+      img: "/catalog/close-crm/sections/04-section.webp",
       noteZh: "纯白画布以左文右卡双栏结构呈现商机漏斗管理界面，1px #E0E3EB 细边卡片清晰隔离销售阶段列。",
       noteEn: "Pure white 2-column split pairing prioritized pipeline copy on the left with a crisp #E0E3EB-bordered deal stage card."
     },
@@ -350,7 +350,7 @@ export const closeCrmScrapedData: CatalogScrapedData = {
       nameEn: "Response Speed Timer Strip",
       selector: "<section>",
       bbox: "1440 × 516px (y: 3210px)",
-      img: "/catalog/close-crm/sections/05-section.jpg",
+      img: "/catalog/close-crm/sections/05-section.webp",
       noteZh: "用灰底 41:59:55 与电光蓝 00:04:55 等宽数字块形成一眼可读的效率对比。",
       noteEn: "High-impact visual contrast between a neutral 41:59:55 timer box and an electric-blue 00:04:55 pill."
     },
@@ -361,7 +361,7 @@ export const closeCrmScrapedData: CatalogScrapedData = {
       nameEn: "Royal Blue AI Agents Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3726px)",
-      img: "/catalog/close-crm/sections/06-section.jpg",
+      img: "/catalog/close-crm/sections/06-section.webp",
       noteZh: "饱和 #1463FF 电光蓝背景上嵌排两张纯白圆角智能体协作卡，清晰传递人机分工。",
       noteEn: "Full-bleed #1463FF cobalt canvas hosting crisp white rounded cards contrasting autonomous agents and reps."
     }

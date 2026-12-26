@@ -8,7 +8,7 @@ export const youformSpec: CatalogBrandSpec = {
   name: "Youform",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/youform/cover.jpg",
+  coverImg: "/catalog/youform/cover.webp",
   logoUrl: "/catalog/youform/logo.png",
   platformLabel: "Web · Forms",
   category: "Content & Community",

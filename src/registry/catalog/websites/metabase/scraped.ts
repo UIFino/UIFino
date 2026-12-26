@@ -99,8 +99,8 @@ export const metabaseScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.metabase.com/pricing",
-      desktopImg: "/catalog/metabase/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/metabase/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/metabase/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/metabase/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -165,7 +165,7 @@ export const metabaseScrapedData: CatalogScrapedData = {
       nameEn: "64px Clean White Header",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/metabase/sections/01-header.jpg",
+      img: "/catalog/metabase/sections/01-header.webp",
       noteZh: "无底边冗余干扰的清爽白底顶栏，右侧 12px 圆角 #509EE3 Get started 按钮。",
       noteEn: "Borderless 64px white bar featuring the Metabase dot mark and 12px #509EE3 CTA."
     },
@@ -176,7 +176,7 @@ export const metabaseScrapedData: CatalogScrapedData = {
       nameEn: "Analytics Hero & Chart Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 64px)",
-      img: "/catalog/metabase/sections/02-div.jpg",
+      img: "/catalog/metabase/sections/02-div.webp",
       noteZh: "60px 紧凑粗体标题配高清晰度真实 BI 柱状图与指标卡。",
       noteEn: "60px bold tight-tracked title framing crisp sky-blue bar charts and KPI tiles."
     },
@@ -187,7 +187,7 @@ export const metabaseScrapedData: CatalogScrapedData = {
       nameEn: "Deploy Heading Strip",
       selector: "<section>",
       bbox: "1440 × 124px (y: 1892px)",
-      img: "/catalog/metabase/sections/03-header.jpg",
+      img: "/catalog/metabase/sections/03-header.webp",
       noteZh: "36px 简洁章节标题引入安装部署与数据连接器模块。",
       noteEn: "Clean 36px section heading introducing rapid deployment and connectors."
     },
@@ -198,7 +198,7 @@ export const metabaseScrapedData: CatalogScrapedData = {
       nameEn: "Agent Install & Connectors",
       selector: "<article>",
       bbox: "1440 × 840px (y: 2016px)",
-      img: "/catalog/metabase/sections/04-article.jpg",
+      img: "/catalog/metabase/sections/04-article.webp",
       noteZh: "浅灰细框内嵌 JetBrains Mono 提示词指令与多款数据库生态标志。",
       noteEn: "Subtle bordered card pairing JetBrains Mono install prompts with database icons."
     },
@@ -209,7 +209,7 @@ export const metabaseScrapedData: CatalogScrapedData = {
       nameEn: "Embedded Analytics Preview",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3800px)",
-      img: "/catalog/metabase/sections/05-header.jpg",
+      img: "/catalog/metabase/sections/05-header.webp",
       noteZh: "展示无缝嵌入 SaaS 应用的清爽天蓝统计看板。",
       noteEn: "Showcases clean white-label embedded analytics widgets ready for SaaS apps."
     },
@@ -220,7 +220,7 @@ export const metabaseScrapedData: CatalogScrapedData = {
       nameEn: "Light 5-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 750px (y: 8980px)",
-      img: "/catalog/metabase/sections/06-footer.jpg",
+      img: "/catalog/metabase/sections/06-footer.webp",
       noteZh: "清爽五栏目录配柔和灰字与品牌版权声明。",
       noteEn: "Balanced light 5-column sitemap footer with clear muted link hierarchy."
     }

@@ -8,7 +8,7 @@ export const superhumanSpec: CatalogBrandSpec = {
   name: "Superhuman",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/superhuman/cover.jpg",
+  coverImg: "/catalog/superhuman/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"12\" cy=\"6\" r=\"2.4\" fill=\"currentColor\"/><path d=\"M6.5 20L12 10.2L17.5 20H14.6L12 15.3L9.4 20H6.5Z\" fill=\"currentColor\"/></svg>",
   platformLabel: "Web · AI Productivity Suite",
   category: "Productivity",

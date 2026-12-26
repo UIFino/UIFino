@@ -8,7 +8,7 @@ export const langfuseSpec: CatalogBrandSpec = {
   name: "Langfuse",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/langfuse/cover.jpg",
+  coverImg: "/catalog/langfuse/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 10.5C7.5 10.5 8.5 17.5 11.5 17.5C14.5 17.5 15.5 10.5 18.5 10.5C21.5 10.5 22.5 17.5 23.5 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 17.5C7.5 17.5 8.5 10.5 11.5 10.5C14.5 10.5 15.5 17.5 18.5 17.5C21.5 17.5 22.5 10.5 23.5 10.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/></svg>',
   platformLabel: "Web · Open-Source LLM Engineering & Evals",

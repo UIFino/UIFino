@@ -10,7 +10,7 @@ export const buttondownScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://buttondown.com/",
-      desktopImg: "/catalog/buttondown/pages/home-desktop.jpg",
+      desktopImg: "/catalog/buttondown/pages/home-desktop.webp",
       mobileImg: "/catalog/buttondown/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -86,8 +86,8 @@ export const buttondownScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://buttondown.com/pricing",
-      desktopImg: "/catalog/buttondown/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/buttondown/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/buttondown/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/buttondown/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -149,8 +149,8 @@ export const buttondownScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login",
       url: "https://buttondown.com/login",
-      desktopImg: "/catalog/buttondown/pages/login-desktop.jpg",
-      mobileImg: "/catalog/buttondown/pages/login-mobile.jpg",
+      desktopImg: "/catalog/buttondown/pages/login-desktop.webp",
+      mobileImg: "/catalog/buttondown/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -189,7 +189,7 @@ export const buttondownScrapedData: CatalogScrapedData = {
       nameEn: "96px Hero & Yellow Quote",
       selector: "<main>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/buttondown/sections/01-main.jpg",
+      img: "/catalog/buttondown/sections/01-main.webp",
       noteZh: "超粗黑 96px 主标与手绘蓝线、左右人物插画、#0069FF 全圆角主钮及 #FEF9C3 便签好评同屏呈现。",
       noteEn: "96px/900 display type with blue underline, flanking illustrations, #0069FF pill button, and #FEF9C3 sticky quote."
     },
@@ -200,7 +200,7 @@ export const buttondownScrapedData: CatalogScrapedData = {
       nameEn: "3-Pillar Indie Features",
       selector: "<section>",
       bbox: "1440 × 620px (y: 2050px)",
-      img: "/catalog/buttondown/sections/02-features.jpg",
+      img: "/catalog/buttondown/sections/02-features.webp",
       noteZh: "纯白底板上三列扁平明彩插画配干练短段落与钴蓝内链，无多余边框修饰。",
       noteEn: "Borderless 3-column editorial feature grid with playful flat illustrations and inline #0069FF text links."
     },
@@ -211,7 +211,7 @@ export const buttondownScrapedData: CatalogScrapedData = {
       nameEn: "Concierge Migration Form",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3920px)",
-      img: "/catalog/buttondown/sections/03-migration.jpg",
+      img: "/catalog/buttondown/sections/03-migration.webp",
       noteZh: "窄栏亲切文案下方嵌套 #F3F4F6 浅灰圆角表单卡，提供一键人工免费迁移通道。",
       noteEn: "Narrow-measure conversational copy above a calm #F3F4F6 rounded migration intake form."
     },
@@ -222,7 +222,7 @@ export const buttondownScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Gray Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 420px (y: 5247px)",
-      img: "/catalog/buttondown/sections/04-footer.jpg",
+      img: "/catalog/buttondown/sections/04-footer.webp",
       noteZh: "干净浅灰背景（#F3F4F6）承载品牌图标、社交小标与四列产品/竞品/资源导航。",
       noteEn: "Clean #F3F4F6 surface holding the Buttondown mark, social icons, and 4 compact sitemap columns."
     }

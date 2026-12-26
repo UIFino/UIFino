@@ -10,8 +10,8 @@ export const chamberlainCoffeeScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://chamberlaincoffee.com/",
-      desktopImg: "/catalog/chamberlain-coffee/pages/home-desktop.jpg",
-      mobileImg: "/catalog/chamberlain-coffee/pages/home-mobile.jpg",
+      desktopImg: "/catalog/chamberlain-coffee/pages/home-desktop.webp",
+      mobileImg: "/catalog/chamberlain-coffee/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const chamberlainCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Navy Strip & White Navbar",
       selector: "<header>",
       bbox: "1440 × 127px (y: 0px)",
-      img: "/catalog/chamberlain-coffee/sections/01-header.jpg",
+      img: "/catalog/chamberlain-coffee/sections/01-header.webp",
       noteZh: "高 127px，深蓝通告条搭配清爽白底单行导航栏。",
       noteEn: "127px chrome combining the navy shipping bar with the clean white utility nav."
     },
@@ -113,7 +113,7 @@ export const chamberlainCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Banana Bread Hero Stage",
       selector: "<div>",
       bbox: "1440 × 773px (y: 127px)",
-      img: "/catalog/chamberlain-coffee/sections/02-hero.jpg",
+      img: "/catalog/chamberlain-coffee/sections/02-hero.webp",
       noteZh: "暖光木柜烘焙场景左置白字大标与纯白圆角按钮。",
       noteEn: "Warm lifestyle hero framing crisp white serif copy and a rounded white CTA."
     },
@@ -124,7 +124,7 @@ export const chamberlainCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Best-Sellers 4-Col Row",
       selector: "<section>",
       bbox: "1440 × 840px (y: 900px)",
-      img: "/catalog/chamberlain-coffee/sections/03-bestsellers.jpg",
+      img: "/catalog/chamberlain-coffee/sections/03-bestsellers.webp",
       noteZh: "高亮抹茶绿加购钮与五星评分布局清晰醒目。",
       noteEn: "Crisp white best-seller shelf anchored by matcha-green buttons and star ratings."
     },
@@ -135,7 +135,7 @@ export const chamberlainCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Category Discovery Strip",
       selector: "<section>",
       bbox: "1440 × 660px (y: 1740px)",
-      img: "/catalog/chamberlain-coffee/sections/04-categories.jpg",
+      img: "/catalog/chamberlain-coffee/sections/04-categories.webp",
       noteZh: "简洁呈现咖啡豆、冷萃、抹茶、礼盒与杯具入口。",
       noteEn: "Airy icon-free lineup of photographed drink categories for quick browsing."
     },
@@ -146,7 +146,7 @@ export const chamberlainCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Favorite Bundles Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2400px)",
-      img: "/catalog/chamberlain-coffee/sections/05-bundles.jpg",
+      img: "/catalog/chamberlain-coffee/sections/05-bundles.webp",
       noteZh: "直观展示组合装包装与价格对比，拉升客单价。",
       noteEn: "Multi-pack product cards highlighting starter bundles and curated flavor pairings."
     },
@@ -157,7 +157,7 @@ export const chamberlainCoffeeScrapedData: CatalogScrapedData = {
       nameEn: "Navy Founder Story Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3925px)",
-      img: "/catalog/chamberlain-coffee/sections/06-story.jpg",
+      img: "/catalog/chamberlain-coffee/sections/06-story.webp",
       noteZh: "浓郁海军蓝背景承载创始人叙事与质感摄影。",
       noteEn: "Deep navy storytelling split giving emotional warmth above the white footer."
     }

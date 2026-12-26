@@ -8,7 +8,7 @@ export const tripleWhaleSpec: CatalogBrandSpec = {
   name: "Triple Whale",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/triple-whale/cover.jpg",
+  coverImg: "/catalog/triple-whale/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 162 118" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Triple Whale"><path d="M116.234 2.39246C98.3937 2.39246 83.6573 15.45 81.0354 32.475H80.1163C77.4945 15.45 62.758 2.39246 44.9176 2.39246H0V7.40246C0 40.65 27.0771 67.5675 60.4752 67.5675H95.689V67.9125C75.8219 70.3875 60.4376 87.225 60.4376 107.677V117.705H100.729V67.5675C134.112 67.545 161.167 40.6425 161.167 7.40996V2.39246H116.234Z" fill="currentColor"/></svg>',
   platformLabel: "Web · Commerce",

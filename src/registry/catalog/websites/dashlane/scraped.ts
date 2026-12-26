@@ -10,8 +10,8 @@ export const dashlaneScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.dashlane.com/",
-      desktopImg: "/catalog/dashlane/pages/home-desktop.jpg",
-      mobileImg: "/catalog/dashlane/pages/home-mobile.jpg",
+      desktopImg: "/catalog/dashlane/pages/home-desktop.webp",
+      mobileImg: "/catalog/dashlane/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -99,7 +99,7 @@ export const dashlaneScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.dashlane.com/pricing",
-      desktopImg: "/catalog/dashlane/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/dashlane/pages/pricing-desktop.webp",
       mobileImg: "/catalog/dashlane/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -178,7 +178,7 @@ export const dashlaneScrapedData: CatalogScrapedData = {
       nameEn: "Promo Strip & Espresso Header",
       selector: "<header>",
       bbox: "1440 × 204px (y: 0px)",
-      img: "/catalog/dashlane/sections/01-header.jpg",
+      img: "/catalog/dashlane/sections/01-header.webp",
       noteZh: "实测完整 <header> 容器高 204px，含顶部淡紫通告条、#200F0A 深棕黑导航条与下方首屏呼吸留白。",
       noteEn: "Measured 204px <header> region encompassing the top promo bar, #200F0A dark navbar, and top hero breathing space."
     },
@@ -189,7 +189,7 @@ export const dashlaneScrapedData: CatalogScrapedData = {
       nameEn: "Light-Weight Hero & GigaOm Banner",
       selector: "<article>",
       bbox: "1440 × 840px (y: 204px)",
-      img: "/catalog/dashlane/sections/02-article.jpg",
+      img: "/catalog/dashlane/sections/02-article.webp",
       noteZh: "72px 300 轻字重 Saans 暖白主标题搭 4px 锐利紫蓝主按钮，下方接炫紫渐变行业报告条与单色客户标志。",
       noteEn: "72px light-weight Saans headline with sharp 4px #858DF9 CTA above the purple GigaOm Leader strip and client logos."
     },
@@ -200,7 +200,7 @@ export const dashlaneScrapedData: CatalogScrapedData = {
       nameEn: "Deep Espresso 5-Col Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 6087px)",
-      img: "/catalog/dashlane/sections/03-footer.jpg",
+      img: "/catalog/dashlane/sections/03-footer.webp",
       noteZh: "纯 #200F0A 暖黑基底以 1px #4D3F3B 暖棕细线切分五列目录，克制呈现品牌徽标与全平台合规入口。",
       noteEn: "Pure #200F0A warm-black canvas divided by subtle #4D3F3B rules into five balanced navigation columns."
     }

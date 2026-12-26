@@ -8,7 +8,7 @@ export const tiaHealthSpec: CatalogBrandSpec = {
   name: "Tia",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/tia-health/cover.jpg",
+  coverImg: "/catalog/tia-health/cover.webp",
   logoUrl: "/catalog/tia-health/logo.png",
   platformLabel: "Web · Health",
   category: "Health",

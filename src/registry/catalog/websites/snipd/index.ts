@@ -8,7 +8,7 @@ export const snipdSpec: CatalogBrandSpec = {
   name: "Snipd",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/snipd/cover.jpg",
+  coverImg: "/catalog/snipd/cover.webp",
   logoUrl: "/catalog/snipd/logo.png",
   platformLabel: "Web · AI Podcast Note-Taking",
   category: "Media",

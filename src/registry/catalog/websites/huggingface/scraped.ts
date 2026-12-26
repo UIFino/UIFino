@@ -10,7 +10,7 @@ export const huggingfaceScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://huggingface.co/",
-      desktopImg: "/catalog/huggingface/pages/home-desktop.jpg",
+      desktopImg: "/catalog/huggingface/pages/home-desktop.webp",
       mobileImg: "/catalog/huggingface/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -86,7 +86,7 @@ export const huggingfaceScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://huggingface.co/pricing",
-      desktopImg: "/catalog/huggingface/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/huggingface/pages/pricing-desktop.webp",
       mobileImg: "/catalog/huggingface/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -149,8 +149,8 @@ export const huggingfaceScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://huggingface.co/changelog",
-      desktopImg: "/catalog/huggingface/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/huggingface/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/huggingface/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/huggingface/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -199,8 +199,8 @@ export const huggingfaceScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://huggingface.co/docs",
-      desktopImg: "/catalog/huggingface/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/huggingface/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/huggingface/pages/docs-desktop.webp",
+      mobileImg: "/catalog/huggingface/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -252,7 +252,7 @@ export const huggingfaceScrapedData: CatalogScrapedData = {
       nameEn: "Global Search Hub Header",
       selector: "<header>",
       bbox: "1440 × 65px (y: 0px)",
-      img: "/catalog/huggingface/sections/01-header.jpg",
+      img: "/catalog/huggingface/sections/01-header.webp",
       noteZh: "实测 65px 顶栏，集成了标志性抱抱脸图标、Ctrl K 搜索框与简洁胶囊注册入口。",
       noteEn: "Measured 65px header featuring the yellow mascot mark, Ctrl K search bar, and dark Sign Up pill."
     },
@@ -263,7 +263,7 @@ export const huggingfaceScrapedData: CatalogScrapedData = {
       nameEn: "Deep-Navy Community Hero",
       selector: "<section>",
       bbox: "1440 × 676px (y: 65px)",
-      img: "/catalog/huggingface/sections/02-div.jpg",
+      img: "/catalog/huggingface/sections/02-div.webp",
       noteZh: "#0B0F19 午夜蓝底与黄色表情形成极高辨识度对比，48px 粗体宣言居中呈现。",
       noteEn: "#0B0F19 midnight canvas spotlighting the yellow emblem and crisp 48px centered bold headline."
     },
@@ -274,7 +274,7 @@ export const huggingfaceScrapedData: CatalogScrapedData = {
       nameEn: "Trending Models Strip",
       selector: "<section>",
       bbox: "1440 × 226px (y: 741px)",
-      img: "/catalog/huggingface/sections/03-div.jpg",
+      img: "/catalog/huggingface/sections/03-div.webp",
       noteZh: "纯白底以极淡 #F3F4F6 边框组织高信息密度模型卡片与下载热度标识。",
       noteEn: "Compact hairline-framed model tiles surfacing live community downloads and likes."
     },
@@ -285,7 +285,7 @@ export const huggingfaceScrapedData: CatalogScrapedData = {
       nameEn: "Compute & Enterprise Showcase",
       selector: "<section>",
       bbox: "1440 × 778px (y: 2573px)",
-      img: "/catalog/huggingface/sections/04-compute.jpg",
+      img: "/catalog/huggingface/sections/04-compute.webp",
       noteZh: "以深蓝黑控制台卡片展示 GPU 推理加速与私有模型托管方案。",
       noteEn: "High-contrast dark console showcase highlighting Inference Endpoints and Enterprise Hub."
     },
@@ -296,7 +296,7 @@ export const huggingfaceScrapedData: CatalogScrapedData = {
       nameEn: "Mascot Illustration & Footer",
       selector: "<footer>",
       bbox: "1440 × 898px (y: 5088px)",
-      img: "/catalog/huggingface/sections/05-footer.jpg",
+      img: "/catalog/huggingface/sections/05-footer.webp",
       noteZh: "黄色表情群插画温暖收尾，衔接简洁清晰的四栏社区与公司目录。",
       noteEn: "Warm golden mascot illustration anchored above the crisp 4-column community footer."
     }

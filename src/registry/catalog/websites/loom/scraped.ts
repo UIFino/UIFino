@@ -204,7 +204,7 @@ export const loomScrapedData: CatalogScrapedData = {
       nameEn: "Royal-Blue Banner & Sticky Header",
       selector: "<header>",
       bbox: "1440 × 150px (y: 0px)",
-      img: "/catalog/loom/sections/01-header.jpg",
+      img: "/catalog/loom/sections/01-header.webp",
       noteZh: "顶部 60px #1868DB 皇室蓝数据公告横幅衔接 90px 纯白导航栏，右侧 9999px 全圆角免费按钮醒目聚焦。",
       noteEn: "60px #1868DB top metric announcement strip above a 90px pure-white navbar anchored by a full-pill primary button."
     },
@@ -215,7 +215,7 @@ export const loomScrapedData: CatalogScrapedData = {
       nameEn: "Centered Display Hero & Player",
       selector: "<section>",
       bbox: "1440 × 840px (y: 261px)",
-      img: "/catalog/loom/sections/03-header.jpg",
+      img: "/catalog/loom/sections/03-header.webp",
       noteZh: "63px Charlie Display 粗体居中标语配 #1868DB 蓝色胶囊按钮，下方大圆角嵌入真实会议录屏与左下圆形主播头像。",
       noteEn: "63px bold Charlie Display headline and royal-blue pill button framing a crisp video player with circular webcam overlay."
     },
@@ -226,7 +226,7 @@ export const loomScrapedData: CatalogScrapedData = {
       nameEn: "Forbes AI 50 Customer Logo Wall",
       selector: "<section>",
       bbox: "1440 × 813px (y: 1425px)",
-      img: "/catalog/loom/sections/04-section.jpg",
+      img: "/catalog/loom/sections/04-section.webp",
       noteZh: "纯白大留白背景上以 44px 粗体数据标题引导双行单色企业徽标，零边框干扰，突出 B2B 可信度。",
       noteEn: "Generous white canvas pairing a 44px bold adoption headline with two monochrome enterprise customer logo rows."
     },
@@ -237,7 +237,7 @@ export const loomScrapedData: CatalogScrapedData = {
       nameEn: "Royal-Blue AI Agent Feature Card",
       selector: "<section>",
       bbox: "1440 × 796px (y: 2349px)",
-      img: "/catalog/loom/sections/06-header.jpg",
+      img: "/catalog/loom/sections/06-header.webp",
       noteZh: "高纯度 #1868DB 蓝底大圆角容器内嵌暖色产品界面卡片，右侧以纯白标题与高反差深黑胶囊按钮平衡色块重量。",
       noteEn: "Saturated #1868DB rounded feature container contrasting a warm product UI preview against white text and a dark pill CTA."
     }

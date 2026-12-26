@@ -8,7 +8,7 @@ export const commercetoolsSpec: CatalogBrandSpec = {
   name: "commercetools",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/commercetools/cover.jpg",
+  coverImg: "/catalog/commercetools/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 58 68" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 50.847V20.596c0-.838.899-1.359 1.62-.943l26.016 15.123c.669.389 1.08 1.108 1.08 1.883v30.248c0 .839-.899 1.36-1.62.943L1.08 52.73C.411 52.341 0 51.623 0 50.847Z" fill="#6359FF"/><path d="M3.377 15.18 28.986.292c.669-.389 1.491-.389 2.16 0l25.609 14.888c.9.524.9 1.831 0 2.355L31.146 32.423c-.669.39-1.491.39-2.16 0L3.377 17.535c-.9-.524-.9-1.831 0-2.355Z" fill="#FFC806"/><path d="M31.416 66.91V38.86c0-.839.899-1.36 1.62-.943l23.719 13.79c.899.524.899 1.831 0 2.355l-23.719 13.791c-.721.419-1.62-.105-1.62-.943Z" fill="#0BBFBF"/></svg>',
   platformLabel: "Web · Commerce",

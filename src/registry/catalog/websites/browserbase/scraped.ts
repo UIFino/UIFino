@@ -10,7 +10,7 @@ export const browserbaseScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.browserbase.com/",
-      desktopImg: "/catalog/browserbase/pages/home-desktop.jpg",
+      desktopImg: "/catalog/browserbase/pages/home-desktop.webp",
       mobileImg: "/catalog/browserbase/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -99,7 +99,7 @@ export const browserbaseScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.browserbase.com/pricing",
-      desktopImg: "/catalog/browserbase/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/browserbase/pages/pricing-desktop.webp",
       mobileImg: "/catalog/browserbase/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -162,7 +162,7 @@ export const browserbaseScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://www.browserbase.com/changelog",
-      desktopImg: "/catalog/browserbase/pages/changelog-desktop.jpg",
+      desktopImg: "/catalog/browserbase/pages/changelog-desktop.webp",
       mobileImg: "/catalog/browserbase/pages/changelog-mobile.jpg",
       anatomy: [
         {
@@ -212,8 +212,8 @@ export const browserbaseScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/sign-in",
       url: "https://www.browserbase.com/sign-in",
-      desktopImg: "/catalog/browserbase/pages/login-desktop.jpg",
-      mobileImg: "/catalog/browserbase/pages/login-mobile.jpg",
+      desktopImg: "/catalog/browserbase/pages/login-desktop.webp",
+      mobileImg: "/catalog/browserbase/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -239,7 +239,7 @@ export const browserbaseScrapedData: CatalogScrapedData = {
       nameEn: "Minimal White Header",
       selector: "<header>",
       bbox: "1440 × 56px (y: 0px)",
-      img: "/catalog/browserbase/sections/01-header.jpg",
+      img: "/catalog/browserbase/sections/01-header.webp",
       noteZh: "56px 高清爽顶栏，左置国际橙 B 方标，右置纯黑胶囊按钮。",
       noteEn: "Compact 56px white header with the orange B mark and black pill CTA."
     },
@@ -250,7 +250,7 @@ export const browserbaseScrapedData: CatalogScrapedData = {
       nameEn: "Illustrated Mountain Hero",
       selector: "<section>",
       bbox: "1440 × 711px (y: 52px)",
-      img: "/catalog/browserbase/sections/02-section.jpg",
+      img: "/catalog/browserbase/sections/02-section.webp",
       noteZh: "极具记忆点的金色山峰插画托起无头浏览器平台宣言。",
       noteEn: "Signature golden mountain illustration anchoring the headline and pill CTAs."
     },
@@ -261,7 +261,7 @@ export const browserbaseScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Trust Bar",
       selector: "<section>",
       bbox: "1440 × 272px (y: 763px)",
-      img: "/catalog/browserbase/sections/03-section.jpg",
+      img: "/catalog/browserbase/sections/03-section.webp",
       noteZh: "极浅灰底横向排布单色合作伙伴标志。",
       noteEn: "Clean horizontal row of monochrome customer emblems."
     },
@@ -272,7 +272,7 @@ export const browserbaseScrapedData: CatalogScrapedData = {
       nameEn: "Interactive Agent Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1035px)",
-      img: "/catalog/browserbase/sections/04-section.jpg",
+      img: "/catalog/browserbase/sections/04-section.webp",
       noteZh: "冰蓝细框包裹真实浏览器任务执行视图与参数切换。",
       noteEn: "Ice-blue bordered grid showcasing real agent browsing workflows."
     },
@@ -283,7 +283,7 @@ export const browserbaseScrapedData: CatalogScrapedData = {
       nameEn: "Chromatic Divider Strip",
       selector: "<div>",
       bbox: "1440 × 102px (y: 2274px)",
-      img: "/catalog/browserbase/sections/05-div.jpg",
+      img: "/catalog/browserbase/sections/05-div.webp",
       noteZh: "高辨识度渐变色带切分上下功能叙事章节。",
       noteEn: "Crisp horizontal accent strip pacing adjacent narrative sections."
     },
@@ -294,7 +294,7 @@ export const browserbaseScrapedData: CatalogScrapedData = {
       nameEn: "Web-as-API Illustration",
       selector: "<section>",
       bbox: "1440 × 523px (y: 2376px)",
-      img: "/catalog/browserbase/sections/06-section.jpg",
+      img: "/catalog/browserbase/sections/06-section.webp",
       noteZh: "薄荷青插画视觉化呈现网页抓取、交互与编程接口。",
       noteEn: "Mint-accented artwork illustrating programmable web API primitives."
     }

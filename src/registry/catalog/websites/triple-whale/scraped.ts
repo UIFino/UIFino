@@ -102,7 +102,7 @@ export const tripleWhaleScrapedData: CatalogScrapedData = {
       nameEn: "Clean White Storefront Navbar",
       selector: "<header>",
       bbox: "1440 × 96px (y: 0px)",
-      img: "/catalog/triple-whale/sections/01-header.jpg",
+      img: "/catalog/triple-whale/sections/01-header.webp",
       noteZh: "实测高 96px，纯白底板上左侧鲸尾组合标、居中频道导航与右侧 5px 深海青演示按钮对齐精准。",
       noteEn: "Measured 96px white navbar balancing the whale lockup, 6 concise links, and a #033855 demo CTA."
     },
@@ -113,7 +113,7 @@ export const tripleWhaleScrapedData: CatalogScrapedData = {
       nameEn: "Split Agentic Marketing Hero",
       selector: "<div>",
       bbox: "1440 × 640px (y: 96px)",
-      img: "/catalog/triple-whale/sections/02-div.jpg",
+      img: "/catalog/triple-whale/sections/02-div.webp",
       noteZh: "左侧留白承托核心价值标题与双操作钮，右侧内嵌高清晰实时数据问询面板。",
       noteEn: "Clean two-column hero balancing headline copy against a live interactive analytics prompt panel."
     },
@@ -124,7 +124,7 @@ export const tripleWhaleScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Brand Logo Strip",
       selector: "<div>",
       bbox: "1440 × 288px (y: 736px)",
-      img: "/catalog/triple-whale/sections/03-div.jpg",
+      img: "/catalog/triple-whale/sections/03-div.webp",
       noteZh: "浅净底板单排齐平展示众多消费品品牌标志，低噪点建立电商数据领域信赖感。",
       noteEn: "Crisp horizontal logo strip presenting leading ecommerce brands with generous whitespace."
     },
@@ -135,7 +135,7 @@ export const tripleWhaleScrapedData: CatalogScrapedData = {
       nameEn: "Ocean-Teal 3-Card Product Band",
       selector: "<div>",
       bbox: "1440 × 800px (y: 1024px)",
-      img: "/catalog/triple-whale/sections/04-div.jpg",
+      img: "/catalog/triple-whale/sections/04-div.webp",
       noteZh: "#033855 深海青大色块铺底，反白标题引出三张圆角浅底数据功能卡片。",
       noteEn: "Solid #033855 ocean-teal backdrop framing crisp white headlines above 3 rounded dashboard preview tiles."
     },
@@ -146,7 +146,7 @@ export const tripleWhaleScrapedData: CatalogScrapedData = {
       nameEn: "Ice-Cyan KPI Highlight Strip",
       selector: "<div>",
       bbox: "1440 × 309px (y: 2641px)",
-      img: "/catalog/triple-whale/sections/06-div.jpg",
+      img: "/catalog/triple-whale/sections/06-div.webp",
       noteZh: "深青底板上横向排列 +42% / #1 / 10x 核心量化指标，克制提亮商业可信度。",
       noteEn: "Compact #033855 metrics strip spotlighting +42%, #1, and 10x headline performance figures."
     }

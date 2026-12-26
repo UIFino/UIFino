@@ -10,8 +10,8 @@ export const angellistScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.angellist.com/",
-      desktopImg: "/catalog/angellist/pages/home-desktop.jpg",
-      mobileImg: "/catalog/angellist/pages/home-mobile.jpg",
+      desktopImg: "/catalog/angellist/pages/home-desktop.webp",
+      mobileImg: "/catalog/angellist/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -76,7 +76,7 @@ export const angellistScrapedData: CatalogScrapedData = {
       nameEn: "80px Deep Teal Header",
       selector: "<header>",
       bbox: "1440 × 80px (y: 0px)",
-      img: "/catalog/angellist/sections/01-header.jpg",
+      img: "/catalog/angellist/sections/01-header.webp",
       noteZh: "简洁克制的 80px 单行顶栏，以淡薰衣紫（#BDBBFF）主按钮制造柔和反差。",
       noteEn: "Poised 80px header accented by the soft periwinkle #BDBBFF Contact sales button."
     },
@@ -87,7 +87,7 @@ export const angellistScrapedData: CatalogScrapedData = {
       nameEn: "Private Markets Serif Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 80px)",
-      img: "/catalog/angellist/sections/02-div.jpg",
+      img: "/catalog/angellist/sections/02-div.webp",
       noteZh: "深渊青底色托举 80px 精致展示字，传递机构级私募股权信赖感。",
       noteEn: "Deep #001D21 canvas framing 80px display typography with quiet institutional authority."
     },
@@ -98,7 +98,7 @@ export const angellistScrapedData: CatalogScrapedData = {
       nameEn: "USVC Editorial Split Row",
       selector: "<section>",
       bbox: "1440 × 667px (y: 1335px)",
-      img: "/catalog/angellist/sections/04-usvc.jpg",
+      img: "/catalog/angellist/sections/04-usvc.webp",
       noteZh: "温暖石白底板左右对称呈现风险投资品牌故事与黑白人文肖像。",
       noteEn: "Warm off-white split pairing understated investment narrative with monochrome photography."
     },
@@ -109,7 +109,7 @@ export const angellistScrapedData: CatalogScrapedData = {
       nameEn: "Meridian Wealth Band",
       selector: "<section>",
       bbox: "1440 × 667px (y: 2002px)",
-      img: "/catalog/angellist/sections/05-meridian.jpg",
+      img: "/catalog/angellist/sections/05-meridian.webp",
       noteZh: "温暖棕金几何线条艺术图衬托极简文本与 4px 俐落按钮。",
       noteEn: "Warm bronze geometric line art paired with minimal copy and crisp 4px button geometry."
     },
@@ -120,7 +120,7 @@ export const angellistScrapedData: CatalogScrapedData = {
       nameEn: "Dark Teal Directory Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 3330px)",
-      img: "/catalog/angellist/sections/03-footer.jpg",
+      img: "/catalog/angellist/sections/03-footer.webp",
       noteZh: "首尾呼应的深渊青底板收敛五列导航、合规披露与标志性品牌字标。",
       noteEn: "Cohesive #001D21 footer unifying sitemap columns, disclosures, and brand lockup."
     }

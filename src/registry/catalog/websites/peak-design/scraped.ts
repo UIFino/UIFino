@@ -10,7 +10,7 @@ export const peakDesignScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.peakdesign.com/",
-      desktopImg: "/catalog/peak-design/pages/home-desktop.jpg",
+      desktopImg: "/catalog/peak-design/pages/home-desktop.webp",
       mobileImg: "/catalog/peak-design/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -102,7 +102,7 @@ export const peakDesignScrapedData: CatalogScrapedData = {
       nameEn: "Announcement Bar & Main Header",
       selector: "<header>",
       bbox: "1440 × 121px (y: 0px)",
-      img: "/catalog/peak-design/sections/01-header.jpg",
+      img: "/catalog/peak-design/sections/01-header.webp",
       noteZh: "实测总高 121px，顶部 36px 黑底保障公告条与下方白底分类导航、内嵌搜索输入框形成清晰层次。",
       noteEn: "Measured 121px header combining a slim black policy bar over a white category navbar with inline search and cart icons."
     },
@@ -113,7 +113,7 @@ export const peakDesignScrapedData: CatalogScrapedData = {
       nameEn: "Slate-Teal Split Hero Showcase",
       selector: "<div>",
       bbox: "1440 × 840px (y: 121px)",
-      img: "/catalog/peak-design/sections/02-div.jpg",
+      img: "/catalog/peak-design/sections/02-div.webp",
       noteZh: "左半 #233E40 深青色块配 64px Exposure-10 衬线大字与双 4px 直角操作按钮，右半无缝衔接棚拍实景。",
       noteEn: "50/50 split pitting #233E40 deep slate-teal typography and crisp 4px buttons against full-bleed Roller Lite photography."
     },
@@ -124,7 +124,7 @@ export const peakDesignScrapedData: CatalogScrapedData = {
       nameEn: "Global Stores & B-Corp Footer",
       selector: "<footer>",
       bbox: "1440 × 828px (y: 4872px)",
-      img: "/catalog/peak-design/sections/03-footer.jpg",
+      img: "/catalog/peak-design/sections/03-footer.webp",
       noteZh: "纯白底板上三列站点目录配右侧全球门店代码（SF/LA/NY/TYO 等）、紧凑邮件订阅栏及底部可持续认证标。",
       noteEn: "White architectural footer pairing 3 sitemap columns with global PD Store city codes, inline newsletter form, and B-Corp/1% badges."
     }

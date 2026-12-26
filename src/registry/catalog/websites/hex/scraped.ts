@@ -125,8 +125,8 @@ export const hexScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing/",
       url: "https://hex.tech/pricing/",
-      desktopImg: "/catalog/hex/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/hex/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/hex/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/hex/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -191,7 +191,7 @@ export const hexScrapedData: CatalogScrapedData = {
       nameEn: "Announcement Ticker & Header",
       selector: "<header>",
       bbox: "1440 × 115px (y: 0px)",
-      img: "/catalog/hex/sections/01-header.jpg",
+      img: "/catalog/hex/sections/01-header.webp",
       noteZh: "顶部细线新闻公告条叠放于极简透明主导航之上，居中分布产品菜单与高对比主操作按钮。",
       noteEn: "Compact editorial announcement bar layered above a transparent navigation row on #FFFCFC paper."
     },
@@ -202,7 +202,7 @@ export const hexScrapedData: CatalogScrapedData = {
       nameEn: "Extended Headline & Logo Bar",
       selector: "<main> header",
       bbox: "1440 × 840px (y: 115px)",
-      img: "/catalog/hex/sections/02-header.jpg",
+      img: "/catalog/hex/sections/02-header.webp",
       noteZh: "74px PP Formula SemiExtended 宽体字搭配微粉白画布与 10px 等宽大写信任标签及单色客户徽标。",
       noteEn: "74px semi-extended geometric display title paired with 10px tracked Cinetype Mono caption and monochrome logos."
     },
@@ -213,7 +213,7 @@ export const hexScrapedData: CatalogScrapedData = {
       nameEn: "Notebook & No-Code Split Stage",
       selector: "<section> header",
       bbox: "1440 × 572px (y: 3798px)",
-      img: "/catalog/hex/sections/03-header.jpg",
+      img: "/catalog/hex/sections/03-header.webp",
       noteZh: "精细 1px 边框勾勒 Q3 发布仪表盘与右侧自然语言分析提示框，展现数据团队协同场景。",
       noteEn: "Crisp 1px bordered Q3 launch readiness notebook paired with conversational natural-language analytics cues."
     },
@@ -224,7 +224,7 @@ export const hexScrapedData: CatalogScrapedData = {
       nameEn: "Any AI & Enterprise Security Cards",
       selector: "<article>",
       bbox: "1440 × 840px (y: 4370px)",
-      img: "/catalog/hex/sections/04-article.jpg",
+      img: "/catalog/hex/sections/04-article.webp",
       noteZh: "28px 粗体小标题配柔和冷灰拓扑节点图，左右对称诠释开放数据生态与企业安全背书。",
       noteEn: "Balanced 2-column enterprise cards with 28px bold PP Formula headings and restrained technical diagrams."
     },
@@ -235,7 +235,7 @@ export const hexScrapedData: CatalogScrapedData = {
       nameEn: "Use Cases Editorial Split",
       selector: "<div>",
       bbox: "1440 × 840px (y: 5525px)",
-      img: "/catalog/hex/sections/06-div.jpg",
+      img: "/catalog/hex/sections/06-div.webp",
       noteZh: "左窄右宽编辑网格结构，左侧保留清晰大号章节标，右侧以横线分隔逐条列出分析工作流场景。",
       noteEn: "Asymmetric editorial split pairing a sticky left section headline with horizontal-ruled BI use cases."
     }

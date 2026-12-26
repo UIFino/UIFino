@@ -154,7 +154,7 @@ export const ultrahumanScrapedData: CatalogScrapedData = {
       nameEn: "Release Strip & White Header",
       selector: "<header>",
       bbox: "1440 × 89px (y: 0px)",
-      img: "/catalog/ultrahuman/sections/01-header.jpg",
+      img: "/catalog/ultrahuman/sections/01-header.webp",
       noteZh: "双层 89px 顶栏：上层细线新品通告，下层居中 ULTRAHUMAN 标识配右侧 37px 高 #112BAF 钴蓝圆胶囊按钮。",
       noteEn: "Two-tier 89px header pairing an announcement strip with centered ULTRAHUMAN mark and #112BAF pill CTA."
     },
@@ -165,7 +165,7 @@ export const ultrahumanScrapedData: CatalogScrapedData = {
       nameEn: "Campaign Ring Banner & MCP Bar",
       selector: "<article>",
       bbox: "1440 × 632px (y: 89px)",
-      img: "/catalog/ultrahuman/sections/02-article.jpg",
+      img: "/catalog/ultrahuman/sections/02-article.webp",
       noteZh: "酒红丝绸与金色指环微距背景衬托纯白 Geist 50px 标题，底栏直接呈现 Geist Mono MCP 命令行接入提示。",
       noteEn: "Deep crimson silk macro ring photography behind 50px white Geist copy, bordered below by a Geist Mono MCP bar."
     },
@@ -176,7 +176,7 @@ export const ultrahumanScrapedData: CatalogScrapedData = {
       nameEn: "Power Moves Textured Canvas",
       selector: "<section>",
       bbox: "1440 × 840px (y: 721px)",
-      img: "/catalog/ultrahuman/sections/03-section.jpg",
+      img: "/catalog/ultrahuman/sections/03-section.webp",
       noteZh: "暖灰织物肌理替代死白背景，左侧克制排版配 #112BAF 钴蓝胶囊与极简文字次入口。",
       noteEn: "Warm woven linen backdrop with left-aligned Power Moves lockup, #112BAF primary pill, and subtle text link."
     },
@@ -187,7 +187,7 @@ export const ultrahumanScrapedData: CatalogScrapedData = {
       nameEn: "Evidence-Backed Whitespace Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1611px)",
-      img: "/catalog/ultrahuman/sections/04-section.jpg",
+      img: "/catalog/ultrahuman/sections/04-section.webp",
       noteZh: "超 90% 留白的纯白展厅构图，单行紧凑黑字标题配纯黑胶囊按钮，制造奢侈科技静谧感。",
       noteEn: "Gallery-grade #FFFFFF whitespace isolating a single tight-tracked black headline and solid black pill CTA."
     },
@@ -198,7 +198,7 @@ export const ultrahumanScrapedData: CatalogScrapedData = {
       nameEn: "15-Day Battery Rim Macro",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2511px)",
-      img: "/catalog/ultrahuman/sections/05-section.jpg",
+      img: "/catalog/ultrahuman/sections/05-section.webp",
       noteZh: "白底居中大号数字 15 DAYS 搭配金属指环边缘绿色发光环带，视觉聚焦硬件续航壁垒。",
       noteEn: "Centered 15 DAYS metric perched above a razor-sharp metallic ring edge illuminated by a green energy halo."
     },
@@ -209,7 +209,7 @@ export const ultrahumanScrapedData: CatalogScrapedData = {
       nameEn: "PRO Beyond Measure Dark Strip",
       selector: "<div>",
       bbox: "1440 × 840px (y: 3411px)",
-      img: "/catalog/ultrahuman/sections/06-div.jpg",
+      img: "/catalog/ultrahuman/sections/06-div.webp",
       noteZh: "纯黑底板配药丸标签切换栏与高对比暗调运动、睡眠、恢复实拍卡片，完成明暗双极切换。",
       noteEn: "Pure #000000 canvas with tab pills and dark-lit photographic feature cards for Movement, Sleep, and Recovery."
     }

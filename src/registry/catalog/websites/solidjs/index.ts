@@ -8,7 +8,7 @@ export const solidjsSpec: CatalogBrandSpec = {
   name: "SolidJS",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/solidjs/cover.jpg",
+  coverImg: "/catalog/solidjs/cover.webp",
   logoUrl: "/catalog/solidjs/logo.svg",
   platformLabel: "Web · DevTools",
   category: "DevTools",

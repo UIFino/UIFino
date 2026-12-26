@@ -8,7 +8,7 @@ export const sardineSpec: CatalogBrandSpec = {
   name: "Sardine",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/sardine/cover.jpg",
+  coverImg: "/catalog/sardine/cover.webp",
   logoUrl: "/catalog/sardine/logo.svg",
   platformLabel: "Web · Fraud Prevention & AML AI",
   category: "Security",

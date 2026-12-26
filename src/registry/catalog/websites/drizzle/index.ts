@@ -8,7 +8,7 @@ export const drizzleSpec: CatalogBrandSpec = {
   name: "Drizzle ORM",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/drizzle/cover.jpg",
+  coverImg: "/catalog/drizzle/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 19L10.5 9M12.5 19L17 9M19 19L22.5 11.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
   platformLabel: "Web · Headless TypeScript SQL ORM",

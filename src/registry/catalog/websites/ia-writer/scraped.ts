@@ -76,7 +76,7 @@ export const iaWriterScrapedData: CatalogScrapedData = {
       nameEn: "Suite Shelf Header",
       selector: "<div>",
       bbox: "1440 × 416px (y: 0px)",
-      img: "/catalog/ia-writer/sections/01-div.jpg",
+      img: "/catalog/ia-writer/sections/01-div.webp",
       noteZh: "极简纯白衬托三款经典写作、演示与手写工具预览卡片。",
       noteEn: "Minimal white showcase featuring Writer, Presenter, and Notebook cards."
     },
@@ -87,7 +87,7 @@ export const iaWriterScrapedData: CatalogScrapedData = {
       nameEn: "Cyan Ribbon Feature Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 416px)",
-      img: "/catalog/ia-writer/sections/02-header.jpg",
+      img: "/catalog/ia-writer/sections/02-header.webp",
       noteZh: "标志性 #00C3FF 晴空蓝丝带礼盒传达纯净专注的写作哲学。",
       noteEn: "Signature #00C3FF sky-cyan ribbon graphic highlighting focused gift editions."
     },
@@ -98,7 +98,7 @@ export const iaWriterScrapedData: CatalogScrapedData = {
       nameEn: "Story First Design Grid",
       selector: "<section>",
       bbox: "1440 × 900px (y: 1600px)",
-      img: "/catalog/ia-writer/sections/03-story.jpg",
+      img: "/catalog/ia-writer/sections/03-story.webp",
       noteZh: "黑白强烈对比的瑞士网格陈列设计文章与产品案例。",
       noteEn: "High-contrast Swiss grid showcasing essays and information-design work."
     },
@@ -109,7 +109,7 @@ export const iaWriterScrapedData: CatalogScrapedData = {
       nameEn: "Markdown Editor Collage",
       selector: "<section>",
       bbox: "1440 × 900px (y: 2800px)",
-      img: "/catalog/ia-writer/sections/04-editor.jpg",
+      img: "/catalog/ia-writer/sections/04-editor.webp",
       noteZh: "鲜明色块拼贴展示极速排版、语法高亮与专注模式。",
       noteEn: "Vibrant modular tiles celebrating speed, focus mode, and crisp typography."
     },
@@ -120,7 +120,7 @@ export const iaWriterScrapedData: CatalogScrapedData = {
       nameEn: "iA Design Awards Showcase",
       selector: "<section>",
       bbox: "1440 × 900px (y: 6600px)",
-      img: "/catalog/ia-writer/sections/05-awards.jpg",
+      img: "/catalog/ia-writer/sections/05-awards.webp",
       noteZh: "几何立体奖杯视觉搭配简洁编排收束核心叙事。",
       noteEn: "Sculptural award showcase anchoring the editorial feature wall."
     },
@@ -131,7 +131,7 @@ export const iaWriterScrapedData: CatalogScrapedData = {
       nameEn: "Swiss Index Footer",
       selector: "<footer>",
       bbox: "1440 × 777px (y: 8230px)",
-      img: "/catalog/ia-writer/sections/06-footer.jpg",
+      img: "/catalog/ia-writer/sections/06-footer.webp",
       noteZh: "极简高密度的文本导航矩阵，尽显编辑设计功底。",
       noteEn: "Crisp typographic directory demonstrating pure Swiss editorial restraint."
     }

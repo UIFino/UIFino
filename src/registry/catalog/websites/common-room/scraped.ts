@@ -10,7 +10,7 @@ export const commonRoomScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.commonroom.io/",
-      desktopImg: "/catalog/common-room/pages/home-desktop.jpg",
+      desktopImg: "/catalog/common-room/pages/home-desktop.webp",
       mobileImg: "/catalog/common-room/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -86,8 +86,8 @@ export const commonRoomScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing/",
       url: "https://www.commonroom.io/pricing/",
-      desktopImg: "/catalog/common-room/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/common-room/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/common-room/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/common-room/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -149,8 +149,8 @@ export const commonRoomScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs/",
       url: "https://www.commonroom.io/docs/",
-      desktopImg: "/catalog/common-room/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/common-room/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/common-room/pages/docs-desktop.webp",
+      mobileImg: "/catalog/common-room/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -202,7 +202,7 @@ export const commonRoomScrapedData: CatalogScrapedData = {
       nameEn: "Mint Hero & Customer Logos",
       selector: "<article>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/common-room/sections/01-article.jpg",
+      img: "/catalog/common-room/sections/01-article.webp",
       noteZh: "#D1F3DD 柔和薄荷底面衬托 50px Suisse Intl 粗体主标题、黑色主胶囊按钮与单色客户标志。",
       noteEn: "Soft #D1F3DD mint canvas backing tight 50px Suisse Intl display type, black pill CTA, and logo strip."
     },
@@ -213,7 +213,7 @@ export const commonRoomScrapedData: CatalogScrapedData = {
       nameEn: "Revenue OS Overview Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 840px)",
-      img: "/catalog/common-room/sections/03-os.jpg",
+      img: "/catalog/common-room/sections/03-os.webp",
       noteZh: "纯净白底结合浅薄荷卡片，阐明底层高质量买方信号对自动化触达与预测的价值。",
       noteEn: "Clean white band pairing concise narrative copy with mint-tinted buyer intelligence cards."
     },
@@ -224,7 +224,7 @@ export const commonRoomScrapedData: CatalogScrapedData = {
       nameEn: "Signal Aggregation UI Preview",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2100px)",
-      img: "/catalog/common-room/sections/04-signals.jpg",
+      img: "/catalog/common-room/sections/04-signals.webp",
       noteZh: "以低饱和浅鼠尾灰 #ECF4F0 托起跨渠道买方档案与对话上下文卡片。",
       noteEn: "Calm #ECF4F0 sage-tinted containers highlighting unified buyer profiles and conversation context."
     },
@@ -235,7 +235,7 @@ export const commonRoomScrapedData: CatalogScrapedData = {
       nameEn: "Pure Black Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 613px (y: 7341px)",
-      img: "/catalog/common-room/sections/02-footer.jpg",
+      img: "/catalog/common-room/sections/02-footer.webp",
       noteZh: "纯黑 #000000 强烈反差收束底部，反白菱形标与五列灰白目录清爽对称。",
       noteEn: "Stark #000000 footer providing crisp contrast below the airy mint-and-white marketing body."
     }

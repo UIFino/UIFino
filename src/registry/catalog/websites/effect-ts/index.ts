@@ -8,7 +8,7 @@ export const effectTsSpec: CatalogBrandSpec = {
   name: "Effect",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/effect-ts/cover.jpg",
+  coverImg: "/catalog/effect-ts/cover.webp",
   logoUrl: "/catalog/effect-ts/logo.svg",
   platformLabel: "Web · DevTools",
   category: "DevTools",

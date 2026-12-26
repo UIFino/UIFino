@@ -125,8 +125,8 @@ export const secureframeScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://secureframe.com/pricing",
-      desktopImg: "/catalog/secureframe/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/secureframe/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/secureframe/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/secureframe/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -191,7 +191,7 @@ export const secureframeScrapedData: CatalogScrapedData = {
       nameEn: "Hero & Readiness Rings Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/secureframe/sections/01-section.jpg",
+      img: "/catalog/secureframe/sections/01-section.webp",
       noteZh: "白底 84px 紧字距大标题配深青黑与翡翠绿双按钮，直接呈现多框架实时合规达标进度环界面。",
       noteEn: "White canvas with 84px display type, dark-slate and emerald buttons, and live circular framework progress rings."
     },
@@ -202,7 +202,7 @@ export const secureframeScrapedData: CatalogScrapedData = {
       nameEn: "Dark Customer Logo Strip",
       selector: "<section>",
       bbox: "1440 × 416px (y: 1102px)",
-      img: "/catalog/secureframe/sections/02-section.jpg",
+      img: "/catalog/secureframe/sections/02-section.webp",
       noteZh: "整幅切换为 #091922 深青黑底，以单色白字客户标志与 6000+ 信任副标题拉出强烈明暗反差。",
       noteEn: "Full-bleed #091922 band showcasing 6000+ customer trust copy above monochrome white enterprise logos."
     },
@@ -213,7 +213,7 @@ export const secureframeScrapedData: CatalogScrapedData = {
       nameEn: "Dark AI Capabilities Bento Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1518px)",
-      img: "/catalog/secureframe/sections/03-section.jpg",
+      img: "/catalog/secureframe/sections/03-section.webp",
       noteZh: "在 #091922 背景上叠置 #223038 深灰绿圆角功能卡，通过 1px 微亮边线清晰呈现自动化证据采集与问询填写。",
       noteEn: "Elevated #223038 slate bento cards on #091922 canvas with subtle borders highlighting AI evidence automation."
     },
@@ -224,7 +224,7 @@ export const secureframeScrapedData: CatalogScrapedData = {
       nameEn: "White Stage & Dark App Frame",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2622px)",
-      img: "/catalog/secureframe/sections/04-section.jpg",
+      img: "/catalog/secureframe/sections/04-section.webp",
       noteZh: "纯白板块正中放置深色软件控制台框架，将复杂安全测试项、通过率指标与修复路径清晰可视化。",
       noteEn: "Pure white section centering a dark compliance console showcasing live security tests and remediation workflows."
     },
@@ -235,7 +235,7 @@ export const secureframeScrapedData: CatalogScrapedData = {
       nameEn: "Framework Coverage Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3875px)",
-      img: "/catalog/secureframe/sections/05-section.jpg",
+      img: "/catalog/secureframe/sections/05-section.webp",
       noteZh: "浅灰细框网格整齐排布 SOC 2、ISO 27001、HIPAA 与 PCI DSS 认证模块，传达跨框架复用效率。",
       noteEn: "Structured grid of hairline-bordered SOC 2, ISO 27001, HIPAA, and PCI DSS cards communicating scalable coverage."
     },
@@ -246,7 +246,7 @@ export const secureframeScrapedData: CatalogScrapedData = {
       nameEn: "Dark Platform & Experts Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5031px)",
-      img: "/catalog/secureframe/sections/06-section.jpg",
+      img: "/catalog/secureframe/sections/06-section.webp",
       noteZh: "高反差深青黑板块结合深灰绿产品视图与审计专家团队说明，兼顾技术自动化与人工顾问背书。",
       noteEn: "High-contrast #091922 section combining dark platform UI frames with compliance expert advisory highlights."
     }

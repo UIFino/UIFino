@@ -112,7 +112,7 @@ export const semgrepScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing/",
       url: "https://semgrep.dev/pricing/",
-      desktopImg: "/catalog/semgrep/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/semgrep/pages/pricing-desktop.webp",
       mobileImg: "/catalog/semgrep/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -188,8 +188,8 @@ export const semgrepScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login/",
       url: "https://semgrep.dev/login/",
-      desktopImg: "/catalog/semgrep/pages/login-desktop.jpg",
-      mobileImg: "/catalog/semgrep/pages/login-mobile.jpg",
+      desktopImg: "/catalog/semgrep/pages/login-desktop.webp",
+      mobileImg: "/catalog/semgrep/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -215,7 +215,7 @@ export const semgrepScrapedData: CatalogScrapedData = {
       nameEn: "Announcement & Top Header",
       selector: "<section>",
       bbox: "1440 × 136px (y: 0px)",
-      img: "/catalog/semgrep/sections/01-section.jpg",
+      img: "/catalog/semgrep/sections/01-section.webp",
       noteZh: "136px 组合式顶部结构，深松绿通告条下方衔接地标三环翠绿标志与清爽单行导航。",
       noteEn: "136px stacked banner and rounded white header anchoring the emerald 3-ring Semgrep mark."
     },
@@ -226,7 +226,7 @@ export const semgrepScrapedData: CatalogScrapedData = {
       nameEn: "Mint Hero & Dual Entry Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 136px)",
-      img: "/catalog/semgrep/sections/02-section.jpg",
+      img: "/catalog/semgrep/sections/02-section.webp",
       noteZh: "60px 负字距大标题配 #DEEDE8 鼠尾草薄荷底面，以琥珀与翠绿双卡片分流开发者与企业买家。",
       noteEn: "60px tight-tracked Inter title on #DEEDE8 mint splitting developer and enterprise entry paths cleanly."
     },
@@ -237,7 +237,7 @@ export const semgrepScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Customer Logo Strip",
       selector: "<section>",
       bbox: "1440 × 345px (y: 984px)",
-      img: "/catalog/semgrep/sections/03-section.jpg",
+      img: "/catalog/semgrep/sections/03-section.webp",
       noteZh: "纯白底板整齐居中陈列单色品牌标志，借留白缓冲首屏与深色产品控制台的反差。",
       noteEn: "Balanced monochrome logo strip on pure white providing breathing room above the dark product preview."
     },
@@ -248,7 +248,7 @@ export const semgrepScrapedData: CatalogScrapedData = {
       nameEn: "Code Security Console Showcase",
       selector: "<header>",
       bbox: "1440 × 840px (y: 1377px)",
-      img: "/catalog/semgrep/sections/05-header.jpg",
+      img: "/catalog/semgrep/sections/05-header.webp",
       noteZh: "结合简洁侧栏与代码告警详情页，突出低误报规则匹配与 AI 辅助修复说明。",
       noteEn: "Structured code security console highlighting actionable rule matches and AI-assisted remediation notes."
     },
@@ -259,7 +259,7 @@ export const semgrepScrapedData: CatalogScrapedData = {
       nameEn: "Feature Highlight Band",
       selector: "<section>",
       bbox: "1440 × 467px (y: 2392px)",
-      img: "/catalog/semgrep/sections/06-section.jpg",
+      img: "/catalog/semgrep/sections/06-section.webp",
       noteZh: "浅灰与薄荷双色圆角卡片整齐并列，强化模块化代码安全扫描扩展体验。",
       noteEn: "Crisp light and mint cards neatly presenting extensible static analysis and supply-chain checks."
     }

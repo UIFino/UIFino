@@ -8,7 +8,7 @@ export const hashnodeSpec: CatalogBrandSpec = {
   name: "Hashnode",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/hashnode/cover.jpg",
+  coverImg: "/catalog/hashnode/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.1 2.8a2.7 2.7 0 0 1 3.8 0l7.3 7.3a2.7 2.7 0 0 1 0 3.8l-7.3 7.3a2.7 2.7 0 0 1-3.8 0l-7.3-7.3a2.7 2.7 0 0 1 0-3.8l7.3-7.3Zm1.9 6.1a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z\" fill=\"currentColor\"/></svg>",
   platformLabel: "Developer Blogging & AI-Cited Publishing",
   category: "Content & Community",

@@ -10,7 +10,7 @@ export const ramotionScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.ramotion.com/",
-      desktopImg: "/catalog/ramotion/pages/home-desktop.jpg",
+      desktopImg: "/catalog/ramotion/pages/home-desktop.webp",
       mobileImg: "/catalog/ramotion/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -73,7 +73,7 @@ export const ramotionScrapedData: CatalogScrapedData = {
       titleEn: "Product",
       path: "/product/",
       url: "https://www.ramotion.com/product/",
-      desktopImg: "/catalog/ramotion/pages/features-desktop.jpg",
+      desktopImg: "/catalog/ramotion/pages/features-desktop.webp",
       mobileImg: "/catalog/ramotion/pages/features-mobile.jpg",
       anatomy: [
         {
@@ -113,7 +113,7 @@ export const ramotionScrapedData: CatalogScrapedData = {
       nameEn: "Clean Studio Top Bar",
       selector: "<header>",
       bbox: "1440 × 82px (y: 0px)",
-      img: "/catalog/ramotion/sections/01-header.jpg",
+      img: "/catalog/ramotion/sections/01-header.webp",
       noteZh: "82px 高 #FAFAFA 极简顶栏搭配几何无衬线字标与胶囊联络按钮。",
       noteEn: "82px #FAFAFA bar anchoring the geometric wordmark left and crisp dark pill CTA right."
     },
@@ -124,7 +124,7 @@ export const ramotionScrapedData: CatalogScrapedData = {
       nameEn: "92px Agency Display Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 82px)",
-      img: "/catalog/ramotion/sections/02-hero.jpg",
+      img: "/catalog/ramotion/sections/02-hero.webp",
       noteZh: "粗体几何主标直连精选界面微部件与高识别品牌色彩切片。",
       noteEn: "Bold geometric hero paired with floating interactive UI components showcasing craft immediately."
     },
@@ -135,7 +135,7 @@ export const ramotionScrapedData: CatalogScrapedData = {
       nameEn: "Tech Client Logo Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1000px)",
-      img: "/catalog/ramotion/sections/03-clients.jpg",
+      img: "/catalog/ramotion/sections/03-clients.webp",
       noteZh: "充足留白承载 Netflix、Adobe、Stripe 等知名合作方标识墙。",
       noteEn: "Generously spaced logo strip highlighting enterprise technology partnerships."
     },
@@ -146,7 +146,7 @@ export const ramotionScrapedData: CatalogScrapedData = {
       nameEn: "Featured Case Studies",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2100px)",
-      img: "/catalog/ramotion/sections/04-work.jpg",
+      img: "/catalog/ramotion/sections/04-work.webp",
       noteZh: "双列高对比画幅突出品牌识别、网页与数字产品视觉成果。",
       noteEn: "Balanced two-column showcase framing high-impact digital and identity deliverables."
     },
@@ -157,7 +157,7 @@ export const ramotionScrapedData: CatalogScrapedData = {
       nameEn: "Hardware & SaaS Works",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3300px)",
-      img: "/catalog/ramotion/sections/05-services.jpg",
+      img: "/catalog/ramotion/sections/05-services.webp",
       noteZh: "深浅卡片交替呈现消费电子与企业软件设计深度。",
       noteEn: "Alternating dark and light plates underscoring breadth across hardware and SaaS."
     },
@@ -168,7 +168,7 @@ export const ramotionScrapedData: CatalogScrapedData = {
       nameEn: "Newsletter & Studio Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 6324px)",
-      img: "/catalog/ramotion/sections/06-footer.jpg",
+      img: "/catalog/ramotion/sections/06-footer.webp",
       noteZh: "细线框定简洁邮件订阅框与清晰多列业务链接页脚。",
       noteEn: "Hairline newsletter signup anchored above a tidy multi-column agency sitemap."
     }

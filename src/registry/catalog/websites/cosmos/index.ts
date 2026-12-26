@@ -8,7 +8,7 @@ export const cosmosSpec: CatalogBrandSpec = {
   name: "Cosmos",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/cosmos/cover.jpg",
+  coverImg: "/catalog/cosmos/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm0 13a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM5.5 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm13 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM7.4 5.8a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Zm9.2 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2ZM7.4 15a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Zm9.2 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Z\" fill=\"currentColor\"/></svg>",
   platformLabel: "Web · Visual Inspiration & Curation",
   category: "Content & Community",

@@ -10,7 +10,7 @@ export const metronomeScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://metronome.com/",
-      desktopImg: "/catalog/metronome/pages/home-desktop.jpg",
+      desktopImg: "/catalog/metronome/pages/home-desktop.webp",
       mobileImg: "/catalog/metronome/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -86,8 +86,8 @@ export const metronomeScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://metronome.com/pricing",
-      desktopImg: "/catalog/metronome/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/metronome/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/metronome/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/metronome/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -152,7 +152,7 @@ export const metronomeScrapedData: CatalogScrapedData = {
       nameEn: "Alabaster Hero & Chartreuse Frame",
       selector: '<section class="hero-stage">',
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/metronome/sections/01-section.jpg",
+      img: "/catalog/metronome/sections/01-section.webp",
       noteZh: "#FAFBF8 暖白画布配 52px 紧凑无衬线主标，右侧高饱和 #C3EE8F 青柠卡片精准衬托实时计费界面。",
       noteEn: "#FAFBF8 alabaster hero pairing a crisp 52px Saans headline with a striking #C3EE8F chartreuse UI showcase frame."
     },
@@ -163,7 +163,7 @@ export const metronomeScrapedData: CatalogScrapedData = {
       nameEn: "Modular Real-Time Billing Split",
       selector: '<section class="monetization-grid">',
       bbox: "1440 × 840px (y: 1213px)",
-      img: "/catalog/metronome/sections/03-section.jpg",
+      img: "/catalog/metronome/sections/03-section.webp",
       noteZh: "克制的浅米灰底块（#F1F2ED）与深青绿文字分列左右，简洁表达复杂企业用量计费流。",
       noteEn: "Disciplined #F1F2ED warm-gray surfaces and deep teal ink illustrating dynamic enterprise usage billing."
     },
@@ -174,7 +174,7 @@ export const metronomeScrapedData: CatalogScrapedData = {
       nameEn: "Deep Forest Customer Proof Band",
       selector: '<section class="customer-dark">',
       bbox: "1440 × 840px (y: 4290px)",
-      img: "/catalog/metronome/sections/04-section.jpg",
+      img: "/catalog/metronome/sections/04-section.webp",
       noteZh: "#0D171A 深森绿底板承载纪实人物与公司增长引语，利用强烈明暗切换掌控阅读节奏。",
       noteEn: "#0D171A deep-forest stage framing executive photography and quote cards to break light-mode pacing."
     },
@@ -185,7 +185,7 @@ export const metronomeScrapedData: CatalogScrapedData = {
       nameEn: "Developer API Code Showcase",
       selector: '<section class="api-band">',
       bbox: "1440 × 840px (y: 5343px)",
-      img: "/catalog/metronome/sections/05-section.jpg",
+      img: "/catalog/metronome/sections/05-section.webp",
       noteZh: "深色代码窗口与第三方生态徽标并列排布，清晰突出开箱即用的计费集成体验。",
       noteEn: "Clean dark code snippet card paired alongside ecosystem integration marks for instant developer clarity."
     },
@@ -196,7 +196,7 @@ export const metronomeScrapedData: CatalogScrapedData = {
       nameEn: "Deep Forest 4-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 1037px (y: 6220px)",
-      img: "/catalog/metronome/sections/06-footer.jpg",
+      img: "/catalog/metronome/sections/06-footer.webp",
       noteZh: "标志性 #AEE671 青柠五柱律动徽标立于 #0D171A 深森绿底板左侧，四列链接整齐清爽。",
       noteEn: "Signature #AEE671 lime 5-bar emblem anchored on #0D171A deep forest beside four tidy sitemap columns."
     }

@@ -8,7 +8,7 @@ export const meilisearchSpec: CatalogBrandSpec = {
   name: "Meilisearch",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/meilisearch/cover.jpg",
+  coverImg: "/catalog/meilisearch/cover.webp",
   logoUrl: "/catalog/meilisearch/logo.svg",
   platformLabel: "Web · Search & AI Retrieval Engine",
   category: "Infra",

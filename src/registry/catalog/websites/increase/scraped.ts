@@ -10,7 +10,7 @@ export const increaseScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://increase.com/",
-      desktopImg: "/catalog/increase/pages/home-desktop.jpg",
+      desktopImg: "/catalog/increase/pages/home-desktop.webp",
       mobileImg: "/catalog/increase/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -102,7 +102,7 @@ export const increaseScrapedData: CatalogScrapedData = {
       nameEn: "Minimalist API Bank Navbar",
       selector: "<header>",
       bbox: "1440 × 76px (y: 0px)",
-      img: "/catalog/increase/sections/01-header.jpg",
+      img: "/catalog/increase/sections/01-header.webp",
       noteZh: "76px 纯白顶栏以三柱递增斜切 Increase 徽标搭配极简工程师菜单，干净利落。",
       noteEn: "76px crisp white header pairing the geometric Increase rising-bar logo with focused developer links."
     },
@@ -113,7 +113,7 @@ export const increaseScrapedData: CatalogScrapedData = {
       nameEn: "Blue-Lime Ribbon Hero Stage",
       selector: '<section class="hero-stage">',
       bbox: "1440 × 780px (y: 76px)",
-      img: "/catalog/increase/sections/02-hero.jpg",
+      img: "/catalog/increase/sections/02-hero.webp",
       noteZh: "素净白底中用几何电蓝与亮黄绿折带表达资金增速，标题沉稳内敛。",
       noteEn: "Geometric electric-blue and lime folded ribbons injecting disciplined energy into the crisp white hero."
     },
@@ -124,7 +124,7 @@ export const increaseScrapedData: CatalogScrapedData = {
       nameEn: "US Payment Rails Feature Grid",
       selector: '<section class="rails-grid">',
       bbox: "1440 × 840px (y: 1220px)",
-      img: "/catalog/increase/sections/03-rails.jpg",
+      img: "/catalog/increase/sections/03-rails.webp",
       noteZh: "冷浅灰细框卡片井然呈现多通道底层清算与实时账户余额监控。",
       noteEn: "Hairline cool-gray bento cards presenting bare-metal ACH, Wire, and real-time balance UIs."
     },
@@ -135,7 +135,7 @@ export const increaseScrapedData: CatalogScrapedData = {
       nameEn: "Dark Slate API Code Stage",
       selector: '<section class="api-dark">',
       bbox: "1440 × 960px (y: 3340px)",
-      img: "/catalog/increase/sections/04-dark-code.jpg",
+      img: "/catalog/increase/sections/04-dark-code.webp",
       noteZh: "#151E29 深石板蓝底板突出等宽代码响应与状态指示灯，工程感纯粹。",
       noteEn: "#151E29 deep slate stage highlighting crisp monospace JSON payloads and webhook status tags."
     },
@@ -146,7 +146,7 @@ export const increaseScrapedData: CatalogScrapedData = {
       nameEn: "Client Proof & Updates Band",
       selector: '<section class="trust-updates">',
       bbox: "1440 × 840px (y: 5540px)",
-      img: "/catalog/increase/sections/05-trust.jpg",
+      img: "/catalog/increase/sections/05-trust.webp",
       noteZh: "真实金融科技客户证言配合轻量卡片，强化可信赖的企业级银行口碑。",
       noteEn: "Clean testimonial cards and light compliance notes underscoring production reliability."
     },
@@ -157,7 +157,7 @@ export const increaseScrapedData: CatalogScrapedData = {
       nameEn: "Dark Slate 4-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 967px (y: 7180px)",
-      img: "/catalog/increase/sections/06-footer.jpg",
+      img: "/catalog/increase/sections/06-footer.webp",
       noteZh: "#151E29 深色页脚结构整齐，银行合规与开发者文档入口清晰分明。",
       noteEn: "Structured #151E29 dark footer balancing developer sitemap links with bank regulatory disclosures."
     }

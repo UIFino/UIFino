@@ -99,8 +99,8 @@ export const loopReturnsScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing/",
       url: "https://www.loopreturns.com/pricing/",
-      desktopImg: "/catalog/loop-returns/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/loop-returns/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/loop-returns/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/loop-returns/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -165,7 +165,7 @@ export const loopReturnsScrapedData: CatalogScrapedData = {
       nameEn: "Warm Cream Nav & Display Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/loop-returns/sections/01-hero.jpg",
+      img: "/catalog/loop-returns/sections/01-hero.webp",
       noteZh: "暖奶白画布衬托厚重全大写标题与蓝环字标，节奏明快。",
       noteEn: "Warm #FFFCF7 hero anchored by heavy uppercase display typography and the cobalt-ring Loop mark."
     },
@@ -176,7 +176,7 @@ export const loopReturnsScrapedData: CatalogScrapedData = {
       nameEn: "Self-Serve Exchange UI Showcase",
       selector: "<section>",
       bbox: "1440 × 800px (y: 1250px)",
-      img: "/catalog/loop-returns/sections/02-platform.jpg",
+      img: "/catalog/loop-returns/sections/02-platform.webp",
       noteZh: "清透天蓝底盒展示真实球鞋换货界面的直观步骤与留存引导。",
       noteEn: "Sky-blue showcase container framing crisp live sneaker exchange UI workflows."
     },
@@ -187,7 +187,7 @@ export const loopReturnsScrapedData: CatalogScrapedData = {
       nameEn: "Cobalt Trust & Lime SLA Strip",
       selector: "<section>",
       bbox: "1440 × 800px (y: 5450px)",
-      img: "/catalog/loop-returns/sections/03-metrics.jpg",
+      img: "/catalog/loop-returns/sections/03-metrics.webp",
       noteZh: "亮钴蓝通栏与 #E7F562 酸柠色 2 / 24/5 / 99.9% 大字数据形成极致对比。",
       noteEn: "Electric blue trust wall stacked directly over acid-lime SLA metric blocks."
     },
@@ -198,7 +198,7 @@ export const loopReturnsScrapedData: CatalogScrapedData = {
       nameEn: "Warm Cream Branded Footer",
       selector: "<footer>",
       bbox: "1440 × 781px (y: 9180px)",
-      img: "/catalog/loop-returns/sections/04-footer.jpg",
+      img: "/catalog/loop-returns/sections/04-footer.webp",
       noteZh: "底部大号蓝环字标收束清爽多列站点导航与合规声明。",
       noteEn: "Oversized cobalt-ring Loop wordmark sealing the airy warm-cream sitemap footer."
     }

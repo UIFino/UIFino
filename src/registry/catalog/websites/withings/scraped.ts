@@ -10,8 +10,8 @@ export const withingsScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.withings.com/",
-      desktopImg: "/catalog/withings/pages/home-desktop.jpg",
-      mobileImg: "/catalog/withings/pages/home-mobile.jpg",
+      desktopImg: "/catalog/withings/pages/home-desktop.webp",
+      mobileImg: "/catalog/withings/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -141,7 +141,7 @@ export const withingsScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Header & Promo Pill",
       selector: "<header>",
       bbox: "1440 × 113px (y: 0px)",
-      img: "/catalog/withings/sections/01-header.jpg",
+      img: "/catalog/withings/sections/01-header.webp",
       noteZh: "纯白导航栏高亮 Withings+ 紫蓝字标，下方紧贴全宽圆角黑底优惠提醒。",
       noteEn: "Crisp white navbar highlighting Withings+ above a full-width rounded black promo announcement pill."
     },
@@ -152,7 +152,7 @@ export const withingsScrapedData: CatalogScrapedData = {
       nameEn: "Studio Black Hardware Hero",
       selector: "<div>",
       bbox: "1440 × 600px (y: 113px)",
-      img: "/catalog/withings/sections/02-div.jpg",
+      img: "/catalog/withings/sections/02-div.webp",
       noteZh: "高反差微距暗调摄影突显精密医疗感，居中纯白标题搭配实心白按钮。",
       noteEn: "Dramatic dark hardware photography framed by centered white copy and a crisp solid-white Shop now button."
     },
@@ -163,7 +163,7 @@ export const withingsScrapedData: CatalogScrapedData = {
       nameEn: "87% User Impact Statement",
       selector: "<div>",
       bbox: "1440 × 260px (y: 713px)",
-      img: "/catalog/withings/sections/03-div.jpg",
+      img: "/catalog/withings/sections/03-div.webp",
       noteZh: "左大右小清爽排版将临床调研结论与品牌长期主义理念直观传达。",
       noteEn: "Balanced white editorial band linking an 87% impact metric directly to continuous health-tracking context."
     },
@@ -174,7 +174,7 @@ export const withingsScrapedData: CatalogScrapedData = {
       nameEn: "Ecosystem Section Header",
       selector: "<div>",
       bbox: "1440 × 150px (y: 973px)",
-      img: "/catalog/withings/sections/04-div.jpg",
+      img: "/catalog/withings/sections/04-div.webp",
       noteZh: "干净 Aeonik 几何字型引导用户横向切换四大智能监测品类。",
       noteEn: "Clean Aeonik typography introducing the hardware ecosystem category switcher."
     },
@@ -185,7 +185,7 @@ export const withingsScrapedData: CatalogScrapedData = {
       nameEn: "ScanWatch Studio Product Row",
       selector: "<section>",
       bbox: "1440 × 465px (y: 1123px)",
-      img: "/catalog/withings/sections/05-section.jpg",
+      img: "/catalog/withings/sections/05-section.webp",
       noteZh: "白底去杂念产品卡齐列展示表盘细节、星级评分与简洁价格文案。",
       noteEn: "Clean studio-white ScanWatch grid displaying dial craftsmanship, HSA tags, and star ratings."
     },
@@ -196,7 +196,7 @@ export const withingsScrapedData: CatalogScrapedData = {
       nameEn: "Black Warranty & Trust Strip",
       selector: "<div>",
       bbox: "1440 × 75px (y: 1588px)",
-      img: "/catalog/withings/sections/06-div.jpg",
+      img: "/catalog/withings/sections/06-div.webp",
       noteZh: "五枚白线图标整齐横排，强化医疗级硬件的购买保障心智。",
       noteEn: "Five crisp white outline icons reinforcing shipping, warranty, and HSA/FSA purchase confidence."
     }

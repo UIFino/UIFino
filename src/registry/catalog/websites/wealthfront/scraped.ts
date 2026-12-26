@@ -10,7 +10,7 @@ export const wealthfrontScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.wealthfront.com/",
-      desktopImg: "/catalog/wealthfront/pages/home-desktop.jpg",
+      desktopImg: "/catalog/wealthfront/pages/home-desktop.webp",
       mobileImg: "/catalog/wealthfront/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -99,7 +99,7 @@ export const wealthfrontScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.wealthfront.com/pricing",
-      desktopImg: "/catalog/wealthfront/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/wealthfront/pages/pricing-desktop.webp",
       mobileImg: "/catalog/wealthfront/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -165,7 +165,7 @@ export const wealthfrontScrapedData: CatalogScrapedData = {
       nameEn: "Deep Indigo APY Hero",
       selector: '<section class="wf-hero">',
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/wealthfront/sections/01-hero.jpg",
+      img: "/catalog/wealthfront/sections/01-hero.webp",
       noteZh: "Calibre 粗体数字与 GT Alpina 优雅细衬线反差混排，配皇家紫渐变与双手机界面。",
       noteEn: "Crisp pairing of bold Calibre numerals with fine GT Alpina serif over a rich royal-indigo gradient."
     },
@@ -176,7 +176,7 @@ export const wealthfrontScrapedData: CatalogScrapedData = {
       nameEn: "Lavender Dual-Path Cards",
       selector: '<section class="wf-paths">',
       bbox: "1440 × 880px (y: 1040px)",
-      img: "/catalog/wealthfront/sections/02-savings.jpg",
+      img: "/catalog/wealthfront/sections/02-savings.webp",
       noteZh: "#F8F7FC 柔和浅紫画布承托圆角双栏托管与自主投资产品卡，色彩层级分明。",
       noteEn: "Airy #F8F7FC lavender canvas framing two clear product cards for automated and DIY portfolios."
     },
@@ -187,7 +187,7 @@ export const wealthfrontScrapedData: CatalogScrapedData = {
       nameEn: "Everyday Wealth Showcase",
       selector: '<section class="wf-money">',
       bbox: "1440 × 880px (y: 2140px)",
-      img: "/catalog/wealthfront/sections/03-money.jpg",
+      img: "/catalog/wealthfront/sections/03-money.webp",
       noteZh: "纯白底板搭配细腻暖调摄影与产品界面的组合，传达值得信赖的现代零售财富品牌温度。",
       noteEn: "Clean white band uniting warm lifestyle photography with approachable banking UI previews."
     },
@@ -198,7 +198,7 @@ export const wealthfrontScrapedData: CatalogScrapedData = {
       nameEn: "Indigo Smart Investing Band",
       selector: '<section class="wf-investing">',
       bbox: "1440 × 920px (y: 3220px)",
-      img: "/catalog/wealthfront/sections/04-investing.jpg",
+      img: "/catalog/wealthfront/sections/04-investing.webp",
       noteZh: "切换深紫背景凸显收益图表与权威评测背书，形成清晰的明暗节奏。",
       noteEn: "Dark violet stage spotlighting portfolio return visuals and third-party financial awards."
     },
@@ -209,7 +209,7 @@ export const wealthfrontScrapedData: CatalogScrapedData = {
       nameEn: "Split Hairline FAQ Module",
       selector: '<section class="wf-faq">',
       bbox: "1440 × 840px (y: 4340px)",
-      img: "/catalog/wealthfront/sections/05-faq.jpg",
+      img: "/catalog/wealthfront/sections/05-faq.webp",
       noteZh: "左紫标右白底问答的非对称布局，信息清晰且留白舒适。",
       noteEn: "Asymmetric editorial split placing a crisp purple heading beside hairline-ruled answers."
     },
@@ -220,7 +220,7 @@ export const wealthfrontScrapedData: CatalogScrapedData = {
       nameEn: "Midnight Footer & Disclosures",
       selector: "<footer>",
       bbox: "1440 × 880px (y: 5220px)",
-      img: "/catalog/wealthfront/sections/06-footer.jpg",
+      img: "/catalog/wealthfront/sections/06-footer.webp",
       noteZh: "#18172B 午夜深蓝承载多列财富产品导航与细密有序的机构合规声明。",
       noteEn: "Disciplined #18172B midnight footer unifying sitemap navigation and clear regulatory fine print."
     }

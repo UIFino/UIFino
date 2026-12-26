@@ -10,7 +10,7 @@ export const cannyScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://canny.io/",
-      desktopImg: "/catalog/canny/pages/home-desktop.jpg",
+      desktopImg: "/catalog/canny/pages/home-desktop.webp",
       mobileImg: "/catalog/canny/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -99,7 +99,7 @@ export const cannyScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://canny.io/pricing",
-      desktopImg: "/catalog/canny/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/canny/pages/pricing-desktop.webp",
       mobileImg: "/catalog/canny/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -149,8 +149,8 @@ export const cannyScrapedData: CatalogScrapedData = {
       titleEn: "Features",
       path: "/features",
       url: "https://canny.io/features",
-      desktopImg: "/catalog/canny/pages/features-desktop.jpg",
-      mobileImg: "/catalog/canny/pages/features-mobile.jpg",
+      desktopImg: "/catalog/canny/pages/features-desktop.webp",
+      mobileImg: "/catalog/canny/pages/features-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -202,7 +202,7 @@ export const cannyScrapedData: CatalogScrapedData = {
       nameEn: "Announcement & Header",
       selector: "<header>",
       bbox: "1440 × 126px (y: 0px)",
-      img: "/catalog/canny/sections/01-header.jpg",
+      img: "/catalog/canny/sections/01-header.webp",
       noteZh: "顶部深蓝活动条配纯白 80px 导航与 12px 圆角 #525DF9 按钮。",
       noteEn: "Announcement ribbon paired with a crisp white bar and 12px #525DF9 Sign up CTA."
     },
@@ -213,7 +213,7 @@ export const cannyScrapedData: CatalogScrapedData = {
       nameEn: "AI Feedback Hero",
       selector: "<section>",
       bbox: "1440 × 632px (y: 126px)",
-      img: "/catalog/canny/sections/02-section.jpg",
+      img: "/catalog/canny/sections/02-section.webp",
       noteZh: "简洁清晰的 Inter 排印与核心产品看板界面直击需求痛点。",
       noteEn: "Clean Inter typography highlighting AI feedback clustering directly above the fold."
     },
@@ -224,7 +224,7 @@ export const cannyScrapedData: CatalogScrapedData = {
       nameEn: "Customer Trust Logos",
       selector: "<div>",
       bbox: "1440 × 396px (y: 758px)",
-      img: "/catalog/canny/sections/03-div.jpg",
+      img: "/catalog/canny/sections/03-div.webp",
       noteZh: "简洁居中排列核心客户品牌矩阵。",
       noteEn: "Balanced monochrome logo grid building immediate SaaS trust."
     },
@@ -235,7 +235,7 @@ export const cannyScrapedData: CatalogScrapedData = {
       nameEn: "Lavender Insights Module",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1154px)",
-      img: "/catalog/canny/sections/04-div.jpg",
+      img: "/catalog/canny/sections/04-div.webp",
       noteZh: "柔和 #F2F3FF 底色与 #D9D9D9 细框呈现亲和的产品仪表盘。",
       noteEn: "Soft #F2F3FF wash framing crisp #D9D9D9 hairline feedback UI cards."
     },
@@ -246,7 +246,7 @@ export const cannyScrapedData: CatalogScrapedData = {
       nameEn: "Customer Quote Highlight",
       selector: "<div>",
       bbox: "1440 × 531px (y: 2015px)",
-      img: "/catalog/canny/sections/05-div.jpg",
+      img: "/catalog/canny/sections/05-div.webp",
       noteZh: "人物肖像与简洁引用排版凸显真实落地价值。",
       noteEn: "Clean portrait-backed testimonial highlighting revenue impact."
     },
@@ -257,7 +257,7 @@ export const cannyScrapedData: CatalogScrapedData = {
       nameEn: "Customer Engagement Grid",
       selector: "<div>",
       bbox: "1440 × 804px (y: 2546px)",
-      img: "/catalog/canny/sections/06-div.jpg",
+      img: "/catalog/canny/sections/06-div.webp",
       noteZh: "规整卡片网格呈现投票看板、路线图与更新日志联动。",
       noteEn: "Structured feature cards tying feedback boards to public roadmaps."
     }

@@ -8,7 +8,7 @@ export const ouraSpec: CatalogBrandSpec = {
   name: "Oura",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/oura/cover.jpg",
+  coverImg: "/catalog/oura/cover.webp",
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><path d="M16 10h16" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="24" cy="27" r="12" stroke="currentColor" stroke-width="3.2"/></svg>',
   platformLabel: "Web · Health",

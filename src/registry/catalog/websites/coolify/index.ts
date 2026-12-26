@@ -8,7 +8,7 @@ export const coolifySpec: CatalogBrandSpec = {
   name: "Coolify",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/coolify/cover.jpg",
+  coverImg: "/catalog/coolify/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 352 352" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M64 256v32H32v-32zm0 0V96h32v160ZM96 96V64h224V32h32v64Zm224 192h32v64H96v-32h224z" fill="#452E72"/><path d="M64 256H0V64h64Zm0-192V0h256v64Zm0 192h256v64H64Z" fill="#864FFC"/></svg>',
   platformLabel: "Web · Self-Hosted PaaS",

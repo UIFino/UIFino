@@ -10,7 +10,7 @@ export const blueBottleScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://bluebottlecoffee.com/",
-      desktopImg: "/catalog/blue-bottle/pages/home-desktop.jpg",
+      desktopImg: "/catalog/blue-bottle/pages/home-desktop.webp",
       mobileImg: "/catalog/blue-bottle/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -115,7 +115,7 @@ export const blueBottleScrapedData: CatalogScrapedData = {
       nameEn: "Header & Seasonal Coffee Hero",
       selector: "<div>",
       bbox: "1440 × 758px (y: 0px)",
-      img: "/catalog/blue-bottle/sections/01-div.jpg",
+      img: "/catalog/blue-bottle/sections/01-div.webp",
       noteZh: "居中蓝瓶徽标配暖调咖啡餐桌实拍与直角深炭主钮。",
       noteEn: "Centered blue bottle mark over seasonal coffee table imagery and a stark 0px CTA."
     },
@@ -126,7 +126,7 @@ export const blueBottleScrapedData: CatalogScrapedData = {
       nameEn: "New & Trending 4-Col Shelf",
       selector: "<section>",
       bbox: "1440 × 779px (y: 758px)",
-      img: "/catalog/blue-bottle/sections/02-section.jpg",
+      img: "/catalog/blue-bottle/sections/02-section.webp",
       noteZh: "柔和 #F6F6F3 底框整齐展示风味豆单与随行器具。",
       noteEn: "Calm #F6F6F3 product tiles highlighting seasonal beans, sets, and travel mugs."
     },
@@ -137,7 +137,7 @@ export const blueBottleScrapedData: CatalogScrapedData = {
       nameEn: "The Gift Of Choice Split",
       selector: "<section>",
       bbox: "1440 × 756px (y: 1537px)",
-      img: "/catalog/blue-bottle/sections/03-section.jpg",
+      img: "/catalog/blue-bottle/sections/03-section.webp",
       noteZh: "右侧暗绿金属礼盒特写强力托出左侧留白文字。",
       noteEn: "Balanced 50/50 split pitting calm white copy against a sleek dark gift card box."
     },
@@ -148,7 +148,7 @@ export const blueBottleScrapedData: CatalogScrapedData = {
       nameEn: "Shop By Collection Grid",
       selector: "<section>",
       bbox: "1440 × 644px (y: 2293px)",
-      img: "/catalog/blue-bottle/sections/04-section.jpg",
+      img: "/catalog/blue-bottle/sections/04-section.webp",
       noteZh: "极简无框白底静物清晰分类核心商品线。",
       noteEn: "Clean four-column studio row grouping coffees, gifts, drinkware, and instant."
     },
@@ -159,7 +159,7 @@ export const blueBottleScrapedData: CatalogScrapedData = {
       nameEn: "Craft Hōjicha Return Split",
       selector: "<section>",
       bbox: "1440 × 832px (y: 2937px)",
-      img: "/catalog/blue-bottle/sections/05-section.jpg",
+      img: "/catalog/blue-bottle/sections/05-section.webp",
       noteZh: "左置静物俯拍茶罐特写，右置舒缓介绍与直角白钮。",
       noteEn: "Overhead ceramic tea study beside understated copy and an outlined 0px button."
     },
@@ -170,7 +170,7 @@ export const blueBottleScrapedData: CatalogScrapedData = {
       nameEn: "Home Subscription Split",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3769px)",
-      img: "/catalog/blue-bottle/sections/06-section.jpg",
+      img: "/catalog/blue-bottle/sections/06-section.webp",
       noteZh: "清爽清单式权益说明搭配深色原木豆盒实拍。",
       noteEn: "Minimal benefit list paired directly with warm dark-table subscription box photography."
     }

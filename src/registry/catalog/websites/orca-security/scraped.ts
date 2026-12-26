@@ -102,7 +102,7 @@ export const orcaSecurityScrapedData: CatalogScrapedData = {
       nameEn: "News Strip & Navy Header",
       selector: "<header>",
       bbox: "1440 × 150px (y: 0px)",
-      img: "/catalog/orca-security/sections/01-header.jpg",
+      img: "/catalog/orca-security/sections/01-header.webp",
       noteZh: "深蓝顶栏左侧配蓝白波形鲸标，右侧突出 #E41E5B 绯红 Get Demo 胶囊按钮。",
       noteEn: "Deep-navy header pairing the wave-orca emblem with the crisp #E41E5B Get Demo pill."
     },
@@ -113,7 +113,7 @@ export const orcaSecurityScrapedData: CatalogScrapedData = {
       nameEn: "Cloud AI Security Hero",
       selector: "<article>",
       bbox: "1440 × 840px (y: 162px)",
-      img: "/catalog/orca-security/sections/02-article.jpg",
+      img: "/catalog/orca-security/sections/02-article.webp",
       noteZh: "深海蓝渐变画布承托 56px 居中标题与高对比安全态势卡片。",
       noteEn: "Deep-navy gradient framing a 56px centered headline and security posture overview."
     },
@@ -124,7 +124,7 @@ export const orcaSecurityScrapedData: CatalogScrapedData = {
       nameEn: "Visibility Score Intro Band",
       selector: "<article>",
       bbox: "1440 × 604px (y: 3423px)",
-      img: "/catalog/orca-security/sections/03-article.jpg",
+      img: "/catalog/orca-security/sections/03-article.webp",
       noteZh: "清爽白底突出面向管理层的云风险评分指标。",
       noteEn: "Clean white band spotlighting board-ready cloud risk visibility scores."
     },
@@ -135,7 +135,7 @@ export const orcaSecurityScrapedData: CatalogScrapedData = {
       nameEn: "Reachable Code Risk Band",
       selector: "<article>",
       bbox: "1440 × 840px (y: 4027px)",
-      img: "/catalog/orca-security/sections/04-article.jpg",
+      img: "/catalog/orca-security/sections/04-article.webp",
       noteZh: "聚焦高优先级代码漏洞修复，配合充裕留白与简洁文字排版。",
       noteEn: "Focused narrative highlighting actionable code-to-cloud risk prioritization."
     },
@@ -146,7 +146,7 @@ export const orcaSecurityScrapedData: CatalogScrapedData = {
       nameEn: "Technical Brief Cards",
       selector: "<article>",
       bbox: "1440 × 840px (y: 11897px)",
-      img: "/catalog/orca-security/sections/05-article.jpg",
+      img: "/catalog/orca-security/sections/05-article.webp",
       noteZh: "整齐排列白皮书与研究简报卡片，配明晰蓝黑封面视觉。",
       noteEn: "Ordered card deck displaying whitepapers, guides, and technical architecture briefs."
     },
@@ -157,7 +157,7 @@ export const orcaSecurityScrapedData: CatalogScrapedData = {
       nameEn: "Deep Navy Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 13248px)",
-      img: "/catalog/orca-security/sections/06-footer.jpg",
+      img: "/catalog/orca-security/sections/06-footer.webp",
       noteZh: "#101921 深蓝底板清晰呈现多列产品目录与社交链接。",
       noteEn: "#101921 deep-navy footer indexing full platform capabilities and company resources."
     }

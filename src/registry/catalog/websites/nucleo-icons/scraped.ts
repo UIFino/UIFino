@@ -10,7 +10,7 @@ export const nucleoIconsScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://nucleoapp.com/",
-      desktopImg: "/catalog/nucleo-icons/pages/home-desktop.jpg",
+      desktopImg: "/catalog/nucleo-icons/pages/home-desktop.webp",
       mobileImg: "/catalog/nucleo-icons/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -73,7 +73,7 @@ export const nucleoIconsScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://nucleoapp.com/pricing",
-      desktopImg: "/catalog/nucleo-icons/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/nucleo-icons/pages/pricing-desktop.webp",
       mobileImg: "/catalog/nucleo-icons/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -139,7 +139,7 @@ export const nucleoIconsScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Center-Mark Header",
       selector: "<header>",
       bbox: "1440 × 86px (y: 0px)",
-      img: "/catalog/nucleo-icons/sections/01-header.jpg",
+      img: "/catalog/nucleo-icons/sections/01-header.webp",
       noteZh: "86px 无边框通透顶栏，居中 Nucleo 折角立方标配 #EFEFEF 柔灰与 #7653FD 电紫胶囊按钮。",
       noteEn: "86px borderless bar centering the geometric cube mark with soft #EFEFEF and #7653FD pills."
     },
@@ -150,7 +150,7 @@ export const nucleoIconsScrapedData: CatalogScrapedData = {
       nameEn: "Wide Uppercase Statement",
       selector: "<section>",
       bbox: "1440 × 172px (y: 86px)",
-      img: "/catalog/nucleo-icons/sections/02-section.jpg",
+      img: "/catalog/nucleo-icons/sections/02-section.webp",
       noteZh: "Mona Sans Expanded 全大写宽体主标题建立鲜明的专业矢量工具气场。",
       noteEn: "Wide uppercase Mona Sans Expanded display band establishing crisp typographic precision."
     },
@@ -161,7 +161,7 @@ export const nucleoIconsScrapedData: CatalogScrapedData = {
       nameEn: "SVG Icon Family Preview",
       selector: "<section>",
       bbox: "1440 × 840px (y: 258px)",
-      img: "/catalog/nucleo-icons/sections/03-section.jpg",
+      img: "/catalog/nucleo-icons/sections/03-section.webp",
       noteZh: "浅雾灰 #EFF0F0 圆角框内整齐陈列多套线性、双色与微立体图标样本。",
       noteEn: "Soft #EFF0F0 rounded containers neatly showcasing outline, duo, and glyph icon families."
     },
@@ -172,7 +172,7 @@ export const nucleoIconsScrapedData: CatalogScrapedData = {
       nameEn: "Designers Proof & Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1351px)",
-      img: "/catalog/nucleo-icons/sections/04-section.jpg",
+      img: "/catalog/nucleo-icons/sections/04-section.webp",
       noteZh: "淡灰品牌徽标墙衔接设计师手记式特性说明与真实桌面应用窗口。",
       noteEn: "Muted brand strip leading into refined typography callouts and desktop manager screens."
     },
@@ -183,7 +183,7 @@ export const nucleoIconsScrapedData: CatalogScrapedData = {
       nameEn: "Light Footer & Studio Badge",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 5967px)",
-      img: "/catalog/nucleo-icons/sections/05-footer.jpg",
+      img: "/catalog/nucleo-icons/sections/05-footer.webp",
       noteZh: "克制四栏索引配居中 Independent & Bootstrapped 淡紫印记收尾。",
       noteEn: "Restrained four-column directory grounded by the centered Independent & Bootstrapped mark."
     }

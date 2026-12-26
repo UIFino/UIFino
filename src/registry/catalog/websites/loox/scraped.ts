@@ -102,7 +102,7 @@ export const looxScrapedData: CatalogScrapedData = {
       nameEn: "Bold Hero & Shopper Photo Strip",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/loox/sections/01-header.jpg",
+      img: "/catalog/loox/sections/01-header.webp",
       noteZh: "桃粉底板上极简导航衔接粗黑大标题与真实买家竖版晒图带，一秒直击产品价值。",
       noteEn: "Warm blush header and uppercase hero headline anchored directly over real vertical shopper reviews."
     },
@@ -113,7 +113,7 @@ export const looxScrapedData: CatalogScrapedData = {
       nameEn: "Peach Review Collection Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1217px)",
-      img: "/catalog/loox/sections/02-section.jpg",
+      img: "/catalog/loox/sections/02-section.webp",
       noteZh: "扁平高辨识度珊瑚粉卡片配合清爽手机评价界面演示，直观传达自动邀评流程。",
       noteEn: "Flat coral-peach feature cards juxtaposing punchy copy with live mobile review widget previews."
     },
@@ -124,7 +124,7 @@ export const looxScrapedData: CatalogScrapedData = {
       nameEn: "Colorful Tool Integration Row",
       selector: "<section>",
       bbox: "1440 × 580px (y: 5516px)",
-      img: "/catalog/loox/sections/03-section.jpg",
+      img: "/catalog/loox/sections/03-section.webp",
       noteZh: "居中高留白白底排布常用 Shopify 生态圆标，轻松建立无缝接入预期。",
       noteEn: "Centered crisp row of ecommerce ecosystem logos on airy whitespace."
     },
@@ -135,7 +135,7 @@ export const looxScrapedData: CatalogScrapedData = {
       nameEn: "Support Metrics Split Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 6096px)",
-      img: "/catalog/loox/sections/04-section.jpg",
+      img: "/catalog/loox/sections/04-section.webp",
       noteZh: "暖白画布以清晰大数字与卡片展示 24/7 客服响应与全球商户满意度。",
       noteEn: "Clean white band pairing bold response metrics with concise merchant-support proofs."
     },
@@ -146,7 +146,7 @@ export const looxScrapedData: CatalogScrapedData = {
       nameEn: "Trust Strip Banner",
       selector: "<section>",
       bbox: "1440 × 485px (y: 6975px)",
-      img: "/catalog/loox/sections/05-section.jpg",
+      img: "/catalog/loox/sections/05-section.webp",
       noteZh: "简洁横排权威合作与评价数背书条，过渡至商户视频区。",
       noteEn: "Compact horizontal trust strip bridging support proofs into customer testimonials."
     },
@@ -157,7 +157,7 @@ export const looxScrapedData: CatalogScrapedData = {
       nameEn: "Blush Merchant Testimonial Row",
       selector: "<section>",
       bbox: "1440 × 840px (y: 7460px)",
-      img: "/catalog/loox/sections/06-section.jpg",
+      img: "/catalog/loox/sections/06-section.webp",
       noteZh: "柔和桃粉大底块承托真实店主推荐语与竖屏视频卡，温度感十足。",
       noteEn: "Soft blush canvas highlighting real merchant stories and portrait video cards."
     }

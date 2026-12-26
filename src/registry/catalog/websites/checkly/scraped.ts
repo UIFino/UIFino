@@ -188,8 +188,8 @@ export const checklyScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs/",
       url: "https://www.checklyhq.com/docs/",
-      desktopImg: "/catalog/checkly/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/checkly/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/checkly/pages/docs-desktop.webp",
+      mobileImg: "/catalog/checkly/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -228,7 +228,7 @@ export const checklyScrapedData: CatalogScrapedData = {
       nameEn: "78px Deep Navy Header",
       selector: "<header>",
       bbox: "1440 × 78px (y: 0px)",
-      img: "/catalog/checkly/sections/01-header.jpg",
+      img: "/catalog/checkly/sections/01-header.webp",
       noteZh: "无厚重底边框的透明深海蓝导航条，Checkly 徽标蓝色对勾极具识别度。",
       noteEn: "Clean borderless 78px bar over #041734 navy anchored by the electric-blue checkmark logo."
     },
@@ -239,7 +239,7 @@ export const checklyScrapedData: CatalogScrapedData = {
       nameEn: "Reliability Hero & CLI Card",
       selector: "<section>",
       bbox: "1440 × 732px (y: 78px)",
-      img: "/catalog/checkly/sections/02-section.jpg",
+      img: "/catalog/checkly/sections/02-section.webp",
       noteZh: "48px Inter 500 紧凑标题与 $ npx checkly init 实景命令窗口左右平衡。",
       noteEn: "Balanced 48px tight-tracked hero beside an interactive $ npx checkly init terminal pane."
     },
@@ -250,7 +250,7 @@ export const checklyScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Logo Trust Strip",
       selector: "<section>",
       bbox: "1440 × 286px (y: 810px)",
-      img: "/catalog/checkly/sections/03-section.jpg",
+      img: "/catalog/checkly/sections/03-section.webp",
       noteZh: "深海蓝背景上排布银灰单色客户徽标强化企业可靠性背书。",
       noteEn: "Muted monochrome enterprise logos centered cleanly over deep midnight navy."
     },
@@ -261,7 +261,7 @@ export const checklyScrapedData: CatalogScrapedData = {
       nameEn: "Agentic Monitoring Overview",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1096px)",
-      img: "/catalog/checkly/sections/04-section.jpg",
+      img: "/catalog/checkly/sections/04-section.webp",
       noteZh: "#0F2340 面板与冰蓝半透细框展示主动健康检查与代码化告警流。",
       noteEn: "#0F2340 navy panels with translucent steel-blue hairlines framing monitoring-as-code workflows."
     },
@@ -272,7 +272,7 @@ export const checklyScrapedData: CatalogScrapedData = {
       nameEn: "Development Velocity Showcase",
       selector: "<section>",
       bbox: "1440 × 828px (y: 1967px)",
-      img: "/catalog/checkly/sections/05-section.jpg",
+      img: "/catalog/checkly/sections/05-section.webp",
       noteZh: "暗底嵌入真实 Playwright 检查结果与链路报错快照。",
       noteEn: "Embedded Playwright check runs and trace diagnostic views inside crisp dark frames."
     },
@@ -283,7 +283,7 @@ export const checklyScrapedData: CatalogScrapedData = {
       nameEn: "Developer Testimonials Grid",
       selector: "<section>",
       bbox: "1440 × 698px (y: 2795px)",
-      img: "/catalog/checkly/sections/06-section.jpg",
+      img: "/catalog/checkly/sections/06-section.webp",
       noteZh: "整齐多列深蓝卡片呈现研发负责人对主动监控的真实评价。",
       noteEn: "Structured dark-navy grid presenting concise engineering testimonials."
     }

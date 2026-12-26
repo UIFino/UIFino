@@ -10,7 +10,7 @@ export const nextjsScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://nextjs.org/",
-      desktopImg: "/catalog/nextjs/pages/home-desktop.jpg",
+      desktopImg: "/catalog/nextjs/pages/home-desktop.webp",
       mobileImg: "/catalog/nextjs/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -112,8 +112,8 @@ export const nextjsScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://nextjs.org/docs",
-      desktopImg: "/catalog/nextjs/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/nextjs/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/nextjs/pages/docs-desktop.webp",
+      mobileImg: "/catalog/nextjs/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -178,7 +178,7 @@ export const nextjsScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Light Header",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/nextjs/sections/01-header.jpg",
+      img: "/catalog/nextjs/sections/01-header.webp",
       noteZh: "实测高 64px、#FAFAFA 浅灰底，左侧 NEXT.js 品牌标与五项导航，右侧 32px 高度 ⌘K 检索框配纯黑 Learn 主按钮。",
       noteEn: "Measured 64px #FAFAFA bar pairing the NEXT.js logotype and 5 links with a 32px Cmd+K search button and black Learn CTA."
     },
@@ -189,7 +189,7 @@ export const nextjsScrapedData: CatalogScrapedData = {
       nameEn: "Outlined Watermark Hero Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 64px)",
-      img: "/catalog/nextjs/sections/02-div.jpg",
+      img: "/catalog/nextjs/sections/02-div.webp",
       noteZh: "以巨幅浅灰描边 NEXT 字标为建筑背景，前景居中呈现 64px Geist 紧凑主标题与黑白反差操作按钮组。",
       noteEn: "Giant subtle outline NEXT graphic framing the centered 64px Geist headline, concise value copy, and high-contrast button pair."
     },
@@ -200,7 +200,7 @@ export const nextjsScrapedData: CatalogScrapedData = {
       nameEn: "5-Column Architectural Footer",
       selector: "<footer>",
       bbox: "1440 × 560px (y: 5761px)",
-      img: "/catalog/nextjs/sections/03-footer.jpg",
+      img: "/catalog/nextjs/sections/03-footer.webp",
       noteZh: "1px #E6E6E6 浅灰顶线收束全页，五栏链接配右侧邮件订阅输入框与左下角 Vercel 三角标。",
       noteEn: "1px #E6E6E6 top divider framing 5 muted link columns, newsletter subscription box, and the Vercel triangle mark."
     }

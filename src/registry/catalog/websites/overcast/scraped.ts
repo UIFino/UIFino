@@ -10,8 +10,8 @@ export const overcastScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://overcast.fm/",
-      desktopImg: "/catalog/overcast/pages/home-desktop.jpg",
-      mobileImg: "/catalog/overcast/pages/home-mobile.jpg",
+      desktopImg: "/catalog/overcast/pages/home-desktop.webp",
+      mobileImg: "/catalog/overcast/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -47,8 +47,8 @@ export const overcastScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login",
       url: "https://overcast.fm/login",
-      desktopImg: "/catalog/overcast/pages/login-desktop.jpg",
-      mobileImg: "/catalog/overcast/pages/login-mobile.jpg",
+      desktopImg: "/catalog/overcast/pages/login-desktop.webp",
+      mobileImg: "/catalog/overcast/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -74,7 +74,7 @@ export const overcastScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Orange Mark Hero",
       selector: "<main>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/overcast/sections/01-main.jpg",
+      img: "/catalog/overcast/sections/01-main.webp",
       noteZh: "极致克制的纯白留白托起单一 #FC7E0F 橘色电波标志与核心播客简介。",
       noteEn: "Radical white-space restraint lets the signature #FC7E0F broadcast mark carry the entire hero."
     },
@@ -85,7 +85,7 @@ export const overcastScrapedData: CatalogScrapedData = {
       nameEn: "Indie Values & Footer",
       selector: "<section>",
       bbox: "1440 × 819px (y: 840px)",
-      img: "/catalog/overcast/sections/02-features.jpg",
+      img: "/catalog/overcast/sections/02-features.webp",
       noteZh: "无修饰纯排版双栏说明产品历史与开放 RSS 信念，轻巧收束于经典小字页脚。",
       noteEn: "Unadorned typography pairs independent-business values with a tidy legal and RSS directory footer."
     }

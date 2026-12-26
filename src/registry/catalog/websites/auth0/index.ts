@@ -8,7 +8,7 @@ export const auth0Spec: CatalogBrandSpec = {
   name: "Auth0",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/auth0/cover.jpg",
+  coverImg: "/catalog/auth0/cover.webp",
   logoUrl: "/catalog/auth0/logo.svg",
   platformLabel: "Web · Developer Identity & Auth",
   category: "DevTools",

@@ -99,8 +99,8 @@ export const spaceliftScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://spacelift.io/pricing",
-      desktopImg: "/catalog/spacelift/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/spacelift/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/spacelift/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/spacelift/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -165,7 +165,7 @@ export const spaceliftScrapedData: CatalogScrapedData = {
       nameEn: "Dark Slate Global Header",
       selector: "<header>",
       bbox: "1440 × 120px (y: 0px)",
-      img: "/catalog/spacelift/sections/01-header.jpg",
+      img: "/catalog/spacelift/sections/01-header.webp",
       noteZh: "#1A1A25 深紫黑顶栏搭配青紫渐变行星徽标与 6px 圆角 #7C47FC 主按钮。",
       noteEn: "#1A1A25 header anchoring the cyan-violet saturn mark and 6px-radius #7C47FC button."
     },
@@ -176,7 +176,7 @@ export const spaceliftScrapedData: CatalogScrapedData = {
       nameEn: "IaC Orchestration Hero",
       selector: "<article>",
       bbox: "1440 × 840px (y: 120px)",
-      img: "/catalog/spacelift/sections/02-article.jpg",
+      img: "/catalog/spacelift/sections/02-article.webp",
       noteZh: "62px 粗体白字标题与青紫行星轨道图形成强品牌识别。",
       noteEn: "62px extra-bold white headline balanced beside a glowing cyan-violet orbit graphic."
     },
@@ -187,7 +187,7 @@ export const spaceliftScrapedData: CatalogScrapedData = {
       nameEn: "Guardrails & Workflow Stage",
       selector: "<article>",
       bbox: "1440 × 840px (y: 2009px)",
-      img: "/catalog/spacelift/sections/03-article.jpg",
+      img: "/catalog/spacelift/sections/03-article.webp",
       noteZh: "清晰呈现部署后自动化、状态锁与合规策略校验。",
       noteEn: "Highlights post-deployment automation, drift detection, and policy-as-code checks."
     },
@@ -198,7 +198,7 @@ export const spaceliftScrapedData: CatalogScrapedData = {
       nameEn: "CI/CD Contrast White Cards",
       selector: "<article>",
       bbox: "1440 × 702px (y: 4324px)",
-      img: "/catalog/spacelift/sections/04-article.jpg",
+      img: "/catalog/spacelift/sections/04-article.webp",
       noteZh: "切入明亮白底 #FFFFFF 与 #E8E9ED 细线卡增强技术论据可读性。",
       noteEn: "High-clarity #FFFFFF cards ruled by #E8E9ED hairlines contrasting CI/CD limitations."
     },
@@ -209,7 +209,7 @@ export const spaceliftScrapedData: CatalogScrapedData = {
       nameEn: "Scale Governance & Orbit",
       selector: "<article>",
       bbox: "1440 × 840px (y: 5026px)",
-      img: "/catalog/spacelift/sections/05-article.jpg",
+      img: "/catalog/spacelift/sections/05-article.webp",
       noteZh: "集中呈现多云 Terraform / OpenTofu / Ansible 统一治理控制面。",
       noteEn: "Unified governance control plane across Terraform, OpenTofu, Ansible, and Pulumi."
     },
@@ -220,7 +220,7 @@ export const spaceliftScrapedData: CatalogScrapedData = {
       nameEn: "AI-Enhanced Dev Callout",
       selector: "<article>",
       bbox: "1440 × 840px (y: 7307px)",
-      img: "/catalog/spacelift/sections/06-article.jpg",
+      img: "/catalog/spacelift/sections/06-article.webp",
       noteZh: "清爽引导框衔接资源文章卡片与预约演示入口。",
       noteEn: "Crisp white closing section leading cleanly into resource highlights and demo actions."
     }

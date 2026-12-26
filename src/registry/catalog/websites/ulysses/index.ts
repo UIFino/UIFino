@@ -8,7 +8,7 @@ export const ulyssesSpec: CatalogBrandSpec = {
   name: "Ulysses",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/ulysses/cover.jpg",
+  coverImg: "/catalog/ulysses/cover.webp",
   logoUrl: "/catalog/ulysses/logo.png",
   platformLabel: "Web · Productivity",
   category: "Productivity",

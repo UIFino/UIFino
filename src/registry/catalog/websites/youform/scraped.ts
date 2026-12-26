@@ -139,7 +139,7 @@ export const youformScrapedData: CatalogScrapedData = {
       nameEn: "Warm Cream Navbar",
       selector: "<header>",
       bbox: "1440 × 84px (y: 0px)",
-      img: "/catalog/youform/sections/01-header.jpg",
+      img: "/catalog/youform/sections/01-header.webp",
       noteZh: "84px 暖奶油导航栏搭配向日葵标志、简洁菜单与圆润创建账号胶囊按钮。",
       noteEn: "84px warm cream navbar pairing the sunflower mark, crisp links, and a tactile rounded signup button."
     },
@@ -150,7 +150,7 @@ export const youformScrapedData: CatalogScrapedData = {
       nameEn: "Unlimited Forms Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 84px)",
-      img: "/catalog/youform/sections/02-section.jpg",
+      img: "/catalog/youform/sections/02-section.webp",
       noteZh: "高对比展示字体结合柔和暖色插画，突出免费无限制提交的表单工具定位。",
       noteEn: "Bold display typography paired with playful line doodles highlighting unlimited free form submissions."
     },
@@ -161,7 +161,7 @@ export const youformScrapedData: CatalogScrapedData = {
       nameEn: "Brand Trust Logo Row",
       selector: "<section>",
       bbox: "1440 × 246px (y: 1539px)",
-      img: "/catalog/youform/sections/03-section.jpg",
+      img: "/catalog/youform/sections/03-section.webp",
       noteZh: "横排单色企业与团队徽标矩阵，以轻量留白快速建立产品可靠背书。",
       noteEn: "Calm monochrome logo bar providing instant team and startup social proof with generous breathing room."
     },
@@ -172,7 +172,7 @@ export const youformScrapedData: CatalogScrapedData = {
       nameEn: "Platform Metrics Strip",
       selector: "<section>",
       bbox: "1440 × 230px (y: 1785px)",
-      img: "/catalog/youform/sections/04-section.jpg",
+      img: "/catalog/youform/sections/04-section.webp",
       noteZh: "以大字号等宽感数值横排呈现表单量、提交量与活跃团队规模。",
       noteEn: "Clean numeric row presenting total forms created, responses gathered, and active workspace counts."
     },
@@ -183,7 +183,7 @@ export const youformScrapedData: CatalogScrapedData = {
       nameEn: "One-Click Switch Demo",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2015px)",
-      img: "/catalog/youform/sections/05-section.jpg",
+      img: "/catalog/youform/sections/05-section.webp",
       noteZh: "演示从 Typeform 等工具一键迁移问卷结构与跳转逻辑的顺畅流程。",
       noteEn: "Product walkthrough showing one-click migration of existing questionnaires and branching logic."
     },
@@ -194,7 +194,7 @@ export const youformScrapedData: CatalogScrapedData = {
       nameEn: "AI Form Builder Block",
       selector: "<section>",
       bbox: "1440 × 459px (y: 3080px)",
-      img: "/catalog/youform/sections/06-section.jpg",
+      img: "/catalog/youform/sections/06-section.webp",
       noteZh: "展示自然语言生成问卷与字段配置的 AI 卡片，降低表单搭建门槛。",
       noteEn: "Focused feature block highlighting prompt-to-form AI generation for faster questionnaire setup."
     }

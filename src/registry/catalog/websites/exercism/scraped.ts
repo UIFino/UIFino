@@ -10,7 +10,7 @@ export const exercismScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://exercism.org/",
-      desktopImg: "/catalog/exercism/pages/home-desktop.jpg",
+      desktopImg: "/catalog/exercism/pages/home-desktop.webp",
       mobileImg: "/catalog/exercism/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -89,7 +89,7 @@ export const exercismScrapedData: CatalogScrapedData = {
       nameEn: "2-Tier Brand Header",
       selector: "<header>",
       bbox: "1440 × 107px (y: 0px)",
-      img: "/catalog/exercism/sections/01-header.jpg",
+      img: "/catalog/exercism/sections/01-header.webp",
       noteZh: "顶部深靛紫提示带无缝承接纯白主导航与标志性微笑黑猫轮廓刊标。",
       noteEn: "Compact #130B43 announcement bar paired with a clean white navigation row and smiling mascot emblem."
     },
@@ -100,7 +100,7 @@ export const exercismScrapedData: CatalogScrapedData = {
       nameEn: "Hero & Language Track Icons",
       selector: "<section>",
       bbox: "1440 × 840px (y: 107px)",
-      img: "/catalog/exercism/sections/02-header.jpg",
+      img: "/catalog/exercism/sections/02-header.webp",
       noteZh: "左置亲和 Poppins 粗标与紫底注册钮，右配明快手绘师徒插画，下方紧接彩色六边形语言轨道墙。",
       noteEn: "Friendly 48px Poppins headline, indigo CTA, and warm mentoring art leading straight into the colorful language track grid."
     },
@@ -111,7 +111,7 @@ export const exercismScrapedData: CatalogScrapedData = {
       nameEn: "Royal-Indigo Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 4591px)",
-      img: "/catalog/exercism/sections/03-footer.jpg",
+      img: "/catalog/exercism/sections/03-footer.webp",
       noteZh: "高反差深紫底面整齐列出所有开源编程语言轨道与社区链接，极具辨识度。",
       noteEn: "High-contrast #130B43 footer indexing every open-source programming track alongside community resources."
     }

@@ -165,7 +165,7 @@ export const crispScrapedData: CatalogScrapedData = {
       nameEn: "Sky-Blue Hero & Inbox Frame",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/crisp/sections/01-main.jpg",
+      img: "/catalog/crisp/sections/01-main.webp",
       noteZh: "晴空蓝主背景结合白底高保真客服对话框，直观呈现 AI 协同工作流。",
       noteEn: "Sky-blue hero backdrop framing the live omnichannel inbox interface."
     },
@@ -176,7 +176,7 @@ export const crispScrapedData: CatalogScrapedData = {
       nameEn: "Cobalt Unified Inbox Stage",
       selector: "<section>",
       bbox: "1440 × 1328px (y: 1494px)",
-      img: "/catalog/crisp/sections/02-platform.jpg",
+      img: "/catalog/crisp/sections/02-platform.webp",
       noteZh: "高饱和皇室蓝（#0D66E9）功能卡片串联消息收发、分派与知识库检索。",
       noteEn: "Saturated cobalt (#0D66E9) showcase anchoring shared inbox routing and AI replies."
     },
@@ -187,7 +187,7 @@ export const crispScrapedData: CatalogScrapedData = {
       nameEn: "Workflow Builder Showcase",
       selector: "<section>",
       bbox: "1440 × 1826px (y: 2823px)",
-      img: "/catalog/crisp/sections/03-workflows.jpg",
+      img: "/catalog/crisp/sections/03-workflows.webp",
       noteZh: "纯白底面配 1px 淡紫灰描边，拆解接入、集中消息与自定义机器人节点。",
       noteEn: "Clean white stage with hairline #EAECF5 frames breaking down setup and automation nodes."
     },
@@ -198,7 +198,7 @@ export const crispScrapedData: CatalogScrapedData = {
       nameEn: "Customer Testimonial Wall",
       selector: "<section>",
       bbox: "1440 × 1162px (y: 7971px)",
-      img: "/catalog/crisp/sections/04-testimonials.jpg",
+      img: "/catalog/crisp/sections/04-testimonials.webp",
       noteZh: "混排真人肖像、五星评分徽章与引用卡片，强化 B2B 服务可信度。",
       noteEn: "Portrait-led customer stories combined with crisp rating badges and pull quotes."
     },
@@ -209,7 +209,7 @@ export const crispScrapedData: CatalogScrapedData = {
       nameEn: "Sitemap & Illustrated Footer",
       selector: "<footer>",
       bbox: "1440 × 1384px (y: 9687px)",
-      img: "/catalog/crisp/sections/05-footer.jpg",
+      img: "/catalog/crisp/sections/05-footer.webp",
       noteZh: "规整五列白底站点导航与鲜明天空蓝科技插画底栏形成轻盈闭环。",
       noteEn: "Tidy 5-column white link directory anchored by vibrant sky-blue geometric footer art."
     }

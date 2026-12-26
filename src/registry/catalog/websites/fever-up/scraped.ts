@@ -10,8 +10,8 @@ export const feverUpScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://feverup.com/",
-      desktopImg: "/catalog/fever-up/pages/home-desktop.jpg",
-      mobileImg: "/catalog/fever-up/pages/home-mobile.jpg",
+      desktopImg: "/catalog/fever-up/pages/home-desktop.webp",
+      mobileImg: "/catalog/fever-up/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const feverUpScrapedData: CatalogScrapedData = {
       nameEn: "Live Event Full-Bleed Hero",
       selector: "<div>",
       bbox: "1440 × 796px (y: 0px)",
-      img: "/catalog/fever-up/sections/01-div.jpg",
+      img: "/catalog/fever-up/sections/01-div.webp",
       noteZh: "动态现场摄影营造沉浸期待感，白色 32px 圆角搜索框清晰锚定城市入口。",
       noteEn: "Atmospheric live-event hero anchoring discovery through a crisp white 32px-radius city picker pill."
     },
@@ -113,7 +113,7 @@ export const feverUpScrapedData: CatalogScrapedData = {
       nameEn: "Top Worldwide Experiences",
       selector: "<article>",
       bbox: "1440 × 840px (y: 796px)",
-      img: "/catalog/fever-up/sections/02-article.jpg",
+      img: "/catalog/fever-up/sections/02-article.webp",
       noteZh: "以极简浅雾灰背景托起高饱和竖版演出海报，底部暗渐变确保白字锐利。",
       noteEn: "Clean soft-gray frame elevating bold vertical experience posters with crisp dark bottom text scrims."
     },
@@ -124,7 +124,7 @@ export const feverUpScrapedData: CatalogScrapedData = {
       nameEn: "Popular Cities Poster Row",
       selector: "<section>",
       bbox: "1440 × 640px (y: 1960px)",
-      img: "/catalog/fever-up/sections/03-cities.jpg",
+      img: "/catalog/fever-up/sections/03-cities.webp",
       noteZh: "五座核心城市竖幅地标卡对齐排布，配合 #0079CA 蔚蓝行动胶囊引导探索。",
       noteEn: "Five crisp landmark cards representing global hubs anchored by a bright #0079CA discovery button."
     },
@@ -135,7 +135,7 @@ export const feverUpScrapedData: CatalogScrapedData = {
       nameEn: "Ocean Blue App Promo Band",
       selector: "<section>",
       bbox: "1440 × 570px (y: 2940px)",
-      img: "/catalog/fever-up/sections/04-app-promo.jpg",
+      img: "/catalog/fever-up/sections/04-app-promo.webp",
       noteZh: "高对比深蓝梯度区块整合扫码下载、商店徽章与移动电子票视觉。",
       noteEn: "High-contrast blue promo banner uniting QR scan code, app store buttons, and mobile ticket UI."
     },
@@ -146,7 +146,7 @@ export const feverUpScrapedData: CatalogScrapedData = {
       nameEn: "Pure Black Directory Footer",
       selector: "<footer>",
       bbox: "1440 × 381px (y: 3868px)",
-      img: "/catalog/fever-up/sections/05-footer.jpg",
+      img: "/catalog/fever-up/sections/05-footer.webp",
       noteZh: "紧凑 381px 纯黑底板整齐呈现主办方合作、移动端下载及全球版权声明。",
       noteEn: "Compact 381px obsidian footer organizing organizer resources, mobile links, and legal policies."
     }

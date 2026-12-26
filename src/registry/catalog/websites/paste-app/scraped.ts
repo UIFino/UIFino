@@ -11,7 +11,7 @@ export const pasteAppScrapedData: CatalogScrapedData = {
       path: "/",
       url: "https://pasteapp.io/",
       desktopImg: "/catalog/paste-app/pages/home-desktop.jpg",
-      mobileImg: "/catalog/paste-app/pages/home-mobile.jpg",
+      mobileImg: "/catalog/paste-app/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -99,8 +99,8 @@ export const pasteAppScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://pasteapp.io/pricing",
-      desktopImg: "/catalog/paste-app/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/paste-app/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/paste-app/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/paste-app/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -149,8 +149,8 @@ export const pasteAppScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/updates",
       url: "https://pasteapp.io/updates",
-      desktopImg: "/catalog/paste-app/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/paste-app/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/paste-app/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/paste-app/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -202,7 +202,7 @@ export const pasteAppScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Apple-Style Header",
       selector: "<header>",
       bbox: "1440 × 72px (y: 0px)",
-      img: "/catalog/paste-app/sections/01-header.jpg",
+      img: "/catalog/paste-app/sections/01-header.webp",
       noteZh: "72px 轻量白底顶栏配暖橙标志与苹果蓝胶囊按钮。",
       noteEn: "72px airy white header pairing the amber mark with a full-pill #0A84FF CTA."
     },
@@ -213,7 +213,7 @@ export const pasteAppScrapedData: CatalogScrapedData = {
       nameEn: "Cross-Device Sync Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 72px)",
-      img: "/catalog/paste-app/sections/02-section.jpg",
+      img: "/catalog/paste-app/sections/02-section.webp",
       noteZh: "温暖琥珀金卡片背景托起 macOS 与 iOS 原生同步界面。",
       noteEn: "Warm #FEB85C amber backdrop framing native macOS, iPhone, and iPad clipboard UI."
     },
@@ -224,7 +224,7 @@ export const pasteAppScrapedData: CatalogScrapedData = {
       nameEn: "Infinite Clipboard History",
       selector: "<article>",
       bbox: "1440 × 840px (y: 1761px)",
-      img: "/catalog/paste-app/sections/03-article.jpg",
+      img: "/catalog/paste-app/sections/03-article.webp",
       noteZh: "以清晰大号无衬线体配底部彩虹分类堆栈卡片展示记忆能力。",
       noteEn: "Bold display typography highlighting color-coded clipboard pinboards."
     },
@@ -235,7 +235,7 @@ export const pasteAppScrapedData: CatalogScrapedData = {
       nameEn: "Intelligent Paste Ahead",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2633px)",
-      img: "/catalog/paste-app/sections/04-section.jpg",
+      img: "/catalog/paste-app/sections/04-section.webp",
       noteZh: "大留白衬托真实 Mac 键盘操作与智能筛选体验。",
       noteEn: "Spacious studio presentation of smart filtering and instant keyboard recall."
     },
@@ -246,7 +246,7 @@ export const pasteAppScrapedData: CatalogScrapedData = {
       nameEn: "Dark AI Integration Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3868px)",
-      img: "/catalog/paste-app/sections/05-section.jpg",
+      img: "/catalog/paste-app/sections/05-section.webp",
       noteZh: "暗黑 #101010 聚焦呈现剪贴板与主流 AI 助手的无缝衔接。",
       noteEn: "Dramatic #101010 contrast band showcasing seamless handoffs to AI tools."
     },
@@ -257,7 +257,7 @@ export const pasteAppScrapedData: CatalogScrapedData = {
       nameEn: "Privacy-First Architecture",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4890px)",
-      img: "/catalog/paste-app/sections/06-section.jpg",
+      img: "/catalog/paste-app/sections/06-section.webp",
       noteZh: "清爽亮色分栏说明 iCloud 同步与敏感内容自动忽略机制。",
       noteEn: "Clean light cards explaining local-first privacy and iCloud encryption."
     }

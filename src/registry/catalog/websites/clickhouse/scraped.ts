@@ -10,8 +10,8 @@ export const clickhouseScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://clickhouse.com/",
-      desktopImg: "/catalog/clickhouse/pages/home-desktop.jpg",
-      mobileImg: "/catalog/clickhouse/pages/home-mobile.jpg",
+      desktopImg: "/catalog/clickhouse/pages/home-desktop.webp",
+      mobileImg: "/catalog/clickhouse/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -112,8 +112,8 @@ export const clickhouseScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://clickhouse.com/pricing",
-      desktopImg: "/catalog/clickhouse/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/clickhouse/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/clickhouse/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/clickhouse/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -162,8 +162,8 @@ export const clickhouseScrapedData: CatalogScrapedData = {
       titleEn: "Security",
       path: "/security",
       url: "https://clickhouse.com/security",
-      desktopImg: "/catalog/clickhouse/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/clickhouse/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/clickhouse/pages/docs-desktop.webp",
+      mobileImg: "/catalog/clickhouse/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -228,7 +228,7 @@ export const clickhouseScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Frosted Sticky Header",
       selector: "<header>",
       bbox: "1440 × 73px (y: 0px)",
-      img: "/catalog/clickhouse/sections/01-header.jpg",
+      img: "/catalog/clickhouse/sections/01-header.webp",
       noteZh: "实测高 73px，半透明 #131312 背景配 8px 模糊与 1px 极淡底线，右侧 #FAFF69 亮黄按钮清晰聚焦。",
       noteEn: "Measured 73px translucent #131312 header with 8px blur, subtle 1px divider, and #FAFF69 yellow CTA."
     },
@@ -239,7 +239,7 @@ export const clickhouseScrapedData: CatalogScrapedData = {
       nameEn: "Dark Hero & 3x2 Capability Grid",
       selector: "<section>",
       bbox: "1440 × 838px (y: 73px)",
-      img: "/catalog/clickhouse/sections/02-section.jpg",
+      img: "/catalog/clickhouse/sections/02-section.webp",
       noteZh: "72px Basier 紧排纯白主标题配亮黄 4px 微圆角 CTA，下方 6 格细线面板无多余阴影，信息密度高而克制。",
       noteEn: "72px Basier headline and sharp 4px-radius #FAFF69 CTA over a clean 3x2 hairline capability matrix."
     },
@@ -250,7 +250,7 @@ export const clickhouseScrapedData: CatalogScrapedData = {
       nameEn: "Hyperscale Customer Logo Strip",
       selector: "<section>",
       bbox: "1440 × 354px (y: 911px)",
-      img: "/catalog/clickhouse/sections/03-section.jpg",
+      img: "/catalog/clickhouse/sections/03-section.webp",
       noteZh: "双排单色白灰徽标矩阵展示 AI 与数据头部企业背书。",
       noteEn: "Two-row monochrome logo strip featuring leading AI and cloud data teams."
     },
@@ -261,7 +261,7 @@ export const clickhouseScrapedData: CatalogScrapedData = {
       nameEn: "Real-Time Data Products & Terminal",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1265px)",
-      img: "/catalog/clickhouse/sections/04-section.jpg",
+      img: "/catalog/clickhouse/sections/04-section.webp",
       noteZh: "深炭容器承载一键 Shell 安装指令与实时分析场景选项卡。",
       noteEn: "Dark surface module housing one-line CLI install and interactive analytics use cases."
     },
@@ -272,7 +272,7 @@ export const clickhouseScrapedData: CatalogScrapedData = {
       nameEn: "Why ClickHouse Section Header",
       selector: "<section>",
       bbox: "1440 × 60px (y: 3412px)",
-      img: "/catalog/clickhouse/sections/05-section.jpg",
+      img: "/catalog/clickhouse/sections/05-section.webp",
       noteZh: "14px 大写紧排眉标切入核心列式存储与性能剖析区块。",
       noteEn: "14px tracked section kicker introducing columnar performance breakdowns."
     },
@@ -283,7 +283,7 @@ export const clickhouseScrapedData: CatalogScrapedData = {
       nameEn: "Data Stack Integrations Grid",
       selector: "<section>",
       bbox: "1440 × 636px (y: 4468px)",
-      img: "/catalog/clickhouse/sections/06-section.jpg",
+      img: "/catalog/clickhouse/sections/06-section.webp",
       noteZh: "规整网格陈列流式摄取、BI 消费与云对象存储连接器。",
       noteEn: "Structured grid highlighting streaming ingestion, BI, and object-storage connectors."
     }

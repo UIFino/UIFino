@@ -10,8 +10,8 @@ export const milvusScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://milvus.io/",
-      desktopImg: "/catalog/milvus/pages/home-desktop.jpg",
-      mobileImg: "/catalog/milvus/pages/home-mobile.jpg",
+      desktopImg: "/catalog/milvus/pages/home-desktop.webp",
+      mobileImg: "/catalog/milvus/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -135,8 +135,8 @@ export const milvusScrapedData: CatalogScrapedData = {
       titleEn: "Blog",
       path: "/blog",
       url: "https://milvus.io/blog",
-      desktopImg: "/catalog/milvus/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/milvus/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/milvus/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/milvus/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -222,8 +222,8 @@ export const milvusScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://milvus.io/docs",
-      desktopImg: "/catalog/milvus/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/milvus/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/milvus/pages/docs-desktop.webp",
+      mobileImg: "/catalog/milvus/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -293,7 +293,7 @@ export const milvusScrapedData: CatalogScrapedData = {
       nameEn: "Black Promo Strip & Sky-Blue OSS Header",
       selector: "<header>",
       bbox: "1440 × 111px (y: 0px)",
-      img: "/catalog/milvus/sections/01-header.jpg",
+      img: "/catalog/milvus/sections/01-header.webp",
       noteZh: "实测总高 111px，黑色 Zilliz Cloud 顶条与纯白开源导航叠放，右侧 #00B3FF 天蓝主按钮极具清爽科技感。",
       noteEn: "111px combined masthead pairing the black Zilliz Cloud banner with a white open-source navbar and #00B3FF primary CTA."
     },
@@ -304,7 +304,7 @@ export const milvusScrapedData: CatalogScrapedData = {
       nameEn: "Pastel Iridescent & Sky-Blue Hero",
       selector: "<section>",
       bbox: "1440 × 789px (y: 111px)",
-      img: "/catalog/milvus/sections/03-section.jpg",
+      img: "/catalog/milvus/sections/03-section.webp",
       noteZh: "72px Geist 700 粗体主标题将 Vector Database 染为 #00B3FF，下方配等宽体简介与 #00131A 深海墨实心按钮。",
       noteEn: "72px Geist 700 display heading with #00B3FF Vector Database highlight, monospace description, and #00131A primary button."
     },
@@ -315,7 +315,7 @@ export const milvusScrapedData: CatalogScrapedData = {
       nameEn: "Start Running in Seconds Code Block",
       selector: "<section>",
       bbox: "1440 × 368px (y: 900px)",
-      img: "/catalog/milvus/sections/04-section.jpg",
+      img: "/catalog/milvus/sections/04-section.webp",
       noteZh: "42px Geist 600 章节标题搭配简洁终端安装指令面板，体现开源向量引擎即装即用的研发友好度。",
       noteEn: "42px Geist 600 section heading paired with a clean copyable pip quickstart block."
     }

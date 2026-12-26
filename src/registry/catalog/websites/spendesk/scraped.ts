@@ -86,8 +86,8 @@ export const spendeskScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing/",
       url: "https://www.spendesk.com/pricing/",
-      desktopImg: "/catalog/spendesk/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/spendesk/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/spendesk/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/spendesk/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -139,7 +139,7 @@ export const spendeskScrapedData: CatalogScrapedData = {
       nameEn: "Banner Strip & Top Navbar",
       selector: "<header>",
       bbox: "1440 × 148px (y: 0px)",
-      img: "/catalog/spendesk/sections/01-header.jpg",
+      img: "/catalog/spendesk/sections/01-header.webp",
       noteZh: "明快顶栏搭配 Spendesk 紫字标与 8px 圆角品牌电光紫按钮。",
       noteEn: "Clean top bar combining the Spendesk wordmark with a sharp 8px violet CTA."
     },
@@ -150,7 +150,7 @@ export const spendeskScrapedData: CatalogScrapedData = {
       nameEn: "Pastel Hero & UI Preview",
       selector: "<article>",
       bbox: "1440 × 840px (y: 148px)",
-      img: "/catalog/spendesk/sections/02-article.jpg",
+      img: "/catalog/spendesk/sections/02-article.webp",
       noteZh: "64px 居中主标配真实多端支出看板预览，亲切而专业。",
       noteEn: "64px centered headline introducing live spend-control dashboards."
     },
@@ -161,7 +161,7 @@ export const spendeskScrapedData: CatalogScrapedData = {
       nameEn: "Pastel Platform Grid",
       selector: '<section class="platform">',
       bbox: "1440 × 900px (y: 1800px)",
-      img: "/catalog/spendesk/sections/04-platform.jpg",
+      img: "/catalog/spendesk/sections/04-platform.webp",
       noteZh: "柔和薰衣草、薄荷与冰蓝卡片整齐收纳五大企业财务模块。",
       noteEn: "Curated pastel tints organizing core spend, card, and payable modules."
     },
@@ -172,7 +172,7 @@ export const spendeskScrapedData: CatalogScrapedData = {
       nameEn: "Live Spend Analytics Stage",
       selector: '<section class="analytics">',
       bbox: "1440 × 880px (y: 3580px)",
-      img: "/catalog/spendesk/sections/05-analytics.jpg",
+      img: "/catalog/spendesk/sections/05-analytics.webp",
       noteZh: "轻盈白底承托清晰的趋势曲线与预算消耗预警界面。",
       noteEn: "Airy white showcase detailing real-time budget pacing and analytics."
     },
@@ -183,7 +183,7 @@ export const spendeskScrapedData: CatalogScrapedData = {
       nameEn: "Finance Proof & Testimonials",
       selector: '<section class="proof">',
       bbox: "1440 × 900px (y: 6020px)",
-      img: "/catalog/spendesk/sections/06-proof.jpg",
+      img: "/catalog/spendesk/sections/06-proof.webp",
       noteZh: "真实客户证言卡片搭配清晰公司标志，增强决策说服力。",
       noteEn: "Authentic CFO testimonials paired with crisp monochrome company marks."
     },
@@ -194,7 +194,7 @@ export const spendeskScrapedData: CatalogScrapedData = {
       nameEn: "Soft Lavender Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 9557px)",
-      img: "/catalog/spendesk/sections/03-footer.jpg",
+      img: "/catalog/spendesk/sections/03-footer.webp",
       noteZh: "浅灰紫多列站点地图与合规信息收尾，通透轻盈零压迫。",
       noteEn: "Airy light-lavender footer closing the page with structured navigation."
     }

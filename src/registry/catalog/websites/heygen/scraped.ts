@@ -191,7 +191,7 @@ export const heygenScrapedData: CatalogScrapedData = {
       nameEn: "Cyan Prompt Hero Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 84px)",
-      img: "/catalog/heygen/sections/02-header.jpg",
+      img: "/catalog/heygen/sections/02-header.webp",
       noteZh: "80px 粗体标题与淡青渐变视频生成框居中排布。",
       noteEn: "Centered 80px display headline atop the soft cyan prompt composer."
     },
@@ -202,7 +202,7 @@ export const heygenScrapedData: CatalogScrapedData = {
       nameEn: "Dark Agent Feature Cards",
       selector: "<article>",
       bbox: "1440 × 602px (y: 2419px)",
-      img: "/catalog/heygen/sections/03-article.jpg",
+      img: "/catalog/heygen/sections/03-article.webp",
       noteZh: "#0A0A0D 深黑底配 #00C3FF 电青序号标示三大视频智能体核心。",
       noteEn: "#0A0A0D dark cards indexed with crisp #00C3FF monospace numerals."
     },
@@ -213,7 +213,7 @@ export const heygenScrapedData: CatalogScrapedData = {
       nameEn: "Avatar 6 Flagship Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3021px)",
-      img: "/catalog/heygen/sections/04-header.jpg",
+      img: "/catalog/heygen/sections/04-header.webp",
       noteZh: "柔和虹彩底板聚焦逼真 AI 数字人表现力。",
       noteEn: "Pastel iridescent backdrop highlighting flagship AI avatar fidelity."
     },
@@ -224,7 +224,7 @@ export const heygenScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Model Video Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4275px)",
-      img: "/catalog/heygen/sections/05-header.jpg",
+      img: "/catalog/heygen/sections/05-header.webp",
       noteZh: "宽幅双列电影卡片呈现多款前沿视频生成模型实拍效果。",
       noteEn: "Widescreen dual cards comparing integrated cinematic video models."
     },
@@ -235,7 +235,7 @@ export const heygenScrapedData: CatalogScrapedData = {
       nameEn: "Video Creation Modes Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 6045px)",
-      img: "/catalog/heygen/sections/06-header.jpg",
+      img: "/catalog/heygen/sections/06-header.webp",
       noteZh: "清透留白搭配高质感成片缩略图。",
       noteEn: "Clean white band framing vivid video workflow preview cards."
     },
@@ -246,7 +246,7 @@ export const heygenScrapedData: CatalogScrapedData = {
       nameEn: "Dark Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 1000px (y: 11436px)",
-      img: "/catalog/heygen/sections/07-footer.jpg",
+      img: "/catalog/heygen/sections/07-footer.webp",
       noteZh: "深黑底板收束产品目录、开发文档与企业法律声明。",
       noteEn: "Dark multi-column footer organizing product routes, docs, and legal links."
     }

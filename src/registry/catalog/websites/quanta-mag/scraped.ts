@@ -10,7 +10,7 @@ export const quantaMagScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.quantamagazine.org/",
-      desktopImg: "/catalog/quanta-mag/pages/home-desktop.jpg",
+      desktopImg: "/catalog/quanta-mag/pages/home-desktop.webp",
       mobileImg: "/catalog/quanta-mag/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -115,7 +115,7 @@ export const quantaMagScrapedData: CatalogScrapedData = {
       nameEn: "Full-Bleed Illustrated Cover",
       selector: "<section>",
       bbox: "1440 × 648px (y: 0px)",
-      img: "/catalog/quanta-mag/sections/01-section.jpg",
+      img: "/catalog/quanta-mag/sections/01-section.webp",
       noteZh: "浓烈几何科研艺术画作奠定杂志辨识度，搭配克制透明顶栏。",
       noteEn: "Lush geometric science artwork opens the issue beneath a minimal overlaid masthead."
     },
@@ -126,7 +126,7 @@ export const quantaMagScrapedData: CatalogScrapedData = {
       nameEn: "Lead Essay Editorial Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 648px)",
-      img: "/catalog/quanta-mag/sections/02-section.jpg",
+      img: "/catalog/quanta-mag/sections/02-section.webp",
       noteZh: "Noe Display 高对比衬线大标配合细橘色栏目边线，尽显国际一流科普期刊水准。",
       noteEn: "High-contrast Noe Display serif headline with crisp #FF8600 category rules exemplifies prestige journalism."
     },
@@ -137,7 +137,7 @@ export const quantaMagScrapedData: CatalogScrapedData = {
       nameEn: "Wide Panorama Feature",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2185px)",
-      img: "/catalog/quanta-mag/sections/03-section.jpg",
+      img: "/catalog/quanta-mag/sections/03-section.webp",
       noteZh: "大幅横向插画带来舒缓的纸媒跨页阅读张力。",
       noteEn: "Generous widescreen illustration delivers dramatic print-spread pacing."
     },
@@ -148,7 +148,7 @@ export const quantaMagScrapedData: CatalogScrapedData = {
       nameEn: "Dispatches & Most Read Rail",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3077px)",
-      img: "/catalog/quanta-mag/sections/04-section.jpg",
+      img: "/catalog/quanta-mag/sections/04-section.webp",
       noteZh: "典型杂志主副栏比例兼顾深度视觉冲击与快速列表检索。",
       noteEn: "Classic editorial main-plus-rail layout balances visual storytelling with quick headline scanning."
     },
@@ -159,7 +159,7 @@ export const quantaMagScrapedData: CatalogScrapedData = {
       nameEn: "Dark Video Screening Band",
       selector: "<div>",
       bbox: "1440 × 730px (y: 4084px)",
-      img: "/catalog/quanta-mag/sections/05-div.jpg",
+      img: "/catalog/quanta-mag/sections/05-div.webp",
       noteZh: "纯黑炭灰 #1A1A1A 区块切换营造沉浸放映室氛围，橘色标签标明视频时长。",
       noteEn: "Crisp shift to #1A1A1A charcoal creates a focused cinema desk accented with #FF8600 duration tags."
     },
@@ -170,7 +170,7 @@ export const quantaMagScrapedData: CatalogScrapedData = {
       nameEn: "Special Features Trio",
       selector: "<section>",
       bbox: "1440 × 615px (y: 4814px)",
-      img: "/catalog/quanta-mag/sections/06-section.jpg",
+      img: "/catalog/quanta-mag/sections/06-section.webp",
       noteZh: "白底三栏规则清晰组织常青专题与数学物理深度合集。",
       noteEn: "Clean white three-column index structuring evergreen series and special issues."
     }

@@ -10,8 +10,8 @@ export const analogueScrapedData: CatalogScrapedData = {
       titleEn: "Studio Home",
       path: "/",
       url: "https://www.analogue.co/",
-      desktopImg: "/catalog/analogue/pages/home-desktop.jpg",
-      mobileImg: "/catalog/analogue/pages/home-mobile.jpg",
+      desktopImg: "/catalog/analogue/pages/home-desktop.webp",
+      mobileImg: "/catalog/analogue/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const analogueScrapedData: CatalogScrapedData = {
       titleEn: "Analogue Pocket",
       path: "/pocket",
       url: "https://www.analogue.co/pocket",
-      desktopImg: "/catalog/analogue/pages/pocket-desktop.jpg",
-      mobileImg: "/catalog/analogue/pages/pocket-mobile.jpg",
+      desktopImg: "/catalog/analogue/pages/pocket-desktop.webp",
+      mobileImg: "/catalog/analogue/pages/pocket-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const analogueScrapedData: CatalogScrapedData = {
       titleEn: "Analogue 3D",
       path: "/3d",
       url: "https://www.analogue.co/3d",
-      desktopImg: "/catalog/analogue/pages/3d-desktop.jpg",
-      mobileImg: "/catalog/analogue/pages/3d-mobile.jpg",
+      desktopImg: "/catalog/analogue/pages/3d-desktop.webp",
+      mobileImg: "/catalog/analogue/pages/3d-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -199,8 +199,8 @@ export const analogueScrapedData: CatalogScrapedData = {
       titleEn: "openFPGA Dev",
       path: "/developer",
       url: "https://www.analogue.co/developer",
-      desktopImg: "/catalog/analogue/pages/developer-desktop.jpg",
-      mobileImg: "/catalog/analogue/pages/developer-mobile.jpg",
+      desktopImg: "/catalog/analogue/pages/developer-desktop.webp",
+      mobileImg: "/catalog/analogue/pages/developer-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -265,7 +265,7 @@ export const analogueScrapedData: CatalogScrapedData = {
       nameEn: "Geometric Mark & 4-Col Micro Bar",
       selector: "<header>",
       bbox: "1440 × 78px (y: 0px)",
-      img: "/catalog/analogue/sections/01-header.jpg",
+      img: "/catalog/analogue/sections/01-header.webp",
       noteZh: "零分割线浅灰顶栏，三组双行 12px 紧凑导航居中分布，最右以 1px 方框数字显示购物袋状态。",
       noteEn: "78px borderless header spacing 12px 2-row navigation columns between the Analogue mark and square cart badge."
     },
@@ -276,7 +276,7 @@ export const analogueScrapedData: CatalogScrapedData = {
       nameEn: "Seamless White Analogue 3D Hero",
       selector: "<section>",
       bbox: "1440 × 920px (y: 78px)",
-      img: "/catalog/analogue/sections/02-section.jpg",
+      img: "/catalog/analogue/sections/02-section.webp",
       noteZh: "53px -2.6px 超紧字距 `Shipping Now` 标题下，哑光黑主机与经典卡带在无影白底上投出柔和自然接触影。",
       noteEn: "53px `-0.05em` headline above a matte-black Analogue 3D console and cartridges on seamless studio white."
     },
@@ -287,7 +287,7 @@ export const analogueScrapedData: CatalogScrapedData = {
       nameEn: "Anodized Gray Pocket & Dock Study",
       selector: "<section>",
       bbox: "1440 × 920px (y: 1399px)",
-      img: "/catalog/analogue/sections/03-section.jpg",
+      img: "/catalog/analogue/sections/03-section.webp",
       noteZh: "黑底固件跑马灯切入冷银灰渐层画布，黑白两台掌机点亮经典点阵绿屏并倒映在金属台面之上。",
       noteEn: "Black `3DOS V1.7.0` ticker band opening onto a cool aluminum backdrop with black/white Pocket units and table reflections."
     },
@@ -298,7 +298,7 @@ export const analogueScrapedData: CatalogScrapedData = {
       nameEn: "Diagonal Navy-White Console Split",
       selector: "<section>",
       bbox: "1440 × 920px (y: 2720px)",
-      img: "/catalog/analogue/sections/04-section.jpg",
+      img: "/catalog/analogue/sections/04-section.webp",
       noteZh: "锐利对角线将主机一分为二，左侧午夜深蓝衬托世嘉黑卡，右侧纯白衬托超任灰卡，构图极具现代建筑张力。",
       noteEn: "Razor-sharp diagonal split bisecting Mega Sg+ on midnight navy and Super Nt+ on studio white with floating cartridges."
     },
@@ -309,7 +309,7 @@ export const analogueScrapedData: CatalogScrapedData = {
       nameEn: "Supreme × Analogue Red & Gold Pair",
       selector: "<section>",
       bbox: "1440 × 920px (y: 4040px)",
-      img: "/catalog/analogue/sections/05-section.jpg",
+      img: "/catalog/analogue/sections/05-section.webp",
       noteZh: "极致留白画布中央并立正红与香槟金阳极氧化铝联名掌机，下方仅置一枚 41px 黑底 `Sold Out` 满圆胶囊。",
       noteEn: "Minimalist white vitrine centering anodized red and champagne-gold Supreme Pocket editions above a single black pill."
     },
@@ -320,7 +320,7 @@ export const analogueScrapedData: CatalogScrapedData = {
       nameEn: "Pitch-Black 4-Column Hairline Footer",
       selector: "<footer>",
       bbox: "1440 × 420px (y: 5361px)",
-      img: "/catalog/analogue/sections/06-footer.jpg",
+      img: "/catalog/analogue/sections/06-footer.webp",
       noteZh: "#000000 底板分四列排印纯白微字导航与仅有 1px 底边线的无框邮箱输入栏。",
       noteEn: "#000000 4-column footer pairing 13px white links with a bottom-ruled `E-Mail / Subscribe` input line."
     }

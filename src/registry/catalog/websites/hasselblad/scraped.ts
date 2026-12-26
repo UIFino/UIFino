@@ -10,8 +10,8 @@ export const hasselbladScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.hasselblad.com/",
-      desktopImg: "/catalog/hasselblad/pages/home-desktop.jpg",
-      mobileImg: "/catalog/hasselblad/pages/home-mobile.jpg",
+      desktopImg: "/catalog/hasselblad/pages/home-desktop.webp",
+      mobileImg: "/catalog/hasselblad/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -115,7 +115,7 @@ export const hasselbladScrapedData: CatalogScrapedData = {
       nameEn: "Dark Global Top Header",
       selector: "<header>",
       bbox: "1440 × 60px (y: 0px)",
-      img: "/catalog/hasselblad/sections/01-header.jpg",
+      img: "/catalog/hasselblad/sections/01-header.webp",
       noteZh: "高 60px，极黑底板整齐排布斜体字标、大写光学系统菜单与直角 STORE 框。",
       noteEn: "60px stark black bar aligning the italic wordmark, wide-tracked links, and rectangular STORE CTA."
     },
@@ -126,7 +126,7 @@ export const hasselbladScrapedData: CatalogScrapedData = {
       nameEn: "XCD 1,7/65E Hero Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 60px)",
-      img: "/catalog/hasselblad/sections/02-div.jpg",
+      img: "/catalog/hasselblad/sections/02-div.webp",
       noteZh: "840px 暗场聚光渲染突出大光圈定焦镜片与极简双白框按钮。",
       noteEn: "840px spotlight frame isolating the large-aperture prime lens over pure black."
     },
@@ -137,7 +137,7 @@ export const hasselbladScrapedData: CatalogScrapedData = {
       nameEn: "Masters 2026 Eclipse Band",
       selector: "<div>",
       bbox: "1440 × 840px (y: 924px)",
-      img: "/catalog/hasselblad/sections/03-div.jpg",
+      img: "/catalog/hasselblad/sections/03-div.webp",
       noteZh: "暗金光晕与超宽字距标题营造高端影像赛事仪式感。",
       noteEn: "Minimal gold solar eclipse framing wide-tracked exhibition copy."
     },
@@ -148,7 +148,7 @@ export const hasselbladScrapedData: CatalogScrapedData = {
       nameEn: "X2D II 100C Feature Band",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1788px)",
-      img: "/catalog/hasselblad/sections/04-div.jpg",
+      img: "/catalog/hasselblad/sections/04-div.webp",
       noteZh: "侧逆光刻画一亿像素中画幅机身轮廓与握持质感。",
       noteEn: "Edge-lit portrait highlighting the 100MP medium-format camera body."
     },
@@ -159,7 +159,7 @@ export const hasselbladScrapedData: CatalogScrapedData = {
       nameEn: "XCD 35-100E Zoom Band",
       selector: "<div>",
       bbox: "1440 × 840px (y: 2652px)",
-      img: "/catalog/hasselblad/sections/05-div.jpg",
+      img: "/catalog/hasselblad/sections/05-div.webp",
       noteZh: "静物级单品竖拍保持全站统一暗室光学节奏。",
       noteEn: "Studio lens study preserving vertical darkroom symmetry."
     },
@@ -170,7 +170,7 @@ export const hasselbladScrapedData: CatalogScrapedData = {
       nameEn: "Pairings & Stories Split",
       selector: "<div>",
       bbox: "1440 × 541px (y: 3516px)",
-      img: "/catalog/hasselblad/sections/06-div.jpg",
+      img: "/catalog/hasselblad/sections/06-div.webp",
       noteZh: "左右无隙拼接器材套装与高对比烈焰摄影作品。",
       noteEn: "Borderless dual showcase contrasting hardware pairings against bold editorial photography."
     }

@@ -10,8 +10,8 @@ export const chronicleScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://chroniclehq.com/",
-      desktopImg: "/catalog/chronicle/pages/home-desktop.jpg",
-      mobileImg: "/catalog/chronicle/pages/home-mobile.jpg",
+      desktopImg: "/catalog/chronicle/pages/home-desktop.webp",
+      mobileImg: "/catalog/chronicle/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -125,8 +125,8 @@ export const chronicleScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://chroniclehq.com/pricing",
-      desktopImg: "/catalog/chronicle/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/chronicle/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/chronicle/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/chronicle/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -204,7 +204,7 @@ export const chronicleScrapedData: CatalogScrapedData = {
       nameEn: "Swiss Hairline Header",
       selector: "<header>",
       bbox: "1440 × 56px (y: 0px)",
-      img: "/catalog/chronicle/sections/01-header.jpg",
+      img: "/catalog/chronicle/sections/01-header.webp",
       noteZh: "实测高 54px（切片 56px），纯平 #F3F3F3 柔灰背景配 1px #E2E2E2 细底线，右侧 4px 小圆角纯黑主按钮利落克制。",
       noteEn: "Measured 54px header (56px slice) on flat #F3F3F3 canvas with 1px #E2E2E2 bottom border and a sharp 4px-radius black CTA."
     },
@@ -215,7 +215,7 @@ export const chronicleScrapedData: CatalogScrapedData = {
       nameEn: "Split Editorial Slide Hero",
       selector: "<section>",
       bbox: "1440 × 654px (y: 54px)",
-      img: "/catalog/chronicle/sections/02-section.jpg",
+      img: "/catalog/chronicle/sections/02-section.webp",
       noteZh: "54px 常规字重 Diatype 紧字距标题（-1.62px）居左，右侧错落展示高清晰度桌面与移动演示卡，零冗余渐变装饰。",
       noteEn: "54px regular-weight Diatype title (-1.62px tracking) on the left balanced by crisp layered desktop and mobile deck mockups."
     },
@@ -226,7 +226,7 @@ export const chronicleScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Customer Logo Band",
       selector: "<section>",
       bbox: "1440 × 304px (y: 708px)",
-      img: "/catalog/chronicle/sections/03-section.jpg",
+      img: "/catalog/chronicle/sections/03-section.webp",
       noteZh: "在 #F3F3F3 画布上以高留白横排极浅灰单色客户标志，保持瑞士画册式冷静呼吸感。",
       noteEn: "Ultra-restrained monochrome customer logos spaced generously across the #F3F3F3 editorial canvas."
     },
@@ -237,7 +237,7 @@ export const chronicleScrapedData: CatalogScrapedData = {
       nameEn: "3-Step AI Workflow Panel",
       selector: "<section>",
       bbox: "1440 × 752px (y: 1012px)",
-      img: "/catalog/chronicle/sections/04-section.jpg",
+      img: "/catalog/chronicle/sections/04-section.webp",
       noteZh: "左侧深色演示帧与右侧三段式文字选项卡同置于 #E1E1E1 浅灰大容器内，通过极细下划线区分激活态。",
       noteEn: "Pairs a dark slide preview with 3 hairline-divided workflow tabs inside a calm #E1E1E1 inset container."
     },
@@ -248,7 +248,7 @@ export const chronicleScrapedData: CatalogScrapedData = {
       nameEn: "Charts & Brand Themes Bento",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1764px)",
-      img: "/catalog/chronicle/sections/05-section.jpg",
+      img: "/catalog/chronicle/sections/05-section.webp",
       noteZh: "48px 章节大标题下方采用 2 列纯白圆角卡片展示交互式柱状图与配色盘，底部衔接 4 列无边框特性文字条。",
       noteEn: "48px section title above 2 clean white cards featuring interactive bar charts and theme palettes, anchored by a 4-column spec strip."
     },
@@ -259,7 +259,7 @@ export const chronicleScrapedData: CatalogScrapedData = {
       nameEn: "Designer Slide Template Gallery",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2769px)",
-      img: "/catalog/chronicle/sections/06-section.jpg",
+      img: "/catalog/chronicle/sections/06-section.webp",
       noteZh: "横向溢出排列多套瑞士网格风格财务与战略幻灯片样例，用大号蓝黑指标数字强化专业可信度。",
       noteEn: "Edge-to-edge horizontal showcase of Swiss-grid financial and strategy deck templates highlighting clean typographic hierarchy."
     }

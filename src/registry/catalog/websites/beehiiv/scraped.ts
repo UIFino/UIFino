@@ -125,7 +125,7 @@ export const beehiivScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.beehiiv.com/pricing",
-      desktopImg: "/catalog/beehiiv/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/beehiiv/pages/pricing-desktop.webp",
       mobileImg: "/catalog/beehiiv/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -201,8 +201,8 @@ export const beehiivScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://www.beehiiv.com/changelog",
-      desktopImg: "/catalog/beehiiv/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/beehiiv/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/beehiiv/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/beehiiv/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -267,7 +267,7 @@ export const beehiivScrapedData: CatalogScrapedData = {
       nameEn: "Midnight Hero & Logo Strip",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/beehiiv/sections/01-div.jpg",
+      img: "/catalog/beehiiv/sections/01-div.webp",
       noteZh: "60px 全大写粗体 Clash Grotesk 左侧发力，搭配 #2F39BA 主按钮与暗光工作台截图。",
       noteEn: "Left-aligned 60px uppercase Clash Grotesk headline paired with #2F39BA CTA and dark creator studio mockup."
     },
@@ -278,7 +278,7 @@ export const beehiivScrapedData: CatalogScrapedData = {
       nameEn: "4-Tier White Pricing Cards",
       selector: "<article>",
       bbox: "1440 × 840px (y: 5043px)",
-      img: "/catalog/beehiiv/sections/02-article.jpg",
+      img: "/catalog/beehiiv/sections/02-article.webp",
       noteZh: "暗紫夜色背景中以四张纯白圆角套餐卡拉开极高明度反差，金额与操作按钮一眼可辨。",
       noteEn: "Four stark white rounded plan cards set against deep #060419 ground for immediate price scannability."
     },
@@ -289,7 +289,7 @@ export const beehiivScrapedData: CatalogScrapedData = {
       nameEn: "Pink Metrics & Integrations",
       selector: "<article>",
       bbox: "1440 × 840px (y: 6768px)",
-      img: "/catalog/beehiiv/sections/03-article.jpg",
+      img: "/catalog/beehiiv/sections/03-article.webp",
       noteZh: "标志性 #F092DD 柔粉大字展现 44% / 2.78X / 188K+ / 400M+ 四维战绩与整行工具集成徽标。",
       noteEn: "Signature #F092DD pastel-pink metrics band (44% / 2.78X / 188K+ / 400M+) above a full integration icon bar."
     },
@@ -300,7 +300,7 @@ export const beehiivScrapedData: CatalogScrapedData = {
       nameEn: "Midnight 4-Col Footer",
       selector: "<footer>",
       bbox: "1440 × 462px (y: 9059px)",
-      img: "/catalog/beehiiv/sections/04-footer.jpg",
+      img: "/catalog/beehiiv/sections/04-footer.webp",
       noteZh: "低饱和冷灰链接与极细顶部边框收束于 #060419 纯暗底部。",
       noteEn: "Restrained #9393A9 muted sitemap columns framed by a crisp hairline on #060419."
     }

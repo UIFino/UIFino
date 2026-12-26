@@ -8,7 +8,7 @@ export const robinPoweredSpec: CatalogBrandSpec = {
   name: "Robin",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/robin-powered/cover.jpg",
+  coverImg: "/catalog/robin-powered/cover.webp",
   logoUrl: "/catalog/robin-powered/logo.png",
   platformLabel: "Web · Hybrid Workplace Ops",
   category: "Enterprise",

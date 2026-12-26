@@ -99,8 +99,8 @@ export const puzzleIoScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://puzzle.io/pricing",
-      desktopImg: "/catalog/puzzle-io/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/puzzle-io/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/puzzle-io/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/puzzle-io/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -178,7 +178,7 @@ export const puzzleIoScrapedData: CatalogScrapedData = {
       nameEn: "Announcement Strip & Cream Nav",
       selector: "<header>",
       bbox: "1440 × 119px (y: 0px)",
-      img: "/catalog/puzzle-io/sections/01-header.jpg",
+      img: "/catalog/puzzle-io/sections/01-header.webp",
       noteZh: "浅紫公告条与 #F5F5F1 暖米导航栏组合，薄荷绿圆 Puzzle 标成为极强品牌记忆点。",
       noteEn: "Lavender announcement strip paired with the #F5F5F1 cream navbar and iconic mint Puzzle emblem."
     },
@@ -189,7 +189,7 @@ export const puzzleIoScrapedData: CatalogScrapedData = {
       nameEn: "Split Hero & 4-Column KPI Rail",
       selector: '<section class="hero-stage">',
       bbox: "1440 × 800px (y: 119px)",
-      img: "/catalog/puzzle-io/sections/02-hero.jpg",
+      img: "/catalog/puzzle-io/sections/02-hero.webp",
       noteZh: "左标右图配 1px 细线四等分等宽数字条，首屏信息密度克制而充实。",
       noteEn: "Balanced headline/photo hero anchored by a 4-column hairline-ruled monospace KPI strip."
     },
@@ -200,7 +200,7 @@ export const puzzleIoScrapedData: CatalogScrapedData = {
       nameEn: "Deep Plum AI Accounting Stage",
       selector: '<section class="plum-stage">',
       bbox: "1440 × 960px (y: 1280px)",
-      img: "/catalog/puzzle-io/sections/03-platform.jpg",
+      img: "/catalog/puzzle-io/sections/03-platform.webp",
       noteZh: "#2B1454 深梅紫画布中嵌入高对比纯白记账模块卡片，打破常规财务蓝白单调感。",
       noteEn: "High-contrast white product modules staged on a bold #2B1454 deep-plum canvas."
     },
@@ -211,7 +211,7 @@ export const puzzleIoScrapedData: CatalogScrapedData = {
       nameEn: "Mint & Lavender Service Matrix",
       selector: '<section class="tier-cards">',
       bbox: "1440 × 900px (y: 3900px)",
-      img: "/catalog/puzzle-io/sections/04-features.jpg",
+      img: "/catalog/puzzle-io/sections/04-features.webp",
       noteZh: "柔和 #61F6B0 薄荷与 #E6DEF8 薰衣草扁平色块直观区分自助软件与专家托管账务。",
       noteEn: "Flat #61F6B0 mint and #E6DEF8 lavender color blocking contrasting software vs. managed close."
     },
@@ -222,7 +222,7 @@ export const puzzleIoScrapedData: CatalogScrapedData = {
       nameEn: "Deep Plum Closing CTA Banner",
       selector: '<section class="cta-plum">',
       bbox: "1440 × 820px (y: 8900px)",
-      img: "/catalog/puzzle-io/sections/05-cta.jpg",
+      img: "/catalog/puzzle-io/sections/05-cta.webp",
       noteZh: "居中大字标题配薄荷绿与线框双操作入口，强烈视觉锚点促成转化。",
       noteEn: "Centered plum conversion band punctuated by crisp mint and outline action buttons."
     },
@@ -233,7 +233,7 @@ export const puzzleIoScrapedData: CatalogScrapedData = {
       nameEn: "Warm White 5-Column Footer",
       selector: "<footer>",
       bbox: "1440 × 1405px (y: 9880px)",
-      img: "/catalog/puzzle-io/sections/06-footer.jpg",
+      img: "/catalog/puzzle-io/sections/06-footer.webp",
       noteZh: "清爽无噪五列站点地图，左上方锚定薄荷圆标 Puzzle 徽章与社媒链接。",
       noteEn: "Airy 5-column white footer anchoring the mint Puzzle badge and legal links."
     }

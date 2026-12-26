@@ -10,7 +10,7 @@ export const betterstackScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://betterstack.com/",
-      desktopImg: "/catalog/betterstack/pages/home-desktop.jpg",
+      desktopImg: "/catalog/betterstack/pages/home-desktop.webp",
       mobileImg: "/catalog/betterstack/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -86,8 +86,8 @@ export const betterstackScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog/",
       url: "https://betterstack.com/changelog/",
-      desktopImg: "/catalog/betterstack/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/betterstack/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/betterstack/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/betterstack/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -149,8 +149,8 @@ export const betterstackScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs/",
       url: "https://betterstack.com/docs/",
-      desktopImg: "/catalog/betterstack/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/betterstack/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/betterstack/pages/docs-desktop.webp",
+      mobileImg: "/catalog/betterstack/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -215,7 +215,7 @@ export const betterstackScrapedData: CatalogScrapedData = {
       nameEn: "64px Midnight Global Header",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/betterstack/sections/01-header.jpg",
+      img: "/catalog/betterstack/sections/01-header.webp",
       noteZh: "透明顶栏嵌于深空 #0B0C14 之上，右侧紧凑靛蓝 #5B63D3 注册胶囊极易识别。",
       noteEn: "Clean 64px transparent header over #0B0C14 punctuated by a crisp #5B63D3 indigo Sign up pill."
     },
@@ -226,7 +226,7 @@ export const betterstackScrapedData: CatalogScrapedData = {
       nameEn: "Midnight Hero & Horizon Glow",
       selector: "<div>",
       bbox: "1440 × 787px (y: 64px)",
-      img: "/catalog/betterstack/sections/02-div.jpg",
+      img: "/catalog/betterstack/sections/02-div.webp",
       noteZh: "64px KMR Apparat 紧排白字与深海蓝曜石径向光弧制造鲜明对比度。",
       noteEn: "64px tight-tracked white headline paired with a restrained deep-navy atmospheric glow."
     },
@@ -237,7 +237,7 @@ export const betterstackScrapedData: CatalogScrapedData = {
       nameEn: "Light Compute Console Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 851px)",
-      img: "/catalog/betterstack/sections/03-div.jpg",
+      img: "/catalog/betterstack/sections/03-div.webp",
       noteZh: "从暗黑首屏无缝过渡至 #FFFFFF 极简浅色界面，展示高密度云算力配置表。",
       noteEn: "Crisp transition into #FFFFFF showcasing an authentic high-density cloud compute control panel."
     },
@@ -248,7 +248,7 @@ export const betterstackScrapedData: CatalogScrapedData = {
       nameEn: "AI Engineer Workflow Cards",
       selector: "<article>",
       bbox: "1440 × 840px (y: 4355px)",
-      img: "/catalog/betterstack/sections/04-article.jpg",
+      img: "/catalog/betterstack/sections/04-article.webp",
       noteZh: "柔和冷灰 #F8F9FC 与 1px #E0E2EB 边框勾勒自动告警根因分析工作流。",
       noteEn: "Subtle #F8F9FC surfaces and 1px #E0E2EB hairlines framing automated incident diagnosis cards."
     },
@@ -259,7 +259,7 @@ export const betterstackScrapedData: CatalogScrapedData = {
       nameEn: "6-Column Clean Light Footer",
       selector: "<footer>",
       bbox: "1440 × 604px (y: 7237px)",
-      img: "/catalog/betterstack/sections/05-footer.jpg",
+      img: "/catalog/betterstack/sections/05-footer.webp",
       noteZh: "零花哨背景装饰的六列整齐站点目录，石板灰文字清晰易读。",
       noteEn: "Structured 6-column light sitemap footer set in muted slate #646E87 ink."
     }

@@ -10,8 +10,8 @@ export const basetenScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.baseten.co/",
-      desktopImg: "/catalog/baseten/pages/home-desktop.jpg",
-      mobileImg: "/catalog/baseten/pages/home-mobile.jpg",
+      desktopImg: "/catalog/baseten/pages/home-desktop.webp",
+      mobileImg: "/catalog/baseten/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,7 +86,7 @@ export const basetenScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing/",
       url: "https://www.baseten.co/pricing/",
-      desktopImg: "/catalog/baseten/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/baseten/pages/pricing-desktop.webp",
       mobileImg: "/catalog/baseten/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -149,8 +149,8 @@ export const basetenScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog/",
       url: "https://www.baseten.co/changelog/",
-      desktopImg: "/catalog/baseten/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/baseten/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/baseten/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/baseten/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -212,8 +212,8 @@ export const basetenScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/guides/",
       url: "https://www.baseten.co/guides/",
-      desktopImg: "/catalog/baseten/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/baseten/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/baseten/pages/docs-desktop.webp",
+      mobileImg: "/catalog/baseten/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -265,7 +265,7 @@ export const basetenScrapedData: CatalogScrapedData = {
       nameEn: "Sharp Monochrome Top Header",
       selector: "<header>",
       bbox: "1440 × 72px (y: 0px)",
-      img: "/catalog/baseten/sections/01-header.jpg",
+      img: "/catalog/baseten/sections/01-header.webp",
       noteZh: "实测 72px 纯白顶栏，左侧像素阶梯徽标，全栏零圆角与 Geist Mono 眉标质感。",
       noteEn: "Measured 72px white navbar featuring the pixel-stepped mark and razor-sharp 0px geometry."
     },
@@ -276,7 +276,7 @@ export const basetenScrapedData: CatalogScrapedData = {
       nameEn: "104px Display Hero Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 72px)",
-      img: "/catalog/baseten/sections/02-section.jpg",
+      img: "/catalog/baseten/sections/02-section.webp",
       noteZh: "104px 超紧负字距标题左对齐，右侧碰撞薄荷绿 #D7FACE 与墨黑等距几何块。",
       noteEn: "Monumental 104px tight-tracked display headline paired with crisp mint and black isometric blocks."
     },
@@ -287,7 +287,7 @@ export const basetenScrapedData: CatalogScrapedData = {
       nameEn: "Platform Positioning Statement",
       selector: "<section>",
       bbox: "1440 × 418px (y: 1196px)",
-      img: "/catalog/baseten/sections/04-section.jpg",
+      img: "/catalog/baseten/sections/04-section.webp",
       noteZh: "极致克制的大留白正文陈述区，配合 1px #E3EAE1 淡灰绿网格线分割。",
       noteEn: "Generous gallery whitespace framing the core inference statement separated by 1px #E3EAE1 hairlines."
     },
@@ -298,7 +298,7 @@ export const basetenScrapedData: CatalogScrapedData = {
       nameEn: "Workload Isometric Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1710px)",
-      img: "/catalog/baseten/sections/06-section.jpg",
+      img: "/catalog/baseten/sections/06-section.webp",
       noteZh: "荧光绿 #19E76E、淡薄荷 #D7FACE 与纯黑等距模块形成冷峻前卫的工业 AI 视觉。",
       noteEn: "Vivid #19E76E green, #D7FACE mint, and black isometric graphics defining each AI workload."
     }

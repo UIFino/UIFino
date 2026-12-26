@@ -47,7 +47,7 @@ export const codaScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://coda.io/pricing",
-      desktopImg: "/catalog/coda/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/coda/pages/pricing-desktop.webp",
       mobileImg: "/catalog/coda/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -123,8 +123,8 @@ export const codaScrapedData: CatalogScrapedData = {
       titleEn: "Features",
       path: "/product",
       url: "https://coda.io/product",
-      desktopImg: "/catalog/coda/pages/features-desktop.jpg",
-      mobileImg: "/catalog/coda/pages/features-mobile.jpg",
+      desktopImg: "/catalog/coda/pages/features-desktop.webp",
+      mobileImg: "/catalog/coda/pages/features-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -163,7 +163,7 @@ export const codaScrapedData: CatalogScrapedData = {
       nameEn: "Warm Hero & Workspace Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/coda/sections/01-header.jpg",
+      img: "/catalog/coda/sections/01-header.webp",
       noteZh: "72px 紧负字距标题配温润米杏画布，右置全合一协作文档实景界面。",
       noteEn: "72px tightly tracked display headline over warm #FFF6EC cream alongside a live doc mockup."
     },
@@ -174,7 +174,7 @@ export const codaScrapedData: CatalogScrapedData = {
       nameEn: "Docs & Tables Convergence",
       selector: "<section>",
       bbox: "1440 × 900px (y: 2200px)",
-      img: "/catalog/coda/sections/02-workspace.jpg",
+      img: "/catalog/coda/sections/02-workspace.webp",
       noteZh: "以明快插画色块对比传统工具碎片化与一体化文档协同优势。",
       noteEn: "Contrasts fragmented team tools against Coda's unified doc-plus-table canvas."
     },
@@ -185,7 +185,7 @@ export const codaScrapedData: CatalogScrapedData = {
       nameEn: "Building Blocks Showcase",
       selector: "<section>",
       bbox: "1440 × 900px (y: 4200px)",
-      img: "/catalog/coda/sections/03-blocks.jpg",
+      img: "/catalog/coda/sections/03-blocks.webp",
       noteZh: "干净卡片阵列展示视图切换、按钮自动化与外部 Pack 连接器。",
       noteEn: "Crisp modular cards highlighting dynamic views, automation buttons, and Pack integrations."
     },
@@ -196,7 +196,7 @@ export const codaScrapedData: CatalogScrapedData = {
       nameEn: "AI Workflows & Automation",
       selector: "<section>",
       bbox: "1440 × 900px (y: 6400px)",
-      img: "/catalog/coda/sections/04-workflows.jpg",
+      img: "/catalog/coda/sections/04-workflows.webp",
       noteZh: "运用淡紫与珊瑚橙点缀区分人工规则与智能辅助生成步骤。",
       noteEn: "Subtle lavender and coral cues separating manual rules from AI-assisted actions."
     },
@@ -207,7 +207,7 @@ export const codaScrapedData: CatalogScrapedData = {
       nameEn: "Cross-Team Use Cases",
       selector: "<section>",
       bbox: "1440 × 900px (y: 8400px)",
-      img: "/catalog/coda/sections/05-teams.jpg",
+      img: "/catalog/coda/sections/05-teams.webp",
       noteZh: "面向产品、工程与运营团队提供即开即用模板预览。",
       noteEn: "Ready-to-clone template previews tailored to product, engineering, and ops teams."
     },
@@ -218,7 +218,7 @@ export const codaScrapedData: CatalogScrapedData = {
       nameEn: "Warm Cream Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 520px (y: 10579px)",
-      img: "/catalog/coda/sections/06-footer.jpg",
+      img: "/catalog/coda/sections/06-footer.webp",
       noteZh: "简洁舒朗的多栏链接矩阵与温润品牌底色完美收官。",
       noteEn: "Airy multi-column footer rounding out the warm editorial visual rhythm."
     }

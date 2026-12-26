@@ -8,7 +8,7 @@ export const heliconeSpec: CatalogBrandSpec = {
   name: "Helicone",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/helicone/cover.jpg",
+  coverImg: "/catalog/helicone/cover.webp",
   logoUrl: "/catalog/helicone/logo.svg",
   platformLabel: "Web · LLM Gateway",
   category: "Infra",

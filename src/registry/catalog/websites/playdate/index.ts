@@ -8,7 +8,7 @@ export const playdateSpec: CatalogBrandSpec = {
   name: "Playdate",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/playdate/cover.jpg",
+  coverImg: "/catalog/playdate/cover.webp",
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><rect x="7" y="5" width="30" height="38" rx="5" stroke="currentColor" stroke-width="3"/><rect x="12" y="10" width="20" height="15" rx="1.5" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.2"/><path d="M16 33h-5m2.5-2.5v5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="25.5" cy="34.5" r="2" fill="currentColor"/><circle cx="30.5" cy="31.5" r="2" fill="currentColor"/><path d="M37 22h5v9a2 2 0 0 1-2 2h-1" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="34.5" r="2.2" fill="currentColor"/></svg>',
   platformLabel: "Web · Hardware",

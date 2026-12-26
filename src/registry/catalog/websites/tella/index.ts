@@ -8,7 +8,7 @@ export const tellaSpec: CatalogBrandSpec = {
   name: "Tella",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/tella/cover.jpg",
+  coverImg: "/catalog/tella/cover.webp",
   logoUrl: "/catalog/tella/logo.png",
   platformLabel: "Web · Productivity",
   category: "Productivity",

@@ -8,7 +8,7 @@ export const paragraphSpec: CatalogBrandSpec = {
   name: "Paragraph",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/paragraph/cover.jpg",
+  coverImg: "/catalog/paragraph/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 81 82" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="10.6585"><path d="M6 0V76.1345H81" stroke-miterlimit="10"></path><path d="M34.4067 5.30176L6 76.1337L76.0722 46.9673" stroke-linejoin="round"></path><path d="M6 76.129L59.0302 21.5845" stroke-miterlimit="10"></path></g></svg>',
   platformLabel: "Web · Publishing",

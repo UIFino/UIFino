@@ -112,7 +112,7 @@ export const cohereScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://cohere.com/pricing",
-      desktopImg: "/catalog/cohere/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/cohere/pages/pricing-desktop.webp",
       mobileImg: "/catalog/cohere/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -204,7 +204,7 @@ export const cohereScrapedData: CatalogScrapedData = {
       nameEn: "Banner & Centered Hero",
       selector: "<section>",
       bbox: "1440 × 546px (y: 0px)",
-      img: "/catalog/cohere/sections/01-section.jpg",
+      img: "/catalog/cohere/sections/01-section.webp",
       noteZh: "96px CohereText 常规字重居中主标题配 53px 高圆角纯黑胶囊按钮，极净纯白留白奠定企业编辑质感。",
       noteEn: "96px regular-weight CohereText hero title with a 53px full-pill #17171C CTA on a pure #FFFFFF canvas."
     },
@@ -215,7 +215,7 @@ export const cohereScrapedData: CatalogScrapedData = {
       nameEn: "North Workspace Showcase",
       selector: "<section>",
       bbox: "1440 × 640px (y: 546px)",
-      img: "/catalog/cohere/sections/02-section.jpg",
+      img: "/catalog/cohere/sections/02-section.webp",
       noteZh: "浅灰描边画框居中承载 North 多智能体控制台界面，边缘配柔和自然氛围景深而非科技霓虹。",
       noteEn: "Cleanly framed North multi-agent workspace preview nested over subtle natural landscape tones."
     },
@@ -226,7 +226,7 @@ export const cohereScrapedData: CatalogScrapedData = {
       nameEn: "Monochrome Enterprise Logos",
       selector: "<section>",
       bbox: "1440 × 246px (y: 1186px)",
-      img: "/catalog/cohere/sections/03-section.jpg",
+      img: "/catalog/cohere/sections/03-section.webp",
       noteZh: "高留白单行均匀排布深炭单色全球大型客户徽标，克制无冗余底框。",
       noteEn: "Generously padded monochrome client emblem row rendered in calm neutral charcoal."
     },
@@ -237,7 +237,7 @@ export const cohereScrapedData: CatalogScrapedData = {
       nameEn: "Editorial Photo Banner",
       selector: "<section>",
       bbox: "1440 × 520px (y: 1432px)",
-      img: "/catalog/cohere/sections/04-section.jpg",
+      img: "/catalog/cohere/sections/04-section.webp",
       noteZh: "60px 白色标题“AI for Empowerment”叠加在自然光实景人像摄影之上，以真实温度区分纯软件工具。",
       noteEn: "60px white Unica77 headline overlaid on warm documentary photography for authentic human warmth."
     },
@@ -248,7 +248,7 @@ export const cohereScrapedData: CatalogScrapedData = {
       nameEn: "Section Lead Header",
       selector: "<section>",
       bbox: "1440 × 241px (y: 1952px)",
-      img: "/catalog/cohere/sections/05-section.jpg",
+      img: "/catalog/cohere/sections/05-section.webp",
       noteZh: "居中大留白单行章节题“Purpose-built AI solutions”，承接上方摄影并拉开下方深色卡群视觉呼吸。",
       noteEn: "Centered editorial section lead creating deliberate whitespace rhythm before the dark card stack."
     },
@@ -259,7 +259,7 @@ export const cohereScrapedData: CatalogScrapedData = {
       nameEn: "Dark Sovereign Solution Card",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2193px)",
-      img: "/catalog/cohere/sections/06-section.jpg",
+      img: "/catalog/cohere/sections/06-section.webp",
       noteZh: "深曜石卡片左侧展示标题与白底胶囊按钮，右侧嵌入局部界面窗口，大圆角柔化硬朗企业信息密度。",
       noteEn: "Rounded obsidian card pairing left narrative + inverse white pill button with a framed dark UI crop."
     }

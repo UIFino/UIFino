@@ -112,8 +112,8 @@ export const astroScrapedData: CatalogScrapedData = {
       titleEn: "Integrations",
       path: "/integrations",
       url: "https://astro.build/integrations",
-      desktopImg: "/catalog/astro/pages/integrations-desktop.jpg",
-      mobileImg: "/catalog/astro/pages/integrations-mobile.jpg",
+      desktopImg: "/catalog/astro/pages/integrations-desktop.webp",
+      mobileImg: "/catalog/astro/pages/integrations-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -175,8 +175,8 @@ export const astroScrapedData: CatalogScrapedData = {
       titleEn: "Blog",
       path: "/blog/",
       url: "https://astro.build/blog/",
-      desktopImg: "/catalog/astro/pages/blog-desktop.jpg",
-      mobileImg: "/catalog/astro/pages/blog-mobile.jpg",
+      desktopImg: "/catalog/astro/pages/blog-desktop.webp",
+      mobileImg: "/catalog/astro/pages/blog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -241,7 +241,7 @@ export const astroScrapedData: CatalogScrapedData = {
       nameEn: "Transparent Floating Header",
       selector: "<header>",
       bbox: "1440 × 80px (y: 0px)",
-      img: "/catalog/astro/sections/01-header.jpg",
+      img: "/catalog/astro/sections/01-header.webp",
       noteZh: "实测高 80px、零边框透明顶栏，白色 Astro 火箭标志与五项主导航在深蓝紫星云底上保持极高辨识度。",
       noteEn: "Measured 80px borderless transparent header placing the white Astro rocket mark and 5 nav links over the cosmic aurora."
     },
@@ -252,7 +252,7 @@ export const astroScrapedData: CatalogScrapedData = {
       nameEn: "Cosmic Aurora Hero & Logos",
       selector: "<section>",
       bbox: "1440 × 840px (y: 80px)",
-      img: "/catalog/astro/sections/02-section.jpg",
+      img: "/catalog/astro/sections/02-section.webp",
       noteZh: "48px Obviously 粗体主标题配 42px 高纯白全圆角胶囊主按钮、npm create astro@latest 复制条与双排单色大厂标志。",
       noteEn: "48px bold Obviously hero headline with 42px white pill CTA, CLI snippet, and two-row monochrome customer logo wall."
     },
@@ -263,7 +263,7 @@ export const astroScrapedData: CatalogScrapedData = {
       nameEn: "Content-Driven Manifesto Band",
       selector: "<section>",
       bbox: "1440 × 542px (y: 988px)",
-      img: "/catalog/astro/sections/03-section.jpg",
+      img: "/catalog/astro/sections/03-section.webp",
       noteZh: "36px 细字重 Obviously 宣言大字配下方暗色透视网格线，自然过渡至技术深度区。",
       noteEn: "36px light-weight Obviously architectural statement grounded by a subtle dark perspective grid."
     },
@@ -274,7 +274,7 @@ export const astroScrapedData: CatalogScrapedData = {
       nameEn: "Astro Islands Benchmark Chart",
       selector: "<section>",
       bbox: "1440 × 754px (y: 1530px)",
-      img: "/catalog/astro/sections/04-section.jpg",
+      img: "/catalog/astro/sections/04-section.webp",
       noteZh: "采用荧光青绿（#4AF2C8）高亮 91% 领先条，其余框架压暗至深灰蓝以突出实测性能差距。",
       noteEn: "Highlights Astro's 91% Core Web Vitals bar in #4AF2C8 mint-teal against muted dark-slate comparator bars."
     },
@@ -285,7 +285,7 @@ export const astroScrapedData: CatalogScrapedData = {
       nameEn: "Zero Lock-in Interactive Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2284px)",
-      img: "/catalog/astro/sections/05-section.jpg",
+      img: "/catalog/astro/sections/05-section.webp",
       noteZh: "顶部圆形单色框架切签联动下方深灰代码窗与右侧预览卡，用 1px 20% 透明灰线界定层次。",
       noteEn: "Circular framework icon toggles above a dark syntax-highlighted code pane and live output card framed by 20% muted hairlines."
     },
@@ -296,7 +296,7 @@ export const astroScrapedData: CatalogScrapedData = {
       nameEn: "Fully Featured Section Header",
       selector: "<section>",
       bbox: "1440 × 156px (y: 3215px)",
-      img: "/catalog/astro/sections/06-section.jpg",
+      img: "/catalog/astro/sections/06-section.webp",
       noteZh: "左对齐高对比标题配 #BFC1C9 银灰导语，引出下方双列细线功能矩阵。",
       noteEn: "Left-aligned section heading with #BFC1C9 silver-gray lead copy introducing the 2-column feature bento grid."
     }

@@ -10,7 +10,7 @@ export const celestiaScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://celestia.org/",
-      desktopImg: "/catalog/celestia/pages/home-desktop.jpg",
+      desktopImg: "/catalog/celestia/pages/home-desktop.webp",
       mobileImg: "/catalog/celestia/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -102,7 +102,7 @@ export const celestiaScrapedData: CatalogScrapedData = {
       nameEn: "Dark Space Top Bar",
       selector: "<header>",
       bbox: "1440 × 65px (y: 0px)",
-      img: "/catalog/celestia/sections/01-header.jpg",
+      img: "/catalog/celestia/sections/01-header.webp",
       noteZh: "65px 无边框深黑顶栏承载简洁导航与纯白高反差胶囊主按钮。",
       noteEn: "Minimal 65px dark header balancing crisp navigation links with a white pill CTA."
     },
@@ -113,7 +113,7 @@ export const celestiaScrapedData: CatalogScrapedData = {
       nameEn: "Fiber Torus Speed Hero",
       selector: '<section class="hero-torus">',
       bbox: "1440 × 840px (y: 65px)",
-      img: "/catalog/celestia/sections/02-section.jpg",
+      img: "/catalog/celestia/sections/02-section.webp",
       noteZh: "以紫白光学圆环隐喻毫秒级数据可用性网络，主标题居中克制有力。",
       noteEn: "Luminous violet-white fiber ring expressing millisecond-scale throughput with editorial poise."
     },
@@ -124,7 +124,7 @@ export const celestiaScrapedData: CatalogScrapedData = {
       nameEn: "High-Contrast $155M Backing",
       selector: '<section class="backing-band">',
       bbox: "1440 × 519px (y: 1270px)",
-      img: "/catalog/celestia/sections/03-section.jpg",
+      img: "/catalog/celestia/sections/03-section.webp",
       noteZh: "在纯黑叙事中插入 #FDFCFF 纯白横带，放大 $155M 融资金额与投资机构阵营。",
       noteEn: "Stark #FDFCFF white break isolating the $155M funding milestone and institutional investor rail."
     },
@@ -135,7 +135,7 @@ export const celestiaScrapedData: CatalogScrapedData = {
       nameEn: "20+ Rollup Ecosystem Showcase",
       selector: '<section class="ecosystem">',
       bbox: "1440 × 840px (y: 1789px)",
-      img: "/catalog/celestia/sections/04-section.jpg",
+      img: "/catalog/celestia/sections/04-section.webp",
       noteZh: "暗色高质感案例卡片配底部彩色生态图标队列，清晰展示多链格局。",
       noteEn: "Curated dark ecosystem cards above a balanced row of participating chain emblems."
     },
@@ -146,7 +146,7 @@ export const celestiaScrapedData: CatalogScrapedData = {
       nameEn: "TPS & Latency Benchmark Cards",
       selector: '<section class="benchmarks">',
       bbox: "1440 × 826px (y: 2633px)",
-      img: "/catalog/celestia/sections/05-section.jpg",
+      img: "/catalog/celestia/sections/05-section.webp",
       noteZh: "浅底清朗双列基准卡直观凸显 625M+ TPS 与亚毫秒延迟差距。",
       noteEn: "Clean light benchmark cards spotlighting 625M+ TPS and millisecond latency advantages."
     },
@@ -157,7 +157,7 @@ export const celestiaScrapedData: CatalogScrapedData = {
       nameEn: "Dark 3-Col Architecture Grid",
       selector: '<section class="architecture">',
       bbox: "1440 × 840px (y: 3459px)",
-      img: "/catalog/celestia/sections/06-section.jpg",
+      img: "/catalog/celestia/sections/06-section.webp",
       noteZh: "精细线框几何图形配三等列暗色特性阐述，极具底层协议硬核美感。",
       noteEn: "Crisp hairline wireframe geometry framing three core modular blockchain advantages."
     }

@@ -89,7 +89,7 @@ export const leverScrapedData: CatalogScrapedData = {
       nameEn: "64px Clean White Navbar",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/lever/sections/01-header.jpg",
+      img: "/catalog/lever/sections/01-header.webp",
       noteZh: "精简 64px 高度突出左侧字标与右侧湖绿胶囊按钮（#2A7A72）。",
       noteEn: "Compact 64px header anchored by the Lever wordmark and teal pill Request Demo CTA."
     },
@@ -100,7 +100,7 @@ export const leverScrapedData: CatalogScrapedData = {
       nameEn: "Hiring Hero & KPI Strip",
       selector: "<section>",
       bbox: "1440 × 840px (y: 64px)",
-      img: "/catalog/lever/sections/02-section.jpg",
+      img: "/catalog/lever/sections/02-section.webp",
       noteZh: "72px 紧凑深墨绿粗体标题搭配白底高对比双按钮与三大量化成果指标。",
       noteEn: "72px deep-teal display headline paired with crisp dual CTAs and scannable KPI stats."
     },
@@ -111,7 +111,7 @@ export const leverScrapedData: CatalogScrapedData = {
       nameEn: "Industry Scale Logo Strip",
       selector: "<section>",
       bbox: "1440 × 485px (y: 4273px)",
-      img: "/catalog/lever/sections/03-section.jpg",
+      img: "/catalog/lever/sections/03-section.webp",
       noteZh: "浅灰白底面清晰展现 20+ 行业客户横标，连接深绿主带与评价区。",
       noteEn: "Airy white strip highlighting 20+ industry customers between teal suites and awards."
     },
@@ -122,7 +122,7 @@ export const leverScrapedData: CatalogScrapedData = {
       nameEn: "G2 Leader Awards Row",
       selector: "<section>",
       bbox: "1440 × 397px (y: 4758px)",
-      img: "/catalog/lever/sections/04-section.jpg",
+      img: "/catalog/lever/sections/04-section.webp",
       noteZh: "横向等距排布 G2 年度徽章，保持清晰低噪点企业级视觉秩序。",
       noteEn: "Balanced row of verified G2 Leader badges conveying calm enterprise authority."
     },
@@ -133,7 +133,7 @@ export const leverScrapedData: CatalogScrapedData = {
       nameEn: "Customer Quote Showcase",
       selector: "<section>",
       bbox: "1440 × 815px (y: 5155px)",
-      img: "/catalog/lever/sections/05-section.jpg",
+      img: "/catalog/lever/sections/05-section.webp",
       noteZh: "大留白居中引用卡片配淡薄荷细边框（#CCFBF1）突出真实 HR 主管证言。",
       noteEn: "Centered editorial testimonial framed by crisp #CCFBF1 borders and clear hierarchy."
     },
@@ -144,7 +144,7 @@ export const leverScrapedData: CatalogScrapedData = {
       nameEn: "Trending Reads Card Grid",
       selector: "<section>",
       bbox: "1440 × 765px (y: 5970px)",
-      img: "/catalog/lever/sections/06-section.jpg",
+      img: "/catalog/lever/sections/06-section.webp",
       noteZh: "三等列摄影封面卡片结合简洁摘要标签，保持明朗阅读节奏。",
       noteEn: "Three-column editorial resource cards uniting photography and concise summaries."
     }

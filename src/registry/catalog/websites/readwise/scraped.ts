@@ -10,7 +10,7 @@ export const readwiseScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://readwise.io/",
-      desktopImg: "/catalog/readwise/pages/home-desktop.jpg",
+      desktopImg: "/catalog/readwise/pages/home-desktop.webp",
       mobileImg: "/catalog/readwise/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -112,8 +112,8 @@ export const readwiseScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://readwise.io/pricing",
-      desktopImg: "/catalog/readwise/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/readwise/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/readwise/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/readwise/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -178,7 +178,7 @@ export const readwiseScrapedData: CatalogScrapedData = {
       nameEn: "Warm Paper Top Navbar",
       selector: "<header>",
       bbox: "1440 × 76px (y: 0px)",
-      img: "/catalog/readwise/sections/01-header.jpg",
+      img: "/catalog/readwise/sections/01-header.webp",
       noteZh: "76px 高米白顶栏承载品牌字标、三项精简导航与柔和砂石色登录胶囊。",
       noteEn: "76px warm-paper top bar housing the brand wordmark, compact navigation, and soft sand pill sign-in."
     },
@@ -189,7 +189,7 @@ export const readwiseScrapedData: CatalogScrapedData = {
       nameEn: "Teal Bar & Amber Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 76px)",
-      img: "/catalog/readwise/sections/02-hero.jpg",
+      img: "/catalog/readwise/sections/02-hero.webp",
       noteZh: "深青墨绿（#022F2E）新闻条与暖金光晕舞台形成高级书房冷暖对撞，突出 Source Serif 4 标题。",
       noteEn: "Deep forest-teal (#022F2E) strip contrasts against a glowing amber halo behind the Source Serif 4 headline."
     },
@@ -200,7 +200,7 @@ export const readwiseScrapedData: CatalogScrapedData = {
       nameEn: "Highlights & Recall Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1580px)",
-      img: "/catalog/readwise/sections/03-highlights.jpg",
+      img: "/catalog/readwise/sections/03-highlights.webp",
       noteZh: "纸感底板上嵌入 1px #DBD7CD 细框卡片与清晰界面截图，节奏轻盈舒适。",
       noteEn: "Hairline #DBD7CD cards set over #FBF9F3 paper pair crisp copy with focused reading-app previews."
     },
@@ -211,7 +211,7 @@ export const readwiseScrapedData: CatalogScrapedData = {
       nameEn: "Sync Tools Icon Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3050px)",
-      img: "/catalog/readwise/sections/04-sync.jpg",
+      img: "/catalog/readwise/sections/04-sync.webp",
       noteZh: "通过整齐克制的双排品牌图标阵列直观表达全平台高亮导入能力。",
       noteEn: "Clean centered two-row ecosystem strip summarizing multi-platform note and highlight syncing."
     },
@@ -222,7 +222,7 @@ export const readwiseScrapedData: CatalogScrapedData = {
       nameEn: "Amber Testimonials Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3890px)",
-      img: "/catalog/readwise/sections/05-testimonials.jpg",
+      img: "/catalog/readwise/sections/05-testimonials.webp",
       noteZh: "柔和橘珀渐变底面托起高可读白底社交口碑卡，赋予工具站温暖人文气息。",
       noteEn: "Warm amber wash elevates crisp white social proof cards, giving a utility product editorial warmth."
     },
@@ -233,7 +233,7 @@ export const readwiseScrapedData: CatalogScrapedData = {
       nameEn: "Closing CTA & Footer",
       selector: "<footer>",
       bbox: "1440 × 860px (y: 6685px)",
-      img: "/catalog/readwise/sections/06-footer.jpg",
+      img: "/catalog/readwise/sections/06-footer.webp",
       noteZh: "暖色渐变尾屏叠加简洁行动号召，底端平稳过渡至清爽多栏米白页脚。",
       noteEn: "Sunlit closing CTA band transitioning cleanly into a well-structured warm-paper sitemap footer."
     }

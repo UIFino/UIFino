@@ -10,7 +10,7 @@ export const whimsicalScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://whimsical.com/",
-      desktopImg: "/catalog/whimsical/pages/home-desktop.jpg",
+      desktopImg: "/catalog/whimsical/pages/home-desktop.webp",
       mobileImg: "/catalog/whimsical/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -99,8 +99,8 @@ export const whimsicalScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://whimsical.com/pricing",
-      desktopImg: "/catalog/whimsical/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/whimsical/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/whimsical/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/whimsical/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -175,7 +175,7 @@ export const whimsicalScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://whimsical.com/docs",
-      desktopImg: "/catalog/whimsical/pages/docs-desktop.jpg",
+      desktopImg: "/catalog/whimsical/pages/docs-desktop.webp",
       mobileImg: "/catalog/whimsical/pages/docs-mobile.jpg",
       anatomy: [
         {
@@ -267,7 +267,7 @@ export const whimsicalScrapedData: CatalogScrapedData = {
       nameEn: "Floating Rounded Header",
       selector: "<header>",
       bbox: "1440 × 76px (y: 0px)",
-      img: "/catalog/whimsical/sections/01-header.jpg",
+      img: "/catalog/whimsical/sections/01-header.webp",
       noteZh: "实测高 76px，在 #F7F7F8 浅灰底板上浮起纯白圆角导航条，左侧双菱形品牌标，右侧深紫黑（#220A33）12px 圆角注册按钮。",
       noteEn: "Measured 76px height floating white pill-bar over #F7F7F8 canvas, pairing the twin-diamond mark with a #220A33 12px-radius Sign up button."
     },
@@ -278,7 +278,7 @@ export const whimsicalScrapedData: CatalogScrapedData = {
       nameEn: "Lavender Mountain Hero Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 76px)",
-      img: "/catalog/whimsical/sections/02-div.jpg",
+      img: "/catalog/whimsical/sections/02-div.webp",
       noteZh: "约 36px 大圆角风景渐变画布承载 64px 700 字重居中大标题与嵌白圆箭头的深紫主按钮，下方浮出实时架构白板截图。",
       noteEn: "Large-radius pastel mountain backdrop framing a centered 64px bold white H1, dark arrow-pill CTA, and live whiteboard app canvas."
     },
@@ -289,7 +289,7 @@ export const whimsicalScrapedData: CatalogScrapedData = {
       nameEn: "Closing Gradient & Inset White Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 6763px)",
-      img: "/catalog/whimsical/sections/03-footer.jpg",
+      img: "/catalog/whimsical/sections/03-footer.webp",
       noteZh: "大圆角粉蓝渐变尾屏居中放置深紫黑大标题与白色反差按钮，下半部无缝嵌合纯白圆角四栏页脚容器。",
       noteEn: "Pastel dusk-gradient closing banner with deep-plum headline and white CTA seamlessly nesting the rounded 4-column white footer card."
     }

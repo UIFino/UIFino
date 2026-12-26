@@ -10,7 +10,7 @@ export const tailscaleScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://tailscale.com/",
-      desktopImg: "/catalog/tailscale/pages/home-desktop.jpg",
+      desktopImg: "/catalog/tailscale/pages/home-desktop.webp",
       mobileImg: "/catalog/tailscale/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -191,7 +191,7 @@ export const tailscaleScrapedData: CatalogScrapedData = {
       nameEn: "Dark Announcement Strip",
       selector: "<section>",
       bbox: "1440 × 54px (y: 0px)",
-      img: "/catalog/tailscale/sections/01-section.jpg",
+      img: "/catalog/tailscale/sections/01-section.webp",
       noteZh: "实测高 54px，深炭 #1F1E1E 底配全大写 MD IO 等宽字通告与下划线跳转链接。",
       noteEn: "Measured 54px #1F1E1E strip with uppercase MD IO monospace notice and underlined CTA."
     },
@@ -202,7 +202,7 @@ export const tailscaleScrapedData: CatalogScrapedData = {
       nameEn: "Sticky Navigation Header",
       selector: "<header>",
       bbox: "1440 × 74px (y: 54px)",
-      img: "/catalog/tailscale/sections/02-header.jpg",
+      img: "/catalog/tailscale/sections/02-header.webp",
       noteZh: "实测高 74px，左侧 3×3 节点点阵标，右侧 #1F1E1E 实心 8px 圆角注册按钮。",
       noteEn: "Measured 74px header pairing the 3x3 node dot mark with a solid #1F1E1E 8px-radius CTA."
     },
@@ -213,7 +213,7 @@ export const tailscaleScrapedData: CatalogScrapedData = {
       nameEn: "Hero & Terracotta Capability Deck",
       selector: "<div>",
       bbox: "1440 × 840px (y: 128px)",
-      img: "/catalog/tailscale/sections/03-div.jpg",
+      img: "/catalog/tailscale/sections/03-div.webp",
       noteZh: "64px Inter 中粗大标题居中排版，下方五列能力选项卡由 #D04841 砖红高亮激活态并联动客户端实景。",
       noteEn: "Centered 64px Inter headline over a 5-column capability bar with #D04841 active card and macOS client preview."
     },

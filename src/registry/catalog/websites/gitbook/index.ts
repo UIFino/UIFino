@@ -8,7 +8,7 @@ export const gitbookSpec: CatalogBrandSpec = {
   name: "GitBook",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/gitbook/cover.jpg",
+  coverImg: "/catalog/gitbook/cover.webp",
   logoUrl: "/catalog/gitbook/logo.png",
   platformLabel: "Web · Productivity",
   category: "Productivity",

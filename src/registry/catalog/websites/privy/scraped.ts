@@ -10,7 +10,7 @@ export const privyScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.privy.io/",
-      desktopImg: "/catalog/privy/pages/home-desktop.jpg",
+      desktopImg: "/catalog/privy/pages/home-desktop.webp",
       mobileImg: "/catalog/privy/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -99,7 +99,7 @@ export const privyScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.privy.io/pricing",
-      desktopImg: "/catalog/privy/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/privy/pages/pricing-desktop.webp",
       mobileImg: "/catalog/privy/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -178,7 +178,7 @@ export const privyScrapedData: CatalogScrapedData = {
       nameEn: "Split Hero & Embedded Wallet Card",
       selector: '<section class="hero-stage">',
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/privy/sections/01-main.jpg",
+      img: "/catalog/privy/sections/01-main.webp",
       noteZh: "纯净白画布左排 58px 紧凑无衬线主标，右侧以柔紫天空渐变容器承托真实嵌入式登录弹窗组件，底部附合作伙伴徽标带。",
       noteEn: "Pure white canvas pairing a tight 58px Acid Grotesk headline with a realistic embedded-wallet modal staged inside a soft indigo atmospheric card."
     },
@@ -189,7 +189,7 @@ export const privyScrapedData: CatalogScrapedData = {
       nameEn: "Programmable Money Bento Showcase",
       selector: '<section class="bento-grid">',
       bbox: "1440 × 840px (y: 860px)",
-      img: "/catalog/privy/sections/02-bento.jpg",
+      img: "/catalog/privy/sections/02-bento.webp",
       noteZh: "以 #F8F9FC 浅灰蓝与 #EBECFF 柔靛紫卡片交替组合，直观呈现钱包创建、余额流转与多链结算模块。",
       noteEn: "Alternates #F8F9FC cool-gray and #EBECFF pale-indigo bento tiles illustrating seamless onboarding, treasury flows, and multi-chain execution."
     },
@@ -200,7 +200,7 @@ export const privyScrapedData: CatalogScrapedData = {
       nameEn: "Scale Metrics & Ecosystem Cases",
       selector: '<section class="ecosystem-showcase">',
       bbox: "1440 × 840px (y: 2360px)",
-      img: "/catalog/privy/sections/03-ecosystem.jpg",
+      img: "/catalog/privy/sections/03-ecosystem.webp",
       noteZh: "四列高反差靛紫关键数据（200M+ 账户、$25B+ 交易量）紧接四张真实消费级与金融级产品落地卡片。",
       noteEn: "Four high-contrast indigo KPIs (200M+ accounts, $25B+ volume) directly above a 4-column showcase of live consumer and fintech deployments."
     },
@@ -211,7 +211,7 @@ export const privyScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Security & Trust Split",
       selector: '<section class="enterprise-security">',
       bbox: "1440 × 740px (y: 3440px)",
-      img: "/catalog/privy/sections/04-security.jpg",
+      img: "/catalog/privy/sections/04-security.webp",
       noteZh: "左侧淡紫半透明几何棱镜视觉象征硬件级隔离，右侧以极简细线分段阐述 SOC 2 合规、分片签名与零信任运维。",
       noteEn: "Pairs a translucent lavender architectural prism illustration on the left with hairline-divided SOC 2, key-sharding, and enclave security copy on the right."
     },
@@ -222,7 +222,7 @@ export const privyScrapedData: CatalogScrapedData = {
       nameEn: "Centered CTA & Minimal Footer",
       selector: "<footer>",
       bbox: "1440 × 1099px (y: 4180px)",
-      img: "/catalog/privy/sections/05-footer.jpg",
+      img: "/catalog/privy/sections/05-footer.webp",
       noteZh: "高留白收尾标题加极简黑色按钮自然过渡到四列清爽白底页脚，右下角锚定标志性球影 privy 字标。",
       noteEn: "Generous whitespace CTA band flowing into a restrained 4-column white sitemap footer punctuated by the signature orb Privy wordmark."
     }

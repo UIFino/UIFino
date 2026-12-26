@@ -10,8 +10,8 @@ export const ollamaScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://ollama.com/",
-      desktopImg: "/catalog/ollama/pages/home-desktop.jpg",
-      mobileImg: "/catalog/ollama/pages/home-mobile.jpg",
+      desktopImg: "/catalog/ollama/pages/home-desktop.webp",
+      mobileImg: "/catalog/ollama/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -50,7 +50,7 @@ export const ollamaScrapedData: CatalogScrapedData = {
       nameEn: "100% Pure White Single-Screen Manifesto & Black Pill CTA",
       selector: "<section>",
       bbox: "1440 × 820px (y: 0px)",
-      img: "/catalog/ollama/sections/hero.jpg",
+      img: "/catalog/ollama/sections/hero.webp",
       noteZh: "#FFFFFF 绝对纯白画布上零图片、零渐变、零阴影，用极致窄栏留白与 22px 冷静文字建立顶尖开源基础设施自信。",
       noteEn: "Absolute #FFFFFF canvas with zero gradients, shadows, or hero illustrations—signaling quiet open-source authority."
     },
@@ -61,7 +61,7 @@ export const ollamaScrapedData: CatalogScrapedData = {
       nameEn: "Three-Column Ecosystem Scale Metrics (9M+ / 1B+ / 200T+)",
       selector: "<section>",
       bbox: "1440 × 760px (y: 140px)",
-      img: "/catalog/ollama/sections/features.jpg",
+      img: "/catalog/ollama/sections/features.webp",
       noteZh: "仅用字号与留白排布月活、下载与每日 Token 处理量，不加任何卡片框线或图标装饰。",
       noteEn: "Displays monthly users, total downloads, and daily tokens with pure typography and zero bounding boxes."
     },
@@ -72,7 +72,7 @@ export const ollamaScrapedData: CatalogScrapedData = {
       nameEn: "Two-Row Minimal Monochrome Enterprise Adoption Strip",
       selector: "<section>",
       bbox: "1440 × 760px (y: 140px)",
-      img: "/catalog/ollama/sections/showcase.jpg",
+      img: "/catalog/ollama/sections/showcase.webp",
       noteZh: "统一灰度低对比排列 Meta、Microsoft、Intel、NASA、IBM、Visa 等采用机构徽标。",
       noteEn: "Displays muted grayscale marks for Meta, Microsoft, Intel, NASA, IBM, and Visa in disciplined alignment."
     },
@@ -83,7 +83,7 @@ export const ollamaScrapedData: CatalogScrapedData = {
       nameEn: "Single-Line Ultra-Minimal White Footer",
       selector: "<footer>",
       bbox: "1440 × 660px (y: 240px)",
-      img: "/catalog/ollama/sections/footer.jpg",
+      img: "/catalog/ollama/sections/footer.webp",
       noteZh: "底部仅一行极轻灰小字收束 Blog、Docs、GitHub、Discord、Privacy 与 Terms。",
       noteEn: "Closes with a whisper-quiet single row indexing Blog, Docs, GitHub, Discord, Privacy, and Terms."
     }

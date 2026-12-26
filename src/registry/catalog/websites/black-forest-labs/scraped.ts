@@ -10,7 +10,7 @@ export const blackForestLabsScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://bfl.ai/",
-      desktopImg: "/catalog/black-forest-labs/pages/home-desktop.jpg",
+      desktopImg: "/catalog/black-forest-labs/pages/home-desktop.webp",
       mobileImg: "/catalog/black-forest-labs/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -125,8 +125,8 @@ export const blackForestLabsScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://bfl.ai/pricing",
-      desktopImg: "/catalog/black-forest-labs/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/black-forest-labs/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/black-forest-labs/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/black-forest-labs/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -217,7 +217,7 @@ export const blackForestLabsScrapedData: CatalogScrapedData = {
       nameEn: "Triptych Hero & Navigation",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/black-forest-labs/sections/01-div.jpg",
+      img: "/catalog/black-forest-labs/sections/01-div.webp",
       noteZh: "山峰几何徽标与透明单行导航浮于三联高质量生成图像之上，下方落位 66.56px Instrument Sans 标题。",
       noteEn: "Peak geometric mark and transparent nav sit atop three editorial plates above a 66.56px Instrument Sans title."
     },
@@ -228,7 +228,7 @@ export const blackForestLabsScrapedData: CatalogScrapedData = {
       nameEn: "Platforms Dual-Card Showcase",
       selector: "<section>",
       bbox: "1440 × 820px (y: 920px)",
-      img: "/catalog/black-forest-labs/sections/04-platforms.jpg",
+      img: "/catalog/black-forest-labs/sections/04-platforms.webp",
       noteZh: "并列展示 01 Creative 与 02 Robotics 两大核心方向，序号采用冷峻浅灰极细排版。",
       noteEn: "Dual showcase plates contrasting 01 Creative and 02 Robotics with restrained typographic numbering."
     },
@@ -239,7 +239,7 @@ export const blackForestLabsScrapedData: CatalogScrapedData = {
       nameEn: "FLUX for Creative Grid",
       selector: "<section>",
       bbox: "1440 × 820px (y: 2430px)",
-      img: "/catalog/black-forest-labs/sections/05-creative.jpg",
+      img: "/catalog/black-forest-labs/sections/05-creative.webp",
       noteZh: "极暗森林绿表面承载影像生成卡片与微标签，秩序严密且完全无冗余装饰。",
       noteEn: "Deep pine-black surface framing FLUX image/video capability cards with crisp mono tags."
     },
@@ -250,7 +250,7 @@ export const blackForestLabsScrapedData: CatalogScrapedData = {
       nameEn: "Latest Research News Grid",
       selector: "<section>",
       bbox: "1440 × 740px (y: 4500px)",
-      img: "/catalog/black-forest-labs/sections/06-latest.jpg",
+      img: "/catalog/black-forest-labs/sections/06-latest.webp",
       noteZh: "等宽时间戳与 11px IBM Plex Mono 类别标整齐对齐三列研究发布卡。",
       noteEn: "Three-column publication grid indexed with 11px IBM Plex Mono dates and category labels."
     },
@@ -261,7 +261,7 @@ export const blackForestLabsScrapedData: CatalogScrapedData = {
       nameEn: "Build With Us CTA Band",
       selector: "<article>",
       bbox: "1440 × 840px (y: 4967px)",
-      img: "/catalog/black-forest-labs/sections/02-article.jpg",
+      img: "/catalog/black-forest-labs/sections/02-article.webp",
       noteZh: "留白克制的纯黑行动收束块，引导开发者接入 API 与企业部署。",
       noteEn: "Restrained pure-black conversion band directing developers to API and enterprise tracks."
     },
@@ -272,7 +272,7 @@ export const blackForestLabsScrapedData: CatalogScrapedData = {
       nameEn: "Forest-Textured Dark Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 6016px)",
-      img: "/catalog/black-forest-labs/sections/03-footer.jpg",
+      img: "/catalog/black-forest-labs/sections/03-footer.webp",
       noteZh: "黑森林航拍底纹叠染 #07130E 暗绿，白色几何徽标与全称落位左下角。",
       noteEn: "Aerial pine forest photography tinted #07130E behind clean sitemap columns and the white brand lockup."
     }

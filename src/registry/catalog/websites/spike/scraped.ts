@@ -11,7 +11,7 @@ export const spikeScrapedData: CatalogScrapedData = {
       path: "/",
       url: "https://www.spikenow.com/",
       desktopImg: "/catalog/spike/pages/home-desktop.jpg",
-      mobileImg: "/catalog/spike/pages/home-mobile.jpg",
+      mobileImg: "/catalog/spike/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const spikeScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing/",
       url: "https://www.spikenow.com/pricing/",
-      desktopImg: "/catalog/spike/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/spike/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/spike/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/spike/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -126,7 +126,7 @@ export const spikeScrapedData: CatalogScrapedData = {
       nameEn: "AI Email Hero Section",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/spike/sections/01-header.jpg",
+      img: "/catalog/spike/sections/01-header.webp",
       noteZh: "醒目粗体黑字配柔和紫白渐变背景，直观展现对话式邮件界面。",
       noteEn: "Bold black display headline over crisp white and subtle violet tint framing conversational mail."
     },
@@ -137,7 +137,7 @@ export const spikeScrapedData: CatalogScrapedData = {
       nameEn: "Dark Contrast AI Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1505px)",
-      img: "/catalog/spike/sections/02-header.jpg",
+      img: "/catalog/spike/sections/02-header.webp",
       noteZh: "纯黑高反差章节强调智能摘要、AI 回复与零噪音沟通体验。",
       noteEn: "High-contrast black storytelling section introducing AI summaries and rapid replies."
     },
@@ -148,7 +148,7 @@ export const spikeScrapedData: CatalogScrapedData = {
       nameEn: "Inbox Management Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4586px)",
-      img: "/catalog/spike/sections/03-header.jpg",
+      img: "/catalog/spike/sections/03-header.webp",
       noteZh: "柔薰衣草（#F0EBFA）底面轻托优先级邮件列表与快捷操作界面。",
       noteEn: "Soft lavender (#F0EBFA) stage spotlighting priority inbox sorting and quick actions."
     },
@@ -159,7 +159,7 @@ export const spikeScrapedData: CatalogScrapedData = {
       nameEn: "Team Channels Collaboration",
       selector: "<section>",
       bbox: "1440 × 900px (y: 3100px)",
-      img: "/catalog/spike/sections/04-collab.jpg",
+      img: "/catalog/spike/sections/04-collab.webp",
       noteZh: "冰蓝与浅薄荷卡片区隔群聊、协同笔记与视频会议能力。",
       noteEn: "Pastel ice-blue and mint cards separating group chat, notes, and video calls."
     },
@@ -170,7 +170,7 @@ export const spikeScrapedData: CatalogScrapedData = {
       nameEn: "User Reviews & 52% Stat",
       selector: "<section>",
       bbox: "1440 × 900px (y: 5800px)",
-      img: "/catalog/spike/sections/05-reviews.jpg",
+      img: "/catalog/spike/sections/05-reviews.webp",
       noteZh: "结合真实用户头像引用与 52% 效率提升巨字建立信任。",
       noteEn: "Combines customer quotes with a bold 52% workplace productivity KPI."
     },
@@ -181,7 +181,7 @@ export const spikeScrapedData: CatalogScrapedData = {
       nameEn: "Closing CTA & Footer",
       selector: "<footer>",
       bbox: "1440 × 1394px (y: 7000px)",
-      img: "/catalog/spike/sections/06-footer.jpg",
+      img: "/catalog/spike/sections/06-footer.webp",
       noteZh: "醒目暗色收尾横幅衔接清晰多栏站点地图页脚。",
       noteEn: "Striking dark closing banner leading smoothly into the multi-column footer."
     }

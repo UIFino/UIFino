@@ -8,7 +8,7 @@ export const permitIoSpec: CatalogBrandSpec = {
   name: "Permit.io",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/permit-io/cover.jpg",
+  coverImg: "/catalog/permit-io/cover.webp",
   logoUrl: "/catalog/permit-io/logo.svg",
   platformLabel: "Web · Authorization API",
   category: "Security",

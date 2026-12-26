@@ -73,8 +73,8 @@ export const overleafScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login",
       url: "https://www.overleaf.com/login",
-      desktopImg: "/catalog/overleaf/pages/login-desktop.jpg",
-      mobileImg: "/catalog/overleaf/pages/login-mobile.jpg",
+      desktopImg: "/catalog/overleaf/pages/login-desktop.webp",
+      mobileImg: "/catalog/overleaf/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -113,7 +113,7 @@ export const overleafScrapedData: CatalogScrapedData = {
       nameEn: "LaTeX Command Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/overleaf/sections/01-hero.jpg",
+      img: "/catalog/overleaf/sections/01-hero.webp",
       noteZh: "极富学科幽默感的 \\begin{anything} 代码标语配 #098842 翠绿主按钮。",
       noteEn: "Playful \\begin{anything} headline paired with the #098842 emerald pill button and real editor mockup."
     },
@@ -124,7 +124,7 @@ export const overleafScrapedData: CatalogScrapedData = {
       nameEn: "Collaboration Features",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1800px)",
-      img: "/catalog/overleaf/sections/02-features.jpg",
+      img: "/catalog/overleaf/sections/02-features.webp",
       noteZh: "浅灰卡片清晰演示多人实时批注、历史版本回溯与公式补全。",
       noteEn: "Structured cards highlighting real-time collaboration, track changes, and seamless compilation."
     },
@@ -135,7 +135,7 @@ export const overleafScrapedData: CatalogScrapedData = {
       nameEn: "Forest-Green Quote Banner",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3300px)",
-      img: "/catalog/overleaf/sections/03-quote.jpg",
+      img: "/catalog/overleaf/sections/03-quote.webp",
       noteZh: "沉稳 #0F271A 森林暗绿横幅承接科研人员长文赞誉。",
       noteEn: "Deep #0F271A forest band delivering calm visual contrast for verified researcher endorsements."
     },
@@ -146,7 +146,7 @@ export const overleafScrapedData: CatalogScrapedData = {
       nameEn: "Journal Template Index",
       selector: "<section>",
       bbox: "1440 × 840px (y: 4900px)",
-      img: "/catalog/overleaf/sections/04-templates.jpg",
+      img: "/catalog/overleaf/sections/04-templates.webp",
       noteZh: "整齐罗列期刊投稿、学位论文、简历与海报四大高频学术模板。",
       noteEn: "Balanced category showcase surfacing journals, theses, CVs, and conference poster templates."
     },
@@ -157,7 +157,7 @@ export const overleafScrapedData: CatalogScrapedData = {
       nameEn: "Institutional Stories",
       selector: "<section>",
       bbox: "1440 × 840px (y: 6500px)",
-      img: "/catalog/overleaf/sections/05-orgs.jpg",
+      img: "/catalog/overleaf/sections/05-orgs.webp",
       noteZh: "实拍校园建筑配简洁数据说明全球三千万科研用户的协作网络。",
       noteEn: "Architectural campus photography underscoring global institutional adoption."
     },
@@ -168,7 +168,7 @@ export const overleafScrapedData: CatalogScrapedData = {
       nameEn: "Clean Academic Footer",
       selector: "<footer>",
       bbox: "1440 × 509px (y: 7998px)",
-      img: "/catalog/overleaf/sections/06-footer.jpg",
+      img: "/catalog/overleaf/sections/06-footer.webp",
       noteZh: "清爽整洁收束全部文档、社区、定价与隐私入口。",
       noteEn: "Structured footer organizing guides, templates, institutional plans, and legal links."
     }

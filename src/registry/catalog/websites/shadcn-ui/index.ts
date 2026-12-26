@@ -8,7 +8,7 @@ export const shadcnUiSpec: CatalogBrandSpec = {
   name: "shadcn/ui",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/shadcn-ui/cover.jpg",
+  coverImg: "/catalog/shadcn-ui/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M208 128L128 208" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="M192 40L40 192" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   platformLabel: "Web · DevTools",

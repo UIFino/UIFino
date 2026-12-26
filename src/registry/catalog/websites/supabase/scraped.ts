@@ -10,7 +10,7 @@ export const supabaseScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://supabase.com/",
-      desktopImg: "/catalog/supabase/pages/home-desktop.jpg",
+      desktopImg: "/catalog/supabase/pages/home-desktop.webp",
       mobileImg: "/catalog/supabase/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -188,8 +188,8 @@ export const supabaseScrapedData: CatalogScrapedData = {
       titleEn: "Blog & Releases",
       path: "/blog",
       url: "https://supabase.com/blog",
-      desktopImg: "/catalog/supabase/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/supabase/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/supabase/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/supabase/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -251,8 +251,8 @@ export const supabaseScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://supabase.com/docs",
-      desktopImg: "/catalog/supabase/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/supabase/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/supabase/pages/docs-desktop.webp",
+      mobileImg: "/catalog/supabase/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -304,7 +304,7 @@ export const supabaseScrapedData: CatalogScrapedData = {
       nameEn: "Crisp Light Top Header",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/supabase/sections/01-header.jpg",
+      img: "/catalog/supabase/sections/01-header.webp",
       noteZh: "实测高度 64px，浅白底配极细底线，右侧将 GitHub 115.7K 星标、白底描边 Sign in 与 #0E7E4E 翡翠绿主钮紧凑成组。",
       noteEn: "Measured 64px light header pairing brand bolt, 6 nav items, GitHub star count, outlined Sign in, and #0E7E4E primary CTA."
     },
@@ -315,7 +315,7 @@ export const supabaseScrapedData: CatalogScrapedData = {
       nameEn: "Split Hero & Bento Fold",
       selector: "<section>",
       bbox: "1440 × 836px (y: 64px)",
-      img: "/catalog/supabase/sections/02-hero.jpg",
+      img: "/catalog/supabase/sections/02-hero.webp",
       noteZh: "46px Manrope 双色主标题与右侧简介形成不对称张力，首屏下半区直接露出 3 列 Postgres / Auth / Edge Functions 卡片。",
       noteEn: "46px split-color Manrope display headline above the fold with immediate preview of the 3-column core capability bento."
     },
@@ -326,7 +326,7 @@ export const supabaseScrapedData: CatalogScrapedData = {
       nameEn: "Core Capability Wireframe Bento",
       selector: "<section>",
       bbox: "1440 × 820px (y: 340px)",
-      img: "/catalog/supabase/sections/03-section.jpg",
+      img: "/catalog/supabase/sections/03-section.webp",
       noteZh: "纯白 1px 细框大圆角卡片，以极淡线框几何图与等宽命令行（$ supabase functions deploy）替代厚重位图截图。",
       noteEn: "Crisp 1px hairline white cards pairing subtle wireframe diagrams and inline monospace CLI chips instead of heavy raster art."
     },
@@ -337,7 +337,7 @@ export const supabaseScrapedData: CatalogScrapedData = {
       nameEn: "Expandable Customer Story Accordion",
       selector: "<section>",
       bbox: "1440 × 820px (y: 4120px)",
-      img: "/catalog/supabase/sections/04-section.jpg",
+      img: "/catalog/supabase/sections/04-section.webp",
       noteZh: "大面积留白中用单张高饱和渐变展开卡与 4 条深色竖条手风琴形成强烈节奏对比，是全站唯一的高饱和视觉焦点。",
       noteEn: "High-contrast expandable customer story card paired with 4 collapsed vertical brand strips as a deliberate focal accent."
     },
@@ -348,7 +348,7 @@ export const supabaseScrapedData: CatalogScrapedData = {
       nameEn: "4-Tier Monospace Pricing Cards",
       selector: "<section>",
       bbox: "1440 × 830px (/pricing y: 70px)",
-      img: "/catalog/supabase/sections/05-pricing-tiers.jpg",
+      img: "/catalog/supabase/sections/05-pricing-tiers.webp",
       noteZh: "Free / Pro / Team / Enterprise 四列等宽排布，Pro 列以浅绿 Most Popular 标签与唯一 #0E7E4E 实心钮建立清晰转化焦点。",
       noteEn: "4-column tier matrix highlighting Pro with a soft green badge, elevated card frame, and the sole solid #0E7E4E CTA."
     },
@@ -359,7 +359,7 @@ export const supabaseScrapedData: CatalogScrapedData = {
       nameEn: "6-Column Sitemap & Subscribe Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 6851px)",
-      img: "/catalog/supabase/sections/06-footer.jpg",
+      img: "/catalog/supabase/sections/06-footer.webp",
       noteZh: "浅灰顶分割线下分列左侧品牌订阅区与右侧 6 列全站导航，全员保持 14px 克制灰字与宽松行距。",
       noteEn: "Clean hairline top divider separating the brand newsletter column from 6 spacious navigation columns."
     }

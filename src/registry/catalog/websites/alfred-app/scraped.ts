@@ -10,7 +10,7 @@ export const alfredAppScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.alfredapp.com/",
-      desktopImg: "/catalog/alfred-app/pages/home-desktop.jpg",
+      desktopImg: "/catalog/alfred-app/pages/home-desktop.webp",
       mobileImg: "/catalog/alfred-app/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -115,7 +115,7 @@ export const alfredAppScrapedData: CatalogScrapedData = {
       nameEn: "Alfred 6 Violet Hero",
       selector: "<section>",
       bbox: "1440 × 775px (y: 0px)",
-      img: "/catalog/alfred-app/sections/01-header.jpg",
+      img: "/catalog/alfred-app/sections/01-header.webp",
       noteZh: "饱满的 #5C1F87 紫底搭配巨幅 92.8px 标题与极简白底下载按钮。",
       noteEn: "Bold #5C1F87 royal-violet banner framed by the 92.8px headline and crisp bowler hat icon."
     },
@@ -126,7 +126,7 @@ export const alfredAppScrapedData: CatalogScrapedData = {
       nameEn: "Understated Search Box",
       selector: "<section>",
       bbox: "1440 × 682px (y: 775px)",
-      img: "/catalog/alfred-app/sections/02-section.jpg",
+      img: "/catalog/alfred-app/sections/02-section.webp",
       noteZh: "暗炭灰舞台凸显极简浮层搜索框，清晰传达键盘效率哲学。",
       noteEn: "Matte charcoal stage spotlighting the signature keyboard-first search bar."
     },
@@ -137,7 +137,7 @@ export const alfredAppScrapedData: CatalogScrapedData = {
       nameEn: "Dark UI Collage Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1457px)",
-      img: "/catalog/alfred-app/sections/03-section.jpg",
+      img: "/catalog/alfred-app/sections/03-section.webp",
       noteZh: "斜向叠加多组原生 macOS 暗色窗口，兼具工具密度与光影秩序。",
       noteEn: "Dynamic fan of dark macOS app frames conveying deep capability with polish."
     },
@@ -148,7 +148,7 @@ export const alfredAppScrapedData: CatalogScrapedData = {
       nameEn: "Extend & Automate Band",
       selector: "<section>",
       bbox: "1440 × 470px (y: 2323px)",
-      img: "/catalog/alfred-app/sections/04-section.jpg",
+      img: "/catalog/alfred-app/sections/04-section.webp",
       noteZh: "简洁分栏阐述无代码节点工作流连接系统与 Web 服务能力。",
       noteEn: "Focused split layout outlining visual node-based automation and hotkey triggers."
     },
@@ -159,7 +159,7 @@ export const alfredAppScrapedData: CatalogScrapedData = {
       nameEn: "Productivity Icon Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2793px)",
-      img: "/catalog/alfred-app/sections/05-section.jpg",
+      img: "/catalog/alfred-app/sections/05-section.webp",
       noteZh: "深灰底配细腻湖青（#30A4B9）线性图标，清晰归类数十项核心功能。",
       noteEn: "Crisp dark matrix accented with #30A4B9 teal line icons indexing core utilities."
     },
@@ -170,7 +170,7 @@ export const alfredAppScrapedData: CatalogScrapedData = {
       nameEn: "Handcrafted & Privacy Strip",
       selector: "<section>",
       bbox: "1440 × 563px (y: 5038px)",
-      img: "/catalog/alfred-app/sections/06-section.jpg",
+      img: "/catalog/alfred-app/sections/06-section.webp",
       noteZh: "三枚精致盾牌与闪电图标强化原生性能、无云端追踪与本地隐私。",
       noteEn: "Three crisp monochrome badges reinforcing native speed and local-first privacy."
     }

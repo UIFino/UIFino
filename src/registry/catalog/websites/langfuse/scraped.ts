@@ -10,8 +10,8 @@ export const langfuseScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://langfuse.com/",
-      desktopImg: "/catalog/langfuse/pages/home-desktop.jpg",
-      mobileImg: "/catalog/langfuse/pages/home-mobile.jpg",
+      desktopImg: "/catalog/langfuse/pages/home-desktop.webp",
+      mobileImg: "/catalog/langfuse/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -135,8 +135,8 @@ export const langfuseScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://langfuse.com/pricing",
-      desktopImg: "/catalog/langfuse/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/langfuse/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/langfuse/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/langfuse/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -203,8 +203,8 @@ export const langfuseScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://langfuse.com/docs",
-      desktopImg: "/catalog/langfuse/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/langfuse/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/langfuse/pages/docs-desktop.webp",
+      mobileImg: "/catalog/langfuse/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -255,7 +255,7 @@ export const langfuseScrapedData: CatalogScrapedData = {
       nameEn: "3-Column Workbench & Highlighter-Yellow Hero",
       selector: "<section>",
       bbox: "1440 × 820px (y: 0px)",
-      img: "/catalog/langfuse/sections/hero.jpg",
+      img: "/catalog/langfuse/sections/hero.webp",
       noteZh: "#EDEDE8 暖石底板搭配 1px 建筑制图细线与十字角标，68px f37Analog 标题以荧光黄高亮笔底衬突出，三栏左右分别固定社区动态与页面目录。",
       noteEn: "#EDEDE8 warm stone canvas with 1px drafting hairlines, corner crosshairs, 68px f37Analog text over neon-yellow highlighter marks, and persistent stats/TOC rails."
     },
@@ -266,7 +266,7 @@ export const langfuseScrapedData: CatalogScrapedData = {
       nameEn: "LLM Trace & Observability Workbench Section",
       selector: "<section>",
       bbox: "1440 × 780px (y: 2050px)",
-      img: "/catalog/langfuse/sections/features.jpg",
+      img: "/catalog/langfuse/sections/features.webp",
       noteZh: "在 #F6F6F3 极淡纸面框内嵌入结构化调用树与成本延迟面板，体现极低视觉噪音的精密工程秩序。",
       noteEn: "Embeds structured trace trees and cost/latency inspection inside crisp #F6F6F3 drafting panels."
     },
@@ -277,7 +277,7 @@ export const langfuseScrapedData: CatalogScrapedData = {
       nameEn: "Integrated Evals & Prompt Engineering Grid",
       selector: "<section>",
       bbox: "1440 × 780px (y: 4510px)",
-      img: "/catalog/langfuse/sections/showcase.jpg",
+      img: "/catalog/langfuse/sections/showcase.webp",
       noteZh: "延续 2px 锐利直角与细线分隔美学，直观对照多模型评估得分与提示词灰度版本。",
       noteEn: "Maintains sharp 2px geometry and hairline dividers across evaluation scorecards and prompt versioning."
     },
@@ -288,7 +288,7 @@ export const langfuseScrapedData: CatalogScrapedData = {
       nameEn: "Warm Stone Architectural Grid Footer",
       selector: "<footer>",
       bbox: "1440 × 680px (y: 7520px)",
-      img: "/catalog/langfuse/sections/footer.jpg",
+      img: "/catalog/langfuse/sections/footer.webp",
       noteZh: "贯穿全页的建筑网格线在底部精准收束，链接开源仓库、合规认证与企业支持。",
       noteEn: "Closes the page-long architectural grid lines cleanly around open-source, compliance, and enterprise links."
     }

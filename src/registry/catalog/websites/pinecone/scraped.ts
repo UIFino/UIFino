@@ -10,8 +10,8 @@ export const pineconeScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.pinecone.io/",
-      desktopImg: "/catalog/pinecone/pages/home-desktop.jpg",
-      mobileImg: "/catalog/pinecone/pages/home-mobile.jpg",
+      desktopImg: "/catalog/pinecone/pages/home-desktop.webp",
+      mobileImg: "/catalog/pinecone/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -99,8 +99,8 @@ export const pineconeScrapedData: CatalogScrapedData = {
       titleEn: "Features",
       path: "/product/",
       url: "https://www.pinecone.io/product/",
-      desktopImg: "/catalog/pinecone/pages/features-desktop.jpg",
-      mobileImg: "/catalog/pinecone/pages/features-mobile.jpg",
+      desktopImg: "/catalog/pinecone/pages/features-desktop.webp",
+      mobileImg: "/catalog/pinecone/pages/features-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -165,7 +165,7 @@ export const pineconeScrapedData: CatalogScrapedData = {
       nameEn: "Strip & Sharp Global Header",
       selector: "<header>",
       bbox: "1440 × 107px (y: 0px)",
-      img: "/catalog/pinecone/sections/01-header.jpg",
+      img: "/catalog/pinecone/sections/01-header.webp",
       noteZh: "顶部电蓝/暖灰通告衔接 1px #E7E5E4 底边主导航与 0px 直角电蓝注册键。",
       noteEn: "Slim announcement strip paired with a crisp 1px #E7E5E4 ruled bar and 0px #002BFF button."
     },
@@ -176,7 +176,7 @@ export const pineconeScrapedData: CatalogScrapedData = {
       nameEn: "Agent Memory Display Hero",
       selector: "<section>",
       bbox: "1440 × 496px (y: 107px)",
-      img: "/catalog/pinecone/sections/02-section.jpg",
+      img: "/catalog/pinecone/sections/02-section.webp",
       noteZh: "44px 紧凑粗体主标题配淡蓝几何光晕背景与高辨识 #002BFF 主按钮。",
       noteEn: "44px tight bold title framed over a subtle blueprint wash and solid #002BFF action."
     },
@@ -187,7 +187,7 @@ export const pineconeScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Logo Bar",
       selector: "<section>",
       bbox: "1440 × 83px (y: 603px)",
-      img: "/catalog/pinecone/sections/03-section.jpg",
+      img: "/catalog/pinecone/sections/03-section.webp",
       noteZh: "紧凑单行排布核心企业客户黑白标志强化信任背书。",
       noteEn: "Minimal monochrome customer logo row anchoring the light engineering canvas."
     },
@@ -198,7 +198,7 @@ export const pineconeScrapedData: CatalogScrapedData = {
       nameEn: "One API Key Panel",
       selector: "<div>",
       bbox: "1440 × 543px (y: 686px)",
-      img: "/catalog/pinecone/sections/04-div.jpg",
+      img: "/catalog/pinecone/sections/04-div.webp",
       noteZh: "极简直角边框组织代码示例与多场景检索调用演示。",
       noteEn: "Crisp sharp-cornered container framing API examples and retrieval workflows."
     },
@@ -209,7 +209,7 @@ export const pineconeScrapedData: CatalogScrapedData = {
       nameEn: "Scale Cost-Performance Band",
       selector: "<section>",
       bbox: "1440 × 479px (y: 1229px)",
-      img: "/catalog/pinecone/sections/05-section.jpg",
+      img: "/catalog/pinecone/sections/05-section.webp",
       noteZh: "清爽暖灰细框配清晰电蓝强调柱对比延迟与成本指标。",
       noteEn: "Warm #E7E5E4 hairline frames showcasing cost and latency benchmarks with cobalt accents."
     },
@@ -220,7 +220,7 @@ export const pineconeScrapedData: CatalogScrapedData = {
       nameEn: "Knowledge Engine Capabilities",
       selector: "<section>",
       bbox: "1440 × 761px (y: 1708px)",
-      img: "/catalog/pinecone/sections/06-section.jpg",
+      img: "/catalog/pinecone/sections/06-section.webp",
       noteZh: "整齐双/三栏结构呈现治理、多租户隔离与高并发检索。",
       noteEn: "Structured capability layout detailing enterprise governance, multi-tenancy, and retrieval speed."
     }

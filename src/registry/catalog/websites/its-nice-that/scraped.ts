@@ -86,7 +86,7 @@ export const itsNiceThatScrapedData: CatalogScrapedData = {
       titleEn: "Features",
       path: "/features",
       url: "https://www.itsnicethat.com/features",
-      desktopImg: "/catalog/its-nice-that/pages/features-desktop.jpg",
+      desktopImg: "/catalog/its-nice-that/pages/features-desktop.webp",
       mobileImg: "/catalog/its-nice-that/pages/features-mobile.jpg",
       anatomy: [
         {
@@ -139,7 +139,7 @@ export const itsNiceThatScrapedData: CatalogScrapedData = {
       nameEn: "Apricot Strip & White Masthead",
       selector: "<header>",
       bbox: "1440 × 155px (y: 0px)",
-      img: "/catalog/its-nice-that/sections/01-header.jpg",
+      img: "/catalog/its-nice-that/sections/01-header.webp",
       noteZh: "#FFEDD1 暖杏子品牌导航条搭配纯净白底 It's Nice That 报头。",
       noteEn: "Warm #FFEDD1 apricot sister-brand strip paired with the crisp white It's Nice That masthead."
     },
@@ -150,7 +150,7 @@ export const itsNiceThatScrapedData: CatalogScrapedData = {
       nameEn: "Review of the Year Hero",
       selector: "<article>",
       bbox: "1440 × 840px (y: 380px)",
-      img: "/catalog/its-nice-that/sections/02-article.jpg",
+      img: "/catalog/its-nice-that/sections/02-article.webp",
       noteZh: "居中大比例定制插画封面配简约无衬线标题与导语。",
       noteEn: "Centered custom cover illustration paired with a crisp editorial title."
     },
@@ -161,7 +161,7 @@ export const itsNiceThatScrapedData: CatalogScrapedData = {
       nameEn: "The Nice Feed Band",
       selector: "<section>",
       bbox: "1440 × 820px (y: 2600px)",
-      img: "/catalog/its-nice-that/sections/04-nice-feed.jpg",
+      img: "/catalog/its-nice-that/sections/04-nice-feed.webp",
       noteZh: "高辨识度字体与鲜明色块穿插呈现全球最新视觉文化事件。",
       noteEn: "Expressive typography and vivid visual cards curating global design culture."
     },
@@ -172,7 +172,7 @@ export const itsNiceThatScrapedData: CatalogScrapedData = {
       nameEn: "Pastel Feature Chapter",
       selector: "<section>",
       bbox: "1440 × 820px (y: 5400px)",
-      img: "/catalog/its-nice-that/sections/05-pastels.jpg",
+      img: "/catalog/its-nice-that/sections/05-pastels.webp",
       noteZh: "柔粉与天青色块赋予页面强烈翻阅乐趣与青春活力。",
       noteEn: "Blush pink and pastel washes energizing mid-page editorial storytelling."
     },
@@ -183,7 +183,7 @@ export const itsNiceThatScrapedData: CatalogScrapedData = {
       nameEn: "Apricot Featured Stories",
       selector: "<section>",
       bbox: "1440 × 820px (y: 7800px)",
-      img: "/catalog/its-nice-that/sections/06-featured.jpg",
+      img: "/catalog/its-nice-that/sections/06-featured.webp",
       noteZh: "精致方形裁切作品配温暖杏色与纯白底板层次分明。",
       noteEn: "Sharp square editorial thumbnails balanced against warm neutral spacing."
     },
@@ -194,7 +194,7 @@ export const itsNiceThatScrapedData: CatalogScrapedData = {
       nameEn: "Charcoal Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 790px (y: 11483px)",
-      img: "/catalog/its-nice-that/sections/03-footer.jpg",
+      img: "/catalog/its-nice-that/sections/03-footer.webp",
       noteZh: "沉稳深炭底板整齐承载刊物栏目、法律与订阅链接。",
       noteEn: "Steady charcoal footer framing magazine channels, events, and legal links."
     }

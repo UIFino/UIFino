@@ -73,7 +73,7 @@ export const umamiScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://umami.is/pricing",
-      desktopImg: "/catalog/umami/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/umami/pages/pricing-desktop.webp",
       mobileImg: "/catalog/umami/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -123,8 +123,8 @@ export const umamiScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://umami.is/docs",
-      desktopImg: "/catalog/umami/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/umami/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/umami/pages/docs-desktop.webp",
+      mobileImg: "/catalog/umami/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -176,7 +176,7 @@ export const umamiScrapedData: CatalogScrapedData = {
       nameEn: "58px Frosted Light Navbar",
       selector: "<header>",
       bbox: "1440 × 58px (y: 0px)",
-      img: "/catalog/umami/sections/01-header.jpg",
+      img: "/catalog/umami/sections/01-header.webp",
       noteZh: "紧凑 58px 磨砂玻璃顶栏配纯黑胶囊 Sign up 按钮，克制高效。",
       noteEn: "Sleek 58px blurred navbar capped by a sharp monochrome Sign up pill."
     },
@@ -187,7 +187,7 @@ export const umamiScrapedData: CatalogScrapedData = {
       nameEn: "Tight Mono Hero & Dashboard",
       selector: "<div>",
       bbox: "1440 × 840px (y: 58px)",
-      img: "/catalog/umami/sections/02-div.jpg",
+      img: "/catalog/umami/sections/02-div.webp",
       noteZh: "70px -0.06em 超紧凑 Inter 标题直入纯白分析看板界面。",
       noteEn: "70px -0.06em Inter display title floating above a crisp white dashboard frame."
     },
@@ -198,7 +198,7 @@ export const umamiScrapedData: CatalogScrapedData = {
       nameEn: "Funnels & Traffic Panels",
       selector: "<section>",
       bbox: "1440 × 1608px (y: 2364px)",
-      img: "/catalog/umami/sections/04-features.jpg",
+      img: "/catalog/umami/sections/04-features.webp",
       noteZh: "中性灰白卡片矩阵清晰呈现用户路径、设备分布与渠道分析。",
       noteEn: "Architectural monochrome tiles presenting funnels, devices, and referral charts."
     },
@@ -209,7 +209,7 @@ export const umamiScrapedData: CatalogScrapedData = {
       nameEn: "Dark Privacy-First Band",
       selector: "<section>",
       bbox: "1440 × 1324px (y: 6337px)",
-      img: "/catalog/umami/sections/05-privacy.jpg",
+      img: "/catalog/umami/sections/05-privacy.webp",
       noteZh: "全幅 #0A0A0A 深墨背景突出无 Cookie 与 GDPR 合规主张。",
       noteEn: "Stark #0A0A0A contrast module highlighting cookie-free privacy compliance."
     },
@@ -220,7 +220,7 @@ export const umamiScrapedData: CatalogScrapedData = {
       nameEn: "Clean Open-Source CTA",
       selector: "<section>",
       bbox: "1440 × 851px (y: 7661px)",
-      img: "/catalog/umami/sections/06-cta.jpg",
+      img: "/catalog/umami/sections/06-cta.webp",
       noteZh: "留白充沛的居中号召句配纯黑实心胶囊与描边次按钮。",
       noteEn: "Airy centered conversion prompt pairing solid black and subtle ghost pills."
     },
@@ -231,7 +231,7 @@ export const umamiScrapedData: CatalogScrapedData = {
       nameEn: "Clean Directory Footer",
       selector: "<footer>",
       bbox: "1440 × 433px (y: 9026px)",
-      img: "/catalog/umami/sections/03-footer.jpg",
+      img: "/catalog/umami/sections/03-footer.webp",
       noteZh: "浅灰细线收束五列文档与社区目录，零冗余视觉噪声。",
       noteEn: "Tidy hairline-ruled footer organizing product, docs, and open-source links."
     }

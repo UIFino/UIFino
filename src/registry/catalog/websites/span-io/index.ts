@@ -8,7 +8,7 @@ export const spanIoSpec: CatalogBrandSpec = {
   name: "SPAN",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/span-io/cover.jpg",
+  coverImg: "/catalog/span-io/cover.webp",
   logoUrl: "/catalog/span-io/logo.png",
   platformLabel: "Web · Hardware",
   category: "Hardware",

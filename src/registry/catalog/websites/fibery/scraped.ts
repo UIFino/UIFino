@@ -149,7 +149,7 @@ export const fiberyScrapedData: CatalogScrapedData = {
       titleEn: "Features",
       path: "/features",
       url: "https://fibery.io/features",
-      desktopImg: "/catalog/fibery/pages/features-desktop.jpg",
+      desktopImg: "/catalog/fibery/pages/features-desktop.webp",
       mobileImg: "/catalog/fibery/pages/features-mobile.jpg",
       anatomy: [
         {
@@ -202,7 +202,7 @@ export const fiberyScrapedData: CatalogScrapedData = {
       nameEn: "Warm Parchment Header",
       selector: "<header>",
       bbox: "1440 × 88px (y: 0px)",
-      img: "/catalog/fibery/sections/01-header.jpg",
+      img: "/catalog/fibery/sections/01-header.webp",
       noteZh: "温暖羊皮纸底色上的极客终端图标与 6px 焦橙按钮。",
       noteEn: "Retro-friendly terminal mark and 6px burnt-orange CTA on warm parchment."
     },
@@ -213,7 +213,7 @@ export const fiberyScrapedData: CatalogScrapedData = {
       nameEn: "Isometric Workspace Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 88px)",
-      img: "/catalog/fibery/sections/02-hero.jpg",
+      img: "/catalog/fibery/sections/02-hero.webp",
       noteZh: "64px 粗黑体标题配手工绘制彩色模块岛屿，辨识度极强。",
       noteEn: "64px extra-bold grotesque headline paired with a richly illustrated workspace map."
     },
@@ -224,7 +224,7 @@ export const fiberyScrapedData: CatalogScrapedData = {
       nameEn: "Linked Database Views",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2916px)",
-      img: "/catalog/fibery/sections/03-system.jpg",
+      img: "/catalog/fibery/sections/03-system.webp",
       noteZh: "展现灵活文档、反馈关系与自定义字段的真实产品界面。",
       noteEn: "Authentic previews of bi-directional entity links and flexible product views."
     },
@@ -235,7 +235,7 @@ export const fiberyScrapedData: CatalogScrapedData = {
       nameEn: "Slate-Teal Template Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5468px)",
-      img: "/catalog/fibery/sections/04-templates.jpg",
+      img: "/catalog/fibery/sections/04-templates.webp",
       noteZh: "低饱和 #3B758C 青灰底色形成舒适的视觉节奏锚点。",
       noteEn: "Muted #3B758C slate-teal chapter framing curated workflow templates."
     },
@@ -246,7 +246,7 @@ export const fiberyScrapedData: CatalogScrapedData = {
       nameEn: "Candid Reviews & Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 8263px)",
-      img: "/catalog/fibery/sections/05-reviews.jpg",
+      img: "/catalog/fibery/sections/05-reviews.webp",
       noteZh: "温暖桃粉与奶油边框承载诚实克制的用户口碑。",
       noteEn: "Warm peach and butter borders framing candid team testimonials."
     },
@@ -257,7 +257,7 @@ export const fiberyScrapedData: CatalogScrapedData = {
       nameEn: "Parchment Directory Footer",
       selector: "<footer>",
       bbox: "1440 × 1100px (y: 11051px)",
-      img: "/catalog/fibery/sections/06-footer.jpg",
+      img: "/catalog/fibery/sections/06-footer.webp",
       noteZh: "温暖统一的浅色底部导航收束全站。",
       noteEn: "Warm cohesive sitemap footer rounding out the playful nerd aesthetic."
     }

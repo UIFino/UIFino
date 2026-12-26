@@ -10,8 +10,8 @@ export const poolsideScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://poolside.ai/",
-      desktopImg: "/catalog/poolside/pages/home-desktop.jpg",
-      mobileImg: "/catalog/poolside/pages/home-mobile.jpg",
+      desktopImg: "/catalog/poolside/pages/home-desktop.webp",
+      mobileImg: "/catalog/poolside/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const poolsideScrapedData: CatalogScrapedData = {
       nameEn: "Agentic Coding Terminal Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/poolside/sections/01-div.jpg",
+      img: "/catalog/poolside/sections/01-div.webp",
       noteZh: "#FBFAF6 暖纸米白上陈列双色模型标签标题与锋利直角命令行窗口。",
       noteEn: "Warm #FBFAF6 cream hero displaying twin-accent model chips above the crisp CLI window."
     },
@@ -113,7 +113,7 @@ export const poolsideScrapedData: CatalogScrapedData = {
       nameEn: "Laguna Open-Weight Models",
       selector: "<section>",
       bbox: "1440 × 740px (y: 950px)",
-      img: "/catalog/poolside/sections/03-models.jpg",
+      img: "/catalog/poolside/sections/03-models.webp",
       noteZh: "双列细线卡片并排介绍 Laguna xs 与 m 模型参数和等宽吞吐指标。",
       noteEn: "Dual hairline cards detailing Laguna xs and m specs with crisp monospace indicators."
     },
@@ -124,7 +124,7 @@ export const poolsideScrapedData: CatalogScrapedData = {
       nameEn: "Open Research Article Grid",
       selector: "<section>",
       bbox: "1440 × 760px (y: 1760px)",
-      img: "/catalog/poolside/sections/04-research.jpg",
+      img: "/catalog/poolside/sections/04-research.webp",
       noteZh: "极简卡片整齐排列系统工程、推理内核与开源权重深度文章。",
       noteEn: "Editorial journal grid documenting inference systems, benchmarks, and model training."
     },
@@ -135,7 +135,7 @@ export const poolsideScrapedData: CatalogScrapedData = {
       nameEn: "Mission & Careers Triptych",
       selector: "<section>",
       bbox: "1440 × 760px (y: 2600px)",
-      img: "/catalog/poolside/sections/05-mission.jpg",
+      img: "/catalog/poolside/sections/05-mission.webp",
       noteZh: "极细线插画配克制文案，邀请工程师共建通用人工智能。",
       noteEn: "Airy fine-line illustrations inviting researchers and engineers to join the mission."
     },
@@ -146,7 +146,7 @@ export const poolsideScrapedData: CatalogScrapedData = {
       nameEn: "Watermark Wordmark Footer",
       selector: "<footer>",
       bbox: "1440 × 266px (y: 3524px)",
-      img: "/catalog/poolside/sections/02-footer.jpg",
+      img: "/catalog/poolside/sections/02-footer.webp",
       noteZh: "实测 266px 高，超淡暖灰 poolside 巨型字标收尾全站。",
       noteEn: "266px minimal footer anchored by a subtle full-width poolside watermark wordmark."
     }

@@ -8,7 +8,7 @@ export const functionHealthSpec: CatalogBrandSpec = {
   name: "Function Health",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/function-health/cover.jpg",
+  coverImg: "/catalog/function-health/cover.webp",
   logoUrl: "/catalog/function-health/logo.png",
   platformLabel: "Web · Preventive Biomarker & Longevity Health",
   category: "Health",

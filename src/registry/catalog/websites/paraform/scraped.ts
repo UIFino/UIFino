@@ -10,7 +10,7 @@ export const paraformScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.paraform.com/",
-      desktopImg: "/catalog/paraform/pages/home-desktop.jpg",
+      desktopImg: "/catalog/paraform/pages/home-desktop.webp",
       mobileImg: "/catalog/paraform/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -89,7 +89,7 @@ export const paraformScrapedData: CatalogScrapedData = {
       nameEn: "106px Banner & Header",
       selector: "<header>",
       bbox: "1440 × 106px (y: 0px)",
-      img: "/catalog/paraform/sections/01-header.jpg",
+      img: "/catalog/paraform/sections/01-header.webp",
       noteZh: "顶部精巧通告栏紧接极简无框导航条，与暗调首屏无缝融合。",
       noteEn: "Sleek announcement strip above a borderless global header merging over the hero photo."
     },
@@ -100,7 +100,7 @@ export const paraformScrapedData: CatalogScrapedData = {
       nameEn: "Serif Moody Photo Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 106px)",
-      img: "/catalog/paraform/sections/02-section.jpg",
+      img: "/catalog/paraform/sections/02-section.webp",
       noteZh: "暗调办公摄影衬托 50px 优雅衬线白字，克制高端极具辨识度。",
       noteEn: "Atmospheric workspace photography framing refined 50px white editorial serif typography."
     },
@@ -111,7 +111,7 @@ export const paraformScrapedData: CatalogScrapedData = {
       nameEn: "Recruiter Network & KPIs",
       selector: "<section>",
       bbox: "1440 × 540px (y: 1559px)",
-      img: "/catalog/paraform/sections/03-section.jpg",
+      img: "/catalog/paraform/sections/03-section.webp",
       noteZh: "淡薄荷灰白画布（#F5F8F6）以极简粗线条排布 10k+ 等核心规模数字。",
       noteEn: "Airy #F5F8F6 surface displaying crisp 10k+ recruiter network statistics."
     },
@@ -122,7 +122,7 @@ export const paraformScrapedData: CatalogScrapedData = {
       nameEn: "Centered Feature Divider",
       selector: "<section>",
       bbox: "1440 × 264px (y: 2099px)",
-      img: "/catalog/paraform/sections/04-section.jpg",
+      img: "/catalog/paraform/sections/04-section.webp",
       noteZh: "大留白居中衬线标题流畅衔接到客户证言与暗色章节。",
       noteEn: "Generous white space framing a centered serif transition heading."
     },
@@ -133,7 +133,7 @@ export const paraformScrapedData: CatalogScrapedData = {
       nameEn: "Customer Stories Gallery",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2363px)",
-      img: "/catalog/paraform/sections/05-section.jpg",
+      img: "/catalog/paraform/sections/05-section.webp",
       noteZh: "高质感真人职场肖像配简洁引用文本，增强创业团队信赖感。",
       noteEn: "Editorial team portraits paired with concise founder testimonials."
     },
@@ -144,7 +144,7 @@ export const paraformScrapedData: CatalogScrapedData = {
       nameEn: "Charcoal Placements Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3434px)",
-      img: "/catalog/paraform/sections/06-section.jpg",
+      img: "/catalog/paraform/sections/06-section.webp",
       noteZh: "整幅切换碳黑（#1A1A1A）配合微光赏金卡片与纪实肖像，拉满节奏张力。",
       noteEn: "Full-bleed #1A1A1A charcoal contrast highlighting placement speed and crisp UI cards."
     }

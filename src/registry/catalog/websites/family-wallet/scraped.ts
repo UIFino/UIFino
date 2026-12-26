@@ -10,8 +10,8 @@ export const familyWalletScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://family.co/",
-      desktopImg: "/catalog/family-wallet/pages/home-desktop.jpg",
-      mobileImg: "/catalog/family-wallet/pages/home-mobile.jpg",
+      desktopImg: "/catalog/family-wallet/pages/home-desktop.webp",
+      mobileImg: "/catalog/family-wallet/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const familyWalletScrapedData: CatalogScrapedData = {
       titleEn: "FAQs",
       path: "/faqs",
       url: "https://family.co/faqs",
-      desktopImg: "/catalog/family-wallet/pages/faqs-desktop.jpg",
-      mobileImg: "/catalog/family-wallet/pages/faqs-mobile.jpg",
+      desktopImg: "/catalog/family-wallet/pages/faqs-desktop.webp",
+      mobileImg: "/catalog/family-wallet/pages/faqs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -136,8 +136,8 @@ export const familyWalletScrapedData: CatalogScrapedData = {
       titleEn: "Blog",
       path: "/blog",
       url: "https://family.co/blog",
-      desktopImg: "/catalog/family-wallet/pages/blog-desktop.jpg",
-      mobileImg: "/catalog/family-wallet/pages/blog-mobile.jpg",
+      desktopImg: "/catalog/family-wallet/pages/blog-desktop.webp",
+      mobileImg: "/catalog/family-wallet/pages/blog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -186,8 +186,8 @@ export const familyWalletScrapedData: CatalogScrapedData = {
       titleEn: "Family Accounts",
       path: "/blog/why-family-accounts",
       url: "https://family.co/blog/why-family-accounts",
-      desktopImg: "/catalog/family-wallet/pages/account-desktop.jpg",
-      mobileImg: "/catalog/family-wallet/pages/account-mobile.jpg",
+      desktopImg: "/catalog/family-wallet/pages/account-desktop.webp",
+      mobileImg: "/catalog/family-wallet/pages/account-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -252,7 +252,7 @@ export const familyWalletScrapedData: CatalogScrapedData = {
       nameEn: "Scallop Stamp & Dual-Pill Navbar",
       selector: "<header>",
       bbox: "1440 × 94px (y: 0px)",
-      img: "/catalog/family-wallet/sections/01-header.jpg",
+      img: "/catalog/family-wallet/sections/01-header.webp",
       noteZh: "94px 纯白无边框顶栏，右侧为 32px 圆角燕麦暖灰登录钮与 #171717 炭黑主按钮。",
       noteEn: "94px borderless #FFFFFF topbar pairing the scalloped Family icon with 32px #F6F4EF and #171717 pills."
     },
@@ -263,7 +263,7 @@ export const familyWalletScrapedData: CatalogScrapedData = {
       nameEn: "Playful Geometric Mascot Hero",
       selector: "<section.SectionIntro>",
       bbox: "1440 × 554px (y: 95px)",
-      img: "/catalog/family-wallet/sections/02-section.jpg",
+      img: "/catalog/family-wallet/sections/02-section.webp",
       noteZh: "两侧散落天蓝花朵、绿豆与猫咪徽章，中央排印 68px 温润大标题与黑白双胶囊按钮。",
       noteEn: "68px friendly display headline flanked by colorful vector mascots above 48px-tall iOS download and video pills."
     },
@@ -274,7 +274,7 @@ export const familyWalletScrapedData: CatalogScrapedData = {
       nameEn: "Borderless #FBFAF9 5-Card Bento",
       selector: "<section.SectionExplore>",
       bbox: "1440 × 802px (y: 649px)",
-      img: "/catalog/family-wallet/sections/03-section.jpg",
+      img: "/catalog/family-wallet/sections/03-section.webp",
       noteZh: "左高右四的五宫格暖米卡片，分别承载深色动作菜单、绿底备份状态、蓝线进度与圆形表情徽章。",
       noteEn: "Asymmetric 5-card #FBFAF9 bento showcasing dark action sheets, green `Backing Up` pill, timeline steps, and avatars."
     },
@@ -285,7 +285,7 @@ export const familyWalletScrapedData: CatalogScrapedData = {
       nameEn: "Send, Receive & Swap 3-iPhone Stage",
       selector: "<section.SectionSendReceiveSwap>",
       bbox: "1440 × 708px (y: 1452px)",
-      img: "/catalog/family-wallet/sections/04-section.jpg",
+      img: "/catalog/family-wallet/sections/04-section.webp",
       noteZh: "三张暖米底座并列深色 iPhone 样机，直观对比联系人转账、居中品牌二维码与滑块闪兑。",
       noteEn: "Three #FBFAF9 pedestals framing dark iOS screens for contact Send, branded QR Receive, and $20 ETH Swap."
     },
@@ -296,7 +296,7 @@ export const familyWalletScrapedData: CatalogScrapedData = {
       nameEn: "Self-Custody Checklist & Blue Mascot",
       selector: "<section.SectionSafety>",
       bbox: "1440 × 730px (y: 5052px)",
-      img: "/catalog/family-wallet/sections/05-section.jpg",
+      img: "/catalog/family-wallet/sections/05-section.webp",
       noteZh: "左列五项天蓝对勾拆解无锁自托管承诺，右列天蓝邮票花角色悬浮多枚柔和浅蓝安全锁徽章。",
       noteEn: "2-column split pairing 5 sky-blue custody checkmarks with the smiling scalloped blue mascot and shield badges."
     },
@@ -307,7 +307,7 @@ export const familyWalletScrapedData: CatalogScrapedData = {
       nameEn: "Garden Callout & Clean White Footer",
       selector: "<footer-cta>",
       bbox: "1440 × 662px (y: 10653px)",
-      img: "/catalog/family-wallet/sections/06-footer.jpg",
+      img: "/catalog/family-wallet/sections/06-footer.webp",
       noteZh: "暖白收尾带右侧绽放小花蜜蜂与惬意蓝花吉祥物，底部为克制的三列浅灰导航。",
       noteEn: "Warm cream closing banner with garden character illustration above a minimalist 3-column #FFFFFF footer."
     }

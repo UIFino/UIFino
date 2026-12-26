@@ -10,8 +10,8 @@ export const rustLangScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.rust-lang.org/",
-      desktopImg: "/catalog/rust-lang/pages/home-desktop.jpg",
-      mobileImg: "/catalog/rust-lang/pages/home-mobile.jpg",
+      desktopImg: "/catalog/rust-lang/pages/home-desktop.webp",
+      mobileImg: "/catalog/rust-lang/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -115,7 +115,7 @@ export const rustLangScrapedData: CatalogScrapedData = {
       nameEn: "Slab Masthead & Yellow CTA",
       selector: "<div>",
       bbox: "1440 × 438px (y: 0px)",
-      img: "/catalog/rust-lang/sections/01-header.jpg",
+      img: "/catalog/rust-lang/sections/01-header.webp",
       noteZh: "纯白画布左排 96px Alfa Slab One 主标与版本链接，右侧以亮黄块锚定安装入口。",
       noteEn: "Uncluttered white masthead pairing 96px Alfa Slab One typography with a high-contrast #FFC832 Get Started CTA."
     },
@@ -126,7 +126,7 @@ export const rustLangScrapedData: CatalogScrapedData = {
       nameEn: "Emerald Core Pillars Band",
       selector: "<section>",
       bbox: "1440 × 483px (y: 438px)",
-      img: "/catalog/rust-lang/sections/02-section.jpg",
+      img: "/catalog/rust-lang/sections/02-section.webp",
       noteZh: "厚实 #0B7261 深松绿配合明黄装饰线，清爽陈列三大语言核心价值。",
       noteEn: "Solid #0B7261 emerald section underscored with crisp yellow rules presenting Rust's three pillars."
     },
@@ -137,7 +137,7 @@ export const rustLangScrapedData: CatalogScrapedData = {
       nameEn: "Indigo Four-Domain Showcase",
       selector: "<section>",
       bbox: "1440 × 680px (y: 921px)",
-      img: "/catalog/rust-lang/sections/03-section.jpg",
+      img: "/catalog/rust-lang/sections/03-section.webp",
       noteZh: "#2E2459 靛紫底块搭配绯红按钮整齐展示四大典型应用方向。",
       noteEn: "#2E2459 indigo block pairing line icons and crimson buttons across four primary engineering domains."
     },
@@ -148,7 +148,7 @@ export const rustLangScrapedData: CatalogScrapedData = {
       nameEn: "Production Adoption Statements",
       selector: "<section>",
       bbox: "1440 × 339px (y: 1601px)",
-      img: "/catalog/rust-lang/sections/04-section.jpg",
+      img: "/catalog/rust-lang/sections/04-section.webp",
       noteZh: "高留白过渡带以克制黑字引述强化企业级可靠性信任。",
       noteEn: "Airy white band reinforcing enterprise trust through clean adoption summaries."
     },
@@ -159,7 +159,7 @@ export const rustLangScrapedData: CatalogScrapedData = {
       nameEn: "Crimson Community Action Band",
       selector: "<section>",
       bbox: "1440 × 580px (y: 1940px)",
-      img: "/catalog/rust-lang/sections/05-section.jpg",
+      img: "/catalog/rust-lang/sections/05-section.webp",
       noteZh: "大胆 #A72145 绯红色块清晰导流学习文档、视频与开源贡献。",
       noteEn: "Bold #A72145 crimson band framing reading, video, and contribution pathways."
     },
@@ -170,7 +170,7 @@ export const rustLangScrapedData: CatalogScrapedData = {
       nameEn: "Open Source Thanks Section",
       selector: "<section>",
       bbox: "1440 × 489px (y: 2520px)",
-      img: "/catalog/rust-lang/sections/06-section.jpg",
+      img: "/catalog/rust-lang/sections/06-section.webp",
       noteZh: "回归纯白底配亮黄饰线，庄重致谢全球志愿者与赞助方。",
       noteEn: "Clean white closing band accented by yellow hairlines acknowledging global contributors."
     }

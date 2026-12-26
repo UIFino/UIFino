@@ -112,7 +112,7 @@ export const frontendMastersScrapedData: CatalogScrapedData = {
       titleEn: "Features",
       path: "/features/",
       url: "https://frontendmasters.com/features/",
-      desktopImg: "/catalog/frontend-masters/pages/features-desktop.jpg",
+      desktopImg: "/catalog/frontend-masters/pages/features-desktop.webp",
       mobileImg: "/catalog/frontend-masters/pages/features-mobile.jpg",
       anatomy: [
         {
@@ -175,8 +175,8 @@ export const frontendMastersScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login/",
       url: "https://frontendmasters.com/login/",
-      desktopImg: "/catalog/frontend-masters/pages/login-desktop.jpg",
-      mobileImg: "/catalog/frontend-masters/pages/login-mobile.jpg",
+      desktopImg: "/catalog/frontend-masters/pages/login-desktop.webp",
+      mobileImg: "/catalog/frontend-masters/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -228,7 +228,7 @@ export const frontendMastersScrapedData: CatalogScrapedData = {
       nameEn: "Frosted White Brand Navbar",
       selector: "<header>",
       bbox: "1440 × 65px (y: 0px)",
-      img: "/catalog/frontend-masters/sections/01-header.jpg",
+      img: "/catalog/frontend-masters/sections/01-header.webp",
       noteZh: "65px 轻量透明毛玻璃顶栏，左置醒目红 M 标，右配紧凑导航与 #D0342C 主行动按钮。",
       noteEn: "65px frosted white navigation bar uniting the crimson M wordmark, crisp links, and a 6px-radius #D0342C CTA."
     },
@@ -239,7 +239,7 @@ export const frontendMastersScrapedData: CatalogScrapedData = {
       nameEn: "Dark Hero & Faculty Portrait",
       selector: "<div>",
       bbox: "1440 × 679px (y: 65px)",
-      img: "/catalog/frontend-masters/sections/02-div.jpg",
+      img: "/catalog/frontend-masters/sections/02-div.webp",
       noteZh: "高反差深炭黑（#10131C）底面左侧排置 58px 粗体口号，右侧融入真实讲师录制特写。",
       noteEn: "High-contrast #10131C hero contrasting 58px bold display copy with authentic studio instructor photography."
     },
@@ -250,7 +250,7 @@ export const frontendMastersScrapedData: CatalogScrapedData = {
       nameEn: "Fundamentals for AI Grid",
       selector: "<section>",
       bbox: "1440 × 840px (y: 744px)",
-      img: "/catalog/frontend-masters/sections/03-section.jpg",
+      img: "/catalog/frontend-masters/sections/03-section.webp",
       noteZh: "纯净白底上以 42px 深墨大标引出三列浅灰圆角卡片，突出底层功底与 AI 代理协同价值。",
       noteEn: "Luminous white chapter anchored by a 42px headline and 3 crisp #F5F6FA feature panels."
     },
@@ -261,7 +261,7 @@ export const frontendMastersScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Faculty Proof",
       selector: "<section>",
       bbox: "1440 × 713px (y: 1753px)",
-      img: "/catalog/frontend-masters/sections/04-section.jpg",
+      img: "/catalog/frontend-masters/sections/04-section.webp",
       noteZh: "单色企业客户徽标与真实演播室课程画面左右呼应，直观树立资深工程教育壁垒。",
       noteEn: "Monochrome enterprise logos paired with real studio recording visuals underscoring practitioner rigor."
     },
@@ -272,7 +272,7 @@ export const frontendMastersScrapedData: CatalogScrapedData = {
       nameEn: "Trending Topics Dark Band",
       selector: "<section>",
       bbox: "1440 × 210px (y: 2466px)",
-      img: "/catalog/frontend-masters/sections/05-section.jpg",
+      img: "/catalog/frontend-masters/sections/05-section.webp",
       noteZh: "深炭黑过渡条带居中展示当前开发者最关注的工程主题，平滑切入榜首课程特辑。",
       noteEn: "Compact #10131C transitional banner introducing the month's most-studied engineering courses."
     },
@@ -283,7 +283,7 @@ export const frontendMastersScrapedData: CatalogScrapedData = {
       nameEn: "Featured #1 AI Course Card",
       selector: "<article>",
       bbox: "1440 × 658px (y: 2676px)",
-      img: "/catalog/frontend-masters/sections/06-article.jpg",
+      img: "/catalog/frontend-masters/sections/06-article.webp",
       noteZh: "深海蓝卡片配猩红编号与 JetBrains Mono 等宽课程时长（21h 33m），凸显专业课程体量。",
       noteEn: "Elevated dark showcase pairing crimson rank callouts with JetBrains Mono duration badges (21h 33m)."
     }

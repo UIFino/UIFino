@@ -10,8 +10,8 @@ export const spotheroScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://spothero.com/",
-      desktopImg: "/catalog/spothero/pages/home-desktop.jpg",
-      mobileImg: "/catalog/spothero/pages/home-mobile.jpg",
+      desktopImg: "/catalog/spothero/pages/home-desktop.webp",
+      mobileImg: "/catalog/spothero/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -115,7 +115,7 @@ export const spotheroScrapedData: CatalogScrapedData = {
       nameEn: "Crisp White Brand Header",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/spothero/sections/01-header.jpg",
+      img: "/catalog/spothero/sections/01-header.webp",
       noteZh: "64px 纯白顶栏，皇家蓝（#1271EB）SpotHero 字标醒目克制，无边框冗余装饰。",
       noteEn: "64px pure white bar anchored by the bold royal-blue SpotHero wordmark and minimal utility links."
     },
@@ -126,7 +126,7 @@ export const spotheroScrapedData: CatalogScrapedData = {
       nameEn: "Hero Search & 3-Step Ease",
       selector: "<section>",
       bbox: "1440 × 840px (y: 64px)",
-      img: "/catalog/spothero/sections/02-section.jpg",
+      img: "/catalog/spothero/sections/02-section.webp",
       noteZh: "40px Plus Jakarta Sans 半粗主标配简洁圆角检索栏与明亮出行人像，亲和实用。",
       noteEn: "40px semi-bold Plus Jakarta Sans headline paired with crisp input search controls and bright commuter imagery."
     },
@@ -137,7 +137,7 @@ export const spotheroScrapedData: CatalogScrapedData = {
       nameEn: "Driver Trust Proof Panel",
       selector: "<section>",
       bbox: "1440 × 573px (y: 1052px)",
-      img: "/catalog/spothero/sections/03-section.jpg",
+      img: "/catalog/spothero/sections/03-section.webp",
       noteZh: "浅雾灰（#F6F7F9）背景承载实拍司机肖像与 6px 圆角皇家蓝 Learn More 主钮。",
       noteEn: "Cool #F6F7F9 backdrop balancing human photography against a clean 6px #1271EB button."
     },
@@ -148,7 +148,7 @@ export const spotheroScrapedData: CatalogScrapedData = {
       nameEn: "Parking Scenario Photo Cards",
       selector: "<section>",
       bbox: "1440 × 676px (y: 1625px)",
-      img: "/catalog/spothero/sections/04-section.jpg",
+      img: "/catalog/spothero/sections/04-section.webp",
       noteZh: "整齐圆角摄影卡片分列机场、场馆与通勤场景，暗角文字反差清晰易读。",
       noteEn: "Rounded scenario cards for airports, events, and cities with clean bottom gradient scrims for white labels."
     },
@@ -159,7 +159,7 @@ export const spotheroScrapedData: CatalogScrapedData = {
       nameEn: "3-Step Booking Icon Flow",
       selector: "<section>",
       bbox: "1440 × 514px (y: 2301px)",
-      img: "/catalog/spothero/sections/05-section.jpg",
+      img: "/catalog/spothero/sections/05-section.webp",
       noteZh: "三列轻量矢量线框插画清晰讲解查位、比价、入场极速体验。",
       noteEn: "3-column line-art workflow diagram guiding drivers from search to parked in seconds."
     },
@@ -170,7 +170,7 @@ export const spotheroScrapedData: CatalogScrapedData = {
       nameEn: "Reservation Guarantee Split",
       selector: "<section>",
       bbox: "1440 × 573px (y: 2815px)",
-      img: "/catalog/spothero/sections/06-section.jpg",
+      img: "/catalog/spothero/sections/06-section.webp",
       noteZh: "温暖人像与简练清单结合，消除出行预订顾虑。",
       noteEn: "Trust-focused split band pairing friendly photography with clear booking guarantee bullets."
     }

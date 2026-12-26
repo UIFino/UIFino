@@ -99,7 +99,7 @@ export const todoistScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.todoist.com/pricing",
-      desktopImg: "/catalog/todoist/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/todoist/pages/pricing-desktop.webp",
       mobileImg: "/catalog/todoist/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -165,7 +165,7 @@ export const todoistScrapedData: CatalogScrapedData = {
       nameEn: "Warm Ivory Global Header",
       selector: "<header>",
       bbox: "1440 × 88px (y: 0px)",
-      img: "/catalog/todoist/sections/01-header.jpg",
+      img: "/catalog/todoist/sections/01-header.webp",
       noteZh: "88px 轻量无框导航配经典珊瑚红徽标与 8px 圆角主行动钮。",
       noteEn: "88px borderless header anchoring the coral-red logo mark and 8px CTA."
     },
@@ -176,7 +176,7 @@ export const todoistScrapedData: CatalogScrapedData = {
       nameEn: "Task System Hero",
       selector: "<div>",
       bbox: "1440 × 840px (y: 88px)",
-      img: "/catalog/todoist/sections/02-div.jpg",
+      img: "/catalog/todoist/sections/02-div.webp",
       noteZh: "克制 55px 标题直达清爽待办界面预览。",
       noteEn: "Composed 55px headline centered above an authentic calm task manager preview."
     },
@@ -187,7 +187,7 @@ export const todoistScrapedData: CatalogScrapedData = {
       nameEn: "Soft Cloud Narrative",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1670px)",
-      img: "/catalog/todoist/sections/03-header.jpg",
+      img: "/catalog/todoist/sections/03-header.webp",
       noteZh: "以温润水彩风效率插画引出轻松无负担的工作流理念。",
       noteEn: "Gentle watercolor-inspired illustration framing stress-free task capture."
     },
@@ -198,7 +198,7 @@ export const todoistScrapedData: CatalogScrapedData = {
       nameEn: "Stack Integration Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3579px)",
-      img: "/catalog/todoist/sections/04-stack.jpg",
+      img: "/catalog/todoist/sections/04-stack.webp",
       noteZh: "以柔黄、柔桃与薄荷淡彩区块承载邮件及日历同步演示。",
       noteEn: "Soft cream, peach, and mint washes framing email and calendar workflows."
     },
@@ -209,7 +209,7 @@ export const todoistScrapedData: CatalogScrapedData = {
       nameEn: "Team Collaboration Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 5895px)",
-      img: "/catalog/todoist/sections/05-team.jpg",
+      img: "/catalog/todoist/sections/05-team.webp",
       noteZh: "展示个人待办与小型团队项目看板的无缝衔接。",
       noteEn: "Highlights shared team workspaces alongside serene personal checklists."
     },
@@ -220,7 +220,7 @@ export const todoistScrapedData: CatalogScrapedData = {
       nameEn: "Closing CTA & Light Footer",
       selector: "<footer>",
       bbox: "1440 × 1100px (y: 9427px)",
-      img: "/catalog/todoist/sections/06-footer.jpg",
+      img: "/catalog/todoist/sections/06-footer.webp",
       noteZh: "温暖简洁的底部转化语衔接多列浅色站点目录。",
       noteEn: "Calm closing conversion band flowing into the warm-paper directory footer."
     }

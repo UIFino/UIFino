@@ -10,8 +10,8 @@ export const dragonflyScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.dragonflydb.io/",
-      desktopImg: "/catalog/dragonfly/pages/home-desktop.jpg",
-      mobileImg: "/catalog/dragonfly/pages/home-mobile.jpg",
+      desktopImg: "/catalog/dragonfly/pages/home-desktop.webp",
+      mobileImg: "/catalog/dragonfly/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -116,8 +116,8 @@ export const dragonflyScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.dragonflydb.io/pricing",
-      desktopImg: "/catalog/dragonfly/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/dragonfly/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/dragonfly/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/dragonfly/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -187,7 +187,7 @@ export const dragonflyScrapedData: CatalogScrapedData = {
       nameEn: "Deep-Violet Grid Hero & 25× QPS Benchmark Cards",
       selector: "<section>",
       bbox: "1440 × 820px (y: 0px)",
-      img: "/catalog/dragonfly/sections/hero.jpg",
+      img: "/catalog/dragonfly/sections/hero.webp",
       noteZh: "#05040C 暗网格配左上紫雾辉光、64px Archivo 700 粗体标题与右侧直击痛点的 25× QPS / 30% 内存效率横向柱状对比卡。",
       noteEn: "#05040C dark grid with violet corner glow, 64px Archivo 700 bold headline, and right-aligned 25× QPS and 30% memory bar-chart cards."
     },
@@ -198,7 +198,7 @@ export const dragonflyScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Threaded Shared-Nothing Engine Section",
       selector: "<section>",
       bbox: "1440 × 760px (y: 1217px)",
-      img: "/catalog/dragonfly/sections/features.jpg",
+      img: "/catalog/dragonfly/sections/features.webp",
       noteZh: "44px Archivo 粗标题结合细线暗卡，直观解释多线程并发调度与 Redis 协议 100% 兼容。",
       noteEn: "44px Archivo bold heading paired with dark hairline cards detailing multi-core scaling and Redis API compatibility."
     },
@@ -209,7 +209,7 @@ export const dragonflyScrapedData: CatalogScrapedData = {
       nameEn: "Single-Instance Consolidation Showcase",
       selector: "<section>",
       bbox: "1440 × 760px (y: 2621px)",
-      img: "/catalog/dragonfly/sections/showcase.jpg",
+      img: "/catalog/dragonfly/sections/showcase.webp",
       noteZh: "以紫蓝电光柱状图呈现更少服务器节点带来的架构简化与 TCO 成本大幅压缩。",
       noteEn: "Visualizes dramatic node reduction and TCO savings through electric violet-blue comparison graphics."
     },
@@ -220,7 +220,7 @@ export const dragonflyScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian-Violet Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 660px (y: 4021px)",
-      img: "/catalog/dragonfly/sections/footer.jpg",
+      img: "/catalog/dragonfly/sections/footer.webp",
       noteZh: "规整收束开源仓库、云端托管、迁移指南与基准白皮书入口。",
       noteEn: "Indexes open-source repositories, cloud documentation, migration guides, and benchmark reports."
     }

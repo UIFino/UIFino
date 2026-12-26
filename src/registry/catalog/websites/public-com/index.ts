@@ -8,7 +8,7 @@ export const publicComSpec: CatalogBrandSpec = {
   name: "Public",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/public-com/cover.jpg",
+  coverImg: "/catalog/public-com/cover.webp",
   logoUrl: "/catalog/public-com/logo.png",
   platformLabel: "Web · Multi-Asset Investing",
   category: "Fintech",

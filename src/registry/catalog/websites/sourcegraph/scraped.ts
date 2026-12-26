@@ -10,8 +10,8 @@ export const sourcegraphScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://sourcegraph.com/",
-      desktopImg: "/catalog/sourcegraph/pages/home-desktop.jpg",
-      mobileImg: "/catalog/sourcegraph/pages/home-mobile.jpg",
+      desktopImg: "/catalog/sourcegraph/pages/home-desktop.webp",
+      mobileImg: "/catalog/sourcegraph/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -99,8 +99,8 @@ export const sourcegraphScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://sourcegraph.com/pricing",
-      desktopImg: "/catalog/sourcegraph/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/sourcegraph/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/sourcegraph/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/sourcegraph/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -162,8 +162,8 @@ export const sourcegraphScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://sourcegraph.com/changelog",
-      desktopImg: "/catalog/sourcegraph/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/sourcegraph/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/sourcegraph/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/sourcegraph/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -225,8 +225,8 @@ export const sourcegraphScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://sourcegraph.com/docs",
-      desktopImg: "/catalog/sourcegraph/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/sourcegraph/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/sourcegraph/pages/docs-desktop.webp",
+      mobileImg: "/catalog/sourcegraph/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -278,7 +278,7 @@ export const sourcegraphScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Grid Hero & Card",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/sourcegraph/sections/01-div.jpg",
+      img: "/catalog/sourcegraph/sections/01-div.webp",
       noteZh: "暗红年度报告通告条承接极黑导航栏与透视网格背景，前景 64px Poly Sans 标题配朱红按钮与高对比白卡。",
       noteEn: "Crimson announcement strip above the obsidian navbar and perspective grid, framing the 64px Poly Sans headline and contrasting white card."
     },
@@ -289,7 +289,7 @@ export const sourcegraphScrapedData: CatalogScrapedData = {
       nameEn: "Problem Statement Band",
       selector: "<section>",
       bbox: "1440 × 536px (y: 1056px)",
-      img: "/catalog/sourcegraph/sections/02-section.jpg",
+      img: "/catalog/sourcegraph/sections/02-section.webp",
       noteZh: "大面积留白聚焦 More code. More agents. Less understanding. 核心叙事句，建立强烈技术节奏。",
       noteEn: "Generous obsidian negative space isolating the concise three-beat engineering thesis."
     },
@@ -300,7 +300,7 @@ export const sourcegraphScrapedData: CatalogScrapedData = {
       nameEn: "Light Core Capabilities Split",
       selector: "<div>",
       bbox: "1440 × 840px (y: 1722px)",
-      img: "/catalog/sourcegraph/sections/04-div.jpg",
+      img: "/catalog/sourcegraph/sections/04-div.webp",
       noteZh: "黑白反转至 #EDEDED 亮面，清晰呈现检索、上下文与规模化重构三大产品支柱。",
       noteEn: "High-contrast #EDEDED inversion showcasing fast search, agent context, and large-scale code changes."
     },
@@ -311,7 +311,7 @@ export const sourcegraphScrapedData: CatalogScrapedData = {
       nameEn: "Big Code Metrics Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3272px)",
-      img: "/catalog/sourcegraph/sections/06-section.jpg",
+      img: "/catalog/sourcegraph/sections/06-section.webp",
       noteZh: "回归纯黑底板突出 38% / 30% / 2x 巨幅量化数据，底部承接企业级客户标志墙。",
       noteEn: "Dark obsidian band pairing oversized 38%, 30%, and 2x productivity metrics with monochrome customer logos."
     }

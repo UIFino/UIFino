@@ -8,7 +8,7 @@ export const babbelSpec: CatalogBrandSpec = {
   name: "Babbel",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/babbel/cover.jpg",
+  coverImg: "/catalog/babbel/cover.webp",
   logoUrl: "/catalog/babbel/logo.png",
   platformLabel: "Web · Language Learning Platform",
   category: "Education",

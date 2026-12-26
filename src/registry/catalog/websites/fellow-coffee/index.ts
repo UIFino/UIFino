@@ -8,7 +8,7 @@ export const fellowCoffeeSpec: CatalogBrandSpec = {
   name: "Fellow",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/fellow-coffee/cover.jpg",
+  coverImg: "/catalog/fellow-coffee/cover.webp",
   logoUrl: "/catalog/fellow-coffee/logo.png",
   platformLabel: "Web · Commerce",
   category: "Commerce",

@@ -8,7 +8,7 @@ export const bearNotesSpec: CatalogBrandSpec = {
   name: "Bear",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/bear-notes/cover.jpg",
+  coverImg: "/catalog/bear-notes/cover.webp",
   logoUrl: "/catalog/bear-notes/logo.png",
   platformLabel: "Web · Productivity",
   category: "Productivity",

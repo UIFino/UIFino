@@ -10,7 +10,7 @@ export const replicateScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://replicate.com/",
-      desktopImg: "/catalog/replicate/pages/home-desktop.jpg",
+      desktopImg: "/catalog/replicate/pages/home-desktop.webp",
       mobileImg: "/catalog/replicate/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -112,8 +112,8 @@ export const replicateScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://replicate.com/pricing",
-      desktopImg: "/catalog/replicate/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/replicate/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/replicate/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/replicate/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -175,8 +175,8 @@ export const replicateScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://replicate.com/docs",
-      desktopImg: "/catalog/replicate/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/replicate/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/replicate/pages/docs-desktop.webp",
+      mobileImg: "/catalog/replicate/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -241,7 +241,7 @@ export const replicateScrapedData: CatalogScrapedData = {
       nameEn: "Minimal White Header",
       selector: "<header>",
       bbox: "1440 × 112px (y: 0px)",
-      img: "/catalog/replicate/sections/01-header.jpg",
+      img: "/catalog/replicate/sections/01-header.webp",
       noteZh: "112px 高纯白顶栏，左置 Replicate 阶梯标志，中置等宽 ctrl+k 搜索框，右排黑线方框按钮。",
       noteEn: "112px white header pairing the stepped Replicate logo with a ctrl+k search bar and sharp-edged CTAs."
     },
@@ -252,7 +252,7 @@ export const replicateScrapedData: CatalogScrapedData = {
       nameEn: "Gradient Hero & Playground",
       selector: "<section>",
       bbox: "1440 × 840px (y: 112px)",
-      img: "/catalog/replicate/sections/02-section.jpg",
+      img: "/catalog/replicate/sections/02-section.webp",
       noteZh: "72px 粗体标题置入高饱和品红琥珀渐变背景，下方叠放真实可跑的纯白直角沙盒演示卡。",
       noteEn: "72px bold headline over a saturated magenta-gold gradient framing a crisp white live API playground."
     },
@@ -263,7 +263,7 @@ export const replicateScrapedData: CatalogScrapedData = {
       nameEn: "Community Model Card Wall",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1168px)",
-      img: "/catalog/replicate/sections/03-section.jpg",
+      img: "/catalog/replicate/sections/03-section.webp",
       noteZh: "单色徽标带引出居中大标题与 3 列精选开源模型视觉卡，突出丰富社区生态与零门槛试用。",
       noteEn: "Partner logo bar leading into a 3-column community model gallery highlighting open-source breadth."
     },
@@ -274,7 +274,7 @@ export const replicateScrapedData: CatalogScrapedData = {
       nameEn: "Poster Type Collage CTA",
       selector: "<section>",
       bbox: "1440 × 840px (y: 6123px)",
-      img: "/catalog/replicate/sections/04-section.jpg",
+      img: "/catalog/replicate/sections/04-section.webp",
       noteZh: "超大号粗黑无衬线“Imagine what you can build.”穿插硬边生成影像切片，零冗余修饰极具平面设计冲击力。",
       noteEn: "Monumental bold sans headline interlocked with hard-edged generated image tiles for editorial impact."
     },
@@ -285,7 +285,7 @@ export const replicateScrapedData: CatalogScrapedData = {
       nameEn: "Gradient Strip & Footer",
       selector: "<footer>",
       bbox: "1440 × 577px (y: 7301px)",
-      img: "/catalog/replicate/sections/05-footer.jpg",
+      img: "/catalog/replicate/sections/05-footer.webp",
       noteZh: "顶部细长品红明黄渐变色带呼应首屏基因，下方 5 列纯白文字目录留白克制、层次清晰。",
       noteEn: "Top magenta-gold spectrum strip echoing the hero above a clean 5-column white sitemap footer."
     }

@@ -8,7 +8,7 @@ export const recraftSpec: CatalogBrandSpec = {
   name: "Recraft",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/recraft/cover.jpg",
+  coverImg: "/catalog/recraft/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 40 40" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M29.642 24.721H21.662C26.475 23.2 29.682 19.951 29.682 15.014C29.682 8.928 24.829 4.733 19.072 4.733C14.67 4.733 11.256 8.682 11.256 15.015C11.256 17.03 11.668 19.211 12.203 20.938H9.077L6.033 34.018H17.573V25.047L22.85 34.017H34.783L29.643 24.721ZM18.207 20.427C17.035 20.427 15.907 18.169 15.907 14.913C15.907 11.831 17.035 9.661 18.207 9.661C19.379 9.661 20.507 11.831 20.507 14.913C20.507 18.169 19.379 20.427 18.207 20.427Z"/></svg>',
   platformLabel: "Web · AI Design & Image Studio",

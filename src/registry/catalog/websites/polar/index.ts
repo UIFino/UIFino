@@ -8,7 +8,7 @@ export const polarSpec: CatalogBrandSpec = {
   name: "Polar",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/polar/cover.jpg",
+  coverImg: "/catalog/polar/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 3V21M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M5 12H8M16 12H19\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>",
   platformLabel: "Web · AI & OSS Billing Platform",
   category: "Fintech",

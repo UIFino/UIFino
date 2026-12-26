@@ -10,8 +10,8 @@ export const cockroachdbScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.cockroachlabs.com/",
-      desktopImg: "/catalog/cockroachdb/pages/home-desktop.jpg",
-      mobileImg: "/catalog/cockroachdb/pages/home-mobile.jpg",
+      desktopImg: "/catalog/cockroachdb/pages/home-desktop.webp",
+      mobileImg: "/catalog/cockroachdb/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -173,8 +173,8 @@ export const cockroachdbScrapedData: CatalogScrapedData = {
       titleEn: "Blog",
       path: "/blog/",
       url: "https://www.cockroachlabs.com/blog/",
-      desktopImg: "/catalog/cockroachdb/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/cockroachdb/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/cockroachdb/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/cockroachdb/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -225,7 +225,7 @@ export const cockroachdbScrapedData: CatalogScrapedData = {
       nameEn: "Violet Aurora Hero & Dual Pill Actions",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/cockroachdb/sections/01-div.jpg",
+      img: "/catalog/cockroachdb/sections/01-div.webp",
       noteZh: "纯黑 #000000 基底结合紫红流动极光曲面、80px Geist 200 超轻标题与 #AEDE54 青柠绿强调词，右侧嵌视频卡片。",
       noteEn: "Pure #000000 hero with #9059FF flowing aurora waves, 80px Geist 200 ultra-light headline accented in #AEDE54 lime, and video card."
     },
@@ -236,7 +236,7 @@ export const cockroachdbScrapedData: CatalogScrapedData = {
       nameEn: "Distributed Cloud Architecture Showcase",
       selector: "<div>",
       bbox: "1440 × 664px (y: 1309px)",
-      img: "/catalog/cockroachdb/sections/03-div.jpg",
+      img: "/catalog/cockroachdb/sections/03-div.webp",
       noteZh: "在 1296px 宽容器内以纯黑负空间衬托柔和淡紫、冰青与青柠粉彩色块，清晰拆解跨区域容灾能力。",
       noteEn: "Uses pure black negative space inside a 1296px container to frame pastel cyan, violet, and lime capability modules."
     },
@@ -247,7 +247,7 @@ export const cockroachdbScrapedData: CatalogScrapedData = {
       nameEn: "Enterprise Resilience & Scale Band",
       selector: "<div>",
       bbox: "1440 × 450px (y: 1973px)",
-      img: "/catalog/cockroachdb/sections/04-div.jpg",
+      img: "/catalog/cockroachdb/sections/04-div.webp",
       noteZh: "通过轻盈 200 字重无衬线大标题与等宽遥测标签形成锋利对比，强化关键任务数据库的科技张力。",
       noteEn: "Contrasts 200-weight thin display typography against wide-tracked monospace telemetry labels for mission-critical authority."
     }

@@ -8,7 +8,7 @@ export const koFiSpec: CatalogBrandSpec = {
   name: "Ko-fi",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/ko-fi/cover.jpg",
+  coverImg: "/catalog/ko-fi/cover.webp",
   logoUrl: "/catalog/ko-fi/logo.png",
   platformLabel: "Web · Creator",
   category: "Content & Community",

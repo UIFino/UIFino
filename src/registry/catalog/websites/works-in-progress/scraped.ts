@@ -10,8 +10,8 @@ export const worksInProgressScrapedData: CatalogScrapedData = {
       titleEn: "Magazine Home",
       path: "/",
       url: "https://worksinprogress.co/",
-      desktopImg: "/catalog/works-in-progress/pages/home-desktop.jpg",
-      mobileImg: "/catalog/works-in-progress/pages/home-mobile.jpg",
+      desktopImg: "/catalog/works-in-progress/pages/home-desktop.webp",
+      mobileImg: "/catalog/works-in-progress/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -73,8 +73,8 @@ export const worksInProgressScrapedData: CatalogScrapedData = {
       titleEn: "Issue Archive",
       path: "/archive/",
       url: "https://worksinprogress.co/archive/",
-      desktopImg: "/catalog/works-in-progress/pages/archive-desktop.jpg",
-      mobileImg: "/catalog/works-in-progress/pages/archive-mobile.jpg",
+      desktopImg: "/catalog/works-in-progress/pages/archive-desktop.webp",
+      mobileImg: "/catalog/works-in-progress/pages/archive-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -123,8 +123,8 @@ export const worksInProgressScrapedData: CatalogScrapedData = {
       titleEn: "Print Edition",
       path: "/print/",
       url: "https://worksinprogress.co/print/",
-      desktopImg: "/catalog/works-in-progress/pages/print-desktop.jpg",
-      mobileImg: "/catalog/works-in-progress/pages/print-mobile.jpg",
+      desktopImg: "/catalog/works-in-progress/pages/print-desktop.webp",
+      mobileImg: "/catalog/works-in-progress/pages/print-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -186,8 +186,8 @@ export const worksInProgressScrapedData: CatalogScrapedData = {
       titleEn: "Longform Essay",
       path: "/issue/the-invention-of-supermarket/",
       url: "https://worksinprogress.co/issue/the-invention-of-supermarket/",
-      desktopImg: "/catalog/works-in-progress/pages/essay-desktop.jpg",
-      mobileImg: "/catalog/works-in-progress/pages/essay-mobile.jpg",
+      desktopImg: "/catalog/works-in-progress/pages/essay-desktop.webp",
+      mobileImg: "/catalog/works-in-progress/pages/essay-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -252,7 +252,7 @@ export const worksInProgressScrapedData: CatalogScrapedData = {
       nameEn: "Engraved Portrait & 1px Ruled Navbar",
       selector: "<header>",
       bbox: "1440 × 112px (y: 0px)",
-      img: "/catalog/works-in-progress/sections/01-header.jpg",
+      img: "/catalog/works-in-progress/sections/01-header.webp",
       noteZh: "#FFF7F4 书纸底双层顶栏，下层用 1px 纯黑竖线精确切分专题下拉、书店名录与纯黑订阅钮。",
       noteEn: "112px #FFF7F4 masthead pairing the Viktor Zhdanov portrait logo with 1px-ruled monospace navigation cells."
     },
@@ -263,7 +263,7 @@ export const worksInProgressScrapedData: CatalogScrapedData = {
       nameEn: "Botanical Collage & Crimson Title Block",
       selector: "<section>",
       bbox: "1440 × 980px (y: 112px)",
-      img: "/catalog/works-in-progress/sections/02-section.jpg",
+      img: "/catalog/works-in-progress/sections/02-section.webp",
       noteZh: "燕麦绿底托起多层种子图谱与红夹子实物拼贴，左下角嵌入 #E20A39 绯红衬线标题签与纸飞机订阅栏。",
       noteEn: "Tactile botanical specimen collage anchored by an #E20A39 crimson headline card above the paper-plane signup bar."
     },
@@ -274,7 +274,7 @@ export const worksInProgressScrapedData: CatalogScrapedData = {
       nameEn: "Architectural Plate & Celadon Callout",
       selector: "<section>",
       bbox: "1440 × 940px (y: 1120px)",
-      img: "/catalog/works-in-progress/sections/03-section.jpg",
+      img: "/catalog/works-in-progress/sections/03-section.webp",
       noteZh: "晴空下巴基斯坦传统清真寺拱门摄影，左下叠盖 #CEE0DC 青瓷绿细线分割题签。",
       noteEn: "Full-width Lahore architectural photograph paired with a #CEE0DC celadon-tinted 1px-ruled essay card."
     },
@@ -285,7 +285,7 @@ export const worksInProgressScrapedData: CatalogScrapedData = {
       nameEn: "Print Pitch & Mustard Biotech Feature",
       selector: "<section>",
       bbox: "1440 × 920px (y: 2100px)",
-      img: "/catalog/works-in-progress/sections/04-section.jpg",
+      img: "/catalog/works-in-progress/sections/04-section.webp",
       noteZh: "上栏左列纸刊叠影配 `$100` 芥末黄按钮、右列八篇精选目录，下栏切入薄荷青与橙红拼贴插画。",
       noteEn: "2-column print subscription pitch (`$100` mustard CTA + 8-essay TOC) above a mint-and-vermilion biotech collage."
     },
@@ -296,7 +296,7 @@ export const worksInProgressScrapedData: CatalogScrapedData = {
       nameEn: "Issue 26 Cover & 2-Column Ruled Grid",
       selector: "<section>",
       bbox: "1440 × 940px (y: 4950px)",
-      img: "/catalog/works-in-progress/sections/05-section.jpg",
+      img: "/catalog/works-in-progress/sections/05-section.webp",
       noteZh: "左栏整幅《Issue 26》牡丹金鱼版画配芥末黄导读底，右栏双列细黑框文章摘要卡。",
       noteEn: "Split issue showcase pairing ornate Issue 26 botanical-goldfish artwork with 2-column 1px-bordered article cards."
     },
@@ -307,7 +307,7 @@ export const worksInProgressScrapedData: CatalogScrapedData = {
       nameEn: "Archive Links, Loop Bar & Footer",
       selector: "<footer>",
       bbox: "1440 × 688px (y: 2387px)",
-      img: "/catalog/works-in-progress/sections/06-footer.jpg",
+      img: "/catalog/works-in-progress/sections/06-footer.webp",
       noteZh: "双列黑框全期归档与纪录片入口下方，衔接手绘纸飞机 Stay in the Loop 订阅带与双栏编辑部邮箱墨线页脚。",
       noteEn: "Dual 1px-ruled archive/film callouts above the paper-plane `Stay in the Loop` bar and `worksinprogress@stripe.com` colophon footer."
     }

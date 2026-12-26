@@ -202,7 +202,7 @@ export const tellaScrapedData: CatalogScrapedData = {
       nameEn: "Compact 57px Navbar",
       selector: "<header>",
       bbox: "1440 × 57px (y: 0px)",
-      img: "/catalog/tella/sections/01-header.jpg",
+      img: "/catalog/tella/sections/01-header.webp",
       noteZh: "轻盈纤细的 57px 导航栏以鸢尾紫胶囊注册按钮收束右侧。",
       noteEn: "Slim 57px top bar keeping links uncluttered beside the iris pill Sign up button."
     },
@@ -213,7 +213,7 @@ export const tellaScrapedData: CatalogScrapedData = {
       nameEn: "Studio Hero Video Stage",
       selector: "<div>",
       bbox: "1440 × 840px (y: 57px)",
-      img: "/catalog/tella/sections/02-div.jpg",
+      img: "/catalog/tella/sections/02-div.webp",
       noteZh: "实拍录屏画中画窗口赋予产品极强的即视创作感。",
       noteEn: "Vivid real-world screen-plus-camera preview anchoring Tella's creative studio tone."
     },
@@ -224,7 +224,7 @@ export const tellaScrapedData: CatalogScrapedData = {
       nameEn: "Production Value Statement",
       selector: "<section>",
       bbox: "1440 × 700px (y: 1309px)",
-      img: "/catalog/tella/sections/03-section.jpg",
+      img: "/catalog/tella/sections/03-section.webp",
       noteZh: "充裕留白凸显 52px 舒朗主标题与精准产品定位。",
       noteEn: "Generous white breathing room framing the 52px value statement."
     },
@@ -235,7 +235,7 @@ export const tellaScrapedData: CatalogScrapedData = {
       nameEn: "AI Video Agent Preview",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2009px)",
-      img: "/catalog/tella/sections/04-section.jpg",
+      img: "/catalog/tella/sections/04-section.webp",
       noteZh: "展示对话式去除口癖、智能运镜与字幕自动化。",
       noteEn: "Demonstrates automated filler-word removal, dynamic zooms, and smart captions."
     },
@@ -246,7 +246,7 @@ export const tellaScrapedData: CatalogScrapedData = {
       nameEn: "Flexible Recording UI",
       selector: "<section>",
       bbox: "1440 × 784px (y: 3025px)",
-      img: "/catalog/tella/sections/05-section.jpg",
+      img: "/catalog/tella/sections/05-section.webp",
       noteZh: "淡雾紫底面清晰展示分屏布局与即时换背景特性。",
       noteEn: "Soft #F9F9FF panel spotlighting layout switches and custom backdrops."
     },
@@ -257,7 +257,7 @@ export const tellaScrapedData: CatalogScrapedData = {
       nameEn: "Precision Timeline Editor",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3809px)",
-      img: "/catalog/tella/sections/06-section.jpg",
+      img: "/catalog/tella/sections/06-section.webp",
       noteZh: "清爽桌面级时间轴界面平衡了专业控制与轻量易用。",
       noteEn: "Clean browser-native timeline editor balancing pro control with approachable UX."
     }

@@ -124,7 +124,7 @@ export const frontScrapedData: CatalogScrapedData = {
       nameEn: "Deep Plum Navbar",
       selector: "<header>",
       bbox: "1440 × 80px (y: 0px)",
-      img: "/catalog/front/sections/01-header.jpg",
+      img: "/catalog/front/sections/01-header.webp",
       noteZh: "透明顶栏与 #300C41 深梅紫背景无缝衔接，搭配荧光黄绿焦点按钮。",
       noteEn: "Seamless 80px header over #300C41 pairing crisp white nav links with lime-accent CTAs."
     },
@@ -135,7 +135,7 @@ export const frontScrapedData: CatalogScrapedData = {
       nameEn: "Plum Hero & Video Preview",
       selector: "<section>",
       bbox: "1440 × 840px (y: 80px)",
-      img: "/catalog/front/sections/02-hero.jpg",
+      img: "/catalog/front/sections/02-hero.webp",
       noteZh: "43px Suisse Intl 紧凑标题搭配 #DEE948 按钮与居中产品视频窗口。",
       noteEn: "43px refined headline paired with #DEE948 accent button and framed video showcase."
     },
@@ -146,7 +146,7 @@ export const frontScrapedData: CatalogScrapedData = {
       nameEn: "Cross-Team Inbox Demo",
       selector: "<section>",
       bbox: "1440 × 900px (y: 2600px)",
-      img: "/catalog/front/sections/03-teams.jpg",
+      img: "/catalog/front/sections/03-teams.webp",
       noteZh: "深梅紫与洁净白卡片穿插，直观呈现多部门协同回复客户工单。",
       noteEn: "Contrasting white inbox UI panels over rich plum demonstrating multiplayer ticket resolution."
     },
@@ -157,7 +157,7 @@ export const frontScrapedData: CatalogScrapedData = {
       nameEn: "AI Agents Automation",
       selector: "<section>",
       bbox: "1440 × 900px (y: 4800px)",
-      img: "/catalog/front/sections/04-ai.jpg",
+      img: "/catalog/front/sections/04-ai.webp",
       noteZh: "突出自动化规则、智能草稿建议与人工审阅无缝切换。",
       noteEn: "Highlights AI drafting, automated routing rules, and human-in-the-loop quality checks."
     },
@@ -168,7 +168,7 @@ export const frontScrapedData: CatalogScrapedData = {
       nameEn: "Integrations & Case Studies",
       selector: "<section>",
       bbox: "1440 × 900px (y: 8000px)",
-      img: "/catalog/front/sections/05-integrations.jpg",
+      img: "/catalog/front/sections/05-integrations.webp",
       noteZh: "整洁生态应用图标墙与真实客服团队成效引用卡。",
       noteEn: "Structured integration logo grid alongside measurable customer support case studies."
     },
@@ -179,7 +179,7 @@ export const frontScrapedData: CatalogScrapedData = {
       nameEn: "Deep Plum Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 1364px (y: 10200px)",
-      img: "/catalog/front/sections/06-footer.jpg",
+      img: "/catalog/front/sections/06-footer.webp",
       noteZh: "饱满的 #300C41 紫底完整承接多栏导航与合规认证标识。",
       noteEn: "Rich #300C41 footer unifying multi-column links, compliance seals, and brand wordmark."
     }

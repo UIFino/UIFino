@@ -10,8 +10,8 @@ export const groqScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://groq.com/",
-      desktopImg: "/catalog/groq/pages/home-desktop.jpg",
-      mobileImg: "/catalog/groq/pages/home-mobile.jpg",
+      desktopImg: "/catalog/groq/pages/home-desktop.webp",
+      mobileImg: "/catalog/groq/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -89,7 +89,7 @@ export const groqScrapedData: CatalogScrapedData = {
       nameEn: "Vermilion Hero & Navbar",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/groq/sections/01-section.jpg",
+      img: "/catalog/groq/sections/01-section.webp",
       noteZh: "#E93B01 满幅橙红底板配几何斜切暗纹、119.7px 超紧负字距标题（-5.39px）与等宽大写描边按钮。",
       noteEn: "Full-bleed #E93B01 vermilion canvas with diagonal geometric facets, 119.7px display type, and outlined mono CTAs."
     },
@@ -100,7 +100,7 @@ export const groqScrapedData: CatalogScrapedData = {
       nameEn: "Warm Sand Manifesto Stream",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1158px)",
-      img: "/catalog/groq/sections/02-section.jpg",
+      img: "/catalog/groq/sections/02-section.webp",
       noteZh: "#F3F3EE 暖沙纸面配 #CECEBF 低对比渐进宣言段落，零装饰卡片干扰，纯粹靠字阶与留白构建速度叙事。",
       noteEn: "Pure typographic manifesto on #F3F3EE sand paper using #CECEBF muted lead lines and sharp orange focus cues."
     },
@@ -111,7 +111,7 @@ export const groqScrapedData: CatalogScrapedData = {
       nameEn: "Monumental Type Footer",
       selector: "<footer>",
       bbox: "1440 × 504px (y: 2885px)",
-      img: "/catalog/groq/sections/03-footer.jpg",
+      img: "/catalog/groq/sections/03-footer.webp",
       noteZh: "实测 504px 高页脚，满宽两端对齐全大写工业粗体标语成为页面最强记忆锚点，底部收敛单行微字导航。",
       noteEn: "504px tall architectural footer led by edge-to-edge uppercase industrial display lettering and compact links."
     }

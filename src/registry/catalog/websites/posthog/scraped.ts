@@ -10,7 +10,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://posthog.com/",
-      desktopImg: "/catalog/posthog/pages/home-desktop.jpg",
+      desktopImg: "/catalog/posthog/pages/home-desktop.webp",
       mobileImg: "/catalog/posthog/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -135,7 +135,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://posthog.com/pricing",
-      desktopImg: "/catalog/posthog/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/posthog/pages/pricing-desktop.webp",
       mobileImg: "/catalog/posthog/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -222,8 +222,8 @@ export const posthogScrapedData: CatalogScrapedData = {
       titleEn: "Changelog",
       path: "/changelog",
       url: "https://posthog.com/changelog",
-      desktopImg: "/catalog/posthog/pages/changelog-desktop.jpg",
-      mobileImg: "/catalog/posthog/pages/changelog-mobile.jpg",
+      desktopImg: "/catalog/posthog/pages/changelog-desktop.webp",
+      mobileImg: "/catalog/posthog/pages/changelog-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -290,8 +290,8 @@ export const posthogScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://posthog.com/docs",
-      desktopImg: "/catalog/posthog/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/posthog/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/posthog/pages/docs-desktop.webp",
+      mobileImg: "/catalog/posthog/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -361,7 +361,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       nameEn: "Retro OS Menu Bar & Amber CTA",
       selector: "<header>",
       bbox: "1440 × 56px (y: 0px)",
-      img: "/catalog/posthog/sections/01-header.jpg",
+      img: "/catalog/posthog/sections/01-header.webp",
       noteZh: "高度 56px 的圆角悬浮顶栏横跨青草壁纸上方，左置极简刺猬标与 6 项菜单，右侧以高饱和琥珀金（#CD8407）实体底边按钮与搜索/帮助/账号图标收口。",
       noteEn: "56px floating rounded OS bar over meadow wallpaper, combining the hedgehog icon, 6 menu items, a tactile #CD8407 amber CTA, and utility icons."
     },
@@ -372,7 +372,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       nameEn: "OS Icons, Highlighted Hero & Magenta Tabs",
       selector: "<section>",
       bbox: "1440 × 840px (y: 56px)",
-      img: "/catalog/posthog/sections/02-hero.jpg",
+      img: "/catalog/posthog/sections/02-hero.webp",
       noteZh: "左右桌面快捷图标环绕 #D3DAC6 鼠尾草窗口；36px/800 RoundHog 主标题以蓝色荧光块突出 context layer，配合白底浮动安装卡与亮品红（#B62AD9）Ask PostHog anything 交互面板。",
       noteEn: "Desktop icons frame the #D3DAC6 sage window; 36px/800 RoundHog headline with blue highlight pairs with a floating setup card and #B62AD9 tabbed AI query panel."
     },
@@ -383,7 +383,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       nameEn: "Live Event Stream & AI Analytics Box Plots",
       selector: "<section>",
       bbox: "1440 × 860px (y: 1591px)",
-      img: "/catalog/posthog/sections/03-section.jpg",
+      img: "/catalog/posthog/sections/03-section.webp",
       noteZh: "暗黑 Fetch 示例应用与暖白 Live events 表格错落叠加，左下嵌高精四色 AI analytics 延迟与 Token 成本箱线图，打破常规 SaaS 静态配图套路。",
       noteEn: "Overlapping dark Fetch demo app, warm-white live events stream, and precision multi-color AI latency/token box-plot chart."
     },
@@ -394,7 +394,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       nameEn: "Automated Triage & Self-Driving PR Card",
       selector: "<section>",
       bbox: "1440 × 860px (y: 3400px)",
-      img: "/catalog/posthog/sections/04-section.jpg",
+      img: "/catalog/posthog/sections/04-section.webp",
       noteZh: "白纸圆角工单卡用等宽代码标签（fix(docs) / feat(billing)）标注优先级与受影响人数，并直连仿 GitHub Open 状态的自动 PR 面板。",
       noteEn: "Warm-paper issue cards tagged with Source Code Pro badges leading directly into an authentic GitHub-style automated PR review card."
     },
@@ -405,7 +405,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       nameEn: "PostHog 3000 Retro Box & Free Tier Hero",
       selector: "<section>",
       bbox: "1440 × 860px (/pricing y: 64px)",
-      img: "/catalog/posthog/sections/05-pricing-tiers.jpg",
+      img: "/catalog/posthog/sections/05-pricing-tiers.webp",
       noteZh: "点阵米白主卡把 97% 免费宣言与 90 年代光盘软件包装盒同框呈现，下方水平罗列 1M Flags、100K Errors、1500 Surveys 等永久免费额度。",
       noteEn: "Dot-grid ivory card pairing the '97% free' claim with 1990s PostHog 3000 CD-ROM box art and a horizontal monthly free-allowance bar."
     },
@@ -416,7 +416,7 @@ export const posthogScrapedData: CatalogScrapedData = {
       nameEn: "Retro CD Box CTA & Region Switcher",
       selector: "<footer>",
       bbox: "1440 × 720px (y: 5624px)",
-      img: "/catalog/posthog/sections/06-footer.jpg",
+      img: "/catalog/posthog/sections/06-footer.webp",
       noteZh: "窗口底部以 PostHog 3000 盒装购买彩蛋、US/EU 区域切换与 $0 FREE 划价琥珀大按钮完成品牌性格闭环。",
       noteEn: "Playful footer featuring the PostHog 3000 box checkout gag, US/EU region switcher, and $0 FREE amber CTA."
     }

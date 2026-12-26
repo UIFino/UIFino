@@ -8,7 +8,7 @@ export const teenageEngineeringSpec: CatalogBrandSpec = {
   name: "Teenage Engineering",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/teenage-engineering/cover.jpg",
+  coverImg: "/catalog/teenage-engineering/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 16.5L8.2 7.5h2.6l-3.1 5.4 3.4 3.6H3Zm10.5-9h4.6l2.9 4.5-2.9 4.5h-4.6L10.6 12l2.9-4.5Zm1.4 2.2-1.4 2.3 1.4 2.3h1.8l1.4-2.3-1.4-2.3h-1.8Z\" stroke=\"currentColor\" stroke-width=\"1.35\" stroke-linejoin=\"miter\"/></svg>",
   platformLabel: "Swedish Industrial Audio & Hardware Studio",
   category: "Consumer & Travel",

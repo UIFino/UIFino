@@ -8,7 +8,7 @@ export const elevenlabsSpec: CatalogBrandSpec = {
   name: "ElevenLabs",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/elevenlabs/cover.jpg",
+  coverImg: "/catalog/elevenlabs/cover.webp",
   logoSvg: "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"7\" y=\"4\" width=\"3.5\" height=\"16\" fill=\"currentColor\"/><rect x=\"13.5\" y=\"4\" width=\"3.5\" height=\"16\" fill=\"currentColor\"/></svg>",
   platformLabel: "Web · AI Voice & Audio Platform",
   category: "AI & LLM",

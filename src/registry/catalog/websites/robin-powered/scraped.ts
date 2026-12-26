@@ -10,8 +10,8 @@ export const robinPoweredScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://robinpowered.com/",
-      desktopImg: "/catalog/robin-powered/pages/home-desktop.jpg",
-      mobileImg: "/catalog/robin-powered/pages/home-mobile.jpg",
+      desktopImg: "/catalog/robin-powered/pages/home-desktop.webp",
+      mobileImg: "/catalog/robin-powered/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -86,8 +86,8 @@ export const robinPoweredScrapedData: CatalogScrapedData = {
       titleEn: "Guides",
       path: "/guides",
       url: "https://robinpowered.com/guides",
-      desktopImg: "/catalog/robin-powered/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/robin-powered/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/robin-powered/pages/docs-desktop.webp",
+      mobileImg: "/catalog/robin-powered/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -139,7 +139,7 @@ export const robinPoweredScrapedData: CatalogScrapedData = {
       nameEn: "Berry Hybrid Office Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/robin-powered/sections/01-footer.jpg",
+      img: "/catalog/robin-powered/sections/01-footer.webp",
       noteZh: "高辨识度 #550331 深酒红背景配柔和弧形曲线与实时工位预订控制台截图。",
       noteEn: "Distinctive #550331 berry-plum stage framing live office-booking UI and fluid ribbons."
     },
@@ -150,7 +150,7 @@ export const robinPoweredScrapedData: CatalogScrapedData = {
       nameEn: "All-In-One Booking Stage",
       selector: "<section>",
       bbox: "1440 × 1015px (y: 979px)",
-      img: "/catalog/robin-powered/sections/03-platform.jpg",
+      img: "/catalog/robin-powered/sections/03-platform.webp",
       noteZh: "纯白底面配淡蓝微卡（#E9F1F9）与简洁标签展示会议室、工位与访客调度。",
       noteEn: "Crisp white band with subtle #E9F1F9 accents unpacking desk, room, and visitor tools."
     },
@@ -161,7 +161,7 @@ export const robinPoweredScrapedData: CatalogScrapedData = {
       nameEn: "Berry Customer Testimonials",
       selector: "<section>",
       bbox: "1440 × 834px (y: 2648px)",
-      img: "/catalog/robin-powered/sections/04-testimonials.jpg",
+      img: "/catalog/robin-powered/sections/04-testimonials.webp",
       noteZh: "深酒红底板托举高对比纯净白评价卡，增强中大型行政采购信任度。",
       noteEn: "High-contrast white review cards over #550331 showcasing real enterprise teams."
     },
@@ -172,7 +172,7 @@ export const robinPoweredScrapedData: CatalogScrapedData = {
       nameEn: "Workplace FAQ Accordion",
       selector: "<section>",
       bbox: "1440 × 834px (y: 4535px)",
-      img: "/catalog/robin-powered/sections/05-faq.jpg",
+      img: "/catalog/robin-powered/sections/05-faq.webp",
       noteZh: "极简灰线（#E8E7E8）分隔问答条目，保持高扫描效率与清爽留白。",
       noteEn: "Clean hairline-ruled FAQ rows optimizing readability without visual clutter."
     },
@@ -183,7 +183,7 @@ export const robinPoweredScrapedData: CatalogScrapedData = {
       nameEn: "Berry 5-Col Brand Footer",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 6416px)",
-      img: "/catalog/robin-powered/sections/02-footer.jpg",
+      img: "/catalog/robin-powered/sections/02-footer.webp",
       noteZh: "整幅深酒红底板整齐收束于五列链接导航与企业版权声明。",
       noteEn: "Full-bleed #550331 closing directory balancing navigation density and contrast."
     }

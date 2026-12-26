@@ -102,7 +102,7 @@ export const stanStoreScrapedData: CatalogScrapedData = {
       nameEn: "Indigo Hero Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/stan-store/sections/01-hero.jpg",
+      img: "/catalog/stan-store/sections/01-hero.webp",
       noteZh: "高饱和电光靛蓝（#6355FF）首屏配薄荷绿强调词与居中移动端商店样机。",
       noteEn: "Electric indigo (#6355FF) hero stage pairing neon-mint accents with a centered mobile storefront mockup."
     },
@@ -113,7 +113,7 @@ export const stanStoreScrapedData: CatalogScrapedData = {
       nameEn: "Featured Creators Row",
       selector: "<section>",
       bbox: "1440 × 880px (y: 920px)",
-      img: "/catalog/stan-store/sections/02-creators.jpg",
+      img: "/catalog/stan-store/sections/02-creators.webp",
       noteZh: "横向展示头部创作者真实店铺手机屏，用视觉结果直接证明产品上手门槛低。",
       noteEn: "Horizontal showcase of real creator mobile stores delivering instant visual proof and aspiration."
     },
@@ -124,7 +124,7 @@ export const stanStoreScrapedData: CatalogScrapedData = {
       nameEn: "Creator Proof Masonry",
       selector: "<section>",
       bbox: "1440 × 1690px (y: 1980px)",
-      img: "/catalog/stan-store/sections/03-testimonials.jpg",
+      img: "/catalog/stan-store/sections/03-testimonials.webp",
       noteZh: "多列瀑布流排布创作者真实营收截图与视频评价，强力驱动注册转化。",
       noteEn: "Dense multi-column masonry wall of verified creator revenue proofs and video testimonials."
     },
@@ -135,7 +135,7 @@ export const stanStoreScrapedData: CatalogScrapedData = {
       nameEn: "Stanley AI Coach Block",
       selector: "<section>",
       bbox: "1440 × 890px (y: 3670px)",
-      img: "/catalog/stan-store/sections/04-ai-coach.jpg",
+      img: "/catalog/stan-store/sections/04-ai-coach.webp",
       noteZh: "以清晰对话框和引导卡片呈现 Stanley AI 增长助手的选题与文案能力。",
       noteEn: "Conversational feature stage demonstrating Stanley AI coaching for creator offers and growth copy."
     },
@@ -146,7 +146,7 @@ export const stanStoreScrapedData: CatalogScrapedData = {
       nameEn: "Tool Savings Matrix",
       selector: "<section>",
       bbox: "1440 × 1010px (y: 5940px)",
-      img: "/catalog/stan-store/sections/05-comparison.jpg",
+      img: "/catalog/stan-store/sections/05-comparison.webp",
       noteZh: "将多款单点 SaaS 订阅费用汇总对比零抽成一体化方案，强化性价比心智。",
       noteEn: "Clear consolidation matrix contrasting fragmented SaaS bills against an all-in-one zero-fee storefront."
     },
@@ -157,7 +157,7 @@ export const stanStoreScrapedData: CatalogScrapedData = {
       nameEn: "Trial Banner & Footer",
       selector: "<footer>",
       bbox: "1440 × 490px (y: 8630px)",
-      img: "/catalog/stan-store/sections/06-footer.jpg",
+      img: "/catalog/stan-store/sections/06-footer.webp",
       noteZh: "收尾行动召唤承接简洁多栏导航与版权信息，风格明快统一。",
       noteEn: "Bright closing trial CTA flowing cleanly into a concise multi-column sitemap and legal footer."
     }

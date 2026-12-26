@@ -112,7 +112,7 @@ export const mavenClinicScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://www.mavenclinic.com/pricing",
-      desktopImg: "/catalog/maven-clinic/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/maven-clinic/pages/pricing-desktop.webp",
       mobileImg: "/catalog/maven-clinic/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -191,7 +191,7 @@ export const mavenClinicScrapedData: CatalogScrapedData = {
       nameEn: "Announcement Bar & Family Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/maven-clinic/sections/01-header.jpg",
+      img: "/catalog/maven-clinic/sections/01-header.webp",
       noteZh: "顶部淡薄荷提示条搭配 #FFF9F0 暖米导航与满幅圆角家庭实拍，74px 细字重混排斜体标题与 #58EDA2 荧光薄荷主按钮对比鲜明。",
       noteEn: "Pale mint strip and #FFF9F0 bar above rounded warm photography, pairing a 74px italic-mixed headline with a vibrant #58EDA2 pill CTA."
     },
@@ -202,7 +202,7 @@ export const mavenClinicScrapedData: CatalogScrapedData = {
       nameEn: "Dark Pine Trust & 4-Stage Row",
       selector: "<section>",
       bbox: "1440 × 840px (y: 900px)",
-      img: "/catalog/maven-clinic/sections/02-section.jpg",
+      img: "/catalog/maven-clinic/sections/02-section.webp",
       noteZh: "全幅 #013126 深林绿底叠加极细流线暗纹，四列圆角实景人像卡左上角以单色小圆点区分医疗专科阶段。",
       noteEn: "Full-bleed #013126 forest surface with faint organic arcs framing 4 rounded portrait cards tagged by colored specialty dots."
     },
@@ -213,7 +213,7 @@ export const mavenClinicScrapedData: CatalogScrapedData = {
       nameEn: "24/7 Virtual Care Split Panel",
       selector: "<section>",
       bbox: "1440 × 840px (y: 2482px)",
-      img: "/catalog/maven-clinic/sections/03-div.jpg",
+      img: "/catalog/maven-clinic/sections/03-div.webp",
       noteZh: "温润燕麦纸（#EDE9E3）底板上以翡翠绿（#02846D）实底特性卡与柔和人像实景对位，层次温厚且专业。",
       noteEn: "Warm #EDE9E3 oat canvas balancing #02846D emerald feature blocks against calm clinical portrait photography."
     },
@@ -224,7 +224,7 @@ export const mavenClinicScrapedData: CatalogScrapedData = {
       nameEn: "Clinical Outcomes Ring Telemetry",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3757px)",
-      img: "/catalog/maven-clinic/sections/04-div.jpg",
+      img: "/catalog/maven-clinic/sections/04-div.webp",
       noteZh: "在 #013126 深底上用细线圆弧仪表呈现医疗成效百分比，保留充足留白与人像温度。",
       noteEn: "Hairline radial progress rings displaying clinical outcomes directly over #013126 forest green with generous editorial breathing room."
     },
@@ -235,7 +235,7 @@ export const mavenClinicScrapedData: CatalogScrapedData = {
       nameEn: "Deep Pine Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 596px (y: 8283px)",
-      img: "/catalog/maven-clinic/sections/05-footer.jpg",
+      img: "/catalog/maven-clinic/sections/05-footer.webp",
       noteZh: "596px 高深林绿底板稳妥承接白色 MAVEN 字标、五列清晰导航链接及底部合规信息。",
       noteEn: "596px deep forest footer unifying the white MAVEN wordmark, 5 clean sitemap columns, and regulatory disclaimers."
     }

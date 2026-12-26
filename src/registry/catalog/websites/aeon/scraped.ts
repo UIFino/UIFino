@@ -10,7 +10,7 @@ export const aeonScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://aeon.co/",
-      desktopImg: "/catalog/aeon/pages/home-desktop.jpg",
+      desktopImg: "/catalog/aeon/pages/home-desktop.webp",
       mobileImg: "/catalog/aeon/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -76,7 +76,7 @@ export const aeonScrapedData: CatalogScrapedData = {
       nameEn: "Magenta Editorial Masthead",
       selector: "<section>",
       bbox: "1440 × 126px (y: 0px)",
-      img: "/catalog/aeon/sections/01-header.jpg",
+      img: "/catalog/aeon/sections/01-header.webp",
       noteZh: "纯净白底托起高饱和洋红（#930B51）经典刊名，顶部轻量工具栏克制留白。",
       noteEn: "Pure white masthead staging the unmistakable magenta (#930B51) wordmark beneath compact utility links."
     },
@@ -87,7 +87,7 @@ export const aeonScrapedData: CatalogScrapedData = {
       nameEn: "Full-Bleed Essay Cover",
       selector: "<div>",
       bbox: "1440 × 634px (y: 126px)",
-      img: "/catalog/aeon/sections/02-div.jpg",
+      img: "/catalog/aeon/sections/02-div.webp",
       noteZh: "72px 白色衬线主标直接压于饱满摄影暗部，张力堪比国际纸质月刊。",
       noteEn: "72px white serif display overlaid cleanly onto atmospheric photography evokes flagship print monthlies."
     },
@@ -98,7 +98,7 @@ export const aeonScrapedData: CatalogScrapedData = {
       nameEn: "Primary 3-Col Essay Grid",
       selector: "<div>",
       bbox: "1440 × 840px (y: 760px)",
-      img: "/catalog/aeon/sections/03-div.jpg",
+      img: "/catalog/aeon/sections/03-div.webp",
       noteZh: "锐利零圆角图片卡片辅以细微宝石色分类标签，建立秩序分明的阅读目录。",
       noteEn: "Sharp 0px image cards tagged with jewel-toned section labels frame long-form ideas journalism."
     },
@@ -109,7 +109,7 @@ export const aeonScrapedData: CatalogScrapedData = {
       nameEn: "Popular This Month Grid",
       selector: "<div>",
       bbox: "1440 × 840px (y: 2680px)",
-      img: "/catalog/aeon/sections/03b-popular.jpg",
+      img: "/catalog/aeon/sections/03b-popular.webp",
       noteZh: "细横线分隔的精选阅读排行，保持杂志翻页般的清爽留白与图注比例。",
       noteEn: "Hairline-ruled curated roundup balancing rich editorial imagery with crisp sans-serif captions."
     },
@@ -120,7 +120,7 @@ export const aeonScrapedData: CatalogScrapedData = {
       nameEn: "Newsletter & Issue Footer",
       selector: "<footer>",
       bbox: "1440 × 449px (y: 5512px)",
-      img: "/catalog/aeon/sections/04-footer.jpg",
+      img: "/catalog/aeon/sections/04-footer.webp",
       noteZh: "极简直角订阅输入与 #930B51 强调按钮自然融入清爽白底多栏页脚。",
       noteEn: "Sharp newsletter form with a magenta accent button seated cleanly inside the white sitemap footer."
     }

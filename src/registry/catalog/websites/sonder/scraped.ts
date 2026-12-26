@@ -11,7 +11,7 @@ export const sonderScrapedData: CatalogScrapedData = {
       path: "/",
       url: "https://www.sonder.com/",
       desktopImg: "/catalog/sonder/pages/home-desktop.jpg",
-      mobileImg: "/catalog/sonder/pages/home-mobile.jpg",
+      mobileImg: "/catalog/sonder/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -115,7 +115,7 @@ export const sonderScrapedData: CatalogScrapedData = {
       nameEn: "Warm Linen Glass Header",
       selector: "<header>",
       bbox: "1440 × 93px (y: 0px)",
-      img: "/catalog/sonder/sections/01-header.jpg",
+      img: "/catalog/sonder/sections/01-header.webp",
       noteZh: "实测 blur(10px) saturate(1.4) 暖米顶栏配 8% 深蓝细底边与简洁城市/币种入口。",
       noteEn: "Measured blur(10px) warm #F4EFE6 header with 1px 8%-navy bottom rule and minimal utilities."
     },
@@ -126,7 +126,7 @@ export const sonderScrapedData: CatalogScrapedData = {
       nameEn: "Prata Serif Split Hero",
       selector: "<section>",
       bbox: "1440 × 680px (y: 93px)",
-      img: "/catalog/sonder/sections/02-section.jpg",
+      img: "/catalog/sonder/sections/02-section.webp",
       noteZh: "58px 古典衬线配深海军蓝（#14213D）主墨色与暖光室内实景，呈现宁静松弛的旅宿美学。",
       noteEn: "58px Prata serif headline in deep #14213D navy beside sunlit boutique hotel photography."
     },
@@ -137,7 +137,7 @@ export const sonderScrapedData: CatalogScrapedData = {
       nameEn: "Travel Press Logo Strip",
       selector: "<section>",
       bbox: "1440 × 81px (y: 773px)",
-      img: "/catalog/sonder/sections/03-div.jpg",
+      img: "/catalog/sonder/sections/03-div.webp",
       noteZh: "81px 紧凑横条居中排列旅行与设计杂志单色徽标。",
       noteEn: "81px understated monochrome press band bridging hero and property showcase."
     },
@@ -148,7 +148,7 @@ export const sonderScrapedData: CatalogScrapedData = {
       nameEn: "Property Heading & City Tabs",
       selector: "<section>",
       bbox: "1440 × 248px (y: 854px)",
-      img: "/catalog/sonder/sections/04-section.jpg",
+      img: "/catalog/sonder/sections/04-section.webp",
       noteZh: "52px Prata 标题配 #14213D 实心选中城市胶囊按钮，层次温润鲜明。",
       noteEn: "52px Prata heading framed above crisp #14213D active city selector pills."
     },
@@ -159,7 +159,7 @@ export const sonderScrapedData: CatalogScrapedData = {
       nameEn: "Featured Stays Grid Row 1",
       selector: "<article>",
       bbox: "1440 × 516px (y: 1102px)",
-      img: "/catalog/sonder/sections/05-article.jpg",
+      img: "/catalog/sonder/sections/05-article.webp",
       noteZh: "纯白房源卡配极简 8% 透明度细边框与 4:3 高清客房实拍。",
       noteEn: "Clean white property cards bounded by subtle hairlines and bright architectural interiors."
     },
@@ -170,7 +170,7 @@ export const sonderScrapedData: CatalogScrapedData = {
       nameEn: "Featured Stays Grid Row 2",
       selector: "<article>",
       bbox: "1440 × 604px (y: 1618px)",
-      img: "/catalog/sonder/sections/06-article.jpg",
+      img: "/catalog/sonder/sections/06-article.webp",
       noteZh: "延续统一卡片网格、清晰每晚参考价与克制无阴影排版。",
       noteEn: "Consistent property card rhythm showing neighborhood context, pricing, and quiet flat borders."
     }

@@ -8,7 +8,7 @@ export const bellroySpec: CatalogBrandSpec = {
   name: "Bellroy",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/bellroy/cover.jpg",
+  coverImg: "/catalog/bellroy/cover.webp",
   logoUrl: "/catalog/bellroy/logo.png",
   platformLabel: "Web · Carry Goods & Industrial Leather Commerce",
   category: "Commerce",

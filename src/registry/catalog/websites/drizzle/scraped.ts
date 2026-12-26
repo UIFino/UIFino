@@ -10,8 +10,8 @@ export const drizzleScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://orm.drizzle.team/",
-      desktopImg: "/catalog/drizzle/pages/home-desktop.jpg",
-      mobileImg: "/catalog/drizzle/pages/home-mobile.jpg",
+      desktopImg: "/catalog/drizzle/pages/home-desktop.webp",
+      mobileImg: "/catalog/drizzle/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -81,7 +81,7 @@ export const drizzleScrapedData: CatalogScrapedData = {
       nameEn: "Pill Nav, Marker-Scribble Hero & Raindrop Doodles",
       selector: "<div>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/drizzle/sections/01-div.jpg",
+      img: "/catalog/drizzle/sections/01-div.webp",
       noteZh: "纯白 #FFFFFF 画布上以浅灰 #F6F6F7 紧凑入口网格（Get Started / Docs / Search / Talk to creator）配蓝色手绘批注与简笔画小游戏，反叛千篇一律的企业 SaaS 模板。",
       noteEn: "Pure #FFFFFF canvas combining compact #F6F6F7 quick-action tiles, blue hand-drawn marker text, doodle raindrops, and an interactive whiteboard mini-game."
     },
@@ -92,7 +92,7 @@ export const drizzleScrapedData: CatalogScrapedData = {
       nameEn: "Compact Open-Source Footer Strip",
       selector: "<div>",
       bbox: "1440 × 210px (y: 8203px)",
-      img: "/catalog/drizzle/sections/02-div.jpg",
+      img: "/catalog/drizzle/sections/02-div.webp",
       noteZh: "210px 轻量白底页脚延续 1024px 居中收束秩序，简洁直达核心开源频道。",
       noteEn: "Lightweight 210px white footer aligned to the 1024px reading rail."
     }

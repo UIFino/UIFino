@@ -8,7 +8,7 @@ export const anyscaleSpec: CatalogBrandSpec = {
   name: "Anyscale",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/anyscale/cover.jpg",
+  coverImg: "/catalog/anyscale/cover.webp",
   logoSvg:
     '<svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 18L14 7L23 18H17.5L14 13.5L10.5 18H5Z" fill="currentColor"/><rect x="9" y="20" width="10" height="2.5" rx="1" fill="currentColor" opacity="0.55"/></svg>',
   platformLabel: "Web · Unified Distributed AI Compute (Ray)",

@@ -10,8 +10,8 @@ export const workLouderScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://worklouder.cc/",
-      desktopImg: "/catalog/work-louder/pages/home-desktop.jpg",
-      mobileImg: "/catalog/work-louder/pages/home-mobile.jpg",
+      desktopImg: "/catalog/work-louder/pages/home-desktop.webp",
+      mobileImg: "/catalog/work-louder/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -102,7 +102,7 @@ export const workLouderScrapedData: CatalogScrapedData = {
       nameEn: "Sky-Blue Modular Hero Card",
       selector: "<main>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/work-louder/sections/01-main.jpg",
+      img: "/catalog/work-louder/sections/01-main.webp",
       noteZh: "纯黑外框包裹 24px 圆角晴空蓝卡片，悬浮双层键帽渲染搭配亮黄购买胶囊钮。",
       noteEn: "Pure black frame enveloping a rounded sky-blue poster hero with floating modular macro pads."
     },
@@ -113,7 +113,7 @@ export const workLouderScrapedData: CatalogScrapedData = {
       nameEn: "Nomad [E] Charcoal Poster",
       selector: "<section>",
       bbox: "1440 × 820px (y: 900px)",
-      img: "/catalog/work-louder/sections/02-nomad.jpg",
+      img: "/catalog/work-louder/sections/02-nomad.webp",
       noteZh: "深炭灰斜光棚拍突出双旋钮与彩色功能键，一秒传达硬核生产力玩具气质。",
       noteEn: "Charcoal studio render highlighting dual dials and bold keycap accents on Nomad [E]."
     },
@@ -124,7 +124,7 @@ export const workLouderScrapedData: CatalogScrapedData = {
       nameEn: "Creator Board Dark-Blue Card",
       selector: "<section>",
       bbox: "1440 × 820px (y: 1800px)",
-      img: "/catalog/work-louder/sections/03-creator.jpg",
+      img: "/catalog/work-louder/sections/03-creator.webp",
       noteZh: "深海蓝底面凸显简洁黑色编码板与三枚可编程大旋钮。",
       noteEn: "Deep-blue showcase card centering the sleek black Creator Board with precision dials."
     },
@@ -135,7 +135,7 @@ export const workLouderScrapedData: CatalogScrapedData = {
       nameEn: "Geometric Modular Dark Footer",
       selector: "<footer>",
       bbox: "1440 × 689px (y: 4200px)",
-      img: "/catalog/work-louder/sections/04-footer.jpg",
+      img: "/catalog/work-louder/sections/04-footer.webp",
       noteZh: "纯黑底板上以蓝黄积木符号、胶囊跳转按钮与社媒图标干脆收束全页。",
       noteEn: "Obsidian footer unifying playful blue/yellow geometric glyphs with clean utility links."
     }

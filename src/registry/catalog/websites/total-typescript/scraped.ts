@@ -86,8 +86,8 @@ export const totalTypescriptScrapedData: CatalogScrapedData = {
       titleEn: "Log in",
       path: "/login",
       url: "https://www.totaltypescript.com/login",
-      desktopImg: "/catalog/total-typescript/pages/login-desktop.jpg",
-      mobileImg: "/catalog/total-typescript/pages/login-mobile.jpg",
+      desktopImg: "/catalog/total-typescript/pages/login-desktop.webp",
+      mobileImg: "/catalog/total-typescript/pages/login-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -126,7 +126,7 @@ export const totalTypescriptScrapedData: CatalogScrapedData = {
       nameEn: "Wizard Hero & TS Art Stage",
       selector: "<section>",
       bbox: "1440 × 747px (y: 0px)",
-      img: "/catalog/total-typescript/sections/01-header.jpg",
+      img: "/catalog/total-typescript/sections/01-header.webp",
       noteZh: "60px 精致标题与冰青发光 TS 徽章艺术并排，极具个人开发者精品课程识别度。",
       noteEn: "60px display copy juxtaposed against luminous teal-cyan TypeScript Wizard artwork."
     },
@@ -137,7 +137,7 @@ export const totalTypescriptScrapedData: CatalogScrapedData = {
       nameEn: "Manifesto Editorial Intro",
       selector: "<article>",
       bbox: "1440 × 840px (y: 747px)",
-      img: "/catalog/total-typescript/sections/02-article.jpg",
+      img: "/catalog/total-typescript/sections/02-article.webp",
       noteZh: "以杂志级窄栏宽舒行距引导读者进入习题驱动式学习方法论。",
       noteEn: "Focused dark-mode essay layout pairing airy line height with clear typographic emphasis."
     },
@@ -148,7 +148,7 @@ export const totalTypescriptScrapedData: CatalogScrapedData = {
       nameEn: "Pro Complete Heading Band",
       selector: "<article>",
       bbox: "1440 × 112px (y: 9630px)",
-      img: "/catalog/total-typescript/sections/03-article.jpg",
+      img: "/catalog/total-typescript/sections/03-article.webp",
       noteZh: "简洁紧凑的 #0F1624 章节抬头，平滑过渡至核心双档定价卡。",
       noteEn: "Compact heading band introducing the two-tier Pro pricing showcase."
     },
@@ -159,7 +159,7 @@ export const totalTypescriptScrapedData: CatalogScrapedData = {
       nameEn: "Pro Tier Comparison Cards",
       selector: "<article>",
       bbox: "1440 × 840px (y: 9742px)",
-      img: "/catalog/total-typescript/sections/04-article.jpg",
+      img: "/catalog/total-typescript/sections/04-article.webp",
       noteZh: "并排呈现 Essentials 与 Complete 课程套餐，配高反差青绿高光与清晰权益清单。",
       noteEn: "Dual pricing tiers illuminated with subtle cyan borders and crisp feature checklists."
     },
@@ -170,7 +170,7 @@ export const totalTypescriptScrapedData: CatalogScrapedData = {
       nameEn: "Crimson Seal Dark Footer",
       selector: "<footer>",
       bbox: "1440 × 476px (y: 14755px)",
-      img: "/catalog/total-typescript/sections/05-footer.jpg",
+      img: "/catalog/total-typescript/sections/05-footer.webp",
       noteZh: "深海夜底左置精致红色 TS 火漆印章，右侧分列清爽四栏资源目录。",
       noteEn: "Iconic red TS wax-seal emblem balancing 4 clean link columns over deep #090E19."
     }

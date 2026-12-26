@@ -102,7 +102,7 @@ export const qontoScrapedData: CatalogScrapedData = {
       nameEn: "Minimal Top Bar & Navbar",
       selector: "<header>",
       bbox: "1440 × 144px (y: 0px)",
-      img: "/catalog/qonto/sections/01-header.jpg",
+      img: "/catalog/qonto/sections/01-header.webp",
       noteZh: "简洁公告条下接利落黑白导航与 8px 圆角主按钮。",
       noteEn: "Restrained announcement banner above a crisp monochrome header and black CTA."
     },
@@ -113,7 +113,7 @@ export const qontoScrapedData: CatalogScrapedData = {
       nameEn: "Bold Business Banking Hero",
       selector: '<section class="hero">',
       bbox: "1440 × 840px (y: 144px)",
-      img: "/catalog/qonto/sections/02-header.jpg",
+      img: "/catalog/qonto/sections/02-header.webp",
       noteZh: "56px 粗体居中标题配实拍商务场景，清晰直击中小企业主诉求。",
       noteEn: "56px bold centered headline grounded by warm documentary business photography."
     },
@@ -124,7 +124,7 @@ export const qontoScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Account Bento Stage",
       selector: '<section class="dark-cards">',
       bbox: "1440 × 880px (y: 1360px)",
-      img: "/catalog/qonto/sections/04-dark-cards.jpg",
+      img: "/catalog/qonto/sections/04-dark-cards.webp",
       noteZh: "纯粹曜石黑舞台凸显深灰卡片、实体商务卡与移动账务体验。",
       noteEn: "Deep #050505 canvas showcasing matte cards and real mobile account controls."
     },
@@ -135,7 +135,7 @@ export const qontoScrapedData: CatalogScrapedData = {
       nameEn: "Compliant Invoicing 3-Steps",
       selector: '<section class="invoicing">',
       bbox: "1440 × 860px (y: 3360px)",
-      img: "/catalog/qonto/sections/05-invoicing.jpg",
+      img: "/catalog/qonto/sections/05-invoicing.webp",
       noteZh: "白底三栏清爽界面拆解开票、收款跟踪与供应商核销全流程。",
       noteEn: "Airy 3-column white grid illustrating automated invoicing and supplier payments."
     },
@@ -146,7 +146,7 @@ export const qontoScrapedData: CatalogScrapedData = {
       nameEn: "Customer Stories Dark Band",
       selector: '<section class="stories">',
       bbox: "1440 × 880px (y: 6660px)",
-      img: "/catalog/qonto/sections/06-stories.jpg",
+      img: "/catalog/qonto/sections/06-stories.webp",
       noteZh: "深黑背景衬托清晰客户头像与真实业务提效数据。",
       noteEn: "Crisp dark editorial band pairing founder portraits with measurable outcomes."
     },
@@ -157,7 +157,7 @@ export const qontoScrapedData: CatalogScrapedData = {
       nameEn: "Dark Footer & Trust Ratings",
       selector: "<footer>",
       bbox: "1440 × 840px (y: 8857px)",
-      img: "/catalog/qonto/sections/03-footer.jpg",
+      img: "/catalog/qonto/sections/03-footer.webp",
       noteZh: "含 Trustpilot 真实星级评语与完整欧洲合规导航的深黑页脚。",
       noteEn: "Comprehensive #050505 footer anchored by verified ratings and sitemap links."
     }

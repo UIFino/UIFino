@@ -10,8 +10,8 @@ export const playwrightScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://playwright.dev/",
-      desktopImg: "/catalog/playwright/pages/home-desktop.jpg",
-      mobileImg: "/catalog/playwright/pages/home-mobile.jpg",
+      desktopImg: "/catalog/playwright/pages/home-desktop.webp",
+      mobileImg: "/catalog/playwright/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -112,8 +112,8 @@ export const playwrightScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs/intro",
       url: "https://playwright.dev/docs/intro",
-      desktopImg: "/catalog/playwright/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/playwright/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/playwright/pages/docs-desktop.webp",
+      mobileImg: "/catalog/playwright/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -162,8 +162,8 @@ export const playwrightScrapedData: CatalogScrapedData = {
       titleEn: "Community",
       path: "/community/welcome",
       url: "https://playwright.dev/community/welcome",
-      desktopImg: "/catalog/playwright/pages/community-desktop.jpg",
-      mobileImg: "/catalog/playwright/pages/community-mobile.jpg",
+      desktopImg: "/catalog/playwright/pages/community-desktop.webp",
+      mobileImg: "/catalog/playwright/pages/community-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -215,7 +215,7 @@ export const playwrightScrapedData: CatalogScrapedData = {
       nameEn: "Navbar & Dark Slate Hero",
       selector: "<section>",
       bbox: "1440 × 660px (y: 0px)",
-      img: "/catalog/playwright/sections/01-header.jpg",
+      img: "/catalog/playwright/sections/01-header.webp",
       noteZh: "60px 浅白导航栏下方紧接 #303846 深石板蓝英雄横幅，以 #2EAD33 翠绿突出 Playwright 品牌主词。",
       noteEn: "60px white navbar stacked atop a #303846 dark slate hero band accented with #2EAD33 emerald keyword highlighting."
     },
@@ -226,7 +226,7 @@ export const playwrightScrapedData: CatalogScrapedData = {
       nameEn: "Test, CLI & MCP 3-Col Strip",
       selector: "<section>",
       bbox: "1440 × 352px (y: 660px)",
-      img: "/catalog/playwright/sections/02-section.jpg",
+      img: "/catalog/playwright/sections/02-section.webp",
       noteZh: "干净利落的三列等宽白底排布，呈现三大核心工作流与安装文档直达入口。",
       noteEn: "Equal-width 3-column white overview introducing Playwright Test, CLI, and MCP with direct documentation links."
     },
@@ -237,7 +237,7 @@ export const playwrightScrapedData: CatalogScrapedData = {
       nameEn: "Built for Testing 2-Col Band",
       selector: "<section>",
       bbox: "1440 × 409px (y: 1012px)",
-      img: "/catalog/playwright/sections/03-section.jpg",
+      img: "/catalog/playwright/sections/03-section.webp",
       noteZh: "以 #F5F6F7 微灰底色分隔上下白区，两列居中呈现自动等待与抗脆弱定位等工程亮点。",
       noteEn: "#F5F6F7 surface contrast framing a balanced 2-column grid of core end-to-end testing guarantees."
     },
@@ -248,7 +248,7 @@ export const playwrightScrapedData: CatalogScrapedData = {
       nameEn: "Built for AI Agents Band",
       selector: "<section>",
       bbox: "1440 × 383px (y: 1421px)",
-      img: "/catalog/playwright/sections/04-section.jpg",
+      img: "/catalog/playwright/sections/04-section.webp",
       noteZh: "回归纯白底展示无障碍快照、MCP Server 与 Token 高效 CLI 能力。",
       noteEn: "Clean white 2-column band highlighting accessibility snapshots, MCP Server, and agent-ready CLI workflows."
     },
@@ -259,7 +259,7 @@ export const playwrightScrapedData: CatalogScrapedData = {
       nameEn: "Powerful Tooling Feature Band",
       selector: "<section>",
       bbox: "1440 × 313px (y: 1804px)",
-      img: "/catalog/playwright/sections/05-section.jpg",
+      img: "/catalog/playwright/sections/05-section.webp",
       noteZh: "再次交替至 #F5F6F7 浅灰底色，聚焦录制生成器、Trace 调试器与 VS Code 插件。",
       noteEn: "Alternating #F5F6F7 surface presenting codegen, Trace Viewer, and VS Code debugging tools."
     },
@@ -270,7 +270,7 @@ export const playwrightScrapedData: CatalogScrapedData = {
       nameEn: "Multi-Browser Engine Strip",
       selector: "<section>",
       bbox: "1440 × 293px (y: 2117px)",
-      img: "/catalog/playwright/sections/06-section.jpg",
+      img: "/catalog/playwright/sections/06-section.webp",
       noteZh: "居中高辨识度排列 Chromium、Edge、Firefox、WebKit 与 Opera 五大内核图标及多语言链接。",
       noteEn: "Centered browser engine icon showcase pairing Chromium, Edge, Firefox, Safari, and Opera with Node/Python/.NET/Java links."
     }

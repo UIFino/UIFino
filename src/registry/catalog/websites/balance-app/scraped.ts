@@ -154,7 +154,7 @@ export const balanceAppScrapedData: CatalogScrapedData = {
       nameEn: "Translucent Dark Header",
       selector: "<header>",
       bbox: "1440 × 78px (y: 0px)",
-      img: "/catalog/balance-app/sections/01-header.jpg",
+      img: "/catalog/balance-app/sections/01-header.webp",
       noteZh: "78px 高深黑毛玻璃导航，零底边框线，左侧彩色圆点标志配右侧四项轻盈白字链接。",
       noteEn: "78px borderless dark blur(16px) header with left Mind Company dot emblem and four clean white navigation links."
     },
@@ -165,7 +165,7 @@ export const balanceAppScrapedData: CatalogScrapedData = {
       nameEn: "Inset White Rounded Hero",
       selector: "<div>",
       bbox: "1440 × 824px (y: 78px)",
-      img: "/catalog/balance-app/sections/02-div.jpg",
+      img: "/catalog/balance-app/sections/02-div.webp",
       noteZh: "88px Graphik Semibold 居中标题与品牌蓝青 B 标坐落于纯白大圆角卡片内，高反差纯黑圆胶囊强化唯一主动作。",
       noteEn: "88px Graphik Semibold headline and teal-blue B mark framed in a crisp white rounded slab with a solid black Try for free pill."
     },
@@ -176,7 +176,7 @@ export const balanceAppScrapedData: CatalogScrapedData = {
       nameEn: "How It Works Emblem Band",
       selector: "<section>",
       bbox: "1440 × 420px (y: 902px)",
-      img: "/catalog/balance-app/sections/03-section.jpg",
+      img: "/catalog/balance-app/sections/03-section.webp",
       noteZh: "纯黑底板上以六色小圆点图标承上启下，64px 粗体标题与精简副标垂直居中。",
       noteEn: "Pure #0A0A0B dark interlude centering a colorful six-dot badge and crisp Graphik explainer typography."
     },
@@ -187,7 +187,7 @@ export const balanceAppScrapedData: CatalogScrapedData = {
       nameEn: "Interactive Prompt Step Card",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1322px)",
-      img: "/catalog/balance-app/sections/04-section.jpg",
+      img: "/catalog/balance-app/sections/04-section.webp",
       noteZh: "白底圆角双栏结构：左列大号步骤文案，右列深色人物摄影叠放嫩绿/鹅黄/粉红真实问答气泡。",
       noteEn: "Two-column white rounded slab pairing bold step narrative on the left with portrait photography and pastel prompt pills on the right."
     },
@@ -198,7 +198,7 @@ export const balanceAppScrapedData: CatalogScrapedData = {
       nameEn: "Free vs. Paid Dark Panel",
       selector: "<section>",
       bbox: "1440 × 827px (y: 3487px)",
-      img: "/catalog/balance-app/sections/05-section.jpg",
+      img: "/catalog/balance-app/sections/05-section.webp",
       noteZh: "64px 白字疑问标题下嵌套 #1E1E22 暗炭灰双列卡片，以简洁项目列表清晰区分免费与完整会员权益。",
       noteEn: "64px centered FAQ title over a rounded #1E1E22 dark slate surface contrasting Free and subscription meditation libraries."
     },
@@ -209,7 +209,7 @@ export const balanceAppScrapedData: CatalogScrapedData = {
       nameEn: "Google Play Award Section",
       selector: "<section>",
       bbox: "1440 × 507px (y: 4314px)",
-      img: "/catalog/balance-app/sections/06-section.jpg",
+      img: "/catalog/balance-app/sections/06-section.webp",
       noteZh: "暗黑底板居中突出 Google Play Best of 2021 认证与 4.9 星口碑，下方居中放置 60px 高 #1F72B5 深蓝满圆胶囊按钮。",
       noteEn: "Minimal #0A0A0B recognition band spotlighting Best of 2021 and 4.9 stars above a 60px-tall #1F72B5 Learn more pill."
     }

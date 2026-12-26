@@ -99,8 +99,8 @@ export const devinScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://devin.ai/pricing",
-      desktopImg: "/catalog/devin/pages/pricing-desktop.jpg",
-      mobileImg: "/catalog/devin/pages/pricing-mobile.jpg",
+      desktopImg: "/catalog/devin/pages/pricing-desktop.webp",
+      mobileImg: "/catalog/devin/pages/pricing-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -152,7 +152,7 @@ export const devinScrapedData: CatalogScrapedData = {
       nameEn: "Restrained Agent Hero Stage",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/devin/sections/01-section.jpg",
+      img: "/catalog/devin/sections/01-section.webp",
       noteZh: "36px Skandia 常规字重标题摒弃夸张字号，以真实多窗口代理工作台建立硬核可信度。",
       noteEn: "Calm 36px regular-weight headline relying on an authentic multi-pane coding agent workbench."
     },
@@ -163,7 +163,7 @@ export const devinScrapedData: CatalogScrapedData = {
       nameEn: "Devin Bots Card Showcase",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1306px)",
-      img: "/catalog/devin/sections/04-section.jpg",
+      img: "/catalog/devin/sections/04-section.webp",
       noteZh: "浅灰 #F8F8F8 卡片配 1px 6% 黑细描边，展现定时自动巡检、测试与提 PR 工作流。",
       noteEn: "#F8F8F8 cards framed by 6%-black hairlines highlighting scheduled bugfix and PR automation."
     },
@@ -174,7 +174,7 @@ export const devinScrapedData: CatalogScrapedData = {
       nameEn: "E2E Sandbox Testing Split",
       selector: "<article>",
       bbox: "1440 × 629px (y: 2316px)",
-      img: "/catalog/devin/sections/06-article.jpg",
+      img: "/catalog/devin/sections/06-article.webp",
       noteZh: "清爽双栏展示独立云端虚拟机与浏览器截图验证能力，辅以等宽代码片段。",
       noteEn: "Two-column split showcasing self-contained cloud VM browser checks and monospace code diffs."
     },
@@ -185,7 +185,7 @@ export const devinScrapedData: CatalogScrapedData = {
       nameEn: "Closing CTA & Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 1429px (y: 7503px)",
-      img: "/catalog/devin/sections/07-footer.jpg",
+      img: "/catalog/devin/sections/07-footer.webp",
       noteZh: "纯白极简留白收束于 Do it all with Devin 标题、双胶囊按钮与整齐站点目录。",
       noteEn: "Minimal white closing callout paired with clean sitemap columns."
     }

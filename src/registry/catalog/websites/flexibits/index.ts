@@ -8,7 +8,7 @@ export const flexibitsSpec: CatalogBrandSpec = {
   name: "Flexibits",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/flexibits/cover.jpg",
+  coverImg: "/catalog/flexibits/cover.webp",
   logoUrl: "/catalog/flexibits/logo.png",
   platformLabel: "Web · Productivity",
   category: "Productivity",

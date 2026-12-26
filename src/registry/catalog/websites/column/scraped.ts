@@ -115,7 +115,7 @@ export const columnScrapedData: CatalogScrapedData = {
       nameEn: "Minimalist Bank Global Navbar",
       selector: "<header>",
       bbox: "1440 × 102px (y: 0px)",
-      img: "/catalog/column/sections/01-header.jpg",
+      img: "/catalog/column/sections/01-header.webp",
       noteZh: "洁净纯白顶栏配沉稳深靛 column 徽标，克制无冗余角标，尽显持牌银行庄重感。",
       noteEn: "Clean white navbar framing the refined deep-navy Column wordmark with understated institutional restraint."
     },
@@ -126,7 +126,7 @@ export const columnScrapedData: CatalogScrapedData = {
       nameEn: "Global Dollar Clearing Map Hero",
       selector: '<section class="hero-map">',
       bbox: "1440 × 840px (y: 102px)",
-      img: "/catalog/column/sections/02-div.jpg",
+      img: "/catalog/column/sections/02-div.webp",
       noteZh: "清冷浅蓝灰世界地图衬托深靛标题 Move, hold, and lend the dollar at scale，视觉克制大气。",
       noteEn: "Airy blue-white clearing map anchoring the crisp 52px Suisse Int'l headline."
     },
@@ -137,7 +137,7 @@ export const columnScrapedData: CatalogScrapedData = {
       nameEn: "Brex Case Study & Coral Panel",
       selector: '<section class="case-coral">',
       bbox: "1440 × 840px (y: 1623px)",
-      img: "/catalog/column/sections/03-section.jpg",
+      img: "/catalog/column/sections/03-section.webp",
       noteZh: "大块 #F2936B 珊瑚暖橙在素净灰白画布中精准提亮焦点，衬托银行级清算证言。",
       noteEn: "Bold #F2936B coral block punctuating the restrained cool-gray institutional canvas."
     },
@@ -148,7 +148,7 @@ export const columnScrapedData: CatalogScrapedData = {
       nameEn: "Developer Banking API Switcher",
       selector: '<section class="api-demo">',
       bbox: "1440 × 800px (y: 2487px)",
-      img: "/catalog/column/sections/04-div.jpg",
+      img: "/catalog/column/sections/04-div.webp",
       noteZh: "ACH / Wire 浅灰胶囊与清晰 API 响应界面并列，凸显开发原生金融基础设施属性。",
       noteEn: "Clean payment-rail tabs paired with structured API documentation snippets."
     },
@@ -159,7 +159,7 @@ export const columnScrapedData: CatalogScrapedData = {
       nameEn: "Deep Navy USD Stack Architecture",
       selector: '<section class="usd-dark">',
       bbox: "1440 × 840px (y: 3287px)",
-      img: "/catalog/column/sections/05-section.jpg",
+      img: "/catalog/column/sections/05-section.webp",
       noteZh: "极简等轴测堆叠模块在深靛暗幕中精准传达多层金融核心账本结构。",
       noteEn: "Isometric dark-glass layers articulating modular core banking infrastructure on deep navy."
     },
@@ -170,7 +170,7 @@ export const columnScrapedData: CatalogScrapedData = {
       nameEn: "Tech Ecosystem & Emerald Matrix",
       selector: '<section class="tech-matrix">',
       bbox: "1440 × 840px (y: 6529px)",
-      img: "/catalog/column/sections/06-div.jpg",
+      img: "/catalog/column/sections/06-div.webp",
       noteZh: "白底上点缀 #167E6C 森林绿几何矩阵，形成极具建筑秩序的节奏收束。",
       noteEn: "Architectural emerald geometric grid balancing clean editorial copy on crisp white."
     }

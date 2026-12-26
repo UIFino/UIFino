@@ -10,7 +10,7 @@ export const shortcutScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.shortcut.com/",
-      desktopImg: "/catalog/shortcut/pages/home-desktop.jpg",
+      desktopImg: "/catalog/shortcut/pages/home-desktop.webp",
       mobileImg: "/catalog/shortcut/pages/home-mobile.jpg",
       anatomy: [
         {
@@ -162,8 +162,8 @@ export const shortcutScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/guides/",
       url: "https://www.shortcut.com/guides/",
-      desktopImg: "/catalog/shortcut/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/shortcut/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/shortcut/pages/docs-desktop.webp",
+      mobileImg: "/catalog/shortcut/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -215,7 +215,7 @@ export const shortcutScrapedData: CatalogScrapedData = {
       nameEn: "Deep Indigo Global Header",
       selector: "<header>",
       bbox: "1440 × 95px (y: 0px)",
-      img: "/catalog/shortcut/sections/01-header.jpg",
+      img: "/catalog/shortcut/sections/01-header.webp",
       noteZh: "#13153D 深靛背景托起靛紫编织菱标与 8px #494BCB 免费试用按钮。",
       noteEn: "#13153D top bar pairing the woven Shortcut mark with an 8px #494BCB button."
     },
@@ -226,7 +226,7 @@ export const shortcutScrapedData: CatalogScrapedData = {
       nameEn: "Teams & Agents Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 95px)",
-      img: "/catalog/shortcut/sections/02-section.jpg",
+      img: "/catalog/shortcut/sections/02-section.webp",
       noteZh: "48px 粗体白字标题搭配清晰软件任务看板截图。",
       noteEn: "48px bold white headline anchored above a crisp bright software board mockup."
     },
@@ -237,7 +237,7 @@ export const shortcutScrapedData: CatalogScrapedData = {
       nameEn: "Ecosystem Logo Strip",
       selector: "<section>",
       bbox: "1440 × 279px (y: 1554px)",
-      img: "/catalog/shortcut/sections/03-section.jpg",
+      img: "/catalog/shortcut/sections/03-section.webp",
       noteZh: "干净白底横向排列主流开发协作与 AI 代理集成图标。",
       noteEn: "Clean white strip highlighting supported AI coding agents and dev tools."
     },
@@ -248,7 +248,7 @@ export const shortcutScrapedData: CatalogScrapedData = {
       nameEn: "Bring-Your-Own Agent Intro",
       selector: "<section>",
       bbox: "1440 × 558px (y: 1833px)",
-      img: "/catalog/shortcut/sections/04-section.jpg",
+      img: "/catalog/shortcut/sections/04-section.webp",
       noteZh: "对比自带 MCP 代理与内置 Korey 的清晰双栏排版。",
       noteEn: "Clear typographic framing for external MCP agents alongside built-in Korey."
     },
@@ -259,7 +259,7 @@ export const shortcutScrapedData: CatalogScrapedData = {
       nameEn: "Dark Indigo MCP Console",
       selector: "<section>",
       bbox: "1440 × 754px (y: 2391px)",
-      img: "/catalog/shortcut/sections/05-section.jpg",
+      img: "/catalog/shortcut/sections/05-section.webp",
       noteZh: "深靛蓝卡片承载真实 Geist Mono 命令行接入指引。",
       noteEn: "Deep-indigo stage framing real Geist Mono CLI setup commands."
     },
@@ -270,7 +270,7 @@ export const shortcutScrapedData: CatalogScrapedData = {
       nameEn: "Warm Cream Korey Band",
       selector: "<section>",
       bbox: "1440 × 656px (y: 3145px)",
-      img: "/catalog/shortcut/sections/06-section.jpg",
+      img: "/catalog/shortcut/sections/06-section.webp",
       noteZh: "用 #F9F6F0 暖米底色中和高密度靛蓝冷感，提升阅读舒适度。",
       noteEn: "Soft #F9F6F0 warm cream transition softening the deep-indigo palette."
     }

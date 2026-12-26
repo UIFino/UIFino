@@ -112,7 +112,7 @@ export const remoteComScrapedData: CatalogScrapedData = {
       titleEn: "Pricing",
       path: "/pricing",
       url: "https://remote.com/pricing",
-      desktopImg: "/catalog/remote-com/pages/pricing-desktop.jpg",
+      desktopImg: "/catalog/remote-com/pages/pricing-desktop.webp",
       mobileImg: "/catalog/remote-com/pages/pricing-mobile.jpg",
       anatomy: [
         {
@@ -191,7 +191,7 @@ export const remoteComScrapedData: CatalogScrapedData = {
       nameEn: "Violet Global Header",
       selector: "<header>",
       bbox: "1440 × 80px (y: 0px)",
-      img: "/catalog/remote-com/sections/01-header.jpg",
+      img: "/catalog/remote-com/sections/01-header.webp",
       noteZh: "80px 紧凑导航栏与紫青首屏渐变无缝衔接，右侧配置极简黑底主行动按钮。",
       noteEn: "80px borderless header melting into the bold violet gradient above sharp dark action buttons."
     },
@@ -202,7 +202,7 @@ export const remoteComScrapedData: CatalogScrapedData = {
       nameEn: "Monumental Gradient Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 80px)",
-      img: "/catalog/remote-com/sections/02-section.jpg",
+      img: "/catalog/remote-com/sections/02-section.webp",
       noteZh: "超大几何 Remote 字标铺满紫红到冰青渐变画布，搭配 56px 粗体主张形成极强视觉冲击。",
       noteEn: "Oversized geometric Remote wordmark spanning a vibrant violet-to-aqua canvas above tight 56px copy."
     },
@@ -213,7 +213,7 @@ export const remoteComScrapedData: CatalogScrapedData = {
       nameEn: "Workforce Intro Strip",
       selector: "<section>",
       bbox: "1440 × 280px (y: 2110px)",
-      img: "/catalog/remote-com/sections/03-section.jpg",
+      img: "/catalog/remote-com/sections/03-section.webp",
       noteZh: "纯净白底大留白排版，将用户视线干脆切入下方三大雇佣与发薪模块。",
       noteEn: "Minimal white typographic transition introducing the core hiring and payroll modules below."
     },
@@ -224,7 +224,7 @@ export const remoteComScrapedData: CatalogScrapedData = {
       nameEn: "Global Payroll Module Card",
       selector: "<article>",
       bbox: "1440 × 422px (y: 2390px)",
-      img: "/catalog/remote-com/sections/04-article.jpg",
+      img: "/catalog/remote-com/sections/04-article.webp",
       noteZh: "浅灰底配高饱和青绿与明黄标签卡，直观拆解跨国薪资核算与自动化税表。",
       noteEn: "Crisp neutral container punctuated by vivid aqua and yellow callouts for multi-currency payroll."
     },
@@ -235,7 +235,7 @@ export const remoteComScrapedData: CatalogScrapedData = {
       nameEn: "US PEO Module Card",
       selector: "<article>",
       bbox: "1440 × 513px (y: 2812px)",
-      img: "/catalog/remote-com/sections/05-article.jpg",
+      img: "/catalog/remote-com/sections/05-article.webp",
       noteZh: "保持等距留白与圆角边界，集中展示福利托管与合规人力服务核心卖点。",
       noteEn: "Balanced card framing US benefits administration, payroll, and local compliance tooling."
     },
@@ -246,7 +246,7 @@ export const remoteComScrapedData: CatalogScrapedData = {
       nameEn: "Lime 4-Metric Proof Band",
       selector: "<section>",
       bbox: "1440 × 840px (y: 3325px)",
-      img: "/catalog/remote-com/sections/06-section.jpg",
+      img: "/catalog/remote-com/sections/06-section.webp",
       noteZh: "整幅亮青绿渐变色块托起 150+、47%、99% 与 1 四组深墨大字指标，辨识度极高。",
       noteEn: "Full-bleed lime-aqua gradient strip anchoring 150+, 47%, 99%, and 1 high-contrast ink stats."
     }

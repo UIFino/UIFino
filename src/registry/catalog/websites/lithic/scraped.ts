@@ -10,8 +10,8 @@ export const lithicScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.lithic.com/",
-      desktopImg: "/catalog/lithic/pages/home-desktop.jpg",
-      mobileImg: "/catalog/lithic/pages/home-mobile.jpg",
+      desktopImg: "/catalog/lithic/pages/home-desktop.webp",
+      mobileImg: "/catalog/lithic/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -115,7 +115,7 @@ export const lithicScrapedData: CatalogScrapedData = {
       nameEn: "Obsidian Card Issuing Hero",
       selector: '<section class="hero-dark">',
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/lithic/sections/01-section.jpg",
+      img: "/catalog/lithic/sections/01-section.webp",
       noteZh: "#000000 纯黑底板搭配 64px 紧字距无衬线白字与信号橙圆胶囊，质感如精工金属卡般凌厉。",
       noteEn: "Pure #000000 stage pairing 64px tight Monument Grotesk headlines with crisp #FF6600 orange pill triggers."
     },
@@ -126,7 +126,7 @@ export const lithicScrapedData: CatalogScrapedData = {
       nameEn: "High-Growth Customer Strip",
       selector: '<section class="logo-strip">',
       bbox: "1440 × 310px (y: 869px)",
-      img: "/catalog/lithic/sections/02-section.jpg",
+      img: "/catalog/lithic/sections/02-section.webp",
       noteZh: "纯白呼吸空间集中陈列发卡生态核心客户标志，形成强烈明暗转折。",
       noteEn: "Airy white divider showcasing high-growth issuing partners in crisp monochrome."
     },
@@ -137,7 +137,7 @@ export const lithicScrapedData: CatalogScrapedData = {
       nameEn: "Direct Card Networks Trio",
       selector: '<section class="trust-trio">',
       bbox: "1440 × 464px (y: 1179px)",
-      img: "/catalog/lithic/sections/03-section.jpg",
+      img: "/catalog/lithic/sections/03-section.webp",
       noteZh: "Visa/Mastercard 直连、合规审计与高可用性数据以克制浅米灰网格清晰排布。",
       noteEn: "Clean warm-stone grid detailing direct Visa/Mastercard connectivity, compliance, and uptime."
     },
@@ -148,7 +148,7 @@ export const lithicScrapedData: CatalogScrapedData = {
       nameEn: "Compact Action Banner Strip",
       selector: '<section class="action-strip">',
       bbox: "1440 × 204px (y: 1643px)",
-      img: "/catalog/lithic/sections/04-section.jpg",
+      img: "/catalog/lithic/sections/04-section.webp",
       noteZh: "单行轻量过渡条承接上下内容，右侧配利落文字箭标引导深入了解。",
       noteEn: "Lightweight transition bar linking infrastructure credentials to modular card offerings."
     },
@@ -159,7 +159,7 @@ export const lithicScrapedData: CatalogScrapedData = {
       nameEn: "Custom Card Offerings Split",
       selector: '<section class="card-split">',
       bbox: "1440 × 771px (y: 1847px)",
-      img: "/catalog/lithic/sections/05-section.jpg",
+      img: "/catalog/lithic/sections/05-section.webp",
       noteZh: "洁白画布衬托悬浮深紫卡片与右侧清晰目录切换，兼具消费级精致与 B2B 专业。",
       noteEn: "Crisp white band pairing tactile card photography with a clean interactive program menu."
     },
@@ -170,7 +170,7 @@ export const lithicScrapedData: CatalogScrapedData = {
       nameEn: "Dark 3x2 Modular Services Grid",
       selector: '<section class="modular-dark">',
       bbox: "1440 × 840px (y: 2618px)",
-      img: "/catalog/lithic/sections/06-section.jpg",
+      img: "/catalog/lithic/sections/06-section.webp",
       noteZh: "10% 透明白细线在纯黑底板上精确切出 01–06 发卡组件，搭配微距暗金卡片氛围极强。",
       noteEn: "10%-white hairline cards outlining six issuing modules against pitch black and warm gold."
     }

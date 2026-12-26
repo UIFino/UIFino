@@ -8,7 +8,7 @@ export const heygenSpec: CatalogBrandSpec = {
   name: "HeyGen",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/heygen/cover.jpg",
+  coverImg: "/catalog/heygen/cover.webp",
   logoUrl: "/catalog/heygen/logo.png",
   platformLabel: "Web · AI Video & Avatar Studio",
   category: "AI & LLM",

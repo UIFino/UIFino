@@ -8,7 +8,7 @@ export const reclaimAiSpec: CatalogBrandSpec = {
   name: "Reclaim.ai",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/reclaim-ai/cover.jpg",
+  coverImg: "/catalog/reclaim-ai/cover.webp",
   logoUrl: "/catalog/reclaim-ai/logo.png",
   platformLabel: "Web · Productivity",
   category: "Productivity",

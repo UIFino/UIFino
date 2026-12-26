@@ -8,7 +8,7 @@ export const analogueSpec: CatalogBrandSpec = {
   name: "Analogue",
   kind: "website",
   defaultTheme: "dark",
-  coverImg: "/catalog/analogue/cover.jpg",
+  coverImg: "/catalog/analogue/cover.webp",
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><circle cx="17" cy="29" r="9.5" stroke="currentColor" stroke-width="3"/><circle cx="31" cy="19" r="9.5" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="3.2" fill="currentColor"/></svg>',
   platformLabel: "Web · Hardware",

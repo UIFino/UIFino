@@ -10,8 +10,8 @@ export const citizenmScrapedData: CatalogScrapedData = {
       titleEn: "Home",
       path: "/",
       url: "https://www.citizenm.com/",
-      desktopImg: "/catalog/citizenm/pages/home-desktop.jpg",
-      mobileImg: "/catalog/citizenm/pages/home-mobile.jpg",
+      desktopImg: "/catalog/citizenm/pages/home-desktop.webp",
+      mobileImg: "/catalog/citizenm/pages/home-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -115,7 +115,7 @@ export const citizenmScrapedData: CatalogScrapedData = {
       nameEn: "Header & Pop-Art Lobby Hero",
       selector: "<section>",
       bbox: "1440 × 840px (y: 0px)",
-      img: "/catalog/citizenm/sections/01-hero.jpg",
+      img: "/catalog/citizenm/sections/01-hero.webp",
       noteZh: "白底红黑标志双层顶栏紧贴充满现代艺术陈设的酒店大堂摄影，40px 粗体白标与纯白胶囊按钮清爽醒目。",
       noteEn: "Two-tier crisp white header meeting art-filled lobby photography topped by a bold 40px white headline and pill CTA."
     },
@@ -126,7 +126,7 @@ export const citizenmScrapedData: CatalogScrapedData = {
       nameEn: "Tabbed Smart Room Card",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1100px)",
-      img: "/catalog/citizenm/sections/02-editorial.jpg",
+      img: "/catalog/citizenm/sections/02-editorial.webp",
       noteZh: "以 #EB0033 红底线标记当前选项卡，下方圆角卡片左实拍右白底文案清晰介绍紧凑智能客房体验。",
       noteEn: "Crimson #EB0033 active tab underline above a crisp split white card highlighting compact XL-bed smart rooms."
     },
@@ -137,7 +137,7 @@ export const citizenmScrapedData: CatalogScrapedData = {
       nameEn: "Iconic Cities Hotel Cards",
       selector: "<section>",
       bbox: "1440 × 840px (y: 1940px)",
-      img: "/catalog/citizenm/sections/03-cities.jpg",
+      img: "/catalog/citizenm/sections/03-cities.webp",
       noteZh: "高纵横比圆角酒店摄影展示巴黎、都柏林与鹿特丹设计空间，底部暗角承载白色城市与店名。",
       noteEn: "Portrait rounded hotel cards across Paris, Dublin, and Rotterdam with legible white typography on soft scrims."
     },
@@ -148,7 +148,7 @@ export const citizenmScrapedData: CatalogScrapedData = {
       nameEn: "Charcoal Sitemap Footer",
       selector: "<footer>",
       bbox: "1440 × 566px (y: 5748px)",
-      img: "/catalog/citizenm/sections/04-footer.jpg",
+      img: "/catalog/citizenm/sections/04-footer.webp",
       noteZh: "566px #1C1C1C 深炭黑底板收束四栏简洁站点地图与地区索引。",
       noteEn: "566px matte #1C1C1C footer hosting 4 clean sitemap columns and destination directory links."
     }

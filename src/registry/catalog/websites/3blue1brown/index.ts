@@ -8,7 +8,7 @@ export const threeBlueOneBrownSpec: CatalogBrandSpec = {
   name: "3Blue1Brown",
   kind: "website",
   defaultTheme: "light",
-  coverImg: "/catalog/3blue1brown/cover.jpg",
+  coverImg: "/catalog/3blue1brown/cover.webp",
   logoUrl: "/catalog/3blue1brown/logo.svg",
   platformLabel: "Web · Visual Mathematics Studio",
   category: "Education",

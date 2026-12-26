@@ -222,8 +222,8 @@ export const neonScrapedData: CatalogScrapedData = {
       titleEn: "Docs",
       path: "/docs",
       url: "https://neon.com/docs",
-      desktopImg: "/catalog/neon/pages/docs-desktop.jpg",
-      mobileImg: "/catalog/neon/pages/docs-mobile.jpg",
+      desktopImg: "/catalog/neon/pages/docs-desktop.webp",
+      mobileImg: "/catalog/neon/pages/docs-mobile.webp",
       anatomy: [
         {
           index: "01",
@@ -361,7 +361,7 @@ export const neonScrapedData: CatalogScrapedData = {
       nameEn: "Pure-Black Header & Dual Pill CTAs",
       selector: "<header>",
       bbox: "1440 × 64px (y: 0px)",
-      img: "/catalog/neon/sections/01-header.jpg",
+      img: "/catalog/neon/sections/01-header.webp",
       noteZh: "实测高度 64px，#000000 底板配 #34D59A 翡翠绿几何 N 标、Discord/GitHub 数值以及全圆角描边 Log in / 纯白 Sign up 胶囊。",
       noteEn: "Measured 64px #000000 navbar pairing the #34D59A geometric mark, community stars, outlined Log in, and white Sign up pill."
     },
@@ -372,7 +372,7 @@ export const neonScrapedData: CatalogScrapedData = {
       nameEn: "Vertical Pixel-Light Hero & Dual Pills",
       selector: "<section>",
       bbox: "1440 × 840px (y: 64px)",
-      img: "/catalog/neon/sections/02-hero.jpg",
+      img: "/catalog/neon/sections/02-hero.webp",
       noteZh: "翠绿与暖白竖向像素光柱自顶垂落，衬托左对齐 56px Inter 负字距大标题（-0.04em）与 44px 高黑白双胶囊按钮。",
       noteEn: "Emerald-and-white vertical pixel light curtain above a tight 56px Inter headline and black/white pill CTAs."
     },
@@ -383,7 +383,7 @@ export const neonScrapedData: CatalogScrapedData = {
       nameEn: "Oversized Index 02 & Agent Branching",
       selector: "<section>",
       bbox: "1440 × 820px (y: 1735px)",
-      img: "/catalog/neon/sections/03-section.jpg",
+      img: "/catalog/neon/sections/03-section.webp",
       noteZh: "左侧巨型低对比 02 章节编号配 3 项折叠特性说明，右侧以极细竖向轨道与暗卡演绎数据库即时分支。",
       noteEn: "Oversized low-contrast 02 chapter numeral beside 3 feature disclosures and vertical hairline branching tracks."
     },
@@ -394,7 +394,7 @@ export const neonScrapedData: CatalogScrapedData = {
       nameEn: "Mint-Paper Inverted Lakebase Schematic",
       selector: "<section>",
       bbox: "1440 × 820px (y: 6140px)",
-      img: "/catalog/neon/sections/04-section.jpg",
+      img: "/catalog/neon/sections/04-section.webp",
       noteZh: "全宽切换至 #E4F1EB 淡薄荷纸底板，纯黑宣言中用绿色荧光底标注关键词，下方展开交互式计算存储分离架构图。",
       noteEn: "Full-bleed #E4F1EB mint-paper inversion with green-highlighted manifesto keywords above an interactive compute/storage diagram."
     },
@@ -405,7 +405,7 @@ export const neonScrapedData: CatalogScrapedData = {
       nameEn: "Sharp Hairline 3-Tier Usage Pricing",
       selector: "<section>",
       bbox: "1440 × 840px (/pricing y: 420px)",
-      img: "/catalog/neon/sections/05-pricing-tiers.jpg",
+      img: "/catalog/neon/sections/05-pricing-tiers.webp",
       noteZh: "纯黑底板上以 1px 暗灰直线分隔 Free / Launch / Scale 三列，内置下拉负载估算器与绿点规格清单。",
       noteEn: "Pure-black 1px hairline 3-column pricing table with inline workload spend selectors and emerald-bulleted specs."
     },
@@ -416,7 +416,7 @@ export const neonScrapedData: CatalogScrapedData = {
       nameEn: "Databricks Attribution & Compliance Footer",
       selector: "<footer>",
       bbox: "1440 × 430px (y: 10609px)",
-      img: "/catalog/neon/sections/06-footer.jpg",
+      img: "/catalog/neon/sections/06-footer.webp",
       noteZh: "四列高密度目录突出 ISO 27001 / SOC 2 / HIPAA 合规资质，底部细线下方独立呈现绿点系统运行状态。",
       noteEn: "4-column footer foregrounding ISO/SOC2/HIPAA compliance links above a hairline-separated green operational status strip."
     }

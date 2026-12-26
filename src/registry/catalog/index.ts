@@ -68,6 +68,7 @@ import { buttondownSpec } from "./websites/buttondown";
 import { calComSpec } from "./websites/cal-com";
 import { campsiteBioSpec } from "./websites/campsite-bio";
 import { cannySpec } from "./websites/canny";
+import { capacitiesSpec } from "./websites/capacities";
 import { carrdSpec } from "./websites/carrd";
 import { cartesiaSpec } from "./websites/cartesia";
 import { celestiaSpec } from "./websites/celestia";
@@ -90,6 +91,7 @@ import { clueAppSpec } from "./websites/clue-app";
 import { cockroachdbSpec } from "./websites/cockroachdb";
 import { codaSpec } from "./websites/coda";
 import { codecraftersSpec } from "./websites/codecrafters";
+import { codesandboxSpec } from "./websites/codesandbox";
 import { codropsSpec } from "./websites/codrops";
 import { cohereSpec } from "./websites/cohere";
 import { columnSpec } from "./websites/column";
@@ -166,6 +168,7 @@ import { futureFitSpec } from "./websites/future-fit";
 import { ghostSpec } from "./websites/ghost";
 import { ghosttySpec } from "./websites/ghostty";
 import { gitbookSpec } from "./websites/gitbook";
+import { gitbutlerSpec } from "./websites/gitbutler";
 import { golangSpec } from "./websites/golang";
 import { gongSpec } from "./websites/gong";
 import { gorgiasSpec } from "./websites/gorgias";
@@ -258,7 +261,9 @@ import { notionSpec } from "./websites/notion";
 import { novuSpec } from "./websites/novu";
 import { nucleoIconsSpec } from "./websites/nucleo-icons";
 import { nuxtSpec } from "./websites/nuxt";
+import { obsidianSpec } from "./websites/obsidian";
 import { odinProjectSpec } from "./websites/odin-project";
+import { ohnotypeSpec } from "./websites/ohnotype";
 import { olipopSpec } from "./websites/olipop";
 import { ollamaSpec } from "./websites/ollama";
 import { oneMedicalSpec } from "./websites/one-medical";
@@ -308,6 +313,7 @@ import { postscriptSpec } from "./websites/postscript";
 import { prefectSpec } from "./websites/prefect";
 import { prismaSpec } from "./websites/prisma";
 import { privySpec } from "./websites/privy";
+import { productboardSpec } from "./websites/productboard";
 import { protonSpec } from "./websites/proton";
 import { prusa3dSpec } from "./websites/prusa-3d";
 import { publicComSpec } from "./websites/public-com";
@@ -347,6 +353,7 @@ import { rolldownSpec } from "./websites/rolldown";
 import { runwaySpec } from "./websites/runway";
 import { rustLangSpec } from "./websites/rust-lang";
 import { sardineSpec } from "./websites/sardine";
+import { scalarSpec } from "./websites/scalar";
 import { secureframeSpec } from "./websites/secureframe";
 import { semgrepSpec } from "./websites/semgrep";
 import { senjaSpec } from "./websites/senja";
@@ -432,6 +439,7 @@ import { vercelSpec } from "./websites/vercel";
 import { verveCoffeeSpec } from "./websites/verve-coffee";
 import { viemSpec } from "./websites/viem";
 import { viteSpec } from "./websites/vite";
+import { vitestSpec } from "./websites/vitest";
 import { wagmiSpec } from "./websites/wagmi";
 import { wakingUpSpec } from "./websites/waking-up";
 import { wallpaperMagSpec } from "./websites/wallpaper-mag";
@@ -529,6 +537,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   calComSpec,
   campsiteBioSpec,
   cannySpec,
+  capacitiesSpec,
   carrdSpec,
   cartesiaSpec,
   celestiaSpec,
@@ -550,6 +559,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   cockroachdbSpec,
   codaSpec,
   codecraftersSpec,
+  codesandboxSpec,
   codropsSpec,
   cohereSpec,
   columnSpec,
@@ -626,6 +636,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ghostSpec,
   ghosttySpec,
   gitbookSpec,
+  gitbutlerSpec,
   golangSpec,
   gongSpec,
   gorgiasSpec,
@@ -716,7 +727,9 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   novuSpec,
   nucleoIconsSpec,
   nuxtSpec,
+  obsidianSpec,
   odinProjectSpec,
+  ohnotypeSpec,
   olipopSpec,
   ollamaSpec,
   oneMedicalSpec,
@@ -766,6 +779,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   prefectSpec,
   prismaSpec,
   privySpec,
+  productboardSpec,
   protonSpec,
   prusa3dSpec,
   publicComSpec,
@@ -803,6 +817,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   runwaySpec,
   rustLangSpec,
   sardineSpec,
+  scalarSpec,
   secureframeSpec,
   semgrepSpec,
   senjaSpec,
@@ -885,6 +900,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   verveCoffeeSpec,
   viemSpec,
   viteSpec,
+  vitestSpec,
   wagmiSpec,
   wakingUpSpec,
   wallpaperMagSpec,

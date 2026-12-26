@@ -114,6 +114,7 @@ import { cosmosSpec } from "./websites/cosmos";
 import { craftSpec } from "./websites/craft";
 import { creativeBoomSpec } from "./websites/creative-boom";
 import { crispSpec } from "./websites/crisp";
+import { crowdstrikeSpec } from "./websites/crowdstrike";
 import { cursorSpec } from "./websites/cursor";
 import { dashlaneSpec } from "./websites/dashlane";
 import { daylightComputerSpec } from "./websites/daylight-computer";
@@ -176,6 +177,7 @@ import { frontSpec } from "./websites/front";
 import { frontendMastersSpec } from "./websites/frontend-masters";
 import { functionHealthSpec } from "./websites/function-health";
 import { futureFitSpec } from "./websites/future-fit";
+import { garminSpec } from "./websites/garmin";
 import { ghostSpec } from "./websites/ghost";
 import { ghosttySpec } from "./websites/ghostty";
 import { gitbookSpec } from "./websites/gitbook";
@@ -286,6 +288,7 @@ import { odinProjectSpec } from "./websites/odin-project";
 import { ohnotypeSpec } from "./websites/ohnotype";
 import { olipopSpec } from "./websites/olipop";
 import { ollamaSpec } from "./websites/ollama";
+import { onRunningSpec } from "./websites/on-running";
 import { oneMedicalSpec } from "./websites/one-medical";
 import { onxmapsSpec } from "./websites/onxmaps";
 import { openrouterSpec } from "./websites/openrouter";
@@ -385,6 +388,7 @@ import { scalarSpec } from "./websites/scalar";
 import { secureframeSpec } from "./websites/secureframe";
 import { semgrepSpec } from "./websites/semgrep";
 import { senjaSpec } from "./websites/senja";
+import { sentineloneSpec } from "./websites/sentinelone";
 import { shadcnUiSpec } from "./websites/shadcn-ui";
 import { shiftnudgeSpec } from "./websites/shiftnudge";
 import { shipbobSpec } from "./websites/shipbob";
@@ -622,6 +626,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   craftSpec,
   creativeBoomSpec,
   crispSpec,
+  crowdstrikeSpec,
   cursorSpec,
   dashlaneSpec,
   daylightComputerSpec,
@@ -684,6 +689,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   frontendMastersSpec,
   functionHealthSpec,
   futureFitSpec,
+  garminSpec,
   ghostSpec,
   ghosttySpec,
   gitbookSpec,
@@ -792,6 +798,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ohnotypeSpec,
   olipopSpec,
   ollamaSpec,
+  onRunningSpec,
   oneMedicalSpec,
   onxmapsSpec,
   openrouterSpec,
@@ -889,6 +896,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   secureframeSpec,
   semgrepSpec,
   senjaSpec,
+  sentineloneSpec,
   shadcnUiSpec,
   shiftnudgeSpec,
   shipbobSpec,

@@ -61,7 +61,9 @@ import { brexSpec } from "./websites/brex";
 import { bridgeXyzSpec } from "./websites/bridge-xyz";
 import { brilliantSpec } from "./websites/brilliant";
 import { browserbaseSpec } from "./websites/browserbase";
+import { brunoSpec } from "./websites/bruno";
 import { bufferSpec } from "./websites/buffer";
+import { buildkiteSpec } from "./websites/buildkite";
 import { bunSpec } from "./websites/bun";
 import { busuuSpec } from "./websites/busuu";
 import { buttondownSpec } from "./websites/buttondown";
@@ -208,6 +210,7 @@ import { langfuseSpec } from "./websites/langfuse";
 import { latticeSpec } from "./websites/lattice";
 import { layersSpec } from "./websites/layers";
 import { lemonSqueezySpec } from "./websites/lemon-squeezy";
+import { letsEncryptSpec } from "./websites/lets-encrypt";
 import { levelsHealthSpec } from "./websites/levels-health";
 import { leverSpec } from "./websites/lever";
 import { lightdashSpec } from "./websites/lightdash";
@@ -350,6 +353,7 @@ import { riversideSpec } from "./websites/riverside";
 import { robinPoweredSpec } from "./websites/robin-powered";
 import { rodeSpec } from "./websites/rode";
 import { rolldownSpec } from "./websites/rolldown";
+import { rspackSpec } from "./websites/rspack";
 import { runwaySpec } from "./websites/runway";
 import { rustLangSpec } from "./websites/rust-lang";
 import { sardineSpec } from "./websites/sardine";
@@ -381,6 +385,7 @@ import { spotheroSpec } from "./websites/spothero";
 import { springHealthSpec } from "./websites/spring-health";
 import { stackblitzSpec } from "./websites/stackblitz";
 import { stanStoreSpec } from "./websites/stan-store";
+import { standardNotesSpec } from "./websites/standard-notes";
 import { starlingBankSpec } from "./websites/starling-bank";
 import { stripeSpec } from "./websites/stripe";
 import { stripePressSpec } from "./websites/stripe-press";
@@ -402,6 +407,7 @@ import { tallySpec } from "./websites/tally";
 import { tanaSpec } from "./websites/tana";
 import { tanstackSpec } from "./websites/tanstack";
 import { taplioSpec } from "./websites/taplio";
+import { tauriSpec } from "./websites/tauri";
 import { teenageEngineeringSpec } from "./websites/teenage-engineering";
 import { teleportSpec } from "./websites/teleport";
 import { tellaSpec } from "./websites/tella";
@@ -417,6 +423,7 @@ import { triggerDevSpec } from "./websites/trigger-dev";
 import { tripleWhaleSpec } from "./websites/triple-whale";
 import { tropicSpec } from "./websites/tropic";
 import { trpcSpec } from "./websites/trpc";
+import { truffleSecSpec } from "./websites/truffle-sec";
 import { trunkSpec } from "./websites/trunk";
 import { turborepoSpec } from "./websites/turborepo";
 import { turnkeySpec } from "./websites/turnkey";
@@ -449,6 +456,7 @@ import { wealthfrontSpec } from "./websites/wealthfront";
 import { wearecollinsSpec } from "./websites/wearecollins";
 import { weaviateSpec } from "./websites/weaviate";
 import { whimsicalSpec } from "./websites/whimsical";
+import { wireguardSpec } from "./websites/wireguard";
 import { wiseSpec } from "./websites/wise";
 import { withingsSpec } from "./websites/withings";
 import { wizSpec } from "./websites/wiz";
@@ -530,7 +538,9 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   bridgeXyzSpec,
   brilliantSpec,
   browserbaseSpec,
+  brunoSpec,
   bufferSpec,
+  buildkiteSpec,
   bunSpec,
   busuuSpec,
   buttondownSpec,
@@ -676,6 +686,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   latticeSpec,
   layersSpec,
   lemonSqueezySpec,
+  letsEncryptSpec,
   levelsHealthSpec,
   leverSpec,
   lightdashSpec,
@@ -814,6 +825,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   robinPoweredSpec,
   rodeSpec,
   rolldownSpec,
+  rspackSpec,
   runwaySpec,
   rustLangSpec,
   sardineSpec,
@@ -845,6 +857,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   springHealthSpec,
   stackblitzSpec,
   stanStoreSpec,
+  standardNotesSpec,
   starlingBankSpec,
   stripePressSpec,
   strongAppSpec,
@@ -864,6 +877,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   tanaSpec,
   tanstackSpec,
   taplioSpec,
+  tauriSpec,
   teenageEngineeringSpec,
   teleportSpec,
   tellaSpec,
@@ -879,6 +893,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   tripleWhaleSpec,
   tropicSpec,
   trpcSpec,
+  truffleSecSpec,
   trunkSpec,
   turborepoSpec,
   turnkeySpec,
@@ -910,6 +925,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   wearecollinsSpec,
   weaviateSpec,
   whimsicalSpec,
+  wireguardSpec,
   wiseSpec,
   withingsSpec,
   wizSpec,

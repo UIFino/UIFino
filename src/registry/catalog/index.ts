@@ -53,6 +53,7 @@ import { bigcommerceSpec } from "./websites/bigcommerce";
 import { biomeSpec } from "./websites/biome";
 import { bitwardenSpec } from "./websites/bitwarden";
 import { blackForestLabsSpec } from "./websites/black-forest-labs";
+import { blockscoutSpec } from "./websites/blockscout";
 import { blueBottleSpec } from "./websites/blue-bottle";
 import { blueskySpec } from "./websites/bluesky";
 import { boltNewSpec } from "./websites/bolt-new";
@@ -226,6 +227,7 @@ import { liveblocksSpec } from "./websites/liveblocks";
 import { livekitSpec } from "./websites/livekit";
 import { lmstudioSpec } from "./websites/lmstudio";
 import { lofreeSpec } from "./websites/lofree";
+import { logitechGSpec } from "./websites/logitech-g";
 import { loomSpec } from "./websites/loom";
 import { loopReturnsSpec } from "./websites/loop-returns";
 import { loopsSpec } from "./websites/loops";
@@ -245,6 +247,7 @@ import { meilisearchSpec } from "./websites/meilisearch";
 import { mem0Spec } from "./websites/mem0";
 import { mercurySpec } from "./websites/mercury";
 import { metabaseSpec } from "./websites/metabase";
+import { metamaskSpec } from "./websites/metamask";
 import { metronomeSpec } from "./websites/metronome";
 import { midjourneySpec } from "./websites/midjourney";
 import { milvusSpec } from "./websites/milvus";
@@ -428,6 +431,7 @@ import { teleportSpec } from "./websites/teleport";
 import { tellaSpec } from "./websites/tella";
 import { temporalSpec } from "./websites/temporal";
 import { tenPercentSpec } from "./websites/ten-percent";
+import { thirdwebSpec } from "./websites/thirdweb";
 import { thoropassSpec } from "./websites/thoropass";
 import { tiaHealthSpec } from "./websites/tia-health";
 import { tigerdataSpec } from "./websites/tigerdata";
@@ -550,6 +554,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   biomeSpec,
   bitwardenSpec,
   blackForestLabsSpec,
+  blockscoutSpec,
   blueBottleSpec,
   blueskySpec,
   boltNewSpec,
@@ -721,6 +726,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   livekitSpec,
   lmstudioSpec,
   lofreeSpec,
+  logitechGSpec,
   loomSpec,
   loopReturnsSpec,
   loopsSpec,
@@ -740,6 +746,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   mem0Spec,
   mercurySpec,
   metabaseSpec,
+  metamaskSpec,
   metronomeSpec,
   midjourneySpec,
   milvusSpec,
@@ -918,6 +925,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   tellaSpec,
   temporalSpec,
   tenPercentSpec,
+  thirdwebSpec,
   thoropassSpec,
   tiaHealthSpec,
   tigerdataSpec,

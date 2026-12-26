@@ -8,6 +8,10 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  // Website catalog images live in R2 bucket `uifino-assets` behind `assets.uifino.com`.
+  "vars": {
+    "NEXT_PUBLIC_CATALOG_ASSET_BASE": "https://assets.uifino.com"
+  },
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",

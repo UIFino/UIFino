@@ -1,5 +1,6 @@
 import type { CatalogAppCapture, CatalogAppScreen, CatalogBrandSpec } from "@/core/design-md";
 import type { ThemeMode } from "@/core/tokens";
+import { catalogAssetUrl } from "@/lib/catalog-assets";
 import { cn } from "@/lib/cn";
 
 export function pickAppCoverScreen(capture: CatalogAppCapture, mode: ThemeMode): CatalogAppScreen | undefined {
@@ -48,7 +49,7 @@ export function BrandLogoMark({ item, className }: BrandLogoMarkProps) {
     return (
       /* eslint-disable-next-line @next/next/no-img-element */
       <img
-        src={item.logoUrl}
+        src={catalogAssetUrl(item.logoUrl)}
         alt=""
         aria-hidden="true"
         className={cn("h-4 w-4 shrink-0 object-contain", className)}
@@ -91,7 +92,7 @@ export function BrandPortrait({ item, mode = "dark" }: BrandPortraitProps) {
       <div className="relative h-full w-full overflow-hidden" style={{ backgroundColor: p.canvas }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={coverSrc}
+          src={catalogAssetUrl(coverSrc)}
           alt={`${item.name} hero cover`}
           loading="lazy"
           className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"

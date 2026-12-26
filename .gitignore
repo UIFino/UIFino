@@ -27,3 +27,10 @@ content/videos/**/.gate/
 
 # 增长记录在 GrowthPipe 的 sites/<域名>/，这里只是本机链接，不进仓库
 /growth
+
+# 网站设计图鉴大图托管在 Cloudflare R2（uifino-assets -> https://assets.uifino.com），
+# 本机新采集的目录保持未跟踪，用 `pnpm catalog:sync-r2 -- --prune-local` 一键转码上云；
+# 仅 10 MB 的移动应用截图继续留在仓库内。
+/public/catalog/*
+!/public/catalog/apps/
+!/public/catalog/apps/**

@@ -7,6 +7,7 @@ import type {
   CatalogPageSectionAnatomy
 } from "@/core/design-md";
 import type { ThemeMode } from "@/core/tokens";
+import { catalogAssetUrl } from "@/lib/catalog-assets";
 import { cn } from "@/lib/cn";
 import { CatalogBlueprintPages } from "./blueprint-preview";
 import { FloatingAnatomyDrawer } from "./floating-anatomy-drawer";
@@ -128,7 +129,7 @@ export function CatalogPagesTab({
     );
   }
 
-  const imgSrc = vp === "mobile" ? currentPage.mobileImg : currentPage.desktopImg;
+  const imgSrc = catalogAssetUrl(vp === "mobile" ? currentPage.mobileImg : currentPage.desktopImg);
   const activeSec = selectedIdx !== null ? currentPage.anatomy[selectedIdx] : undefined;
   const activeBounds = activeSec?.bounds
     ? vp === "mobile"

@@ -99,9 +99,10 @@ pnpm typecheck
 ```
 **精准提交纪律（防跨赛道冲突死令）**：
 - 工作区常有其他赛道（风格 / 组件库 / 模板）并行未提交文件，**严禁使用 `git add -A`、`git add .` 或 `git commit -a`**！
+- **图床解耦说明（2026-12-26 起）**：网站图鉴图片目录 `public/catalog/<id>/`（不含 `apps/`）已托管在 Cloudflare R2（桶 `uifino-assets`，域名 `https://assets.uifino.com`）并由 `.gitignore` 忽略。无 R2 权限的会话只需把采集图片留在本地 `public/catalog/<id>/` 跑完 `validate-brand.mjs` 与 `pnpm ai:previews`，仅提交轻量代码、AI 缩略图与账本；随后在具备 R2 权限的本机运行 `pnpm catalog:sync-r2 -- --prune-local` 即可一键完成 WebP/MozJPEG 瘦身、TS 路径改写与增量上云。
 - 仅按显式路径暂存本批图鉴资产与账本：
   ```bash
-  git add public/catalog/<id> src/registry/catalog/websites/<id> src/registry/catalog/index.ts docs/资产扩充/01-设计图鉴/<行业>.md docs/资产扩充/01-设计图鉴/_总览.md docs/资产扩充/README.md
+  git add src/registry/catalog/websites/<id> src/registry/catalog/index.ts public/ai/previews/brand/<id>.jpg src/registry/ai/previews.generated.ts docs/资产扩充/01-设计图鉴/<行业>.md docs/资产扩充/01-设计图鉴/_总览.md docs/资产扩充/README.md
   ```
   暂存前先跑 `git diff docs/资产扩充/README.md` 确认未混入无关未提交改动，再用 `git status -s` 核对 Staged 列表后 commit，并将 commit hash 通过 `send_message` 回报总控。
 

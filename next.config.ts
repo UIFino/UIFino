@@ -1,8 +1,13 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { DEFAULT_CATALOG_CDN_BASE } from "./src/core/catalog-assets/url";
 import { legacyComponentRedirects } from "./src/registry/blocks/legacy";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+const catalogCdnBase = (
+  process.env.NEXT_PUBLIC_CATALOG_ASSET_BASE?.trim() || DEFAULT_CATALOG_CDN_BASE
+).replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -18,6 +23,20 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return legacyComponentRedirects();
+  },
+  async rewrites() {
+    // Local dev serves freshly captured files in public/catalog/ directly from disk
+    // and transparently falls back to Cloudflare R2 for already-migrated websites.
+    return {
+      beforeFiles: [],
+      afterFiles: [],
+      fallback: [
+        {
+          source: "/catalog/:path*",
+          destination: `${catalogCdnBase}/catalog/:path*`
+        }
+      ]
+    };
   }
 };
 

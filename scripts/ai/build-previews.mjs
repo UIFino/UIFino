@@ -2,19 +2,25 @@
 // Usage: node scripts/ai/build-previews.mjs [--check]
 //   (default) generate missing or stale thumbnails, write the manifest
 //   --check   verify thumbnails and manifest are current; exit 1 when stale
-// Images are encoded with sharp, the image library Next.js already installs for
-// its image optimizer, so this runs on any machine with the project's
-// dependencies and needs no extra install.
+//
+// Website catalog covers may live either locally under `public/catalog/<id>/cover.{webp,jpg}`
+// (fresh captures before syncing) or remotely in Cloudflare R2 (`https://assets.uifino.com`).
+// When a brand's raw cover has already been pruned locally after R2 sync, the committed
+// lightweight thumbnail (`public/ai/previews/brand/<id>.jpg`) and manifest entry remain authoritative.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CATALOG_DIR = join(ROOT, "public", "catalog");
+const REGISTRY_WEBSITES_DIR = join(ROOT, "src", "registry", "catalog", "websites");
 const OUT_DIR = join(ROOT, "public", "ai", "previews", "brand");
 const MANIFEST_PATH = join(ROOT, "src", "registry", "ai", "previews.generated.ts");
+const DEFAULT_CDN_BASE = (
+  process.env.NEXT_PUBLIC_CATALOG_ASSET_BASE?.trim() || "https://assets.uifino.com"
+).replace(/\/+$/, "");
 
 const MAX_WIDTH = 960;
 const MAX_BYTES = 110 * 1000;
@@ -29,22 +35,54 @@ export interface BrandPreviewThumb {
   readonly width: number;
   readonly height: number;
   readonly bytes: number;
-  readonly sourceHash: string; // sha1 of the source cover.jpg, first 12 hex chars
+  readonly sourceHash: string; // sha1 of the source cover image, first 12 hex chars
 }
 
 export const BRAND_PREVIEW_THUMBS: Readonly<Record<string, BrandPreviewThumb>> = {
 `;
 const MANIFEST_FOOTER = `};\n`;
 
+function hashBuffer(buf) {
+  return createHash("sha1").update(buf).digest("hex").slice(0, 12);
+}
+
 function hashFile(file) {
-  return createHash("sha1").update(readFileSync(file)).digest("hex").slice(0, 12);
+  return hashBuffer(readFileSync(file));
+}
+
+function findLocalCover(id) {
+  for (const name of ["cover.webp", "cover.jpg"]) {
+    const candidate = join(CATALOG_DIR, id, name);
+    if (existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
+function readDeclaredCoverPath(id) {
+  const indexPath = join(REGISTRY_WEBSITES_DIR, id, "index.ts");
+  if (!existsSync(indexPath)) return null;
+  const src = readFileSync(indexPath, "utf8");
+  const match = src.match(/coverImg:\s*["']([^"']+)["']/);
+  return match ? match[1] : null;
 }
 
 function listBrandIds() {
-  return readdirSync(CATALOG_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && existsSync(join(CATALOG_DIR, entry.name, "cover.jpg")))
-    .map((entry) => entry.name)
-    .sort();
+  const ids = new Set();
+  if (existsSync(REGISTRY_WEBSITES_DIR)) {
+    for (const entry of readdirSync(REGISTRY_WEBSITES_DIR, { withFileTypes: true })) {
+      if (entry.isDirectory() && existsSync(join(REGISTRY_WEBSITES_DIR, entry.name, "index.ts"))) {
+        ids.add(entry.name);
+      }
+    }
+  }
+  if (existsSync(CATALOG_DIR)) {
+    for (const entry of readdirSync(CATALOG_DIR, { withFileTypes: true })) {
+      if (entry.isDirectory() && entry.name !== "apps" && findLocalCover(entry.name)) {
+        ids.add(entry.name);
+      }
+    }
+  }
+  return [...ids].sort();
 }
 
 function listThumbIds() {
@@ -84,12 +122,12 @@ function loadSharp() {
 }
 
 /** Re-encodes at falling quality, then narrower width, until the file fits the byte budget. */
-async function buildThumbnail(sharp, source, target) {
-  const { width: sourceWidth } = await sharp(source).metadata();
+async function buildThumbnail(sharp, sourceInput, target) {
+  const { width: sourceWidth } = await sharp(sourceInput, { limitInputPixels: false }).metadata();
   let width = Math.min(MAX_WIDTH, sourceWidth);
   for (;;) {
     for (let quality = START_QUALITY; quality >= MIN_QUALITY; quality -= QUALITY_STEP) {
-      const { data, info } = await sharp(source)
+      const { data, info } = await sharp(sourceInput, { limitInputPixels: false })
         .resize({ width, withoutEnlargement: true })
         .jpeg({ quality, mozjpeg: true })
         .toBuffer({ resolveWithObject: true });
@@ -99,7 +137,7 @@ async function buildThumbnail(sharp, source, target) {
       }
     }
     width = Math.floor(width * WIDTH_SHRINK);
-    if (width < 64) throw new Error(`cannot fit ${source} under ${MAX_BYTES} bytes`);
+    if (width < 64) throw new Error(`cannot fit ${target} under ${MAX_BYTES} bytes`);
   }
 }
 
@@ -107,18 +145,34 @@ function findStale(ids, manifest) {
   return ids.filter((id) => {
     const entry = manifest[id];
     const thumb = join(OUT_DIR, `${id}.jpg`);
-    return !entry || !existsSync(thumb) || entry.sourceHash !== hashFile(join(CATALOG_DIR, id, "cover.jpg"));
+    if (!entry || !existsSync(thumb)) return true;
+    const localCover = findLocalCover(id);
+    if (localCover) {
+      return entry.sourceHash !== hashFile(localCover);
+    }
+    // Remote-only cover (hosted in R2): verify the committed thumbnail matches manifest size.
+    return statSync(thumb).size !== entry.bytes;
   });
 }
 
 function runCheck() {
-  const stale = findStale(listBrandIds(), readManifest());
-  if (stale.length === 0) {
+  const ids = listBrandIds();
+  const manifest = readManifest();
+  const stale = findStale(ids, manifest);
+  const known = new Set(ids);
+  const orphans = listThumbIds().filter((id) => !known.has(id));
+  if (stale.length === 0 && orphans.length === 0) {
     console.log("previews up to date");
     return 0;
   }
-  console.log(`${stale.length} brand preview(s) missing or stale:`);
-  for (const id of stale) console.log(`  ${id}`);
+  if (stale.length > 0) {
+    console.log(`${stale.length} brand preview(s) missing or stale:`);
+    for (const id of stale) console.log(`  ${id}`);
+  }
+  if (orphans.length > 0) {
+    console.log(`${orphans.length} orphan preview(s):`);
+    for (const id of orphans) console.log(`  ${id}`);
+  }
   return 1;
 }
 
@@ -127,6 +181,19 @@ function removeOrphans(ids) {
   const orphans = listThumbIds().filter((id) => !known.has(id));
   for (const id of orphans) rmSync(join(OUT_DIR, `${id}.jpg`));
   return orphans;
+}
+
+async function fetchRemoteCoverBuffer(id) {
+  const declared = readDeclaredCoverPath(id);
+  const candidates = declared ? [declared] : [`/catalog/${id}/cover.webp`, `/catalog/${id}/cover.jpg`];
+  for (const rel of candidates) {
+    const url = `${DEFAULT_CDN_BASE}${rel}`;
+    const res = await fetch(url);
+    if (res.ok) {
+      return Buffer.from(await res.arrayBuffer());
+    }
+  }
+  throw new Error(`No local or remote cover found for "${id}" at ${DEFAULT_CDN_BASE}`);
 }
 
 async function runGenerate() {
@@ -141,13 +208,14 @@ async function runGenerate() {
   const stale = new Set(findStale(ids, previous));
   const entries = {};
   for (const id of ids) {
-    const source = join(CATALOG_DIR, id, "cover.jpg");
     if (!stale.has(id)) {
       entries[id] = previous[id];
       continue;
     }
-    const size = await buildThumbnail(sharp, source, join(OUT_DIR, `${id}.jpg`));
-    entries[id] = { path: `/ai/previews/brand/${id}.jpg`, ...size, sourceHash: hashFile(source) };
+    const localCover = findLocalCover(id);
+    const sourceBuf = localCover ? readFileSync(localCover) : await fetchRemoteCoverBuffer(id);
+    const size = await buildThumbnail(sharp, sourceBuf, join(OUT_DIR, `${id}.jpg`));
+    entries[id] = { path: `/ai/previews/brand/${id}.jpg`, ...size, sourceHash: hashBuffer(sourceBuf) };
   }
   const removed = removeOrphans(ids);
   writeManifest(entries);

@@ -52,14 +52,17 @@ function discoverSpecs(subDir, pinnedOrder) {
   for (const slug of dirs) {
     const entryPath = path.join(fullDir, slug, "index.ts");
     if (!fs.existsSync(entryPath)) continue;
+    const src = fs.readFileSync(entryPath, "utf8");
     if (subDir === "websites") {
-      const coverDiskPath = path.join(publicCatalogDir, slug, "cover.jpg");
-      if (!fs.existsSync(coverDiskPath)) {
-        console.warn(`[skip-missing-cover] ${slug}: public/catalog/${slug}/cover.jpg missing — excluded from WEBSITE_CATALOG_ITEMS`);
+      const hasLocalCover =
+        fs.existsSync(path.join(publicCatalogDir, slug, "cover.webp")) ||
+        fs.existsSync(path.join(publicCatalogDir, slug, "cover.jpg"));
+      const hasDeclaredCover = /coverImg:\s*["']\/catalog\/[^"']+["']/.test(src);
+      if (!hasLocalCover && !hasDeclaredCover) {
+        console.warn(`[skip-missing-cover] ${slug}: no local cover.{webp,jpg} or coverImg declaration — excluded from WEBSITE_CATALOG_ITEMS`);
         continue;
       }
     }
-    const src = fs.readFileSync(entryPath, "utf8");
     const match = src.match(/export\s+const\s+([A-Za-z0-9_]+)\s*:\s*CatalogBrandSpec\b/);
     if (!match) {
       console.warn(`[skip] No exported CatalogBrandSpec found in ${entryPath}`);

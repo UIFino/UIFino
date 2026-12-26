@@ -21,7 +21,8 @@
     "tools:new": "node scripts/tools/new.mjs",
     "ai:previews": "node scripts/ai/build-previews.mjs",
     "ai:check": "node scripts/ai/build-previews.mjs --check",
-    "ai:smoke": "node scripts/ai/smoke.mjs"
+    "ai:smoke": "node scripts/ai/smoke.mjs",
+    "catalog:sync-r2": "node scripts/catalog/sync-r2.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.13",

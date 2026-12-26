@@ -61,10 +61,13 @@ function readBrandScrapedSummary(brandId) {
   const brandDir = path.resolve("src", "registry", "catalog", "websites", brandId);
   const scrapedPath = path.join(brandDir, "scraped.ts");
   const indexPath = path.join(brandDir, "index.ts");
-  const coverPath = path.resolve("public", "catalog", brandId, "cover.jpg");
-  if (!fs.existsSync(scrapedPath) || !fs.existsSync(coverPath)) return null;
-  const src = fs.readFileSync(scrapedPath, "utf8");
   const indexSrc = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, "utf8") : "";
+  const hasCover =
+    fs.existsSync(path.resolve("public", "catalog", brandId, "cover.webp")) ||
+    fs.existsSync(path.resolve("public", "catalog", brandId, "cover.jpg")) ||
+    /coverImg:\s*["']\/catalog\/[^"']+["']/.test(indexSrc);
+  if (!fs.existsSync(scrapedPath) || !hasCover) return null;
+  const src = fs.readFileSync(scrapedPath, "utf8");
   const dateMatch = src.match(/capturedAt:\s*["']([^"']+)["']/);
   const themeMatch = indexSrc.match(/defaultTheme:\s*["'](dark|light)["']/);
   const pageMatches = [...src.matchAll(/\bdesktopImg:\s*["']([^"']+)["']/g)];

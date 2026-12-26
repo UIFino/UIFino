@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/primitives/badge";
 import type { CatalogBrandSpec } from "@/core/design-md";
+import { catalogAssetUrl } from "@/lib/catalog-assets";
 import { CatalogBlueprintSections } from "./blueprint-preview";
 
 export function CatalogSectionsTab({
@@ -42,7 +43,7 @@ export function CatalogSectionsTab({
             <div className="bg-code p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={slice.img}
+                src={catalogAssetUrl(slice.img)}
                 alt={`${item.name} ${slice.nameEn}`}
                 loading="lazy"
                 className="mx-auto block h-auto w-full max-w-[1440px] border border-hairline"

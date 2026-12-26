@@ -11,6 +11,7 @@ import { computeContrastRatio, type UiStyleSpec } from "@/core/styles";
 import type { RadiusStop, ThemeMode } from "@/core/tokens";
 import { useClipboard } from "@/hooks/use-clipboard";
 import { Link } from "@/i18n/navigation";
+import { catalogAssetUrl } from "@/lib/catalog-assets";
 import { cn } from "@/lib/cn";
 import { BrandLogoMark, findCatalogBrandById } from "@/registry/catalog";
 import { getStyleFitAndRefs, STYLE_GROUP_LABELS, STYLE_TONE_LABELS } from "@/registry/styles";
@@ -339,7 +340,7 @@ export function StyleRightInspector({
                       {brand.coverImg ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
-                          src={brand.coverImg}
+                          src={catalogAssetUrl(brand.coverImg)}
                           alt={brand.name}
                           className="border-hairline h-7 w-11 shrink-0 border object-cover object-top"
                         />

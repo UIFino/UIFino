@@ -25,17 +25,18 @@ const nextConfig: NextConfig = {
     return legacyComponentRedirects();
   },
   async rewrites() {
-    // Local dev serves freshly captured files in public/catalog/ directly from disk
-    // and transparently falls back to Cloudflare R2 for already-migrated websites.
+    // Next.js checks `public/` static files BEFORE `afterFiles`, so freshly
+    // captured local files in `public/catalog/` always win in dev, while
+    // already-migrated websites transparently proxy from Cloudflare R2.
     return {
       beforeFiles: [],
-      afterFiles: [],
-      fallback: [
+      afterFiles: [
         {
           source: "/catalog/:path*",
           destination: `${catalogCdnBase}/catalog/:path*`
         }
-      ]
+      ],
+      fallback: []
     };
   }
 };

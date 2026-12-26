@@ -26,6 +26,7 @@ import { analogueSpec } from "./websites/analogue";
 import { angellistSpec } from "./websites/angellist";
 import { anyscaleSpec } from "./websites/anyscale";
 import { appleSpec } from "./websites/apple";
+import { appwriteSpec } from "./websites/appwrite";
 import { arenaSpec } from "./websites/arena";
 import { argentSpec } from "./websites/argent";
 import { ashbySpec } from "./websites/ashby";
@@ -274,6 +275,7 @@ import { ollamaSpec } from "./websites/ollama";
 import { oneMedicalSpec } from "./websites/one-medical";
 import { onxmapsSpec } from "./websites/onxmaps";
 import { openrouterSpec } from "./websites/openrouter";
+import { opentofuSpec } from "./websites/opentofu";
 import { orbBillingSpec } from "./websites/orb-billing";
 import { orcaSecuritySpec } from "./websites/orca-security";
 import { origamiStudioSpec } from "./websites/origami-studio";
@@ -350,12 +352,15 @@ import { renderSpec } from "./websites/render";
 import { replicateSpec } from "./websites/replicate";
 import { resendSpec } from "./websites/resend";
 import { resySpec } from "./websites/resy";
+import { ridewithgpsSpec } from "./websites/ridewithgps";
 import { riveSpec } from "./websites/rive";
 import { riversideSpec } from "./websites/riverside";
 import { robinPoweredSpec } from "./websites/robin-powered";
 import { rodeSpec } from "./websites/rode";
 import { rolldownSpec } from "./websites/rolldown";
+import { rome2rioSpec } from "./websites/rome2rio";
 import { rspackSpec } from "./websites/rspack";
+import { runnaSpec } from "./websites/runna";
 import { runwaySpec } from "./websites/runway";
 import { rustLangSpec } from "./websites/rust-lang";
 import { sardineSpec } from "./websites/sardine";
@@ -413,8 +418,11 @@ import { tauriSpec } from "./websites/tauri";
 import { teenageEngineeringSpec } from "./websites/teenage-engineering";
 import { teleportSpec } from "./websites/teleport";
 import { tellaSpec } from "./websites/tella";
+import { temporalSpec } from "./websites/temporal";
+import { tenPercentSpec } from "./websites/ten-percent";
 import { thoropassSpec } from "./websites/thoropass";
 import { tiaHealthSpec } from "./websites/tia-health";
+import { tigerdataSpec } from "./websites/tigerdata";
 import { timescaleSpec } from "./websites/timescale";
 import { todoistSpec } from "./websites/todoist";
 import { togetherAiSpec } from "./websites/together-ai";
@@ -507,6 +515,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   angellistSpec,
   anyscaleSpec,
   appleSpec,
+  appwriteSpec,
   arenaSpec,
   argentSpec,
   ashbySpec,
@@ -752,6 +761,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   oneMedicalSpec,
   onxmapsSpec,
   openrouterSpec,
+  opentofuSpec,
   orbBillingSpec,
   orcaSecuritySpec,
   origamiStudioSpec,
@@ -826,12 +836,15 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   renderSpec,
   replicateSpec,
   resySpec,
+  ridewithgpsSpec,
   riveSpec,
   riversideSpec,
   robinPoweredSpec,
   rodeSpec,
   rolldownSpec,
+  rome2rioSpec,
   rspackSpec,
+  runnaSpec,
   runwaySpec,
   rustLangSpec,
   sardineSpec,
@@ -887,8 +900,11 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   teenageEngineeringSpec,
   teleportSpec,
   tellaSpec,
+  temporalSpec,
+  tenPercentSpec,
   thoropassSpec,
   tiaHealthSpec,
+  tigerdataSpec,
   timescaleSpec,
   todoistSpec,
   togetherAiSpec,

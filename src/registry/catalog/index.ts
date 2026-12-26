@@ -229,8 +229,10 @@ import { lucideSpec } from "./websites/lucide";
 import { lumaSpec } from "./websites/luma";
 import { lunchMoneySpec } from "./websites/lunch-money";
 import { lyftSpec } from "./websites/lyft";
+import { mastodonSpec } from "./websites/mastodon";
 import { mavenClinicSpec } from "./websites/maven-clinic";
 import { mavenCourseSpec } from "./websites/maven-course";
+import { mdnWebDocsSpec } from "./websites/mdn-web-docs";
 import { medusaSpec } from "./websites/medusa";
 import { meilisearchSpec } from "./websites/meilisearch";
 import { mem0Spec } from "./websites/mem0";
@@ -430,6 +432,7 @@ import { turnkeySpec } from "./websites/turnkey";
 import { tursoSpec } from "./websites/turso";
 import { twentySpec } from "./websites/twenty";
 import { typesenseSpec } from "./websites/typesense";
+import { typewolfSpec } from "./websites/typewolf";
 import { typstSpec } from "./websites/typst";
 import { ugmonkSpec } from "./websites/ugmonk";
 import { ultrahumanSpec } from "./websites/ultrahuman";
@@ -474,6 +477,7 @@ import { zeroFastingSpec } from "./websites/zero-fasting";
 import { zipHqSpec } from "./websites/zip-hq";
 import { zodSpec } from "./websites/zod";
 import { zoteroSpec } from "./websites/zotero";
+import { zulipSpec } from "./websites/zulip";
 
 export * from "./_taxonomy";
 export * from "./portrait";
@@ -704,8 +708,10 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   lumaSpec,
   lunchMoneySpec,
   lyftSpec,
+  mastodonSpec,
   mavenClinicSpec,
   mavenCourseSpec,
+  mdnWebDocsSpec,
   medusaSpec,
   meilisearchSpec,
   mem0Spec,
@@ -900,6 +906,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   tursoSpec,
   twentySpec,
   typesenseSpec,
+  typewolfSpec,
   typstSpec,
   ugmonkSpec,
   ultrahumanSpec,
@@ -942,7 +949,8 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   zeroFastingSpec,
   zipHqSpec,
   zodSpec,
-  zoteroSpec
+  zoteroSpec,
+  zulipSpec
 ];
 
 export const APP_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [

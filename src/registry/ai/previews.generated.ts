@@ -227,8 +227,10 @@ export const BRAND_PREVIEW_THUMBS: Readonly<Record<string, BrandPreviewThumb>> =
   "luma": { path: "/ai/previews/brand/luma.jpg", width: 960, height: 1280, bytes: 102305, sourceHash: "e9d3b51063b9" },
   "lunch-money": { path: "/ai/previews/brand/lunch-money.jpg", width: 960, height: 1280, bytes: 87810, sourceHash: "0e1252355261" },
   "lyft": { path: "/ai/previews/brand/lyft.jpg", width: 960, height: 1280, bytes: 76487, sourceHash: "2d99663646f4" },
+  "mastodon": { path: "/ai/previews/brand/mastodon.jpg", width: 960, height: 1280, bytes: 78574, sourceHash: "03d338aa6f8b" },
   "maven-clinic": { path: "/ai/previews/brand/maven-clinic.jpg", width: 960, height: 1280, bytes: 85794, sourceHash: "f63c5251437f" },
   "maven-course": { path: "/ai/previews/brand/maven-course.jpg", width: 960, height: 1280, bytes: 98653, sourceHash: "6e5a602633da" },
+  "mdn-web-docs": { path: "/ai/previews/brand/mdn-web-docs.jpg", width: 960, height: 1280, bytes: 83302, sourceHash: "df9bbe71a001" },
   "medusa": { path: "/ai/previews/brand/medusa.jpg", width: 960, height: 1280, bytes: 98641, sourceHash: "0da625ca4df6" },
   "meilisearch": { path: "/ai/previews/brand/meilisearch.jpg", width: 960, height: 1280, bytes: 62023, sourceHash: "71c8e1491bfb" },
   "mem0": { path: "/ai/previews/brand/mem0.jpg", width: 960, height: 1280, bytes: 52576, sourceHash: "f9828e7e75a9" },
@@ -428,6 +430,7 @@ export const BRAND_PREVIEW_THUMBS: Readonly<Record<string, BrandPreviewThumb>> =
   "turso": { path: "/ai/previews/brand/turso.jpg", width: 960, height: 1280, bytes: 102820, sourceHash: "2172d8513351" },
   "twenty": { path: "/ai/previews/brand/twenty.jpg", width: 816, height: 1088, bytes: 97619, sourceHash: "969e2c65f202" },
   "typesense": { path: "/ai/previews/brand/typesense.jpg", width: 960, height: 1280, bytes: 59172, sourceHash: "77eff782b5e3" },
+  "typewolf": { path: "/ai/previews/brand/typewolf.jpg", width: 960, height: 1280, bytes: 89735, sourceHash: "4e88a78680bb" },
   "typst": { path: "/ai/previews/brand/typst.jpg", width: 960, height: 1280, bytes: 108020, sourceHash: "140cfe190780" },
   "ugmonk": { path: "/ai/previews/brand/ugmonk.jpg", width: 960, height: 1280, bytes: 97001, sourceHash: "291381220f59" },
   "ultrahuman": { path: "/ai/previews/brand/ultrahuman.jpg", width: 960, height: 1280, bytes: 54510, sourceHash: "908b6ce32a09" },
@@ -471,5 +474,6 @@ export const BRAND_PREVIEW_THUMBS: Readonly<Record<string, BrandPreviewThumb>> =
   "zero-fasting": { path: "/ai/previews/brand/zero-fasting.jpg", width: 960, height: 1280, bytes: 84886, sourceHash: "04c99a27dcc6" },
   "zip-hq": { path: "/ai/previews/brand/zip-hq.jpg", width: 960, height: 1280, bytes: 62157, sourceHash: "e7fba283bb8a" },
   "zod": { path: "/ai/previews/brand/zod.jpg", width: 960, height: 1280, bytes: 46416, sourceHash: "9399bef02652" },
-  "zotero": { path: "/ai/previews/brand/zotero.jpg", width: 960, height: 1280, bytes: 85420, sourceHash: "98978a13d3d8" }
+  "zotero": { path: "/ai/previews/brand/zotero.jpg", width: 960, height: 1280, bytes: 85420, sourceHash: "98978a13d3d8" },
+  "zulip": { path: "/ai/previews/brand/zulip.jpg", width: 960, height: 1280, bytes: 82022, sourceHash: "2edf18aba4f8" }
 };

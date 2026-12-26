@@ -19,11 +19,13 @@ import { affineSpec } from "./websites/affine";
 import { aikidoSecSpec } from "./websites/aikido-sec";
 import { airbnbSpec } from "./websites/airbnb";
 import { airbyteSpec } from "./websites/airbyte";
+import { akiflowSpec } from "./websites/akiflow";
 import { alfredAppSpec } from "./websites/alfred-app";
 import { almaTherapySpec } from "./websites/alma-therapy";
 import { amieSpec } from "./websites/amie";
 import { analogueSpec } from "./websites/analogue";
 import { angellistSpec } from "./websites/angellist";
+import { ankiWebSpec } from "./websites/anki-web";
 import { anyscaleSpec } from "./websites/anyscale";
 import { appleSpec } from "./websites/apple";
 import { appwriteSpec } from "./websites/appwrite";
@@ -236,6 +238,7 @@ import { lottiefilesSpec } from "./websites/lottiefiles";
 import { lucideSpec } from "./websites/lucide";
 import { lumaSpec } from "./websites/luma";
 import { lunchMoneySpec } from "./websites/lunch-money";
+import { lwnNetSpec } from "./websites/lwn-net";
 import { lyftSpec } from "./websites/lyft";
 import { mastodonSpec } from "./websites/mastodon";
 import { matrixOrgSpec } from "./websites/matrix-org";
@@ -326,6 +329,7 @@ import { podiaSpec } from "./websites/podia";
 import { polarSpec } from "./websites/polar";
 import { polestarSpec } from "./websites/polestar";
 import { poolsideSpec } from "./websites/poolside";
+import { porterRunSpec } from "./websites/porter-run";
 import { posthogSpec } from "./websites/posthog";
 import { postscriptSpec } from "./websites/postscript";
 import { prefectSpec } from "./websites/prefect";
@@ -350,12 +354,14 @@ import { ramotionSpec } from "./websites/ramotion";
 import { rampSpec } from "./websites/ramp";
 import { raphaSpec } from "./websites/rapha";
 import { raycastSpec } from "./websites/raycast";
+import { razorpaySpec } from "./websites/razorpay";
 import { readwiseSpec } from "./websites/readwise";
 import { realtimeColorsSpec } from "./websites/realtime-colors";
 import { rechargeSpec } from "./websites/recharge";
 import { reclaimAiSpec } from "./websites/reclaim-ai";
 import { recraftSpec } from "./websites/recraft";
 import { recurlySpec } from "./websites/recurly";
+import { redpandaSpec } from "./websites/redpanda";
 import { refactoringUiSpec } from "./websites/refactoring-ui";
 import { reflectNotesSpec } from "./websites/reflect-notes";
 import { remoteComSpec } from "./websites/remote-com";
@@ -426,6 +432,7 @@ import { tanaSpec } from "./websites/tana";
 import { tanstackSpec } from "./websites/tanstack";
 import { taplioSpec } from "./websites/taplio";
 import { tauriSpec } from "./websites/tauri";
+import { tavilySpec } from "./websites/tavily";
 import { teenageEngineeringSpec } from "./websites/teenage-engineering";
 import { teleportSpec } from "./websites/teleport";
 import { tellaSpec } from "./websites/tella";
@@ -434,6 +441,7 @@ import { tenPercentSpec } from "./websites/ten-percent";
 import { thirdwebSpec } from "./websites/thirdweb";
 import { thoropassSpec } from "./websites/thoropass";
 import { tiaHealthSpec } from "./websites/tia-health";
+import { ticktickSpec } from "./websites/ticktick";
 import { tigerdataSpec } from "./websites/tigerdata";
 import { timescaleSpec } from "./websites/timescale";
 import { todoistSpec } from "./websites/todoist";
@@ -520,11 +528,13 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   aikidoSecSpec,
   airbnbSpec,
   airbyteSpec,
+  akiflowSpec,
   alfredAppSpec,
   almaTherapySpec,
   amieSpec,
   analogueSpec,
   angellistSpec,
+  ankiWebSpec,
   anyscaleSpec,
   appleSpec,
   appwriteSpec,
@@ -735,6 +745,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   lucideSpec,
   lumaSpec,
   lunchMoneySpec,
+  lwnNetSpec,
   lyftSpec,
   mastodonSpec,
   matrixOrgSpec,
@@ -824,6 +835,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   polarSpec,
   polestarSpec,
   poolsideSpec,
+  porterRunSpec,
   posthogSpec,
   postscriptSpec,
   prefectSpec,
@@ -847,12 +859,14 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   ramotionSpec,
   rampSpec,
   raphaSpec,
+  razorpaySpec,
   readwiseSpec,
   realtimeColorsSpec,
   rechargeSpec,
   reclaimAiSpec,
   recraftSpec,
   recurlySpec,
+  redpandaSpec,
   refactoringUiSpec,
   reflectNotesSpec,
   remoteComSpec,
@@ -920,6 +934,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   tanstackSpec,
   taplioSpec,
   tauriSpec,
+  tavilySpec,
   teenageEngineeringSpec,
   teleportSpec,
   tellaSpec,
@@ -928,6 +943,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   thirdwebSpec,
   thoropassSpec,
   tiaHealthSpec,
+  ticktickSpec,
   tigerdataSpec,
   timescaleSpec,
   todoistSpec,

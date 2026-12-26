@@ -68,6 +68,7 @@ import { buildkiteSpec } from "./websites/buildkite";
 import { bunSpec } from "./websites/bun";
 import { busuuSpec } from "./websites/busuu";
 import { buttondownSpec } from "./websites/buttondown";
+import { bytebytegoSpec } from "./websites/bytebytego";
 import { calComSpec } from "./websites/cal-com";
 import { campsiteBioSpec } from "./websites/campsite-bio";
 import { cannySpec } from "./websites/canny";
@@ -80,6 +81,7 @@ import { chainguardSpec } from "./websites/chainguard";
 import { chamberlainCoffeeSpec } from "./websites/chamberlain-coffee";
 import { chatwootSpec } from "./websites/chatwoot";
 import { checklySpec } from "./websites/checkly";
+import { chromaticSpec } from "./websites/chromatic";
 import { chronicleSpec } from "./websites/chronicle";
 import { circleSoSpec } from "./websites/circle-so";
 import { citizenmSpec } from "./websites/citizenm";
@@ -130,6 +132,8 @@ import { duckdbSpec } from "./websites/duckdb";
 import { dustTtSpec } from "./websites/dust-tt";
 import { effectTsSpec } from "./websites/effect-ts";
 import { eggheadSpec } from "./websites/egghead";
+import { electronSpec } from "./websites/electron";
+import { elementIoSpec } from "./websites/element-io";
 import { elevenlabsSpec } from "./websites/elevenlabs";
 import { elicitSpec } from "./websites/elicit";
 import { encoreSpec } from "./websites/encore";
@@ -164,6 +168,7 @@ import { footprintSpec } from "./websites/footprint";
 import { foundryEthSpec } from "./websites/foundry-eth";
 import { fourthwallSpec } from "./websites/fourthwall";
 import { framerSpec } from "./websites/framer";
+import { freecodecampSpec } from "./websites/freecodecamp";
 import { frontSpec } from "./websites/front";
 import { frontendMastersSpec } from "./websites/frontend-masters";
 import { functionHealthSpec } from "./websites/function-health";
@@ -231,6 +236,7 @@ import { lumaSpec } from "./websites/luma";
 import { lunchMoneySpec } from "./websites/lunch-money";
 import { lyftSpec } from "./websites/lyft";
 import { mastodonSpec } from "./websites/mastodon";
+import { matrixOrgSpec } from "./websites/matrix-org";
 import { mavenClinicSpec } from "./websites/maven-clinic";
 import { mavenCourseSpec } from "./websites/maven-course";
 import { mdnWebDocsSpec } from "./websites/mdn-web-docs";
@@ -251,6 +257,7 @@ import { modernTreasurySpec } from "./websites/modern-treasury";
 import { monadSpec } from "./websites/monad";
 import { monarchMoneySpec } from "./websites/monarch-money";
 import { monzoSpec } from "./websites/monzo";
+import { moonrepoSpec } from "./websites/moonrepo";
 import { morphoSpec } from "./websites/morpho";
 import { motherduckSpec } from "./websites/motherduck";
 import { mullvadSpec } from "./websites/mullvad";
@@ -267,6 +274,7 @@ import { notionSpec } from "./websites/notion";
 import { novuSpec } from "./websites/novu";
 import { nucleoIconsSpec } from "./websites/nucleo-icons";
 import { nuxtSpec } from "./websites/nuxt";
+import { nxDevSpec } from "./websites/nx-dev";
 import { obsidianSpec } from "./websites/obsidian";
 import { odinProjectSpec } from "./websites/odin-project";
 import { ohnotypeSpec } from "./websites/ohnotype";
@@ -557,6 +565,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   bunSpec,
   busuuSpec,
   buttondownSpec,
+  bytebytegoSpec,
   calComSpec,
   campsiteBioSpec,
   cannySpec,
@@ -569,6 +578,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   chamberlainCoffeeSpec,
   chatwootSpec,
   checklySpec,
+  chromaticSpec,
   chronicleSpec,
   circleSoSpec,
   citizenmSpec,
@@ -618,6 +628,8 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   dustTtSpec,
   effectTsSpec,
   eggheadSpec,
+  electronSpec,
+  elementIoSpec,
   elevenlabsSpec,
   elicitSpec,
   encoreSpec,
@@ -652,6 +664,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   foundryEthSpec,
   fourthwallSpec,
   framerSpec,
+  freecodecampSpec,
   frontSpec,
   frontendMastersSpec,
   functionHealthSpec,
@@ -718,6 +731,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   lunchMoneySpec,
   lyftSpec,
   mastodonSpec,
+  matrixOrgSpec,
   mavenClinicSpec,
   mavenCourseSpec,
   mdnWebDocsSpec,
@@ -738,6 +752,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   monadSpec,
   monarchMoneySpec,
   monzoSpec,
+  moonrepoSpec,
   morphoSpec,
   motherduckSpec,
   mullvadSpec,
@@ -753,6 +768,7 @@ export const WEBSITE_CATALOG_ITEMS: readonly CatalogBrandSpec[] = [
   novuSpec,
   nucleoIconsSpec,
   nuxtSpec,
+  nxDevSpec,
   obsidianSpec,
   odinProjectSpec,
   ohnotypeSpec,
